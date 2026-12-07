@@ -1,59 +1,76 @@
+---
+titel: Uppgifter i mallar, sessioner och filhantering
+kurs: webbserverprogrammering-1
+moment: 03-mallar-och-sessioner
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, include, page-controller, sessioner, cookies, filhantering]
+---
+
+# Uppgifter i mallar, sessioner och filhantering
+
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+
 ## Teoriuppgifter
 
-*Lämnas in dessa uppgifter i Fronter.*
-
-1.  Beskriv skillnader och likheter mellan *include*, *include_once*, *require* och *require_once*.
-
-2.  Vad är en “page controller”?
-
-3.  Vad är en cookie? Sök på nätet!
-
-4.  Vad är en sessionsvariabel (i php)l?
-
-5.  Hur används cookies när man använder sessionsvariabler. Sök på nätet!
-
-6.  Vilka lagar och regler gäller för cookies och sessionsvariabler? Sök på nätet!
+1. Beskriv skillnader och likheter mellan `include`, `include_once`, `require` och `require_once`.
+2. Vad är en page controller?
+3. Vad är en cookie? Sök på nätet.
+4. Vad är en sessionsvariabel i PHP?
+5. Hur används cookies när du använder sessionsvariabler? Sök på nätet.
+6. Vilka lagar och regler gäller för cookies och sessionsvariabler i Sverige? Sök på nätet.[^lagar]
 
 ## Praktiska uppgifter
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
-
 ### Uppgift 1
 
-Utgå från [**<u>mallen</u>**](https://github.com/ByHe/pagecontroller) i planeringen med tillhörande css-fil och länka in sidor på det sätt som beskrivs i ”Länka in sidor i en färdig mall”. Dessutom skall en “page-controller” vara med som styr innehållet via menyn.
+Utgå från startmallen [pagecontroller](kod/pagecontroller/README.md) med tillhörande stilmall. Länka in sidorna på det sätt som beskrivs i [Länka in sidor i en mall](mallar-och-sessioner.md#länka-in-sidor-i-en-mall). Använd en page controller som styr innehållet via menyn.
 
 ### Uppgift 2
 
-Placera in en besöksräknare, som du hittar i teorin, på valfri sida. ***Tänk på att öka rättigheterna på filen som du sparar antalet besökare i***.
+Lägg in [besöksräknaren](mallar-och-sessioner.md#besöksräknare) från genomgången på valfri sida.
 
-### Uppgift *3*
+### Uppgift 3
 
-Skapa möjlighet att på första sidan kunna logga in på webbplatsen du skapade i ***uppgift 1*** ovan.
+Gör det möjligt att logga in på webbplatsen från uppgift 1 via första sidan.
 
-Alla sidor skall visa ett annorlunda innehåll när man är inloggad.
+- Alla sidor ska visa ett annat innehåll när besökaren är inloggad.
+- Sidhuvudet ska visa namnet på den inloggade personen, eller bara användarnamnet.
 
-I sidhuvudet ska namnet på den inloggade personen visas alternativt endast användarnamnet.
+### Uppgift 4
 
-### Uppgift 4 alt 5 nedan
+_Gör uppgift 4 eller 5._
 
-Skapa ett enkelt klotterplank av den typen du hittar i teorin. Använd funktionerna, ***trim***, ***stripslashes*** och ***htmlspecialchars*** alt. ***striptags*** där det är lämpligt.
+Skapa ett enkelt [klotterplank](mallar-och-sessioner.md#klotterplank) som det i genomgången. Ta bort mellanslag i början och slutet av namn och meddelande med `trim()`, och skriv ut texten med `htmlspecialchars()`.[^stripslashes]
 
-### Uppgift 5 ⬈
+### Uppgift 5 (svårare)
 
-Utgå från uppgiften ovan.
+Utgå från uppgift 4.
 
-När man är inloggad skall ett nytt menyalternativ dyka upp ”Klotterplanket” som länkar till klotterplanket som bara inloggad kan använda. Se till att den inloggade personens användarnamn används som namn till meddelanden i klotterplanket.
+När besökaren är inloggad ska menyalternativet **Klotterplanket** visas. Det länkar till klotterplanket, som bara inloggade kan använda. Använd den inloggade personens användarnamn som namn på meddelandena.
 
-![](../.img/03-mallar-och-sessioner/uppgifter-1.png)![](../.img/03-mallar-och-sessioner/uppgifter-2.png)
+![Menyn med alternativen Hem, Blogg, Bilder, Kontakt och Klotterplanket.](../.img/03-mallar-och-sessioner/uppgifter-meny-klotterplanket.png)
 
-### Uppgift 6 ⬆
+### Uppgift 6 (svårast)
 
-***Gör endast denna uppgift om du har tid!***
+_Gör den här uppgiften om du har tid._
 
-Utgå från uppgiften ovan.
+Utgå från uppgift 5.
 
-Skapa även en sida som kan registrera användare och lägga till dessa i en fil.
+- Skapa en sida där nya användare kan registrera sig. Spara användarna i en fil.
+- Kontrollera inloggningen mot användarna i filen.
+- Spara lösenorden som hashar med `password_hash()` och kontrollera dem med `password_verify()`.
 
-När man loggar in skall detta testa mot de personer som ligger i filen.
+Använd det du lärde dig om klasser och filer i [Klasser och objekt](../02-mer-om-php/mer-om-php.md#klasser-och-objekt) i moment 2.
 
-Utnyttja det som står under avsnittet OOP i [<u>teorihäftet i moment 2</u>](https://docs.google.com/document/d/1J4J9SLwey7v_kVl6YQXiDTKxuH8lPaijNjhMgw-jC90/edit?usp=sharing).
+[^lagar]: Utgå till exempel från lagen om elektronisk kommunikation (2022:482) och dataskyddsförordningen (GDPR). [Post- och telestyrelsen](https://pts.se/sv/bransch/regler/lagar/lag-om-elektronisk-kommunikation/kakor-cookies/) och [Integritetsskyddsmyndigheten](https://www.imy.se/) har vägledning.
+
+[^stripslashes]: Tidigare användes även `stripslashes()` och `strip_tags()`. `stripslashes()` behövdes när PHP automatiskt lade till bakåtsnedstreck i formulärdata (_magic quotes_), en funktion som togs bort i PHP 5.4. `strip_tags()` skyddar inte pålitligt mot XSS. Se [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php).
