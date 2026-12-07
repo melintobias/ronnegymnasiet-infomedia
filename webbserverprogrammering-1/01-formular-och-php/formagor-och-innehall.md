@@ -1,129 +1,55 @@
-Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i formulär och PHP
+kurs: webbserverprogrammering-1
+moment: 01-formular-och-php
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, formulär, bedömning, gy11]
+---
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+# Förmågor och innehåll i formulär och PHP
 
-2.  Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.
+_Webbserverprogrammering 1 · Moment 1 · Formulär och PHP · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  ~~Dokumentation av utvecklingsprocess och färdig produkt.~~
+Bedömningsstödet kopplar [genomgången](formular-och-php.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) i Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/1/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+## Centralt innehåll i momentet
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv hur servern skapar ett svar med PHP och hur webbläsaren visar resultatet. |
+| Utvecklingsprocess och kvalitetssäkring | Bygg ett formulär med ett tydligt syfte. Prova vad som händer med giltiga värden och med utelämnade fält. |
+| Grundläggande PHP | Använd variabler, beräkningar och villkor när du behandlar inskickade värden. |
+| HTTP och samspel mellan klient och server | Jämför hur en länk och ett formulär skickar värden med GET respektive POST. |
+| Teckenkodning | Ange UTF-8 i HTML och kontrollera att svenska tecken visas korrekt. |
+| Kodpraxis och separation av logik | Ge formulärfält tydliga namn och lägg mottagning och beräkning på PHP-sidan. |
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+## Förmågor som du tränar
 
-7.  ~~Datalagring i relationsdatabas eller med annan teknik.~~
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Följ ett formulärvärde från HTML-fältet till PHP-koden och tillbaka till webbläsaren. |
+| Planera och utvärdera | Bestäm vilka uppgifter quizet ska samla in. Prova olika svar och jämför poängen med det förväntade resultatet. |
+| Strukturera och skriva kod | Håll frågorna i formuläret och rättningen i PHP. Ge fält och variabler namn som visar vad de innehåller. |
+| Hantera indata | Kontrollera tal före en beräkning och återge användarens text som text i HTML. |
+| Använda fackspråk | Förklara skillnaden mellan klient, server, anrop och svar när du redovisar. |
 
-8.  Teckenkodning. Begrepp, standarder och handhavande.
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur utförligt du förklarar tekniken, hur du strukturerar och testar koden samt hur säkert du använder fackspråk.
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
+## Läs mer
 
-10. Applikationsarkitektur och separation av olika slags logik.
+### Filmer
 
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
+- [Formulär med HTML](https://youtu.be/0AOymXC5G-Y) visar hur du bygger formulär med olika inmatningselement.
+- [Formulär och PHP](https://youtu.be/TbNNz0YjPSY) visar hur PHP tar emot data från formulär.
+- [Länk med data](https://youtu.be/270OtV6w6bo) visar hur en länk skickar värden till en PHP-sida.
 
-12. ~~Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.~~
+### Presentationer
 
-Förmågor som tränas på momentet
-
-<table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 27%" />
-<col style="width: 28%" />
-<col style="width: 26%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>Förmåga/Kunskap</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg E</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg C</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg A</strong></p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p><strong>Teknik och betydelse</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>översiktligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Planering, dokumentation och utvärdering</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>översiktligt</strong> applikationens funktion.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> applikationens funktion <strong>och arkitektur</strong>.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation. <strong>Vid behov reviderar eleven planen.</strong></p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> och nyanserat applikationens funktion, <strong>arkitektur och mjukvarugränssnitt.</strong></p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationsarkitektur, separation av logik</p>
-</blockquote></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare applikationen där presentations­logiken <strong>i begränsad utsträckning</strong> är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Utveckla applikationer enligt standarder och riktlinjer för god praxis</p>
-</blockquote></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>i begränsad utsträckning</strong> är <strong>läsbar</strong> och <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>några tester.</strong></p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>utförligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>god</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>flera tester,</strong> <strong>även manuella.</strong></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationslogik för såväl server- som klientsidan</p>
-</blockquote></td>
-<td><p>Applikationen uppvisar <strong>enkel</strong> funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>datapersistens mellan sidvisningar</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>permanent datalagring</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering <strong>för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt</strong> och tillhandahåller en lösning <strong>med viss komplexitet</strong> för <strong>permanent datalagring</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Identifiera och motarbeta attacker genom effektiva åtgärder.</p>
-</blockquote></td>
-<td><p>Eleven identifierar ett <strong>fåtal</strong> sårbarheter eller hot och vidtar <strong>enkla</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar <strong>flera</strong> sårbarheter eller hot och vidtar <strong>avancerade</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Kommunikation</p>
-</blockquote></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet enkel</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med säkerhet</strong> terminologi.</p></td>
-</tr>
-</tbody>
-</table>
+- [Formulär → PHP](https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing) visar hur formulärdata skickas från webbläsaren till PHP.
