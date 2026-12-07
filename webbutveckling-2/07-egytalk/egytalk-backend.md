@@ -1,148 +1,52 @@
-## Bild 1
+---
+titel: Backend i EGY Talk
+kurs: webbutveckling-2
+moment: 07-egytalk
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [egytalk, php, api]
+---
 
-````text
-API = /api/adduser.php
-method = "post"
-table: user
-response:
-{"success": true/false}
-Lägg till användare
-````
+# Backend i EGY Talk
 
-## Bild 2
+_Webbutveckling 2 · Moment 7 · SvelteKit och EGY Talk · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-````text
-API: api/auth.php
-method: "post"
-tabell: user
-response:
-{
-   "auth": true/false,
-   "userdata": {
-      "uid": …,
-      "firstname": …,
-      "surname" : …
-   }
-}
-Logga in
-````
+Klienten skickar HTTP-anrop till PHP-filerna i `www/public/api/`. Databaslogiken ligger i `www/model/DbEgyTalk.php`. Tabellen beskriver vad endpoints ska göra när du har fyllt i kursmallen.
 
-## Bild 3
+| Metod och endpoint         | Uppgift                              | Data i svar                                      |
+| -------------------------- | ------------------------------------ | ------------------------------------------------ |
+| `POST /api/adduser.php`    | Registrerar en användare.            | `success` visar om registreringen lyckades.      |
+| `POST /api/auth.php`       | Loggar in en användare.              | `auth` och, vid lyckad inloggning, `userdata`.   |
+| `POST /api/addpost.php`    | Sparar ett inlägg.                   | `success` visar om inlägget sparades.            |
+| `POST /api/addcomment.php` | Sparar en kommentar till ett inlägg. | `success` visar om kommentaren sparades.         |
+| `GET /api/getallposts.php` | Läser inlägg för startsidan.         | En lista med inlägg, författare och kommentarer. |
+| `GET /api/getposts.php`    | Läser inlägg för en viss användare.  | Inläggslistan för det valda flödet.              |
+| `GET /api/getusers.php`    | Läser användare till vyn Vänner.     | En lista med användaruppgifter för vyn.          |
 
-````text
-Spar ett inlägg
-API: api/addpost.php
-method: "post"
-table: post
-response:
-{"success": true/false}
-````
+## Data som frontend behöver
 
-## Bild 4
+Ett inlägg har ett inläggs-ID (`pid`), ett användar-ID (`uid`), text (`post_txt`) och ett datum. Författarens namn och användarnamn kan följa med svaret. En post har också en `comments`-array. Varje kommentar har ett kommentar-ID (`cid`), ett inläggs-ID och en text (`comment_txt`). Skicka en tom array för inlägg utan kommentarer så att klienten kan använda samma listkod.
 
-````text
-Spar en kommentar
-API: api/addcomment.php
-method: "post"
-table: comment, user
-response:
-{"success": true/false}
-````
+Använd `user`, `post` och `comment` som utgångspunkt när du läser databasschemat. Se till att endast en inloggad användare kan skriva för sitt eget konto och skicka tillbaka de användaruppgifter som klienten behöver. Lämna aldrig ut lösenord eller lösenordshashar i JSON-svaret. Se [PHP:s dokumentation om lösenordshashning](https://www.php.net/manual/en/book.password.php).
 
-## Bild 5
+## Läs mer
 
-````text
-Rendera inlägg (posts) och kommentaret
-API-Hem: api/getallposts.php
-API-Flow:api/getposts.php
-method: "get"
-table: post/comment/user
-response: nästa sida
-````
+### Filmer
 
-## Bild 6
+- [1. Genomgång av funktionaliteten](https://youtu.be/8PC4DSDRENg). Filmen visar vad användarna kan göra i EGY Talk.
+- [2. Backend](https://youtu.be/CzCmH6P_W3c). Filmen handlar om serverkoden och databasåtkomsten.
+- [3. Frontend](https://youtu.be/UeGCkI-OxB0). Filmen handlar om SvelteKit-klienten och hur den använder API:et.
 
-````text
-[
-  {
-    "pid": 8,
-    "uid": "4f999910-585e-11ed-807c-0242ac1e0003",
-    "post_txt": "Skall på konsert i kväll. Häng på!",
-    "date": "2022-11-01 17:39:15",
-    "firstname": "Anders",
-    "surname": "Larsson",
-    "username": "LaAn",
-    "comments": [
-      {
-        "cid": 3,
-        "pid": 8,
-        "uid": "4f998b98-585e-11ed-807c-0242ac1e0003",
-        "comment_txt": "Test 1",
-        "date": "2022-11-02 09:07:51",
-        "firstname": "Henrik",
-        "surname": "Bygren"
-      },
-      {
-        "cid": 5,
-        "pid": 8,
-        "uid": "9d6e1ae5-59ea-11ed-a460-0242c0a81002",
-        "comment_txt": "Jepp! Du har rätt.",
-        "date": "2022-12-02 08:24:17",
-        "firstname": "Björn",
-        "surname": "Öberg"
-      }
-    ]
-  },
-  {
-    "pid": 1,
-    "uid": "4f998b98-585e-11ed-807c-0242ac1e0003",
-    "post_txt": "Hej",
-    "date": "2022-10-30 15:01:02",
-    "firstname": "Henrik",
-    "surname": "Bygren",
-    "username": "byhe",
-    "comments": []
-  },
-  {
-    "pid": 3,
-    "uid": "4f999910-585e-11ed-807c-0242ac1e0003",
-    "post_txt": "Kalle!",
-    "date": "2022-10-27 15:01:54",
-    "firstname": "Anders",
-    "surname": "Larsson",
-    "username": "LaAn",
-    "comments": [
-      {
-        "cid": 2,
-        "pid": 3,
-        "uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",
-        "comment_txt": "Bra",
-        "date": "2022-11-02 07:27:15",
-        "firstname": "Lisa",
-        "surname": "Svensson"
-      }
-    ]
-  }
-]
-````
+### Dokument
 
-## Bild 7
+- [Projektbeskrivning](projektbeskrivning.md). Dokumentet anger projektets krav och hur arbetet redovisas.
 
-````text
-Lista "väner". Egentligen alla användare
-API: api/getusers.php
-method: "get"
-table: user
-response:
-[
-{
-"uid":"708023f4-bfae-11ed-88be-0242c0a85005",
-"firstname":"Nina",
-"surname":"Asher"},
-{
-"uid":"1180012d-57f3-4dc4-9086-93fca942ba37",
-"firstname":"Astrid",
-"surname":"Bygren"
-}
-]
-````
+### Kod och filer
+
+- [EGY Talk-mallen](kod/egytalk-mall/README.md). Här finns PHP-endpoints och modellen för databasåtkomst.
