@@ -1,1676 +1,1301 @@
-# Python
+---
+titel: API med Flask
+kurs: webbserverprogrammering-1
+moment: 06-api-med-flask
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [python, flask, rest-api, crud, mariadb, mongodb, bcrypt, jwt, cookie]
+---
 
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-flask/api-med-flask-1.png) | <span class="mark">Python en</span> [<span class="mark"><u>introduktion</u></span>](https://youtu.be/6eTTKQsctCw) |
+# API med Flask
 
-Detta moment förutsätter grundläggande förståelse av programmering i Python 3. Men med goda programmeringskunskaper i andra språk bör även fungera.
+_Webbserverprogrammering 1 · Moment 6 · API med Flask · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Se till att Python 3 är installerat på datorn. I linux kontrollerar du det i terminalen med
+Det här momentet är ett alternativ till [PHP och MySQL](../06-php-och-mysql/php-och-mysql.md) och [API med Express](../06-api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
 
-|                   |
-|-------------------|
-| python3 --version |
+- köra Python-program och installera paket
+- skapa en webbserver med Flask och förstå routefunktioner
+- bygga ett REST API som skapar, läser, uppdaterar och tar bort data (CRUD)
+- hämta data från MariaDB och MongoDB
+- logga in användare med bcrypt, JWT och en cookie.
 
-För att köra ett Python program på datorn skriver man
+Momentet förutsätter att du kan grunderna i Python 3. Har du goda kunskaper i ett annat programmeringsspråk går det också bra. Exemplen är testade med Python 3.15 och Flask 3.1.
 
-|                                             |
-|---------------------------------------------|
-| python3 \<sökvägen till python-programmet\> |
+## Python
 
-Om programmet heter test.py och vi befinner i dess katalog skriver man i terminalen
+Kontrollera att Python 3 är installerat. I terminalen skriver du:
 
-|              |
-|:-------------|
-| node test.py |
+```bash
+python3 --version
+```
 
-## Python-paket
+Kör ett program med `python3` följt av sökvägen till filen. Om programmet heter `test.py` och ligger i den aktuella katalogen skriver du:[^python3]
 
-Ett paket är en färdigskriven kod som kan användas för att förenkla programmering i Python. Hanteringen liknar Javas "import" av paket. Skillnaden är att i Python måste man först installera paketet på datorn. I vanliga fall används verktyget **pip** för att installera olika paket.
+```bash
+python3 test.py
+```
 
-Den rekommenderade metoden för att installera Python-paket i Manjaro, eller Arch Linux (som Manjaro bygger på), är att undvika att installera paket systemövergripande med pip utanför systemets pakethanterare. Detta beror på att pip-installationer kan komma i konflikt med de Python-paket som hanteras av pacman (Manjaros pakethanterare) eller de som systemet är beroende av, vilket kan leda till att systemet kraschar vid uppdateringar.
+### Python-paket
 
-I Manjaro är det enklast att använda den inbyggda programhanteraren. Sök ***efterpython-\<paketnamn\>***.
+Ett paket är färdig kod som du kan använda i dina program, ungefär som `import` av paket i Java. Till skillnad från i Java måste du installera paketet på datorn innan du kan importera det.
 
-Installatio i Manjaro/Arch via terminalen
+Det vanliga verktyget för att installera paket är pip. I Manjaro och andra Arch-baserade system ska du inte installera paket för hela systemet med pip, eftersom de kan krocka med de Python-paket som systemets pakethanterare pacman sköter. Det kan göra att program slutar fungera efter en uppdatering. Installera i stället paketen med pacman. Python-paketen heter `python-` följt av paketets namn.[^pip]
 
-|                                |
-|--------------------------------|
-| pacman -S python-\<paketnamn\> |
+Paketet `requests` installerar du med:
 
-Exempel: För paketet ***requests*** skriver man
+```bash
+sudo pacman -S python-requests
+```
 
-|                           |
-|---------------------------|
-| pacman -S python-requests |
+Du kan även söka efter paketen i Manjaros programhanterare. Programmet nedan använder `requests` för att hämta en webbsida:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>import requests</p>
-<p># Gör en enkel GET-förfrågan till Google</p>
-<p>response = requests.get('https://www.google.com')</p>
-<p># Skriv ut statuskoden (200 betyder OK)</p>
-<p>print("Statuskod: {response.status_code}")</p>
-<p># Skriv ut de första 50 tecknen av innehållet</p>
-<p>print("Första 50 tecken av innehållet:")</p>
-<p>print(response.text[:50])</p></td>
-</tr>
-</tbody>
-</table>
+```python
+import requests
 
-\
-=
+# Gör en GET-förfrågan till Google
+response = requests.get("https://www.google.com")
 
-# Kom igång med Flask
+# Skriver ut statuskoden (200 betyder OK)
+print(f"Statuskod: {response.status_code}")
 
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-flask/api-med-flask-1.png) | [<u>Kom igång med Flask JS</u>](https://youtu.be/qpKSDLJTJCE) |
+# Skriver ut de första 50 tecknen av innehållet
+print("De första 50 tecknen av innehållet:")
+print(response.text[:50])
+```
 
-**\
-Flask** är ett webb-ramverk som förenklar back-end-programmering i Python. Flask installeras som ett paket.
+## Kom igång med Flask
 
-## Installation av Flask
+Flask är ett ramverk som förenklar back-end-programmering i Python. Du installerar det som ett paket:
 
-Öppna en tom katalog och terminalen i VS Code. Kör följande kommandon i terminalen.
+```bash
+sudo pacman -S python-flask
+```
 
-|                        |
-|------------------------|
-| pacman -S python-flask |
+Skapa filen `server.py`:
 
-Skapa filen ***server.py*** med koden
+```python
+from flask import Flask
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from flask import Flask</p>
-<p>app = Flask(__name__)</p>
-<p>@app.route('/hello',methods=['GET'])</p>
-<p>def catch_hello():</p>
-<p>return "Hello Flask"</p>
-<p>@app.route('/', defaults={'path': ''})</p>
-<p>@app.route('/&lt;path:path&gt;')</p>
-<p>def catch_all(path):</p>
-<p>return "Övriga sökvägar"</p>
-<p>if __name__ == '__main__':</p>
-<p>app.run(debug=True) # Startar om då koden förändras</p></td>
-</tr>
-</tbody>
-</table>
+app = Flask(__name__)
 
-Starta servern från terminalen med
 
-|                   |
-|-------------------|
-| python3 server.py |
+@app.route("/hello", methods=["GET"])
+def catch_hello():
+    return "Hello Flask"
 
-Öppna webbläsaren och skriv in i adressfältet
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>localhost:5000/hello</strong></p>
-<p>och</p>
-<p><strong>localhost:5000</strong></p></td>
-</tr>
-</tbody>
-</table>
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def catch_all(path):
+    return "Övriga sökvägar"
 
-Ändra utskrifterna i server.py och spara. Programmet startar nu om. Avsluta i termin med Ctrl+C.
 
-### Förklaring av koden i server.py
+if __name__ == "__main__":
+    app.run(debug=True)  # Startar om servern när koden ändras
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>app = Flask(__name__)</p>
-<p>. . .</p>
-<p>if __name__ == '__main__':</p>
-<p>app.run(debug=True)</p></td>
-</tr>
-</tbody>
-</table>
+Starta servern:
 
-Skapas flask-applikationen. På sista raden i startas servern och lyssnar efter anrop på port 5000 (default). If-satsen kontrollerar att servern körs som ett huvudprogram och inte importerats in i ett annat program. För en mer generell start av servern som även kommer fungera i docker.
+```bash
+python3 server.py
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/hello',methods=['GET'])</p>
-<p>def catch_hello():</p>
-<p>return "Hello Flask"</p></td>
-</tr>
-</tbody>
-</table>
+Öppna `http://localhost:5000/hello` och `http://localhost:5000` i webbläsaren. Ändra texterna i `server.py` och spara. Servern startar om. Avsluta servern med Ctrl+C.
 
-Här körs funktionen catch_hello() om vi skrivit localhost:5000/hello i webbläsaren. Python försöker alltid matcha den angivna routen. I detta fall "/hello".
+### Förklaring av koden
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/&lt;path:path&gt;')</p>
-<p>def catch_all(path):</p>
-<p>return "Övriga sökvägar"</p></td>
-</tr>
-</tbody>
-</table>
+```python
+app = Flask(__name__)
+```
 
-Här skrivs "Övriga sökvägar ut och skickas tillbaka till klienten/webbläsaren efter övriga anrop. Denna route brukar användas för att ta hand om då inget annan route finns angiven och passar in i koden.
+Raden skapar Flask-applikationen.
 
-För att även matcha alla metoder som servern kan anropas med. Detta är naturligtvis lite överkurs i nuläget.
+```python
+if __name__ == "__main__":
+    app.run(debug=True)  # Startar om servern när koden ändras
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>ALL_HTTP_METHODS = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH']</p>
-<p>@app.route('/', defaults={'path': ''}, methods=ALL_HTTP_METHODS)</p>
-<p>@app.route('/&lt;path:path&gt;', methods=ALL_HTTP_METHODS)</p>
-<p>def catch_all(path):</p>
-<p>return "Övriga sökvägar"</p></td>
-</tr>
-</tbody>
-</table>
+`app.run()` startar servern, som lyssnar efter anrop på port 5000 om du inte anger något annat. `if`-satsen kontrollerar att filen körs som huvudprogram och inte importeras av ett annat program. `debug=True` startar om servern när du sparar och visar felmeddelanden i webbläsaren. Använd det bara under utvecklingen.[^debug]
 
-#
+```python
+@app.route("/hello", methods=["GET"])
+def catch_hello():
+    return "Hello Flask"
+```
 
-\
-=
+`@app.route()` är en _dekorator_ som kopplar en sökväg till funktionen under den. Flask kör `catch_hello()` när du öppnar `http://localhost:5000/hello`. Det funktionen returnerar skickas till webbläsaren.
 
-# Router-funktioner i Flask
+```python
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def catch_all(path):
+    return "Övriga sökvägar"
+```
 
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-flask/api-med-flask-1.png) | [<u>Middleware-funktioner i Express JS</u>](https://youtu.be/lNx4mnoaV_A) |
+Funktionen fångar alla andra sökvägar. `<path:path>` matchar vad som helst, även snedstreck, och lägger det i parametern `path`. Den första raden gör att funktionen även körs för `/`.
 
-## Vad är en router-funktion
+Routerna tar som standard bara emot `GET`. Ska en route ta emot andra metoder anger du dem med `methods`, till exempel `methods=["GET", "POST", "PUT", "PATCH", "DELETE"]`.
 
-***Router-funktionerna*** är själva hjärtat i applikationen. Dessa körs vid ett serveranrop (ett s.k. request). URL:n styr vilken funktion som skall köras.
+## Routefunktioner
 
-## Deklarera router-funktioner
+Routefunktionerna är hjärtat i en Flask-applikation. Vid ett anrop (_request_) väljer Flask funktion utifrån sökvägen och HTTP-metoden. Du anger sökvägen och metoderna i dekoratorn `@app.route()`:
 
-Router-funktioner deklareras app.route med följt av funktionen som ska köras.
+```python
+@app.route("/hello", methods=["GET"])
+def catch_hello():
+    return "Hello Flask"
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/hello',methods=['GET'])</p>
-<p>def catch_hello():</p>
-<p>return "Hello Flask"</p></td>
-</tr>
-</tbody>
-</table>
+Express kallar motsvarande funktioner för _middleware-funktioner_.[^middleware]
 
-Viktigt att ange routen (i detta fall /hello) och vilken metod som funktionen skall trigga på.
+## Ett enkelt REST API
 
-## Enkelt REST API
+Ett praktiskt exempel visar bäst hur routefunktioner fungerar. Installera först paketet `flask-cors`, som tillåter anrop från andra domäner än serverns:
 
-Enklast att visa hur middleware-funktioner fungerar är att titta på ett praktiskt exempel.
+```bash
+sudo pacman -S python-flask-cors
+```
 
-Börja med att installera paketet ***cors***, som tillåter anrop från andra domäner än från den som servern använder. Kommer behövas då vi testar servern.
+Installera även paketen som används senare i momentet:
 
-|                       |
-|-----------------------|
-| pacman -S python-cors |
-
-Installera även paketen nedan som vi kommer använda i momentet.
-
-|  |
-|----|
-| pacman -S python-mariadb-connector python-bcrypt python-dotenv python-pyjwt python-pymongo |
+```bash
+sudo pacman -S python-mysql-connector python-bcrypt python-dotenv python-pyjwt python-pymongo
+```
 
 ### data.py
 
-Börja med att skapa filen ***data.py*** i rotkatalogen med testdata enligt nedan. Filen är tänkt att simulera en databas som importeras in i server.mjs.
+Skapa filen `data.py` med testdata. Filen låtsas vara en databas som `server.py` importerar.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>users = [</p>
-<p>{"uid": 1, "name": "Henrik", "mail": "henrik@egyweb.se"},</p>
-<p>{"uid": 2, "name": "Jan", "mail": "jan@egyweb.se"},</p>
-<p>{"uid": 3, "name": "Lisa", "mail": "lisa@egyweb.se"}</p>
-<p>]</p></td>
-</tr>
-</tbody>
-</table>
+```python
+users = [
+    {"uid": 1, "name": "Henrik", "mail": "henrik@egyweb.se"},
+    {"uid": 2, "name": "Jan", "mail": "jan@egyweb.se"},
+    {"uid": 3, "name": "Lisa", "mail": "lisa@egyweb.se"},
+]
+```
 
 ### server.py
 
-Skriv in koden nedan i filen server.mjs. Detta är en grundstomme till ett enkelt REST API. Förklaring kommer efter koden.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from data import users # Importerar users-listan</p>
-<p>from flask import Flask, request, jsonify, redirect</p>
-<p>from flask_cors import CORS</p>
-<p>app = Flask(__name__)</p>
-<p>CORS(app) # Tillåter CORS, d.v.s. anrop från andra domäner</p>
-<p># ---- Routes ----</p>
-<p>@app.route('/api/users', methods=['GET'])</p>
-<p>def get_all_users():</p>
-<p>return jsonify(users)</p>
-<p>@app.route('/api/users/&lt;uid&gt;', methods=['GET'])</p>
-<p>def get_user_by_uid(uid):</p>
-<p>user = users[int(uid) - 1]</p>
-<p>return jsonify(user)</p>
-<p>@app.route('/api/users', methods=['POST'])</p>
-<p>def add_user():</p>
-<p>new_user = {</p>
-<p>"uid": len(users) + 1,</p>
-<p>"name": request.form.get('<mark>name</mark>'),</p>
-<p>"mail": request.form.get('<mark>email</mark>')</p>
-<p>}</p>
-<p>users.append(new_user)</p>
-<p>return redirect('/api/users') # Redirect till /api/users</p>
-<p># ---- Starta servern ----</p>
-<p>if __name__ == '__main__':</p>
-<p>app.run(host='0.0.0.0', port=5000, debug=True)</p></td>
-</tr>
-</tbody>
-</table>
-
-Skapa formuläret nedan och öppna i webbläsaren för att testa att lägga till användare. Övriga "router kan testas i webbläsaren.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;form action="http://localhost:5000/api/users" method="post"&gt;</p>
-<p>&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="text" name="<mark>name</mark>"&gt;&lt;br&gt;</p>
-<p>&lt;label&gt;mail&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="email" name="<mark>emai</mark>l"&gt;&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Spara"&gt;</p>
-<p>&lt;/form&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-#### Förklaring av koden i server.py
-
-|                                                   |
-|---------------------------------------------------|
-| from data import users \# Importerar users-listan |
-
-Importerar datan från filen ***data.py***. om filen data.py hade legat i underkatalogen "<span class="mark">store</span>" hade importen blivit from **<span class="mark">store.</span>**data import users i stället.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from flask_cors import CORS</p>
-<p>CORS(app) # Tillåter CORS, d.v.s. anrop från andra domäner</p></td>
-</tr>
-</tbody>
-</table>
-
-Här importeras funktionen ***cors*** och registreras för alla anrop av servern. Cors-funktionen tillåter anrop från andra domäner. Exempelvis kommer inte ett anrop från localhost (port 80) tillåtas då olika portar inte anses tillhöra samma domän.
-
-**Exempel på samma domän:**
-
-- data.egyweb.se och egyweb.se (och samma port)
-
-**Exempel på olika domän**
-
-- egyweb.se egyweb.se:5000
-
-- egyweb.se github.com
-
-- localhost egyweb.se
-
-- localhost localhost:5000
-
-|                                                     |
-|-----------------------------------------------------|
-| from flask import Flask, request, jsonify, redirect |
-
-Den här raden importerar fyra viktiga saker från Flask-paketet:
-
-- **Flask** – Skapar själva webbappen (app = Flask(\_\_name\_\_))
-
-- **request** – Hämtar data från inkommande förfrågan. Används då data ta emot från exempelvis ett formulär.
-
-- **jsonify** – Gör om Python-dict till JSON
-
-- **redirect** – Skickar om användaren till en annan URL (t.ex. efter POST)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>app = Flask(__name__)</p>
-<p>. . .</p>
-<p>if __name__ == '__main__':</p>
-<p>app.run(host='0.0.0.0', port=5000, debug=True)</p></td>
-</tr>
-</tbody>
-</table>
-
-Skapar och startar applikationen, en webbserver, som lyssnar på port 5000.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/api/users', methods=['GET'])</p>
-<p>def get_all_users():</p>
-<p>return jsonify(users)</p></td>
-</tr>
-</tbody>
-</table>
-
-Funktionen ovan körs om vi i webbläsarens adressfält skriver [***http://localhost:5000/api/users***](http://localhost:3000/api/users)
-
-Sista raden
-
-|                       |
-|-----------------------|
-| return jsonify(users) |
-
-skicka tillbaka data (response) till klienten i json-formatet.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/api/users/&lt;uid&gt;', methods=['GET'])</p>
-<p>def get_user_by_uid(uid):</p>
-<p>user = users[int(uid) - 1]</p>
-<p>return jsonify(user)</p></td>
-</tr>
-</tbody>
-</table>
-
-Den här funktionen tar även emot en parameter (\<uid\>) i url:n. variabeln ***uid*** i funktionen innehåller värdet från angiven url. Se nedan.
-
-Kan anropas i webbläsaren med\
-[***http://localhost:5000/api/users/1***](http://localhost:3000/api/users)\
-(**1** kan bytas ut mot **2** eller **3** i exemplet, se arrayen i [***<u>data.py</u>***](http://data.py))
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/api/users', methods=['POST'])</p>
-<p>def add_user():</p>
-<p>new_user = {</p>
-<p>"uid": len(users) + 1,</p>
-<p>"name": request.form.get('<mark>name</mark>'),</p>
-<p>"mail": request.form.get('<mark>email</mark>')</p>
-<p>}</p>
-<p>users.append(new_user)</p>
-<p>return redirect('/api/users')</p></td>
-</tr>
-</tbody>
-</table>
-
-Funktionen körs om anropet sker med metoden post och url:n är ***http://localhost/api/users***. Detta kan vi inte testa direkt i webbläsarens adressfält; skickar endast med metoden get.
-
-Datan från post-anropet filtreras ut med
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>request.form.get('<mark>name</mark>')</p>
-<p>request.form.get('<mark>email</mark>')</p></td>
-</tr>
-</tbody>
-</table>
-
-Syftet med funktionen är att lägga till en person i array:en ***users*** och omdirigera till "/api/users" som sker med metoden get. Detta för att visa alla användare.
-
-Skapa formuläret nedan och öppna i webbläsaren för att testa.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;form action="http://localhost:5000/api/users" method="post"&gt;</p>
-<p>&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="text" name="<mark>name</mark>"&gt;&lt;br&gt;</p>
-<p>&lt;label&gt;mail&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="email" name="<mark>emai</mark>l"&gt;&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Spara"&gt;</p>
-<p>&lt;/form&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-# Rest API med CRUD
-
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-flask/api-med-flask-1.png) | [<u>Rest API med CRUD</u>](https://youtu.be/i2YJcW23Wb4?si=NBswoZsn6OzOH9J-) |
-
-**API:et kommer hantera data på samma sätt som i tidigare exempel, med datan lagrad i en separat fil (data.py). Senare kommer vi att lagra datan i en databas.**
-
-CRUD står för **C**reate, **R**ead, **U**pdate och **D**elete och är de grundläggande funktionerna när man hanterar databaser. Ett API bör på samma sätt kunna hantera dessa funktioner. Faktum är att vi i avsnittet ovan testade både Create och Read.
-
-Nedan en tabell som beskriver anop enligt CRUD från en klient.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 10%" />
-<col style="width: 67%" />
-<col style="width: 18%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>Namn</strong></p></td>
-<td style="text-align: left;"><p><strong>Funktion</strong></p></td>
-<td style="text-align: left;"><p><strong>Metod</strong></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>Create</p></td>
-<td style="text-align: left;"><p>Skapar nytt. Ex. lägger till en ny användare</p>
-<p>Ofta via ett html-formulär.</p>
-<p>Används även vid inloggning.</p></td>
-<td style="text-align: left;"><p>POST</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>Read</p></td>
-<td style="text-align: left;"><p>Hämtar data. Ex. Hämtar alla eller en användare</p></td>
-<td style="text-align: left;"><p>GET</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>Update</p></td>
-<td style="text-align: left;"><p>Uppdaterar eller ersätter. Ex. byter en användares e-post.</p></td>
-<td style="text-align: left;"><p>PATCH/PUT</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>Delete</p></td>
-<td style="text-align: left;"><p>Tar bort. Ex. Tar bort en användare.</p></td>
-<td style="text-align: left;"><p>DELETE</p></td>
-</tr>
-</tbody>
-</table>
-
-Man behöver inte slaviskt använda de korrekta metoderna. Länkar skickar alltid med metoden GET och html-formulär med metoderna POST eller GET. Med JavaScript kan man däremot skicka med samtliga metoder.
-
-## Create (post)
-
-Detta gjordes i avsnittet "Enkelt REST API". Vi kommer nu istället skicka begäran m.h.a. JavaScript och funktionen fetch. Vi kommer att ändra lite i router-funktionen för ***post*** och routen ***/api/users***. Enda skillnaden är att vi skickar tillbaka ett json-objekt som bekräftar att åtgärden lyckades. ***users*** är den importerade json-arrayen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/api/users', methods=['POST'])</p>
-<p>def add_user():</p>
-<p>new_user = {</p>
-<p>"uid": len(users) + 1,</p>
-<p>"name": request.form.get('<mark>name</mark>'),</p>
-<p>"mail": request.form.get('<mark>email</mark>')</p>
-<p>}</p>
-<p>users.append(new_user)</p>
-<p>return jsonify({"success": True"})</p></td>
-</tr>
-</tbody>
-</table>
-
-Nu skapar vi front-end-kod för att testa förändringarna i API:et .
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Create&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Create&lt;/h1&gt;</p>
-<p>&lt;form id="userForm"&gt;</p>
-<p>&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="text" name="name"&gt;&lt;br&gt;</p>
-<p>&lt;label&gt;mail&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="email" name="email"&gt;&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Skapa Ny Användare"&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;output id="data"&gt;&lt;/output&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const userForm = document.getElementById('userForm')</p>
-<p>userForm.addEventListener('submit', createUser)</p>
-<p>async function createUser(e) {</p>
-<p>e.preventDefault() // Stoppar formuläret från att ladda om sidan.</p>
-<p>const formData = new FormData(userForm)</p>
-<p>const data = new URLSearchParams(formData)</p>
-<p>const response = await fetch('http://localhost:5000/api/users', {</p>
-<p>method: "POST",</p>
-<p>body: data</p>
-<p>})</p>
-<p>const result = await response.json()</p>
-<p>console.log("result: " + result.<mark>success</mark>)</p>
-<p>if(result.<mark>success</mark>)</p>
-<p>getUsers()</p>
-<p>}</p>
-<p>async function getUsers() {</p>
-<p>const response = await fetch('http://localhost:5000/api/users')</p>
-<p>const users = await response.json()</p>
-<p>document.getElementById('data').innerText = JSON.stringify(users)</p>
-<p>}</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-Det som behövs för att ta hand om datan från formuläret
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const formData = new FormData(userForm)</p>
-<p>const data = new URLSearchParams(formData);</p></td>
-</tr>
-</tbody>
-</table>
-
-För att skicka begäran med fetch behövs nedanstående kod då metoden get är "default".
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const response = await fetch('http://localhost:5000/api/users', {</p>
-<p>method: "post",</p>
-<p>body: data</p>
-<p>})</p></td>
-</tr>
-</tbody>
-</table>
-
-Sist i funktionen ***createUser*** sker ett anrop av funktionen ***getUsers***, som begär alla användare, med metoden get (Read), från API:et och renderar ut dessa i div-taggen.
-
-## Read (get)
-
-Detta redovisades under avsnittet "Enkelt REST API" och innehåller inget nytt. router-funktionerna i repris. ***users*** är den importerade json-arrayen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route('/api/users', methods=['GET'])</p>
-<p>def get_all_users():</p>
-<p>return jsonify(users)</p>
-<p>@app.route('/api/users/&lt;uid&gt;', methods=['GET'])</p>
-<p>def get_user_by_uid(uid):</p>
-<p>user = users[int(uid) - 1]</p>
-<p>return jsonify(user)</p></td>
-</tr>
-</tbody>
-</table>
-
-Neda front-end-kod som testar router-funktionerna för get-metoden.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Read&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Read&lt;/h1&gt;</p>
-<p>&lt;select id="userList"&gt;</p>
-<p>&lt;/select&gt;</p>
-<p>&lt;output id="data"&gt;&lt;/output&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const select = document.getElementById('userList')</p>
-<p>select.addEventListener("change", getUser)</p>
-<p>async function getUser(e) {</p>
-<p>const selection = document.getElementById('userList')</p>
-<p>const uid = e.target.value;</p>
-<p>const response = await fetch('http://localhost:5000/api/users/' + uid)</p>
-<p>const user = await response.json()</p>
-<p>document.getElementById('data').innerText = JSON.stringify(user)</p>
-<p>}</p>
-<p>async function getUsers() {</p>
-<p>const selection = document.getElementById('userList')</p>
-<p>const response = await fetch('http://localhost:5000/api/users')</p>
-<p>const users = await response.json()</p>
-<p>users.forEach(user =&gt; {</p>
-<p>const option = document.createElement('option')</p>
-<p>option.value = user.uid</p>
-<p>option.innerText = user.name</p>
-<p>selection.appendChild(option)</p>
-<p>});</p>
-<p>}</p>
-<p>getUsers();</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-## Update (PUT)
-
-Tekniken är likt ***create***, POST. Skillnaden är metoden och att nu skall något ändras, inte skapa något nytt.
-
-API:et tar emot ***uid***, den användare som skall ändras, samt ***name*** och ***email***. Om ***name*** eller ***email*** är tomt så ändras inte det värdet. Ingar inte med kontroller eller test av fel för att få rätt fokus.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route("/api/users", methods=["PUT"])</p>
-<p>def update_user():</p>
-<p>uid = int(request.form.get("uid"))</p>
-<p>user = users[uid-1]</p>
-<p>email = request.form.get("email").strip()</p>
-<p>name = request.form.get("name").strip()</p>
-<p>if name:</p>
-<p>user["name"] = name;</p>
-<p>if email:</p>
-<p>user["mail"] = email</p>
-<p>return jsonify({"success": True})</p></td>
-</tr>
-</tbody>
-</table>
-
-För att testa med formulär och JavaScript kan vi använda samma kod som i ***Create*** med lite förändringar.
-
-I formuläret läggs ett inmatningsfält till för ***uid***, det är användaren som ändringen gäller.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;label&gt;AnvändarID&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="number" name="uid"&gt;&lt;br&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-I Javascript-koden ändras metoden till ***PUT*** och namnet på funktionen, av läsbarhetsskäl, till ***updateUser***.
-
-Visar endast delar av koden, ändringarna, då resterande av koden är identisk med den i avsnittet Create.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;form id="userForm"&gt;</p>
-<p>&lt;label&gt;AnvändarID&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="number" name="uid"&gt;&lt;br&gt;</p>
-<p>&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="text" name="name"&gt;&lt;br&gt;</p>
-<p>&lt;label&gt;mail&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="email" name="email"&gt;&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Uppdatera"&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;output id="data"&gt;&lt;/output&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const userForm = document.getElementById('userForm')</p>
-<p>userForm.addEventListener('submit', <mark>updateUser</mark>)</p>
-<p>async function <mark>updateUser</mark>(e) {</p>
-<p>e.preventDefault() // Stoppar formuläret från att ladda om sidan.</p>
-<p>const formData = new FormData(userForm)</p>
-<p>const data = new URLSearchParams(formData);</p>
-<p>const response = await fetch('http://localhost:5000/api/users', {</p>
-<p>method: "<mark>PUT</mark>",</p>
-<p>body: data</p>
-<p>})</p>
-<p>const result = await response.json()</p>
-<p>console.log("result: " + result.success)</p>
-<p>if(result.success)</p>
-<p>getUsers()</p>
-<p>}<br />
-// Klistra in kod från Create, getUsers()</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-## Delete (DELETE)
-
-Nu kommer bristen i vår enkla datalagring att visa sig. Kopplingen mellan en användares ***uid*** och ***positionen*** i array:en ***users*** kommer att fallera då vi plockar bort en användare. Vi fortsätter då det räcker , för att förstå principen, att visa hur man plockar bort en användare. I nästa avsnitt börjar vi med databaser och då försvinner detta problem
-
-För att plocka bort en användare räcker det med att skicka en användares ***uid*** till API:et.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@app.route("/api/users", methods=["DELETE"])</p>
-<p>def delete_user():</p>
-<p>uid = int(request.form.get("uid"))</p>
-<p>del users[uid - 1]</p>
-<p>return jsonify({"success": True})</p></td>
-</tr>
-</tbody>
-</table>
-
-Visar åter endast det mest nödvändiga för i front-end-koden.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;form id="<mark>deleteForm</mark>"&gt;</p>
-<p>&lt;label&gt;AnvändarID&lt;/label&gt;&lt;br&gt;</p>
-<p>&lt;input type="number" name="uid"&gt;&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Radera"&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const <mark>deleteForm</mark> = document.getElementById('<mark>deleteForm</mark>')</p>
-<p><mark>deleteForm</mark>.addEventListener('submit', <mark>deleteUser</mark>)</p>
-<p>async function <mark>deleteUser</mark>(e) {</p>
-<p>e.preventDefault(deleteForm)</p>
-<p>const formData = new FormData(<mark>deleteForm</mark>)</p>
-<p>const data = new URLSearchParams(formData)</p>
-<p>const response = await fetch('http://localhost:5000/api/users', {</p>
-<p>method: "<mark>DELETE</mark>",</p>
-<p>body: data</p>
-<p>})</p>
-<p>const result = await response.json()</p>
-<p>console.log("result: " + result.success)</p>
-<p>if (result.success)</p>
-<p>getUsers()</p>
-<p>}</p>
-<p>async function getUsers() {</p>
-<p>const response = await fetch('http://localhost:5000/api/users')</p>
-<p>const users = await response.json()</p>
-<p>document.getElementById('data').innerText = JSON.stringify(users)</p>
-<p>}</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-## Koden i sin helhet
-
-[<u>https://docs.google.com/document/d/1DTZNjCVim1x9hOWyzcBz7l76m6fRrSIajRxOmP-HhNM/edit?usp=sharing</u>](https://docs.google.com/document/d/1DTZNjCVim1x9hOWyzcBz7l76m6fRrSIajRxOmP-HhNM/edit?usp=sharing)
-
-## Flask och Blueprint
-
-Blueprints låter dig dela upp din Flask-app i mindre moduler – som små “mini-appar” – så att koden blir mer strukturerad.
-
-Vi kommer låta våra router-funktioner husera i en fil, ***router.py***. Vår ***server.py*** kommer importera och läsa in filen med Blueprint.
-
-**router.py**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>from flask import Blueprint, jsonify</mark></p>
-<p><mark>from data import users # Importerar users-listan</mark></p>
-<p><mark>router = Blueprint('router', __name__)</mark></p>
-<p># ---- Routes ----</p>
-<p>@<mark>router</mark>.route("/", methods=["GET"])</p>
-<p>def home():</p>
-<p>return jsonify({"data": None})</p>
-<p>@<mark>router</mark>.route("/api/users", methods=["GET"])</p>
-<p>def get_all_users():</p>
-<p>return jsonify(users)</p>
-<p>@<mark>router</mark>.route("/api/users/&lt;uid&gt;", methods=["GET"])</p>
-<p>def get_user_by_uid(uid):</p>
-<p>user = users[int(uid) - 1]</p>
-<p>return jsonify(user)</p>
-<p>@<mark>router</mark>.route("/api/users", methods=["POST"])</p>
-<p>def add_user():</p>
-<p>new_user = {</p>
-<p>"uid": len(users) + 1,</p>
-<p>"name": request.form.get("name"),</p>
-<p>"mail": request.form.get("email"),</p>
-<p>}</p>
-<p>users.append(new_user)</p>
-<p># return redirect("/api/users")</p>
-<p>return jsonify({"success": True})</p>
-<p>@<mark>router</mark>.route("/api/users", methods=["PUT"])</p>
-<p>def update_user():</p>
-<p>uid = int(request.form.get("uid"))</p>
-<p>user = users[uid-1]</p>
-<p>email = request.form.get("email").strip()</p>
-<p>name = request.form.get("name").strip()</p>
-<p>if name:</p>
-<p>user["name"] = name;</p>
-<p>if email:</p>
-<p>user["mail"] = email</p>
-<p>return jsonify({"success": True})</p>
-<p>@<mark>router</mark>.route("/api/users", methods=["DELETE"])</p>
-<p>def delete_user():</p>
-<p>uid = int(request.form.get("uid"))</p>
-<p>del users[uid - 1]</p>
-<p>return jsonify({"success": True})</p></td>
-</tr>
-</tbody>
-</table>
-
-**server.py**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from flask import Flask</p>
-<p>from flask_cors import CORS</p>
-<p><mark>from router import router</mark></p>
-<p>app = Flask(__name__)</p>
-<p>CORS(app) # Tillåter CORS (samma som app.use(cors()))</p>
-<p><mark>app.register_blueprint(router)</mark></p>
-<p># ---- Starta servern ----</p>
-<p>if __name__ == "__main__":</p>
-<p>app.run(host="0.0.0.0", port=5000, debug=True)</p></td>
-</tr>
-</tbody>
-</table>
-
-# Rest API med databaser
-
-Exemplet består av två API:er med samma funktionalitet men med två olika databaser.
-
-Vi kommer använda MariaDB och MongoDB som databashanterare med exempeldatabasen WorldDB som kan hämtas från [<u>https://data.egyweb.se/db</u>](https://data.egyweb.se/db). Importen av dessa visas senare,![](../.img/06-api-med-flask/api-med-flask-2.png)
-
-Det behövs även en färdig Docker-miljö som laddas ner på [<u>https://github.com/ByHe/docker-nginx-node-mysql-mongo</u>](https://github.com/ByHe/docker-nginx-node-mysql-mongo) ![](../.img/06-api-med-flask/api-med-flask-3.png)
-
-Hämta och installera programmet ***MongoDB Compass*** på din dator; kommer användas till att administrera MongoDB.
-
-## Docker-miljön
-
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-flask/api-med-flask-1.png) | [<u>Docker-miljö till Rest API med MongoDB och MariaDB</u>](https://youtu.be/30hCaU8qcKY) |
-
-![](../.img/06-api-med-flask/api-med-flask-4.png)
-
-***Flask*** skall installeras i ***/www/server/*** och använda porten ***5000***. Kan ändras i */config/nginx/nginx.conf*.
-
-Om du vill skapa en ***frontend*** skall den köras i ***/www/html/*** (default). Om du använder SvelteKit eller React skall dessa placeras i ***/www/client***. Glöm i så fall inte att ändra i nginx.conf.
-
-### Installation av paket
-
-Öppna filen *www/server/**requirements.txt*** och skriv in de paket som skall installeras i containern. Tänk på att containern inte använder samma metod för att installera paketen. Därav olika namn på paketen jämfört när du installerade på din dator med Manjaro.
+Skriv in koden i `server.py`. Den är grunden till ett enkelt REST API.
+
+```python
+from flask import Flask, jsonify, redirect, request
+from flask_cors import CORS
+
+from data import users  # Importerar listan users
+
+app = Flask(__name__)
+CORS(app)  # Tillåter anrop från andra domäner
+
+
+# ---- Routes ----
+@app.route("/api/users", methods=["GET"])
+def get_all_users():
+    return jsonify(users)
+
+
+@app.route("/api/users/<uid>", methods=["GET"])
+def get_user_by_uid(uid):
+    for user in users:
+        if str(user["uid"]) == uid:
+            return jsonify(user)
+    return jsonify({})
+
+
+@app.route("/api/users", methods=["POST"])
+def add_user():
+    new_user = {
+        "uid": len(users) + 1,
+        "name": request.form.get("name"),
+        "mail": request.form.get("email"),
+    }
+    users.append(new_user)
+    return redirect("/api/users")
+
+
+# ---- Starta servern ----
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+Skapa ett formulär i en HTML-fil och öppna den i webbläsaren för att testa att lägga till användare. Övriga routes testar du direkt i webbläsarens adressfält.
+
+```html
+<form action="http://localhost:5000/api/users" method="post">
+    <label for="name">Namn</label><br>
+    <input type="text" id="name" name="name"><br>
+    <label for="email">E-post</label><br>
+    <input type="email" id="email" name="email"><br>
+    <input type="submit" value="Spara">
+</form>
+```
+
+#### Förklaring av koden
+
+```python
+from data import users  # Importerar listan users
+```
+
+Raden importerar listan `users` från `data.py`. Om filen hade legat i katalogen `store` hade raden varit `from store.data import users`.
+
+```python
+from flask import Flask, jsonify, redirect, request
+```
+
+Raden importerar fyra saker från Flask:
+
+- `Flask` skapar applikationen.
+- `request` innehåller anropet, till exempel data från ett formulär.
+- `jsonify` gör om listor och ordböcker (_dict_) till ett svar i JSON-format.
+- `redirect` skickar webbläsaren vidare till en annan adress, till exempel efter ett `POST`-anrop.
+
+```python
+from flask_cors import CORS
+CORS(app)  # Tillåter anrop från andra domäner
+```
+
+Raderna tillåter anrop från andra domäner (_origins_) till alla routes. Två adresser hör bara till samma domän om protokoll, värdnamn och port är lika.[^cors] Följande par är olika domäner:
+
+- `http://egyweb.se` och `http://egyweb.se:5000`
+- `http://egyweb.se` och `https://github.com`
+- `http://localhost` och `http://egyweb.se`
+- `http://localhost` och `http://localhost:5000`
+
+```python
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+Servern lyssnar på port 5000. `host="0.0.0.0"` gör att servern tar emot anrop från andra datorer och från andra Docker-containrar, inte bara från den egna datorn.
+
+```python
+@app.route("/api/users", methods=["GET"])
+def get_all_users():
+    return jsonify(users)
+```
+
+Funktionen körs när du skriver `http://localhost:5000/api/users` i webbläsarens adressfält. `jsonify(users)` skickar listan till klienten i JSON-format.[^sort-keys]
+
+```python
+@app.route("/api/users/<uid>", methods=["GET"])
+def get_user_by_uid(uid):
+    for user in users:
+        if str(user["uid"]) == uid:
+            return jsonify(user)
+    return jsonify({})
+```
+
+Funktionen tar emot parametern `<uid>` i sökvägen. Testa med `http://localhost:5000/api/users/1` och byt `1` mot `2` eller `3`. Värdet från sökvägen hamnar i parametern `uid` som text. Därför görs användarens `uid` om till text med `str()` innan de jämförs. Om ingen användare finns svarar servern med ett tomt objekt.
+
+```python
+@app.route("/api/users", methods=["POST"])
+def add_user():
+    new_user = {
+        "uid": len(users) + 1,
+        "name": request.form.get("name"),
+        "mail": request.form.get("email"),
+    }
+    users.append(new_user)
+    return redirect("/api/users")
+```
+
+Funktionen körs vid `POST` till `http://localhost:5000/api/users`. Du kan inte testa den i adressfältet, eftersom webbläsaren då skickar `GET`. `request.form.get("name")` och `request.form.get("email")` innehåller värdena från formulärfälten med namnen `name` och `email`. Funktionen lägger till användaren i listan och skickar webbläsaren vidare till `/api/users`, som visar alla användare.
+
+Användarna ligger bara i serverns minne. När servern startar om försvinner de nya användarna. Det är ett skäl till att riktiga API:er lagrar data i en databas.
+
+## REST API med CRUD
+
+CRUD står för _Create_, _Read_, _Update_ och _Delete_, de grundläggande operationerna på data i en databas. Ett REST API bör hantera alla fyra. Exemplet ovan hanterade redan Create och Read. API:et lagrar fortfarande datan i `data.py`, och senare i genomgången byter du till en databas.
+
+| Operation | Gör | Metod |
+| --- | --- | --- |
+| Create | Skapar något nytt, till exempel en användare. Ofta från ett formulär. | `POST` |
+| Read | Hämtar data, till exempel alla användare eller en användare. | `GET` |
+| Update | Ändrar eller ersätter, till exempel en användares e-post. | `PATCH` eller `PUT` |
+| Delete | Tar bort, till exempel en användare. | `DELETE` |
+
+Länkar skickar alltid `GET`, och HTML-formulär skickar `GET` eller `POST`. Med JavaScript och `fetch()` kan du skicka alla metoder, så sidorna nedan testar API:et med `fetch()`.
+
+Hela exemplet finns i [kod/crud](kod/crud/), med en [README](kod/crud/README.md) som visar hur du kör det. API:et kontrollerar indata och svarar med HTTP-statuskoder som `201 Created`, `400 Bad Request` och `404 Not Found`.[^status] En routefunktion kan returnera en statuskod efter svaret, till exempel `return jsonify({"success": False}), 404`.
+
+```python
+def find_user(uid):
+    """Returnerar användaren med ett visst uid, eller None."""
+    for user in users:
+        if str(user["uid"]) == str(uid):
+            return user
+    return None
+```
+
+`find_user()` letar upp användaren med ett visst `uid`. Den returnerar `None` om användaren inte finns. Funktionerna nedan använder den.
+
+### Create (POST)
+
+```python
+# Create
+@app.route("/api/users", methods=["POST"])
+def add_user():
+    name = request.form.get("name", "").strip()
+    mail = request.form.get("email", "").strip()
+
+    if not name or not mail:
+        return jsonify({"success": False}), 400
+
+    # Nästa lediga uid är det största uid:t plus 1
+    uid = max((user["uid"] for user in users), default=0) + 1
+    users.append({"uid": uid, "name": name, "mail": mail})
+
+    return jsonify({"success": True, "uid": uid}), 201
+```
+
+Funktionen svarar nu med ett JSON-objekt i stället för att skicka webbläsaren vidare. `success` talar om att användaren skapades, och `uid` är den nya användarens id. Det nya `uid`:t blir det största befintliga `uid`:t plus 1, så att två användare aldrig får samma id.[^uid] `request.form.get("name", "")` ger en tom sträng om fältet saknas, så att `strip()` inte kraschar.
+
+Sidan [create.html](kod/crud/html/create.html) skickar formulärets data med `fetch()`:
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create</title>
+</head>
+<body>
+    <h1>Create</h1>
+    <form id="userForm">
+        <label for="name">Namn</label><br>
+        <input type="text" id="name" name="name" required><br>
+        <label for="email">E-post</label><br>
+        <input type="email" id="email" name="email" required><br>
+        <input type="submit" value="Skapa ny användare">
+    </form>
+    <output id="data"></output>
+
+    <script>
+        const userForm = document.getElementById('userForm')
+        userForm.addEventListener('submit', createUser)
+
+        async function createUser(e) {
+            e.preventDefault() // Stoppar formuläret från att ladda om sidan
+
+            const formData = new FormData(userForm)
+            const data = new URLSearchParams(formData)
+
+            const response = await fetch('http://localhost:5000/api/users', {
+                method: 'POST',
+                body: data
+            })
+
+            const result = await response.json()
+            console.log('result: ' + result.success)
+
+            if (result.success) {
+                getUsers()
+            }
+        }
+
+        async function getUsers() {
+            const response = await fetch('http://localhost:5000/api/users')
+            const users = await response.json()
+            document.getElementById('data').innerText = JSON.stringify(users)
+        }
+    </script>
+</body>
+</html>
+```
+
+```js
+const formData = new FormData(userForm)
+const data = new URLSearchParams(formData)
+```
+
+`FormData` samlar formulärets fält, och `URLSearchParams` gör om dem till samma format som ett vanligt formulär skickar. Därför kan Flask läsa dem med `request.form`. `fetch()` skickar `GET` om du inte anger något annat, så anropet anger `method: 'POST'`. Sist anropar `createUser()` funktionen `getUsers()`, som hämtar alla användare med `GET` och visar dem i elementet `output`.
+
+### Read (GET)
+
+```python
+# Read: alla användare
+@app.route("/api/users", methods=["GET"])
+def get_all_users():
+    return jsonify(users)
+
+
+# Read: en användare
+@app.route("/api/users/<uid>", methods=["GET"])
+def get_user_by_uid(uid):
+    user = find_user(uid)
+
+    if user is None:
+        return jsonify({"success": False}), 404
+
+    return jsonify(user)
+```
+
+Om användaren inte finns svarar API:et med statuskoden 404. Sidan [read.html](kod/crud/html/read.html) fyller en lista med alla användare och visar den användare du väljer:
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read</title>
+</head>
+<body>
+    <h1>Read</h1>
+    <select id="userList">
+        <option value="">Välj en användare</option>
+    </select>
+    <output id="data"></output>
+
+    <script>
+        const select = document.getElementById('userList')
+        select.addEventListener('change', getUser)
+
+        async function getUser(e) {
+            const uid = e.target.value
+
+            const response = await fetch('http://localhost:5000/api/users/' + uid)
+            const user = await response.json()
+            document.getElementById('data').innerText = JSON.stringify(user)
+        }
+
+        async function getUsers() {
+            const response = await fetch('http://localhost:5000/api/users')
+            const users = await response.json()
+
+            users.forEach(user => {
+                const option = document.createElement('option')
+                option.value = user.uid
+                option.innerText = user.name
+                select.appendChild(option)
+            })
+        }
+
+        getUsers()
+    </script>
+</body>
+</html>
+```
+
+### Update (PATCH)
+
+Update fungerar som Create, men ändrar en befintlig användare. API:et tar emot `uid` för användaren som ska ändras och nya värden för `name` och `email`. Tomma fält ändras inte.[^patch]
+
+```python
+# Update
+@app.route("/api/users", methods=["PATCH"])
+def update_user():
+    user = find_user(request.form.get("uid"))
+
+    if user is None:
+        return jsonify({"success": False}), 404
+
+    # Tomma fält ändras inte
+    name = request.form.get("name", "").strip()
+    mail = request.form.get("email", "").strip()
+    if name:
+        user["name"] = name
+    if mail:
+        user["mail"] = mail
+
+    return jsonify({"success": True})
+```
+
+Sidan [update.html](kod/crud/html/update.html) är en kopia av `create.html` med tre ändringar:
+
+- Formuläret har ett fält för `uid`.
+- Funktionen heter `updateUser()`.
+- `fetch()` skickar metoden `PATCH`.
+
+### Delete (DELETE)
+
+För att ta bort en användare räcker det att skicka användarens `uid`. `users.remove(user)` tar bort användaren ur listan.
+
+```python
+# Delete
+@app.route("/api/users", methods=["DELETE"])
+def delete_user():
+    user = find_user(request.form.get("uid"))
+
+    if user is None:
+        return jsonify({"success": False}), 404
+
+    users.remove(user)
+    return jsonify({"success": True})
+```
+
+Sidan [delete.html](kod/crud/html/delete.html) har bara ett fält för `uid` och skickar metoden `DELETE`.
+
+### Blueprints
+
+När API:et växer blir `server.py` lång. Med en _blueprint_ delar du upp routefunktionerna i flera filer, som små delar av applikationen. Flytta routefunktionerna till filen `router.py`, skapa en blueprint och byt `app` mot `router` i dekoratorerna.
+
+**router.py** (början)
+
+```python
+from flask import Blueprint, jsonify, request
+
+from data import users  # Importerar listan users
+
+router = Blueprint("router", __name__)
+```
+
+Resten av filen innehåller samma funktioner som `server.py`, men med `@router.route()` i stället för `@app.route()`. `server.py` importerar blueprinten och registrerar den med `app.register_blueprint()`. Filen heter `server_router.py` i [kod/crud](kod/crud/):
+
+```python
+from flask import Flask
+from flask_cors import CORS
+
+from router import router  # Importerar blueprinten från router.py
+
+app = Flask(__name__)
+CORS(app)  # Tillåter anrop från andra domäner
+app.register_blueprint(router)
+
+# ---- Starta servern ----
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+## REST API med databaser
+
+Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../05-databashantering/databashantering.md).
+
+Du behöver:
+
+- Docker-miljön [docker-nginx-python-mysql-mongodb](https://github.com/ByHe/docker-nginx-python-mysql-mongodb), som innehåller nginx, Python, MariaDB, phpMyAdmin och MongoDB.[^miljo]
+- [MongoDB Compass](https://www.mongodb.com/products/tools/compass), som du administrerar MongoDB med.
+
+### Docker-miljön
+
+Flask-servern ligger i `www/server` och lyssnar på port 8000. Porten anges i `config/nginx/nginx.conf`. En front-end i vanlig HTML lägger du i `www/html`. En front-end i SvelteKit eller React lägger du i `www/client` och ändrar i `nginx.conf`.
+
+```text
+config/          inställningar för nginx och MariaDB
+docker/python/   Dockerfile för Python-containern
+mongodb/         MongoDB:s datafiler
+www/
+├── client/      front-end i SvelteKit eller React
+├── html/        webbroten för nginx
+└── server/      Flask-servern
+docker-compose.yml
+```
+
+### Installera paket i containern
+
+Flask-servern körs i en container, som har en egen Python-installation. Paketen som containern ska installera står i `www/server/requirements.txt`. Där heter paketen som på [PyPI](https://pypi.org/), inte som i pacman.
 
 **requirements.txt**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Flask</p>
-<p>Flask-CORS</p>
-<p>python-dotenv</p>
-<p>bcrypt</p>
-<p>PyJWT</p>
-<p>mysql-connector</p>
-<p>pymongo</p></td>
-</tr>
-</tbody>
-</table>
+```text
+Flask
+Flask-Cors
+python-dotenv
+bcrypt
+PyJWT
+mysql-connector-python
+pymongo
+```
 
-## Databaserna
+Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` bygger du om den med `docker compose up -d --build`.[^mysql-connector]
 
-### Importera databasen World till MariaDB\
+### Importera world till MariaDB
 
-1.  Hämta databasen från [<u>https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz</u>](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp.
+1. Hämta [mariadb-world-db.tar.gz](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp filen.
+2. Starta Docker-miljön i VS Codes terminal:
 
-2.  Starta docker i VS Codes terminal.
+   ```bash
+   docker compose up -d
+   ```
 
-|                      |
-|----------------------|
-| docker compose up -d |
+3. Öppna `http://localhost:8080` och logga in i phpMyAdmin med användaren `root` och lösenordet `12345`.
+4. Skapa databasen `world` och importera `world.sql` från den uppackade katalogen.
+5. Skapa användaren `world` med lösenordet `12345` och rättigheten `SELECT` till databasen `world`.
 
-3.  Öppna webbläsaren och skriv in
+### Importera world till MongoDB
 
-|                |
-|:---------------|
-| localhost:8080 |
+1. Hämta samlingarna `world.city.json`, `world.country.json` och `world.countrylanguage.json` från [data.egyweb.se/db/mongodb](https://data.egyweb.se/db/mongodb/).
+2. Starta Docker-miljön om den inte redan är igång.
+3. Starta MongoDB Compass och välj **Add new connection**.
+4. Ange `mongodb://localhost:27017` och ett namn på anslutningen.
+5. Öppna **Advanced Connection Options**, fliken **Authentication**, och välj **Username/Password**. Ange användaren `root` och lösenordet `12345`.
+6. Välj **Save & Connect**.
+7. Skapa databasen `world` med samlingarna `country`, `city` och `countrylanguage`.
+8. Importera JSON-filerna till respektive samling.
 
-4.  Logga in med ***root*** och ***12345***.
+### Frågor i MongoDB
 
-5.  Skapa en ny databas med namnet ***world***.
+I [moment 5](../05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet, som använder JavaScript. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
 
-6.  Importera från den uppackade katalogen (pkt. 1) ***world.sql***.
+```js
+// SELECT * FROM city
+db.city.find({})
 
-7.  Skapa en ny användare med namnet ***world*** (pw: ***12345***) med select-rättigheter till databasen med samma namn, ***world***.
+// SELECT * FROM city LIMIT 0, 5
+db.city.find({}).limit(5)
 
-### Importera databasen World till MongoDB
+// SELECT Name, Population FROM city
+db.city.find({}, { Name: 1, Population: 1, _id: 0 })
 
-1.  Hämta databasens samlingar i json-formatet från [<u>https://data.egyweb.se/db/mongodb/</u>](https://data.egyweb.se/db/mongodb/)
+// SELECT Name, Population FROM city ORDER BY Population
+db.city.find({}, { Name: 1, Population: 1, _id: 0 }).sort({ Population: 1 })
 
-2.  Starta docker i VS Codes terminal om det inte redan är gjort
+// SELECT Name, Population FROM city ORDER BY Population DESC
+db.city.find({}, { Name: 1, Population: 1, _id: 0 }).sort({ Population: -1 })
 
-|                      |
-|----------------------|
-| docker compose up -d |
+// SELECT Name, Population FROM city WHERE Name LIKE 'Stockholm'
+db.city.find({ Name: 'Stockholm' }, { Name: 1, Population: 1, _id: 0 })
 
-3.  Starta MongoDB Compass och välj "New Connection".
+// SELECT Name, Population FROM city WHERE Name LIKE 'St%'
+db.city.find({ Name: { $regex: '^St' } }, { Name: 1, Population: 1, _id: 0 })
 
-4.  Fyll i lämpligt namn på anslutningen.
+// SELECT Name FROM city WHERE Name LIKE '%city'
+db.city.find({ Name: { $regex: 'city$', $options: 'i' } }, { Name: 1, _id: 0 })
 
-5.  Expandera "Advanced Connection Options" och markera "Username/Password". Ange\
-    Username: ***root***\
-    Password: ***12345***.
+// SELECT Name, Population FROM city WHERE Population > 5000000
+db.city.find({ Population: { $gt: 5000000 } }, { Name: 1, Population: 1, _id: 0 })
 
-6.  Tryck "Save & Connect"
+// SELECT Name, Population FROM city WHERE Population > 3000000 AND Population < 4000000
+db.city.find({ Population: { $gt: 3000000, $lt: 4000000 } }, { Name: 1, Population: 1, _id: 0 })
 
-7.  Skapa en ny databas med namnet ***world***.
+// SELECT COUNT(*) AS Antal FROM city WHERE Population > 3000000 AND Population < 4000000
+db.city.countDocuments({ Population: { $gt: 3000000, $lt: 4000000 } })
 
-8.  Skapa samlingarna country, city (och ev. countrylanguage).
+// SELECT SUM(Population) AS Summa FROM city WHERE CountryCode = 'SWE'
+db.city.aggregate([
+   { $match: { CountryCode: 'SWE' } },
+   { $group: { _id: null, Summa: { $sum: '$Population' } } }
+])
 
-9.  Importera de nedladdade json-filerna (pkt. 1) till respektive samling.
+// INSERT INTO city (Name, CountryCode, District, Population) VALUES ('Ängelholm', 'SWE', 'Skåne län', 22532)
+db.city.insertOne({ Name: 'Ängelholm', CountryCode: 'SWE', District: 'Skåne län', Population: 22532 })
 
-## MongoDB, Queries med Compass
+// UPDATE city SET Population = 23000 WHERE Name = 'Ängelholm'
+db.city.updateOne({ Name: 'Ängelholm' }, { $set: { Population: 23000 } })
 
-I momentet om databaser (Moment 5) fanns en grön ruta med ett antal sql-frågor till databasen "world". Nedan finns dessa sql-frågor anpassade till MongoDB.
+// DELETE FROM city WHERE Name = 'Ängelholm'
+db.city.deleteOne({ Name: 'Ängelholm' })
+```
 
-Öppna Compass och välj databasen "world" som ligger till vänster. Välj knappen "\>\_ Open MongoDB Shell", uppe till vänster. I terminalen kan man skriva frågorna nedan.
+MongoDB skiljer på stora och små bokstäver, men det gör inte `LIKE` i MariaDB med en skiftlägesokänslig kollationering, som i `world`. `'^St'` hittar därför inte städer som börjar på ”st”. `$options: 'i'` gör jämförelsen skiftlägesokänslig.[^regex]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>SELECT * FROM city</p>
-<p>db.city.find({})</p>
-<p>SELECT * FROM city LIMIT 0,5</p>
-<p>db.city.find({}).limit(5)</p>
-<p>SELECT Name, Population FROM city</p>
-<p>db.city.find({}, { Name: 1, Population: 1, _id: 0 })</p>
-<p>SELECT Name, Population FROM city ORDER BY Population</p>
-<p>db.city.find({}, { Name: 1, Population: 1, _id: 0 }).sort({ Population: 1 })</p>
-<p>SELECT Name, Population FROM city ORDER BY Population DESC</p>
-<p>db.city.find({}, { Name: 1, Population: 1, _id: 0 }).sort({ Population: -1 })</p>
-<p>SELECT Name, Population FROM city WHERE Name LIKE 'Stockholm'</p>
-<p>db.city.find({ Name: 'Stockholm' }, { Name: 1, Population: 1, _id: 0 })</p>
-<p>SELECT Name, Population FROM city WHERE Name LIKE 'St%'</p>
-<p>db.city.find({ Name: { $regex: '^St' } }, { Name: 1, Population: 1, _id: 0 })</p>
-<p>SELECT Name FROM city WHERE Name LIKE '%city'</p>
-<p>db.city.find({ Name: { $regex: 'city$', $options: 'i' } }, { Name: 1, _id: 0 })</p>
-<p>SELECT Name, Population FROM city WHERE Population&gt;5000000</p>
-<p>db.city.find({ Population: { $gt: 5000000 } }, { Name: 1, Population: 1, _id: 0 })</p>
-<p>SELECT Name, Population FROM city WHERE Population&gt;3000000 AND Population&lt;4000000</p>
-<p>db.city.find({ Population: { $gt: 3000000, $lt: 4000000 } }, { Name: 1, Population: 1, _id: 0 })</p>
-<p>SELECT COUNT(*) FROM city WHERE Population&gt;3000000 AND Population&lt;4000000</p>
-<p>db.city.countDocuments({ Population: { $gt: 3000000, $lt: 4000000 } })</p>
-<p>SELECT COUNT(*) AS Antal FROM city WHERE Population&gt;3000000 AND Population&lt;4000000</p>
-<p>db.city.countDocuments({ Population: { $gt: 3000000, $lt: 4000000 } })</p>
-<p>SELECT SUM(Population) AS Summa FROM city WHERE CountryCode = 'SWE'</p>
-<p>db.city.aggregate([</p>
-<p>{ $match: { CountryCode: 'SWE' } },</p>
-<p>{ $group: { _id: null, Summa: { $sum: '$Population' } } }</p>
-<p>])</p>
-<p>INSERT INTO city (Name, CountryCode, District, Population) VALUES ('Ängelholm', 'SWE', 'Skåne län', '22 532')</p>
-<p>db.city.insertOne({ Name: 'Ängelholm', CountryCode: 'SWE', District: 'Skåne län', Population: 22532 })</p>
-<p>UPDATE city SET Population = '22532' WHERE Name = 'Ängelholm'</p>
-<p>db.city.updateOne({ Name: 'Ängelholm' }, { $set: { Population: 22532 } })</p>
-<p>DELETE FROM city WHERE Name='Ängelholm'</p>
-<p>db.city.deleteOne({ Name: 'Ängelholm' })</p></td>
-</tr>
-</tbody>
-</table>
+### API:et
 
-## Flask med databaser
+API:et har följande ändpunkter:
 
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-flask/api-med-flask-1.png) | [<u>RestAPI med MongoDB och MariaDB</u>](https://youtu.be/JNHZYFddnkw) |
+| Adress | Returnerar |
+| --- | --- |
+| `http://localhost/api/countries` | Alla länder i Europa |
+| `http://localhost/api/countries/<continent>` | Alla länder i en världsdel. Ersätt `<continent>` med till exempel `Asia` eller `Africa`. |
+| `http://localhost/api/country/<code>` | Ett land. Ersätt `<code>` med en landskod, till exempel `SWE`, `FIN` eller `USA`. |
+| `http://localhost/api/cities/<code>` | Städerna i ett land. Ersätt `<code>` med en landskod. |
 
-![](../.img/06-api-med-flask/api-med-flask-5.png)
+Alla adresser börjar med `http://localhost/api`, eftersom nginx skickar alla anrop till `/api` vidare till Flask-servern. nginx tar samtidigt bort `/api` från sökvägen, så Flask tar emot `http://localhost/api/countries` som `/countries`. Se `location /api` i `nginx.conf`.
 
-Arbetet sker nu i Docker-miljöns server-katalog. Filstrukturen kommer, när allt är klart, bli som bilden t.h. visar.
+När allt är klart har `www/server` följande filer:
 
-API:et skall ha följande "end-points".
+```text
+server/
+├── mariadb/
+│   ├── connect.py
+│   └── router.py
+├── mongodb/
+│   ├── connect.py
+│   └── router.py
+├── .env
+├── requirements.txt
+└── server.py
+```
 
-#### Hämta alla länder i Europa
+#### Paketet python-dotenv
 
-|                                |
-|:-------------------------------|
-| http://localhost/api/countries |
+Paketet `python-dotenv` läser in inställningar från filen `.env`. Där lagrar du känsliga uppgifter, som användarnamn och lösenord, utanför koden. Lägg `.env` i `.gitignore` så att filen inte hamnar i ett publikt repo. Skapa filen `.env` i `www/server`:
 
-#### Hämta alla länder i en vald världsdel.
+```ini
+DB_HOST="mariadb"
+DB_NAME="world"
+DB_USER="world"
+DB_PASSWORD="12345"
+MONGO_URL="mongodb://root:12345@mongodb"
+```
 
-Där ***:continent*** kan ersättas med Asia, Africa m.m.
+Filer som läser `.env` anropar `load_dotenv()`. Sedan hämtar `os.getenv()` värdena.[^dotenv]
 
-|                                           |
-|-------------------------------------------|
-| http://localhost/api/countries/:continent |
+#### Ansluta till MariaDB
 
-Hämta ett valt land
+Skapa katalogen `mariadb` i `www/server` och filen `connect.py`:
 
-Där ***:code*** kan ersättas med SWE, FIN, USA m.m..
+**mariadb/connect.py**
 
-|                                    |
-|------------------------------------|
-| http://localhost/api/country/:code |
+```python
+import os
 
-Hämta städer i ett valt land
+import mysql.connector
+from dotenv import load_dotenv
 
-Där ***:code*** kan ersättas med SWE, FIN, USA m.m..
+load_dotenv()  # Läser in .env
 
-|                                   |
-|-----------------------------------|
-| http://localhost/api/cities/:code |
 
-Att vi börjar alla anrop med ***http://localhost/api*** beror på att webbservern, nginx, kopplar alla anrop till katalogen ***api*** till vår ExpressJS server. Se gärna i filen ***nginx.conf***.
+def get_db():
+    """Öppnar en anslutning till MariaDB med uppgifterna i .env."""
+    return mysql.connector.connect(
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME"),
+    )
+```
 
-### Paketet dotenv
+#### Ansluta till MongoDB
 
-Vid installationen så installerades paketet ***python***-***dotenv***. Vi kommer använda dotenv-paketet för att kunna lagra känslig data i en fil med namnet ***.env***. Ofta användarnamn och lösenord. I filer som skall använda den "känsliga" datan behöver importera paketet ***dotenv*** och ***os***.
+Skapa katalogen `mongodb` i `www/server` och filen `connect.py`:
 
-Filen skall placeras i server-katalogens root med namnet **.env**. Jag kommer endast visa för anslutning till MariaDB, nästa avsnitt.
+**mongodb/connect.py**
 
-**.env**
+```python
+import os
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>HOST</mark>="mariadb"</p>
-<p><mark>DB</mark>="world"</p>
-<p><mark>USER</mark>="world"</p>
-<p><mark>PASSWORD</mark>="12345"</p></td>
-</tr>
-</tbody>
-</table>
+from dotenv import load_dotenv
+from pymongo import MongoClient
 
-### Anslutning till MariaDB
+load_dotenv()  # Läser in .env
 
-Skapa katalogen ***mariadb*** i katalogen ***server*** (www/server/***mariadb***) och filen ***connect.mjs***. Kopplingarna till filen ***.env*** är markerad med gul färg.
+client = MongoClient(os.getenv("MONGO_URL"))
+db = client["world"]
+country = db["country"]
+city = db["city"]
+```
 
-**connect.py**
+Filen skapar anslutningen en gång när servern startar och gör samlingarna `country` och `city` tillgängliga för andra filer.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>import mysql.connector</p>
-<p>from dotenv import load_dotenv</p>
-<p>import os</p>
-<p>load_dotenv()</p>
-<p>def getDB():</p>
-<p>return mysql.connector.connect(</p>
-<p>host=os.getenv("HOST"),</p>
-<p>user=os.getenv("USER"),</p>
-<p>password=os.getenv("PASSWORD"),</p>
-<p>database=os.getenv("DB")</p>
-<p>)</p></td>
-</tr>
-</tbody>
-</table>
+#### Router med MariaDB
 
-### Anslutning till MongoDB
+Skapa filen `router.py` i katalogen `mariadb`. Funktionen `query()` öppnar en anslutning, kör frågan och stänger anslutningen även om frågan misslyckas. `cursor(dictionary=True)` gör att varje post blir en ordbok med fältnamnen som nycklar. Frågorna använder platshållare (`%s`) för värden från sökvägen, som skyddar mot SQL-injektioner. Värdena skickas som en tupel, till exempel `(continent,)`. Kommatecknet behövs när tupeln bara har ett värde.
 
-Skapa katalogen ***mongodb*** i katalogen ***server*** (www/server/***mongodb***) och filen ***connect.py***.
+**mariadb/router.py**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from pymongo import MongoClient</p>
-<p>def getDB():</p>
-<p>client = MongoClient('mongodb://root:12345@mongodb')</p>
-<p>return client['world']</p></td>
-</tr>
-</tbody>
-</table>
+```python
+from flask import Blueprint, jsonify
 
-### Router med MariaDB
+from .connect import get_db
 
-Skapa filen ***router.py*** i katalogen ***mariadb***.
+router = Blueprint("mariadb", __name__)
 
-mariadb/**router.py**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from flask import Blueprint, jsonify</p>
-<p>from .connect import getDB</p>
-<p>router = Blueprint('router', __name__)</p>
-<p># Returnerar länder i Europa.</p>
-<p>@router.route('/countries', methods=['GET'])</p>
-<p>def get_countries_in_europe():</p>
-<p>db = getDB()</p>
-<p>cursor = db.cursor(dictionary=True)</p>
-<p>cursor.execute("SELECT * FROM country WHERE Continent='Europe' ORDER BY Name")</p>
-<p>rows = cursor.fetchall()</p>
-<p>cursor.close()</p>
-<p>db.close()</p>
-<p>return jsonify(rows)</p>
-<p># Returnerar länder i vald kontinent.</p>
-<p>@router.route('/countries/&lt;continent&gt;', methods=['GET'])</p>
-<p>def get_countries_by_continent(continent):</p>
-<p>db = getDB()</p>
-<p>cursor = db.cursor(dictionary=True)</p>
-<p>cursor.execute("SELECT * FROM country WHERE Continent=%s ORDER BY Name", (continent,))</p>
-<p>rows = cursor.fetchall()</p>
-<p>cursor.close()</p>
-<p>db.close()</p>
-<p>return jsonify(rows)</p>
-<p># Returnerar land med vald landskod.</p>
-<p>@router.route('/country/&lt;code&gt;', methods=['GET'])</p>
-<p>def get_country_by_code(code):</p>
-<p>db = getDB()</p>
-<p>cursor = db.cursor(dictionary=True)</p>
-<p>cursor.execute("SELECT * FROM country WHERE Code = %s", (code,))</p>
-<p>rows = cursor.fetchall()</p>
-<p>cursor.close()</p>
-<p>db.close()</p>
-<p>return jsonify(rows)</p>
-<p># Returnerar städer i land med vald landskod."</p>
-<p>@router.route('/cities/&lt;code&gt;', methods=['GET'])</p>
-<p>def get_cities_by_country_code(code):</p>
-<p>db = getDB()</p>
-<p>cursor = db.cursor(dictionary=True)</p>
-<p>cursor.execute("SELECT * FROM city WHERE CountryCode = %s", (code,))</p>
-<p>rows = cursor.fetchall()</p>
-<p>cursor.close()</p>
-<p>db.close()</p>
-<p>return jsonify(rows)</p>
-<p># Fångar upp övriga anrop.</p>
-<p>@router.route('/', defaults={'path': ''}, methods=['GET'])</p>
-<p>@router.route('/&lt;path&gt;', methods=['GET'])</p>
-<p>def catch_all(path):</p>
-<p>return jsonify({'success': False})</p></td>
-</tr>
-</tbody>
-</table>
+def query(sql, values=()):
+    """Kör en SQL-fråga, stänger anslutningen och returnerar posterna."""
+    db = get_db()
+    try:
+        cursor = db.cursor(dictionary=True)
+        cursor.execute(sql, values)
+        return cursor.fetchall()
+    finally:
+        db.close()
+
+
+# Anropas med domän/api/countries, till exempel localhost/api/countries
+# Returnerar länderna i Europa.
+@router.route("/countries", methods=["GET"])
+def get_countries_in_europe():
+    rows = query("SELECT * FROM country WHERE Continent = 'Europe' ORDER BY Name")
+    return jsonify(rows)
+
+
+# Anropas med domän/api/countries/<continent>, till exempel localhost/api/countries/Asia
+# Returnerar länderna i en världsdel.
+@router.route("/countries/<continent>", methods=["GET"])
+def get_countries_by_continent(continent):
+    rows = query("SELECT * FROM country WHERE Continent = %s ORDER BY Name", (continent,))
+    return jsonify(rows)
+
+
+# Anropas med domän/api/country/<code>, till exempel localhost/api/country/SWE
+# Returnerar landet med en viss landskod.
+@router.route("/country/<code>", methods=["GET"])
+def get_country_by_code(code):
+    rows = query("SELECT * FROM country WHERE Code = %s", (code,))
+
+    if not rows:
+        return jsonify({"success": False}), 404
+
+    return jsonify(rows[0])
+
+
+# Anropas med domän/api/cities/<code>, till exempel localhost/api/cities/SWE
+# Returnerar städerna i landet med en viss landskod.
+@router.route("/cities/<code>", methods=["GET"])
+def get_cities_by_country_code(code):
+    rows = query("SELECT * FROM city WHERE CountryCode = %s ORDER BY Name", (code,))
+    return jsonify(rows)
+
+
+# Övriga anrop till domän/api
+@router.route("/", defaults={"path": ""})
+@router.route("/<path:path>")
+def catch_all(path):
+    return jsonify({"success": False}), 404
+```
+
+`/country/<code>` returnerar ett objekt och inte en lista, eftersom en landskod bara hör till ett land. Den sista funktionen fångar alla andra sökvägar och svarar med 404. Fält av typen `DECIMAL`, till exempel `SurfaceArea`, blir text i JSON-svaret, som `"449964.00"`.[^continent]
+
+`from .connect import get_db` börjar med en punkt. Det betyder att `connect.py` ligger i samma katalog som `router.py`.
+
+#### Router med MongoDB
+
+Skapa filen `router.py` i katalogen `mongodb`:
+
+**mongodb/router.py**
+
+```python
+from flask import Blueprint, jsonify
+
+from .connect import city, country
+
+router = Blueprint("mongodb", __name__)
+
+# Fältet _id tas bort, eftersom jsonify inte kan göra om det till JSON
+NO_ID = {"_id": 0}
+
+
+@router.route("/countries", methods=["GET"])
+def get_countries_in_europe():
+    result = country.find({"Continent": "Europe"}, NO_ID).sort("Name")
+    return jsonify(list(result))
+
+
+@router.route("/countries/<continent>", methods=["GET"])
+def get_countries_by_continent(continent):
+    result = country.find({"Continent": continent}, NO_ID).sort("Name")
+    return jsonify(list(result))
+
+
+@router.route("/country/<code>", methods=["GET"])
+def get_country_by_code(code):
+    result = country.find_one({"Code": code.upper()}, NO_ID)
+
+    if result is None:
+        return jsonify({"success": False}), 404
+
+    return jsonify(result)
+
+
+@router.route("/cities/<code>", methods=["GET"])
+def get_cities_by_country_code(code):
+    result = city.find({"CountryCode": code.upper()}, NO_ID).sort("Name")
+    return jsonify(list(result))
+
+
+@router.route("/", defaults={"path": ""})
+@router.route("/<path:path>")
+def catch_all(path):
+    return jsonify({"success": False}), 404
+```
+
+`find()` returnerar en markör (_cursor_) som `list()` gör om till en lista. `find_one()` returnerar ett dokument eller `None`. Det andra argumentet, `{"_id": 0}`, tar bort fältet `_id`, eftersom `jsonify` inte kan göra om MongoDB:s id-typ till JSON.[^objectid] Landskoder görs om till versaler med `upper()`, så både `swe` och `SWE` fungerar. Världsdelen måste däremot skrivas exakt, till exempel `Asia` och inte `asia`. Med MariaDB fungerar båda.
+
+#### server.py
+
+Ersätt koden i `www/server/server.py`. Välj databas genom att kommentera bort en av importraderna.
 
 **server.py**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>from flask import Flask</mark></p>
-<p><mark>from flask_cors import CORS</mark></p>
-<p><mark>from mariadb.router import router</mark></p>
-<p><mark>app = Flask(__name__)</mark></p>
-<p><mark>CORS(app) # Tillåter anrop från annan domän</mark></p>
-<p><mark>app.register_blueprint(router)</mark></p>
-<p><mark>#app.register_blueprint(mongo_router)</mark></p>
-<p><mark>if __name__ == '__main__':</mark></p>
-<p><mark>app.run(host='0.0.0.0', port=8000)</mark></p></td>
-</tr>
-</tbody>
-</table>
-
-### Router med MongoDB
-
-Skapa filen ***mongo_router.py*** i katalogen ***mongodb***.
-
-mongodb/**router.mjs**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from flask import Blueprint, Response, jsonify</p>
-<p>from .connect import get_db</p>
-<p>from bson.json_util import dumps</p>
-<p>mongo_router = Blueprint('mongo_router', __name__)</p>
-<p># Returnerar länder i Europa.</p>
-<p>@mongo_router.route('/countries', methods=['GET'])</p>
-<p>def get_countries_in_europe():</p>
-<p>db = get_db()</p>
-<p>countries = db.country.find({"Continent": "Europe"})</p>
-<p>return Response(dumps(countries), mimetype='application/json')</p>
-<p># Returnerar länder i vald kontinent.</p>
-<p>@mongo_router.route('/countries/&lt;continent&gt;', methods=['GET'])</p>
-<p>def get_countries_by_continent(continent):</p>
-<p>db = get_db()</p>
-<p>countries = db.country.find({"Continent": continent}).sort("Name")</p>
-<p>return Response(dumps(countries), mimetype='application/json')</p>
-<p># Returnerar land med vald landskod.</p>
-<p>@mongo_router.route('/country/&lt;code&gt;', methods=['GET'])</p>
-<p>def get_country_by_code(code):</p>
-<p>db = get_db()</p>
-<p># MongoDB är skiftlägeskänsligt, så vi använder en regex för att vara säker.</p>
-<p>country = db.country.find({"Code": {"$regex": f"^{code}$", "$options": "i"}})</p>
-<p>return Response(dumps(country), mimetype='application/json')</p>
-<p># Returnerar städer i land med vald landskod."</p>
-<p>@mongo_router.route('/cities/&lt;code&gt;', methods=['GET'])</p>
-<p>def get_cities_by_country_code(code):</p>
-<p>db = get_db()</p>
-<p># MongoDB är skiftlägeskänsligt, så vi använder en regex för att vara säker.</p>
-<p>cities = db.city.find({"CountryCode": {"$regex": f"^{code}$", "$options": "i"}})</p>
-<p>return Response(dumps(cities), mimetype='application/json')</p>
-<p># Fångar upp övriga anrop.</p>
-<p>@mongo_router.route('/', defaults={'path': ''}, methods=['GET'])</p>
-<p>@mongo_router.route('/&lt;path:path&gt;', methods=['GET'])</p>
-<p>def catch_all(path):</p>
-<p># Använder Response för att säkerställa korrekt JSON-format</p>
-<p>return Response(dumps({'success': False}), mimetype='application/json', status=404)</p></td>
-</tr>
-</tbody>
-</table>
-
-### Servern server.mjs
-
-Änfra i filen ***server.py*** i roten på katalogen ***server***.
-
-**server.mjs**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>from flask import Flask</p>
-<p>from flask_cors import CORS</p>
-<p>#from mariadb.router import router as mariadb_router</p>
-<p>from mongodb.mongo_router import mongo_router</p>
-<p>app = Flask(__name__)</p>
-<p>CORS(app) # Tillåter anrop från annan domän</p>
-<p># Registrera båda blueprints</p>
-<p>#app.register_blueprint(mariadb_router)</p>
-<p>app.register_blueprint(mongo_router)</p>
-<p>if __name__ == '__main__':</p>
-<p>app.run(host='0.0.0.0', port=8000)</p></td>
-</tr>
-</tbody>
-</table>
-
-Starta servern med
-
-|                      |
-|:---------------------|
-| docker compose up -d |
-
-Test i webbläsaren genom att anropa API:ets olika end-points.
-
-# Autentisering med bcrypt, JWT och cookie
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 6%" />
-<col style="width: 90%" />
-</colgroup>
-<tbody>
-<tr>
-<td><img src="../.img/06-api-med-flask/api-med-flask-1.png" /></td>
-<td><a href="https://youtu.be/mvILLACZgJo"><u>Autentisering med bcrypt, JWT och cookie (Projektet)</u></a><br />
-<a href="https://youtu.be/dm8Om4vQkZc"><u>Autentisering med bcrypt, JWT och cookie (Kod + Teori)</u></a></td>
-</tr>
-</tbody>
-</table>
-
-I detta avsnitt kommer vi jobba mot databasen **egytalk** från Moment 5. Vi kommer skapa följande API och autentisering
-
-- lägga till nya användare
-
-- autentisera användare (logga in och skapa en jwt och cookie)
+```python
+from flask import Flask
+from flask_cors import CORS
 
-- verifiera användare från cookie och jwt
+from mongodb.router import router
+# from mariadb.router import router
 
-- hämta alla användare med data om man är "inloggad"
+app = Flask(__name__)
+CORS(app)  # Tillåter anrop från andra domäner
+app.register_blueprint(router)
 
-- Logga ut
+# ---- Starta servern ----
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000, debug=True)
+```
 
-Klona projektet från [<u>https://github.com/ByHe/docker-nodejs-auth-egytalk</u>](https://github.com/ByHe/docker-nodejs-auth-egytalk).
+Starta miljön med `docker compose up -d` och testa API:et i webbläsaren, till exempel med `http://localhost/api/country/SWE`.
 
-I filen "TUTORIAL.md" ges alla förklaringar hur autentiseringen fungerar.
+## Autentisering med bcrypt, JWT och cookie
 
-Vi kommer fokusera på filen r**outer.mjs** där vi skapar "end-points" till api:et. Detta då övrig teknik redan behandlats.
+I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../05-databashantering/databashantering.md). API:et ska kunna
 
-Då nginx i sin config-fil omdirigerar alla anrop som börjar med "localhost/api" till vår sever så kommer sökvägarna (url) i koden börja med allt efter localhost/api. Exempelvis "**localhost/api/users**" hanterar vi i router.mjs som "**/users**".
+- lägga till användare
+- logga in användare och skapa en JWT i en cookie
+- verifiera användare med cookien
+- hämta alla användare om du är inloggad
+- logga ut.
 
-## Lägg till användare i egytalk med krypterade lösenord
+Projektet [docker-flask-auth-egytalk](kod/docker-flask-auth-egytalk/) innehåller hela koden och en Docker-miljö. [README](kod/docker-flask-auth-egytalk/README.md) visar hur du startar det.[^auth]
 
-Det enda nya är hur vi skall kryptera eller rättare sagt hasha lösenordet för de användare vi skall lägga till i tabellen user. Vi kommer använda npm-paketet **bcrypt**.
+Genomgången fokuserar på filen `www/server/router.py`, som innehåller API:ets ändpunkter. Resten av tekniken har du redan gått igenom. nginx tar bort `/api` från sökvägen, så `http://localhost/api/users` heter `/users` i `router.py`.
 
-Vi kommer behöva installera och importera bcrypt till vårt projekt, vilket redan är gjort.
+### Lägga till användare med hashade lösenord
 
-För att kryptera lösenordet "12345" kan man kortfattat skriva.
+Det nya är att lösenordet hashas innan det sparas i tabellen `user`. Projektet använder paketet `bcrypt`. Så här hashar du lösenordet `12345`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>import bcrypt from 'bcrypt';</mark></p>
-<p><mark>const cost = 10 // lösenordet hashas 2^10 = 1024 ggr</mark></p>
-<p><mark>const password = '12345'</mark></p>
-<p><mark>const passwordHash = await bcrypt.hash(password, cost);</mark></p></td>
-</tr>
-</tbody>
-</table>
+```python
+import bcrypt
 
-I variabeln **passwordHash** kommer det krypteradet (hashade) lösenordet spara. Det kan se ut som nedan.
+cost = 12  # Lösenordet hashas 2^12 = 4 096 gånger
+password = "12345"
+salt = bcrypt.gensalt(cost)
+password_hash = bcrypt.hashpw(password.encode(), salt).decode()
+```
 
-|  |
-|----|
-| <span class="mark">\$2b\$10\$97CdS/wuu00PmhMQLDIjweTqhOHTIumfL2mnyRCKIOvv.8ldsNm5i</span> |
+`bcrypt` arbetar med byte och inte med text. Därför gör `encode()` om lösenordet till byte, och `decode()` gör om hashen till text innan den sparas i databasen. `password_hash` innehåller sedan en sträng som liknar den här:
 
-Variabeln **cost** anger hur många gånger lösenordet skall gå igenom hash-processen. Ju fler gånger desto säkrare. Nackdelen att det tar mycket processorkraft. Till alla lösenord läggs det även till en slumpad textsträng. Ett så kallat **salt**.
+```text
+$2b$12$xSCm9Ng4Y..aogs1qct4wOeTkRzc4eJ2qO2hkyREIhBTA5P1IIbES
+```
 
-Nedan en API-end-point för detta
+`$2b$` anger algoritmen och `12$` kostnaden. Sedan följer ett slumpat _salt_ och själva hashen. Saltet gör att två användare med samma lösenord får olika hashar. `cost` anger hur mycket arbete hashningen kräver. Ett högre värde gör det svårare att gissa lösenord, men kräver mer processorkraft.[^cost]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>/**</p>
-<p>* Middleware för att lägga till en användare i user-tabellen.</p>
-<p>* Endpoint: /api/users</p>
-<p>* Method: POST</p>
-<p>*/</p>
-<p>router.post('/users', async function (req, res) {</p>
-<p>const result = { success: false }</p>
-<p>const cost = 10</p>
-<p>const firstName = req.body.firstName</p>
-<p>const surName = req.body.surName</p>
-<p>const userName = req.body.userName</p>
-<p>const password = req.body.password</p>
-<p>try {</p>
-<p>const passwordHash = await bcrypt.hash(password, cost);</p>
-<p>const connection = await connectToDB();</p>
-<p>const sql = "INSERT INTO user(uid, firstname, surname,</p>
-<p>username, password) VALUES(UUID(),?,?,?,?)";</p>
-<p>await connection.execute(sql, [firstName, surName, userName,</p>
-<p>passwordHash]);</p>
-<p>connection.end();</p>
-<p>result.success = true;</p>
-<p>} catch (err) {</p>
-<p>console.error(err);</p>
-<p>}</p>
-<p>res.json(result);</p>
-<p>})</p></td>
-</tr>
-</tbody>
-</table>
-
-## Logga in på EGYTalk
-
-När man loggar in på systemet kommer följande ske
-
-![](../.img/06-api-med-flask/api-med-flask-6.png)
-
-1.  Användarnamn och lösenord skickas till "localhost/api/auth" med metoden post.
-
-2.  Servern verifierar användarnamn och lösenord (**bcrypt**).
-
-3.  Om inloggningen är korrekt skapas en **cookie** med i **JWT** som innehåller användarens **uid**. Servern returnerar även tillbaka användardata som finns i tabellen **user**.
-
-### Skapa en JWT för att verifiera användare
-
-<span class="mark">**J**son**W**eb**T**oken används för att autentisera användare utan att behöva lagra sessionsdata på servern. Vi kommer behöva npm-paketet **jsonwebtoken**.</span>
-
-En JWT består av tre delar separerade med punkter (.) - Header, Payload och Signature i Base64-kodat format.
-
-1.  **Header**: Innehåller information om vilken typ av token det är och vilken algoritm som används för att signera den (t.ex. HMAC, SHA256).
-
-2.  **Payload**: Innehåller själva anspråken, vilket är informationen du vill överföra (t.ex. användar-ID, användarnamn, roller).
-
-3.  **Signature**: Används för att verifiera att vår token inte har ändrats. Den skapas genom att kombinera header och payload, och sedan signera dem med en hemlig nyckel.
-
-<span class="mark">{ **Header** } = { "alg": "HS256", "typ": "JWT" }</span>
-
-<span class="mark">{ **Payload** } = { "uid": "4bc4d238-816d-11ef-adc1-0242ac143004" }</span>
-
-<span class="mark">**Signature** = SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</span>
-
-<span class="mark">Så här kommer vår JWT att se ut med de tre delarna.</span>
-
-<span class="mark">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI0YmM0ZDIzOC04MTZkLTExZWYtYWRjMS0wMjQyYWMxNDMwMDQiLCJpYXQiOjE3MjkwNTkyODMsImV4cCI6MTcyOTA3MzY4M30.nIfO1N8dBl3feKMGC8ahAY6DL-goPqIevZG-50_0_K8</span>
-
-Servern kan verifiera med sin hemliga nyckel att JWT är skapad på servern samt plocka ut den lagrade datan. I detta fall { "uid": "4bc4d238-816d-11ef-adc1-0242ac143004" }.
-
-Kortfattat hur nodejs och paketet jsonwebtoken kan skapa en JWT.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>import <strong>jwt</strong> from 'jsonwebtoken';</mark></p>
-<p><mark>const uid = "4bc4d238-816d-11ef-adc1-0242ac143004"</mark></p>
-<p><mark>const JWTToken = jwt.sign({ uid }, JWT_SECRET, { expiresIn: '4h' });</mark></p></td>
-</tr>
-</tbody>
-</table>
-
-När man i koden signerar anges ingen "header". Detta beror på att vi utnyttjar default-värdena, <span class="mark">{ "alg": "HS256", "typ": "JWT" }</span>. Sista delen i signeringen lägger vi till hur länge vår jwt skall vara giltig.
-
-Vår JWT skall, när man är inloggad, skickas fram och tillbaka mellan klienten (webläsaren) och server. Detta gör vi med hjälp av en så kallad cookie.
-
-### Skapa en cookie med vår JWT
-
-En cookie är en fil som innehåller data (i vår fall vår JWT) som skickas mellan server och klient. För att skapa en cookie behöver vi npm-paketet **cookie**.
-
-Kortfattat hur vi skapar en **cookie** med **namnet "jwt"** med vår JWT från exemplet ovan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>import { <strong>serialize</strong>, parse } from 'cookie';</mark></p>
-<p><mark>const cookie = serialize('jwt', JWTToken, {</mark></p>
-<p><mark>httpOnly: true,</mark></p>
-<p><mark>secure: true,</mark></p>
-<p><mark>sameSite: 'Strict',</mark></p>
-<p><mark>maxAge: 14400, // 4h</mark></p>
-<p><mark>path: '/'</mark></p>
-<p><mark>});</mark></p></td>
-</tr>
-</tbody>
-</table>
-
-Cookien kommer att existera i 4 timmar. Övriga inställningar för cookien bör vara oförändrade.
-
-Nedan en API-end-point för detta.\
-**process.env.JWT_SECRET** ligger i filen "**.env**"
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>/**</p>
-<p>* Middleware för att autentisera användarnamn och lösenord.</p>
-<p>* Om autentisering lyckas skapas en cookie med en JWT och</p>
-<p>* returnerar {success: true}.</p>
-<p>* Endpoint: /api/auth</p>
-<p>* Method: POST</p>
-<p>*/</p>
-<p>router.post('/auth', async function (req, res) {</p>
-<p>const userName = req.body.userName</p>
-<p>const password = req.body.password</p>
-<p>const response = await authenticateUser(userName, password);</p>
-<p>if (!response.success) {</p>
-<p>res.json(response)</p>
-<p>return;</p>
-<p>}</p>
-<p>const uid = response.userInfo.uid</p>
-<p>const JWTToken = jwt.sign({ uid }, process.env.JWT_SECRET, { expiresIn: '4h' });</p>
-<p>const cookie = serialize('jwt', JWTToken, {</p>
-<p>httpOnly: true,</p>
-<p>secure: process.env.NODE_ENV === 'production', // Använd secure flaggan endast i produktion</p>
-<p>sameSite: 'Strict', // 'Lax'</p>
-<p>maxAge: 14400, // 4 timmar</p>
-<p>path: '/'</p>
-<p>});</p>
-<p>res.setHeader('Set-Cookie', cookie)</p>
-<p>res.json(response)</p>
-<p>})</p></td>
-</tr>
-</tbody>
-</table>
-
-Funktionen **authenticateUser** som används ovan
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>/**</p>
-<p>* Funktion för att autentisera användarnamn och lösenord.</p>
-<p>* Returnerar all användardata (ej lösenord) om</p>
-<p>* autentisering lyckas.</p>
-<p>*</p>
-<p>* @param {string} userName</p>
-<p>* @param {string} password</p>
-<p>* @returns {Object} { success: false/true, userInfo: [] }</p>
-<p>*/</p>
-<p>async function authenticateUser(userName, password) {</p>
-<p>let result = { success: false, userInfo: [] }</p>
-<p>try {</p>
-<p>const connection = await connectToDB()</p>
-<p>const sql = "SELECT * FROM user WHERE username = ?"</p>
-<p>const [rows,] = await connection.execute(sql, [userName])</p>
-<p>connection.end()</p>
-<p>if (rows.length == 1) {</p>
-<p>result.userInfo = rows[0]</p>
-<p>if (await bcrypt.compare(password, result.userInfo.password)) {</p>
-<p>result.success = true;</p>
-<p>delete result.userInfo['password'];</p>
-<p>} else {</p>
-<p>result.userInfo = [];</p>
-<p>}</p>
-<p>}</p>
-<p>} catch (err) {</p>
-<p>console.error(err);</p>
-<p>}</p>
-<p>return result</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-### Autentisera mot en JWT-cookie
-
-Cookien kommer nu att "åka" fram och tillbaka mellan webbläsaren och servern. Varje gång ett anrop av en end-point som vi vill skydda skyddad måste vi kontrollera
-
-1.  Kontrollera att en cookie finns och att den den tillhörande jwt i så fall är skapad på servern med den hemliga nyckeln, JWT_SECRET.
-
-2.  Plocka ut uid från cookiens jwt.
-
-Förenklad kod för att verifiera en jwt-cookie och plocka ut uid. JWT_SECRET har inte tilldelats något värde, men bör lagras i en .env-fil.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>import <strong>jwt</strong> from 'jsonwebtoken';</mark></p>
-<p><mark>import { serialize, <strong>parse</strong> } from 'cookie'</mark></p>
-<p><mark>router.get('/auth', async function (req, res) {</mark></p>
-<p><mark>const cookies = <strong>parse</strong>(req.headers.cookie)</mark></p>
-<p><mark>const token = cookies.jwt</mark></p>
-<p><mark>let decodedJWT</mark></p>
-<p><mark>try {</mark></p>
-<p><mark>// Verifiera JWT</mark></p>
-<p><mark>decodedJWT = <strong>jwt</strong>.verify(token, JWT_SECRET);</mark></p>
-<p><mark>console.log("uid = " + decodedJWT.uid)</mark></p>
-<p><mark>} catch (err) {</mark></p>
-<p><mark>// Felaktig JWT</mark></p>
-<p><mark>console.error(err)</mark></p>
-<p><mark>}</mark></p>
-<p><mark>}</mark></p></td>
-</tr>
-</tbody>
-</table>
+Ändpunkten som lägger till en användare:
+
+```python
+@router.route("/users", methods=["POST"])
+def add_user():
+    """
+    Lägger till en användare i tabellen user.
+    Endpoint: /api/users
+    Method: POST
+    """
+    result = {"success": False}
+    cost = 12
+
+    first_name = request.form.get("firstName", "")
+    sur_name = request.form.get("surName", "")
+    user_name = request.form.get("userName", "")
+    password = request.form.get("password", "")
+
+    db = None
+    try:
+        salt = bcrypt.gensalt(cost)
+        password_hash = bcrypt.hashpw(password.encode(), salt).decode()
+
+        db = get_db()
+        cursor = db.cursor()
+        sql = "INSERT INTO user (uid, firstname, surname, username, password) VALUES (UUID(), %s, %s, %s, %s)"
+        cursor.execute(sql, (first_name, sur_name, user_name, password_hash))
+        db.commit()  # Sparar ändringen i databasen
+        result["success"] = True
+    except (ValueError, mysql.connector.Error) as err:
+        print(err)
+    finally:
+        if db is not None:
+            db.close()
+
+    return jsonify(result)
+```
+
+Användarens `uid` skapas av MariaDB med `UUID()`. `db.commit()` sparar ändringen. Utan den ångras `INSERT` när anslutningen stängs. `finally` stänger anslutningen även om något går fel. `bcrypt` kastar `ValueError` om lösenordet är längre än 72 byte, och `mysql.connector.Error` fångar till exempel ett användarnamn som redan finns.
+
+### Logga in
+
+![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../.img/06-api-med-flask/api-med-flask-jwt-cookie.png)
+
+När en användare loggar in händer följande:
+
+1. Webbläsaren skickar användarnamn och lösenord till `http://localhost/api/auth` med `POST`.
+2. Servern kontrollerar användarnamnet och lösenordet med bcrypt.
+3. Om inloggningen lyckas skapar servern en JWT med användarens `uid` och skickar den i en cookie. Servern svarar även med användarens uppgifter från tabellen `user`.
+
+#### JWT
+
+En JWT (_JSON Web Token_) autentiserar användare utan att servern behöver lagra sessionsdata. Projektet använder paketet `PyJWT`. En JWT består av tre delar som skiljs åt med punkter:
+
+1. **Header** anger typen av token och algoritmen som signerar den, till exempel `{ "alg": "HS256", "typ": "JWT" }`.
+2. **Payload** innehåller informationen som du vill överföra, till exempel `{ "uid": "4bc4d238-816d-11ef-adc1-0242ac143004" }`.
+3. **Signature** visar att ingen har ändrat innehållet. Servern skapar den av header och payload med en hemlig nyckel.
+
+Header och payload är Base64url-kodade. Så här ser en JWT ut:
+
+```text
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI0YmM0ZDIzOC04MTZkLTExZWYtYWRjMS0wMjQyYWMxNDMwMDQiLCJpYXQiOjE3MjkwNTkyODMsImV4cCI6MTcyOTA3MzY4M30.nIfO1N8dBl3feKMGC8ahAY6DL-goPqIevZG-50_0_K8
+```
+
+Payloaden innehåller även när JWT:n skapades (`iat`) och när den går ut (`exp`). Med den hemliga nyckeln kan servern kontrollera att den själv har skapat JWT:n och läsa ut `uid`. Kodningen är inte kryptering, så vem som helst kan läsa innehållet. Lägg aldrig lösenord eller andra hemligheter i en JWT.[^jwt]
+
+Så här skapar `PyJWT` en JWT som gäller i fyra timmar:
+
+```python
+import os
+from datetime import datetime, timedelta, timezone
+
+import jwt
+
+uid = "4bc4d238-816d-11ef-adc1-0242ac143004"
+now = datetime.now(timezone.utc)
+payload = {"uid": uid, "iat": now, "exp": now + timedelta(hours=4)}
+token = jwt.encode(payload, os.getenv("JWT_SECRET"), algorithm="HS256")
+```
+
+Koden anger ingen header, eftersom `PyJWT` skapar `{ "alg": "HS256", "typ": "JWT" }` utifrån `algorithm`. Den hemliga nyckeln `JWT_SECRET` ligger i `.env`.
+
+#### Cookie
+
+En cookie är en liten mängd data som servern ber webbläsaren att spara. Webbläsaren skickar sedan med cookien vid varje anrop till samma server. Så skickas JWT:n fram och tillbaka när användaren är inloggad. Flask skapar cookies med `response.set_cookie()`:
+
+```python
+# Inställningar för cookien med JWT
+COOKIE_OPTIONS = {
+    "httponly": True,  # JavaScript i webbläsaren kan inte läsa cookien
+    "secure": os.getenv("APP_ENV") == "production",  # Bara via HTTPS i produktion
+    "samesite": "Strict",  # Skickas bara från den egna webbplatsen
+    "path": "/",
+}
+```
+
+`httponly` hindrar JavaScript i webbläsaren från att läsa cookien, vilket skyddar JWT:n mot XSS-attacker. `secure` gör att cookien bara skickas över HTTPS. Under utvecklingen körs miljön utan HTTPS, så `secure` gäller bara när miljövariabeln `APP_ENV` är `production`. `samesite: "Strict"` skickar bara cookien vid anrop från den egna webbplatsen, vilket skyddar mot CSRF-attacker.[^cookie]
+
+Ändpunkten som loggar in användaren:
+
+```python
+@router.route("/auth", methods=["POST"])
+def login():
+    """
+    Autentiserar en användare med användarnamn och lösenord.
+    Om autentiseringen lyckas skapas en cookie med en JWT.
+    Endpoint: /api/auth
+    Method: POST
+    """
+    user_name = request.form.get("userName", "")
+    password = request.form.get("password", "")
+
+    result = authenticate_user(user_name, password)
+    response = jsonify(result)
+
+    if result["success"]:
+        now = datetime.now(timezone.utc)
+        payload = {
+            "uid": result["userInfo"]["uid"],
+            "iat": now,  # När JWT:n skapades
+            "exp": now + timedelta(seconds=MAX_AGE),  # När JWT:n går ut
+        }
+        token = jwt.encode(payload, JWT_SECRET, algorithm="HS256")
+        response.set_cookie("jwt", token, max_age=MAX_AGE, **COOKIE_OPTIONS)
+
+    return response
+```
+
+`jsonify()` skapar svaret, och `set_cookie()` lägger till cookien i det. `max_age` anges i sekunder. Cookien gäller i fyra timmar, lika länge som JWT:n. `**COOKIE_OPTIONS` skickar ordbokens nycklar och värden som namngivna argument. Funktionen `authenticate_user()` kontrollerar användarnamnet och lösenordet:
+
+```python
+def authenticate_user(user_name, password):
+    """
+    Autentiserar en användare med användarnamn och lösenord.
+    Returnerar användarens uppgifter (utan lösenord) om autentiseringen lyckas.
+    """
+    result = {"success": False, "userInfo": {}}
+
+    db = get_db()
+    try:
+        cursor = db.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM user WHERE username = %s", (user_name,))
+        user = cursor.fetchone()
+    finally:
+        db.close()
+
+    if user is None:
+        return result
+
+    try:
+        password_ok = bcrypt.checkpw(password.encode(), user["password"].encode())
+    except ValueError as err:  # Till exempel ett lösenord som är längre än 72 byte
+        print(err)
+        return result
+
+    if password_ok:
+        del user["password"]
+        result["success"] = True
+        result["userInfo"] = user
+
+    return result
+```
+
+`bcrypt.checkpw()` hashar lösenordet med saltet från den sparade hashen och jämför resultatet. Lösenordshashen tas bort innan användarens uppgifter skickas till klienten.
+
+### Verifiera en JWT-cookie
+
+Webbläsaren skickar nu cookien vid varje anrop. För varje ändpunkt som ska vara skyddad måste servern
+
+1. kontrollera att cookien finns och att JWT:n är signerad med den hemliga nyckeln `JWT_SECRET`
+2. läsa ut `uid` från JWT:n.
+
+Flask lägger webbläsarens cookies i `request.cookies`. Funktionen `get_user_from_cookie()` verifierar JWT:n och hämtar användaren:
+
+```python
+def get_user_from_cookie(token):
+    """
+    Hämtar användaren som JWT:n i cookien tillhör.
+    Returnerar användarens uppgifter (utan lösenord) om JWT:n är giltig.
+    """
+    result = {"success": False, "userInfo": {}}
+
+    if not token:
+        return result
+
+    try:
+        # Verifierar att JWT:n är signerad med JWT_SECRET och inte har gått ut
+        decoded_jwt = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+    except jwt.InvalidTokenError as err:
+        print(err)
+        return result
+
+    db = get_db()
+    try:
+        cursor = db.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM user WHERE uid = %s", (decoded_jwt["uid"],))
+        user = cursor.fetchone()
+    finally:
+        db.close()
+
+    if user is not None:
+        del user["password"]
+        result["success"] = True
+        result["userInfo"] = user
+
+    return result
+```
+
+`jwt.decode()` kastar ett fel om JWT:n är ändrad, signerad med en annan nyckel eller har gått ut. `algorithms=["HS256"]` anger vilka algoritmer servern godtar, så att ingen kan skicka en JWT med en svagare algoritm. Ändpunkten `GET /api/auth` svarar med den inloggade användaren:
+
+```python
+@router.route("/auth", methods=["GET"])
+def check_auth():
+    """
+    Returnerar den inloggade användaren om JWT-cookien kan verifieras.
+    Endpoint: /api/auth
+    Method: GET
+    """
+    result = get_user_from_cookie(request.cookies.get("jwt"))
+    return jsonify(result)
+```
+
+### Hämta alla användare
+
+Ändpunkten `GET /api/users` returnerar alla användare, men bara om cookien innehåller en giltig JWT:
+
+```python
+@router.route("/users", methods=["GET"])
+def get_users():
+    """
+    Returnerar alla användare om JWT-cookien kan verifieras.
+    Endpoint: /api/users
+    Method: GET
+    """
+    result = get_user_from_cookie(request.cookies.get("jwt"))
+
+    if not result["success"]:
+        return jsonify(result)
+
+    db = get_db()
+    try:
+        cursor = db.cursor(dictionary=True)
+        sql = "SELECT uid, firstname AS firstName, surname AS surName, username AS userName FROM user"
+        cursor.execute(sql)
+        result["userInfo"] = cursor.fetchall()
+    finally:
+        db.close()
+
+    return jsonify(result)
+```
+
+`AS` byter namn på fälten i svaret, så att de skrivs som i formulären, till exempel `firstName`.
+
+### Logga ut
+
+Servern loggar ut användaren genom att be webbläsaren ta bort cookien. `delete_cookie()` måste få samma inställningar som cookien skapades med, annars tas den inte bort.
+
+```python
+@router.route("/logout", methods=["POST"])
+def logout():
+    """
+    Loggar ut en användare genom att ta bort cookien.
+    Endpoint: /api/logout
+    Method: POST
+    """
+    response = jsonify({"success": True})
+    response.delete_cookie("jwt", **COOKIE_OPTIONS)
+    return response
+```
+
+JWT:n i sig gäller fortfarande tills den går ut. Därför är det viktigt att den inte gäller längre än nödvändigt.
+
+## Läs mer
+
+### Filmer
+
+Filmerna visar Express, men går igenom samma begrepp och samma Docker-miljö som genomgången.
+
+- [NodeJS och npm introduktion](https://youtu.be/6eTTKQsctCw) visar hur du installerar paket med en pakethanterare.
+- [Kom igång med Express JS](https://youtu.be/qpKSDLJTJCE) visar hur en enkel server fungerar.
+- [Middleware-funktioner i Express JS](https://youtu.be/lNx4mnoaV_A) förklarar hur anrop kopplas till funktioner.
+- [Rest API med CRUD](https://youtu.be/i2YJcW23Wb4) bygger CRUD-exemplet.
+- [Docker-miljö till Rest API med MongoDB och MariaDB](https://youtu.be/30hCaU8qcKY) visar importen av databaserna.
+- [Rest API med databaser](https://youtu.be/JNHZYFddnkw) bygger API:et mot MariaDB och MongoDB.
+- [Autentisering med bcrypt, JWT och cookie (projektet)](https://youtu.be/mvILLACZgJo) visar inloggningsprojektet.
+- [Autentisering med bcrypt, JWT och cookie (kod och teori)](https://youtu.be/dm8Om4vQkZc) går igenom teorin bakom inloggningen.
+
+### Kod och filer
+
+- [crud](kod/crud/) innehåller CRUD-exemplet med och utan blueprint.
+- [docker-flask-auth-egytalk](kod/docker-flask-auth-egytalk/) innehåller autentiseringen med bcrypt, JWT och cookie.
+- [docker-nginx-python-mysql-mongodb](https://github.com/ByHe/docker-nginx-python-mysql-mongodb) är Docker-miljön till API:et mot MariaDB och MongoDB.
+- [Databasen world](https://data.egyweb.se/db) för MariaDB och MongoDB.
+
+### Externa resurser
+
+- [Flask](https://flask.palletsprojects.com/) har guider och API-referens.
+- [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) i Flask dokumentation.
+- [Modular Applications with Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) i Flask dokumentation.
+- [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) i MongoDB:s dokumentation.
+- [Introduction to JSON Web Tokens](https://www.jwt.io/introduction) på jwt.io.
+- [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
+
+[^python3]: I Windows heter kommandot ofta `python` eller `py` i stället för `python3`. Tidigare stod det `node test.py`, vilket kör JavaScript och inte Python.
+
+[^pip]: I andra system, eller om du vill hålla projektets paket åtskilda, installerar du paketen med pip i en virtuell miljö. Skapa den med `python3 -m venv .venv`, aktivera den med `source .venv/bin/activate` (i Windows `.venv\Scripts\activate`) och installera sedan paketen med `pip install -r requirements.txt`. Andra verktyg är [uv](https://docs.astral.sh/uv/), som skapar miljön och installerar paketen åt dig, och [Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/main), som även installerar Python. Se [venv](https://docs.python.org/3/library/venv.html) i Pythons dokumentation och [PEP 668](https://peps.python.org/pep-0668/), som beskriver varför system som Manjaro stoppar pip utanför virtuella miljöer.
+
+[^debug]: I debugläget kan den som når servern köra Python-kod via felsidorna. Se [Debug Mode](https://flask.palletsprojects.com/en/stable/quickstart/#debug-mode) i Flask dokumentation.
+
+[^middleware]: Tidigare kallades avsnittet ”Router-funktioner” och använde även ordet middleware-funktioner. I Flask är middleware något annat: kod som körs runt hela applikationen, till exempel `@app.before_request`. Se [Application Structure and Lifecycle](https://flask.palletsprojects.com/en/stable/lifecycle/).
+
+[^cors]: Se [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) och [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN. Tidigare stod det att paketet heter `python-cors` i pacman. Det heter `python-flask-cors`.
+
+[^sort-keys]: `jsonify` sorterar nycklarna i bokstavsordning och skriver tecken som å, ä och ö som koder, till exempel `å`. Det är giltig JSON, och webbläsaren visar tecknen som vanligt. Se [JSON](https://flask.palletsprojects.com/en/stable/api/#module-flask.json) i Flask dokumentation.
+
+[^status]: Se [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) på MDN.
+
+[^uid]: Tidigare fick nya användare `len(users) + 1` som `uid`, och Read, Update och Delete letade upp användaren på positionen `uid - 1` i listan. När en användare togs bort stämde positionerna inte längre, och två användare kunde få samma `uid`. Nu letar API:et upp användaren med `find_user()`.
+
+[^patch]: Tidigare använde Update metoden `PUT`. `PUT` ersätter hela resursen, medan `PATCH` ändrar delar av den, som här. Se [PATCH](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH) på MDN.
+
+[^miljo]: Tidigare länkade genomgången till Docker-miljön för Node.js, docker-nginx-node-mysql-mongo, som saknar Python.
+
+[^mysql-connector]: Miljöns `requirements.txt` innehåller `mysql-connector`, som är ett gammalt paket som inte längre uppdateras. Byt det mot `mysql-connector-python`, som Oracle underhåller. Se [mysql-connector-python](https://pypi.org/project/mysql-connector-python/) på PyPI. Tidigare stod det även att paketet heter `python-mariadb-connector` i pacman. Det paketet finns inte, och koden använder `python-mysql-connector`.
+
+[^regex]: Se [`$regex`](https://www.mongodb.com/docs/manual/reference/operator/query/regex/) i MongoDB:s dokumentation.
+
+[^dotenv]: Tidigare hette variablerna `HOST`, `DB`, `USER` och `PASSWORD`. `USER` finns redan i Linux och macOS och innehåller användarnamnet på datorn. `load_dotenv()` skriver inte över befintliga variabler, så anslutningen kunde använda fel användare. Se [python-dotenv](https://pypi.org/project/python-dotenv/).
+
+[^continent]: Tidigare returnerade `/country/<code>` en lista, och övriga anrop fick statuskoden 200. Tidigare startade servern även på port 8000 utan `debug=True`, så den startade inte om när du sparade.
+
+[^objectid]: Tidigare gjordes svaren om till JSON med `bson.json_util.dumps`, som skriver `_id` som `{"$oid": "..."}`. Landskoderna jämfördes med ett reguljärt uttryck byggt av texten i sökvägen. Då kan besökaren skicka egna reguljära uttryck till databasen.
+
+[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../06-api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
+
+[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+[^jwt]: Se [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) och [PyJWT](https://pyjwt.readthedocs.io/).
+
+[^cookie]: Se [`Response.set_cookie()`](https://flask.palletsprojects.com/en/stable/api/#flask.Response.set_cookie) i Flask dokumentation och [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
