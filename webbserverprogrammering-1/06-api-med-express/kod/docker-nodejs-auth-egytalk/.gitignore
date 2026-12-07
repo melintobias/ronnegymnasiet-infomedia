@@ -1,5 +1,4 @@
 .DS_Store
-
 node_modules
 .env
 
@@ -8,11 +7,3 @@ db/*
 
 mongodb/*
 !mongodb/.gitkeep
-
-!nginx
-nginx/*
-!nginx/nginx.conf
-
-!php
-php/*
-!php/php.ini

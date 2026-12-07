@@ -1,66 +1,68 @@
 services:
 
   web:
-    image: nginx:latest
+    image: nginx:1.28.1-alpine
     container_name: nginx
-    restart: always
+    restart: unless-stopped
     ports:
-      - 80:80
+      - "80:80"
     volumes:
-      - ./www/html:/var/www/html
-      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf
-      - ./config/ssl:/etc/ssl
+      - ./www/html:/var/www/html:ro
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - server
 
   server:
-    image: node:latest
+    image: node:26
     container_name: server
+    restart: unless-stopped
     working_dir: /usr/src/server
     volumes:
       - ./www/server:/usr/src/server
-      - ./www/server/node_modules:/usr/src/server/node_modules
-    command: npm run dev
-  
+    # Installerar paketen i containern och startar servern med nodemon
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - mariadb
+
+  # Startas bara med: docker compose --profile client up -d
   client:
-    image: node:latest
+    image: node:26
     container_name: client
-    working_dir: /www/
-    command: "npm run dev -- --host 0.0.0.0"
+    profiles: [client]
+    working_dir: /usr/src/client
     volumes:
-      - ./www/client:/client
+      - ./www/client:/usr/src/client
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
 
   mariadb:
-    image: mariadb:latest
+    image: mariadb:11.8.5
     container_name: mariadb
-    restart: always
+    restart: unless-stopped
     volumes:
       - ./db:/var/lib/mysql
-      - ./config/mysql/my.cnf:/etc/mysql/my.cnf
+      - ./config/mysql/my.cnf:/etc/mysql/my.cnf:ro
     environment:
-      - MYSQL_ROOT_PASSWORD=12345
-      - MYSQL_DATABASE=db
-      - MYSQL_USER=pma
-      - MYSQL_PASSWORD=12345
+      MARIADB_ROOT_PASSWORD: 12345
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
+    image: phpmyadmin:latest
     container_name: pma
-    restart: always
+    restart: unless-stopped
     environment:
       PMA_HOST: mariadb
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     depends_on:
       - mariadb
 
   mongodb:
-    image: mongo:latest
+    image: mongo:8
     container_name: mongodb
-    restart: always
+    restart: unless-stopped
     volumes:
       - ./mongodb:/data/db
     ports:
-      - 27017:27017
+      - "127.0.0.1:27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: 12345
-

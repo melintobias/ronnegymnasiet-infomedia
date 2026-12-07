@@ -1,72 +1,45 @@
-## Docker-compose LEMP med NodeJS
-### Inkluderar
-- nginx -> localhost:80
-- node (api) -> localhost: 5000
-- php   
-- mariadb -> mariadb
-- phpmyadmin -> localhost:8080
-- mongodb -> localhost:27017
+# docker-nodejs-auth-egytalk
 
-### HowTo
+Docker-miljö med en Express-server som loggar in användare i databasen `egytalk` med bcrypt, JWT och en cookie. [TUTORIAL.md](TUTORIAL.md) går igenom koden.
 
-#### node-server
-Skall köras via port 5000 eller ändra i nginx.conf.
-    www/server
+## Innehåll
 
-Kör i terinalen: 
+| Tjänst | Adress | Beskrivning |
+| --- | --- | --- |
+| nginx | `http://localhost` | Visar sidorna i `www/html` och skickar anrop till `/api` vidare till Express-servern |
+| server | `server:5000` | Express-servern i `www/server` |
+| client | `client:5173` | Plats för en front-end i SvelteKit eller React i `www/client`. Startas bara på begäran |
+| mariadb | `mariadb` | Databashanteraren. Användaren `root` har lösenordet `12345` |
+| phpmyadmin | `http://localhost:8080` | Webbgränssnitt för MariaDB |
+| mongodb | `mongodb://localhost:27017` | MongoDB. Användaren `root` har lösenordet `12345` |
 
-       $ npm init
-       $ npm i express
-       $ npm i nodemon
+## Kom igång
 
-command: 
+1. Kopiera `www/server/.env.example` till `www/server/.env` och byt `JWT_SECRET` mot en lång slumpad sträng, se [TUTORIAL.md](TUTORIAL.md#konfiguration).
+2. Starta miljön i projektets rotkatalog:
 
-    npm run dev
+   ```bash
+   docker compose up -d
+   ```
 
-#### Klient-node
-Ändra först i 
+   Servern installerar npm-paketen och startar med nodemon, som startar om servern när du sparar en fil.
+3. Öppna `http://localhost:8080`, logga in som `root` och importera databasen `egytalk`. Skapa en användare enligt `.env` med rättigheterna `SELECT`, `INSERT`, `UPDATE` och `DELETE` till `egytalk`.
+4. Öppna `http://localhost`.
 
-    /config/nginx/nginx.conf
+Stoppa miljön med:
 
-därefteter kod i
+```bash
+docker compose down
+```
 
-    /www/clent
+### Front-end i client
 
-#### Webbroten
-    www/html
-#### Starta servern (containern) med
-    docker compose up -d
-#### Stoppa servern (containern) med
-    docker compose down
-#### Serverns url
-    localhost
-### MariaDB
-    root password: 12345 
-    Byt lösen innan första start i docker-compose.yml (MYSQL_ROOT_PASSWORD=12345)
-##### phpmyadmin
-    localhost:8080
-##### Anslut till MariaDB med php
+Lägg ett SvelteKit- eller React-projekt i `www/client` och ta bort kommentaren framför `proxy_pass http://client:5173;` i `config/nginx/nginx.conf`. Starta sedan miljön med:
 
-```php
-<?php
-    // Definierar konstanter med användarinformation.
-    define ('DB_USER', 'userName'); // Användare i MariaDB
-    define ('DB_PASSWORD', '12345');
-    define ('DB_HOST', 'mariadb'); // Viktigt! Inte localhost!
-    define ('DB_NAME', 'dbName');   // Databasen som anslutning skall ske till
-
-    // Skapar en anslutning till MariaDB och databasen dbName
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';
-    $db = new PDO($dsn, DB_USER, DB_PASSWORD);
+```bash
+docker compose --profile client up -d
 ```
 
 ### MongoDB
-Anslutning i container
 
-    mongodb://root:12345@mongodb
-
-
-Anslutning utifrån ex. compass (user: root, password: 12345)
-
-    mongodb://localhost:27017
-
+Från en annan container ansluter du med `mongodb://root:12345@mongodb`. Från datorn, till exempel med MongoDB Compass, ansluter du med `mongodb://root:12345@localhost:27017`.

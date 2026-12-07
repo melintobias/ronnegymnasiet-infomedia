@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Get users</title>
+   <title>Användare</title>
    <style>
       li {
          list-style-type: none;
@@ -12,31 +12,31 @@
 </head>
 <body>
    <section>
-      <h1>Anvädare</h1>
-      <ul id="userList">
-
-      </ul> 
+      <h1>Användare</h1>
+      <ul id="userList"></ul>
    </section>
-   <a href="index.html">Åter till start</a>
-</body>
-<script>
-   async function getUsers(){
-      const ul = document.getElementById('userList');
-      const response = await fetch("/api/users");
+   <a href="index.html">Tillbaka till start</a>
 
-      const users = await response.json();
+   <script>
+      async function getUsers() {
+         const ul = document.getElementById('userList')
+         const response = await fetch('/api/users')
+         const result = await response.json()
 
-      if(!users.success) window.location = "login.html"
+         // Skicka besökaren till inloggningen om JWT-cookien saknas eller är ogiltig
+         if (!result.success) {
+            window.location = 'login.html'
+            return
+         }
 
-      console.log(users)
-
-      for(user of users.userInfo){
-         const li = document.createElement('li');
-         li.innerText = user.firstName + ", " + user.surName;
-         ul.appendChild(li)
+         for (const user of result.userInfo) {
+            const li = document.createElement('li')
+            li.innerText = user.firstName + ' ' + user.surName
+            ul.appendChild(li)
+         }
       }
-   }
 
-   getUsers();
-</script>
+      getUsers()
+   </script>
+</body>
 </html>
