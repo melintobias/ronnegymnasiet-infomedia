@@ -43,6 +43,4 @@ Om en sida visar **Ã…** där du väntar dig **Å** kan programmet ha läst UT
 
 ## Läs mer
 
-### Dokument
-
-- [Grunderna i HTML](html-grunder.md) visar var du anger kodningen i ett fullständigt HTML-dokument.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

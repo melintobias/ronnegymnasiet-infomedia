@@ -144,6 +144,8 @@ En `section` grupperar innehåll under ett tema och har normalt en rubrik. En `a
 
 ## Läs mer
 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
 ### Filmer
 
 - [HTML5, grunderna](https://youtu.be/Gjsn_MmFMjc) och [HTML5, grundstommen](https://youtu.be/4LOmMS1dlRI) visar hur ett HTML-dokument byggs upp.

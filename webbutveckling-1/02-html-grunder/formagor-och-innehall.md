@@ -32,8 +32,8 @@ I momentet tränar du på att strukturera webbinnehåll med HTML och använda st
 
 ## Läs mer
 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
 ### Dokument
 
-- [Grunderna i HTML](html-grunder.md) förklarar hur du väljer element efter innehållet.
-- [Uppgifter om grunderna i HTML](uppgifter.md) låter dig planera, bygga och testa en webbplats.
 - [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.

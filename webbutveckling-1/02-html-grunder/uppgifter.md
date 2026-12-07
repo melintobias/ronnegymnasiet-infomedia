@@ -39,9 +39,7 @@ Bygg en webbplats om ett ämne du väljer. Börja med en skiss som visar varje s
 
 ## Läs mer
 
-### Kod och filer
-
-- [Exempel på en semantisk webbsida](kod/semantisk-webbsida/index.html) visar hur dokumentstruktur och länkar kan se ut i praktiken.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Externa resurser
 

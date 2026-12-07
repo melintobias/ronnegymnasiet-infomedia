@@ -35,14 +35,7 @@ Använd CSS för placering, mellanrum, färg och typografi.[^aldre] Döp filer o
 
 ## Läs mer
 
-### Dokument
-
-- [Grunderna i HTML](html-grunder.md) visar fler element och hur du kontrollerar ett dokument.
-- [Teckenkodning på webben](teckenkodning.md) visar varför sidans kodning spelar roll.
-
-### Kod och filer
-
-- [Webbklubbens exempelsida](kod/semantisk-webbsida/index.html) visar dokumentets grundstomme, navigering och huvudinnehåll.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Externa resurser
 
