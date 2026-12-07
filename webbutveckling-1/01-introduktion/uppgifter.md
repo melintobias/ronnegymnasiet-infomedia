@@ -1,63 +1,49 @@
-**\
-Ett digitalt prov på teorin sker efter moment 2.**![info-803717_960_720.png](../.img/01-introduktion/uppgifter-1.png)
+---
+titel: Introduktionsuppgifter i webbutveckling
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [webbteknik, html, begrepp]
+---
 
-# Teoriuppgifter
+# Introduktionsuppgifter i webbutveckling
 
-Förklara följande begrepp/termer
+_Webbutveckling 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-1.  Klient/Server (hårdvara, mjukvara)
+## Teori
 
-2.  IP-adress
+Använd [genomgången](introduktion-till-webbutveckling.md). Förklara begreppen med egna ord och ge gärna exempel som visar hur de hänger ihop.
 
-3.  Domännamn, toppdomän. subdomän
+1. Vad gör en klient och en server? Förklara hur orden kan beteckna både datorer och program.
+2. Vad används en IP-adress till? Förklara domännamn, toppdomän, subdomän, DNS och rotnamnserver.
+3. Vad används HTTP, HTTPS, FTP och FTPS till? Beskriv också vad ett portnummer anger.
+4. Vad är en integrerad utvecklingsmiljö (IDE)? Vad används HTML och CSS till?
+5. Vad är DOM? Ge exempel på ett element som är förälder till ett annat element.
+6. Vad skiljer kod som körs på klienten från kod som körs på servern? Ge exempel på vad JavaScript, ett ramverk, ett webb-API och JSON kan användas till.
+7. Vad använder du Git och GitHub till? Förklara lokalt repo, fjärrrepo samt vad kommandona `git push` och `git pull` gör.
+8. Vad skiljer öppen källkod (open source) från proprietär programvara?
 
-4.  DNS, dns-server + rot-dns-server
+## Praktisk uppgift
 
-5.  Kommunikationsprotokollen\
-    http, https, ftp, ftps
+1. Installera Visual Studio Code eller en motsvarande redigerare.
+2. Skapa en mapp för ditt första webbprojekt och lägg till filen `index.html`.
+3. Skriv en enkel webbsida med en titel, en synlig rubrik, ett textstycke och en länk. Öppna sidan i webbläsaren och kontrollera att länken fungerar.
+4. Ändra texten, spara filen och uppdatera sidan i webbläsaren.
+5. Visa läraren hur du skrev koden, öppnade sidan och kontrollerade ändringen.
 
-6.  Portar
+## Läs mer
 
-7.  IDE
+### Filmer
 
-8.  HTML
+- [VS Code och den första webbsidan](https://youtu.be/gQjk9c1qTS0) visar hur du skapar och öppnar en HTML-fil.
 
-9.  CSS
+### Dokument
 
-10. DOM, förälder/barn
-
-11. Klientskript/Serverskript, JavaScript
-
-12. Ramverk
-
-13. API
-
-14. JSON
-
-15. Git
-
-16. Lokalt repository
-
-17. Remote repository
-
-18. push
-
-19. pull
-
-20. GitHub
-
-21. OpenSource
-
-22. Öppen källkod
-
-23. Proprietär programvara
-
-# Praktisk uppgift
-
-Syftet med uppgiften är att installera och behärska den programvara vi kommer använda i kursen, samt kunna publicera en enkel webbsida på webben.
-
-- Installera en IDE (VS Code eller liknande)
-
-- Skapa en enkel hemsida som du visar i en webbläsare.
-
-Redovisa hela processen för din lärare.
+- [Kursplaneringen](https://docs.google.com/document/u/0/d/1nGFOz_5gTD-VAEjxHffrnKcBFjA-5KzaTrPycLm3OdU/pub?pli=1) anger när kursens prov och inlämningar ligger.
