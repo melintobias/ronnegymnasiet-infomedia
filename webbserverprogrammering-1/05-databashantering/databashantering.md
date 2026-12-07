@@ -1,291 +1,316 @@
-# Databashanterare (DBMS)
+---
+titel: Databashantering
+kurs: webbserverprogrammering-1
+moment: 05-databashantering
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [databaser, sql, mariadb, phpmyadmin, join, referensintegritet]
+---
 
-En databashanterare hanterar databaser. I kursen kommer vi använda MySql som databashanterare. MySql är en så kallad relationsdatabashanterare (RDBMS).
+# Databashantering
 
-## Relationsdatabas
+_Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Lagrar data i tabellstrukturer. En databas består av en eller flera tabeller.
+En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i [docker-lemp](https://github.com/ByHe/docker-lemp). MariaDB är en relationsdatabashanterare (RDBMS) och en vidareutveckling av MySQL.[^mariadb]
 
-### Tabell (relation)
+## Relationsdatabaser
 
-- Här lagras själva datan.
+En relationsdatabas lagrar data i tabeller. En databas består av en eller flera tabeller.
 
-- En rad kallas för en post.
+### Tabeller
 
-- En kolumn kallas för ett fält.
+En tabell kallas också relation.
 
-- Varje fält har ett namn, en vald datatyp och storlek.
+- En rad kallas post.
+- En kolumn kallas fält.
+- Varje fält har ett namn, en datatyp och ibland en längd.
+- Tabellen bör ha en _primärnyckel_ (_primary key_), ett fält med ett unikt värde för varje post. Personnummer och ISBN är exempel på naturliga primärnycklar. Ofta används i stället en räknare som automatiskt ger varje ny post ett unikt nummer, eller ett slumpat unikt id, ett _UUID_.
+- En _främmande nyckel_ (_foreign key_) kopplar en tabell till en annan genom att innehålla värden från den andra tabellens primärnyckel.
+- Ett fält kan få ett _index_, som gör sökningar på fältet snabbare. Varje index tar plats och gör att det tar längre tid att lägga till och ändra poster. Indexera därför bara de fält som du ofta söker på.
 
-- Första fältet i tabellen bör vara en så kallad primärnyckel (primary key). Detta skall vara ett unikt värde för varje post. Bra exempel på primärnycklar är personnummer och ISBN-nummer. Vi kommer ofta använda en räknare som primärnyckel. Den skapar automatiskt ett nytt unikt värde för varje post. Alternativt kan man skapa autogenererade unika id:n, s.k. uuid.
+Tabellen `user` innehåller användare. Fältet `uid` är primärnyckel. Id:na och hasharna är förkortade här.
 
-- En främmande nyckel (foreign key) används för att koppla ihop en tabell med en annan genom den andra tabellens primärnyckel.
+| uid | username | firstname | surname | password |
+| --- | --- | --- | --- | --- |
+| 1180012d-… | byhe | Henrik | Bygren | $2y$12$… |
+| 72036e5c-… | fefe | Felix | Fellert | $2y$12$… |
+| 79a8c722-… | haev | Eva | Hansson | $2y$12$… |
+| faffa3ed-… | maju | Julia | Mak | $2y$12$… |
 
-- Ett fält kan tilldelas ett index för att göra sökningar snabbare på det fältet. Med ökat antal index ökar databasen i storlek och kan därmed också bli långsammare. Med andra ord indexera endast det som är nödvändigt.
+Tabellens fält:
 
-I tabellen nedan är ***uid*** primärnyckel.
+| Fältnamn | Typ | Längd | Index |
+| --- | --- | --- | --- |
+| uid | CHAR | 36 | PRIMARY |
+| firstname | VARCHAR | 40 | |
+| surname | VARCHAR | 40 | |
+| username | VARCHAR | 30 | UNIQUE |
+| password | VARCHAR | 255 | |
 
-![](../.img/05-databashantering/databashantering-1.png)
+`UNIQUE` gör att två användare inte kan ha samma användarnamn. Fältet `password` innehåller en hash av lösenordet, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord).[^varchar]
 
-***Formatet på samma tabell***.
+### Samband mellan tabeller
 
-|              |         |                 |           |
-|--------------|---------|-----------------|-----------|
-| **Fältnamn** | **Typ** | **Längd/värde** | **Index** |
-| uid          | CHAR    | 36              | PRIMARY   |
-| firstname    | VARCHAR | 40              |           |
-| surname      | VARCHAR | 40              |           |
-| username     | VARCHAR | 30              | UNIQUE    |
-| password     | VARCHAR | 80              |           |
+Ett samband kopplar en primärnyckel i en tabell till en främmande nyckel i en annan. Tabellen `post` innehåller statusinlägg. Där är `pid` primärnyckel och `uid` en främmande nyckel som pekar på användaren som skrev inlägget.
 
-### Kopplingar (samband) mellan tabeller
+| pid | uid | post_txt | date |
+| --- | --- | --- | --- |
+| 1 | faffa3ed-… | Jag mår bra i dag | 2022-10-27 20:22:34 |
+| 2 | 1180012d-… | I morgon åker vi till Mallis | 2022-10-30 05:12:00 |
+| 3 | faffa3ed-… | Kul fest i går | 2022-10-20 19:33:09 |
+| 4 | 79a8c722-… | Det här tycker jag fler borde läsa | 2022-11-01 23:55:21 |
+| 5 | 1180012d-… | Mycket för lite | 2022-11-02 07:55:58 |
 
-Detta sker mellan en primärnyckel i en tabell och en främmande nyckel i en annan tabell. I tabellen ***user*** kan vi se att sista postens **primärnyckel** är markerad. I tabellen ***post*** är två **främmande nycklar** markerad.
+Julia Mak har `uid` `faffa3ed-…` och har skrivit inlägg 1 och 3.
 
-![](../.img/05-databashantering/databashantering-2.png)
+Sambandet kallas _ett-till-många_ (1:N). En användare kan ha många inlägg, men varje inlägg hör till en enda användare. Så här ser sambandet ut som diagram:
 
-I tabellen user är uid primärnyckel och i tabellen post är uid en främmande nyckel. Här kan man se kopplingen. Användaren Julia Mak har postat två inlägg i tabellen post.
+```mermaid
+erDiagram
+    user ||--o{ post : skriver
+    user {
+        CHAR(36) uid PK
+        VARCHAR(40) firstname
+        VARCHAR(40) surname
+        VARCHAR(30) username UK
+        VARCHAR(255) password
+    }
+    post {
+        INT pid PK
+        CHAR(36) uid FK
+        TEXT post_txt
+        DATETIME date
+    }
+```
 
-Denna typ av koppling kallas “en-till-många-samband” eller “1:N samband”. En användare kan kopplas till flera poster, men en post kan endast kopplas till en användare.
+## MariaDB med phpMyAdmin
 
-Alternativ representation av sambandet mellan tabellerna.
+Det här avsnittet blir tydligast på film. Se gärna filmerna under [Läs mer](#läs-mer) samtidigt som du läser.
 
-![](../.img/05-databashantering/databashantering-3.png)
+Du administrerar MariaDB med webbverktyget phpMyAdmin. Starta docker-lemp och öppna `http://localhost:8080`. Logga in med användaren `root` och lösenordet `12345`, som är satt i `docker-compose.yml`.[^xampp]
 
-## MySQL med phpMyAdmin ![](../.img/05-databashantering/databashantering-4.png)
+phpMyAdmin visar menyerna på webbläsarens språk. Nedan står de svenska namnen, med de engelska inom parentes.
 
-Detta avsnitt görs sig bäst på film. Jag rekommenderar att titta på mina filmer för att hänga med på alla steg.
+Du ska kunna
 
-\
-För att administrera MySQL kommer vi använda det webbaserade verktyget phpMyAdmin.
+- importera en färdig databas
+- skapa användare med begränsade rättigheter
+- skapa en egen databas med tabeller
+- skapa referensintegritet.
 
-**XAMPP:** För att öppna phpMyAdmin skriver man localhost i adressfältet och öppnar där via länken ”phpMyAdmin”.
+### Importera en databas
 
-**Docker**: För att öppna phpMyAdmin skriver man localhost**:8080** i adressfältet
+1. Hämta _world database_ (Zip) under **Example Databases** på [MySQL:s dokumentationssida](https://dev.mysql.com/doc/index-other.html). Packa upp filen.
+2. Klicka på fliken **Importera** (_Import_) på phpMyAdmins startsida.
+3. Klicka på **Välj fil** och välj filen `world.sql` i den uppackade mappen. Klicka på **Importera** längst ned på sidan.
 
-Det vi skall kunna är
+Filen skapar själv databasen `world` med alla tabeller.[^world]
 
-- Importera färdig databas
+### Användare och rättigheter
 
-- Skapa användare med begränsade rättigheter
+Skapa en användare som bara har rättigheter till databasen `world`. Det är vanligt att ge användaren samma namn som databasen.
 
-- Skapa egen databas med tabeller
+1. Öppna fliken **Användarkonton** (_User accounts_) på startsidan och klicka på **Lägg till användare** (_Add user account_).
+2. Fyll i användarnamnet `world`, välj **Vilken värd som helst** (_Any host_) och ange ett lösenord. Klicka på **Kör** (_Go_) längst ned på sidan.
 
-- Skapa referensintegritet
+   ![Formuläret Add user account med användarnamnet world, värden % (Any host) och ett lösenord som skrivs två gånger.](../.img/05-databashantering/databashantering-lagg-till-anvandare.png)
 
-### Importera databas till MySQL
+3. Klicka på knappen **Databas** (_Database_) överst på sidan.
+4. Välj databasen `world` i listan och klicka på **Kör**.
+5. Under **Data** markerar du bara `SELECT`, `INSERT`, `UPDATE` och `DELETE`. Lämna resten omarkerat och klicka på **Kör**.
 
-1.  Börja med att hämta filen *world database (Zip)* från [<u>http://dev.mysql.com/doc/index-other.html</u>](http://dev.mysql.com/doc/index-other.html). Ligger under "**Example Databases**". Packa upp filen!\
-    ![](../.img/05-databashantering/databashantering-5.png)
+Nu har användaren `world` rättigheter till databasen `world` och inget annat. Prova att logga ut och logga in som `world`.
 
-2.  Klicka på fliken ”Databases” och skapa en tom databas med namnet ”world”.![](../.img/05-databashantering/databashantering-6.png)
+### Skapa en databas med tabeller
 
-3.  I det vänstra fältet syns nu databasen. Klicka på ”world” och därefter öppna fliken ”Import”. Klicka på knappen ”Välj fil” och leta reda på filen *world-db.sql*. Välj "Import" längst ner på sidan.![](../.img/05-databashantering/databashantering-7.png)
+Databasen `egytalk` används resten av kursen.
 
-Nu är alla tabeller till world importerade.
+1. Öppna fliken **Databaser** (_Databases_). Skriv `egytalk` som namn och välj kollationeringen `utf8mb4_swedish_ci`. Klicka på **Skapa** (_Create_).
 
-#### Användare och rättigheter
+   Kollationeringen bestämmer hur text jämförs och sorteras. Med `utf8mb4_swedish_ci` sorteras å, ä och ö som i svenskan. Andra språk sorterar på andra sätt.
 
-Skapa användare med rättigheter till databasen *world*. Brukligt är att döpa användaren till samma namn som databasen.
+2. Klicka på `egytalk` i listan till vänster. Skriv `user` som tabellnamn under **Skapa tabell** (_Create table_), välj 5 kolumner och klicka på **Kör**.
+3. Fyll i fälten enligt tabellen i [Tabeller](#tabeller). Välj `PRIMARY` som index för `uid` och `UNIQUE` för `username`. Klicka på **Spara** (_Save_). Du kan ändra strukturen i efterhand under fliken **Struktur** (_Structure_).
+4. Lägg till några poster under fliken **Lägg till** (_Insert_). Välj `UUID` under **Funktion** för `uid` och lämna värdet tomt. MariaDB skapar ett unikt id när posten sparas.[^uuid]
 
-1.  Öppna fliken ”User Accounts” på startsidan och klicka på ”Add user account”.\
-    ![](../.img/05-databashantering/databashantering-8.png)
+   ![Formuläret Lägg till med funktionen UUID för uid, namnet Henrik Bygren, användarnamnet byhe och en lösenordshash.](../.img/05-databashantering/databashantering-lagg-till-post.png)
 
-2.  Fyll i formuläret som bilden visar. Gå sedan längst ner på sidan och klicka på ”Go”.\
-    ![](../.img/05-databashantering/databashantering-9.png)
+   Skapa hashen till lösenordet med PHP. Lägg till exempel en fil `hash.php` i `www/public` och öppna den i webbläsaren:
 
-3.  Klicka på knappen ”Database”.\
-    ![](../.img/05-databashantering/databashantering-10.png)
+   ```php
+   <?php
+   echo password_hash('12345', PASSWORD_DEFAULT);
+   ```
 
-4.  I det nya formuläret på samma sida fyller du i som bilden visar och klickar på ”Kör”.\
-    ![](../.img/05-databashantering/databashantering-11.png)
-
-5.  I nästa ruta markerar du endast det bilden nedan visar. Övrigt lämnas omarkerat! Klicka på ”Kör”.\
-    \
-    ![](../.img/05-databashantering/databashantering-12.png)
-
-Nu har vi skapat en användare, *world*, som endast har rättigheter till databasen *world*.
-
-Prova att logga ut och logga in som *world*.
-
-#### \
-
-### Skapa en databas med tabeller (egytalk)
-
-1.  För att skapa en ny databas börjar vi som när vi importerade databasen *world*. I rutan ”Kollationering” skall man välja utf-8mb4_swedish_ci. Kollationeringen används för att sortering skall fungera med våra svenska tecken. Exempelvis sorterar Tyskarna på ett annat sätt och med vissa andra tecken.![](../.img/05-databashantering/databashantering-13.png)
-
-2.  Vi skall nu skapa en tabell med namnet *user* med 5 kolumner. Klicka på databasen "egytalk" i listan till vänster. Om du inte har möjlighet att skapa en tabell här klickar man på fliken ”Operationer”.\
-    ![](../.img/05-databashantering/databashantering-14.png)
-
-3.  Därefter ska vi skapa strukturen för tabellen.![](../.img/05-databashantering/databashantering-15.png)Om vi nu vill ändra, så går det bra att göra i efterhand.
-
-4.  Vi kan nu lägga till ett par poster. Klicka på fliken "Lägg till". Ange UUID under "Funktion" för **uid** (se bilden nedan). Inget värde skall skrivas in, detta genereras av phpMyAdmin när posten sparas.\
-    Lösenordet som skall krypteras, genererar du i VS Code genom att köra:\
-    \
-    \<?php echo *password_hash("12345", PASSWORD_DEFAULT); ?\>*\
-    \
-    i PHP. Där 12345 är lösenordet som skall krypteras.![](../.img/05-databashantering/databashantering-16.png)
-
-####
+   Byt `12345` mot lösenordet du vill hasha. Ta bort filen när du är klar.
 
 ### Referensintegritet
 
-Innan du går igenom detta bör du göra <span class="mark">de två första punkterna i **uppgift 2**</span> i dokumentet med [<u>uppgifter</u>](https://docs.google.com/document/d/1V8nmRAyxMl7BvW224E2-fuWgEmx3au1THICkcPp79lI/edit?usp=sharing). Detta eftersom det krävs två tabeller för att skapa referensintegritet. Lösningen till <span class="mark">tredje punkten i uppgift 2</span> beskrivs nedan.
+Gör de två första punkterna i uppgift 2 i [uppgifterna](uppgifter.md) innan du läser vidare. Det krävs två tabeller för att skapa referensintegritet. Här beskrivs lösningen på den tredje punkten.
 
-Referensintegritet gör att databashanterare har koll på kopplingar mellan olika tabeller. För att skapa en sådan koppling (samband) gör vi följande.
+Med _referensintegritet_ håller databashanteraren reda på sambanden mellan tabellerna. Den hindrar till exempel att ett inlägg pekar på en användare som inte finns.[^fk]
 
-1.  Klicka på databasnamnet i högra listan. Klicka sedan på fliken ”Mera” och välj alternativet ”Designer”.
+1. Klicka på `egytalk` i listan till vänster. Öppna fliken **Mera** (_More_) och välj **Designer**.
+2. Välj verktyget **Skapa relation** (_Create relationship_).
+3. Klicka först på primärnyckeln `uid` i `user` och sedan på den främmande nyckeln `uid` i `post`.
+4. Välj `CASCADE` både för **on delete** och **on update**, och klicka på **OK**.
+5. Nu syns en linje mellan tabellerna, som i diagrammet i [Samband mellan tabeller](#samband-mellan-tabeller). Syns inte linjen direkt kan du lämna designverktyget och öppna det igen.
 
-2.  Välj verktyget ”Skapa relation”.\
-    ![](../.img/05-databashantering/databashantering-17.png)
+Med `ON DELETE CASCADE` tas en användares inlägg bort när användaren tas bort. Med `ON UPDATE CASCADE` ändras `uid` i `post` om primärnyckeln i `user` ändras.
 
-3.  Klicka först på primärnyckeln i *user, uid*, och sedan på den främmande nyckeln i *post, uid*.
+Samma samband kan skapas med SQL i fliken **SQL**:
 
-4.  I rutan nedan väljer du som bilden visar. Detta val gör att alla poster i status raderas om en användare tas bort. Om primärnyckeln uppdateras så uppdateras även den främmande nyckeln.\
-    ![](../.img/05-databashantering/databashantering-18.png)
-
-5.  Det bör nu se ut som på bilden nedan, vårt databasschema. Designverktyget i phpMyAdmin är inte det bästa. Ofta syns inte kopplingen direkt. Lämna då designverktyget och gå tillbaka, så uppdateras vyn och linjerna visas.\
-    ![](../.img/05-databashantering/databashantering-3.png)
-
-Fördelen med detta är att om vi tar bort en användare från tabellen user så tas även hens poster bort från tabellen post.
+```sql
+ALTER TABLE post
+  ADD FOREIGN KEY (uid) REFERENCES user (uid)
+  ON DELETE CASCADE ON UPDATE CASCADE;
+```
 
 ## SQL med en tabell
 
-SQL (Structured Query Language) är ett standardiserat [<u>programspråk</u>](https://sv.wikipedia.org/wiki/Programspr%C3%A5k) för att hämta och modifiera data i en [<u>relationsdatabas</u>](https://sv.wikipedia.org/wiki/Relationsdatabas). Vi kommer hantera informationen i vår databas med hjälp av SQL och senare även PHP.
+SQL (_Structured Query Language_) är ett standardiserat [frågespråk](https://sv.wikipedia.org/wiki/SQL) för att hämta och ändra data i en [relationsdatabas](https://sv.wikipedia.org/wiki/Relationsdatabas). Du använder SQL i phpMyAdmin nu och från PHP i nästa moment.
 
 De fyra vanligaste satserna är
 
-- SELECT\
-  Filtrerar ut information från en eller flera tabeller. Vanligast!
+- `SELECT`, som hämtar data från en eller flera tabeller. Den är vanligast.
+- `INSERT`, som lägger till en ny post i en tabell.
+- `UPDATE`, som ändrar en eller flera poster i en tabell.
+- `DELETE`, som tar bort en eller flera poster i en tabell.
 
-- INSERT\
-  Lägger till en ny post i en tabell
+Eftersom `SELECT` är vanligast får den mest utrymme här. Öppna databasen `world`, klicka på tabellen `city` och välj fliken **SQL**. Kör frågorna nedan en i taget och titta på resultatet.
 
-- UPDATE\
-  Uppdaterar en eller flera poster i en tabell med ny information.
+```sql
+SELECT * FROM city;
+SELECT * FROM city LIMIT 5;
+SELECT Name, Population FROM city;
+SELECT Name, Population FROM city ORDER BY Population;
+SELECT Name, Population FROM city ORDER BY Population DESC;
+SELECT Name, Population FROM city WHERE Name LIKE 'Stockholm';
+SELECT Name, Population FROM city WHERE Name LIKE 'St%';
+SELECT Name FROM city WHERE Name LIKE '%city';
+SELECT Name, Population FROM city WHERE Population > 5000000;
+SELECT Name, Population FROM city WHERE Population > 3000000 AND Population < 4000000;
+SELECT COUNT(*) FROM city WHERE Population > 3000000 AND Population < 4000000;
+SELECT COUNT(*) AS Antal FROM city WHERE Population > 3000000 AND Population < 4000000;
+SELECT SUM(Population) AS Summa FROM city WHERE CountryCode = 'SWE';
+INSERT INTO city (Name, CountryCode, District, Population) VALUES ('Ängelholm', 'SWE', 'Skåne län', 22532);
+UPDATE city SET Population = 23000 WHERE Name = 'Ängelholm';
+DELETE FROM city WHERE Name = 'Ängelholm';
+```
 
-- DELETE\
-  Tar bort en eller flera poster i en tabell.
+`%` i `LIKE` står för valfri text, så `'St%'` matchar alla namn som börjar på St. `LIMIT 5` visar de fem första posterna. `LIMIT 10, 5` hoppar över tio poster och visar sedan fem.[^limit]
 
-Eftersom SELECT är den vanligast sql-frågan lägger jag krutet på den. Vi testar olika frågor i phpMyAdmin.
+## SQL med flera tabeller (fördjupning)
 
-Gå in i databasen world, öppna tabellen city och välj fliken SQL. Skriv in nedanstående uttryck (klistra in en rad i taget) och notera resultaten. Learning by doing!
+### JOIN
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>SELECT * FROM city</p>
-<p>SELECT * FROM city LIMIT 0,5</p>
-<p>SELECT Name, Population FROM city</p>
-<p>SELECT Name, Population FROM city ORDER BY Population</p>
-<p>SELECT Name, Population FROM city ORDER BY Population DESC</p>
-<p>SELECT Name, Population FROM city WHERE Name LIKE 'Stockholm'</p>
-<p>SELECT Name, Population FROM city WHERE Name LIKE 'St%'</p>
-<p>SELECT Name FROM city WHERE Name LIKE '%city'</p>
-<p>SELECT Name, Population FROM city WHERE Population&gt;5000000</p>
-<p>SELECT Name, Population FROM city WHERE Population&gt;3000000 AND Population&lt;4000000</p>
-<p>SELECT COUNT(*) FROM city WHERE Population&gt;3000000 AND Population&lt;4000000</p>
-<p>SELECT COUNT(*) AS Antal FROM city WHERE Population&gt;3000000 AND Population&lt;4000000</p>
-<p>SELECT SUM(Population) AS Summa FROM city WHERE CountryCode = 'SWE'</p>
-<p>INSERT INTO city (Name ,CountryCode ,District ,Population) VALUES( 'Ängelholm', 'SWE', 'Skåne län', '22532')</p>
-<p>UPDATE city SET Population = '22532' WHERE Name = 'Ängelholm'</p>
-<p>DELETE FROM city WHERE Name='Ängelholm'</p></td>
-</tr>
-</tbody>
-</table>
+Med `JOIN` slår du ihop två tabeller till en, där värdena i ett fält i den ena tabellen matchar ett fält i den andra. Oftast matchar du primärnyckeln i den ena tabellen mot den främmande nyckeln i den andra.
 
-##
+I databasen `egytalk` slår du ihop `user` och `post` med fälten `uid`. När två tabeller har fält med samma namn skriver du tabellnamnet framför, som `user.uid` och `post.uid`.
 
-## \*SQL med flera tabeller
+```sql
+SELECT * FROM user JOIN post ON user.uid = post.uid;
+```
 
-### INNER JOIN
+Resultatet innehåller alla fält från båda tabellerna. Här visas bara några av dem:
 
-Med *INNER JOIN* kan man “slå ihop” två tabeller till en, om två kolumner i vardera tabell matchar varandra. Här skall primärnyckel i ena tabellen matcha den främmande nyckeln i den andra tabellen.
+| username | pid | post_txt |
+| --- | --- | --- |
+| byhe | 2 | I morgon åker vi till Mallis |
+| byhe | 5 | Mycket för lite |
+| haev | 4 | Det här tycker jag fler borde läsa |
+| maju | 1 | Jag mår bra i dag |
+| maju | 3 | Kul fest i går |
 
-Vi tittar på exemplet med databasen *egytalk*. Vi slår ihop tabellerna *user* och *post* med fälten *uid*.
+Felix (`fefe`) finns inte med i resultatet. Hans `uid` finns inte i tabellen `post`, så det finns ingen matchning. `JOIN` är samma sak som `INNER JOIN`.
 
-Vi måste nu använda tabellnamnet tillsammans med fältnamnet (*tabellnamn.fältnamn*) för att separera tabellerna åt.
+Så här hämtar du Henrik Bygrens inlägg med det senaste först:
 
-**user**\
-![](../.img/05-databashantering/databashantering-19.png)
+```sql
+SELECT post.post_txt, post.date
+FROM user
+JOIN post ON user.uid = post.uid
+WHERE user.firstname = 'Henrik' AND user.surname = 'Bygren'
+ORDER BY post.date DESC;
+```
 
-**post**
+Flera användare kan ha samma namn. Därför hämtar du oftast inlägg med användarens `uid` i stället.
 
-![](../.img/05-databashantering/databashantering-20.png)
+Så här hämtar du kommentarerna till inlägget med `pid` 2. Tabellen `comment` skapar du i uppgift 4.
 
-|                                                      |
-|------------------------------------------------------|
-| SELECT \* FROM user JOIN post ON user.uid = post.uid |
+```sql
+SELECT comment.comment_txt, comment.date, user.firstname, user.surname
+FROM comment
+JOIN user ON user.uid = comment.uid
+WHERE comment.pid = 2
+ORDER BY comment.date DESC;
+```
 
-Ger resultatet
+I databasen `world` hämtar du alla städer i Sverige så här:
 
-![](../.img/05-databashantering/databashantering-21.png)\
-\
-Lägg märke till att Felix med *uid = 1180012d-57f3-4dc4-…* inte finns med i resultatet. Detta beror på att hans *uid* inte finns med i tabellen post. Därmed finns det ingen koppling.
+```sql
+SELECT city.Name
+FROM city
+JOIN country ON city.CountryCode = country.Code
+WHERE country.Name = 'Sweden';
+```
 
-Vill man endast få ut statusuppdateringar från “Henrik Bygren” sorterade med senaste överst kan man skriva.
+### LEFT JOIN och RIGHT JOIN
 
-|  |
-|----|
-| SELECT post.post_txt, post.date FROM user JOIN post ON user.uid = post.uid WHERE user.firstname = 'Henrik' AND user.surname = 'Bygren' ORDER By post.date DESC |
+I exemplet ovan föll Felix bort eftersom han saknar inlägg. Det är rimligt om du bara vill visa inlägg.
 
-Brukligt är att man använder användarens unika id, uid, när man hämtar poster från tabellen på detta sätt- Det kan finnas flera användare med samma namn.
+Vill du få med alla poster från `user`, även de som saknar matchning, använder du `LEFT JOIN` eller `RIGHT JOIN`. Vilken du väljer beror på om `user` står till vänster eller höger om `JOIN` i frågan. Här står `user` till vänster:
 
-Om vi i databasen ***world*** vill plocka ut alla städer i Sverige kan vi skriva.
+```sql
+SELECT * FROM user LEFT JOIN post ON user.uid = post.uid;
+```
 
-|  |
-|----|
-| SELECT city.Name FROM city JOIN country ON city.CountryCode = country.Code WHERE country.Name = 'Sweden' |
+| username | pid | post_txt |
+| --- | --- | --- |
+| byhe | 2 | I morgon åker vi till Mallis |
+| byhe | 5 | Mycket för lite |
+| fefe | NULL | NULL |
+| haev | 4 | Det här tycker jag fler borde läsa |
+| maju | 1 | Jag mår bra i dag |
+| maju | 3 | Kul fest i går |
 
-Några fler exempel med JOIN
+Felix finns nu med, och fälten från `post` är `NULL` eftersom han saknar inlägg.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em>-- Hämta alla användare och deras inlägg i databasen egytalk</em><br />
-<strong>SELECT</strong> * <strong>FROM</strong> <strong>user</strong> <strong>JOIN</strong> post <strong>ON</strong> user.uid = post.uid;<br />
-<br />
-<em>-- Hämta statusinlägg från en specifik användare, sorterade med nyaste först</em><br />
-<strong>SELECT</strong> post.post_txt, post.date<br />
-<strong>FROM</strong> <strong>user</strong><br />
-<strong>JOIN</strong> post <strong>ON</strong> user.uid = post.uid<br />
-<strong>WHERE</strong> user.firstname = 'Henrik' <strong>AND</strong> user.surname = 'Bygren'<br />
-<strong>ORDER</strong> <strong>BY</strong> post.date <strong>DESC</strong>;</p>
-<p><em>-- Hämta kommentarer till ett specifikt statusinlägg me pid = 2</em><br />
-<strong>SELECT</strong> comment.comment_txt, comment.date, user.firstname, user.surname<br />
-<strong>FROM</strong> <strong>comment</strong><br />
-<strong>JOIN</strong> <strong>user</strong> <strong>ON</strong> user.uid = comment.uid<br />
-<strong>WHERE</strong> comment.pid = 2<br />
-<strong>ORDER</strong> <strong>BY</strong> comment.date <strong>DESC</strong>;<br />
-<br />
-<em>-- Hämta alla städer i Sverige från databasen world</em><br />
-<strong>SELECT</strong> city.Name<br />
-<strong>FROM</strong> city<br />
-<strong>JOIN</strong> country <strong>ON</strong> city.CountryCode = country.Code<br />
-<strong>WHERE</strong> country.Name = 'Sweden';</p></td>
-</tr>
-</tbody>
-</table>
+## Läs mer
 
-### RIGHT JOIN och LEFT JOIN
+### Filmer
 
-I förra exemplet föll Felix bort eftersom hans *uid* inte matchade *uid* i tabellen *post* . Detta är vettigt om vi endast vill publicera statusuppdateringar.
+- [Databashantering, grunderna](https://youtu.be/__tbk7y6rE0) går igenom relationsdatabaser.
+- [Introduktion till phpMyAdmin och import av worldDB](https://youtu.be/FOcIgbQ2KZ0) visar hur du importerar databasen `world`.
+- [Skapa databaser, tabeller och relationer](https://youtu.be/dlwscY4E0UE) visar hur du skapar `egytalk` och referensintegritet.
+- [SQL, grunder](https://youtu.be/C14NTSgiZlE) går igenom `SELECT`, `INSERT`, `UPDATE` och `DELETE`.
+- [SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14) går igenom `JOIN`.
 
-Om vi nu vill ha med alla poster från tabellen *user* även om koppling saknas, kan vi göra detta med LEFT eller RIGHT JOIN. Vilken vi väljer beror på om tabellen *user* ligger till höger eller vänster om JOIN i SQL-satsen. I Detta fall ligger *user* till vänster om JOIN och *status* till höger.
+### Presentationer
 
-|                                                           |
-|-----------------------------------------------------------|
-| SELECT \* FROM user LEFT JOIN post ON user.uid = post.uid |
+- [Databashantering, grunder](https://docs.google.com/presentation/d/1T1RC9HzGojyAhIrk7Rfcqcc84qwZk7TDwIu64bVx60g/edit?usp=sharing) sammanfattar momentet.
 
-Ger resultatet
+### Externa resurser
 
-![](../.img/05-databashantering/databashantering-22.png)
+- [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) beskriver databasen `world`.
+- [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html) i phpMyAdmins dokumentation.
 
-Där NULL kommer in där post-tabellens fält står för Felix.
+[^mariadb]: Tidigare användes MySQL i kursen. MariaDB skapades av MySQL:s grundare och fungerar på samma sätt för det du gör i kursen. Se [About MariaDB](https://mariadb.org/about/).
 
-##
+[^varchar]: Tidigare var fältet `password` 80 tecken långt. En bcrypt-hash är 60 tecken, men `PASSWORD_DEFAULT` kan byta till en algoritm med längre hashar. PHP rekommenderar därför 255 tecken. Se [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php).
+
+[^xampp]: Tidigare beskrevs även XAMPP, där phpMyAdmin nås via `localhost`. Kursen använder docker-lemp, se [PHP och Docker](../00-introduktion/php-och-docker.md).
+
+[^world]: Tidigare skapade du först en tom databas `world` och importerade filen i den. Den nuvarande filen innehåller `CREATE DATABASE` och skapar databasen själv. phpMyAdmin kan även importera komprimerade filer, men bara om namnet slutar på till exempel `.sql.zip`. Se [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) och [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html).
+
+[^uuid]: Funktionen `UUID()` skapar ett 36 tecken långt id. Se [UUID](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/miscellaneous-functions/uuid) i MariaDB:s dokumentation.
+
+[^fk]: Främmande nycklar med referensintegritet kräver lagringsmotorn InnoDB, som är standard i MariaDB. Se [Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys) i MariaDB:s dokumentation.
+
+[^limit]: Tidigare stod det `LIMIT 0,5` här, vilket ger samma resultat som `LIMIT 5`. Se [LIMIT](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit) i MariaDB:s dokumentation.
