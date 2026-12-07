@@ -1,426 +1,282 @@
+---
+titel: Uppgifter i API med Express
+kurs: webbserverprogrammering-1
+moment: 06-api-med-express
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, rest-api, crud, bcrypt, jwt, cookie, mariadb]
+---
+
+# Uppgifter i API med Express
+
+_Webbserverprogrammering 1 · Moment 6 · API med Express · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+
 ## Teoriuppgifter
 
-**Moment 0**
+### Moment 0
 
-1.  Varför måste vi anropa våra php-sidor via adresserna 127.0.0.1 eller “localhost” istället för att öppna sidorna genom att klistra in sökvägen på datorn till filerna i adressfältet?
+1. Varför måste du öppna PHP-sidor via `localhost` eller `127.0.0.1` i stället för att öppna filerna direkt från datorn i webbläsaren?
+2. Ge exempel på två serverskriptspråk.
+3. Ge exempel på ett klientskriptspråk.
+4. Varför är det viktigt att förstå begreppet _exekveringsmiljö_ när du utvecklar för webben?
+5. Förklara begreppen _front-end_ och _back-end_.
 
-2.  Ge exempel på två olika serverskriptspråk
+### Moment 1
 
-3.  Ge ett exempel på ett klientskriptspråk
+1. Vad är ett HTML-formulär?
+2. Med vilka metoder kan ett HTML-formulär skicka data?
 
-4.  Varför är begreppet *exekveringsmiljö* viktigt att förstå vid webbutveckling?
+### Moment 2
 
-5.  Redogör för begreppen front-end och back-end.
+1. Beskriv likheter och skillnader mellan UTF-8 och ASCII.
+2. Om du bara ska skriva ut siffror, behöver du då ange teckenkodningen? Motivera ditt svar.
 
-**Moment 1**
+### Moment 3
 
-1.  Vad är ett html-formulär?
+1. Beskriv likheter och skillnader mellan cookies och sessionsvariabler.
 
-2.  Med vilka metoder kan man skicka data från ett html-formulär?
+### Det här momentet
 
-**Moment 2**
+1. Vad är Express?
+2. Vad är en middleware-funktion?
+3. Genomgången installerar paketet `cors`. Varför behövs det?
+4. Vad står CRUD för?
+   1. Vilka HTTP-metoder, till exempel `GET`, `POST`, `PUT` och `DELETE`, motsvarar de fyra operationerna i ett REST API?
+   2. Vilka SQL-satser, till exempel `SELECT`, `INSERT`, `UPDATE` och `DELETE`, motsvarar de fyra operationerna?
+5. Vad används filen `.env` till? Vad måste du tänka på när du använder `.env` och Git?
+6. bcrypt
+   1. Vad är bcrypt?
+   2. Vad är ett _salt_, och varför är det viktigt?
+7. JWT
+   1. Vad står JWT för, och vilka tre delar består en JWT av?
+   2. Innehållet i en JWT är oftast bara Base64url-kodat, inte krypterat. Varför kan servern ändå lita på innehållet?
 
-1.  Beskriv likheter och skillnader mellan UTF-8 och ASCII.
+## API med databasen egytalk
 
-2.  Om jag endast skall skriva ut siffror, behöver jag då ange vilken teckenkodning som används? Motivera! Här får du undersöka och tänka, alternativt använda google.
+Uppgifterna är användbara i slutprojektet i Webbutveckling 2 på de högre betygsnivåerna.
 
-**Moment 3**
+Alla uppgifter utgår från projektet [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/). Följ [README](kod/docker-nodejs-auth-egytalk/README.md) för att starta det. Databasen `egytalk` behöver tabellerna `user`, `post` och `comment` från [uppgifterna i moment 5](../05-databashantering/uppgifter.md).
 
-1.  Beskriv skillnader och likheter mellan cookies och sessionsvariabler. Sök på nätet!
-
-**Detta moment**
-
-1.  Vad är Express JS?
-
-2.  Vad är middleware-funktioner?
-
-3.  I teorin installeras paketet "cors". Varför behövs det?
-
-4.  Vad står CRUD för, och
-
-    1.  hur mappar de fyra funktionerna mot motsvarande HTTP-metoder (t.ex. GET, POST, PUT, DELETE) i ett REST API?
-
-    2.  vilka SQL-satser (som SELECT, INSERT, UPDATE, DELETE) motsvarar respektive funktion?"
-
-5.  Det är brukligt att .env-filer i ett projekt har ett syfte. Vilket?\
-    Vad bör man tänka på med dessa filer när man arbetar med git?
-
-6.  Vad är
-
-    1.  bcrypt?
-
-    2.  Vad är ett "salt" i bcrypt och varför är det viktigt.
-
-7.  JWT
-
-    1.  Vad står JWT för och vilka tre delar består en token av?
-
-    2.  Informationen i en JWT är oftast bara Base64-kodad, inte krypterad. Varför kan servern ändå lita på innehållet när den tar emot en JWT?
-
-## <span class="mark">Praktiska uppgifter på API med databasen egytalk</span>
-
-|  |  |
-|----|----|
-| ![](../.img/06-api-med-express/uppgifter-1.png) | Uppgifterna kommer till nytta i slutprojektet för Webbutveckling 2 på de högsta betygsnivåerna. |
+Exempelsvaren nedan är körda med Node.js 26 och MariaDB 11.8 mot testdata. Dina `uid` och datum blir andra.
 
 ### Uppgift 1
 
-1.  Klona projektet: [<u>https://github.com/ByHe/docker-nodejs-auth-egytalk</u>](https://github.com/ByHe/docker-nodejs-auth-egytalk)\
-    Samtliga uppgifter bygger på projektet. Bör redan vara gjort.
+1. Variablerna `response` och `result` i `www/server/router.mjs` har inte konsekventa namn. Ge dem konsekventa namn.
+2. Skapa funktionen `getUserFromUid(uid)`, som hämtar användaren med ett visst `uid` utan lösenordshashen. Låt `getUserFromCookie()` använda den, så att samma kod inte finns på två ställen.[^getuserfromuid]
 
-2.  Variablerna, respons och **result,** i koden är inte konsekvent i sin namngivning.\
-    Rätta till!
+### Uppgift 2 (svårare)
 
-3.  Koden i funktionerna **getUserFromCookie** och **getUserFromUid** har mycket gemensamt. Refaktorisera koden i funktionerna.
+Bara tre middleware-funktioner ska fungera utan inloggning:
 
-### ⬈Uppgift 2
+- `router.post('/users', ...)`
+- `router.post('/auth', ...)`
+- `router.post('/logout', ...)`
 
-De enda middleware-funktioner som inte behöver autentisering (via cookie) är
+I stället för att kontrollera cookien i varje skyddad funktion kan du lägga en middleware-funktion efter de tre funktionerna men före de andra:
 
-- router.post('/users', async function (req, res)
+```js
+router.use(async function (req, res, next) {
+   // Kontrollera cookien här
+})
+```
 
-- router.post('/auth', async function (req, res)
+Kontrollera att cookien innehåller en giltig JWT. Anropa i så fall `next()`, så att resten av middleware-funktionerna körs. Annars svarar funktionen med `{ success: false }`.[^router-use]
 
-- router.post('/logout', function (req, res)
+### Uppgift 3 (svårare)
 
-En alternativ lösning är att lägga middleware-funktionen "router.get('/\*', async function (req, res, **next**)" efter dessa funktioner men före övriga funktioner.
+- **Ändpunkt:** `/api/users/:uid`
+- **Metod:** `GET`
 
-Kontrollera att cookien är giltig. Om så är fallet kör next() så är resterande middleware-funktioner giltiga.
+Skapa en ändpunkt som returnerar förnamn, efternamn och användarnamn för användaren med ett visst `uid`. Bara inloggade användare ska kunna anropa den.
 
-### **⬈**Uppgift 3
+Anropet kan se ut så här:
 
-**Endpoint:** api/users/\[uid\]\
-**Method:** GET
+```text
+http://localhost/api/users/faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d
+```
 
-Skall hämta förnamn, efternamn och användarnamn tillhörande en användare med angivet uid. Skall endast vara tillgänglig för inloggad i EgyTalk.
+Svaret kan se ut så här:
 
-**Exempel:**
+```json
+{
+    "success": true,
+    "userInfo": {
+        "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+        "firstName": "Julia",
+        "surName": "Mak",
+        "userName": "maju"
+    }
+}
+```
 
-Anrop: http://localhost/api/users/62b26c2c-8ac5-11ef-b1ac-0242ac143003
+### Uppgift 4 (svårare)
 
-Resultat:
+- **Ändpunkt:** `/api/posts/:uid`
+- **Metod:** `GET`
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>{</p>
-<p>"success": true,</p>
-<p>"userInfo": {</p>
-<p>"uid": "62b26c2c-8ac5-11ef-b1ac-0242ac143003",</p>
-<p>"firstName": "Pontus",</p>
-<p>"surName": "Höjer",</p>
-<p>"userName": "hopo"</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Skapa en ändpunkt som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit.
 
-### ⬈Uppgift 4
+Anropet kan se ut så här:
 
-**Endpoint:** api/posts/\[uid\]\
-**Method:** GET
+```text
+http://localhost/api/posts/faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d
+```
 
-Skapa ett API som tar emot ett uid och returnerar alla postade inlägg av personen med angivet uid.
+Svaret kan se ut så här:
 
-**Exempel:**
+```json
+{
+    "success": true,
+    "posts": [
+        {
+            "pid": 1,
+            "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+            "post_txt": "Jag mår bra i dag",
+            "date": "2022-10-27T20:22:34.000Z"
+        },
+        {
+            "pid": 3,
+            "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+            "post_txt": "Kul fest i går",
+            "date": "2022-10-20T19:33:09.000Z"
+        }
+    ]
+}
+```
 
-Anrop: http://localhost/api/posts/4f999910-585e-11ed-807c-0242ac1e0003
+### Uppgift 5 (svårast)
 
-Resultat:
+- **Ändpunkt:** `/api/posts/:uid`
+- **Metod:** `GET`
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>{</mark></p>
-<p><mark>"success": true,</mark></p>
-<p><mark>"posts": [</mark></p>
-<p><mark>{</mark></p>
-<p><mark>"pid": 3,</mark></p>
-<p><mark>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</mark></p>
-<p><mark>"post_txt": "Kalle!",</mark></p>
-<p><mark>"date": "2022-10-27T15:01:54.000Z"</mark></p>
-<p><mark>},</mark></p>
-<p><mark>{</mark></p>
-<p><mark>"pid": 8,</mark></p>
-<p><mark>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</mark></p>
-<p><mark>"post_txt": "Skall på konsert i kväll. Häng på!",</mark></p>
-<p><mark>"date": "2022-11-01T17:39:15.000Z"</mark></p>
-<p><mark>}</mark></p>
-<p><mark>]</mark></p>
-<p><mark>}</mark></p></td>
-</tr>
-</tbody>
-</table>
+Utöka ändpunkten från uppgift 4 så att den även returnerar personens namn och kommentarerna till varje inlägg. Svaret ska visa vem som skrev varje kommentar och när.
 
-### ⬆Uppgift 5
+Algoritm:
 
-**Endpoint:** api/posts/\[uid\]\
-**Method:** GET
+1. Hämta personens alla inlägg och spara dem i arrayen `posts`.
+2. Loopa igenom `posts` och hämta kommentarerna till varje inlägg.
+3. Lägg kommentarerna i inlägget under en ny nyckel, till exempel `comments`.
 
-**Utvidgning av uppgift 4**\
-Skapa ett API som tar emot ett uid och returnerar alla postade inlägg med kommentarer. Vem som skrivit kommentarerna och när skall även framgå i resultatet.
+Svaret kan se ut så här:
 
-Algoritm
+```json
+{
+    "success": true,
+    "userInfo": {
+        "firstname": "Julia",
+        "surname": "Mak"
+    },
+    "posts": [
+        {
+            "pid": 1,
+            "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+            "post_txt": "Jag mår bra i dag",
+            "date": "2022-10-27T20:22:34.000Z",
+            "comments": [
+                {
+                    "cid": 1,
+                    "pid": 1,
+                    "comment_txt": "Skönt att höra!",
+                    "date": "2022-10-27T21:05:10.000Z",
+                    "uid": "79a8c722-887a-492a-8f4e-3d5b6c7e8f90",
+                    "firstname": "Eva",
+                    "surname": "Hansson"
+                }
+            ]
+        },
+        {
+            "pid": 3,
+            "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+            "post_txt": "Kul fest i går",
+            "date": "2022-10-20T19:33:09.000Z",
+            "comments": [
+                {
+                    "cid": 2,
+                    "pid": 3,
+                    "comment_txt": "Det var det!",
+                    "date": "2022-10-21T09:12:44.000Z",
+                    "uid": "1180012d-57f3-4dc4-9a1e-0c2f6d1b7a10",
+                    "firstname": "Henrik",
+                    "surname": "Bygren"
+                },
+                {
+                    "cid": 3,
+                    "pid": 3,
+                    "comment_txt": "Håller med.",
+                    "date": "2022-10-21T11:30:02.000Z",
+                    "uid": "72036e5c-517d-11ed-bdc3-0242ac120002",
+                    "firstname": "Felix",
+                    "surname": "Fellert"
+                }
+            ]
+        }
+    ]
+}
+```
 
-1.  Hämta alla poster för en person som sparas i arrayen **posts**.
+### Uppgift 6 (svårast)
 
-2.  Loopa igenom arrayen posts
+- **Ändpunkt:** `/api/posts`
+- **Metod:** `GET`
 
-3.  och hämta alla kommentarer till varje post
+Skapa en ändpunkt som returnerar alla inlägg med kommentarer. Svaret ska visa vem som skrev varje inlägg och kommentar och när.
 
-4.  Lägg till i arrayen, posts, kommentarerna till den aktuella posten. Ett nytt associativt index behövs. I mitt fall "comments", se nedan på resultatet av körningen.
+Anropet kan se ut så här:
 
-**Exempel:**
+```text
+http://localhost/api/posts
+```
 
-Anrop: http://localhost/api/posts/4f999910-585e-11ed-807c-0242ac1e0003
+Början av svaret kan se ut så här:
 
-Resultat:
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>{</p>
-<p>"success": true,</p>
-<p>"userInfo": {</p>
-<p>"firstname": "Anders",</p>
-<p>"surname": "Larsson",</p>
-<p>},</p>
-<p>"posts": [</p>
-<p>{</p>
-<p>"pid": 3,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Kalle!",</p>
-<p>"date": "2022-10-27T15:01:54.000Z",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 2,</p>
-<p>"pid": 3,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"comment_txt": "Bra",</p>
-<p>"date": "2022-11-02T07:27:15.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Skall på konsert i kväll. Häng på!",</p>
-<p>"date": "2022-11-01T17:39:15.000Z",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 3,</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "Test 1",</p>
-<p>"date": "2022-11-02T09:07:51.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>},</p>
-<p>{</p>
-<p>"cid": 5,</p>
-<p>"pid": 8,</p>
-<p>"uid": "9d6e1ae5-59ea-11ed-a460-0242c0a81002",</p>
-<p>"comment_txt": "Jepp! Du har rätt.",</p>
-<p>"date": "2022-12-02T08:24:17.000Z",</p>
-<p>"firstname": "Björn",</p>
-<p>"surname": "Åberg"</p>
-<p>}</p>
-<p>]</p>
-<p>}</p>
-<p>]</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-### ⬆Uppgift 6
-
-**Endpoint:** api/posts\
-**Method:** GET
-
-Skapa ett API som returnerar alla postade inlägg med kommentarer. Vem som skrivit inlägg/kommentarerna och vid vilket datum samt tid ska även framgå i resultatet.
-
-**Exempel:**
-
-Anrop: http://localhost/api/posts/
-
-Resultat:
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>{</p>
-<p>"success": true,</p>
-<p>"posts": [</p>
-<p>{</p>
-<p>"pid": 3,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Kalle!",</p>
-<p>"date": "2022-10-27T15:01:54.000Z",</p>
-<p>"firstname": "Anders",</p>
-<p>"surname": "Larsson",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 2,</p>
-<p>"pid": 3,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"comment_txt": "Bra",</p>
-<p>"date": "2022-11-02T07:27:15.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 1,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Hej",</p>
-<p>"date": "2022-10-30T15:01:02.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 1,</p>
-<p>"pid": 1,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "Kommentar från Henrik Bygren eller...",</p>
-<p>"date": "2022-11-02T07:20:22.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>},</p>
-<p>{</p>
-<p>"cid": 6,</p>
-<p>"pid": 1,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "asdas",</p>
-<p>"date": "2024-01-24T08:14:32.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 5,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Bra skrivet.",</p>
-<p>"date": "2022-11-01T08:36:51.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 4,</p>
-<p>"pid": 5,</p>
-<p>"uid": "4556c7b3-59c0-11ed-bf0e-0242ac1f0002",</p>
-<p>"comment_txt": "Kul det du skriver!",</p>
-<p>"date": "2022-12-02T09:21:52.000Z",</p>
-<p>"firstname": "Filip",</p>
-<p>"surname": "Älgström"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 6,</p>
-<p>"uid": "ffa6fea0-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Intressant inlägg!",</p>
-<p>"date": "2022-11-01T09:36:51.000Z",</p>
-<p>"firstname": "Mia",</p>
-<p>"surname": "Johansson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 7,</p>
-<p>"uid": "ffa6fea0-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "KOmmer hem idag.",</p>
-<p>"date": "2022-11-01T08:39:15.000Z",</p>
-<p>"firstname": "Mia",</p>
-<p>"surname": "Johansson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Skall på konsert i kväll. Häng på!",</p>
-<p>"date": "2022-11-01T17:39:15.000Z",</p>
-<p>"firstname": "Anders",</p>
-<p>"surname": "Larsson",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 3,</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "Test 1",</p>
-<p>"date": "2022-11-02T09:07:51.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>},</p>
-<p>{</p>
-<p>"cid": 5,</p>
-<p>"pid": 8,</p>
-<p>"uid": "9d6e1ae5-59ea-11ed-a460-0242c0a81002",</p>
-<p>"comment_txt": "Jepp! Du har rätt.",</p>
-<p>"date": "2022-12-02T08:24:17.000Z",</p>
-<p>"firstname": "Björn",</p>
-<p>"surname": "Åberg"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 9,</p>
-<p>"uid": "4556c4c5-59c0-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Hej Test",</p>
-<p>"date": "2023-03-31T08:49:47.000Z",</p>
-<p>"firstname": "Ajna",</p>
-<p>"surname": "Andersson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 10,</p>
-<p>"uid": "79e89465-5b5b-11ed-9e4f-0242c0a82002",</p>
-<p>"post_txt": "Jobbigt med SQL-prov!!",</p>
-<p>"date": "2023-05-15T08:17:48.000Z",</p>
-<p>"firstname": "Börje",</p>
-<p>"surname": "Nilsson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 11,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Jag skall gå på Studentbalen om ni andra går.",</p>
-<p>"date": "2023-05-07T08:13:18.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 12,</p>
-<p>"uid": "4556c4c5-59c0-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Kul!",</p>
-<p>"date": "2024-02-05T09:27:53.000Z",</p>
-<p>"firstname": "Ajna",</p>
-<p>"surname": "Andersson",</p>
-<p>"comments": []</p>
-<p>}</p>
-<p>]</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```json
+{
+    "success": true,
+    "posts": [
+        {
+            "pid": 1,
+            "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+            "post_txt": "Jag mår bra i dag",
+            "date": "2022-10-27T20:22:34.000Z",
+            "firstname": "Julia",
+            "surname": "Mak",
+            "comments": [
+                {
+                    "cid": 1,
+                    "pid": 1,
+                    "comment_txt": "Skönt att höra!",
+                    "date": "2022-10-27T21:05:10.000Z",
+                    "uid": "79a8c722-887a-492a-8f4e-3d5b6c7e8f90",
+                    "firstname": "Eva",
+                    "surname": "Hansson"
+                }
+            ]
+        },
+        {
+            "pid": 2,
+            "uid": "1180012d-57f3-4dc4-9a1e-0c2f6d1b7a10",
+            "post_txt": "I morgon åker vi till Mallis",
+            "date": "2022-10-30T05:12:00.000Z",
+            "firstname": "Henrik",
+            "surname": "Bygren",
+            "comments": []
+        }
+    ]
+}
+```
 
 ### Uppgift 7
 
-Alla inlägg och kommentarer ska sorteras i datumordning.
+Se till att ändpunkternas inlägg och kommentarer sorteras efter datum.
+
+[^getuserfromuid]: Tidigare bad uppgiften dig att refaktorisera funktionerna `getUserFromCookie` och `getUserFromUid`, men `getUserFromUid` finns inte i projektet.
+
+[^router-use]: Tidigare föreslog uppgiften `router.get('/*', ...)`. Express 5 kräver att jokertecken har ett namn, och `router.get()` gäller bara anrop med metoden `GET`. `router.use()` gäller alla metoder. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
