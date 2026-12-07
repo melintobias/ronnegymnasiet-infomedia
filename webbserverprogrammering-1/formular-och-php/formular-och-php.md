@@ -1,543 +1,405 @@
-# Vad är PHP?
+---
+titel: Formulär och PHP
+kurs: webbserverprogrammering-1
+moment: formular-och-php
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, formulär, html, post, get, variabler]
+---
 
-- PHP betyder “Hypertext Preprocessor”.
+# Formulär och PHP
 
-- PHP är ett serverskriptspråk. Detta innebär att koden har webbservern som exekveringsmiljö.
+_Webbserverprogrammering 1 · Formulär och PHP · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- PHP kan ta emot och behandla data från formulär, filer och databaser*.\*
+PHP är ett serverskriptspråk: koden körs på webbservern. PHP kan ta emot och behandla data från formulär, filer och databaser. I det här momentet använder vi PHP för att ta emot och behandla formulärdata.
 
-Vi kommer i detta moment använda PHP för att ta emot och behandla formulärdata. Om du vill köra php-program lokalt på din dator, så kan du hämta och installera xampp. Xampp innehåller en webbserver med stöd för bl a. PHP. Senare under kursen kommer ni få tillgång till en egen linuxserver.
+Du kör PHP-koden i webbservermiljön [docker-lemp](https://github.com/ByHe/docker-lemp), se [Introduktion till PHP och Docker](../introduktion/php-och-docker.md).[^xampp]
 
-# Formulär
+## Formulär
 
-Ett formulär består oftast av ett antal [<u>inmatningselement</u>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) och en "skicka-knapp".
+Ett formulär består oftast av några [inmatningselement](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) och en skicka-knapp.
 
-![](../img/formular-och-php/formular-och-php-1.png)
+![Ett formulär med en textruta, en textyta, en kryssruta, två radioknappar och knappen Skicka.](../.img/formular-och-php/formular-och-php-formularelement.png)
 
-## Formulär med enkla textrutor
+### Textrutor
 
-Samtliga formulär kommer ha en skicka knapp, även om den i nuläget inte används. Placera koden där du vill att formuläret skall ligga på sidan. För bättre utseende krävs css!
+Alla formulär i exemplen har en skicka-knapp, även om den inte gör något än. Placera koden där formuläret ska ligga på sidan. Utseendet styr du med CSS.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;form&gt;<br />
-&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;<br />
-&lt;input type="text"&gt;<br />
-&lt;br&gt;<br />
-&lt;input type="submit" value="Skicka"&gt;<br />
-&lt;/form&gt;<img src="../img/formular-och-php/formular-och-php-2.png" /></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<form>
+  <label for="namn">Namn</label><br>
+  <input type="text" id="namn">
+  <br>
+  <input type="submit" value="Skicka">
+</form>
+```
 
-I nästa exempel kommer jag använda attributet name för att senare kunna skilja på datan som skrivs in i de två textrutorna.
+Attributet `for` kopplar etiketten till fältet med samma `id`. Klickar användaren på etiketten hamnar markören i fältet, och skärmläsare läser upp etiketten.[^label]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;form&gt;<br />
-&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;<br />
-&lt;input type="text" name="namn"&gt;<br />
-&lt;br /&gt;<br />
-&lt;label&gt;Telefon&lt;/label&gt;&lt;br /&gt;<br />
-&lt;input type="text" name="telefon"&gt;<br />
-&lt;br /&gt;<br />
-&lt;input type="submit" value="Skicka"&gt;<br />
-&lt;/form&gt;<img src="../img/formular-och-php/formular-och-php-3.png" /></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+I nästa exempel får fälten attributet `name`. Med det skiljer PHP-koden senare på data från de två textrutorna.
 
-## Formulär med textyta
+```html
+<form>
+  <label for="namn">Namn</label><br>
+  <input type="text" id="namn" name="namn">
+  <br>
+  <label for="telefon">Telefon</label><br>
+  <input type="tel" id="telefon" name="telefon">
+  <br>
+  <input type="submit" value="Skicka">
+</form>
+```
 
-I en textyta eller textarea kan man mata in större texter på flera rader. Den är användbar om användaren skall skicka ett meddelande eller liknande.
+### Textyta
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;form action="sidor/nysida.php" method="post"&gt;<br />
-&lt;label&gt;Namn&lt;/label&gt;&lt;br&gt;<br />
-&lt;input type="text" name="namn"&gt;<br />
-&lt;br&gt;<br />
-&lt;label&gt;Meddelande&lt;/label&gt;&lt;br&gt;<br />
-&lt;textarea name="meddelande" cols="45" rows="5"&gt;<br />
-&lt;/textarea&gt;<br />
-&lt;br&gt;<br />
-&lt;input type="submit" value="Skicka"&gt;<br />
-&lt;/form&gt;<img src="../img/formular-och-php/formular-och-php-4.png" /></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+I en textyta, `textarea`, skriver användaren längre texter på flera rader, till exempel ett meddelande.
 
-## Skicka formulärdata
+```html
+<form>
+  <label for="namn">Namn</label><br>
+  <input type="text" id="namn" name="namn">
+  <br>
+  <label for="meddelande">Meddelande</label><br>
+  <textarea id="meddelande" name="meddelande" cols="45" rows="5"></textarea>
+  <br>
+  <input type="submit" value="Skicka">
+</form>
+```
 
-När man klickar på knappen ”Skicka” skall formulärets indata skickas och behandlas. Formulärdata kan skickas med metoderna ***post*** och ***get***. Vi måste ange vart datan skall skickas. Lämpligen till en ny sida. Här visas hur man skickar datan till en ny sida. För att bearbeta datan krävs att vi kan lite PHP, vilket jag tar upp i nästa avsnitt.
+### Skicka formulärdata
 
-Följande attribut måste anges i form-taggen.
+När användaren klickar på **Skicka** ska formulärets data skickas och behandlas. I `form`-taggen anger du vart data ska skickas och med vilken metod:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;form action="sidor/nysida.php" method="post"&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<form action="sidor/nysida.php" method="post">
+```
 
-Nu kommer sidan ***nysida.php*** som ligger i underkatalogen ***sidor*** att anropas. Metoden för att skicka formulärdatan anges här till *post*.
+Nu anropas sidan `nysida.php` i undermappen `sidor`, och data skickas med metoden `post`. Formulärdata kan skickas med metoderna `get` och `post`:
 
-Prova att byta ut metoden till **get**. När du klickar på skickaknappen hämtas *nysida.php* från webbservern, om du skapat denna sida. Lägg märke till adressen i adressfältet. Hur skiljer sig den åt jämfört med när du använder metoden **post**.
+- **`get`** lägger data i adressen, till exempel `nysida.php?namn=Kalle`. Adressen kan sparas som bokmärke, men data syns i adressfältet och i webbserverns loggar.
+- **`post`** skickar data i själva anropet, så det syns inte i adressen. Använd `post` för lösenord och för formulär som ändrar något, till exempel sparar ett meddelande.[^get-post]
 
-# PHP
+Prova att byta metod till `get` och skicka formuläret. Hur skiljer sig adressen i adressfältet mot när du använder `post`?
 
-Namnet ***PHP*** betyder PHP: hypertext preprocessor och är ett så kallat serverskriptspråk.
+## PHP
 
-Språket PHP är i sin syntax ganska likt C++ och Java, vilket underlättar om man tidigare programmerat i något av de språken. För att kunna använda PHP krävs det att din server stödjer PHP. En bra PHP-dokumentation finns på sidan [<u>www.php.net</u>](http://www.php.net/).
+PHP:s syntax påminner om C++ och Java, vilket underlättar om du har programmerat i något av de språken. Dokumentationen finns på [php.net](https://www.php.net/manual/en/).
 
-Så här fungerar en PHP-sida
+En PHP-sida fungerar så här:
 
-1.  PHP-sidan anropas av en dator (klient).
+1. Klienten begär PHP-sidan från servern.
+2. Servern kör all PHP-kod på sidan.
+3. Servern skickar resultatet till klienten.
 
-2.  Innan sidan skickas från servern, tolkas och exekveras all php-kod på sidan.
+Klienten ser alltså aldrig PHP-koden, bara resultatet.
 
-3.  Därefter skickas den bearbetade sidan till den klient som anropat den.
+### Kom igång
 
-En konsekvens av detta är att den klient som anropar sidan inte kan se php-koden, bara resultatet av den.
+En sida med PHP-kod ska ha ändelsen `.php`, till exempel `index.php`. PHP-koden skrivs mellan `<?php` och `?>`. Varje sats avslutas med semikolon, `;`. Kommentarer skrivs efter `//` på samma rad eller mellan `/*` och `*/`.
 
-## Kom igång med PHP
+Den vanligaste utskriften är `echo`. Även `print` och, för den som programmerat C, `printf` fungerar.[^echo]
 
-Om din sida innehåller PHP-kod skall sidan ha suffixet php (t ex. index.php). I html-koden ska PHP-kod inneslutas mellan taggarna ***\<?php*** och ***?\>***. Alla satser avlutas med ett semikolon (;). Kommentarer skrivs ut efter ***//*** på samma rad eller mellan ***/\**** och ***\*/***.
+```php
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>PHP-test</title>
+  </head>
+  <body>
+    <h1>PHP-kod</h1>
+    <p>Det går bra att blanda HTML-kod med PHP-kod!</p>
+    <?php
+    /* Mitt första PHP-program */
+    echo "<h2>Hej PHP</h2>";
+    ?>
+  </body>
+</html>
+```
 
-För att skriva text på en webbsida finns en rad olika funktioner. Den vanligaste är ***echo*** som gör en utskrift. För C programmerare kan nämnas att även ***printf*** fungerar utmärkt liksom print. Vi tittar på ett enkelt exempel.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;body&gt;<br />
-&lt;h1&gt;PHP kod&lt;/h1&gt;<br />
-&lt;p&gt;Det går bra att blanda htmlkod med phpkod!&lt;/p&gt;<br />
-&lt;?php<br />
-/* Mitt första php första php-program */<br />
-echo("&lt;h1&gt;Hello PHP&lt;/h1&gt;");<br />
-?&gt;<br />
-&lt;/body&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-Spara som phptest.php i din webbkatalog och testkör på din server. Välj att visa källa i din webbläsare och notera resultatet.
+Spara filen som `phptest.php` i webbserverns publika mapp och öppna den i webbläsaren. Visa sidans källkod och jämför med filen.
 
 ### Variabler
 
-En variabel kan liknas vid ett minne på en miniräknare. Man kan lagra olika värden av varierande typ som heltal, flyttal, text mm. En och samma variabel kan innehålla både text och tal, (fast inte samtidigt förstås).
+En variabel kan liknas vid minnet på en miniräknare. Den lagrar ett värde, till exempel ett heltal, ett decimaltal eller en text. Samma variabel kan innehålla text vid ett tillfälle och ett tal vid ett annat.
 
-Decimaltal skrivs med en punkt som decimalavskiljare: 3,34 skrivs 3.34. Nedan visas ett exempel med några olika variabler. Tänk på att ***\$nr1*** är inte samma variabel som ***\$Nr1***. PHP skiljer på små och stora bokstäver.
+- Variabler börjar med `$`.
+- Decimaltal skrivs med punkt: 3,34 skrivs `3.34`.
+- PHP skiljer på stora och små bokstäver: `$nr1` och `$Nr1` är olika variabler.
+- Strängar sätts ihop med punkt, `.`, och **inte** med `+` som i Java.
 
-Strängar, text, slår man ihop olika delar med tecknet ”.” och **inte** med + tecknet som i Java.
+```php
+<?php
+$namn = "Kalle";
+echo "Hej " . $namn; // Sätter ihop "Hej " och $namn
+echo "<br><br>";     // Två radbrytningar för luftens skull
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;body&gt;<br />
-&lt;?php<br />
-$name = "Kalle";<br />
-echo("Hej ".$name); // Sammanslagnig av "hej " och $name<br />
-echo("&lt;br&gt;&lt;br&gt;"); // två radbrytningar för att få lite luft<br />
-$Nr1 = 5;<br />
-$Nr2 = 3;<br />
-$sum = $Nr1 + $Nr2;<br />
-echo("Summan av " . $Nr1 . " och " . $Nr2 . " är " . $sum);<br />
-echo("&lt;br&gt;&lt;br&gt;");<br />
-$div=$Nr1/$Nr2;<br />
-echo("Kvoten av " . $Nr1 . " och " . $Nr2 . " är " . $div);<br />
-echo("&lt;br&gt;&lt;br&gt;");<br />
-?&gt;<br />
-&lt;/body&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+$nr1 = 5;
+$nr2 = 3;
+$summa = $nr1 + $nr2;
+echo "Summan av " . $nr1 . " och " . $nr2 . " är " . $summa;
+echo "<br><br>";
 
-Vid många tillfällen vill man öka eller minska en variabels värde. I tabellen visas de olika varianter som finns i php.
+$kvot = $nr1 / $nr2;
+echo "Kvoten av " . $nr1 . " och " . $nr2 . " är " . $kvot;
+```
 
-|                         |                  |                  |
-|-------------------------|------------------|------------------|
-| **Operation**           | **Alternativ 1** | **Alternativ 2** |
-| Variabeln ökas med 1    | \$x = \$x+1;     | \$x++;           |
-| Variabeln minskas med 1 | \$x = \$x-1;     | \$x--;           |
-| Variabeln ökar med 5    | \$x = \$x+5      | \$x+=5;          |
-| Variabeln fördubblas    | \$x = 2\*\$x;    | \$x\*=2          |
+Ofta vill du öka eller minska en variabels värde:
 
-### 
+| Operation               | Alternativ 1   | Alternativ 2 |
+| ----------------------- | -------------- | ------------ |
+| Variabeln ökar med 1    | `$x = $x + 1;` | `$x++;`      |
+| Variabeln minskar med 1 | `$x = $x - 1;` | `$x--;`      |
+| Variabeln ökar med 5    | `$x = $x + 5;` | `$x += 5;`   |
+| Variabeln fördubblas    | `$x = 2 * $x;` | `$x *= 2;`   |
 
-# Formulär och php
+## Formulär och PHP
 
-Vi ska nu skapa en sida med ett formulär. När man klickar på “Skicka” knappen skall en sida med php-kod anropas. PHP-sidan skall endast skriva ut den data som tagits emot.
+Nu skapar vi ett formulär som anropar en PHP-sida när användaren klickar på **Skicka**. PHP-sidan skriver ut det den har tagit emot.
 
-Skapa sidan med formuläret och döp sidan med valfritt namn.
+`namn.html`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;<br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8"&gt;<br />
-&lt;title&gt;Formulär och PHP&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;h1&gt;Namntest&lt;/h1&gt;<br />
-&lt;form action="wellCome.php" method="post"&gt;<br />
-&lt;label&gt;Förnamn&lt;/label&gt;&lt;br /&gt;<br />
-&lt;input name="forNamn" type="text" size="20"&gt; &lt;br&gt;<br />
-&lt;label&gt;Efternamn&lt;/label&gt;&lt;br /&gt;<br />
-&lt;input name="efterNamn" type="text" size="20"&gt;&lt;br&gt;<br />
-&lt;input name="submit" type="submit" value="Skicka"&gt;<br />
-&lt;/form&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Formulär och PHP</title>
+  </head>
+  <body>
+    <h1>Namntest</h1>
+    <form action="valkommen.php" method="post">
+      <label for="fornamn">Förnamn</label><br>
+      <input type="text" id="fornamn" name="fornamn" size="20"><br>
+      <label for="efternamn">Efternamn</label><br>
+      <input type="text" id="efternamn" name="efternamn" size="20"><br>
+      <input type="submit" value="Skicka">
+    </form>
+  </body>
+</html>
+```
 
-Eftersom formuläret anropar sidan ***wellCome.php***, så *måste* vår php-sida döpas till samma namn och placeras i samma katalog (ingen sökväg är angiven).
+Formuläret anropar `valkommen.php`. PHP-sidan måste därför heta så och ligga i samma mapp, eftersom ingen sökväg anges.
 
-***wellCome.php***
+`valkommen.php`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;<br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8"&gt;<br />
-&lt;title&gt;Formulär och PHP&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;h1&gt;Namn kul&lt;/h1&gt;<br />
-&lt;?php<br />
-$fnamn = $_POST['forNamn']; // forNamn och efterNamn kommer<br />
-$enamn = $_POST['efterNamn']; // från formuläret<br />
-<br />
-echo 'Hej '.$fnamn.', '.$enamn;<br />
-?&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```php
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Formulär och PHP</title>
+  </head>
+  <body>
+    <h1>Välkommen</h1>
+    <?php
+    // fornamn och efternamn kommer från formulärets name-attribut
+    $fornamn = $_POST["fornamn"] ?? "";
+    $efternamn = $_POST["efternamn"] ?? "";
 
-## Exempel med en quiz
+    echo "<p>Hej " . htmlspecialchars($fornamn) . " " . htmlspecialchars($efternamn) . "!</p>";
+    ?>
+  </body>
+</html>
+```
 
-I exemplet kommer vi använda radioknappar i formuläret. Det speciella med radioknappar är att man grupperar dom och att endast en knapp i gruppen kan vara markerad.
+`$_POST` innehåller allt som skickats med `post`. Operatorn `??` ger en tom sträng om fältet saknas, till exempel om någon öppnar sidan utan att skicka formuläret.
 
-***quiz.html***
+Skriv alltid ut text från användaren med `htmlspecialchars()`. Funktionen gör om tecken som `<` och `>` till vanlig text, så att ingen kan smyga in egen HTML eller JavaScript på sidan.[^xss]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;<br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8" /&gt;<br />
-&lt;title&gt;Quiz med Formulär och PHP&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;h1&gt;Quiz&lt;/h1&gt;<br />
-&lt;form action="result.php" method="post"&gt;<br />
-&lt;label&gt;I vilket språk programmerar vi i på kursen?&lt;br&gt;<br />
-&lt;input type="radio" name="qOne" value="php"&gt;PHP&lt;br&gt;<br />
-&lt;input type="radio" name="qOne" value="asp"&gt;ASP&lt;br&gt;<br />
-&lt;input type="radio" name="qOne" value="jsp"&gt;JSP&lt;br&gt;&lt;br&gt;</p>
-<p>&lt;/label&gt;<br />
-&lt;label&gt;Vilket språk är ett klientskriptspråk&lt;br&gt;<br />
-&lt;input type="radio" name="qTwo" value="jsp"&gt;JSP&lt;br&gt;<br />
-&lt;input type="radio" name="qTwo" value="js"&gt;JavaScript&lt;br&gt;<br />
-&lt;input type="radio" name="qTwo" value="basic"&gt;Basic&lt;br&gt;&lt;br&gt;</p>
-<p>&lt;/label&gt;<br />
-&lt;input type="submit" value="Skicka" /&gt;<br />
-&lt;/form&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Exempel: quiz
 
-Radio-grupperna hålls samman av attributen *name="qOne"* och *name="qTwo"*.
+Exemplet använder radioknappar. Radioknappar med samma `name` bildar en grupp där bara en knapp kan vara vald.
 
-Sidan som formuläret anropar skall heta ***result.php***.
+`quiz.html`:
 
-***result.php***
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Quiz med formulär och PHP</title>
+  </head>
+  <body>
+    <h1>Quiz</h1>
+    <form action="resultat.php" method="post">
+      <fieldset>
+        <legend>Vilket språk programmerar vi i på kursen?</legend>
+        <label><input type="radio" name="fraga1" value="php"> PHP</label><br>
+        <label><input type="radio" name="fraga1" value="asp"> ASP</label><br>
+        <label><input type="radio" name="fraga1" value="jsp"> JSP</label>
+      </fieldset>
+      <fieldset>
+        <legend>Vilket språk är ett klientskriptspråk?</legend>
+        <label><input type="radio" name="fraga2" value="jsp"> JSP</label><br>
+        <label><input type="radio" name="fraga2" value="js"> JavaScript</label><br>
+        <label><input type="radio" name="fraga2" value="basic"> Basic</label>
+      </fieldset>
+      <input type="submit" value="Skicka">
+    </form>
+  </body>
+</html>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;<br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8" /&gt;<br />
-&lt;title&gt;Quiz med Formulär och PHP&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;h1&gt;Resultat&lt;/h1&gt;<br />
-&lt;?php<br />
-$points = 0;<br />
-$ansOne = $_POST['qOne'];<br />
-$ansTwo = $_POST['qTwo'];<br />
-<br />
-if($ansOne == 'php')<br />
-$points++;<br />
-if($ansTwo == 'js')<br />
-$points++;<br />
-<br />
-echo '&lt;strong&gt;Du fick '.$points.' av 2 möjliga&lt;/strong&gt;';<br />
-?&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Attributen `name="fraga1"` och `name="fraga2"` håller ihop grupperna. Elementen `fieldset` och `legend` ramar in varje fråga. Formuläret anropar `resultat.php`.
+
+`resultat.php`:
+
+```php
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Quiz med formulär och PHP</title>
+  </head>
+  <body>
+    <h1>Resultat</h1>
+    <?php
+    $poang = 0;
+    $svar1 = $_POST["fraga1"] ?? "";
+    $svar2 = $_POST["fraga2"] ?? "";
+
+    if ($svar1 === "php") {
+        $poang++;
+    }
+    if ($svar2 === "js") {
+        $poang++;
+    }
+
+    echo "<p><strong>Du fick " . $poang . " av 2 möjliga.</strong></p>";
+    ?>
+  </body>
+</html>
+```
+
+`===` jämför både värde och typ. Svarar användaren inte på en fråga finns ingen radioknapp i `$_POST`, och då ger `??` en tom sträng.[^jamforelse]
 
 ## Skicka data via länkar
 
-Ibland är det inte praktiskt att skicka information med post-metoden via formulär. I stället kan man använda metoden ***get*** och skicka vidare information till en ny sida via en länk.
+Ibland är formulär opraktiska. Med metoden `get` kan du i stället skicka data till en ny sida via en länk. Skriv ett frågetecken efter adressen, följt av ett namn och ett värde:
 
-För att göra detta skriver man efter länkadressen ett frågetecken och namnet på den blivande variabeln samt tilldelar den ett värde.
+```html
+<a href="sida.php?id=21">Nästa</a>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;a href="page.php?<strong>id=21</strong>"&gt;Nästa&lt;/a&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Flera värden skiljs åt med `&`:
 
-För att skicka flera variabler separerar man de olika variablerna med ett ***&***-tecken.
+```html
+<a href="sida.php?id=21&amp;namn=kalle&amp;alder=13">Nästa</a>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;a href="page.php?<strong>id=21&amp;name=kalle&amp;age=13</strong>"&gt;Nästa&lt;/a&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Här skickas tre värden: `id`, `namn` och `alder` med värdena `"21"`, `"kalle"` och `"13"`. Alla värden kommer fram som text.[^urlencode]
 
-I detta fall skickas och skapas tre nya variabler: id, name och age som lagrar värdena "21", "kalle" och "13".
+PHP-sidan hittar värdena i `$_GET` i stället för `$_POST`.
 
-Istället för att variabelvärden kommer i \$\_POST får vi dem nu i \$\_GET.
+`index.php`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 49%" />
-<col style="width: 3%" />
-<col style="width: 43%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em><strong>index.php</strong></em></p></td>
-<td></td>
-<td><p><em><strong>page.php</strong></em></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>&lt;a href="page.php?<strong>id=21</strong>"&gt;Nästa&lt;/a&gt;</p>
-</blockquote></td>
-<td></td>
-<td><blockquote>
-<p>&lt;?php<br />
-$info = $_GET['id'];<br />
-echo 'id = '.$info;<br />
-?&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<a href="sida.php?id=21">Nästa</a>
+```
 
-# Mer om utskrifter
+`sida.php`:
 
-## Utskrift av speciella tecken
+```php
+<?php
+$id = $_GET["id"] ?? "";
+echo "id = " . htmlspecialchars($id);
+```
 
-Om man vill skriva ut texten: Detta är ett "citat" eller?. Kan man inte skriva på följande sätt i PHP
+## Mer om utskrifter
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>echo("Detta är ett "citat" eller?");</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Specialtecken
 
-Citattecken i PHP talar om att en textsträng kommer. Om man i strängen vill skriva ut ett
+Vill du skriva ut texten _Detta är ett "citat", eller?_ fungerar inte följande:
 
-"-tecken måste man skriva \\". Föregående kod skrivs ut på följande sätt
+```php
+<?php
+// echo "Detta är ett "citat", eller?"; // Syntaxfel
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>echo("Detta är ett \"citat\" eller?");</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Citattecknen talar om för PHP var strängen börjar och slutar. Ska ett `"` ingå i strängen skriver du `\"`:
 
-Om dollartecknet (\$) skall skrivas ut skriver man ut ***\\\$*** eftersom \$ tolkas som en variabel i PHP. Backslash säger i PHP att ett specialtecken kommer. Detta innebär att så fort ett "\\" kommer så tolkar PHP-tolken att ett nu är det frågan om ett specialtecken. Om man skall skriva ut en sökväg som c:\program\iexplorer.exe. Så får man i PHP skriva
+```php
+<?php
+echo "Detta är ett \"citat\", eller?";
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>echo("c:\\program\\iexplorer.exe");</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Bakåtsnedstrecket, `\`, talar om att ett specialtecken kommer. Ska ett dollartecken skrivas ut skriver du `\$`, eftersom `$` annars tolkas som början på en variabel. Ett bakåtsnedstreck skrivs `\\`, till exempel i en sökväg i Windows:
 
-I PHP och C++ används detta till en rad olika funktioner i strängar. En viktig funktion är att skapa radbrytningar ("\n") för att skapa snygg kod på sidan.
+```php
+<?php
+echo "C:\\Users\\elev\\Dokument";
+```
 
-Testa följande
+Ett viktigt specialtecken är radbrytning, `\n`. Den gör HTML-koden lättare att läsa:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>echo("Hej alla\n");</p>
-<p>echo("Kom hem till mig");</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```php
+<?php
+echo "Hej alla\n";
+echo "Kom hem till mig";
+```
 
-På hemsidan kommer utskriften ge följande resultat
+På sidan blir resultatet `Hej alla Kom hem till mig`, eftersom webbläsaren normalt återger radbrytningen som ett mellanslag i löptext. Visar du sidans källkod ser du däremot två rader:
 
-|                          |
-|--------------------------|
-| Hej allaKom hem till mig |
+```text
+Hej alla
+Kom hem till mig
+```
 
-Men i HTML koden kommer följande att synas när man väljer “Visa källa” i webbläsaren.
+Vill du ha en radbrytning på sidan använder du `<br>`.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>Hej alla<br />
-Kom hem till mig</td>
-</tr>
-</tbody>
-</table>
+### Dubbla eller enkla citattecken
 
-## Utskrift med " eller '
+Text kan skrivas mellan dubbla (`"`) eller enkla (`'`) citattecken:
 
-I Java liksom PHP skrivs text ut mellan två citattecken ("). Det gåt i PHP även att skriva ut text mellan enkla citattecken ('). Men vad är då skillnaden?
+- Mellan dubbla citattecken tolkas specialtecken och variabler.
+- Mellan enkla citattecken skrivs texten ut som den är.
 
-Vid dubbelcitat tolkas innehållet som specialtecken och variabler.
+Prova koden nedan för att se skillnaden:
 
-Singelcitat presenterar texten "som den är".
+```php
+<?php
+$nr = 3;
+echo "talet är \n $nr";
+echo 'talet är \n $nr';
+```
 
-Testa koden nedan för att förstå skillnaden.
+Ska text skrivas direkt efter en variabel utan mellanrum, omger du variabeln med klammerparenteser:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>$nr = 3;</p>
-<p>echo("talet är \n $nr");</p>
-<p>echo('talet är \n $nr');</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```php
+<?php
+$temp = 23;
+echo "Temperaturen är {$temp}°"; // Gradtecknet direkt efter $temp
+```
 
-Ett alternativ om en text skall renderas direkt efter variabeln utan mellanrum.
+## Läs mer
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>$temp = 23;</p>
-<p>echo("Temperaturen är {$temp}˚"); // Grader-tecknet direkt intill $temp</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Filmer
+
+- [Formulär med HTML](https://youtu.be/0AOymXC5G-Y): Hur du bygger formulär med olika inmatningselement.
+- [Formulär och PHP](https://youtu.be/TbNNz0YjPSY): Hur en PHP-sida tar emot och behandlar data från ett formulär.
+- [Länk med data](https://youtu.be/270OtV6w6bo): Hur du skickar data till en PHP-sida via en länk och läser den med `$_GET`.
+
+### Presentationer
+
+- [Formulär → PHP](https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing): Hur formulärdata skickas från webbläsaren till en PHP-sida.
+
+[^xampp]: Tidigare användes programpaketet XAMPP för att köra PHP lokalt.
+
+[^label]: Se [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) på MDN.
+
+[^get-post]: Se [Sending form data](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data) på MDN.
+
+[^echo]: `echo` och `print` är språkkonstruktioner, inte funktioner, så parenteser behövs inte. Se [echo](https://www.php.net/manual/en/function.echo.php).
+
+[^xss]: Attacken kallas _cross-site scripting_ (XSS) och tas upp i momenten om säkerhet. Se [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php).
+
+[^jamforelse]: `==` jämför bara värdet och gör om typerna vid behov. Se [Comparison Operators](https://www.php.net/manual/en/language.operators.comparison.php).
+
+[^urlencode]: Innehåller ett värde mellanslag, `&` eller andra specialtecken måste det kodas, till exempel med PHP-funktionen [`urlencode()`](https://www.php.net/manual/en/function.urlencode.php).
