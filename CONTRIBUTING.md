@@ -16,6 +16,9 @@ Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsi
 
 Varje moment har en `README.md` utan frontmatter. Den innehåller momentets namn som rubrik, en synlig rad (`_Kurs · Moment 3 · Moment_`), en lista över dokumenten i planeringens ordning under `## Innehåll` (`- [Titel](fil.md) (typ)`) och momentets gemensamma [Läs mer](#läs-mer).
 
+## Extra
+Kursöverskridande resurser ligger i `extra/<grupp>/`, med samma uppbyggnad som ett moment men utan nummerprefix. I metadata är `kurs` `extra` och `moment` gruppens mappnamn. Scope är `extra,<grupp>`. Resurser som redan finns i en kurs länkas relativt i stället för att bearbetas igen.
+
 ## Material
 - Material är allt som kursplaneringen länkar till och allt som det materialet bygger på, t.ex. länkad kod, även om det saknas i planeringen.
 - Ren fördjupning länkas under [Läs mer](#läs-mer).
