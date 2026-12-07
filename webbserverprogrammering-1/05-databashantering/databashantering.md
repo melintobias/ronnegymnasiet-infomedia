@@ -295,7 +295,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^varchar]: Tidigare var fältet `password` 80 tecken långt. En bcrypt-hash är 60 tecken, men `PASSWORD_DEFAULT` kan byta till en algoritm med längre hashar. PHP rekommenderar därför 255 tecken. Se [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php).
 
-[^xampp]: Tidigare beskrevs även XAMPP, där phpMyAdmin nås via `localhost`. Kursen använder docker-lemp, se [PHP och Docker](../00-introduktion/php-och-docker.md).
+[^xampp]: Tidigare beskrevs även XAMPP, där phpMyAdmin nås via `localhost`. Kursen använder docker-lemp; se [PHP och Docker](../00-introduktion/php-och-docker.md).
 
 [^world]: Tidigare skapade du först en tom databas `world` och importerade filen i den. Den nuvarande filen innehåller `CREATE DATABASE` och skapar databasen själv. phpMyAdmin kan även importera komprimerade filer, men bara om namnet slutar på till exempel `.sql.zip`. Se [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) och [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html).
 
