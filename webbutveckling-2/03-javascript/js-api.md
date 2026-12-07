@@ -637,7 +637,7 @@ Skriptet ligger i `head`. Det går bra eftersom moduler körs först när hela H
 
 Kontrollera att de nya kunderna har lagts till genom att öppna <https://data.egyweb.se/api/company/readCustomer.php> i webbläsaren. Nya kunder hamnar sist i listan.
 
-Det finns ett [fullständigt exempel med CSS och felhantering](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?usp=sharing).
+Det finns ett [fullständigt exempel med CSS och felhantering](kund-api-kod.md).
 
 > [!NOTE]
 > `createCustomer.php` kan även anropas med en JSON-body, som beskrivs i nästa avsnitt.
@@ -713,7 +713,7 @@ Exemplet ändrar `name` och `zipcode` för kunden med `id` 2. Byt gärna kund oc
 </html>
 ```
 
-Det finns ett [fullständigt exempel med CSS och felhantering](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?usp=sharing).
+Det finns ett [fullständigt exempel med CSS och felhantering](kund-api-kod.md).
 
 ### deleteCustomer.php med fetch (DELETE – DELETE)
 
@@ -878,7 +878,7 @@ const response = await fetch(url, {
 
 ### Kod och filer
 
-- [Fullständigt exempel med CSS och felhantering](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?usp=sharing): Sidor som lägger till och uppdaterar kunder med kund-API:et.
+- [Fullständigt exempel med CSS och felhantering](kund-api-kod.md): Sidor som lägger till och uppdaterar kunder med kund-API:et.
 
 ### Externa resurser
 

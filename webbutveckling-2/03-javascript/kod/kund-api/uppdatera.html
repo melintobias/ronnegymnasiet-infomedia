@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uppdatera kund</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="customer.js" defer></script>
+  </head>
+  <body>
+    <nav aria-label="Kundexempel">
+      <a href="index.html">Skapa kund</a>
+      <a href="uppdatera.html">Uppdatera kund</a>
+    </nav>
+    <main>
+      <h1>Uppdatera kund</h1>
+      <p>
+        Använd ID:t för din egen testkund. Lämna övriga fält tomma om de ska
+        behålla sitt tidigare värde.
+      </p>
+      <form method="post" data-operation="update">
+        <label
+          >Kund-ID <input type="number" name="id" min="1" step="1" required
+        /></label>
+        <label>Namn <input name="name" /></label>
+        <label>Gatuadress <input name="street" /></label>
+        <label>Postnummer <input name="zipcode" /></label>
+        <label>Ort <input name="city" /></label>
+        <label>Telefon <input type="tel" name="phone" /></label>
+        <label
+          >Testnyckel
+          <input type="password" id="api-key" autocomplete="off" required
+        /></label>
+        <button type="submit">Uppdatera kund</button>
+      </form>
+      <p id="status" role="status"></p>
+      <pre id="result" hidden></pre>
+    </main>
+  </body>
+</html>
