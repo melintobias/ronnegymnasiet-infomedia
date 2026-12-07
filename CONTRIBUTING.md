@@ -107,6 +107,7 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `databashantering` | `db` |
 | `egytalk` | `egytalk` |
 | `formular-och-php` | `form` |
+| `html-grunder` | `html` |
 | `interaktiv-grafik` | `grafik` |
 | `introduktion` | `intro` |
 | `javascript` | `js` |
