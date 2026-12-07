@@ -6,7 +6,7 @@ Mallen är en vanlig webbplats där varje sida innehåller hela layouten. I mome
 
 ## Kör mallen
 
-1. Hämta [docker-lemp](https://github.com/ByHe/docker-lemp), se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
+1. Hämta [docker-lemp](https://github.com/ByHe/docker-lemp); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
 2. Kopiera innehållet i mappen `www/public` här till `www/public` i docker-lemp. Ersätt den befintliga `index.php`.
 3. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
 
