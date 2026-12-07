@@ -9,6 +9,8 @@
 ## Ny kurs
 Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen [`ny-kurstrad`](.claude/skills/ny-kurstrad/SKILL.md).
 
+Varje kurs har en `README.md` utan frontmatter, som momentens. Den innehåller kursens namn som rubrik, en synlig rad (`_Kurs · Planering_`), en tabell under `## Moment` med vecka, länk till momentets README och prov, samt kursens gemensamma [Läs mer](#läs-mer).
+
 ## Moment
 Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
 
