@@ -43,21 +43,6 @@ Förmågorna webben som plattform, planering, dokumentation och utvärdering, be
 
 ## Läs mer
 
-### Filmer
-
-- [HTML 5](https://youtu.be/64cX01eT9xg): Repetition av HTML5 från Webbutveckling 1.
-
-### Presentationer
-
-- [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
-
-### Dokument
-
-- [Kunskapskrav för kursen](https://docs.google.com/document/d/1FB0uuxoBtRWVdWQrlGW7H2Tkj6VDEsxjRQA_2dH_jbU/edit?usp=sharing): Kunskapskraven för betygen E, C och A i Webbutveckling 2, ordnade efter förmåga.
-- [Centralt innehåll](https://docs.google.com/document/d/17lzIzgmZsEw_irerYTL9Sw_8LcSF2Yi2iqKCTJMSYQs/edit?usp=sharing): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
-
-### Externa resurser
-
-- [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass med exempel på variabler, nästling, partials, moduler, mixins och arv.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^kursplan]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället ämnesnivåer och bedöms mot betygskriterier enligt [SKOLFS 2024:263](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2024:263/pdf).

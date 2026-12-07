@@ -1,0 +1,28 @@
+# Sass
+
+_Webbutveckling 2 · Moment 1 · Sass_
+
+## Innehåll
+
+- [Sass och SCSS](sass-scss.md) (genomgång)
+- [Uppgifter i Sass](uppgifter.md) (uppgift)
+- [Kunskapskrav och centralt innehåll i Sass](kunskapskrav-och-innehall.md) (bedömningsstöd)
+
+## Läs mer
+
+### Filmer
+
+- [HTML 5](https://youtu.be/64cX01eT9xg): Repetition av HTML5 från Webbutveckling 1.
+
+### Presentationer
+
+- [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
+
+### Dokument
+
+- [Kunskapskrav för kursen](https://docs.google.com/document/d/1FB0uuxoBtRWVdWQrlGW7H2Tkj6VDEsxjRQA_2dH_jbU/edit?usp=sharing): Kunskapskraven för betygen E, C och A i Webbutveckling 2, ordnade efter förmåga.
+- [Centralt innehåll](https://docs.google.com/document/d/17lzIzgmZsEw_irerYTL9Sw_8LcSF2Yi2iqKCTJMSYQs/edit?usp=sharing): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
+
+### Externa resurser
+
+- [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass med exempel på variabler, nästling, partials, moduler, mixins och arv.
