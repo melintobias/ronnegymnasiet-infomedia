@@ -92,3 +92,9 @@ Kursnivån (1) skrivs direkt efter förkortningen (webutv): `webutv1`
 
 | Moment | Förkortning |
 |--------|-------------|
+| `egytalk` | `egytalk` |
+| `interaktiv-grafik` | `grafik` |
+| `javascript` | `js` |
+| `sass` | `sass` |
+| `sveltekit` | `svkit` |
+| `sveltekit-api` | `svapi` |
