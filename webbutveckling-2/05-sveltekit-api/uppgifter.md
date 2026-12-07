@@ -36,27 +36,8 @@ Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som l
 
 ## Läs mer
 
-### Filmer
-
-- [8. Logikblock i Svelte](https://youtu.be/e4v14s8loEs). Filmen går igenom villkor, listor och asynkrona block.
-- [9. Projekt API World](https://youtu.be/f7RV8nBOGi0). Filmen introducerar projektstrukturen och World-API:et.
-- [Genomgång av API World](https://youtu.be/75tENV0764I). Filmen visar hur projektets komponenter och sidor hänger ihop.
-- [10. Route-parametrar i SvelteKit](https://youtu.be/8og3HZtC768). Filmen visar hur en landskod i sökvägen når nästa sida.
-- [11. Formulär och fetch med POST](https://youtu.be/i8UChL5A-u0). Filmen visar hur formulärdata skickas till ett API.
-- [12. Docker med SvelteKit och PHP](https://youtu.be/5LxAILvKqpw). Filmen visar kursens Docker-miljö för SvelteKit och en PHP-backend.
-
-### Presentationer
-
-- [Logikblock i Svelte](logikblock.md). Presentationen sammanfattar Sveltes logikblock med exempel.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Dokument
 
 - [SvelteKit och EGY Talk](../07-egytalk/projektbeskrivning.md). Moment 7 beskriver det större projektet med EGY Talk.
-
-- [SvelteKit och API](sveltekit-api.md). Kapitel 3 går igenom logikblock, API World, ruttparametrar, formulär och Docker.
-- [Snabbguide](../02-sveltekit/snabbguide.md). Snabbguiden visar återkommande SvelteKit-mönster.
-
-### Kod och filer
-
-- [API World](kod/api-world/README.md). Projektet är startpunkt för uppgifterna om länder och städer.
-- [Docker-mall för SvelteKit och PHP](https://github.com/ByHe/docker-lemp-sveltekit). Mallen kopplar samman SvelteKit, PHP och MariaDB.

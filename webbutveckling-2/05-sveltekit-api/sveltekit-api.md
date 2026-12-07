@@ -164,29 +164,10 @@ Om PHP-endpointen kräver en inloggningssession måste anropet få rätt session
 
 ## Läs mer
 
-### Filmer
-
-- [8. Logikblock i Svelte](https://youtu.be/e4v14s8loEs). Filmen går igenom villkor, listor och asynkrona block.
-- [9. Projekt API World](https://youtu.be/f7RV8nBOGi0). Filmen introducerar projektstrukturen och World-API:et.
-- [Genomgång av API World](https://youtu.be/75tENV0764I). Filmen visar hur projektets komponenter och sidor hänger ihop.
-- [10. Route-parametrar i SvelteKit](https://youtu.be/8og3HZtC768). Filmen visar hur en landskod i sökvägen når nästa sida.
-- [11. Formulär och fetch med POST](https://youtu.be/i8UChL5A-u0). Filmen visar hur formulärdata skickas till ett API.
-- [12. Docker med SvelteKit och PHP](https://youtu.be/5LxAILvKqpw). Filmen visar kursens Docker-miljö för SvelteKit och en PHP-backend.
-
-### Presentationer
-
-- [Logikblock i Svelte](logikblock.md). Presentationen sammanfattar Sveltes logikblock med exempel.
-
-### Dokument
-
-- [Praktiska uppgifter i SvelteKit och API](uppgifter.md). Uppgifterna bygger vidare på API World, parametrar i sökvägen och egna API:er.
-
-- [Snabbguide](../02-sveltekit/snabbguide.md). Snabbguiden samlar vanliga mönster och kommandon från SvelteKit-momentet.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Kod och filer
 
-- [API World](kod/api-world/README.md). Projektet visar länder med två sätt att läsa in data.
-- [Docker-mall för SvelteKit och PHP](https://github.com/ByHe/docker-lemp-sveltekit). Mallen innehåller Compose-konfigurationen och tjänsterna som används i kapitel 3.5.
 - [Flaggarkiv](https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz). Arkivet innehåller WebP-bilder som kan visas bredvid landuppgifterna.
 
 [^load]: Se [SvelteKits guide till load och strömning av promises](https://svelte.dev/docs/kit/load). Det äldre kursexemplet hämtade länder med `fetch` direkt från sidkomponenten och använde en separat variabel för laddningsläget.

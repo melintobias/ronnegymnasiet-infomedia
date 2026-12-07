@@ -61,19 +61,7 @@ I exemplet är namnen unika och fungerar som nycklar. För objekt från ett API 
 
 ## Läs mer
 
-### Filmer
-
-- [8. Logikblock i Svelte](https://youtu.be/e4v14s8loEs). Filmen går igenom villkor, listor och asynkrona block.
-- [9. Projekt API World](https://youtu.be/f7RV8nBOGi0). Filmen introducerar projektstrukturen och World-API:et.
-- [Genomgång av API World](https://youtu.be/75tENV0764I). Filmen visar hur projektets komponenter och sidor hänger ihop.
-- [10. Route-parametrar i SvelteKit](https://youtu.be/8og3HZtC768). Filmen visar hur en landskod i sökvägen når nästa sida.
-- [11. Formulär och fetch med POST](https://youtu.be/i8UChL5A-u0). Filmen visar hur formulärdata skickas till ett API.
-- [12. Docker med SvelteKit och PHP](https://youtu.be/5LxAILvKqpw). Filmen visar kursens Docker-miljö för SvelteKit och en PHP-backend.
-
-### Dokument
-
-- [SvelteKit och API](sveltekit-api.md). Kapitel 3 använder logikblock med data från ett externt API.
-- [Snabbguide](../02-sveltekit/snabbguide.md). Snabbguiden visar vanliga mönster i SvelteKit.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Externa resurser
 
