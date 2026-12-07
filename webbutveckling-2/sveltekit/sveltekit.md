@@ -1307,6 +1307,7 @@ För att använda `KeyBoard.svelte` i `Reactive.svelte` behöver du:
 
 ### Filmer
 
+- [Snabbguide](https://youtu.be/6uW4EicvPnA): Genomgång av stegen för att starta ett nytt SvelteKit-projekt.
 - [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg): Installation av Node.js och npm, som behövs för att skapa och köra SvelteKit-projekt.
 - [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ): Hur du skapar ett projekt, testkör det och bygger det med Node-adaptern.
 - [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY): Genomgång av projektmallens filer och kataloger och hur du lägger till stöd för SCSS.
@@ -1324,7 +1325,8 @@ För att använda `KeyBoard.svelte` i `Reactive.svelte` behöver du:
 
 ### Dokument
 
-- [Snabbguide till SvelteKit](snabbguide.md): Kortfattad sammanfattning av det viktigaste i SvelteKit.
+- [Snabbguide till SvelteKit](snabbguide.md): Kortfattad sammanfattning av hur du startar ett nytt SvelteKit-projekt.
+- [Miniprojekt 1: Front-end-ramverk och SCSS](miniprojekt-1.md): Uppgiften att göra om slutprojektet från Webbutveckling 1 till ett SvelteKit-projekt med komponenter och SCSS.
 
 ### Kod och filer
 

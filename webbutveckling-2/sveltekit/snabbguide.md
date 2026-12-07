@@ -180,6 +180,7 @@ import Nav from "#components/Nav.svelte";
 ### Dokument
 
 - [Teorin om SvelteKit](sveltekit.md): Den utförliga genomgången av SvelteKit, från installation till komponenter, reaktivitet och props.
+- [Miniprojekt 1: Front-end-ramverk och SCSS](miniprojekt-1.md): Uppgiften att göra om slutprojektet från Webbutveckling 1 till ett SvelteKit-projekt med komponenter och SCSS.
 
 ### Kod och filer
 
