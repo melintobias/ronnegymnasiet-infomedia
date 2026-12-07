@@ -46,6 +46,9 @@ _Webbutveckling 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://githu
 - Originalförfattaren är Henrik Bygren, om inte annat framgår av dokumentet.
 - Varje namn länkar till personens GitHub-profil.
 
+## Modernisering
+Befintligt material granskas regelbundet med skillen [`modernisera`](.claude/skills/modernisera/SKILL.md), som öppnar en PR per moment på grenen `modernisera/<kurs>/<moment>`.
+
 ## Commits
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) på svenska, med scope `kurs,moment`:
 
