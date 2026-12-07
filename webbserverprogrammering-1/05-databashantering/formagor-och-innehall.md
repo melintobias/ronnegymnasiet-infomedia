@@ -1,129 +1,60 @@
-Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i Databashantering
+kurs: webbserverprogrammering-1
+moment: 05-databashantering
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [databaser, sql, mariadb, bedömning, gy11]
+---
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+# Förmågor och innehåll i Databashantering
 
-2.  ~~Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.~~
+_Webbserverprogrammering 1 · Moment 5 · Databashantering · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  ~~Dokumentation av utvecklingsprocess och färdig produkt.~~
+Bedömningsstödet kopplar [genomgången](databashantering.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+## Centralt innehåll i momentet
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv varför dynamiska webbplatser lagrar data i en databas och ge exempel på olika databashanterare. |
+| Grundfunktioner i ett programspråk | Skriv SQL-frågor med `SELECT`, `INSERT`, `UPDATE` och `DELETE`, och skapa lösenordshashar med PHP. |
+| HTTP och samspel mellan klient och server | Förklara hur webbservern, PHP och databashanteraren samarbetar när en sida hämtar data. |
+| Datalagring i relationsdatabas | Skapa databaser och tabeller med primärnycklar, främmande nycklar och referensintegritet i phpMyAdmin. |
+| Teckenkodning | Välj teckenkodningen `utf8mb4` och en svensk kollationering så att å, ä och ö lagras och sorteras rätt. |
+| Kodpraxis | Ge databaser, tabeller och fält tydliga och konsekventa namn och välj lämpliga datatyper. |
+| Grundläggande säkerhet | Skapa en databasanvändare med bara de rättigheter som behövs och lagra lösenord som hashar. |
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+## Förmågor som du tränar
 
-7.  Datalagring i relationsdatabas eller med annan teknik.
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Förklara hur primärnycklar och främmande nycklar kopplar ihop tabeller. |
+| Planera och utvärdera | Planera vilka tabeller och fält en webbapplikation behöver innan du skapar dem. |
+| Separera logik | Lagra innehållet i databasen i stället för direkt i koden eller i filer. |
+| Strukturera och skriva kod | Skriv läsbara SQL-frågor med en sats per rad och tabellnamn framför fältnamn vid `JOIN`. |
+| Lagra data mellan sidvisningar | Lagra användare, inlägg och kommentarer permanent i databasen `egytalk`. |
+| Identifiera hot | Beskriv vad som kan hända om en databasanvändare har för många rättigheter. |
+| Använda fackspråk | Använd begrepp som post, fält, primärnyckel, främmande nyckel, index och referensintegritet när du redovisar. |
 
-8.  Teckenkodning. Begrepp, standarder och handhavande.
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur utförligt du förklarar tekniken, hur avancerad lösning du har för permanent datalagring och vilka sårbarheter du identifierar.
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
+## Läs mer
 
-10. ~~Applikationsarkitektur och separation av olika slags logik.~~
+### Filmer
 
-11. ~~Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.~~
+- [Databashantering, grunderna](https://youtu.be/__tbk7y6rE0) går igenom relationsdatabaser.
+- [Introduktion till phpMyAdmin och import av worldDB](https://youtu.be/FOcIgbQ2KZ0) visar hur du importerar databasen `world`.
+- [Skapa databaser, tabeller och relationer](https://youtu.be/dlwscY4E0UE) visar hur du skapar `egytalk` och referensintegritet.
+- [SQL, grunder](https://youtu.be/C14NTSgiZlE) går igenom `SELECT`, `INSERT`, `UPDATE` och `DELETE`.
+- [SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14) går igenom `JOIN`.
 
-12. Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.
+### Presentationer
 
-Förmågor som tränas på momentet
-
-<table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 27%" />
-<col style="width: 28%" />
-<col style="width: 26%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>Förmåga/Kunskap</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg E</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg C</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg A</strong></p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p><strong>Teknik och betydelse</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>översiktligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Planering, dokumentation och utvärdering</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>översiktligt</strong> applikationens funktion.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> applikationens funktion <strong>och arkitektur</strong>.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation. <strong>Vid behov reviderar eleven planen.</strong></p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> och nyanserat applikationens funktion, <strong>arkitektur och mjukvarugränssnitt.</strong></p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationsarkitektur, separation av logik</p>
-</blockquote></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare applikationen där presentations­logiken <strong>i begränsad utsträckning</strong> är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Utveckla applikationer enligt standarder och riktlinjer för god praxis</p>
-</blockquote></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>i begränsad utsträckning</strong> är <strong>läsbar</strong> och <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>några tester.</strong></p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>utförligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>god</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>flera tester,</strong> <strong>även manuella.</strong></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationslogik för såväl server- som klientsidan</p>
-</blockquote></td>
-<td><p>Applikationen uppvisar <strong>enkel</strong> funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>datapersistens mellan sidvisningar</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>permanent datalagring</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering <strong>för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt</strong> och tillhandahåller en lösning <strong>med viss komplexitet</strong> för <strong>permanent datalagring</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Identifiera och motarbeta attacker genom effektiva åtgärder.</p>
-</blockquote></td>
-<td><p>Eleven identifierar ett <strong>fåtal</strong> sårbarheter eller hot och vidtar <strong>enkla</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar <strong>flera</strong> sårbarheter eller hot och vidtar <strong>avancerade</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Kommunikation</p>
-</blockquote></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet enkel</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med säkerhet</strong> terminologi.</p></td>
-</tr>
-</tbody>
-</table>
+- [Databashantering, grunder](https://docs.google.com/presentation/d/1T1RC9HzGojyAhIrk7Rfcqcc84qwZk7TDwIu64bVx60g/edit?usp=sharing) sammanfattar momentet.
