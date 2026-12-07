@@ -12,6 +12,8 @@ Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen
 ## Moment
 Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
 
+Varje moment har en `README.md` utan frontmatter. Den innehåller momentets namn som rubrik, en synlig rad (`_Kurs · Moment 3 · Moment_`), en lista över dokumenten i planeringens ordning under `## Innehåll` (`- [Titel](fil.md) (typ)`) och momentets gemensamma [Läs mer](#läs-mer).
+
 ## Material
 - Material är allt som kursplaneringen länkar till och allt som det materialet bygger på, t.ex. länkad kod, även om det saknas i planeringen.
 - Ren fördjupning länkas under [Läs mer](#läs-mer).
@@ -57,7 +59,15 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 - Varje namn länkar till personens GitHub-profil.
 
 ## Läs mer
-Kompletterande länkar samlas under `## Läs mer`, sist i dokumentet (före fotnoterna). Länkarna grupperas under H3-rubriker i denna ordning; tomma grupper utelämnas:
+Kompletterande länkar samlas under `## Läs mer`. Länkar som gäller hela momentet, t.ex. momentets filmer och presentationer, står en gång i momentets `README.md`. Länkar som bara gäller ett dokument står i dokumentets egen korta `## Läs mer`, sist i dokumentet (före fotnoterna). Den inleds med en hänvisning till README:
+
+```markdown
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+```
+
+Momentets egna dokument länkas bara under Läs mer med ankare till ett visst avsnitt, eftersom README listar dem. Länkarna grupperas under H3-rubriker i denna ordning; tomma grupper utelämnas:
 
 1. Filmer
 2. Presentationer
