@@ -1,389 +1,429 @@
-# Varför SCSS
+---
+titel: Sass och SCSS
+kurs: webbutveckling-2
+moment: sass
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [sass, scss, css]
+---
 
-I det centrala innehållet för kursen står det "*Språk med stöd för variabler för att förenkla CSS-generering"*, vilket SCSS har. SCSS Skapar även en mer struktureras "css-kod", d.v.s. förenklar css-generieringen.
+# Sass och SCSS
 
-## SCSS, SASS eller LESS
+_Webbutveckling 2 · Sass · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-SCSS är relativt ny och brukar ibland lite slarvigt benämnas SASS. SCSS är en vidareutveckling av SASS. Det finns även andra tekniker för detta ändamål som exempelvis LESS.
+## Varför Sass
 
-## Hur fungerar SCSS
+Kursens centrala innehåll omfattar ”språk med stöd för variabler för att förenkla CSS-generering”.[^kursplan] Sass är ett sådant språk. Med Sass blir stilmallarna dessutom mer strukturerade och lättare att underhålla.
 
-CSS är en statisk fil som styr designen på våra sidor. Med SCSS kan vi använda variabler och funktioner/metoder för att skapa css-regler. Det går även att skriva css-reglerna på ett mer strukturerat sätt.
+## Sass, SCSS och Less
 
-Nu kan inte html sidor läsa scss-filer. SCSS och SASS är så kallade **preprocessorer**. Det innebär att den scss-fil vi skapat måste först pre-processas med ett SCSS-programm till en ren css-fil som vi sedan kan länka in i vår html-sida.
+Sass är språket, och det har två syntaxer:[^syntax]
 
-## Installation av scss i VS Code
+- **SCSS** (filändelsen `.scss`) bygger på CSS. All giltig CSS är också giltig SCSS. Den här genomgången använder SCSS.
+- **Den indragna syntaxen** (filändelsen `.sass`) är den ursprungliga. Den använder indrag i stället för klammerparenteser och semikolon.
 
-Installera paketet "Live Sass Compiler".
+Eftersom SCSS är den vanligaste syntaxen kallas den ofta för Sass. Less är ett annat språk med samma syfte.
 
-För att starta sass-kompileringen måste man klicka på "Watch Sass" längst ner i VS Code.
+## Så fungerar Sass
 
-## Arbeta med SCSS/SASS
+En CSS-fil styr designen på webbsidor. I Sass kan du dessutom använda variabler, nästlade regler och mixins för att skapa CSS-reglerna.
 
-1.  Skapa nu en scss-fil med namnet ***style.scss*** med följande kod.
+Webbläsare kan inte läsa Sass. Sass är en **preprocessor**: en kompilator översätter först scss-filen till en vanlig css-fil, som du sedan länkar in i HTML-sidan.
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>$bgcolor</strong>: <strong>lightgray</strong>;<br />
-<strong>$textcolor</strong>: <strong>darkblue</strong>;</p>
-<p><strong>$fontsize</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>body</strong> {</p>
-<p><strong>background-color</strong>: <strong>$bgcolor;</strong><br />
-<strong>color</strong>: <strong>$textcolor</strong>;<br />
-<strong>font-size</strong>: <strong>$fontsize</strong>;<br />
-}</p></td>
-</tr>
-</tbody>
-</table>
+## Installera en Sass-kompilator i VS Code
 
-2.  Spara och kontrollera att filen ***style.css*** skapats korrekt. Det är denna fil som kan länkas in i html-filer. Så fort du ändrar i sass-filen och sparar kommer css-filen uppdateras med nytt innehåll.
+1. Installera tillägget [Live Sass Compiler](https://marketplace.visualstudio.com/items?itemName=glenn2223.live-sass) av Glenn Marks.[^tillagg]
+2. Starta kompileringen genom att klicka på **Watch Sass** i statusfältet längst ner i VS Code.
 
-3.  Om du skapar en index-fil i samma katalog som som ***style.scss*** så länkar du in ***style.css*** genom att skriva i head-taggen\
-    \
-    \<**link href="style.css" rel="stylesheet" type="text/css"**\>
+## Arbeta med SCSS
+
+1. Skapa filen `style.scss` med följande kod:
+
+   ```scss
+   $bgcolor: lightgray;
+   $textcolor: darkblue;
+   $fontsize: 1.2rem;
+
+   body {
+     background-color: $bgcolor;
+     color: $textcolor;
+     font-size: $fontsize;
+   }
+   ```
+
+2. Spara och kontrollera att filen `style.css` har skapats i samma mapp. Det är den filen du länkar in i HTML. Varje gång du sparar scss-filen uppdateras css-filen.
+3. Skapa en HTML-fil i samma mapp och länka in `style.css` i elementet `head`:[^type]
+
+   ```html
+   <link rel="stylesheet" href="style.css" />
+   ```
 
 ## Grunderna i SCSS
 
-|  |  |
-|----|----|
-| ![](sass-scss/media/image2.png) | [<u>Testa ett färdigt exempel online</u>](https://codesandbox.io/p/sandbox/frosty-currying-ng4t43?file=%2Fsrc%2Fsass%2Fstyle.scss%3A41%2C2&layout=%257B%2522sidebarPanel%2522%253A%2522EXPLORER%2522%252C%2522rootPanelGroup%2522%253A%257B%2522direction%2522%253A%2522horizontal%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522id%2522%253A%2522ROOT_LAYOUT%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522clvbyfmmv00062v6fuqjaa98p%2522%252C%2522sizes%2522%253A%255B100%252C0%255D%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522EDITOR%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522id%2522%253A%2522clvbyfmmu00022v6fu004gvnl%2522%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522SHELLS%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522SHELLS%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522SHELLS%2522%252C%2522id%2522%253A%2522clvbyfmmu00032v6f5qikymh5%2522%257D%255D%252C%2522sizes%2522%253A%255B100%255D%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522DEVTOOLS%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522DEVTOOLS%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522DEVTOOLS%2522%252C%2522id%2522%253A%2522clvbyfmmu00052v6fhqlh8xd9%2522%257D%255D%252C%2522sizes%2522%253A%255B100%255D%257D%255D%252C%2522sizes%2522%253A%255B54.41406792568503%252C45.58593207431497%255D%257D%252C%2522tabbedPanels%2522%253A%257B%2522clvbyfmmu00022v6fu004gvnl%2522%253A%257B%2522tabs%2522%253A%255B%257B%2522id%2522%253A%2522clvbyfmmu00012v6f6oyd01nv%2522%252C%2522mode%2522%253A%2522permanent%2522%252C%2522type%2522%253A%2522FILE%2522%252C%2522filepath%2522%253A%2522%252Findex.html%2522%252C%2522state%2522%253A%2522IDLE%2522%257D%252C%257B%2522id%2522%253A%2522clvc2sbzn00022v6f5xjrc77e%2522%252C%2522mode%2522%253A%2522permanent%2522%252C%2522type%2522%253A%2522FILE%2522%252C%2522initialSelections%2522%253A%255B%257B%2522startLineNumber%2522%253A41%252C%2522startColumn%2522%253A2%252C%2522endLineNumber%2522%253A41%252C%2522endColumn%2522%253A2%257D%255D%252C%2522filepath%2522%253A%2522%252Fsrc%252Fsass%252Fstyle.scss%2522%252C%2522state%2522%253A%2522IDLE%2522%257D%255D%252C%2522id%2522%253A%2522clvbyfmmu00022v6fu004gvnl%2522%252C%2522activeTabId%2522%253A%2522clvc2sbzn00022v6f5xjrc77e%2522%257D%252C%2522clvbyfmmu00052v6fhqlh8xd9%2522%253A%257B%2522tabs%2522%253A%255B%257B%2522id%2522%253A%2522clvbyfmmu00042v6fy7qgmil9%2522%252C%2522mode%2522%253A%2522permanent%2522%252C%2522type%2522%253A%2522UNASSIGNED_PORT%2522%252C%2522port%2522%253A0%252C%2522path%2522%253A%2522%252F%2523%2522%257D%255D%252C%2522id%2522%253A%2522clvbyfmmu00052v6fhqlh8xd9%2522%252C%2522activeTabId%2522%253A%2522clvbyfmmu00042v6fy7qgmil9%2522%257D%252C%2522clvbyfmmu00032v6f5qikymh5%2522%253A%257B%2522tabs%2522%253A%255B%255D%252C%2522id%2522%253A%2522clvbyfmmu00032v6f5qikymh5%2522%257D%257D%252C%2522showDevtools%2522%253Atrue%252C%2522showShells%2522%253Afalse%252C%2522showSidebar%2522%253Atrue%252C%2522sidebarPanelSize%2522%253A15%257D) |
-
-När man skriver i scss-filer går det bra att även skriva vanliga css-regler. Det går med andra ord bra att blanda css och scss.
-
-I kursen kommer vi gå igenom grunderna i scss. Om du vill fördjupa dig i "SASS" eller SCSS kan du gå till [<u>https://sass-lang.com/guide</u>](https://sass-lang.com/guide)
-
-Jag kommer gå igenom detta avsnitt med utgångspunkt från enkla kod-exempel.
+I en scss-fil kan du blanda vanliga CSS-regler och SCSS. Avsnitten nedan går igenom grunderna med enkla kodexempel. Du kan också [testa ett färdigt exempel i CodeSandbox](https://codesandbox.io/p/sandbox/frosty-currying-ng4t43).
 
 ### Variabler
 
-Variabler namnges med \$-tecknet före. Synligheten fungerar på samma sätt som i PHP. Här har jag skapat globala variabler som fungerar till alla regler.
+Variabelnamn börjar med `$`. En variabel som deklareras utanför alla regler är global och kan användas i hela filen. En variabel som deklareras inuti en regel gäller bara i den regeln.[^variabler]
 
-<table style="width:95%;">
-<colgroup>
-<col style="width: 95%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>$bgcolor</strong>: <strong>lightgray</strong>;<br />
-<strong>$textcolor</strong>: <strong>darkblue</strong>;</p>
-<p><strong>$fontsize</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>body</strong> {</p>
-<p><strong>background-color</strong>: <strong>$bgcolor</strong><br />
-<strong>color</strong>: <strong>$textcolor</strong>;<br />
-<strong>font-size</strong>: <strong>$fontsize</strong>;<br />
-}</p></td>
-</tr>
-</tbody>
-</table>
+```scss
+$bgcolor: lightgray;
+$textcolor: darkblue;
+$fontsize: 1.2rem;
 
-Vinsten är om man har samma värden på flera olika ställen går det lätt att byta genom att ändra värdet på variabeln.
+body {
+  background-color: $bgcolor;
+  color: $textcolor;
+  font-size: $fontsize;
+}
+```
 
-CSS har också stöd för variabler
+Om samma värde används på flera ställen räcker det att ändra variabeln för att byta värdet överallt.
 
-
+CSS har också egna variabler, så kallade anpassade egenskaper (custom properties):
 
+```css
 :root {
-
---bgcolor: lightgray;
-
---textcolor: darkblue;
-
---fontsize: 1.2rem;
-
+  --bgcolor: lightgray;
+  --textcolor: darkblue;
+  --fontsize: 1.2rem;
 }
 
 body {
-
-background-color: var(--bgcolor);
-
-color: var(--textcolor);
-
-font-size: var(--fontsize);
-
+  background-color: var(--bgcolor);
+  color: var(--textcolor);
+  font-size: var(--fontsize);
 }
+```
 
-
+Skillnaden är att Sass ersätter sina variabler med värdena när filen kompileras. CSS-variabler finns kvar i webbläsaren och kan ändras medan sidan visas, till exempel i en mediefråga eller med JavaScript.[^variabler]
 
 ### Nästlade regler
 
-Detta gör att våra regler hålls ihop mycket bättre. Det blir enklare att se vilka regler som hör till vad
+Nästlade regler håller ihop det som hör till samma del av sidan, så att det blir lättare att se vilka regler som hör till vad. Det är framför allt nästlingen som ger SCSS bättre struktur.[^nastling]
 
-<table>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>SCSS</strong></p></td>
-<td style="text-align: left;"><p>CSS</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p><strong>header</strong> {</p>
-<p><strong>img</strong>{</p>
-<p><strong>border</strong>: 1<strong>px solid red</strong>;</p>
-<p>}</p>
-<p><strong>nav</strong> {</p>
-<p><strong>ul</strong> {</p>
-<p><strong>li</strong> {</p>
-<p><strong>display</strong>: <strong>inline-block</strong>;</p>
-<p><strong>list-style-type</strong>: <strong>none</strong>;</p>
-<p><strong>a</strong> {</p>
-<p><strong>text-decoration</strong>: <strong>none</strong>;</p>
-<p><strong>color</strong>: <strong>#0B770E</strong>;</p>
-<p><strong>&amp;</strong>:<strong>hover</strong> {</p>
-<p><strong>color</strong>: <strong>red</strong>;</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-<td style="text-align: left;"><p><strong>header img</strong> {</p>
-<p><strong>border</strong>: 1<strong>px solid red</strong>;</p>
-<p>}</p>
-<p><strong>header nav ul li</strong> {</p>
-<p><strong>display</strong>: <strong>inline-block</strong>;</p>
-<p><strong>list-style-type</strong>: <strong>none</strong>;</p>
-<p>}</p>
-<p><strong>header nav ul li a</strong> {</p>
-<p><strong>text-decoration</strong>: <strong>none</strong>;</p>
-<p><strong>color</strong>: <strong>#0B770E</strong>;</p>
-<p>}</p>
-<p><strong>header nav ul li a</strong>:<strong>hover</strong> {</p>
-<p><strong>color</strong>: <strong>red</strong>;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+SCSS:
 
-Allt som tillhör header kommer nu vara samlat på ett och samma ställe. Lägg även märke till hur pseudoklasser används.
+```scss
+header {
+  img {
+    border: 1px solid red;
+  }
 
-Detta är det som framförallt skapar bättre struktur.
+  nav {
+    ul {
+      li {
+        display: inline-block;
+        list-style-type: none;
+
+        a {
+          text-decoration: none;
+          color: #0b770e;
+
+          &:hover {
+            color: red;
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Resultat (CSS):
+
+```css
+header img {
+  border: 1px solid red;
+}
+header nav ul li {
+  display: inline-block;
+  list-style-type: none;
+}
+header nav ul li a {
+  text-decoration: none;
+  color: #0b770e;
+}
+header nav ul li a:hover {
+  color: red;
+}
+```
+
+Allt som hör till `header` är nu samlat på ett ställe. Tecknet `&` står för den överordnade selektorn, så `&:hover` inuti `a` blir `a:hover`. Så skriver du pseudoklasser i nästlade regler.
 
 ### Arv med @extend
 
-Om man har vissa regler som återkommer, kan man skapa en samling regler som sedan kan ärvas med nyckelordet ***@extend***.
+Om vissa regler återkommer kan du samla dem i en klass och låta andra selektorer ärva dem med `@extend`.
 
-<table>
-<tbody>
-<tr>
-<td><p><strong>SCSS</strong></p></td>
-<td><p>CSS</p></td>
-</tr>
-<tr>
-<td><p>.<strong>basic-font</strong>{</p>
-<p><strong>color</strong>: <strong>green</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p>}</p>
-<p><strong>p</strong>{</p>
-<p><strong>@extend</strong> .<strong>basic-font</strong>;</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.2<strong>rem</strong>;</p>
-<p>}</p>
-<p><strong>h1</strong>{</p>
-<p><strong>@extend</strong> .<strong>basic-font</strong>;</p>
-<p><strong>font-size</strong>: 2.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.5<strong>rem</strong> 0.4<strong>rem</strong> 0.8<strong>rem</strong> 0.4<strong>rem</strong>;</p>
-<p>}</p></td>
-<td><p>.<strong>basic-font</strong>, <strong>p</strong>, <strong>h1</strong> {</p>
-<p><strong>color</strong>: <strong>green</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p>}</p>
-<p><strong>p</strong> {</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.2<strong>rem</strong>;</p>
-<p>}</p>
-<p><strong>h1</strong> {</p>
-<p><strong>font-size</strong>: 2.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.5<strong>rem</strong> 0.4<strong>rem</strong> 0.8<strong>rem</strong> 0.4<strong>rem</strong>;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+SCSS:
 
-### Dela egenskaper med @mixin
+```scss
+.basic-font {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-Detta fungerar i enklaste fallet på liknande sätt som arv. Stora skillnaden med @mixin är att man även kan skicka med inparametrar som man gör till funktioner/metoder i programmering.
+p {
+  @extend .basic-font;
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
 
-**Utan inparameter**
+h1 {
+  @extend .basic-font;
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
 
-<table>
-<tbody>
-<tr>
-<td><p><strong>SCSS</strong></p></td>
-<td><p>CSS</p></td>
-</tr>
-<tr>
-<td><p><strong>@mixin basic-font{</strong></p>
-<p><strong>color: green;</strong></p>
-<p><strong>font-family: Arial, Helvetica, sans-serif;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>p{</strong></p>
-<p><strong>@include basic-font;</strong></p>
-<p><strong>font-size: 1.2rem;</strong></p>
-<p><strong>margin: 0.2rem;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>h1{</strong></p>
-<p><strong>@include basic-font;</strong></p>
-<p><strong>font-size: 2.2rem;</strong></p>
-<p><strong>margin: 0.5rem 0.4rem 0.8rem 0.4rem;</strong></p>
-<p><strong>}</strong></p></td>
-<td><p><strong>p</strong> {</p>
-<p><strong>color</strong>: <strong>green</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.2<strong>rem</strong>;</p>
-<p>}</p>
-<p><strong>h1</strong> {</p>
-<p><strong>color</strong>: <strong>green</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p><strong>font-size</strong>: 2.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.5<strong>rem</strong> 0.4<strong>rem</strong> 0.8<strong>rem</strong> 0.4<strong>rem</strong>;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Resultat (CSS):
 
-**Med inparameter**
+```css
+.basic-font,
+h1,
+p {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-<table>
-<tbody>
-<tr>
-<td><p><strong>SCSS</strong></p></td>
-<td><p>CSS</p></td>
-</tr>
-<tr>
-<td><p><strong>@mixin basic-font</strong>(<strong>$color</strong>){</p>
-<p><strong>color</strong>: <strong>$color</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p>}</p>
-<p><strong>p</strong>{</p>
-<p><strong>@include basic-font</strong>(<strong>green</strong>);</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.2<strong>rem</strong>;</p>
-<p>}</p>
-<p><strong>h1</strong>{</p>
-<p><strong>@include basic-font</strong>(<strong>#aeaeae</strong>);</p>
-<p><strong>font-size</strong>: 2.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.5<strong>rem</strong> 0.4<strong>rem</strong> 0.8<strong>rem</strong> 0.4<strong>rem</strong>;</p>
-<p>}</p></td>
-<td><p><strong>p</strong> {</p>
-<p><strong>color</strong>: <strong>green</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.2<strong>rem</strong>;</p>
-<p>}</p>
-<p><strong>h1</strong> {</p>
-<p><strong>color</strong>: <strong>#aeaeae</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>, <strong>sans-serif</strong>;</p>
-<p><strong>font-size</strong>: 2.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.5<strong>rem</strong> 0.4<strong>rem</strong> 0.8<strong>rem</strong> 0.4<strong>rem</strong>;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+p {
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
 
-### Inkludera scss filer med @import
+h1 {
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
 
-För att få bättre struktur kan det vara bra att dela upp scss (och även css) i flera filer. Dessa filer kan importeras till en annan scssfil. Självklart kan man även importera de olika filerna direkt i html i head-taggen.
+### Återanvänd regler med @mixin
 
-**header.scss**
+En mixin är ett namngivet block med regler som du infogar med `@include`. I det enklaste fallet liknar det arv, men reglerna kopieras in i varje selektor i stället för att selektorerna grupperas. Den stora skillnaden är att en mixin kan ta parametrar, precis som en funktion i programmering.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>header</strong> {</p>
-<p><strong>img</strong>{</p>
-<p><strong>border</strong>: 1<strong>px solid red</strong>;</p>
-<p>}</p>
-<p><strong>nav</strong> {</p>
-<p><strong>ul</strong> {</p>
-<p><strong>li</strong> {</p>
-<p><strong>display</strong>: <strong>inline-block</strong>;</p>
-<p><strong>list-style-type</strong>: <strong>none</strong>;</p>
-<p><strong>a</strong> {</p>
-<p><strong>text-decoration</strong>: <strong>none</strong>;</p>
-<p><strong>color</strong>: <strong>#0B770E</strong>;</p>
-<p><strong>&amp;</strong>:<strong>hover</strong> {</p>
-<p><strong>color</strong>: <strong>red</strong>;</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+**Utan parameter**
 
-Inkludera header.scss
+SCSS:
 
-<table>
-<tbody>
-<tr>
-<td><p><strong>SCSS</strong></p></td>
-<td><p><strong>CSS</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>@import "header";</strong></p>
-<p><strong>$bgcolor: lightgray;</strong></p>
-<p><strong>$textcolor: darkblue;</strong></p>
-<p><strong>$fontsize: 1.2rem;</strong></p>
-<p><strong>@mixin basic-font($color){</strong></p>
-<p><strong>color: $color;</strong></p>
-<p><strong>font-family: Arial, Helvetica, sans-serif;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>p{</strong></p>
-<p><strong>@include basic-font(green);</strong></p>
-<p><strong>font-size: 1.2rem;</strong></p>
-<p><strong>margin: 0.2rem;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>h1{</strong></p>
-<p><strong>@include basic-font(#aeaeae);</strong></p>
-<p><strong>font-size: 2.2rem;</strong></p>
-<p><strong>margin: 0.5rem 0.4rem 0.8rem 0.4rem;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>html{</strong></p>
-<p><strong>font-size: 62.5%;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>body {</strong></p>
-<p><strong>background-color: $bgcolor;</strong></p>
-<p><strong>color: $textcolor;</strong></p>
-<p><strong>font-size: $fontsize;</strong></p>
-<p><strong>}</strong></p></td>
-<td><p><strong>header img</strong> {</p>
-<p><strong>border</strong>: 1<strong>px solid red</strong>;</p>
-<p>}</p>
-<p><strong>header nav ul li</strong> {</p>
-<p><strong>display</strong>: <strong>inline-block</strong>;</p>
-<p><strong>list-style-type</strong>: <strong>none</strong>; }</p>
-<p><strong>header nav ul li a</strong> {</p>
-<p><strong>text-decoration</strong>: <strong>none</strong>;</p>
-<p><strong>color</strong>: <strong>#0B770E</strong>; }</p>
-<p><strong>header nav ul li a</strong>:<strong>hover</strong> {</p>
-<p><strong>color</strong>: <strong>red</strong>; }</p>
-<p><strong>p</strong> {</p>
-<p><strong>color</strong>: <strong>green</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>,</p>
-<p><strong>sans-serif</strong>;</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.2<strong>rem</strong>; }</p>
-<p><strong>h1</strong> {</p>
-<p><strong>color</strong>: <strong>#aeaeae</strong>;</p>
-<p><strong>font-family</strong>: <strong>Arial</strong>, <strong>Helvetica</strong>,</p>
-<p><strong>sans-serif</strong>;</p>
-<p><strong>font-size</strong>: 2.2<strong>rem</strong>;</p>
-<p><strong>margin</strong>: 0.5<strong>rem</strong> 0.4<strong>rem</strong> 0.8<strong>rem</strong> 0.4<strong>rem</strong>; }</p>
-<p><strong>html</strong> {</p>
-<p><strong>font-size</strong>: 62.5%; }</p>
-<p><strong>body</strong> {</p>
-<p><strong>background-color</strong>: <strong>lightgray</strong>;</p>
-<p><strong>color</strong>: <strong>darkblue</strong>;</p>
-<p><strong>font-size</strong>: 1.2<strong>rem</strong>; }</p></td>
-</tr>
-</tbody>
-</table>
+```scss
+@mixin basic-font {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+  @include basic-font;
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
+
+h1 {
+  @include basic-font;
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
+
+Resultat (CSS):
+
+```css
+p {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
+
+h1 {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
+
+**Med parameter**
+
+SCSS:
+
+```scss
+@mixin basic-font($color) {
+  color: $color;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+  @include basic-font(green);
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
+
+h1 {
+  @include basic-font(#aeaeae);
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
+
+Resultat (CSS):
+
+```css
+p {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
+
+h1 {
+  color: #aeaeae;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
+
+### Dela upp koden i flera filer med @use
+
+Koden blir lättare att överblicka om du delar upp den i flera filer och läser in dem i en huvudfil med `@use`.[^import] En fil som bara ska läsas in av andra scss-filer kallas en _partial_. Dess namn börjar med understreck, till exempel `_header.scss`, och Sass skapar då ingen egen css-fil av den.[^partial]
+
+`_header.scss`:
+
+```scss
+header {
+  img {
+    border: 1px solid red;
+  }
+
+  nav {
+    ul {
+      li {
+        display: inline-block;
+        list-style-type: none;
+
+        a {
+          text-decoration: none;
+          color: #0b770e;
+
+          &:hover {
+            color: red;
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`style.scss` läser in `_header.scss`. Understrecket och filändelsen skrivs inte ut, och `@use` måste stå först i filen:
+
+```scss
+@use "header";
+
+$bgcolor: lightgray;
+$textcolor: darkblue;
+$fontsize: 1.2rem;
+
+@mixin basic-font($color) {
+  color: $color;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: $bgcolor;
+  color: $textcolor;
+  font-size: $fontsize;
+}
+
+p {
+  @include basic-font(green);
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
+
+h1 {
+  @include basic-font(#aeaeae);
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
+
+Resultat (`style.css`):
+
+```css
+header img {
+  border: 1px solid red;
+}
+header nav ul li {
+  display: inline-block;
+  list-style-type: none;
+}
+header nav ul li a {
+  text-decoration: none;
+  color: #0b770e;
+}
+header nav ul li a:hover {
+  color: red;
+}
+
+body {
+  background-color: lightgray;
+  color: darkblue;
+  font-size: 1.2rem;
+}
+
+p {
+  color: green;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.2rem;
+  margin: 0.2rem;
+}
+
+h1 {
+  color: #aeaeae;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.2rem;
+  margin: 0.5rem 0.4rem 0.8rem 0.4rem;
+}
+```
+
+## Läs mer
+
+### Filmer
+
+- [HTML 5](https://youtu.be/64cX01eT9xg): Repetition av HTML5 från Webbutveckling 1.
+
+### Presentationer
+
+- [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
+
+### Dokument
+
+- [Kunskapskrav för kursen](https://docs.google.com/document/d/1FB0uuxoBtRWVdWQrlGW7H2Tkj6VDEsxjRQA_2dH_jbU/edit?usp=sharing): Kunskapskraven för betygen E, C och A i Webbutveckling 2, ordnade efter förmåga.
+- [Centralt innehåll](https://docs.google.com/document/d/17lzIzgmZsEw_irerYTL9Sw_8LcSF2Yi2iqKCTJMSYQs/edit?usp=sharing): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
+
+### Externa resurser
+
+- [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass med exempel på variabler, nästling, partials, moduler, mixins och arv.
+
+[^kursplan]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025.
+
+[^syntax]: Sass, [Syntax](https://sass-lang.com/documentation/syntax/).
+
+[^tillagg]: Det ursprungliga tillägget med samma namn, av Ritwick Dey, underhålls inte längre och har ersatts av Glenn Marks version ([vscode-live-sass-compiler](https://github.com/glenn2223/vscode-live-sass-compiler)). Du kan också köra den officiella kompilatorn i terminalen med `npx sass --watch style.scss style.css`, vilket kräver Node.js. Se [Install Sass](https://sass-lang.com/install/).
+
+[^type]: Tidigare skrevs ofta `type="text/css"` i `link`. Attributet behövs inte, eftersom CSS är standard för stilmallar. Se MDN, [`<link>`: The External Resource Link element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link).
+
+[^variabler]: Sass, [Variables](https://sass-lang.com/documentation/variables/).
+
+[^nastling]: CSS har numera också inbyggd nästling, som alla stora webbläsare stöder sedan 2023. Se MDN, [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting).
+
+[^import]: Tidigare användes `@import "header";`. Regeln `@import` är föråldrad sedan Dart Sass 1.80.0 (oktober 2024) och kommer att tas bort i Dart Sass 3.0.0. Till skillnad från `@import` läser `@use` in varje fil bara en gång, och variabler och mixins från filen hamnar i en egen namnrymd, till exempel `header.$farg`. Se Sass, [Breaking Change: `@import` and global built-in functions](https://sass-lang.com/d/import) och [`@use`](https://sass-lang.com/documentation/at-rules/use/).
+
+[^partial]: Sass, [`@use`: Partials](https://sass-lang.com/documentation/at-rules/use/#partials).
