@@ -1,129 +1,65 @@
-Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i mallar, sessioner och filhantering
+kurs: webbserverprogrammering-1
+moment: 03-mallar-och-sessioner
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, sessioner, page-controller, bedömning, gy11]
+---
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+# Förmågor och innehåll i mallar, sessioner och filhantering
 
-2.  Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Dokumentation av utvecklingsprocess och färdig produkt.
+Bedömningsstödet kopplar [genomgången](mallar-och-sessioner.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+## Centralt innehåll i momentet
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv hur en page controller bygger sidan på servern utifrån värdet i adressen. |
+| Utvecklingsprocess | Gör om startmallen steg för steg och prova varje sida innan du går vidare. |
+| Dokumentation | Kommentera mallens delar och beskriv hur sidorna länkas in. |
+| Grundläggande PHP | Använd `include`, `switch`, sessioner och funktioner för filhantering. |
+| HTTP och samspel mellan klient och server | Förklara hur sessions-id:t i en cookie gör att servern känner igen besökaren mellan sidorna. |
+| Kodpraxis och separation av logik | Dela upp sidan i sidhuvud, meny, innehåll och sidfot i egna filer. |
+| Kvalitetssäkring | Prova inloggningen med rätt och fel uppgifter och kontrollera att utloggningen tömmer sessionen. |
+| Grundläggande säkerhet | Tillåt bara kända sidor i page controllern, hasha lösenord och koda text från besökare vid utskrift. |
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+## Förmågor som du tränar
 
-7.  ~~Datalagring i relationsdatabas eller med annan teknik.~~
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Förklara skillnaden mellan sessioner och cookies och var data sparas. |
+| Planera och utvärdera | Planera vilka sidor och menyval webbplatsen ska ha och vad inloggade besökare ska se. |
+| Separera logik | Håll layouten i mallen och innehållet i separata filer. |
+| Strukturera och skriva kod | Ge filer, variabler och sessionsnycklar namn som visar vad de innehåller. |
+| Lagra data mellan sidvisningar | Använd sessioner för inloggningen och filer för besöksräknaren och klotterplanket. |
+| Identifiera hot | Beskriv risker som otillåtna sidor i `include`, lösenord i klartext och XSS i klotterplanket. |
+| Använda fackspråk | Använd begrepp som page controller, session, cookie och hash när du redovisar. |
 
-8.  ~~Teckenkodning. Begrepp, standarder och handhavande.~~
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur utförligt du förklarar tekniken, hur väl du separerar logiken, hur du lagrar data mellan sidvisningar och vilka sårbarheter du identifierar.
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
+## Läs mer
 
-10. Applikationsarkitektur och separation av olika slags logik.
+### Filmer
 
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
+- [Länka in i mall med PHP (Page Controller)](https://youtu.be/mVemrJfW8-4) visar hur du gör om en webbplats till en mall.
+- [Sessioner och inloggning](https://youtu.be/5mtn6e3dNPs) visar hur sessioner fungerar.
+- [Inloggning till vår PHP-mall](https://youtu.be/gg9n_I4GrFg) visar hur du lägger till inloggning i mallen.
+- [Filhantering](https://youtu.be/uqRAFbYKpHU) visar hur du läser och skriver filer med PHP.
 
-12. Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.
+### Presentationer
 
-Förmågor som tränas på momentet
+- [Mallar och PageController](https://docs.google.com/presentation/d/1SGRiKESwdkWx8q5UX6tj-pxmtMeRnDuOCGTT5u3OyFY/edit?usp=sharing) visar hur en page controller länkar in sidor i en mall.
+- [Sessioner med PHP](https://docs.google.com/presentation/d/119Ejw3WRkT-WEk3_R8tSv12Xm3T3ZcqpprTkXdUgE-4/edit?usp=sharing) visar hur sessioner håller reda på besökaren.
 
-<table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 27%" />
-<col style="width: 28%" />
-<col style="width: 26%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>Förmåga/Kunskap</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg E</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg C</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg A</strong></p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p><strong>Teknik och betydelse</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>översiktligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Planering, dokumentation och utvärdering</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>översiktligt</strong> applikationens funktion.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> applikationens funktion <strong>och arkitektur</strong>.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation. <strong>Vid behov reviderar eleven planen.</strong></p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> och nyanserat applikationens funktion, <strong>arkitektur och mjukvarugränssnitt.</strong></p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationsarkitektur, separation av logik</p>
-</blockquote></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare applikationen där presentations­logiken <strong>i begränsad utsträckning</strong> är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Utveckla applikationer enligt standarder och riktlinjer för god praxis</p>
-</blockquote></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>i begränsad utsträckning</strong> är <strong>läsbar</strong> och <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>några tester.</strong></p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>utförligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>god</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>flera tester,</strong> <strong>även manuella.</strong></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationslogik för såväl server- som klientsidan</p>
-</blockquote></td>
-<td><p>Applikationen uppvisar <strong>enkel</strong> funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>datapersistens mellan sidvisningar</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>permanent datalagring</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering <strong>för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt</strong> och tillhandahåller en lösning <strong>med viss komplexitet</strong> för <strong>permanent datalagring</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Identifiera och motarbeta attacker genom effektiva åtgärder.</p>
-</blockquote></td>
-<td><p>Eleven identifierar ett <strong>fåtal</strong> sårbarheter eller hot och vidtar <strong>enkla</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar <strong>flera</strong> sårbarheter eller hot och vidtar <strong>avancerade</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Kommunikation</p>
-</blockquote></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet enkel</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med säkerhet</strong> terminologi.</p></td>
-</tr>
-</tbody>
-</table>
+### Kod och filer
+
+- [pagecontroller](kod/pagecontroller/README.md) är startmallen som momentet bygger på.
