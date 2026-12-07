@@ -9,6 +9,11 @@
 ## Ny kurs
 Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen [`ny-kurstrad`](.claude/skills/ny-kurstrad/SKILL.md).
 
+## Material
+- Material är allt som kursplaneringen länkar till och allt som det materialet bygger på, t.ex. länkad kod, även om det saknas i planeringen.
+- Ren fördjupning länkas under [Läs mer](#läs-mer).
+- Kod läggs i `<moment>/kod/<namn>/` och görs körbar när det går.
+
 ## Nytt dokument
 Varje dokument läggs till i tre commits:
 
