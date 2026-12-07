@@ -6,6 +6,9 @@
 - Filreferenser är relativa, om inte annat anges.
 - Kod formateras med områdets standardverktyg, t.ex. Prettier (frontend) och Ruff (Python).
 
+## Ny kurs
+Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen [`ny-kurstrad`](.claude/skills/ny-kurstrad/SKILL.md).
+
 ## Nytt dokument
 Varje dokument läggs till i tre commits:
 
