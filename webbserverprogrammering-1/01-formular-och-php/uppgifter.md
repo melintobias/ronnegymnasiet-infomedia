@@ -34,7 +34,7 @@ Läs [Formulär och PHP](formular-och-php.md) innan du börjar. Lämna in teoris
 
 ### Uppgift 1 · Räkna om dollar till kronor
 
-Skapa ett formulär med ett beloppsfält som heter `currency`. Skicka beloppet med POST till `valuta.php`. Använd 9,70 kronor per dollar som fast kurs i övningen.
+Skapa ett formulär med ett beloppsfält som heter `currency`. Använd `type="number"`, `step="any"`, `min="0"` och `max="1000000"`. Webbläsaren skickar talvärdet med punkt som decimaltecken. Skicka beloppet med POST till `valuta.php`. Använd 9,70 kronor per dollar som fast kurs i övningen. [HTML-standarden om numeriska fält](https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)).
 
 Spara följande kod som `valuta.php` i samma mapp som formuläret. [PHP:s filter för tal](https://www.php.net/manual/en/filter.constants.php) används för att kontrollera beloppet innan uträkningen.
 
@@ -51,8 +51,8 @@ Spara följande kod som `valuta.php` i samma mapp som formuläret. [PHP:s filter
     $dollar = filter_input(INPUT_POST, 'currency', FILTER_VALIDATE_FLOAT);
     $kurs = 9.70;
 
-    if ($dollar === null || $dollar === false || $dollar < 0) {
-        echo '<p>Ange ett belopp på minst 0 dollar.</p>';
+    if ($dollar === null || $dollar === false || !is_finite($dollar) || $dollar < 0 || $dollar > 1000000) {
+        echo '<p>Ange ett belopp mellan 0 och 1 000 000 dollar.</p>';
     } else {
         $kronor = number_format($dollar * $kurs, 2, ',', ' ');
         echo "<p>Beloppet motsvarar $kronor kr.</p>";
@@ -68,7 +68,7 @@ Bygg ett formulär med ett fält för namn och ett för ålder.
 
 ### Uppgift 2b · År kvar till pension
 
-Låt formuläret från uppgift 2a anropa en PHP-sida. Skriv ut namnet och beräkna hur många år som återstår till 67 års ålder. Använd 67 som pensionsålder i övningen. Visa 0 år om personen redan har fyllt 67.
+Låt formuläret från uppgift 2a anropa en PHP-sida. Kontrollera att namnet är en sträng och att åldern är ett giltigt heltal. HTML-koda namnet före utskrift. Beräkna hur många år som återstår till 67 års ålder. Använd 67 som pensionsålder i övningen. Visa 0 år om personen redan har fyllt 67.
 
 ### Uppgift 3 · Addera två tal
 
@@ -96,7 +96,7 @@ Spara formuläret som en HTML-fil. Skapa sedan `calculate.php` i samma mapp. PHP
 
 ### Uppgift 4 · Skicka uppgifter via en länk
 
-Skapa en länk som skickar namn och födelseår till en PHP-sida. Skriv ut namnet och hur gammal personen fyller i år.
+Skapa en länk som skickar namn och födelseår till en PHP-sida. Kontrollera att namnet är en sträng och att födelseåret är ett giltigt årtal. Skriv ut det HTML-kodade namnet och hur gammal personen fyller i år.
 
 ### Uppgift 5 · Quiz
 

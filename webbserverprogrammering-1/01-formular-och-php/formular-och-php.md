@@ -83,7 +83,7 @@ När användaren klickar på **Skicka** ska formulärets data skickas och behand
 Nu anropas sidan `nysida.php` i undermappen `sidor`, och data skickas med metoden `post`. Formulärdata kan skickas med metoderna `get` och `post`:
 
 - **`get`** lägger data i adressen, till exempel `nysida.php?namn=Kalle`. Adressen kan sparas som bokmärke, men data syns i adressfältet och i webbserverns loggar.
-- **`post`** skickar data i själva anropet, så det syns inte i adressen. Använd `post` för lösenord och för formulär som ändrar något, till exempel sparar ett meddelande.[^get-post]
+- **`post`** skickar data i anropets innehåll. Använd `post` för formulär som ändrar något, till exempel sparar ett meddelande. Använd POST över HTTPS för riktiga lösenord. POST i sig krypterar inga uppgifter.[^get-post]
 
 Prova att byta metod till `get` och skicka formuläret. Hur skiljer sig adressen i adressfältet mot när du använder `post`?
 
@@ -200,18 +200,22 @@ Formuläret anropar `valkommen.php`. PHP-sidan måste därför heta så och ligg
     <h1>Välkommen</h1>
     <?php
     // fornamn och efternamn kommer från formulärets name-attribut
-    $fornamn = $_POST["fornamn"] ?? "";
-    $efternamn = $_POST["efternamn"] ?? "";
+    $fornamn = $_POST["fornamn"] ?? null;
+    $efternamn = $_POST["efternamn"] ?? null;
 
-    echo "<p>Hej " . htmlspecialchars($fornamn) . " " . htmlspecialchars($efternamn) . "!</p>";
+    if (is_string($fornamn) && is_string($efternamn)) {
+        echo "<p>Hej " . htmlspecialchars($fornamn) . " " . htmlspecialchars($efternamn) . "!</p>";
+    } else {
+        echo "<p>Ange både förnamn och efternamn.</p>";
+    }
     ?>
   </body>
 </html>
 ```
 
-`$_POST` innehåller allt som skickats med `post`. Operatorn `??` ger en tom sträng om fältet saknas, till exempel om någon öppnar sidan utan att skicka formuläret.
+`$_POST` innehåller fält som PHP läser från POST-formulär med `application/x-www-form-urlencoded` eller `multipart/form-data`. Operatorn `??` ger `null` när ett fält saknas. Kontrollera typen före användning, eftersom ett fält också kan komma in som en array. [PHP:s dokumentation om `$_POST`](https://www.php.net/manual/en/reserved.variables.post.php) och [externa variabler](https://www.php.net/manual/en/language.variables.external.php).
 
-Skriv alltid ut text från användaren med `htmlspecialchars()`. Funktionen gör om tecken som `<` och `>` till vanlig text, så att ingen kan smyga in egen HTML eller JavaScript på sidan.[^xss]
+Använd `htmlspecialchars()` när du skriver användartext i HTML eller i citerade HTML-attribut. Funktionen kodar till exempel `<` så att tecknet visas som text. Andra sammanhang, som JavaScript eller en webbadress, kräver anpassad hantering.[^xss]
 
 ### Exempel: quiz
 
@@ -296,7 +300,7 @@ Flera värden skiljs åt med `&`:
 
 Här skickas tre värden: `id`, `namn` och `alder` med värdena `"21"`, `"kalle"` och `"13"`. Alla värden kommer fram som text.[^urlencode]
 
-PHP-sidan hittar värdena i `$_GET` i stället för `$_POST`.
+PHP-sidan hittar frågeparametrarna i `$_GET`. Det gäller värden i URL:en även om anropet använder en annan HTTP-metod. [PHP:s dokumentation om `$_GET`](https://www.php.net/manual/en/reserved.variables.get.php).
 
 `index.php`:
 
@@ -308,8 +312,8 @@ PHP-sidan hittar värdena i `$_GET` i stället för `$_POST`.
 
 ```php
 <?php
-$id = $_GET["id"] ?? "";
-echo "id = " . htmlspecialchars($id);
+$id = $_GET["id"] ?? null;
+echo is_string($id) ? "id = " . htmlspecialchars($id) : "Ange ett id.";
 ```
 
 ## Mer om utskrifter
@@ -394,7 +398,7 @@ echo "Temperaturen är {$temp}°"; // Gradtecknet direkt efter $temp
 
 [^label]: Se [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) på MDN.
 
-[^get-post]: Se [Sending form data](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data) på MDN.
+[^get-post]: Se [HTML-standarden om formulärinlämning](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2) och [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
 
 [^echo]: `echo` och `print` är språkkonstruktioner, inte funktioner, så parenteser behövs inte. Se [echo](https://www.php.net/manual/en/function.echo.php).
 
