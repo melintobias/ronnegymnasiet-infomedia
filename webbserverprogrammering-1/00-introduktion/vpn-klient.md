@@ -17,7 +17,7 @@ taggar: [vpn, openvpn, nätverk, te3inf]
 
 _Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inloggningsuppgifter och en konfigurationsfil som slutar på `.ovpn`. Filen innehåller certifikatet som anslutningen använder.[^ovpn]
+För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inloggningsuppgifter och en OpenVPN-profil som slutar på `.ovpn`. Certifikat och nycklar kan ligga i filen eller i separata filer som profilen hänvisar till.[^ovpn]
 
 ## Inloggningsuppgifter
 
@@ -28,6 +28,8 @@ För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inlog
 Spara `.ovpn`-filen på ett säkert ställe på datorn. Du behöver den när du skapar anslutningen.
 
 ## Manjaro
+
+Stegen följer skrivbordsmiljön i skärmbilden. Andra skrivbordsmiljöer kan ha andra menyer för NetworkManager.
 
 1. Öppna **Systeminställningar** och välj **Nätverk → Anslutningar**.
 2. Klicka på **+** längst ned till höger för att lägga till en ny anslutning.
@@ -49,8 +51,8 @@ Spara `.ovpn`-filen på ett säkert ställe på datorn. Du behöver den när du 
 1. Installera [OpenVPN Connect](https://openvpn.net/client/).
 2. Starta OpenVPN Connect från Start-menyn. Stäng introduktionen om den visas.
 3. Välj **Upload File** under **Import Profile** och välj din `.ovpn`-fil.[^macos]
-4. Skriv in ditt användarnamn. Kryssa i **Save password** och skriv in lösenordet.
-5. Klicka på **Connect**.
+4. Bekräfta importen om klienten ber dig om det.
+5. Skriv in användarnamn och lösenord och klicka på **Connect**. På din egen dator kan du välja **Save password** om du vill spara lösenordet.
 
 ## Testa anslutningen
 
@@ -58,7 +60,7 @@ Anslut till din server med ssh, se [Anslut till webbservern med ssh](webbserver-
 
 För att testa hemifrån-anslutningen i skolan måste du vara uppkopplad mot ett annat nät än EDT, till exempel genom att dela internet från mobilen. Tänk på att det drar mobildata.
 
-[^ovpn]: En `.ovpn`-fil är en OpenVPN-profil. Samma fil fungerar i både Windows, macOS och Linux. Se [OpenVPN Connect](https://openvpn.net/client/).
+[^ovpn]: Vilka profiler en klient kan använda beror på klienten och profilens inställningar. [OpenVPN Connect om profilimport](https://openvpn.net/connect-docs/import-profile/).
 
 [^nm-openvpn]: Se paketet [networkmanager-openvpn](https://archlinux.org/packages/extra/x86_64/networkmanager-openvpn/).
 

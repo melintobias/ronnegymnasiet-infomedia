@@ -28,6 +28,7 @@ Du behöver:
 - **Serverns IP-adress:** `172.17.50.1xx`, där `xx` är 01–19 beroende på server.
 - **Användarnamn:** `te3-1xx`, med samma siffror.
 - **Lösenord:** startlösenordet får du av läraren.
+- **Värdnyckelns fingeravtryck:** be läraren om fingeravtrycket för din server.
 
 Hemifrån behöver du först ansluta till skolans nät med [VPN](vpn-klient.md).
 
@@ -37,7 +38,9 @@ Anslut med dina uppgifter:
 ssh te3-1xx@172.17.50.1xx
 ```
 
-Skriv lösenordet, så är du inne på servern. Kontrollera att du står i hemkatalogen:
+Vid första anslutningen jämför du fingeravtrycket i terminalen med det läraren gav dig innan du godkänner värdnyckeln och skriver in startlösenordet. Byt sedan lösenord med `passwd`. [OpenSSH om värdnycklar](https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS).
+
+Kontrollera att du står i hemkatalogen:
 
 ```sh
 pwd
@@ -50,12 +53,6 @@ sudo apt update
 sudo apt upgrade
 ```
 
-Byt lösenord när allt är installerat:
-
-```sh
-passwd
-```
-
 ## Installera Docker och Compose
 
 Kontrollera först om Docker och Compose redan är installerade:
@@ -65,7 +62,7 @@ docker -v
 docker compose version
 ```
 
-Vi installerar Docker från Dockers eget paketförråd i stället för den version som finns i Ubuntus förråd.[^docker-ubuntu] Lägg till förrådet:
+Hoppa över installationen om Docker och Compose redan fungerar och skolan använder den installationen. Vid ett godkänt byte till Dockers paketförråd följer du först Dockers instruktioner för att hantera paket som står i konflikt.[^docker-ubuntu] Lägg därefter till förrådet:
 
 ```sh
 sudo apt update
@@ -101,25 +98,7 @@ newgrp docker
 
 ### Byt Dockers interna nät
 
-Serverns adress, 172.17.50.1xx, ligger i samma intervall som Dockers interna nät, 172.17.0.0/16. Byt därför Dockers nät till 172.30.0.0/16 på samma sätt som på din egen dator, se [Byt Dockers interna nät](php-och-docker.md#byt-dockers-interna-nät).
-
-```sh
-sudo nano /etc/docker/daemon.json
-```
-
-```json
-{
-  "default-address-pools": [{ "base": "172.30.0.0/16", "size": 24 }]
-}
-```
-
-Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd>. Avsluta nano med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Starta sedan om Docker:
-
-```sh
-sudo systemctl restart docker
-```
-
-Inställningen gäller nät som Docker skapar automatiskt, inte nät där du själv anger adresser i `docker-compose.yml`.
+Om Docker har lagt standardbryggan i `172.17.0.0/16` överlappar den serveradresser som `172.17.50.1xx`. Kontrollera vilka nät som faktiskt överlappar skolans rutter innan du ändrar konfigurationen. På en server som administreras via ssh stämmer du av alternativen med läraren innan du startar om Docker. Följ [felsökningen för Dockers interna nät](php-och-docker.md#byt-dockers-interna-nät) för standardbryggan och Compose-näten.
 
 ## Installera Node.js och npm
 
@@ -138,7 +117,7 @@ sudo apt install nodejs npm
 
 ## Varför Ubuntu som server?
 
-Ubuntu är den klart vanligaste Linuxdistributionen bland webbservrar. Tvåa, men betydligt ovanligare, är Debian.[^w3techs]
+Ubuntu och Debian förekommer båda på webbservrar. I W3Techs mätning rankas Ubuntu före Debian bland de webbplatser vars Linuxdistribution kan identifieras.[^w3techs]
 
 ## Flera webbapplikationer på en server
 
@@ -147,7 +126,7 @@ Ubuntu är den klart vanligaste Linuxdistributionen bland webbservrar. Tvåa, me
 
 Ett enda Docker-projekt kan köras utan nginx på servern. Projektet tar då port 80. Ska flera projekt köras samtidigt, som på en produktionsserver, installerar du nginx direkt på servern.
 
-Varje projekt får då en egen extern port i sin `docker-compose.yml`, till exempel 3000 eller 5000. nginx på servern tar emot all trafik på port 80 och skickar den vidare till rätt projekt utifrån domännamnet. nginx fungerar då som _reverse proxy_.
+Varje projekt får en egen värdport bunden till `127.0.0.1`, exempelvis 3000 eller 5000. nginx på servern tar emot trafik på port 80 och skickar den vidare till rätt projekt utifrån domännamnet. nginx fungerar då som _reverse proxy_. [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
 ```mermaid
 flowchart LR
@@ -158,6 +137,8 @@ flowchart LR
 ```
 
 ### Installera nginx
+
+Om ett Compose-projekt redan använder värdens port 80, stoppa det från projektkatalogen med `docker compose down` och ändra dess portbindning enligt avsnittet nedan innan du startar värdens nginx.
 
 ```sh
 sudo apt update
@@ -201,29 +182,27 @@ Aktivera konfigurationen med en symbolisk länk från `sites-available` till `si
 sudo ln -s /etc/nginx/sites-available/calc.conf /etc/nginx/sites-enabled/
 ```
 
-Gör likadant för `data.test` med port 5000. Kontrollera **alltid** syntaxen efter en ändring och starta sedan om nginx:
+Gör likadant för `data.test` med port 5000. Ladda om nginx först när syntaxkontrollen går igenom:
 
 ```sh
-sudo nginx -t
-sudo systemctl restart nginx
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ### Anpassa docker-compose.yml
 
-Varje applikation behöver en egen extern port och egna containernamn. Lägg till portnumret i varje `container_name`, till exempel `-3000` och `-5000`.
+Använd ett eget Compose-projektnamn per applikation, till exempel `docker compose -p calc up -d`. Ta bort fasta `container_name` så att Compose ger containrarna projektspecifika namn. Behåll tjänstenamnen som adresser inom projektnätet. Om du behöver publicera phpMyAdmin ska även det få en egen värdport bunden till `127.0.0.1`.
 
-För ett PHP-projekt baserat på [docker-lemp](https://github.com/ByHe/docker-lemp) ändrar du tjänsten `nginx` så här (övriga tjänster byter bara namn):[^https-port]
+För ett PHP-projekt baserat på [docker-lemp](https://github.com/ByHe/docker-lemp) kan tjänsten `nginx` se ut så här. Hämta den senaste utgåvan av avbildningen i den stabila serien med `docker compose pull nginx` innan du startar en uppdaterad miljö. Kontrollera även avbildningarna för de övriga tjänsterna.[^https-port] [nginx säkerhetsmeddelanden](https://nginx.org/en/security_advisories.html).
 
 ```yaml
 services:
   nginx:
-    image: nginx:1.28.1-alpine
-    container_name: nginx-3000
+    image: nginx:stable-alpine
     restart: unless-stopped
     environment:
       TZ: Europe/Stockholm
     ports:
-      - "3000:80"
+      - "127.0.0.1:3000:80"
     volumes:
       - ./www/public:/var/www/public:ro,z
       - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro,z
@@ -233,40 +212,48 @@ services:
       - app-network
 ```
 
-Ett Node.js-projekt med MariaDB kan se ut så här:
+Ett Node.js-projekt med MariaDB kan se ut så här. Appen behöver ett `dev`-skript som lyssnar på `0.0.0.0:3000` inne i containern. Compose väntar tills databasen är redo innan Node-tjänsten startar. [Docker om startordning](https://docs.docker.com/compose/how-tos/startup-order/).
 
 ```yaml
 services:
   node-server:
     image: node:lts-alpine
-    container_name: node-server-3000
     restart: unless-stopped
     working_dir: /app
     volumes:
       - ./www:/app:z
     ports:
-      - "3000:3000"
-    env_file:
-      - path: .env
-        required: false
-    command: sh -c "npm install && npm run dev"
+      - "127.0.0.1:3000:3000"
+    command: sh -c "npm install && exec npm run dev"
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
     environment:
+      DB_HOST: mariadb
+      DB_NAME: ${DB_NAME:-webbserver_db}
+      DB_USER: ${DB_USER:-webbapp}
+      DB_PASSWORD: ${DB_PASSWORD:?Ange DB_PASSWORD}
       TZ: Europe/Stockholm
     networks:
       - app-network
 
   mariadb:
     image: mariadb:lts
-    container_name: mariadb-3000
     restart: unless-stopped
     volumes:
       - ./db:/var/lib/mysql:z
     environment:
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-12345}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Ange DB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${DB_NAME:-webbserver_db}
+      MARIADB_USER: ${DB_USER:-webbapp}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Ange DB_PASSWORD}
       TZ: Europe/Stockholm
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - app-network
 
@@ -274,7 +261,7 @@ networks:
   app-network:
 ```
 
-`${DB_ROOT_PASSWORD:-12345}` hämtar lösenordet från filen `.env` och använder `12345` om variabeln saknas.[^env]
+Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden saknas eller är tomt.[^env]
 
 ### Använd domännamnen från Manjaro
 
@@ -290,7 +277,7 @@ Lägg till en rad längst ned med din servers IP-adress:
 172.17.50.1xx calc.test data.test
 ```
 
-Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Nu kan du skriva `http://calc.test` eller `http://data.test` i webbläsaren i stället för IP-adressen.[^test-doman]
+Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Nu kan du skriva `http://calc.test` eller `http://data.test` i webbläsaren i stället för IP-adressen.[^test-doman] Använd påhittade uppgifter över HTTP. Riktiga inloggningsuppgifter kräver HTTPS.
 
 [^docker-ubuntu]: Ubuntus eget paket är ofta en äldre version. Kommandona följer [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Tidigare lades nyckeln till med `apt-key`, som numera är avvecklat.
 
@@ -306,6 +293,6 @@ Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd
 
 [^https-port]: Äldre versioner av docker-lemp öppnade även port 443 och monterade `./config/ssl`. Ta bort de raderna om de finns.
 
-[^env]: Se [Set environment variables within your container's environment](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/). MariaDB-avbildningen läser både `MARIADB_*` och de äldre namnen `MYSQL_*`, se [mariadb på Docker Hub](https://hub.docker.com/_/mariadb).
+[^env]: Se [Compose om variabelinterpolering](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [MariaDB:s avbildning](https://hub.docker.com/_/mariadb).
 
 [^test-doman]: Tidigare användes domäner som slutar på `.local`. De är reserverade för mDNS ([RFC 6762](https://www.rfc-editor.org/rfc/rfc6762)) och kan krocka med tjänster som Avahi. `.test` är reserverad för test och används aldrig på internet ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).

@@ -17,7 +17,7 @@ taggar: [php, docker, docker-compose, webbserver, klient-server]
 
 _Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-PHP står för _PHP: Hypertext Preprocessor_.[^akronym] Till skillnad från JavaScript, som körs i webbläsaren, körs PHP-koden på webbservern. När webbläsaren hämtar en PHP-sida har koden redan körts, och webbläsaren (klienten) får bara resultatet.
+PHP står för _PHP: Hypertext Preprocessor_.[^akronym] I kursens webbexempel kör servern PHP-koden och skickar resultatet till webbläsaren. JavaScript används här för kod i webbläsaren, men kan även köras på servern, till exempel med Node.js. PHP kan också köras från terminalen. [Node.js](https://nodejs.org/en/about) och [PHP:s kommandoradsgränssnitt](https://www.php.net/manual/en/features.commandline.php).
 
 Genomgången ger en översikt över vad serverprogrammering är och hur det fungerar.
 
@@ -66,19 +66,26 @@ newgrp docker
 
 #### Byt Dockers interna nät
 
-Docker hämtar adresser till sina interna nät ur adressintervall som börjar på 172.17.0.0/16.[^adresspooler] Om skolans nät använder samma adresser uppstår problem. Byt därför till 172.30.0.0/16, även om du inte märkt några problem på EDT-nätet.
+Docker-nät och skolans nät kan använda överlappande adressintervall. Kontrollera skolans rutter med VPN anslutet och jämför dem med Dockers subnät.[^adresspooler]
 
-Skapa konfigurationsfilen:
+```sh
+ip -4 route
+docker network ls
+docker network inspect bridge
+```
+
+Inspektera också projektnätet som visas av `docker network ls`. Ändra `/etc/docker/daemon.json` om du hittar en överlappning. Behåll filens övriga inställningar:
 
 ```sh
 sudo mkdir -p /etc/docker
 sudo nano /etc/docker/daemon.json
 ```
 
-Skriv in följande i texteditorn (eller ändra adressen om filen redan har innehåll):
+`bip` anger adress och subnät för standardbryggan `docker0`. `default-address-pools` gäller nya, automatiskt adresserade nät, till exempel nya Compose-nät. Ändra den inställning som motsvarar nätet som krockar. Följande adresser är exempel. Kontrollera att de är lediga innan du använder dem.
 
 ```json
 {
+  "bip": "172.31.0.1/24",
   "default-address-pools": [{ "base": "172.30.0.0/16", "size": 24 }]
 }
 ```
@@ -89,7 +96,7 @@ Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd>. Avsluta nano med <k
 sudo systemctl restart docker
 ```
 
-Fungerar inte kommandot, starta om datorn.
+En omstart kan påverka andra Docker-projekt på samma dator. Redan skapade Compose-nät behåller sitt subnät. Kör `docker compose down` och `docker compose up -d` från katalogen för det berörda projektet för att återskapa dess nät. Om projektets subnät är angivet i Compose-filen behöver du ändra det där. Kontrollera sedan rutterna igen.
 
 ### Docker och Docker Compose
 
@@ -136,7 +143,7 @@ docker-lemp/
 
 ### Starta webbservern
 
-Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. Du kan ha flera webbservrar på datorn genom att packa upp fler kopior, men börja med en.
+Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. För lokal utveckling ska publicerade portar bindas till `127.0.0.1`, exempelvis `"127.0.0.1:80:80"` för webbservern. Om du kör flera kopior samtidigt, ta bort mallens fasta `container_name` så att Compose namnger containrarna per projekt. Använd olika värdportar för de tjänster som publiceras. [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/) och [Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
 
 1. Öppna `webbserver-1` i VS Code.[^atom]
 2. Öppna terminalen och kontrollera att du står i mappen `webbserver-1`.
@@ -158,20 +165,21 @@ Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. Du kan ha f
 
 ### När Docker krånglar
 
-Ibland körs containrar i bakgrunden från en annan miljö. De kan blockera portarna eller containernamnen, så att din miljö inte startar. Lista alla containrar:
+Om en port eller ett containernamn redan används, kontrollera först vilket projekt som äger det:
 
 ```sh
-docker ps -a
+docker compose ps -a
+docker ps
 ```
 
-Stoppa och ta bort alla containrar:
+Stoppa och starta om det berörda Compose-projektet från dess egen katalog:
 
 ```sh
-docker stop $(docker ps -aq)
-docker rm $(docker ps -aq)
+docker compose down
+docker compose up -d
 ```
 
-Dina webbsidor och databaser ligger i projektmappen (`www` och `db`) och finns kvar.
+Vid en portkonflikt kan du välja en ledig värdport i din egen Compose-fil. I kursmallen ligger `www` och `db` i monterade kataloger på värddatorn. Data som bara finns i en containers skrivbara lager försvinner när containern tas bort. [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) och [Docker-lagring](https://docs.docker.com/engine/storage/).
 
 ### Testa egna PHP-sidor
 
@@ -262,7 +270,7 @@ sequenceDiagram
    </html>
    ```
 
-Förutom att koden körs på servern är en stor skillnad mot JavaScript att besökaren aldrig ser PHP-koden.
+När webbservern är rätt konfigurerad skickar den resultatet från PHP, till exempel HTML, till besökaren. PHP-källkoden stannar på servern. [PHP med nginx](https://www.php.net/manual/en/install.unix.nginx.php).
 
 ### Formulär med PHP
 
@@ -364,8 +372,8 @@ Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygge
 
    ![Facebooks inloggningsformulär med fälten för e-post och lösenord.](../.img/00-introduktion/php-och-docker-facebook-inloggning.png)
 
-2. Inloggningsuppgifterna skickas (postas) till en PHP-sida.
-3. PHP-sidan kontrollerar om användarnamnet och lösenordet stämmer mot databasen.
+2. Inloggningsuppgifterna skickas med POST över HTTPS. POST lägger uppgifterna i anropets innehåll. HTTPS skyddar dem under överföringen. [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
+3. I ett PHP-system kan servern verifiera lösenordet mot en lagrad hash med [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php).
 4. Stämmer de hämtar sidan mer information ur databasen, till exempel inlägg och kommentarer från vänner, och bygger upp en personlig sida.
 5. Servern skapar också en _cookie_[^cookie] som identifierar dig. Så vet Facebook vem du är när du går mellan olika sidor.
 
@@ -391,7 +399,7 @@ Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygge
 
 Exekveringsmiljön[^exekveringsmiljo] är den plats där koden körs. I webbutveckling kan koden köras på flera ställen, och det är viktigt att hålla isär dem.
 
-JavaScript körs i webbläsaren och PHP på servern. Det är lätt att blanda ihop när webbservern ligger på den egna datorn. Kan du inte skilja på var koden körs hamnar du lätt i problem som är svåra att lösa.
+I de här exemplen kör webbläsaren JavaScript och webbservern kör PHP. När webbservern finns på den egna datorn går det ändå att skilja miljöerna åt. JavaScript körs i webbläsarens process, medan PHP körs i Docker-miljön.
 
 Serverprogrammen kan också ligga på olika fysiska servrar. Det är vanligt att databashanteraren har en egen server.
 
@@ -449,7 +457,7 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 
 [^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
-[^adresspooler]: Docker väljer nätens adresser ur _default address pools_, som kan ändras i `/etc/docker/daemon.json`. Se [Networking overview](https://docs.docker.com/engine/network/).
+[^adresspooler]: Se [Dockers adresspooler](https://docs.docker.com/engine/network/) och [inställningarna för standardbryggan](https://docs.docker.com/engine/network/drivers/bridge/#configure-the-default-bridge-network).
 
 [^atom]: Tidigare användes textredigeraren Atom, som lades ned i december 2022. Se [Sunsetting Atom](https://github.blog/news-insights/product-news/sunsetting-atom/).
 
