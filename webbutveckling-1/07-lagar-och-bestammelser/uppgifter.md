@@ -1,157 +1,80 @@
-Webbutveckling 1
- Lagar, bestämmelser och etik
+---
+titel: Uppgifter om lagar, bestämmelser och etik
+kurs: webbutveckling-1
+moment: 07-lagar-och-bestammelser
+typ: uppgift
+författare:
+  - namn: Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik, vårterminen 2021
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [gdpr, ipred, upphovsrätt, licenser]
+---
 
-Uppgifter
+# Uppgifter om lagar, bestämmelser och etik
 
-Detta material är utarbetat av eleverna på Teknikprogrammets inriktning informations- och
-medieteknik åk 2 vt 2021.
+_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · Uppgift · Elever på Teknikprogrammet, årskurs 2 våren 2021, reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Personuppgiftslagen (PuL)
+Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med egna ord och ange vilka artiklar, paragrafer eller licensvillkor du stödjer svaret på. När en fråga ber dig resonera, visa hur svaret påverkas om en omständighet ändras.
 
-    1. Vad står PuL för? (E-nivå)
+## Personuppgifter och GDPR
 
-    2. Vad är syftet med PuL? (E-nivå)
-Lagen reglerar behandling av personuppgifter.
+Frågorna om GDPR i originalet togs fram av Alvin och Isac.
 
-    3. När infördes lagen? (E-nivå)
- Lagen utfärdades 1998-04-29.
+1. Vad står GDPR för och vad är syftet med förordningen?
+2. När började GDPR tillämpas? Vad stod PuL för och när upphävdes den svenska lagen?[^pul]
+3. Ett anmälningsformulär för en skolaktivitet ber om namn, e-postadress, personnummer och en motivering. Vilka uppgifter behövs för att ordna anmälan? Förklara hur du skulle tillämpa uppgiftsminimering och bestämma när uppgifterna ska raderas.
+4. Vad behöver besökaren få veta när formuläret samlar in uppgifterna? Vem ansvarar för behandlingen och vilken roll har IMY?
+5. Anta att formuläret sparar namn och e-post både i en databas och i felloggar. Vilka risker uppstår? Ge exempel på vad utvecklaren kan ändra och förklara när en incident kan behöva anmälas.
+6. Jämför samma personuppgift i en databastabell och i fritext. Hur påverkar lagringssättet möjligheten att hitta, rätta och radera uppgiften?
+7. När kan GDPR gälla även för en verksamhet utanför EU? Undersök också hur reglerna kan påverkas om en webbpublicering har ett journalistiskt ändamål.
 
-    4. Vad är lagens huvudregel? (E-nivå)
-Att skydda människor mot att deras personliga integritet kränks.
+[GDPR, särskilt artiklarna 3–6, 12–17, 25, 32–34, 58 och 85](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv) och [IMY om undantag från GDPR](https://www.imy.se/privatperson/dataskydd/introduktion-till-gdpr/nar-gdpr-inte-galler/).
 
+## IPRED och fildelning
 
+Originalfrågorna togs fram av Saleh och Theodor.
 
-    5. Vilka straff kan man få om man bryter mot lagen? (C-nivå)
-Böter eller fängelse i högst sex månader eller, om brottet är grovt, till fängelse i högst två år.
+1. Vad står IPRED för? Förklara hur EU-direktivet hänger ihop med reglerna om informationsföreläggande i den svenska upphovsrättslagen.
+2. Får någon som hyr en film lägga upp den på en publik webbplats? Skulle svaret ändras om personen hade köpt filmen?
+3. Vad säger upphovsrättslagen om privat kopiering från en källa som har gjorts tillgänglig utan tillstånd?
+4. Förklara vilka följder olovlig kopiering eller publicering kan få. Skilj på ersättning, straff och ett informationsföreläggande.
+5. Undersök vilket intresse en rättighetshavare och en privatperson kan ha när en rättighetshavare begär ut uppgifter om ett internetabonnemang. Hur kan domstolen väga intressena mot varandra?
 
-    6. För vilka länder och människor gäller PuL? (C-nivå)
-PuL gäller i Sverige men EUs dataskyddsförordning är liknande PuL och gäller i EU.
+[Direktiv 2004/48/EG](https://eur-lex.europa.eu/eli/dir/2004/48/oj?locale=sv) och [upphovsrättslagen, 2, 12, 53–54 §§ samt 53 c–f §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
+## Upphovsrätt på webben
 
+Originalfrågorna togs fram av Omar och Otto.
 
-    7. Var ska uppgifter som behandlas av PuL anmälas? (C-nivå)
-Uppgifter ska behandlas och anmälas till tillsynsmyndigheten Datainspektionen.
+1. Vad skiljer ekonomiska rättigheter från ideella rättigheter? Ge ett exempel på varje.
+2. Hur klassas datorprogram i upphovsrättslagen? Vem får normalt rättigheterna till ett datorprogram som en anställd skapar inom sina arbetsuppgifter?
+3. Hur avgör du om en bild, en text eller en kodfil kan vara skyddad? Vilken betydelse har det om en upphovsrättsnotis saknas?
+4. Tänk dig att du vill göra en webbplats med samma funktioner som en befintlig sida. Jämför att skriva funktionerna själv med att kopiera sidans kod, bilder eller texter. Vilka rättigheter eller tillstånd behöver du undersöka?
+5. Ge två exempel på hur ett upphovsrättsskyddat verk lagligen kan vara tillgängligt för allmänheten. Förklara vilka villkor som kan gälla om någon vill publicera det igen.
 
-    8. Vilka organisationer och under vilka omständigheter får du bryta mot lagen?
-       (A-nivå)
-Journalistisk ändamål, där en person redan skrivit ut personliga uppgifter på internet.
+[Upphovsrättslagen, 1–3, 22, 40 a och 49 a §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
-    9. Vilka skillnader finns mellan hantering av personuppgifter i strukturerad och
-       ostrukturerad form? Nämn 1 exempel och när får man använda ostrukturerad
-      form? (A-nivå)
+## Öppen källkod, tredjepartskod och medier
 
+1. Vad är Creative Commons? Jämför CC BY, CC BY-SA och CC BY-NC. Vilka villkor behöver du kontrollera före publicering av en bearbetad bild?
+2. Vad skiljer programvara med öppen källkod från proprietär programvara? Jämför två licenser för öppen källkod. Förklara varför det spelar roll vilken licens en kodfil har även om filen kan läsas på nätet.
+3. En webbutik vill lägga till ett externt bibliotek för sitt bildgalleri. Vilka fördelar kan biblioteket ge och vilka risker bör utvecklaren bedöma? Ta upp licens, underhåll och vilka uppgifter besökarna kan lämna till leverantören om skriptet laddas från deras server.
 
-Dataskyddsförordningen GDPR
+[Creative Commons licenser](https://creativecommons.org/cc-licenses/) och [Open Source Initiatives definition av öppen källkod](https://opensource.org/osd).
 
-Författare: Alvin, Isac
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-    1. Beskriv kortfattat den nya dataskyddsförordningen GDPR.
+## Läs mer
 
+### Dokument
 
-                                                            1
+- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) beskriver hur lagar, etik och integritet ingår i kursen.
 
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
+### Externa resurser
 
+- [IMY om att publicera bilder, filmer och ljud på internet](https://www.imy.se/verksamhet/dataskydd/vi-guidar-dig/publicera-bilder-filmer-och-ljud-pa-internet/) ger exempel på hur GDPR gäller vid publicering.
+- [OWASP om externa JavaScript-bibliotek](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html) beskriver risker med tredjepartsskript.
 
-
-    2. Vilka konsekvenser får den för oss utvecklare?
-       https://cio.idg.se/2.1782/1.674864/gdpr-konsekvenser-utvecklare/sida/2/del-2-har-ar-
-       7-gdpr-konsekvenser-for-utvecklare
-
-I och med alla nya krav på hur data ska hanteras måste lösningar för datainsamlingar som
-tuffat på i åratal utan problem ses över, modifieras, tas bort eller ersättas. Det innebär mer
-arbete för utvecklarna. Existerande information blir dessutom en riskfaktor, och med tanke
-på datatjuvar måste man se över hur avlusningsinformation och logginformation hanteras.
-Enlgitt IDG.se är det extremt svårt att avidentifiera data på ett säkert sätt vilket gör att du är
-inte helt anonym. Tidsplanen och budgeten måste även ses över eftersom det sker en
-allmän ökning i kostnaderna. Dessutom blir det allt mer relevant att se över kraven, och som
-användare, ställa krav på tjänsteleverantörerna. Se till att inte du som utvecklare blir
-ansvarig för sådant som andra bör ordna.
-
-Ipred-lagen
-
-Författare: Saleh, Theodor
-    1. Vad står IPRED för?                                                                           (E-nivå)
-    2. Är det lagligt att ladda upp en film på nätet som man har hyrt från en
-       videobutik?                                                                                        (E-nivå)
-    3. Är det olagligt att ladda ner piratkopierade filmer från nätet?
-    4. Vilket argument används ofta mot IPRED-lagen?                                 (C-nivå)
-    5. Vilka konsekvenser kan uppstå av att ladda ner eller upp illegalt?         (C-nivå)
-    6. Vad har IPRED-lagen för betydelse för en vanlig hemanvändare?        (A-nivå)
-
-Upphovsrättslagen
-
-Författare: Omar, Otto
-
-    7. Vilka två områden finns i upphovsrättslagen?                              (E-nivå)
-    8. Hur klassas datorprogram enligt URL?                                        (E-nivå)
-    9. Vad gäller upphovsrätt för ett program skapat av en arbetstagare?  (E-nivå)
-   10.Hur vet man om man har URL på ett verk?                                  (C-nivå)
-   11.Har man rätt att kopiera en sidas funktioner och upplägg till sin egen
-      hemsida?                                                                                  (C-nivå)
-   12.När kan ett verk som har skydd av upphovsrätten vara öppen/tillgänglig för
-      allmänheten?                                                                             (A-nivå)
-
-
-
-Öppen källkod, Tredjepartskod, media och licenser
-
-   13.Fråga Vad är Creative Commons?                                                      (E-nivå)
-   14.Fråga Nämn några av de vanligaste fria licenserna                              (E-nivå)
-   15.Fråga Vad är skillnaden mellan proprietär och öppen programvara/       (E-nivå)
-
-
-                                                           2
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-
-   16.Fråga Nämn fördelar respektive nackdelar med
-      öppen källkod och tredjepartskod.                                                       (C-nivå)
-   17.Fråga Vad är öppen källkod?                                                               (A-nivå)
-
-
-Koppling till kursen
-
-Förmåga
-
-“Kunskaper om lagar och andra bestämmelser inom området samt förmåga att göra
-etiska överväganden och reflektera över integritetsfrågor.”
-
-Centralt innehåll
-
-“Lagar och andra bestämmelser som styr digital information, till exempel
-personuppgiftslagen och lagen om elektronisk kommunikation."
-
-Kunskapskrav
-
-         E                C                A
-
- Eleven redogör översiktligt  Eleven redogör utförligt för   Eleven redogör utförligt
- för innehållet i lagar och       innehållet i lagar och andra   och nyanserat för
- andra bestämmelser som     bestämmelser som rör         innehållet i lagar och andra
- rör publicering på webben     publicering på webben samt  bestämmelser som rör
- samt följer dem i sitt arbete.    följer dem i sitt arbete.         publicering på webben samt
- Eleven hanterar lösenord     Eleven hanterar lösenord       följer dem i sitt arbete.
- eller annan känslig data på    eller annan känslig data på   Eleven hanterar lösenord
- ett etiskt riktigt sätt.              ett etiskt riktigt sätt samt för   eller annan känslig data på
-                          välgrundade resonemang    ett etiskt riktigt sätt samt för
-                   om andra webbrelaterade   välgrundade och
-                             frågor om etik och         nyanserade resonemang
-                                  integritet. Dessutom anger om andra webbrelaterade
-                           eleven hur tredjepartskod   frågor om etik och
-                         kan innebära problem för    integritet. Dessutom anger
-                          produktens säkerhet.       eleven hur tredjepartskod
-                                                kan innebära problem för
-                                                   produktens säkerhet samt
-                                                        beskriver grundläggande
-                                                            säkerhetskriterier vid val
-                                                  av webbhotell
-
-
-
-
-
-
-                                                           3
+[^pul]: [Personuppgiftslagen (1998:204)](https://data.riksdagen.se/dokument/sfs-1998-204.html) upphävdes den 25 maj 2018, då GDPR började tillämpas.
