@@ -97,7 +97,7 @@ Gör samma sida som i uppgift 8, men skapa en klass `User` som lagrar användare
 Här väljer du själv hur du löser uppgiften.
 
 - Använd klassen `Person` från genomgången eller en egen klass. Användarnamn och lösenord ska vara egenskaper.
-- Spara några användare i en JSON-fil, se [Spara och läsa objektens data](mer-om-php.md#spara-och-läsa-objektens-data). Blir det för svårt kan du i stället skapa användarna i en array direkt i PHP-koden, som i filmen [Login med PHP](https://youtu.be/w87N5kpxzvQ).
+- Spara några användare i en JSON-fil; se [Spara och läsa objektens data](mer-om-php.md#spara-och-läsa-objektens-data). Blir det för svårt kan du i stället skapa användarna i en array direkt i PHP-koden, som i filmen [Login med PHP](https://youtu.be/w87N5kpxzvQ).
 - Skapa ett inloggningsformulär med användarnamn och lösenord.
 - Kontrollera uppgifterna mot användarna. Finns användaren och stämmer lösenordet skriver du ut användarens uppgifter, utom lösenordet. Annars skickas användaren tillbaka till formuläret.
 - Tänk på säkerheten.[^hash]
