@@ -82,3 +82,7 @@ if (isset($anvandare[$namn])) {
     // …
 }
 ```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

@@ -51,12 +51,4 @@ Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bla
 
 ## Läs mer
 
-### Filmer
-
-- [Mer om säkerhet](https://youtu.be/pUbR_tMvb68) ger en översikt över säkerhet i webbapplikationer med PHP.
-- [XSS i praktiken](https://youtu.be/fkz5Knm9w08) visar hur en XSS-attack går till och hur du skyddar dig.
-- [CSRF i praktiken](https://youtu.be/J-1_ltgLKow) visar hur en CSRF-attack går till och hur en token skyddar formulär.
-
-### Externa resurser
-
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/) beskriver de vanligaste säkerhetsriskerna i webbapplikationer.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
