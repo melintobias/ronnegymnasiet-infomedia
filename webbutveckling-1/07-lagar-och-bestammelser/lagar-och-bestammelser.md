@@ -1,395 +1,98 @@
-Webbutveckling 1
- Lagar, bestämmelser och etik
+---
+titel: Lagar, bestämmelser och etik
+kurs: webbutveckling-1
+moment: 07-lagar-och-bestammelser
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [tillgänglighet, gdpr, upphovsrätt, licenser]
+---
 
+# Lagar, bestämmelser och etik
 
-EU:s tillgänglighetslag
+_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Bakgrund
+När du bygger en webbplats behöver du tänka på vem som kan använda den, vilka personuppgifter den behandlar och vilka rättigheter du har till bilder, text och kod.
 
-EU:s tillgänglighetslag, Europeiska tillgänglighetslagen (EAA), träder i kraft i juni 2025 och
-kräver att vissa produkter och tjänster, inklusive webbplatser, är tillgängliga för personer med
-funktionsnedsättningar. Lagen syftar till att harmonisera tillgänglighetskrav inom
-EU-marknaden och stödjer FN:s konvention om rättigheter för personer med
-funktionsnedsättningar.
+## Digital tillgänglighet
 
-WCAG
+Sedan den 28 juni 2025 gäller den svenska lagen (2023:254) om vissa produkters och tjänsters tillgänglighet, som genomför EU:s tillgänglighetsdirektiv (European Accessibility Act, EAA). Den omfattar vissa tjänster, till exempel e-handel och konsumentbanktjänster. För digital offentlig service gäller även den särskilda DOS-lagen inom sitt tillämpningsområde. [PTS om tillgänglighetslagen](https://pts.se/digital-inkludering/lagen-om-vissa-produkters-och-tjansters-tillganglighet/vanliga-fragor-och-svar-om-tillganglighetslagen/), [lag (2023:254)](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2023254-om-vissa-produkters-och-tjansters_sfs-2023-254/) och [Digg om DOS-lagen](https://www.digg.se/analys-och-uppfoljning/lagen-om-tillganglighet-till-digital-offentlig-service-dos-lagen).
 
-För att uppfylla EAA är det nödvändigt att webbplatser följer WCAG 2.1 på nivå AA, vilket är
-en internationell standard för tillgänglighet. Detta innebär att webbplatser måste vara
-uppfattbara (t.ex. textbeskrivningar för bilder), hanterbara (t.ex. tillgängliga via tangentbord),
-förståeliga (t.ex. tydlig och läsbar text) och robusta (t.ex. kompatibla med hjälpteknologier).
-Dessa krav gäller både för webbplatser på datorer och mobila enheter, eftersom WCAG 2.1
-inkluderar kriterier för mobil tillgänglighet, som t.ex. storlek på tryckbara områden och stöd
-för olika orienteringar.
+WCAG är en standard för tillgängligt webbinnehåll. Vilka kriterier som utgör lagkrav beror på tjänsten och regelverket. För DOS-lagen bygger kraven på EN 301 549, som för webbinnehåll till stor del hänvisar till WCAG 2.1 på nivå AA och också innehåller ytterligare krav. WCAG 2.2 är en senare version och innehåller bland annat ett AA-kriterium om minsta storlek på tryckytor, med vissa undantag. [Diggs vägledning om krav](https://www.digg.se/kunskap-och-stod/regler-och-rekommendationer/regler-och-rekommendationer/pa-webbriktlinjer-finns-lagkrav-och-rekommendationer) och [W3C:s WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
-A11Y-Projektet
+WCAG bygger på fyra principer.
 
-A11Y är en numeronym där ett nummer ersätter vissa bokstäver för att skapa en förkortning.
-Mer specifikt representerar det "accessibility", där "11" står för de 11 bokstäverna som är
-placerade mellan "A" och "Y". Denna term belyser inkluderingen av digitala gränssnitt och
-säkerställer att de tillgodoser personer med funktionsnedsättningar.
+- **Möjlig att uppfatta.** Ge informationsbärande bilder textalternativ.
+- **Hanterbar.** Se till att det går att använda sidan med tangentbord och att fokus syns.
+- **Begriplig.** Sätt tydliga etiketter på formulärfälten och förklara hur fel kan rättas.
+- **Robust.** Använd semantisk HTML så att till exempel skärmläsare kan förstå sidans struktur och kontroller.
 
-A11Y-projektet är ett initiativ för att göra digital tillgänglighet enklare.
+Börja med HTML-element som redan har rätt beteende och betydelse. En knapp skapad med `<button>` är till exempel möjlig att fokusera och aktivera med tangentbordet. WAI-ARIA kan beskriva en komponents roll, namn eller tillstånd för hjälpmedel. Egenskapen `aria-expanded` kan ange om en meny är öppen. Koden måste också ändra tillståndet när menyn öppnas och stängs. [W3C:s vägledning om ARIA](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/).
 
-WAI-ARIA
+Förkortningen **a11y** står för *accessibility*. Talet 11 motsvarar bokstäverna mellan a och y. [The A11Y Project](https://www.a11yproject.com/).
 
-Ett annat viktigt initiativ är Web Accessibility Initiative (WAI-ARIA), som förbättrar
-tillgängligheten genom att introducera ytterligare attribut och roller till HTML-element. Detta
-gör det möjligt för hjälpmedelstekniker att bättre tolka och interagera med webbinnehåll.
+## Personuppgifter och integritet
 
-Utöver dessa riktlinjer är det viktigt att använda semantisk HTML för att skapa tillgängliga
-webbplatser. Semantiska HTML-taggar ger struktur och mening åt innehållet, vilket hjälper
-både människor och hjälpmedelstekniker att förstå hur information ska presenteras.
+En personuppgift är information som direkt eller indirekt kan knytas till en levande person. Ett formulär kan samla in namn och e-postadresser. Även foton och logguppgifter kan vara personuppgifter om någon går att identifiera. EU:s dataskyddsförordning (GDPR) började tillämpas den 25 maj 2018.[^pul] Den gäller bland annat för behandling inom ramen för en verksamhet som är etablerad i EU. Den kan även gälla en verksamhet utanför EU som erbjuder varor eller tjänster till personer i EU eller övervakar deras beteende här. [GDPR, artiklarna 3 och 4](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
 
-Genom att följa dessa standarder och använda semantiska HTML-metoder kan utvecklare
-avsevärt förbättra digital tillgänglighet. Att göra webbplatser tillgängliga gynnar inte bara
-personer med funktionsnedsättningar utan förbättrar också användarupplevelsen för alla
-besökare genom att göra information lättare att hitta och förstå.
+| Princip | Tillämpning på en webbplats |
+| --- | --- |
+| Laglighet, korrekthet och öppenhet | Ha en rättslig grund och informera besökaren om behandlingen. |
+| Ändamålsbegränsning | Förklara varför ett formulär samlar in uppgifterna och håll dig till det angivna ändamålet. |
+| Uppgiftsminimering | Be bara om uppgifter som behövs. |
+| Riktighet | Gör det möjligt att rätta felaktiga uppgifter. |
+| Lagringsminimering | Bestäm när uppgifterna ska raderas. |
+| Integritet och konfidentialitet | Begränsa åtkomst och skydda uppgifterna. |
+| Ansvarsskyldighet | Dokumentera behandlingen och visa hur reglerna följs. |
 
+Registrerade kan bland annat ha rätt till tillgång, rättelse och radering. Personuppgiftsincidenter ska som huvudregel anmälas till tillsynsmyndigheten inom 72 timmar efter att den ansvarige fått vetskap om dem, om incidenten kan medföra risk för personers rättigheter och friheter. Krav på dataskyddsombud gäller i vissa fall, exempelvis för myndigheter och vid vissa typer av storskalig behandling. [GDPR, artiklarna 5–6, 15–17, 33 och 37](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
 
-                                                            1
+EU:s regler om integritet i elektronisk kommunikation finns bland annat i ePrivacy-direktivet. I Sverige måste en webbplats enligt lagen om elektronisk kommunikation normalt informera besökaren och få samtycke innan den lagrar eller hämtar uppgifter på besökarens enhet. Undantag gäller bland annat för kakor som behövs för en tjänst besökaren har begärt, exempelvis en fungerande varukorg. Om uppgifterna är personuppgifter behöver behandlingen också följa GDPR. Separata EU-regler gäller för [brottsbekämpande myndigheter](https://eur-lex.europa.eu/eli/dir/2016/680/oj?locale=sv) och [EU:s institutioner och organ](https://eur-lex.europa.eu/eli/reg/2018/1725/oj?locale=sv). [PTS om kakor](https://pts.se/internet-och-telefoni/kakor-cookies).
 
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
+## Upphovsrätt
 
+Upphovsrätt uppstår automatiskt för ett tillräckligt originellt verk. Ekonomiska rättigheter gör att rättighetshavaren som huvudregel bestämmer över kopiering och publicering. Ideella rättigheter omfattar bland annat rätten att bli namngiven enligt god sed. Skyddstiden för verk är som huvudregel upphovspersonens livstid plus 70 år, räknat från utgången av dödsåret. En fotografisk bild kan ha skydd även om den saknar den originalitet som krävs för ett fotografiskt verk. [Upphovsrättslagen, 1–3, 43 och 49 a §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
+När du publicerar material som någon annan har skapat behöver du stöd i en licens, ett tillstånd eller ett undantag i lagen. En uppgift om upphovspersonen ersätter i sig inget tillstånd. Organisationer som Stim och Sami kan förvalta rättigheter kollektivt. [Upphovsrättslagen](https://data.riksdagen.se/dokument/sfs-1960-729.html) och [lagen om kollektiv förvaltning av upphovsrätt](https://data.riksdagen.se/dokument/sfs-2016-977.html).
 
-Länkar för praktisk tillämpning av tillgänglighetsprincipen
+EU:s [upphovsrättsdirektiv från 2001](https://eur-lex.europa.eu/eli/dir/2001/29/oj?locale=sv) behandlar bland annat kopiering och tillgängliggörande. [DSM-direktivet](https://eur-lex.europa.eu/eli/dir/2019/790/oj?locale=sv) innehåller regler för vissa plattformar där användare delar innehåll. [Databasdirektivet](https://eur-lex.europa.eu/eli/dir/1996/9/oj?locale=sv) innehåller både regler om upphovsrätt för originella databaser och ett särskilt skydd som kan gälla vid en väsentlig investering. På internationell nivå finns bland annat [WIPO:s upphovsrättsfördrag](https://www.wipo.int/treaties/en/ip/wct/) och [WIPO:s fördrag om framföranden och fonogram](https://www.wipo.int/treaties/en/ip/wppt/).
 
-    ● Hur man implementerar Aria i sin kod
+I Sverige kallas 2009 års lagändringar som genomförde EU:s direktiv om civilrättsliga åtgärder mot intrång ofta IPRED. Ett exempel är informationsföreläggande, där en domstol under vissa förutsättningar kan ålägga någon att lämna uppgifter om ursprung och distributionsnät för varor eller tjänster som ett misstänkt intrång gäller. [Direktiv 2004/48/EG](https://eur-lex.europa.eu/eli/dir/2004/48/oj?locale=sv) och [upphovsrättslagen, 53 c–f §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
-    ●  Aria CheatSheet
+## Tredjepartskod och medier
 
-    ●  Film om hur man praktiskt uppfyller kraven på tillgänglighet
+Tredjepartskod är kod från andra utvecklare, till exempel ett bibliotek som ingår i ditt projekt. Kontrollera licensen för den version du använder. Kontrollera även att projektet underhålls och att du kan uppdatera biblioteket om en sårbarhet upptäcks. Ett skript som laddas från en extern leverantör kan behandla uppgifter om dina besökare. Bedöm därför vilka uppgifter som lämnas ut och vad skriptet behöver få tillgång till. [OWASP om tredjepartsskript](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html).
 
-General Data Protection Regulation (GDPR)
+| Licens | Exempel på villkor |
+| --- | --- |
+| [MIT](https://opensource.org/license/mit) | Vid spridning ska upphovsrättsnotisen och tillståndstexten följa med. |
+| [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) | Vid distribution av en bearbetad version av det licensierade programmet gäller bland annat krav på GPL-licensiering och tillgång till motsvarande källkod. |
+| [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Licensen innehåller en uttrycklig patentlicens. Vid distribution gäller bland annat krav på att bifoga licenstexten och markera ändrade filer. |
 
-GDPR, som började gälla 2018, reglerar hur personuppgifter behandlas och säkerställer fri
-dataflöde inom EU. Den ger individen rättigheter som att få tillgång till sina data och radera
-dem. Företag måste följa regler som att utse dataskyddsombud och rapportera dataläckor
-inom 72 timmar.
+För bilder och video används ofta Creative Commons-licenser. **CC BY** tillåter bland annat kommersiell användning och bearbetning med krav på erkännande. **CC BY-NC** begränsar användningen till icke-kommersiella ändamål. **CC BY-SA** kräver att delade bearbetningar har samma eller en kompatibel licens. Kontrollera villkoren vid originalkällan och ange upphovsperson, licens och eventuella ändringar. [Creative Commons licensöversikt](https://creativecommons.org/share-your-work/cclicenses/).
 
-GDPR har sju grundläggande principer som styr hur personuppgifter ska behandlas. Dessa
-principer är:
+## Koppling till kursen
 
-    1. Lagenlighet, korrekthet och öppenhet: Personuppgifter ska behandlas på ett
-         lagligt, korrekt och öppet sätt i förhållande till den registrerade.
+I Webbutveckling 1 ingår att förklara regler för publicering och att tillämpa dem i det egna arbetet. Momentet tar också upp etiska avvägningar kring integritet, hantering av känsliga uppgifter, säkerhetsrisker med tredjepartskod och kriterier vid val av webbhotell. [Skolverkets ämnesplan för kursen WEUWEB01](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf).
 
-    2. Ändamålsbegränsning: Personuppgifter får bara samlas in för specifika, uttryckligt
-       angivna och berättigade ändamål och får inte behandlas på ett sätt som är oförenligt
-     med dessa ändamål.
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-    3. Uppgiftsminimering: Personuppgifter som behandlas ska vara adekvata, relevanta
-      och inte överstiga vad som är nödvändigt i förhållande till de ändamål för vilka de
-       behandlas.
+## Läs mer
 
-    4. Riktighet: Personuppgifter ska vara korrekta och om nödvändigt uppdaterade. Alla
-        rimliga åtgärder måste vidtas för att säkerställa att personuppgifter som är felaktiga
-       raderas eller rättas utan dröjsmål.
+### Filmer
 
-    5. Lagringsminimering: Personuppgifter får inte lagras längre än nödvändigt för de
-      ändamål för vilka de behandlas.
+- [Tillgänglighet i praktiken](https://www.youtube.com/watch?v=2oiBKSjOOFE) visar exempel på tillgänglighetsarbete.
 
-    6. Integritet och konfidentialitet: Personuppgifter ska behandlas på ett sätt som
-        säkerställer lämplig säkerhet, inbegripet skydd mot obehörig eller olaglig behandling
-      och mot oavsiktlig förlust, förstöring eller skada, genom användning av lämpliga
-       tekniska eller organisatoriska åtgärder.
+### Externa resurser
 
-    7. Ansvarsskyldighet: Den personuppgiftsansvarige ska ansvara för att principerna
-         följs och kunna visa att så sker.
+- [MDN:s ARIA-referens](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) beskriver roller, tillstånd och egenskaper.
+- [DigitalA11Y:s ARIA-översikt](https://www.digitala11y.com/wai-aria-1-1-cheat-sheet/) ger en uppslagslista över vanliga roller och attribut.
+- [The A11Y Projects checklista](https://www.a11yproject.com/checklist/) hjälper dig att granska en webbplats ur ett tillgänglighetsperspektiv.
+- [Europeiska datatillsynsmannen om ePrivacy-direktivet](https://www.edps.europa.eu/data-protection/our-work/subjects/eprivacy-directive_en) beskriver reglerna för integritet i elektronisk kommunikation.
 
-Dessa principer är centrala för GDPR och syftar till att skydda individens rättigheter och
-friheter när deras personuppgifter behandlas. Alla organisationer som behandlar
-personuppgifter inom EU, eller som behandlar personuppgifter om EU-medborgare, måste
-följa dessa principer.
-
-
-
-                                                           2
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-Andra EU-datalagar
-
-Utöver GDPR finns flera specifika lagar som kompletterar ramen:
-
-    ●  Direktiv (EU) 2016/680: Skyddar personuppgifter som behandlas för
-      brottsbekämpande ändamål, t.ex. vid utredning av brott. Detta direktiv är viktigt för att
-       balansera dataskydd med allmän säkerhet.
-
-    ● Regulation (EU) 2018/1725: Reglerar dataskydd för EU-institutioner, organ, kontor
-      och byråer, vilket säkerställer konsistens inom unionens egen verksamhet.
-
-    ●  ePrivacy-direktivet (2002/58/EC): Fokuserar på integritet och dataskydd inom
-        elektronisk kommunikation, inklusive regler för cookies, spam och konfidentialitet i
-       kommunikation. Enligt European Data Protection Supervisor: ePrivacy Directive, är
-       det ett viktigt instrument för att skydda privatlivet i den digitala eran, med särskilda
-        regler för internetleverantörer och mobiloperatörer.
-
-ePrivacy-direktivet, förbises ofta till förmån för GDPR.
-
-Upphovsrättslagen
-
-Svenska lagar
-
-Upphovsrättslagen (1960:729)
-
-    ●  Detta är den primära svenska lagen som reglerar upphovsrätt. Den skyddar litterära
-      och konstnärliga verk, såsom böcker, musik, filmer, konstverk, datorprogram och
-       databaser.
-
-    ●  Upphovsrätten uppstår automatiskt när ett verk skapas, förutsatt att det har verkshöjd
-        (dvs. är tillräckligt originellt).
-
-    ● Skyddet varar normalt under upphovspersonens livstid plus 70 år efter deras död.
-
-    ● Lagen ger upphovspersonen både ekonomiska rättigheter (t.ex. rätt till ersättning vid
-       användning) och ideella rättigheter (t.ex. rätt att bli namngiven och att motsätta sig
-      kränkande ändringar av verket).
-
-Lagen om kollektiv förvaltning av upphovsrätt (2016:977)
-
-Denna lag reglerar hur organisationer som STIM, SAMI och Copyswede hanterar
-upphovsrättsliga rättigheter kollektivt, t.ex. genom att samla in och fördela ersättning till
-rättighetshavare.
-
-
-
-
-
-                                                           3
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-
-EU-lagar
-
-    1. Upphovsrättsdirektivet (Direktiv 2001/29/EG)
-
-           ○  Ofta kallat "Infosoc-direktivet", harmoniserar detta direktiv upphovsrätten inom
-            EU. Det säkerställer att medlemsländerna ger ett enhetligt skydd för
-               upphovsrättsligt material och reglerar bl.a. reproduktion, spridning och
-               tillgängliggörande för allmänheten (t.ex. på internet).
-
-    2. DSM-direktivet (Direktiv (EU) 2019/790)
-
-           ○  Direktivet om upphovsrätt på den digitala inre marknaden (Digital Single
-              Market) trädde i kraft 2019 och har implementerats i medlemsländerna,
-               inklusive Sverige.
-
-           ○ Det innehåller regler för att skydda upphovsrättsinnehavare i den digitala
-                miljön, t.ex. genom att göra onlineplattformar (som YouTube) ansvariga för
-              upphovsrättsskyddat material som laddas upp av användare (Artikel 17).
-
-           ○ Det stärker också rättighetshavares möjligheter att få skälig ersättning för
-             användning av deras verk.
-
-    3. Databasskyddsdirektivet (Direktiv 96/9/EG)
-
-           ○  Detta direktiv ger ett särskilt skydd för databaser, antingen genom
-              upphovsrätt (om de är originella) eller genom en särskild närstående rättighet
-                (sui generis) för den som investerat i att sammanställa databasen.
-
-Övriga relevanta regelverk
-
-    ● WIPO-upphovsrättsfördraget (WCT) och WIPO-fördraget om framföranden och
-      fonogram (WPPT)
-
-           ○ Dessa internationella fördrag, som Sverige och EU följer, stärker skyddet för
-              upphovsrätt i en global och digital kontext.
-
-    ● EU:s förordning om geoblockering (Förordning (EU) 2018/302)
-
-           ○ Även om den inte direkt skyddar upphovsrätt, påverkar den hur
-               upphovsrättsligt material kan distribueras inom EU genom att motverka
-               diskriminering baserad på geografisk plats.
-
-
-
-
-
-
-                                                           4
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-
-Praktisk tillämpning
-
-I Sverige hanteras många upphovsrättsfrågor i praktiken av Patent- och registreringsverket
-(PRV) och domstolar. Inom EU övervakas implementeringen av direktiv av
-EU-kommissionen, och tvister kan i vissa fall eskaleras till EU-domstolen (CJEU).
-
-Tredjepartskod, media och licenser
-
-Tredjepartskod
-
-Tredjepartskod är kod som utvecklats av någon annan än den ursprungliga utvecklaren eller
-ägaren av ett program eller system. Den kan komma från externa leverantörer, öppna
-källkodsprojekt eller andra utvecklare och integreras i ett befintligt system för att utöka
-funktionaliteten, förbättra prestanda eller lösa specifika problem. Här är några viktiga
-aspekter av tredjepartskod:
-
-    1. Källor: Tredjepartskod kan komma från olika källor, inklusive bibliotek, ramverk,
-        API:er, plugins och moduler. Vanliga exempel inkluderar populära öppna
-       källkodsprojekt som React, Angular, jQuery, och olika npm-paket.
-
-    2. Licenser: Tredjepartskod kommer ofta med specifika licensvillkor som reglerar hur
-      den får användas, modifieras och distribueras. Det är viktigt att förstå och följa dessa
-        licensvillkor för att undvika juridiska problem.
-
-    3. Integration: Att integrera tredjepartskod i ett befintligt system kan innebära att man
-       lägger till nya beroenden, konfigurerar inställningar och säkerställer kompatibilitet
-     med den befintliga koden. Detta kan ibland kräva anpassningar eller justeringar.
-
-    4. Underhåll: Tredjepartskod kan behöva uppdateras regelbundet för att dra nytta av
-      nya funktioner, säkerhetsfixar och prestandaförbättringar. Det är viktigt att hålla koll
-      på uppdateringar och säkerställa att den integrerade koden är aktuell.
-
-    5. Säkerhet: Användning av tredjepartskod kan introducera säkerhetsrisker, särskilt om
-      koden inte är välgranskad eller om den innehåller sårbarheter. Det är viktigt att
-      genomföra säkerhetsgranskningar och använda verktyg för att identifiera och åtgärda
-        potentiella problem.
-
-    6. Support: Support för tredjepartskod kan variera beroende på källan. Öppna
-       källkodsprojekt kan ha community-support, medan kommersiella produkter ofta
-       erbjuder professionell support. Det är viktigt att förstå vilken typ av support som är
-         tillgänglig och hur man kan få hjälp vid behov.
-
-
-
-
-
-
-                                                           5
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-
-
-Sammanfattningsvis kan tredjepartskod vara en värdefull resurs för att förbättra och utöka
-funktionaliteten i ett system, men det kräver noggrann hantering och förståelse för att
-säkerställa att den integreras på ett säkert och effektivt sätt.
-
-Licenser tredjepartskod
-
-Några vanliga licenser för tredjepartskod, särskilt inom öppen källkod:
-
-    ● MIT License:
-
-     En mycket tillåtande licens som tillåter användning, kopiering, modifiering och
-        distribution av koden, så länge den ursprungliga licenstexten och copyright-notisen
-       inkluderas.
-
-        Vanligt förekommande i många populära projekt, såsom jQuery och React.
-
-    ● GNU General Public License (GPL):
-
-     En copyleft-licens som kräver att alla modifierade och distribuerade versioner av
-      koden också är öppna och licensieras under GPL.
-
-        Vanligt förekommande i projekt som Linux-kärnan och GNU-programvaran.
-
-    ● Apache License 2.0:
-
-         Tillåter användning, modifiering och distribution av koden, men kräver att en kopia av
-       licensen inkluderas med varje distribution och att ändringar markeras.
-
-       Innehåller också en uttrycklig patentlicens.
-
-      Används av projekt som Apache HTTP Server och Hadoop.
-
-Media/Foto/Video
-
-När du använder bilder och videor på en webbplats är det viktigt att säkerställa att du har rätt
-att använda, dela och modifiera filerna. Creative Commons (CC) är en organisation som
-erbjuder olika typer av licenser för upphovsrättsskyddat material, vilket gör det möjligt att
-använda bilder och videor under vissa villkor.
-
-För att hitta bilder som du har tillåtelse att använda kan du antingen besöka CC:s webbplats
-och söka där, eller använda Googles avancerade bildsökning där du kan filtrera resultaten
-på användarrättigheter.
-
-CC erbjuder flera olika licenser för olika ändamål, exempelvis:
-
-    ● Erkännande (CC BY): Denna licens tillåter andra att distribuera, remixa, ändra och
-      bygga vidare på ditt verk, även i kommersiella syften, så länge de anger dig som
-      upphovsman. Detta är den mest tillåtande av CC-licenserna och rekommenderas för
-      maximal spridning och användning.
-
-    ● Erkännande-IckeKommersiell (CC BY-NC): Denna licens tillåter andra att remixa,
-      ändra och bygga vidare på ditt verk för icke-kommersiella syften. Deras nya verk
-
-
-
-                                                           6
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-
-      måste också ange dig som upphovsman och vara icke-kommersiella, men de
-      behöver inte licensiera sina bearbetningar på samma villkor.
-
-
-Med Creative Commons kan upphovsmän själva bestämma hur deras bilder och filmer får
-användas av andra. Det är ett bra sätt för fotografer och andra kreatörer att få
-uppmärksamhet samtidigt som det ger oss användare tillgång till material som vi har rätt att
-använda.
-
-
-
-
-
-
-                                                           7
-
-Webbutveckling 1                                                          Lagar, bestämmelser och etik
-
-
-Koppling till kursen
-
-Förmåga
-
-“Kunskaper om lagar och andra bestämmelser inom området samt förmåga att göra
-etiska överväganden och reflektera över integritetsfrågor.”
-
-Centralt innehåll
-
-“Lagar och andra bestämmelser som styr digital information, till exempel
-personuppgiftslagen och lagen om elektronisk kommunikation."
-
-Kunskapskrav
-
-         E                C                A
-
- Eleven redogör översiktligt  Eleven redogör utförligt för   Eleven redogör utförligt
- för innehållet i lagar och       innehållet i lagar och andra   och nyanserat för
- andra bestämmelser som     bestämmelser som rör         innehållet i lagar och andra
- rör publicering på webben     publicering på webben samt  bestämmelser som rör
- samt följer dem i sitt arbete.    följer dem i sitt arbete.         publicering på webben samt
- Eleven hanterar lösenord     Eleven hanterar lösenord       följer dem i sitt arbete.
- eller annan känslig data på    eller annan känslig data på   Eleven hanterar lösenord
- ett etiskt riktigt sätt.              ett etiskt riktigt sätt samt för   eller annan känslig data på
-                          välgrundade resonemang    ett etiskt riktigt sätt samt för
-                   om andra webbrelaterade   välgrundade och
-                             frågor om etik och         nyanserade resonemang
-                                  integritet. Dessutom anger om andra webbrelaterade
-                           eleven hur tredjepartskod   frågor om etik och
-                         kan innebära problem för    integritet. Dessutom anger
-                          produktens säkerhet.       eleven hur tredjepartskod
-                                                kan innebära problem för
-                                                   produktens säkerhet samt
-                                                        beskriver grundläggande
-                                                            säkerhetskriterier vid val
-                                                  av webbhotell
-
-
-
-
-
-
-                                                           8
+[^pul]: Personuppgiftslagen (PuL) upphävdes i Sverige när GDPR började tillämpas. [Personuppgiftslagen (1998:204)](https://data.riksdagen.se/dokument/sfs-1998-204.html).
