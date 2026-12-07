@@ -1,192 +1,75 @@
-Textutskrift av originalpresentationen. API-nyckeln är maskerad.
+---
+titel: API-anrop med JavaScript
+kurs: webbutveckling-2
+moment: 03-javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [api, javascript, fetch]
+---
 
-## Bild 1
+# API-anrop med JavaScript
 
-````text
-API och JavaScript
-API
-Ett API (Application Programming Interface) är ett gränssnitt som låter olika program eller system kommunicera med varandra.
-Rest API
-Ett Rest API är ett sätt för olika system att kommunicera över internet, oftast med HTTP-förfrågningar.
-Vid anrop används olika metoder,
-GET			(Hämtar)
-POST		(Lägger till)
-PUT, PATCH	(uppdaterar/ändrar)
-DELETE		(Tar bort)
-Klient
-FrontEnd
-Server
-BackEnd
-A
-P
-I
-Data
-````
+_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## Bild 2
+Ett API är ett gränssnitt som program använder för att kommunicera. Ett HTTP-API har adresser för olika funktioner, så kallade endpoints. Metoden anger vad anropet ska göra. I kursens kund-API överensstämmer funktionerna med CRUD, alltså att skapa, läsa, uppdatera och ta bort poster.
 
-````text
-API i webbläsaren
-````
+| Metod    | Endpoint             | Funktion                     |
+| -------- | -------------------- | ---------------------------- |
+| `GET`    | `readCustomer.php`   | Läser en eller flera kunder. |
+| `POST`   | `createCustomer.php` | Skapar en ny kund.           |
+| `PUT`    | `updateCustomer.php` | Uppdaterar en kund.          |
+| `DELETE` | `deleteCustomer.php` | Tar bort en kund.            |
 
-## Bild 3
+## Läs data med fetch
 
-````text
-API och end-points
-API och JavaScript
-````
+Öppna en publik `GET`-endpoint direkt i webbläsaren om du vill titta på JSON-svaret. Ett program kan göra samma anrop med `fetch()`. Vänta först på HTTP-svaret, kontrollera `response.ok` och vänta sedan på `response.json()` för att få datan.
 
-## Bild 4
+```js
+async function showCustomers() {
+  const url = "https://data.egyweb.se/api/company/readCustomer.php";
+  const response = await fetch(url);
+  if (!response.ok)
+    throw new Error(`Kund-API:et svarade med HTTP ${response.status}`);
+  const customers = await response.json();
+  for (const customer of customers) {
+    console.log(customer.name);
+  }
+}
 
-````text
-CRUD och API:et customer
-Endpoint
-Funktion
-Metod
-createCustomer.php
-Skapar en ny kund
-POST
-readCustomer.php
-Hämtar en specifik eller alla kunder
-GET
-updateCustomer.php
-Uppdaterar en kunds data
-PUT
-deleteCustomer.php
-Tar bort en kund
-DELETE
-id
-name
-street
-zipcode
-city
-phone
-1
-Anna Andersson
-Storgatan 12
-111 52
-Stockholm
-070-1234567
-2
-Benny Berg
-Kaptensgatan 5
-413 02
-Göteborg
-073-9876543
-3
-Clara Dahl
-Sveavägen 78
-113 59
-Stockholm
-076-5551234
-4
-David Eriksson
-Lundavägen 22
-212 24
-Malmö
-070-4445678
-5
-Emma Fredriksson
-Kungsgatan 15
-753 32
-Uppsala
-072-32198
-API: https://data.egyweb.se/api/company/
-Dokumentation: https://data.egyweb.se/api/company/doc.html
-````
+showCustomers().catch(console.error);
+```
 
-## Bild 5
+## Skicka data
 
-````text
-Fetch och API:et customer
-constresponse = awaitfetch(url, {
-headers: {
-"Authorization":"Key [MASKERAD API-NYCKEL]",
-"Content-Type":"application/x-www-form-urlencoded"// eller "application/json"
-   },
-method:"POST", "PUT", eller "DELETE" ("GET"),
-body:data
-});
-const customerList = await response.json();
-I JavaScript används fetch för att anropa ett API (eg. end-point). Anrop av ett API kan ske med metoderna get, post, put (, patch) och delete.
-Funktionen fetch är en asynkron funktion.
-````
+För `POST`, `PUT` och `DELETE` följer du formatet och autentiseringen som respektive endpoint kräver. Om API:et väntar sig JSON använder du `JSON.stringify()` och `Content-Type: application/json`. Om det väntar sig `FormData` låter du webbläsaren sätta innehållstypen, inklusive avgränsningen mellan fälten. Kund-API:ets skrivoperationer kräver en nyckel. Använd en lokal server för att hantera riktiga nycklar, eftersom nycklar i webbläsarkoden är åtkomliga för den som använder sidan.[^fetch]
 
-## Bild 6
+## Läs mer
 
-````text
-Endpoint readCustomer.php (READ-GET)
-URL:https://data.egyweb.se/api/company/readCustomer.php
-asyncfunction getCustomer() {
-consturl = "https://data.egyweb.se/api/company/readCustomer.php";
-const response = await fetch(url);
-const customerList = await response.json();
-for (let customer of customerList) {
-        console.log("Namn: " + customer.name);
-        console.log("Adress: " + customer.address.street + ". " +
-           customer.address.zipcode + " " + customer.address.city);
-        console.log("Tele: " + customer.phone);
-        console.log("-------------------------------");
-     }
-  };
-  getCustomer();
-````
+### Filmer
 
-## Bild 7
+- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
+- [Funktioner](https://youtu.be/SH6tnJ3QTWg): Anonyma funktioner, arrow-funktioner och loopar med `for...of`, `map` och `forEach`.
+- [Map och forEach](https://youtu.be/ztEEKq9Ut-g): En äldre genomgång av hur `map` och `forEach` loopar igenom arrayer.
+- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
+- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
+- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
+- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
+- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
 
-````text
-Endpoint createCustomer.php (POST)
-constform = e.target; // Eller hämta formuläret med getElementById
-constdata = newFormData(form);
-constapiKey = "D...t";
-consturl = 'https://data.egyweb.se/api/company/createCustomer.php';
-const response = await fetch(url, {
-headers: {
-'Authorization':'Key ' +  apiKey,
-'content-type': 'application/x-www-form-urlencoded' // 'application/json'
-   },
-   method: "POST",    body: data  // formulär-datan
-});
-if (response.ok) {} // Kontroll att allt gått bra.
-URL:https://data.egyweb.se/api/company/createCustomer.php
-Kräver autentisering
-Ange metod och body
-Bör ange 'content-type'
-````
+### Dokument
 
-## Bild 8
+- [JavaScript och API](js-api.md). Teorin visar hur kund-API:ets endpoints används i praktiken.
+- [JSON som utbytesformat](json.md). Genomgången visar hur du läser och tolkar objekt och listor i JSON.
+- [Uppgifter i DOM, API och JavaScript](uppgifter.md). Uppgifterna använder kund-API:et och flera externa API:er.
 
-````text
-Endpoint updateCustomer.php (PUT)
-URL:https://data.egyweb.se/api/company/updateCustomer.php
-Kräver autentisering
-Ange metod och body
-constdata = { "id":2, "name":"Lisa Lisadotter", "zipcode":"222 22" }
-constapiKey = "D...t"; // Hämta API-nyckeln från teorin (länk).
-constresponse = awaitfetch(url, {
-headers: {
-'Authorization':"Key " +  apiKey
-   },
-method:'PUT',
-body:JSON.stringify(data)
-});
-````
+### Externa resurser
 
-## Bild 9
+- [Kund-API:ets dokumentation](https://data.egyweb.se/api/company/doc.html). Dokumentationen listar metoder, parametrar och format för kund-API:et.
 
-````text
-Endpoint deleteCustomer.php (DELETE)
-URL:https://data.egyweb.se/api/company/deleteCustomer.php
-Kräver autentisering
-Ange metod och body
-constdata = { "id":1 }
-constapiKey = "D...t"; // Hämta API-nyckeln från teorin (länk).
-consturl = 'https://data.egyweb.se/api/company/deleteCustomer.php';
-constresponse = awaitfetch(url, {
-headers: {
-'Authorization':"Key " +  apiKey
-   },
-method:'DELETE',
-body:JSON.stringify(data)
-});
-````
+[^fetch]: Se [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel och de olika typerna av anropsdata.

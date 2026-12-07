@@ -196,7 +196,7 @@ Kör exemplet under [Inloggning med POST](js-api.md#inloggning-med-post) i teori
 
 - [DOM och JavaScript](dom-och-javascript.md): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
 - [JSON – Ett utbytesformat](json.md): JSON-formatets uppbyggnad och användning.
-- [API och JavaScript](https://docs.google.com/presentation/d/1AAeMybPMkRPOjlBs-o0_D9v7UDFoMszZAG7Za6OXYuU/edit?usp=sharing): Hur JavaScript hämtar data från API:er.
+- [API och JavaScript](api-och-javascript.md): Hur JavaScript hämtar data från API:er.
 
 ### Dokument
 
