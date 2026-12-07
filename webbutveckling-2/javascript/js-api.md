@@ -1,987 +1,899 @@
-**Börja med att i webbläsaren installera ett plugin som kan hantera json-formatet. Till Chrome/Chromium finns [<span class="mark"><u>JSON-formatter Chromium</u></span>](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa)**[^1]**. Detta då vi kommer arbeta mycket med detta format i momentet.**
-
-# API
-
-Ett **API** (**A**pplication **P**rogramming **I**nterface) är ett gränssnitt som låter olika program eller system kommunicera med varandra. Det fungerar som en mellanhand som tillåter att data delas på ett strukturerat sätt, t.ex. att en webbsida hämtar data från en server.
-
-## Rest API
-
-Ett **Rest API** är ett sätt för olika system att kommunicera över internet, oftast med HTTP-förfrågningar.
-
-Vid anrop används olika metoder, GET, POST, PUT, PATCH och DELETE. Metoden måste anges vid API-anrop. Default är GET-metoden som inte behöver anges vid anropet.
-
-Många API:er går att testa direkt i webbläsaren (med metoden GET). Webbläsaren anropar API:et som levererar tillbaka ett resultat. Testa med kursens egna test-api:er.
-
-**Exempel 1**
-
-Nedan anropas [<u>https://data.egyweb.se/api/getName.php</u>](https://data.egyweb.se/api/getName.php). API:et returnerar namnet "Henrik Bygren".
-
-![](../img/javascript/js-api-1.png)
-
-**Exempel 2** (skicka data till API:et)
-
-API-anropet [<u>https://data.egyweb.se/api/celsiusToFahrenheit.php?temp=20</u>](https://data.egyweb.se/api/celsiusToFahrenheit.php?temp=20) skickar temp = 20 med till API:et som konverterar temperaturen (20) till grader fahrenheit (68).
-
-![](../img/javascript/js-api-2.png)
-
-## End-points
-
-För att klargöra begreppen kallas de olika sökvägarna för API:ets olika endpoints. Om man går in i [<u>https://data.egyweb.se/api/world/</u>](https://data.egyweb.se/api/world/) så utgör detta själva API:et. De tre filerna är API:ets olika endpoints.
-
-![](../img/javascript/js-api-3.png)
-
-## Postman och EchoAPI
-
-För att testa olika API:er, med andra metoder än GET, kan man installera pluginet ***Postman*** eller EchoAPI i VS Code. Postman, som är det mest kända, kräver att man skapar ett konto. EhcoAPI kräver ingen inloggning och är den jag rekommenderar att använda i kursen.
-
-## API med JavaScript
-
-Vi kommer använda JavaScript för att "kommunicera" med API:n. I webbserverkursen skapar vi egna API i valfritt språk
-
-**Arbetsgången**
-
-En webbsida med JavaScript "anropar" ett API (eg. end point). API svarar med ett resultat på förfrågan i JSON-formatet. JavaScript:en uppdaterar sidan med datan från API:et.
-
-# JSON (JavaScript Object Notation)
-
-JSON är ett lättläst format för att skicka och ta emot data i REST API:er och strukturerar data och datautbyte. JSON är "de facto" standard för webbutvecklare och programmerare.
-
-JSON är det format som JavaScript lagrar sina objekt.
-
-## Struktur och enkla json-objekt
-
-Vi kommer att fokusera på JSON eftersom det idag är det vanligaste formatet vid datautbyte. Vid ett API- anrop är det vanligt att resultatet levereras i json-format.
-
-Därför är det viktigt att kunna hantera json med JavaScript.
-
-Ett JSON-objekt skrivs mellan två klamrar ”{ }”.
-
-I JSON struktureras objektets data med en tillhörande nyckel. Varje nyckel - data separeras med ett komma.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>{"nyckel": "värde"}</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-Självklart kan ett objekt innehålla flera värden. Dessa separeras då med ett kommatecken.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>{"nyckel_1": "värde_1", "nyckel_2": "värde_2", "nyckel_3": "värde_3"}</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-Samma som ovan men med ett verkligt innehåll.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>{<strong>"id"</strong>: <strong>1</strong>,<strong>"namn"</strong>:<strong>"Henrik Bygren"</strong>,<strong>"telefon"</strong>:<strong>"234 23"</strong>}</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-För att konvertera en json-sträng till ett json-objekt i JavaScript skriver man
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>let <em>jsonObj </em></strong>= <em><strong>JSON</strong></em>.parse(<strong>'{"id": 1,"namn":"Henrik Bygren","telefon":"234 23"}'</strong>);</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-För att komma åt de olika värdena i objektet
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><em><strong>jsonObj</strong></em>.<strong>id</strong></p>
-<p><em><strong>jsonObj</strong></em>.namn</p>
-<p><em><strong>jsonObj</strong></em>.telefon</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-### Exempel 1
-
-Nedan visar ett praktiskt exempel på hur vi kan läsa in ett json-objekt och skriva ut innehållet. Funktionen JSON.parse() används för att omvandla vår sträng till ett JSON-objekt. Egentligen hade den i detta fall inte behövts.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE <strong>html</strong>&gt;<img src="../img/javascript/js-api-4.png" /></p>
-<p>&lt;<strong>html lang="sv"</strong>&gt;</p>
-<p>&lt;<strong>head</strong>&gt;</p>
-<p>&lt;<strong>meta charset="UTF-8"</strong>&gt;</p>
-<p>&lt;<strong>title</strong>&gt;JSON&lt;/<strong>title</strong>&gt;</p>
-<p>&lt;/<strong>head</strong>&gt;</p>
-<p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em>jsonObj </em></strong>= <em><strong>JSON</strong></em>.parse(<strong>'{"id": 1,"namn":"Henrik Bygren","telefon":"234 23"}'</strong>);</p>
-<p><em><strong>document</strong></em>.write(<em><strong>jsonObj</strong></em>.<strong>id</strong>);</p>
-<p><em><strong>document</strong></em>.write(<strong>'&lt;br&gt;'</strong>);</p>
-<p><em><strong>document</strong></em>.write(<em><strong>jsonObj</strong></em>.namn);</p>
-<p><em><strong>document</strong></em>.write(<strong>'&lt;br&gt;'</strong>);</p>
-<p><em><strong>document</strong></em>.write(<em><strong>jsonObj</strong></em>.telefon);</p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p>
-<p>&lt;/<strong>html</strong>&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-## JSON-array
-
-Ofta kommer json i form av en array av json-objekt. En sådan array kan se ut som nedan
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>[{<strong>"id"</strong>:<strong>1</strong>,<strong>"namn"</strong>:<strong>"Henrik Bygren"</strong>,<strong>"telefon"</strong>:<strong>"234 23"</strong>},</p>
-<p>{<strong>"id"</strong>:<strong>2</strong>,<strong>"namn"</strong>:<strong>"Mia Larsson"</strong>,<strong>"telefon"</strong>:<strong>"233 22"</strong>},</p>
-<p>{<strong>"id"</strong>:<strong>3</strong>,<strong>"namn"</strong>:<strong>"Karl Johansson"</strong>,<strong>"telefon"</strong>:<strong>"322 33"</strong>}]</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-Arrayen innesluts mellan \[ och \]. Varje json-objekt separeras med ett komma-tecken.
-
-Koden nedan visar hur vi läser in en json-array.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>let <em>jsonObj </em></strong>= <em><strong>JSON</strong></em>.parse(<strong>'[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},{"id":2,"namn":"Mia Larsson","telefon":"233 22"},{"id":3,"namn":"Karl Johansson","telefon":"322 33"}]'</strong>);</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-Fört att komma åt det tredje objektet med index "namn" skriver man
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><em><strong>jsonObj</strong></em>[<em><strong>2</strong></em>].namn;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-### Exempel 2
-
-Praktiskt exempel som kan testköras i webbläsaren
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE <strong>html</strong>&gt;<img src="../img/javascript/js-api-4.png" /></p>
-<p>&lt;<strong>html lang="sv"</strong>&gt;</p>
-<p>&lt;<strong>head</strong>&gt;</p>
-<p>&lt;<strong>meta charset="UTF-8"</strong>&gt;</p>
-<p>&lt;<strong>title</strong>&gt;JSON - Array&lt;/<strong>title</strong>&gt;</p>
-<p>&lt;/<strong>head</strong>&gt;</p>
-<p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em>jsonObj </em></strong>= <em><strong>JSON</strong></em>.parse(<strong>'[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},{"id":2,"namn":"Mia Larsson","telefon":"233 22"},{"id":3,"namn":"Karl Johansson","telefon":"322 33"}]'</strong>);</p>
-<p><strong>for</strong>(<strong>let <em>i </em></strong>= 0; <em><strong>i</strong></em> &lt; <em><strong>jsonObj</strong></em>.<strong>length</strong>; <em><strong>i</strong></em>++){</p>
-<p><em><strong>document</strong></em>.write(<em><strong>jsonObj</strong></em>[<em><strong>i</strong></em>].<strong>id</strong>);</p>
-<p><em><strong>document</strong></em>.write(<strong>'&lt;br&gt;'</strong>);</p>
-<p><em><strong>document</strong></em>.write(<em><strong>jsonObj</strong></em>[<em><strong>i</strong></em>].namn);</p>
-<p><em><strong>document</strong></em>.write(<strong>'&lt;br&gt;'</strong>);</p>
-<p><em><strong>document</strong></em>.write(<em><strong>jsonObj</strong></em>[<em><strong>i</strong></em>].telefon);</p>
-<p><em><strong>document</strong></em>.write(<strong>'&lt;hr&gt;'</strong>);</p>
-<p>}</p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p>
-<p>&lt;/<strong>html</strong>&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-## Nästlade JSON-objekt
-
-Många gånger när man anropar ett API får man tillbaka ett json-objekt som vid första anblick har en komplicerad struktur. Detta beroende på att det kan finnas objekt i objekt som i sin tur består av arrayer.
-
-Nedan visas ett exempel på en mer sammansatt struktur. Jag har valt att själv skapa indrag från originalfilen för att få en enklare och mer läsbar struktur.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>[</strong></p>
-<blockquote>
-<p><strong>{</strong></p>
-<p>"pid":2,</p>
-<p>"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9",</p>
-<p>"post_txt":"Hej node","date":"2022-10-21 06:23:20",</p>
-<p>"firstname":"Henrik",</p>
-<p>"surname":"Bygren",</p>
-<p>"comments": <strong>[</strong></p>
-<p><strong>{</strong></p>
-<p>"comment_txt":"Funkar",</p>
-<p>"date":"2022-10-21 06:26:08",</p>
-<p>"uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9",</p>
-<p>"firstname":"Lisa",</p>
-<p>"surname":"Johansson"</p>
-<p><strong>}</strong>,</p>
-<p><strong>{</strong></p>
-<p>"comment_txt":"Kul att det fungerar även för dig",</p>
-<p>"date":"2022-10-18 03:01:15",</p>
-<p>"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9",</p>
-<p>"firstname":"Henrik",</p>
-<p>"surname":"Bygren"</p>
-<p><strong>}</strong></p>
-<p><strong>]</strong></p>
-<p><strong>}</strong>,</p>
-<p><strong>{</strong></p>
-<p>"pid":7,</p>
-<p>"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9",</p>
-<p>"post_txt":"I kväll skall jag på fest!",</p>
-<p>"date":"2022-10-18 02:50:22",</p>
-<p>"firstname":"Henrik",</p>
-<p>"surname":"Bygren",</p>
-<p>"comments": <strong>[</strong></p>
-<p><strong>{</strong></p>
-<p>"comment_txt":"Intressant!",</p>
-<p>"date":"2022-10-18 03:01:15",</p>
-<p>"uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9",</p>
-<p>"firstname":"Lisa",</p>
-<p>"surname":"Johansson"</p>
-<p><strong>}</strong></p>
-<p><strong>]</strong></p>
-<p><strong>}</strong></p>
-</blockquote>
-<p><strong>]</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Exemplet ovan visar resultatet av ett API-anrop från databasen EgyTalk som vi arbetar med i Webbserverkursen. Objektet eller rättare sagt arrayen med objekt innehåller alla postade inlägg av användaren "Henrik Bygren" med tillhörande kommentarer.
-
-Ar estår av två poster (på position 0 och 1 i arrayen). Varje post har i sin tur en array med tillhörande kommentarer, comments.
-
-För att skriva ut alla poster med tillhörande kommentarer. JSON-datan ovan är komprimerad och variabeln ***posts*** i koden nedan refererar till den.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;<img src="../img/javascript/js-api-4.png" /></p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;Poster i json-format&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>let posts = JSON.parse<br />
-('[{"pid":2,"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","post_txt":"Hej node","date":"2022-10-21 06:23:20","firstname":"Henrik","surname":"Bygren","comments": [{"comment_txt":"Funkar","date":"2022-10-21 06:26:08","uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Lisa","surname":"Johansson"},{"comment_txt":"Kul att det fungerar även för dig","date":"2022-10-18 03:01:15","uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Henrik","surname":"Bygren"}]},{"pid":7,"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","post_txt":"I kväll skall jag på fest!","date":"2022-10-18 02:50:22","firstname":"Henrik","surname":"Bygren","comments": [{"comment_txt":"Intressant!","date":"2022-10-18 03:01:15","uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Lisa","surname":"Johansson"}]}]');</p>
-<p>for (let i = 0; i &lt; posts.length; i++) {</p>
-<p>document.write("namn: " + posts[i].firstname + " " + posts[i].surname);</p>
-<p>document.write('&lt;br&gt;');</p>
-<p>document.write("datum: " + posts[i].date);</p>
-<p>document.write('&lt;br&gt;');</p>
-<p>document.write('---- TEXT ----&lt;br&gt;');</p>
-<p>document.write("post: " + posts[i].post_txt) + "&lt;br&gt;";</p>
-<p>// Skriver ut kommentarer</p>
-<p>if (posts[i].comments.length != 0) {</p>
-<p>document.write('&lt;br&gt;-- KOMMENTARER --');</p>
-<p>}</p>
-<p>for (let j = 0; j &lt; posts[i].comments.length; j++) {</p>
-<p>document.write("&lt;br&gt;Kommentar: " +</p>
-<p>posts[i].comments[j].comment_txt + "&lt;br&gt;");</p>
-<p>document.write("Av: " + posts[i].comments[j].firstname + " " +</p>
-<p>posts[i].comments[j].surname);</p>
-<p>}</p>
-<p>document.write('&lt;hr&gt;');</p>
-<p>}</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-Kopiera och klistra in i VS Code för bättre formatering och läsbarhet.
-
-For-looparna kan skrivas mer sofistikerat enligt nedan.
-
-Exempel 1 ( for - of)![](../img/javascript/js-api-4.png)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>for (const post of posts) {</p>
-<p>document.write("namn: " + post.firstname + " " + post.surname);</p>
-<p>document.write('&lt;br&gt;');</p>
-<p>document.write("datum: " + post.date);</p>
-<p>document.write('&lt;br&gt;');</p>
-<p>document.write('---- TEXT ----&lt;br&gt;');</p>
-<p>document.write("post: " + post.post_txt) + "&lt;br&gt;";</p>
-<p>// Skriver ut kommentarer</p>
-<p>if (post.comments.length &gt; 0) {</p>
-<p>document.write('&lt;br&gt;-- KOMMENTARER --');</p>
-<p>}</p>
-<p>for (const comment of post.comments) {</p>
-<p>document.write("&lt;br&gt;Kommentar: " + comment.comment_txt + "&lt;br&gt;");</p>
-<p>document.write("Av: " + comment.firstname + " " + comment.surname);</p>
-<p>}</p>
-<p>document.write('&lt;hr&gt;');</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Exempel 2 (forEach)![](../img/javascript/js-api-4.png)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>posts.forEach(post =&gt; {</p>
-<p>document.write("namn: " + post.firstname + " " + post.surname);</p>
-<p>document.write('&lt;br&gt;');</p>
-<p>document.write("datum: " + post.date);</p>
-<p>document.write('&lt;br&gt;');</p>
-<p>document.write('---- TEXT ----&lt;br&gt;');</p>
-<p>document.write("post: " + post.post_txt) + "&lt;br&gt;";</p>
-<p>if (post.comments.length != 0) {</p>
-<p>document.write('&lt;br&gt;-- KOMMENTARER --');</p>
-<p>}</p>
-<p>post.comments.forEach(comment =&gt; {</p>
-<p>document.write("&lt;br&gt;Kommentar: " + comment.comment_txt + "&lt;br&gt;");</p>
-<p>document.write("Av: " + comment.firstname + " " + comment.surname);</p>
-<p>});</p>
-<p>document.write('&lt;hr&gt;');</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-# Javascript och API:er
+---
+titel: JavaScript och API
+kurs: webbutveckling-2
+moment: javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, api, json, fetch, rest]
+---
+
+# JavaScript och API
+
+_Webbutveckling 2 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Vi kommer att arbeta mycket med formatet JSON i momentet. Firefox visar JSON formaterat och sökbart direkt, och Chromium har en kryssruta för att formatera texten (_Pretty print_). Vill du ha fler funktioner kan du installera ett tillägg, till exempel [JSON Formatter](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa) för Chromium.
+
+Exempel som du bör testa själv är markerade med 🛠️.
 
 ## API
 
-Vi kommer utgå från API:et [<u>https://data.egyweb.se/api/company</u>](https://data.egyweb.se/api/company). API:et har 4 stycken s.k. endpoints.
+Ett **API** (_Application Programming Interface_) är ett gränssnitt som låter olika program eller system kommunicera med varandra. Det fungerar som en mellanhand som gör att data kan delas på ett strukturerat sätt, till exempel när en webbsida hämtar data från en server.
 
-|                        |                                      |           |
-|------------------------|--------------------------------------|-----------|
-| **Endpoint**           | **Funktion**                         | **Metod** |
-| **c**reateCustomer.php | Skapar en ny kund                    | POST      |
-| **r**eadCustomer.php   | Hämtar en specifik eller alla kunder | GET       |
-| **u**pdateCustomer.php | Uppdaterar en kunds data             | PUT       |
-| **d**eleteCustomer.php | Tar bort en kund                     | DELETE    |
+### REST API
 
-API:et är av typen ***CRUD*** (**c**reate, **r**ead, **u**pdate och **d**elete) vilket är den vanligaste typen av API. Man skall alltid ange vilken metod man använder, dock är GET default och behöver inte anges. Det är därför vi i tidigare exempel kunnat anropa AP:n via webbläsarens adressfält utan att ange metod.
+Ett **REST API** är ett sätt för olika system att kommunicera över internet, oftast med HTTP-förfrågningar.[^rest]
 
-Den data som API:et arbetar mot beskrivs i tabellen **customer** nedan.
+Vid anropen används olika metoder: GET, POST, PUT, PATCH och DELETE. Metoden anges vid anropet, men GET är standard och behöver inte anges.
 
-| **id** | **name**         | **street**     | **zipcode** | **city**  | **phone**   |
-|:------:|------------------|----------------|-------------|-----------|-------------|
-|   1    | Anna Andersson   | Storgatan 12   | 111 52      | Stockholm | 070-1234567 |
-|   2    | Benny Berg       | Kaptensgatan 5 | 413 02      | Göteborg  | 073-9876543 |
-|   3    | Clara Dahl       | Sveavägen 78   | 113 59      | Stockholm | 076-5551234 |
-|   4    | David Eriksson   | Lundavägen 22  | 212 24      | Malmö     | 070-4445678 |
-|   5    | Emma Fredriksson | Kungsgatan 15  | 753 32      | Uppsala   | 072-32198   |
+Många API:er går att testa direkt i webbläsaren, med metoden GET. Webbläsaren anropar API:et, som skickar tillbaka ett resultat. Testa med kursens egna test-API:er.
 
-### Dokumentation
+**Exempel 1**
 
-Ett API måste ha en dokumentation så att användare kan hantera API:et. Vid första anblicken kan dokumentationen verka obegripligt. Allteftersom vi lär oss kommunicera mot API:n kommer dokumentationen bli ett sätt att förstå hur anropen skall ske.
+Anropet <https://data.egyweb.se/api/getName.php> returnerar namnet ”Henrik Bygren”.
 
-Dokumentation av vårt kundregister: [<u>https://data.egyweb.se/api/company/doc.html</u>](https://data.egyweb.se/api/company/doc.html)
+![Svaret från getName.php i webbläsaren: name Henrik Bygren](../.img/javascript/js-api-getname.png)
 
-## Fetch 
+**Exempel 2: Skicka data till API:et**
 
-I JavaScript används **fetch** för att anropa ett API (eg. end-point). Anrop av ett API kan ske med metoderna get, post, put(,patch) och delete. Default är get-metoden och det är den vi har använt i tidigare exempel vid API-anrop via webbläsaren.
+Anropet <https://data.egyweb.se/api/celsiusToFahrenheit.php?temp=20> skickar med `temp=20` till API:et, som räknar om 20 grader Celsius till Fahrenheit (68).
 
-***Funktionen fetch är en asynkron funktion***. Vanligt är att använda ***await*** före ett fetch-anrop. Då väntar programmet på resultatet från fetch utan att gå vidare och exekvera kod. Problemet är att när man använder ***await*** måste det ligga i en s.k. ***async*** function.
+![Svaret från celsiusToFahrenheit.php i webbläsaren: fahrenheit 68](../.img/javascript/js-api-celsius.png)
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>async function fetchCustomer() {</p>
-<p>const url = "https://data.egyweb.se/api/company/readCustomer.php";</p>
-<p>const response = await fetch(url);</p>
-<p>}</p>
-<p>fetchCustomer(); // kör anropet av API:et</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Endpoints
 
-Resultatet från fetch innehåller inte enbart resultatet vi söker utan en hel del s.k. metadata. Den önskade json-datan hämta med ytterligare ett asynkront funktionsanrop, response.json().
+De olika sökvägarna i ett API kallas API:ets _endpoints_. På <https://data.egyweb.se/api/world/> finns till exempel ett API med tre endpoints, en för varje fil.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>async function fetchCustomer() {</p>
-<p>const url = "https://data.egyweb.se/api/company/readCustomer.php";</p>
-<p>const response = await fetch(url);</p>
-<p>const customers = await response.json();</p>
-<p>console.log(customers);</p>
-<p>}</p>
-<p>fetchCustomer(); // kör anropet av API:et</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+![Katalogen /api/world/ med filerna country.php, getcities.php och getcountries.php](../.img/javascript/js-api-endpoints.png)
 
-### Endpoint readCustomer.php med fetch (READ - GET)
+### Testa API:er med Postman eller EchoAPI
 
-Här används endpointen [<u>https://data.egyweb.se/api/company/readCustomer.php</u>](https://data.egyweb.se/api/company/readCustomer.php). All data från API:et renderas i konsolen.\
-\
-**index.html**![](../img/javascript/js-api-4.png)
+För att testa API:er med andra metoder än GET kan du installera tillägget **Postman** eller **EchoAPI** i VS Code. Postman är mest känt, men kräver ett konto. EchoAPI kräver ingen inloggning, och det är det jag rekommenderar i kursen.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;API i console&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Kunder&lt;/h1&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;p&gt;&lt;i&gt;Se reultatet i konsolen. Välj att inspektera i webbläsaren&lt;/i&gt;&lt;/p&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>async function getCustomer() {</p>
-<p>const url = "<a href="https://data.egyweb.se/api/company/readCustomer.php"><u>https://data.egyweb.se/api/company/readCustomer.php</u></a>";</p>
-<p>const response = await fetch(url);</p>
-<p>const customerList = await response.json();</p>
-<p>for (let customer of customerList) {</p>
-<p>console.log("Namn: " + customer.name);</p>
-<p>console.log("Adress: " + customer.address.street + ". " +</p>
-<p>customer.address.zipcode + " " + customer.address.city);</p>
-<p>console.log("Tele: " + customer.phone);</p>
-<p>console.log("-------------------------------");</p>
-<p>}</p>
-<p>};</p>
-<p>getCustomer();</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+### API:er med JavaScript
 
-I nästa exempel bygger JavaScripten upp synliga objekt på webbsidan. Detta är inte helt enkelt. Jag visar detta mest för att förstå varför man nästan uteslutande använder ramverk som SvelteKit, React, Angular eller Vue vid front-end-utveckling. Efter koden med ren JavaScript visar jag hur det skulle se ut i SvelteKit.
+Vi använder JavaScript för att kommunicera med API:er. I kursen Webbserverprogrammering skapar vi egna API:er.
 
-**index.html**![](../img/javascript/js-api-4.png)
+Arbetsgången är:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;API&lt;/title&gt;</p>
-<p>&lt;style&gt;</p>
-<p>article { border-bottom: 1px dashed gray; }</p>
-<p>&lt;/style&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Kunder&lt;/h1&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;section id="customer"&gt;&lt;!-- Innehåll --&gt;&lt;/section&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>async function getCustomer() {</p>
-<p>const url = "https://data.egyweb.se/api/company/readCustomer.php";</p>
-<p>const response = await fetch(url);</p>
-<p>const customerList = await response.json();</p>
-<p>renderCustomer(customerList);</p>
-<p>}</p>
-<p>async function renderCustomer(customerList) {</p>
-<p>let section = document.getElementById("customer");</p>
-<p>let content = new DocumentFragment();</p>
-<p>for (const customer of customerList) {</p>
-<p>const articleCustomer = document.createElement("article");</p>
-<p>const pName = document.createElement("p");</p>
-<p>pName.textContent = "Namn: " + customer.name;</p>
-<p>articleCustomer.appendChild(pName);</p>
-<p>const customerAddress = document.createElement("address");</p>
-<p>customerAddress.innerHTML = customer.address.street + "&lt;br&gt;" +</p>
-<p>customer.address.zipcode + " " + customer.address.city;</p>
-<p>articleCustomer.appendChild(customerAddress);</p>
-<p>content.appendChild(articleCustomer);</p>
-<p>}</p>
-<p>section.appendChild(content);</p>
-<p>}</p>
-<p>getCustomer();</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+1. En webbsida anropar ett API (en endpoint) med JavaScript.
+2. API:et svarar med data i formatet JSON.
+3. JavaScript-koden uppdaterar sidan med datan från API:et.
 
-I ramverket SvelteKit hade det sett ut som nedan. Här är HTML och JavaScript i en och samma fil. Betydligt enklare, kompaktare och mer strukturerat. SvelteKit skapar vid kompilering kod liknande den ovan.
+## JSON (JavaScript Object Notation)
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;script&gt;</p>
-<p>async function getCustomer() {</p>
-<p>const url = "https://data.egyweb.se/api/company/readCustomer.php";</p>
-<p>const response = await fetch(url);</p>
-<p>return await response.json();</p>
-<p>}</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;section&gt;</p>
-<p>{#await getCustomer() then customerList}</p>
-<p>{#each customerList as customer}</p>
-<p>&lt;p&gt;{customer.name}&lt;/p&gt;</p>
-<p>&lt;address&gt;</p>
-<p>{customer.address.street} &lt;br /&gt;</p>
-<p>{customer.address.zipcode + " " + customer.address.city}</p>
-<p>&lt;/address&gt;</p>
-<p>&lt;hr /&gt;</p>
-<p>{/each}</p>
-<p>{/await}</p>
-<p>&lt;/section&gt;</p></td>
-</tr>
-</tbody>
-</table>
+JSON är ett lättläst textformat för att skicka och ta emot data, till exempel i REST API:er. Det är i dag det vanligaste formatet för datautbyte på webben, och svaret från ett API är oftast JSON. Därför är det viktigt att kunna hantera JSON med JavaScript.
 
-### Endpoint createCustomer.php med fetch (CREATE - POST)
+Syntaxen bygger på hur objekt skrivs i JavaScript, men JSON är text och kan användas i alla programmeringsspråk.[^json]
 
-För att skicka data med metoden ***post*** till ett API, så skall metoden post och formulär-datan anges i form av ett objekt, till fetch().
+### Struktur och enkla JSON-objekt
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const response = await fetch(url, <mark>{</mark></p>
-<p><mark>method: "POST",<br />
-body: data <em>//</em> formulär-datan</mark></p>
-<p><mark>}</mark>);</p></td>
-</tr>
-</tbody>
-</table>
+Ett JSON-objekt skrivs mellan klammerparenteserna `{` och `}`. Datan består av par med en nyckel och ett värde. Nyckeln skrivs alltid inom dubbla citattecken.
 
-Övriga endpoints kräver dessutom en autentiserings-nyckel (token). Detta för att skydda mot otillbörlig användning. Det finns en mängd olika sätt att autentisera mot ett API. Ett vanligt sätt är att ange nyckeln (token) för "Authorization" i "headers", se nedan.
+```json
+{ "nyckel": "värde" }
+```
 
-**API-nyckel:** [<u>https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing</u>](https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing)
+Ett objekt kan innehålla flera par. De separeras med kommatecken:
 
-**Fetch med POST och formulär**
+```json
+{ "nyckel_1": "värde_1", "nyckel_2": "värde_2", "nyckel_3": "värde_3" }
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const form = e.target; // Eller hämta formuläret med getElementById</p>
-<p>const data = new FormData(form);</p>
-<p>const apiKey = <a href="https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"><u>"D...t"</u></a>;</p>
-<p>const url = '<a href="https://data.egyweb.se/api/company/deleteCustomer.php"><u>https://data.egyweb.se/api/company/createCustomer.php</u></a>';</p>
-<p>const response = await fetch(url, {</p>
-<p><mark>headers: {</mark></p>
-<p><mark>'Authorization': "Key " + apiKey</mark></p>
-<p><mark>}</mark>,</p>
-<p>method: "POST",<br />
-body: data <em>//</em> formulär-datan</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+Samma struktur med ett verkligt innehåll:
 
-Exemplet visar hur man lägger till en kund med API:et.
+```json
+{ "id": 1, "namn": "Henrik Bygren", "telefon": "234 23" }
+```
 
-![](../img/javascript/js-api-4.png)
+En JSON-sträng omvandlas till ett JavaScript-objekt med `JSON.parse()`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;CREATE&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Lägg till ny kund&lt;/h1&gt;</p>
-<p>&lt;form id="addCustomerForm"&gt;</p>
-<p>&lt;label for="name"&gt;Namn:&lt;/label&gt;</p>
-<p>&lt;input type="text" id="name" name="name" required&gt;</p>
-<p>&lt;label for="phone"&gt;Telefon:&lt;/label&gt;</p>
-<p>&lt;input type="text" id="phone" name="phone" required&gt;</p>
-<p>&lt;label for="street"&gt;Gatuadress:&lt;/label&gt;</p>
-<p>&lt;input type="text" id="street" name="street" required&gt;</p>
-<p>&lt;label for="zipcode"&gt;Postnummer:&lt;/label&gt;</p>
-<p>&lt;input type="text" id="zipcode" name="zipcode" required&gt;</p>
-<p>&lt;label for="city"&gt;Ort:&lt;/label&gt;</p>
-<p>&lt;input type="text" id="city" name="city" required&gt;</p>
-<p>&lt;button type="submit"&gt;Lägg till kund&lt;/button&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;p&gt;Resultatet skrivs ut i konsolen!&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script type="module"&gt;</p>
-<p>import { apiKey } from './js/apiKey.js';</p>
-<p>const form = document.getElementById('addCustomerForm');</p>
-<p>form.addEventListener('submit', createCustomer);</p>
-<p>async function createCustomer(e) {</p>
-<p>// Förhindra att formuläret laddar om sidan</p>
-<p>e.preventDefault();</p>
-<p>// Använd FormData för att skicka som 'multipart/form-data',</p>
-<p>const data = new FormData(form);</p>
-<p>const url = "https://data.egyweb.se/api/company/createCustomer.php";</p>
-<p>const response = await fetch(url, {</p>
-<p>headers: {</p>
-<p>'Authorization': 'Key ' + apiKey</p>
-<p>},</p>
-<p>method: 'POST',</p>
-<p>body: data</p>
-<p>});</p>
-<p>const result = await response.json();</p>
-<p>if (response.ok) {</p>
-<p>console.log("Kund tillagd med ID: " + result.id + " Namn: " + result.name);</p>
-<p>form.reset(); // Rensa formuläret</p>
-<p>} else {</p>
-<p>console.log("Fel: Okänt serverfel.");</p>
-<p>}</p>
-<p>}</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```js
+const person = JSON.parse(
+  '{"id": 1, "namn": "Henrik Bygren", "telefon": "234 23"}',
+);
+```
 
-All data från API:et renderas i konsolen.\
-\
-Kontrollera att den eller de nya kunderna är tillagda genom att anropa [<u>https://data.egyweb.se/api/company/readCustomer.php</u>](https://data.egyweb.se/api/company/readCustomer.php) i webbläsaren. De nya kunderna hamnar sist i listan.
+Värdena i objektet nås med punktnotation:
 
-Fullständigt exempel med css och felhantering: [<u>https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?tab=t.0#bookmark=id.58rp4tbjomys</u>](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?tab=t.0#bookmark=id.58rp4tbjomys)
+```js
+person.id; // 1
+person.namn; // "Henrik Bygren"
+person.telefon; // "234 23"
+```
 
-***createCustomer.php kan även anropas med en s.k. json-body som beskrivs i nästa avsnitt.***![](../img/javascript/js-api-5.png)
+#### Exempel 1 🛠️
 
-### 
+Exemplet läser in ett JSON-objekt och skriver ut innehållet på sidan. Funktionen `print()` skapar ett `p`-element för varje rad. `JSON.parse()` omvandlar strängen till ett objekt. Egentligen hade det inte behövts här, eftersom objektet lika gärna kunde ha skrivits direkt i JavaScript.
 
-### Endpoint updateCustomer.php med fetch (UPDATE - PUT)
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JSON</title>
+  </head>
+  <body>
+    <script>
+      function print(text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        document.body.appendChild(p);
+      }
 
-API:et uppdatera en kund i registret. Här kommer vi använda en så kallad json-body, vilket innebär att vi skickar datan till API:et i json-formatet. Detta är det vanligaste sättet att skicka data till API:er.
+      const person = JSON.parse(
+        '{"id": 1, "namn": "Henrik Bygren", "telefon": "234 23"}',
+      );
+      print(person.id);
+      print(person.namn);
+      print(person.telefon);
+    </script>
+  </body>
+</html>
+```
 
-**Fetch med PUT**
+### JSON-array
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const data = { "id": 2, "name": "Lisa Lisadotter", "zipcode": "222 22" }</p>
-<p>const apiKey = <a href="https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"><u>"D...t"</u></a>; // Hämta API-nyckeln från teorin (länk).</p>
-<p>const response = await fetch(url, {</p>
-<p>headers: {</p>
-<p>'Authorization': "Key " + apiKey</p>
-<p>},</p>
-<p>method: 'PUT',</p>
-<p>body: JSON.stringify(data)</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+Ofta kommer JSON i form av en array med objekt:
 
-Exemplet ändrar "name" och "zipcode" för kund med id=2. Testa byta kund (id) och vad som ska ändras. **Be din lärare att återställa API:et efteråt!**
+```json
+[
+  { "id": 1, "namn": "Henrik Bygren", "telefon": "234 23" },
+  { "id": 2, "namn": "Mia Larsson", "telefon": "233 22" },
+  { "id": 3, "namn": "Karl Johansson", "telefon": "322 33" }
+]
+```
 
-![](../img/javascript/js-api-4.png)
+Arrayen skrivs mellan `[` och `]`, och objekten separeras med kommatecken.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;UPDATE PUT&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Testa uppdatering av kund (PUT)&lt;/h1&gt;</p>
-<p>&lt;p&gt;Se resultatet: &lt;a href="https://data.egyweb.se/api/company/readCustomer.php?id=2"&gt;https://data.egyweb.se/api/company/readCustomer.php?id=2&lt;/a&gt;&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>async function updateCustomer() {</p>
-<p>// Byt värden på namn och zipcode då många använder samma anrop.</p>
-<p>// RISK FÖR KROCKAR"</p>
-<p>// Be läraren återställa API:et efter dina tester.</p>
-<p>const data = { "id": 2, "name": "Lisa Lisadotter", "zipcode": "222 22" }</p>
-<p>const url = '<a href="https://data.egyweb.se/api/company/updateCustomer.php"><u>https://data.egyweb.se/api/company/updateCustomer.php</u></a>';</p>
-<p>const apiKey = <a href="https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"><u>"D...t"</u></a>; // Hämta API-nyckeln från teorin (länk).</p>
-<p>const response = await fetch(url, {</p>
-<p>headers: {</p>
-<p>'Authorization': "Key " + apiKey</p>
-<p>},</p>
-<p>method: 'PUT',</p>
-<p>body: JSON.stringify(data)</p>
-<p>});</p>
-<p>const result = await response.json();</p>
-<p>if (response.ok) {</p>
-<p>console.log("Success");</p>
-<p>} else {</p>
-<p>console.log("Error");</p>
-<p>}</p>
-<p>}</p>
-<p>updateCustomer();</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Så här läser du in en JSON-array:
 
-Fullständigt exempel med css och felhantering: [<u>https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?tab=t.0#bookmark=id.cgbvq07mmf0b</u>](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?tab=t.0#bookmark=id.cgbvq07mmf0b)
+```js
+const persons = JSON.parse(
+  '[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},{"id":2,"namn":"Mia Larsson","telefon":"233 22"},{"id":3,"namn":"Karl Johansson","telefon":"322 33"}]',
+);
+```
 
-### Endpoint deletCustomer.php med fetch (DELETE - DELETE)
+Värdet för nyckeln `namn` i det tredje objektet nås med:
 
-Denna endpoint tar bort en användare med ett specifikt "id". Metoden är DELETE och data skickas som en json-body.
+```js
+persons[2].namn; // "Karl Johansson"
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const data = { "id": 1 }</p>
-<p>const apiKey = <a href="https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"><u>"D...t"</u></a>; // Hämta API-nyckeln från teorin (länk).</p>
-<p>const url = 'https://data.egyweb.se/api/company/deleteCustomer.php';</p>
-<p>const response = await fetch(url, {</p>
-<p>headers: {</p>
-<p>'Authorization': "Key " + apiKey</p>
-<p>},</p>
-<p>method: 'DELETE',</p>
-<p>body: JSON.stringify(data)</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+#### Exempel 2 🛠️
 
-Exemplet tar bort användaren med id = 1.
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JSON-array</title>
+  </head>
+  <body>
+    <script>
+      function print(text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        document.body.appendChild(p);
+      }
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;DELETE DELETE&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Testa Radera kund (DELETE)&lt;/h1&gt;</p>
-<p>&lt;p&gt;Se resultatet: &lt;a href="https://data.egyweb.se/api/company/readCustomer.php"&gt;https://data.egyweb.se/api/company/readCustomer.php&lt;/a&gt;&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>async function deleteCustomer() {</p>
-<p>// Byt värden på id då många använder samma anrop. RISK FÖR KROCKAR"</p>
-<p>// Be läraren återställa API:et efter dina tester.</p>
-<p>const data = { "id": 1 }</p>
-<p>const apiKey = <a href="https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"><u>"D...t"</u></a>; // Hämta API-nyckeln från teorin (länk).</p>
-<p>const url = 'https://data.egyweb.se/api/company/deleteCustomer.php';</p>
-<p>const response = await fetch(url, {</p>
-<p>headers: {</p>
-<p>'Authorization': "Key " + apiKey</p>
-<p>},</p>
-<p>method: 'DELETE',</p>
-<p>body: JSON.stringify(data)</p>
-<p>});</p>
-<p>const result = await response.json();</p>
-<p>if (response.ok) {</p>
-<p>console.log("Success");</p>
-<p>} else {</p>
-<p>console.log("Error");</p>
-<p>}</p>
-<p>}</p>
-<p>deleteCustomer();</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html</p></td>
-</tr>
-</tbody>
-</table>
+      const persons = JSON.parse(
+        '[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},{"id":2,"namn":"Mia Larsson","telefon":"233 22"},{"id":3,"namn":"Karl Johansson","telefon":"322 33"}]',
+      );
+      for (let i = 0; i < persons.length; i++) {
+        print(persons[i].id);
+        print(persons[i].namn);
+        print(persons[i].telefon);
+        document.body.appendChild(document.createElement("hr"));
+      }
+    </script>
+  </body>
+</html>
+```
 
-\
--
+### Nästlade JSON-objekt
 
-## Auth Exempel med POST
+När man anropar ett API får man ofta tillbaka JSON som vid första anblick har en komplicerad struktur. Det beror på att objekt kan innehålla andra objekt och arrayer.
 
-Exemplet nedan visar hur det fungerar och bygger på ett nytt API. Sidan anropar API:et som endast returnerar ***{"success": false}*** eller ***{"success": true}***. Nycklarna som API:et tar emot och bearbetar är ***user*** och ***pwd***. Om user = admin och pwd = 12345 så blir resultatet true.
+Här är ett exempel på en mer sammansatt struktur, med indrag för att den ska bli lättare att läsa:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Auth Check&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;form method="post" id="authform"&gt;</p>
-<p>&lt;label for="user"&gt;Användarnamn&lt;/label&gt;</p>
-<p>&lt;input type="text" name="user"&gt;</p>
-<p>&lt;label for="pwd"&gt;&lt;/label&gt;</p>
-<p>&lt;input type="password" name="pwd"&gt;</p>
-<p>&lt;input type="submit" value="Check"&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const form = document.getElementById('authform');</p>
-<p>form.addEventListener('submit', (e) =&gt; {</p>
-<p>e.preventDefault();</p>
-<p>const user = document.getElementsByName('user')[0].value;</p>
-<p>const pwd = document.getElementsByName('pwd')[0].value;</p>
-<p>auth(user, pwd);</p>
-<p>});</p>
-<p>async function auth(user, pwd){</p>
-<p>const data = new FormData();</p>
-<p>data.append("user", user);</p>
-<p>data.append("pwd", pwd);</p>
-<p>const url = "<a href="https://data.egyweb.se/api/auth.php"><u>https://data.egyweb.se/api/auth.php</u></a>";</p>
-<p>const response = await fetch(url, {</p>
-<p>method: "post",<br />
-body: data</p>
-<p>});</p>
-<p>const check = await response.json();</p>
-<p>console.log(check.success);</p>
-<p>}</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```json
+[
+  {
+    "pid": 2,
+    "uid": "faffa3ed-da9d-4c31-a655-5dd1ee1e47e9",
+    "post_txt": "Hej node",
+    "date": "2022-10-21 06:23:20",
+    "firstname": "Henrik",
+    "surname": "Bygren",
+    "comments": [
+      {
+        "comment_txt": "Funkar",
+        "date": "2022-10-21 06:26:08",
+        "uid": "caada3ed-da9d-4c31-a655-5dd1ee1e47e9",
+        "firstname": "Lisa",
+        "surname": "Johansson"
+      },
+      {
+        "comment_txt": "Kul att det fungerar även för dig",
+        "date": "2022-10-18 03:01:15",
+        "uid": "faffa3ed-da9d-4c31-a655-5dd1ee1e47e9",
+        "firstname": "Henrik",
+        "surname": "Bygren"
+      }
+    ]
+  },
+  {
+    "pid": 7,
+    "uid": "faffa3ed-da9d-4c31-a655-5dd1ee1e47e9",
+    "post_txt": "I kväll skall jag på fest!",
+    "date": "2022-10-18 02:50:22",
+    "firstname": "Henrik",
+    "surname": "Bygren",
+    "comments": [
+      {
+        "comment_txt": "Intressant!",
+        "date": "2022-10-18 03:01:15",
+        "uid": "caada3ed-da9d-4c31-a655-5dd1ee1e47e9",
+        "firstname": "Lisa",
+        "surname": "Johansson"
+      }
+    ]
+  }
+]
+```
 
-Raderna med formData kan skrivas mer effektivt
+Exemplet är svaret från ett API-anrop mot EgyTalk, som vi arbetar med i kursen Webbserverprogrammering. Arrayen innehåller alla inlägg som användaren Henrik Bygren har skrivit, med tillhörande kommentarer.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><del>const formData = new FormData();</del></p>
-<p><del>formData.append("user", user);</del></p>
-<p><del>formData.append("pwd", pwd);</del></p>
-<p>const data = new FormData(<mark>form</mark>);</p></td>
-</tr>
-</tbody>
-</table>
+Arrayen består av två inlägg, på index 0 och 1. Varje inlägg har i sin tur en array med kommentarer, `comments`.
 
-Om man skall använda sessioner och cookies, vilket är vanligt vid inloggning, skall man ange ytterligare ett direktiv.
+#### Exempel 3 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const response = await fetch(url, {</p>
-<p>method: "post",<br />
-body: data,</p>
-<p><mark>credentials: 'include'</mark></p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+Koden skriver ut alla inlägg med tillhörande kommentarer. Variabeln `posts` innehåller JSON-datan ovan, men utan radbrytningar och indrag.
 
-[^1]: Numera finns det inbyggt en enkel formaterare för json i Chrome/Chromium.
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inlägg i JSON-format</title>
+  </head>
+  <body>
+    <script>
+      function print(text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        document.body.appendChild(p);
+      }
+
+      const posts = JSON.parse(
+        '[{"pid":2,"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","post_txt":"Hej node","date":"2022-10-21 06:23:20","firstname":"Henrik","surname":"Bygren","comments":[{"comment_txt":"Funkar","date":"2022-10-21 06:26:08","uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Lisa","surname":"Johansson"},{"comment_txt":"Kul att det fungerar även för dig","date":"2022-10-18 03:01:15","uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Henrik","surname":"Bygren"}]},{"pid":7,"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","post_txt":"I kväll skall jag på fest!","date":"2022-10-18 02:50:22","firstname":"Henrik","surname":"Bygren","comments":[{"comment_txt":"Intressant!","date":"2022-10-18 03:01:15","uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Lisa","surname":"Johansson"}]}]',
+      );
+
+      for (let i = 0; i < posts.length; i++) {
+        print("Namn: " + posts[i].firstname + " " + posts[i].surname);
+        print("Datum: " + posts[i].date);
+        print("Inlägg: " + posts[i].post_txt);
+        // Skriver ut kommentarerna
+        if (posts[i].comments.length > 0) {
+          print("-- KOMMENTARER --");
+        }
+        for (let j = 0; j < posts[i].comments.length; j++) {
+          print("Kommentar: " + posts[i].comments[j].comment_txt);
+          print(
+            "Av: " +
+              posts[i].comments[j].firstname +
+              " " +
+              posts[i].comments[j].surname,
+          );
+        }
+        document.body.appendChild(document.createElement("hr"));
+      }
+    </script>
+  </body>
+</html>
+```
+
+Looparna kan skrivas kortare och tydligare med `for...of` eller `forEach`. Ersätt looparna i exemplet ovan med någon av varianterna nedan.
+
+**Med for...of**
+
+```js
+for (const post of posts) {
+  print("Namn: " + post.firstname + " " + post.surname);
+  print("Datum: " + post.date);
+  print("Inlägg: " + post.post_txt);
+  // Skriver ut kommentarerna
+  if (post.comments.length > 0) {
+    print("-- KOMMENTARER --");
+  }
+  for (const comment of post.comments) {
+    print("Kommentar: " + comment.comment_txt);
+    print("Av: " + comment.firstname + " " + comment.surname);
+  }
+  document.body.appendChild(document.createElement("hr"));
+}
+```
+
+**Med forEach**
+
+```js
+posts.forEach((post) => {
+  print("Namn: " + post.firstname + " " + post.surname);
+  print("Datum: " + post.date);
+  print("Inlägg: " + post.post_txt);
+  if (post.comments.length > 0) {
+    print("-- KOMMENTARER --");
+  }
+  post.comments.forEach((comment) => {
+    print("Kommentar: " + comment.comment_txt);
+    print("Av: " + comment.firstname + " " + comment.surname);
+  });
+  document.body.appendChild(document.createElement("hr"));
+});
+```
+
+## JavaScript och API:er
+
+### Kund-API:et
+
+Vi utgår från API:et <https://data.egyweb.se/api/company>, som har fyra endpoints:
+
+| Endpoint             | Funktion                           | Metod  |
+| -------------------- | ---------------------------------- | ------ |
+| `createCustomer.php` | Skapar en ny kund                  | POST   |
+| `readCustomer.php`   | Hämtar en specifik kund eller alla | GET    |
+| `updateCustomer.php` | Uppdaterar en kunds uppgifter      | PUT    |
+| `deleteCustomer.php` | Tar bort en kund                   | DELETE |
+
+API:et är av typen **CRUD** (_create, read, update, delete_), som är den vanligaste typen av API. Metoden ska alltid anges, utom GET, som är standard. Därför har vi i de tidigare exemplen kunnat anropa API:er från webbläsarens adressfält.
+
+API:et arbetar mot tabellen `customer`. Från början innehåller den följande kunder, men innehållet ändras när ni testar API:et:
+
+| id  | name             | street         | zipcode | city      | phone       |
+| :-: | ---------------- | -------------- | ------- | --------- | ----------- |
+|  1  | Anna Andersson   | Storgatan 12   | 111 52  | Stockholm | 070-1234567 |
+|  2  | Benny Berg       | Kaptensgatan 5 | 413 02  | Göteborg  | 073-9876543 |
+|  3  | Clara Dahl       | Sveavägen 78   | 113 59  | Stockholm | 076-5551234 |
+|  4  | David Eriksson   | Lundavägen 22  | 212 24  | Malmö     | 070-4445678 |
+|  5  | Emma Fredriksson | Kungsgatan 15  | 753 32  | Uppsala   | 072-3219876 |
+
+#### Dokumentation
+
+Ett API måste ha en dokumentation som beskriver hur det används. Vid första anblicken kan den verka obegriplig, men ju mer du arbetar mot API:er desto lättare blir det att förstå hur anropen ska göras.
+
+Dokumentationen för kundregistret: <https://data.egyweb.se/api/company/doc.html>
+
+### fetch
+
+I JavaScript anropar du ett API (en endpoint) med funktionen `fetch`. Anropet kan använda metoderna GET, POST, PUT, PATCH och DELETE. GET är standard, och det är den metoden webbläsaren har använt i de tidigare exemplen.
+
+`fetch` är asynkron och returnerar ett promise. Oftast skriver man `await` före anropet. Då väntar funktionen på resultatet innan den kör nästa rad, och `await` får bara användas i en funktion som är deklarerad med `async`. Det förklaras närmare i [Fördjupning i JavaScript](js-fordjupning.md#async-och-await).
+
+```js
+async function fetchCustomers() {
+  const url = "https://data.egyweb.se/api/company/readCustomer.php";
+  const response = await fetch(url);
+}
+
+fetchCustomers(); // Anropar API:et
+```
+
+Svaret från `fetch` innehåller inte bara datan utan även metadata, till exempel statuskoden. JSON-datan läses ut med ett nytt asynkront anrop, `response.json()`:
+
+```js
+async function fetchCustomers() {
+  const url = "https://data.egyweb.se/api/company/readCustomer.php";
+  const response = await fetch(url);
+  const customers = await response.json();
+  console.log(customers);
+}
+
+fetchCustomers(); // Anropar API:et
+```
+
+### readCustomer.php med fetch (READ – GET)
+
+Exemplen använder endpointen <https://data.egyweb.se/api/company/readCustomer.php>.
+
+#### Exempel 4 🛠️
+
+All data från API:et skrivs ut i konsolen.
+
+**index.html**
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>API i konsolen</title>
+  </head>
+  <body>
+    <h1>Kunder</h1>
+    <main>
+      <p><i>Se resultatet i konsolen. Välj Inspektera i webbläsaren.</i></p>
+    </main>
+    <script>
+      async function getCustomers() {
+        const url = "https://data.egyweb.se/api/company/readCustomer.php";
+        const response = await fetch(url);
+        const customers = await response.json();
+        for (const customer of customers) {
+          console.log("Namn: " + customer.name);
+          console.log(
+            "Adress: " +
+              customer.address.street +
+              ", " +
+              customer.address.zipcode +
+              " " +
+              customer.address.city,
+          );
+          console.log("Telefon: " + customer.phone);
+          console.log("-------------------------------");
+        }
+      }
+
+      getCustomers();
+    </script>
+  </body>
+</html>
+```
+
+#### Exempel 5 🛠️
+
+Här bygger JavaScript-koden upp synliga element på webbsidan. Det är inte helt enkelt. Jag visar det främst för att du ska förstå varför man nästan alltid använder ett ramverk som SvelteKit, React, Angular eller Vue för front-end-utveckling. Efter koden visar jag hur samma sak ser ut i SvelteKit.
+
+**index.html**
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>API</title>
+    <style>
+      article {
+        border-bottom: 1px dashed gray;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Kunder</h1>
+    <main>
+      <section id="customers"><!-- Innehåll --></section>
+    </main>
+    <script>
+      async function getCustomers() {
+        const url = "https://data.egyweb.se/api/company/readCustomer.php";
+        const response = await fetch(url);
+        const customers = await response.json();
+        renderCustomers(customers);
+      }
+
+      function renderCustomers(customers) {
+        const section = document.getElementById("customers");
+        for (const customer of customers) {
+          const article = document.createElement("article");
+
+          const pName = document.createElement("p");
+          pName.textContent = "Namn: " + customer.name;
+          article.appendChild(pName);
+
+          const address = document.createElement("address");
+          address.append(
+            customer.address.street,
+            document.createElement("br"),
+            customer.address.zipcode + " " + customer.address.city,
+          );
+          article.appendChild(address);
+
+          section.appendChild(article);
+        }
+      }
+
+      getCustomers();
+    </script>
+  </body>
+</html>
+```
+
+`append()` kan lägga till flera noder på en gång, både element och text. Text som läggs till på det sättet tolkas aldrig som HTML.[^append]
+
+I SvelteKit hade samma sida kunnat se ut så här. HTML och JavaScript ligger i samma fil, och koden blir betydligt enklare, kortare och mer strukturerad. När SvelteKit kompilerar sidan skapas kod som liknar den ovan.[^await-block]
+
+```svelte
+<script>
+  async function getCustomers() {
+    const url = "https://data.egyweb.se/api/company/readCustomer.php";
+    const response = await fetch(url);
+    return await response.json();
+  }
+</script>
+
+<section>
+  {#await getCustomers() then customers}
+    {#each customers as customer}
+      <p>{customer.name}</p>
+      <address>
+        {customer.address.street}<br />
+        {customer.address.zipcode + " " + customer.address.city}
+      </address>
+      <hr />
+    {/each}
+  {/await}
+</section>
+```
+
+### createCustomer.php med fetch (CREATE – POST)
+
+För att skicka data till ett API med metoden POST anger du metoden och datan i ett objekt som andra parameter till `fetch()`:
+
+```js
+const response = await fetch(url, {
+  method: "POST",
+  body: data, // Formulärdatan
+});
+```
+
+Övriga endpoints kräver dessutom en API-nyckel, en så kallad _token_, för att skydda API:et mot obehörig användning. Det finns många sätt att autentisera sig mot ett API. Ett vanligt sätt är att skicka nyckeln i HTTP-huvudet `Authorization` (_headers_), som nedan.
+
+**API-nyckel:** Nyckeln till kund-API:et finns i [ett separat dokument](https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing). I exemplen står `DIN-API-NYCKEL` där nyckeln ska skrivas in.
+
+**fetch med POST och formulär**
+
+```js
+const form = document.getElementById("addCustomerForm");
+const data = new FormData(form);
+const apiKey = "DIN-API-NYCKEL";
+const url = "https://data.egyweb.se/api/company/createCustomer.php";
+const response = await fetch(url, {
+  headers: {
+    Authorization: "Key " + apiKey,
+  },
+  method: "POST",
+  body: data, // Formulärdatan
+});
+```
+
+#### Exempel 6 🛠️
+
+Exemplet lägger till en kund med API:et. API-nyckeln ligger i en egen fil, `js/apiKey.js`, som importeras som en modul:[^nyckel]
+
+**js/apiKey.js**
+
+```js
+export const apiKey = "DIN-API-NYCKEL";
+```
+
+**index.html**
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREATE</title>
+    <script type="module">
+      import { apiKey } from "./js/apiKey.js";
+
+      const form = document.getElementById("addCustomerForm");
+      form.addEventListener("submit", createCustomer);
+
+      async function createCustomer(e) {
+        // Förhindrar att formuläret laddar om sidan
+        e.preventDefault();
+
+        // FormData skickar formulärdatan som multipart/form-data
+        const data = new FormData(form);
+        const url = "https://data.egyweb.se/api/company/createCustomer.php";
+        const response = await fetch(url, {
+          headers: {
+            Authorization: "Key " + apiKey,
+          },
+          method: "POST",
+          body: data,
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          console.log(
+            "Kund tillagd med id: " + result.id + ", namn: " + result.name,
+          );
+          form.reset(); // Tömmer formuläret
+        } else {
+          console.log("Fel: " + response.status);
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Lägg till ny kund</h1>
+    <form id="addCustomerForm">
+      <label for="name">Namn:</label>
+      <input type="text" id="name" name="name" required />
+      <label for="phone">Telefon:</label>
+      <input type="text" id="phone" name="phone" required />
+      <label for="street">Gatuadress:</label>
+      <input type="text" id="street" name="street" required />
+      <label for="zipcode">Postnummer:</label>
+      <input type="text" id="zipcode" name="zipcode" required />
+      <label for="city">Ort:</label>
+      <input type="text" id="city" name="city" required />
+      <button type="submit">Lägg till kund</button>
+    </form>
+    <p>Resultatet skrivs ut i konsolen!</p>
+  </body>
+</html>
+```
+
+Skriptet ligger i `head`. Det går bra eftersom moduler körs först när hela HTML-dokumentet är inläst. Kom ihåg att moduler kräver att sidan visas via en webbserver, till exempel Live Server i VS Code.
+
+Kontrollera att de nya kunderna har lagts till genom att öppna <https://data.egyweb.se/api/company/readCustomer.php> i webbläsaren. Nya kunder hamnar sist i listan.
+
+Det finns ett [fullständigt exempel med CSS och felhantering](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?usp=sharing).
+
+> [!NOTE]
+> `createCustomer.php` kan även anropas med en JSON-body, som beskrivs i nästa avsnitt.
+
+### updateCustomer.php med fetch (UPDATE – PUT)
+
+Endpointen uppdaterar en kund i registret. Här skickar vi datan som en JSON-body, alltså i formatet JSON. Det är det vanligaste sättet att skicka data till API:er.
+
+`JSON.stringify()` gör om ett JavaScript-objekt till en JSON-sträng, alltså tvärtom mot `JSON.parse()`.
+
+**fetch med PUT**
+
+```js
+const data = { id: 2, name: "Lisa Lisadotter", zipcode: "222 22" };
+const apiKey = "DIN-API-NYCKEL";
+const url = "https://data.egyweb.se/api/company/updateCustomer.php";
+const response = await fetch(url, {
+  headers: {
+    Authorization: "Key " + apiKey,
+  },
+  method: "PUT",
+  body: JSON.stringify(data),
+});
+```
+
+#### Exempel 7 🛠️
+
+Exemplet ändrar `name` och `zipcode` för kunden med `id` 2. Byt gärna kund och vad som ska ändras.
+
+> [!IMPORTANT]
+> Många använder samma API samtidigt, så det finns risk för krockar. Be din lärare att återställa API:et efter dina tester.
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPDATE PUT</title>
+  </head>
+  <body>
+    <h1>Testa att uppdatera en kund (PUT)</h1>
+    <p>
+      Se resultatet:
+      <a href="https://data.egyweb.se/api/company/readCustomer.php?id=2">
+        https://data.egyweb.se/api/company/readCustomer.php?id=2
+      </a>
+    </p>
+    <script>
+      async function updateCustomer() {
+        const data = { id: 2, name: "Lisa Lisadotter", zipcode: "222 22" };
+        const url = "https://data.egyweb.se/api/company/updateCustomer.php";
+        const apiKey = "DIN-API-NYCKEL";
+        const response = await fetch(url, {
+          headers: {
+            Authorization: "Key " + apiKey,
+          },
+          method: "PUT",
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          console.log("Uppdaterat", result);
+        } else {
+          console.log("Fel: " + response.status, result);
+        }
+      }
+
+      updateCustomer();
+    </script>
+  </body>
+</html>
+```
+
+Det finns ett [fullständigt exempel med CSS och felhantering](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?usp=sharing).
+
+### deleteCustomer.php med fetch (DELETE – DELETE)
+
+Endpointen tar bort kunden med ett visst `id`. Metoden är DELETE, och datan skickas som en JSON-body.
+
+```js
+const data = { id: 1 };
+const apiKey = "DIN-API-NYCKEL";
+const url = "https://data.egyweb.se/api/company/deleteCustomer.php";
+const response = await fetch(url, {
+  headers: {
+    Authorization: "Key " + apiKey,
+  },
+  method: "DELETE",
+  body: JSON.stringify(data),
+});
+```
+
+#### Exempel 8 🛠️
+
+Exemplet tar bort kunden med `id` 1. Byt gärna `id`, och be din lärare att återställa API:et efter dina tester.
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DELETE</title>
+  </head>
+  <body>
+    <h1>Testa att ta bort en kund (DELETE)</h1>
+    <p>
+      Se resultatet:
+      <a href="https://data.egyweb.se/api/company/readCustomer.php">
+        https://data.egyweb.se/api/company/readCustomer.php
+      </a>
+    </p>
+    <script>
+      async function deleteCustomer() {
+        const data = { id: 1 };
+        const apiKey = "DIN-API-NYCKEL";
+        const url = "https://data.egyweb.se/api/company/deleteCustomer.php";
+        const response = await fetch(url, {
+          headers: {
+            Authorization: "Key " + apiKey,
+          },
+          method: "DELETE",
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+
+        if (response.ok) {
+          console.log("Borttagen", result);
+        } else {
+          console.log("Fel: " + response.status, result);
+        }
+      }
+
+      deleteCustomer();
+    </script>
+  </body>
+</html>
+```
+
+## Inloggning med POST
+
+Exemplet bygger på ett annat API, <https://data.egyweb.se/api/auth.php>. API:et tar emot nycklarna `user` och `pwd` och returnerar antingen `{"success": true}` eller `{"success": false}`. Om `user` är `admin` och `pwd` är `12345` blir resultatet `true`.
+
+#### Exempel 9 🛠️
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inloggning</title>
+  </head>
+  <body>
+    <form method="post" id="authForm">
+      <label for="user">Användarnamn</label>
+      <input type="text" id="user" name="user" />
+      <label for="pwd">Lösenord</label>
+      <input type="password" id="pwd" name="pwd" />
+      <button type="submit">Kontrollera</button>
+    </form>
+    <script>
+      const form = document.getElementById("authForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = document.getElementById("user").value;
+        const pwd = document.getElementById("pwd").value;
+        auth(user, pwd);
+      });
+
+      async function auth(user, pwd) {
+        const data = new FormData();
+        data.append("user", user);
+        data.append("pwd", pwd);
+        const url = "https://data.egyweb.se/api/auth.php";
+        const response = await fetch(url, {
+          method: "POST",
+          body: data,
+        });
+        const check = await response.json();
+        console.log(check.success);
+      }
+    </script>
+  </body>
+</html>
+```
+
+Raderna som skapar `FormData` kan skrivas kortare. Om du skickar med formuläret hämtar `FormData` alla fält som har ett `name`:
+
+```js
+const data = new FormData();
+data.append("user", user);
+data.append("pwd", pwd);
+```
+
+Ersätt med följande rad.
+
+```js
+const data = new FormData(form);
+```
+
+Vid inloggning används ofta sessioner och cookies. Då måste du lägga till inställningen `credentials` för att webbläsaren ska skicka med och spara cookies:[^credentials]
+
+```js
+const response = await fetch(url, {
+  method: "POST",
+  body: data,
+  credentials: "include",
+});
+```
+
+## Läs mer
+
+### Filmer
+
+- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
+- [Funktioner](https://youtu.be/SH6tnJ3QTWg): Anonyma funktioner, arrow-funktioner och loopar med `for...of`, `map` och `forEach`.
+- [Map och forEach](https://youtu.be/ztEEKq9Ut-g): En äldre genomgång av hur `map` och `forEach` loopar igenom arrayer.
+- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
+- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
+- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
+- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
+- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
+
+### Presentationer
+
+- [DOM och JavaScript](https://docs.google.com/presentation/d/1WLkgCvgCVxAsC8AqoacwS4cW5bXYGOdZE8YPyQRXLko/edit?usp=sharing): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
+- [JSON – Ett utbytesformat](https://docs.google.com/presentation/d/1FDQFDQ5pydA4xGzXOxI7mLnHzjK8surR7yzN7M7MRoQ/edit?usp=sharing): JSON-formatets uppbyggnad och användning.
+- [API och JavaScript](https://docs.google.com/presentation/d/1AAeMybPMkRPOjlBs-o0_D9v7UDFoMszZAG7Za6OXYuU/edit?usp=sharing): Hur JavaScript hämtar data från API:er.
+
+### Dokument
+
+- [Grunder i JavaScript](js-grunder.md): DOM, variabler, händelsehantering, funktioner och loopar med många exempel.
+- [Fördjupning i JavaScript](js-fordjupning.md): Variabler, funktioner och loopar i sammandrag samt asynkrona funktioner och moduler.
+- [Uppgifter att redovisa](https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing): Momentets uppgifter i JavaScript.
+
+### Kod och filer
+
+- [Fullständigt exempel med CSS och felhantering](https://docs.google.com/document/d/13N7J0BtXrgrCzlGZt-Aju_K5etKwBTt7py4hcZC9q8Y/edit?usp=sharing): Sidor som lägger till och uppdaterar kunder med kund-API:et.
+
+### Externa resurser
+
+- [Kund-API:ets dokumentation](https://data.egyweb.se/api/company/doc.html): Beskrivning av kursens kund-API och dess endpoints.
+- [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch): MDN:s guide till `fetch`.
+- [Working with JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON): MDN:s introduktion till JSON i JavaScript.
+
+[^rest]: REST står för _Representational State Transfer_. Se MDN, [REST](https://developer.mozilla.org/en-US/docs/Glossary/REST).
+
+[^json]: MDN, [JSON](https://developer.mozilla.org/en-US/docs/Glossary/JSON). Tidigare stod det att JSON är det format som JavaScript lagrar sina objekt i. Det stämmer inte: objekt i JavaScript kan till exempel innehålla funktioner, vilket JSON inte kan.
+
+[^append]: MDN, [Element: append()](https://developer.mozilla.org/en-US/docs/Web/API/Element/append). Tidigare samlade exemplet artiklarna i ett `DocumentFragment` och skrev adressen med `innerHTML`. Med `innerHTML` kan data från ett API innehålla HTML-kod som körs på sidan.
+
+[^await-block]: Svelte, [{#await ...}](https://svelte.dev/docs/svelte/await). I SvelteKit hämtar man oftast data i en `load`-funktion i stället, vilket du lär dig i [momentet SvelteKit och API](https://docs.google.com/document/d/12fEBUlL6htgr6S-dGB-hNfkRM8jqnkbz9GmpCwy7c8c/edit#bookmark=id.xehxilsmnz8e).
+
+[^nyckel]: En nyckel i JavaScript-kod som körs i webbläsaren är alltid synlig för den som besöker sidan. Riktiga API-nycklar ska därför ligga på servern. Lägg heller aldrig `apiKey.js` i ett publikt Git-repo, utan lägg till filen i `.gitignore`.
+
+[^credentials]: MDN, [RequestInit: credentials](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#credentials). När API:et ligger på en annan domän måste servern även tillåta det med CORS-huvudet `Access-Control-Allow-Credentials`.
