@@ -181,6 +181,8 @@ Om PHP-endpointen kräver en inloggningssession måste anropet få rätt session
 
 ### Dokument
 
+- [Praktiska uppgifter i SvelteKit och API](uppgifter.md). Uppgifterna bygger vidare på API World, parametrar i sökvägen och egna API:er.
+
 - [Snabbguide](../02-sveltekit/snabbguide.md). Snabbguiden samlar vanliga mönster och kommandon från SvelteKit-momentet.
 
 ### Kod och filer
