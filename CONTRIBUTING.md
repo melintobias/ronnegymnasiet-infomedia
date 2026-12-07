@@ -110,6 +110,7 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `interaktiv-grafik` | `grafik` |
 | `introduktion` | `intro` |
 | `javascript` | `js` |
+| `lagar-och-bestammelser` | `lag` |
 | `mallar-och-sessioner` | `sess` |
 | `mer-om-php` | `php` |
 | `php-och-mysql` | `phpdb` |
