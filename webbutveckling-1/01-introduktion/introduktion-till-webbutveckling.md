@@ -136,4 +136,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^ssl]: Äldre material talar ofta om SSL. TLS ersatte SSL, även om uttrycket ”SSL-certifikat” fortfarande används.
 [^html5]: HTML5 var namnet på en tidigare version av standarden. WHATWG underhåller i dag HTML som en löpande uppdaterad standard.
 [^ajax]: AJAX står för Asynchronous JavaScript and XML. Tekniken omfattar även svar i andra format, till exempel JSON.
-[^main]: GitHub bytte standardnamnet för nya repon från `master` till `main` i oktober 2020. Se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Git väljer namnet med inställningen `init.defaultBranch`, se [git init](https://git-scm.com/docs/git-init).
+[^main]: GitHub bytte standardnamnet för nya repon från `master` till `main` i oktober 2020. Se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Git väljer namnet med inställningen `init.defaultBranch`. Se [git init](https://git-scm.com/docs/git-init).
