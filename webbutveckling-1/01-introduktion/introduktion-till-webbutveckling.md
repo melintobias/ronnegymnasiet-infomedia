@@ -27,7 +27,9 @@ Webbläsaren är en **klient**. När du öppnar en webbadress skickar den en HTT
 
 En IP-adress används för att leda nätverkstrafik till rätt mottagare. IPv4 använder 32 bitar och IPv6 använder 128 bitar. Trafiken från flera enheter i ett hemnät kan dela en publik IPv4-adress genom adressöversättning i routern. [RFC 791](https://www.rfc-editor.org/rfc/rfc791), [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) och [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022).
 
-En URL anger hur en resurs nås. I `https://www.example.org:443/kurser/` är `https` schemat, `www.example.org` värdnamnet, `443` porten och `/kurser/` sökvägen. DNS kan översätta värdnamnet till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare i DNS-hierarkin. [URL-standarden](https://url.spec.whatwg.org/) och [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034).
+En URL anger hur en resurs nås. I `https://www.example.org:8443/kurser/` är `https` schemat, `www.example.org` värdnamnet, `8443` porten och `/kurser/` sökvägen. [URL-standarden](https://url.spec.whatwg.org/).
+
+Domännamn ordnas i en hierarki. `org` är en toppdomän, `example.org` är en domän under den och `www.example.org` är en subdomän till `example.org`. DNS kan översätta ett värdnamn till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare. Vid en fullständig uppslagning kan en rotnamnserver hänvisa resolvern till namnservrarna för toppdomänen. [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034).
 
 Om webbadressen saknar portnummer används normalt port 80 för HTTP och 443 för HTTPS. Portnumret hjälper mottagaren att skilja mellan tjänster på samma IP-adress. En webbadress som slutar med `/` kan leda till en standardfil som `index.html` om servern är inställd för det. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) och [Apaches dokumentation om DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex).
 
@@ -38,6 +40,8 @@ HTTPS skyddar HTTP-trafiken med TLS. Webbläsaren kontrollerar serverns identite
 FTP används för att överföra filer. FTPS är FTP med TLS-skydd och kan användas om webbhotellet erbjuder det. [RFC 4217](https://www.rfc-editor.org/rfc/rfc4217).
 
 ## Din första webbsida
+
+En integrerad utvecklingsmiljö (IDE) samlar verktyg för att skriva, köra och felsöka kod. I det här exemplet räcker en kodredigerare och en webbläsare. [IBM om utvecklingsmiljöer](https://www.ibm.com/think/topics/integrated-development-environment).
 
 1. Installera [Visual Studio Code](https://code.visualstudio.com/download) eller [VSCodium](https://vscodium.com/). På Manjaro kan du även söka efter Code – OSS i **Lägg till/Ta bort programvara**.
 2. Skapa en mapp för ditt första webbprojekt och öppna den med **File → Open Folder** i redigeraren.
@@ -119,7 +123,7 @@ En licens för öppen källkod ger rätt att använda, granska, ändra och dela 
 ### Dokument
 
 - [Centralt innehåll](https://docs.google.com/document/d/1IAzeDL5noqnrvMdJGUBYDp7tuyOymPwKMBraHsbGGBs/edit) ger en översikt över kursens innehåll enligt planeringen.
-- [Kunskapskrav för kursen](https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit) är planeringens underlag om bedömning.
+- [Betygskriterier](https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit) är planeringens underlag om bedömning.
 - [Terminologi och begrepp](https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit) samlar begrepp för repetition.
 
 ### Externa resurser

@@ -33,4 +33,4 @@ I momentet tränar du på att beskriva webben som plattform och förklara hur en
 
 - [Introduktion till webbutveckling](introduktion-till-webbutveckling.md) förklarar hur en webbläsare hämtar en sida.
 - [Introduktionsuppgifter i webbutveckling](uppgifter.md) låter dig förklara begreppen och skapa en sida.
-- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) anger kursens syfte, centrala innehåll och betygskriterier.
+- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
