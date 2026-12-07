@@ -1,7 +1,7 @@
 ---
 titel: SvelteKit
 kurs: webbutveckling-2
-moment: sveltekit
+moment: 02-sveltekit
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,9 +15,9 @@ taggar: [sveltekit, svelte, javascript, komponenter, reaktivitet]
 
 # SvelteKit
 
-_Webbutveckling 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../sveltekit-api/).
+Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../05-sveltekit-api/).
 
 Materialet är licensierat under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.sv): det får fritt spridas och ändras, men inte användas kommersiellt. Vinstdrivande skolor och företag får alltså inte använda det. Vissa bilder har en annan licens.
 
@@ -135,7 +135,7 @@ Ladda ner och installera LTS-versionen från [nodejs.org](https://nodejs.org/en/
 
 Installera tillägget [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
 
-![Tillägget Svelte for VS Code i VS Code](../.img/sveltekit/sveltekit-vscode-svelte.png)
+![Tillägget Svelte for VS Code i VS Code](../.img/02-sveltekit/sveltekit-vscode-svelte.png)
 
 ## 2.2 Skapa och kör ett SvelteKit-projekt
 
@@ -163,7 +163,7 @@ Jag svarar nej på TypeScript eftersom vi inte använder det i kursen. TypeScrip
 
 Nu bör projektkatalogen se ut så här. Katalogerna och filerna går vi igenom i avsnitt 2.3.
 
-![Projektkatalogen i VS Code efter npx sv create](../.img/sveltekit/sveltekit-projektmapp.png)
+![Projektkatalogen i VS Code efter npx sv create](../.img/02-sveltekit/sveltekit-projektmapp.png)
 
 ### Testkör projektet under utveckling
 
@@ -234,7 +234,7 @@ Den byggda appen påverkas inte när du ändrar koden och testkör med `npm run 
 
 För att köra appen på en server eller en annan dator flyttar du katalogen `build` och filerna `package.json` och `package-lock.json`.
 
-![Katalogen build och filen package.json som ska flyttas](../.img/sveltekit/sveltekit-distribuera-build.png)
+![Katalogen build och filen package.json som ska flyttas](../.img/02-sveltekit/sveltekit-distribuera-build.png)
 
 Installera sedan de paket som appen behöver i drift. Kör kommandot i samma katalog som `package.json`:[^distribuera]
 
@@ -398,11 +398,11 @@ I SvelteKit, liksom i React, arbetar man med komponenter. En komponent är en av
 
 Utan ramverk är det vanligt att dela upp koden så att HTML, CSS och JavaScript ligger i olika filer som länkas in i `index.html`.
 
-![HTML, CSS och JavaScript i separata filer som länkas in i index.html](../.img/sveltekit/sveltekit-separata-filer.png)
+![HTML, CSS och JavaScript i separata filer som länkas in i index.html](../.img/02-sveltekit/sveltekit-separata-filer.png)
 
 Med komponenter bryter du i stället ner sidan i mindre, logiska delar. Varje komponent är fristående, och dess HTML, CSS och JavaScript ligger i samma fil.
 
-![Header, Nav och Footer som komponenter som länkas in i sidan](../.img/sveltekit/sveltekit-komponenter.png)
+![Header, Nav och Footer som komponenter som länkas in i sidan](../.img/02-sveltekit/sveltekit-komponenter.png)
 
 Komponenter har filändelsen `.svelte` och namn som börjar med versal, så att de skiljer sig från HTML-taggar. Så här länkar komponenten `Header.svelte` in komponenten `Nav.svelte`:
 
@@ -429,7 +429,7 @@ I SvelteKit är sidor och komponenter samma sak. Skillnaden är att en sida hete
 
 Sidorna renderas i `app.html`. Du kan tänka dig att sidans kod klistras in där `%sveltekit.body%` står.
 
-![En sida i +page.svelte renderas i app.html: svelte:head hamnar i head och resten i body](../.img/sveltekit/sveltekit-app-html.png)
+![En sida i +page.svelte renderas i app.html: svelte:head hamnar i head och resten i body](../.img/02-sveltekit/sveltekit-app-html.png)
 
 En sida är bara en del av dokumentet och har ingen egen `head`. Med `<svelte:head>` lägger du till element i dokumentets `head`, till exempel sidans titel:[^svelte-head]
 
@@ -447,7 +447,7 @@ Ofta har flera sidor samma komponenter, till exempel sidhuvud och sidfot. I stä
 
 Bilden visar hur komponenterna `Header.svelte` och `Footer.svelte`, sidan `+page.svelte` och stilmallen `global.scss` länkas in i `+layout.svelte`.[^bild-lib]
 
-![Header, Footer, sidan och global.scss länkas in i +layout.svelte, som renderas i app.html](../.img/sveltekit/sveltekit-layout.png)
+![Header, Footer, sidan och global.scss länkas in i +layout.svelte, som renderas i app.html](../.img/02-sveltekit/sveltekit-layout.png)
 
 ## 2.5 Första webbapplikationen
 
@@ -673,7 +673,7 @@ Till sist ska menyn fungera så här:
    3. När man klickar på ☰ igen eller väljer ett menyalternativ döljs menyn.
 2. Menyalternativet för den aktiva sidan har röd bakgrund (`#ff3e00`).
 
-![Den utfällda menyn på en smal skärm](../.img/sveltekit/sveltekit-meny-mobil.png)
+![Den utfällda menyn på en smal skärm](../.img/02-sveltekit/sveltekit-meny-mobil.png)
 
 #### Visa och dölj menyn
 
@@ -736,7 +736,7 @@ Attributet `aria-expanded` talar om för skärmläsare om menyn är utfälld.
 
 Menyalternativet för sidan som visas ska ha röd bakgrund (`#ff3e00`).
 
-![Menyalternativet Kurs är markerat med röd bakgrund](../.img/sveltekit/sveltekit-meny-aktiv.png)
+![Menyalternativet Kurs är markerat med röd bakgrund](../.img/02-sveltekit/sveltekit-meny-aktiv.png)
 
 Lösningen bygger på `class:`-direktivet och modulen `$app/state`. Modulen har det reaktiva objektet `page`, som bland annat innehåller adressen till den aktuella sidan.[^app-state] Importera den överst i `script`-taggen i `Nav.svelte`:
 
@@ -894,7 +894,7 @@ Exemplen visar bara koden som hör till det aktuella exemplet, och du bygger sj�
 
 Kanske det vanligaste exemplet, som bland annat finns i SvelteKits egen demo. Två knappar minskar respektive ökar variabeln `num` med 1, och värdet visas mellan knapparna.
 
-![Räknare med knapparna minus och plus och värdet 5 emellan](../.img/sveltekit/sveltekit-raknare.png)
+![Räknare med knapparna minus och plus och värdet 5 emellan](../.img/02-sveltekit/sveltekit-raknare.png)
 
 ```svelte
 <script>
@@ -924,7 +924,7 @@ Kanske det vanligaste exemplet, som bland annat finns i SvelteKits egen demo. Tv
 
 Variabeln `name` får värdet ”Henrik”. Den ena knappen anropar en funktion som ger `name` värdet ”Jan”. Den andra knappen använder en pilfunktion som ger `name` värdet ”Eva”. Längst ner visas `name` i ett `p`-element.
 
-![Knapparna Byt namn [Jan] och Byt namn [Eva] och texten Namn: Henrik](../.img/sveltekit/sveltekit-byt-namn.png)
+![Knapparna Byt namn [Jan] och Byt namn [Eva] och texten Namn: Henrik](../.img/02-sveltekit/sveltekit-byt-namn.png)
 
 ```svelte
 <script>
@@ -1047,7 +1047,7 @@ Använd delade värden med försiktighet, eftersom onödiga globala värden gör
 
 #### Räknare med ett delat reaktivt värde
 
-![Den globala räknaren med knapparna plus och minus och värdet 0](../.img/sveltekit/sveltekit-global-raknare.png)
+![Den globala räknaren med knapparna plus och minus och värdet 0](../.img/02-sveltekit/sveltekit-global-raknare.png)
 
 Vi behöver:
 
@@ -1151,7 +1151,7 @@ Ett element kan få en CSS-klass när ett villkor är sant och förlora den när
 </style>
 ```
 
-Det finns bättre sätt att visa och dölja element i Svelte. Dem går vi igenom i avsnittet om logikblock i [momentet SvelteKit och API](../sveltekit-api/).
+Det finns bättre sätt att visa och dölja element i Svelte. Dem går vi igenom i avsnittet om logikblock i [momentet SvelteKit och API](../05-sveltekit-api/).
 
 ## 2.7 Komponenter, props och händelser
 

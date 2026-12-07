@@ -1,7 +1,7 @@
 ---
 titel: Sass och SCSS
 kurs: webbutveckling-2
-moment: sass
+moment: 01-sass
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [sass, scss, css]
 
 # Sass och SCSS
 
-_Webbutveckling 2 · Sass · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 1 · Sass · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Varför Sass
 

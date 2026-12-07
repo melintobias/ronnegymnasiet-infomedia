@@ -5,9 +5,9 @@ Kursmaterial för informations- och medieinriktningen vid Rönnegymnasiet. Repot
 ## Struktur
 
 ```
-<kurs>/<moment>/
+<kurs>/<nn>-<moment>/
 ```
 
-Exempel: `webbutveckling-1/html-grunder/`.
+Till exempel `webbutveckling-1/02-html-grunder/`.
 
 Se [CONTRIBUTING.md](CONTRIBUTING.md) för arbetsflöde och konventioner.

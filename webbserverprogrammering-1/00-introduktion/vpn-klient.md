@@ -1,7 +1,7 @@
 ---
 titel: VPN-åtkomst till EDT-nätet
 kurs: webbserverprogrammering-1
-moment: introduktion
+moment: 00-introduktion
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [vpn, openvpn, nätverk, te3inf]
 
 # VPN-åtkomst till EDT-nätet
 
-_Webbserverprogrammering 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inloggningsuppgifter och en konfigurationsfil som slutar på `.ovpn`. Filen innehåller certifikatet som anslutningen använder.[^ovpn]
 
@@ -33,7 +33,7 @@ Spara `.ovpn`-filen på ett säkert ställe på datorn. Du behöver den när du 
 2. Klicka på **+** längst ned till höger för att lägga till en ny anslutning.
 3. Välj **Importera VPN-anslutning…** längst ned i listan och klicka på **Skapa**. Välj sedan din `.ovpn`-fil.
 
-   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../.img/introduktion/vpn-klient-importera.png)
+   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../.img/00-introduktion/vpn-klient-importera.png)
 
    Saknas OpenVPN bland anslutningstyperna installerar du stödet för NetworkManager:[^nm-openvpn]
 

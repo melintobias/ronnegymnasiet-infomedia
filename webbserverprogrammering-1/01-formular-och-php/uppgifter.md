@@ -1,7 +1,7 @@
 ---
 titel: Uppgifter i formulär och PHP
 kurs: webbserverprogrammering-1
-moment: formular-och-php
+moment: 01-formular-och-php
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [html, php, formulär, get, post]
 
 # Uppgifter i formulär och PHP
 
-_Webbserverprogrammering 1 · Formulär och PHP · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 1 · Formulär och PHP · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Formulär och PHP](formular-och-php.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
 

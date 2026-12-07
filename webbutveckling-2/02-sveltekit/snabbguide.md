@@ -1,7 +1,7 @@
 ---
 titel: Snabbguide till SvelteKit
 kurs: webbutveckling-2
-moment: sveltekit
+moment: 02-sveltekit
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [sveltekit, npm, scss, alias, snabbguide]
 
 # Snabbguide till SvelteKit
 
-_Webbutveckling 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Film: [Snabbguide](https://youtu.be/6uW4EicvPnA)
 

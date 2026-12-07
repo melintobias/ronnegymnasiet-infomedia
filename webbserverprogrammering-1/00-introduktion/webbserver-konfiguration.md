@@ -1,7 +1,7 @@
 ---
 titel: Konfigurera din webbserver
 kurs: webbserverprogrammering-1
-moment: introduktion
+moment: 00-introduktion
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [ssh, ubuntu, docker, nginx, reverse-proxy, te3inf]
 
 # Konfigurera din webbserver
 
-_Webbserverprogrammering 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Varje elev i TE3inf har en egen Ubuntu-server i skolans EDT-nät. Här installerar du Docker på servern och lär dig köra flera webbapplikationer på den samtidigt.
 

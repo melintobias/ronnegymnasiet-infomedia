@@ -1,7 +1,7 @@
 ---
 titel: Grunder i JavaScript
 kurs: webbutveckling-2
-moment: javascript
+moment: 03-javascript
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [javascript, dom, händelser, funktioner, array]
 
 # Grunder i JavaScript
 
-_Webbutveckling 2 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i [planeringen för Webbutveckling 1](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).
 
@@ -42,7 +42,7 @@ Filmer:
 
 Ett HTML-dokument består av ett antal så kallade dokumentobjekt. Objekten kan beskrivas med en trädstruktur, DOM-trädet.[^dom]
 
-![DOM-trädet för ett dokument med head, title, body, h1 och en tabell med två rader](../.img/javascript/js-grunder-dom-trad.png)
+![DOM-trädet för ett dokument med head, title, body, h1 och en tabell med två rader](../.img/03-javascript/js-grunder-dom-trad.png)
 
 Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
 
@@ -135,7 +135,7 @@ JavaScript kan skriva ut på flera sätt. Här går vi igenom några.
 
 Konsolen används ofta för att testa utan att webbsidan påverkas. Du ser den i Chromium och Firefox genom att högerklicka på sidan, välja **Inspektera** och sedan fliken **Console** (Konsol).
 
-![Konsolen i Chromium med utskriften Summan = 7](../.img/javascript/js-grunder-konsol.png)
+![Konsolen i Chromium med utskriften Summan = 7](../.img/03-javascript/js-grunder-konsol.png)
 
 ```html
 <script>
@@ -577,7 +577,7 @@ Parametern `e` är ett händelseobjekt med information om händelsen. `e.current
 
 Ett formulär där man skriver in ett tal. När man klickar på knappen beräknas kvadraten på talet och skrivs ut i ett `div`-element.
 
-![Textrutan med talet 12, knappen Kvadrera och resultatet 144](../.img/javascript/js-grunder-kvadrera.png)
+![Textrutan med talet 12, knappen Kvadrera och resultatet 144](../.img/03-javascript/js-grunder-kvadrera.png)
 
 **HTML-sidan**
 
@@ -630,9 +630,9 @@ document.getElementById("calc").addEventListener("click", calculate);
 
 Exemplet visar hur man kontrollerar ett inmatningsfält i ett formulär. Om fältet är felaktigt ifyllt skickas inte formuläret. I stället blir fältets bakgrund röd och ett meddelande visas. Vi kontrollerar bara om fältet för e-post innehåller ett `@`.[^email]
 
-![Formuläret med fältet E-post och knappen Skicka](../.img/javascript/js-grunder-epost.png)
+![Formuläret med fältet E-post och knappen Skicka](../.img/03-javascript/js-grunder-epost.png)
 
-![Fältet E-post med röd bakgrund efter en felaktig adress](../.img/javascript/js-grunder-epost-fel.png)
+![Fältet E-post med röd bakgrund efter en felaktig adress](../.img/03-javascript/js-grunder-epost-fel.png)
 
 **HTML-sidan**
 
@@ -942,7 +942,7 @@ _Dynamiskt_ innebär att HTML-elementen skapas när JavaScript-koden körs. Sida
 
 Vi ska skapa tre nya `p`-element i `main`. Bilden visar sidans DOM-träd. De streckade `p`-elementen är de som ska skapas.
 
-![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../.img/javascript/js-grunder-dom-main.png)
+![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../.img/03-javascript/js-grunder-dom-main.png)
 
 `main` blir förälder (_parent_) till de tre `p`-elementen, som blir dess barn (_children_). Vi lägger två `p`-element sist i `main` och ett först.
 
@@ -1018,11 +1018,11 @@ När skriptet har körts innehåller `main`:
 
 Nu skapar vi en tabell med två rader och tre kolumner i `main`. Tabellen ska se ut så här:
 
-![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../.img/javascript/js-grunder-tabell.png)
+![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../.img/03-javascript/js-grunder-tabell.png)
 
 Så här ser DOM-trädet ut från `main`. De streckade elementen ska skapas:
 
-![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../.img/javascript/js-grunder-dom-tabell.png)
+![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../.img/03-javascript/js-grunder-dom-tabell.png)
 
 Först skapar vi en `table` som barn till `main`. `table` blir förälder till två barn, `tr`, som i sin tur får tre barn vardera, `td`.
 

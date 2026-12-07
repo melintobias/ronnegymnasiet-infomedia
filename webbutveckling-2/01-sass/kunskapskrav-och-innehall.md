@@ -1,7 +1,7 @@
 ---
 titel: Kunskapskrav och centralt innehåll i Sass
 kurs: webbutveckling-2
-moment: sass
+moment: 01-sass
 typ: bedömningsstöd
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [kunskapskrav, centralt-innehåll, bedömning]
 
 # Kunskapskrav och centralt innehåll i Sass
 
-_Webbutveckling 2 · Sass · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 1 · Sass · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Momentet behandlar och bedömer följande delar av kursplanen för Webbutveckling 2.[^kursplan]
 

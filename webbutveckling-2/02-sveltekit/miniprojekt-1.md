@@ -1,7 +1,7 @@
 ---
 titel: "Miniprojekt 1: Front-end-ramverk och SCSS"
 kurs: webbutveckling-2
-moment: sveltekit
+moment: 02-sveltekit
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [sveltekit, scss, komponenter, git, miniprojekt]
 
 # Miniprojekt 1: Front-end-ramverk och SCSS
 
-_Webbutveckling 2 · SvelteKit · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 2 · SvelteKit · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Uppgift
 

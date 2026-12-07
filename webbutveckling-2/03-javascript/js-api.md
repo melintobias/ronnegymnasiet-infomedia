@@ -1,7 +1,7 @@
 ---
 titel: JavaScript och API
 kurs: webbutveckling-2
-moment: javascript
+moment: 03-javascript
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [javascript, api, json, fetch, rest]
 
 # JavaScript och API
 
-_Webbutveckling 2 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Vi kommer att arbeta mycket med formatet JSON i momentet. Firefox visar JSON formaterat och sökbart direkt, och Chromium har en kryssruta för att formatera texten (_Pretty print_). Vill du ha fler funktioner kan du installera ett tillägg, till exempel [JSON Formatter](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa) för Chromium.
 
@@ -37,19 +37,19 @@ Många API:er går att testa direkt i webbläsaren, med metoden GET. Webbläsare
 
 Anropet <https://data.egyweb.se/api/getName.php> returnerar namnet ”Henrik Bygren”.
 
-![Svaret från getName.php i webbläsaren: name Henrik Bygren](../.img/javascript/js-api-getname.png)
+![Svaret från getName.php i webbläsaren: name Henrik Bygren](../.img/03-javascript/js-api-getname.png)
 
 **Exempel 2: Skicka data till API:et**
 
 Anropet <https://data.egyweb.se/api/celsiusToFahrenheit.php?temp=20> skickar med `temp=20` till API:et, som räknar om 20 grader Celsius till Fahrenheit (68).
 
-![Svaret från celsiusToFahrenheit.php i webbläsaren: fahrenheit 68](../.img/javascript/js-api-celsius.png)
+![Svaret från celsiusToFahrenheit.php i webbläsaren: fahrenheit 68](../.img/03-javascript/js-api-celsius.png)
 
 ### Endpoints
 
 De olika sökvägarna i ett API kallas API:ets _endpoints_. På <https://data.egyweb.se/api/world/> finns till exempel ett API med tre endpoints, en för varje fil.
 
-![Katalogen /api/world/ med filerna country.php, getcities.php och getcountries.php](../.img/javascript/js-api-endpoints.png)
+![Katalogen /api/world/ med filerna country.php, getcities.php och getcountries.php](../.img/03-javascript/js-api-endpoints.png)
 
 ### Testa API:er med Postman eller EchoAPI
 

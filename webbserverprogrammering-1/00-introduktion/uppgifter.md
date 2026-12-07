@@ -1,7 +1,7 @@
 ---
 titel: Uppgifter i introduktionen
 kurs: webbserverprogrammering-1
-moment: introduktion
+moment: 00-introduktion
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [php, docker, include, git]
 
 # Uppgifter i introduktionen
 
-_Webbserverprogrammering 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introduktion till PHP och Docker](php-och-docker.md) innan du börjar.
 

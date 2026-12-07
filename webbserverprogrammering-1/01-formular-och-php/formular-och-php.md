@@ -1,7 +1,7 @@
 ---
 titel: Formulär och PHP
 kurs: webbserverprogrammering-1
-moment: formular-och-php
+moment: 01-formular-och-php
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,17 +15,17 @@ taggar: [php, formulär, html, post, get, variabler]
 
 # Formulär och PHP
 
-_Webbserverprogrammering 1 · Formulär och PHP · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 1 · Formulär och PHP · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 PHP är ett serverskriptspråk: koden körs på webbservern. PHP kan ta emot och behandla data från formulär, filer och databaser. I det här momentet använder vi PHP för att ta emot och behandla formulärdata.
 
-Du kör PHP-koden i webbservermiljön [docker-lemp](https://github.com/ByHe/docker-lemp), se [Introduktion till PHP och Docker](../introduktion/php-och-docker.md).[^xampp]
+Du kör PHP-koden i webbservermiljön [docker-lemp](https://github.com/ByHe/docker-lemp), se [Introduktion till PHP och Docker](../00-introduktion/php-och-docker.md).[^xampp]
 
 ## Formulär
 
 Ett formulär består oftast av några [inmatningselement](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) och en skicka-knapp.
 
-![Ett formulär med en textruta, en textyta, en kryssruta, två radioknappar och knappen Skicka.](../.img/formular-och-php/formular-och-php-formularelement.png)
+![Ett formulär med en textruta, en textyta, en kryssruta, två radioknappar och knappen Skicka.](../.img/01-formular-och-php/formular-och-php-formularelement.png)
 
 ### Textrutor
 

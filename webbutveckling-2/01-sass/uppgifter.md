@@ -1,7 +1,7 @@
 ---
 titel: Uppgifter i Sass
 kurs: webbutveckling-2
-moment: sass
+moment: 01-sass
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [sass, scss, css]
 
 # Uppgifter i Sass
 
-_Webbutveckling 2 · Sass · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 1 · Sass · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifterna redovisas. Läs [genomgången av Sass och SCSS](sass-scss.md) innan du börjar.
 

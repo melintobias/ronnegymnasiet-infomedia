@@ -9,6 +9,9 @@
 ## Ny kurs
 Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen [`ny-kurstrad`](.claude/skills/ny-kurstrad/SKILL.md).
 
+## Moment
+Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
+
 ## Material
 - Material är allt som kursplaneringen länkar till och allt som det materialet bygger på, t.ex. länkad kod, även om det saknas i planeringen.
 - Ren fördjupning länkas under [Läs mer](#läs-mer).
@@ -30,8 +33,8 @@ Varje dokument inleds med YAML-frontmatter och en synlig rad under rubriken:
 ```markdown
 ---
 titel: Introduktion till HTML
-kurs: webbutveckling-2
-moment: html-grunder
+kurs: webbutveckling-1
+moment: 02-html-grunder
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -45,10 +48,10 @@ taggar: [html, semantik]
 
 # Introduktion till HTML
 
-_Webbutveckling 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 ```
 
-- `kurs` och `moment` är mappnamnen.
+- `kurs` och `moment` är mappnamnen. I den synliga raden skrivs momentnumret utan inledande nolla.
 - `typ` är ett av: `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd`, `planering`.
 - Originalförfattaren är Henrik Bygren, om inte annat framgår av dokumentet.
 - Varje namn länkar till personens GitHub-profil.
@@ -88,6 +91,8 @@ docs(webutv1,html): modernisera introduktion till HTML
 ```
 
 Kursnivån (1) skrivs direkt efter förkortningen (webutv): `webutv1`
+
+Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens nummerprefix.
 
 | Kurs                    | Förkortning |
 |-------------------------|-------------|
