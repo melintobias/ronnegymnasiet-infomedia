@@ -97,9 +97,19 @@ Kursnivån (1) skrivs direkt efter förkortningen (webutv): `webutv1`
 
 | Moment | Förkortning |
 |--------|-------------|
+| `api-med-express` | `express` |
+| `api-med-flask` | `flask` |
+| `databashantering` | `db` |
 | `egytalk` | `egytalk` |
+| `formular-och-php` | `form` |
 | `interaktiv-grafik` | `grafik` |
+| `introduktion` | `intro` |
 | `javascript` | `js` |
+| `mallar-och-sessioner` | `sess` |
+| `mer-om-php` | `php` |
+| `php-och-mysql` | `phpdb` |
+| `sakerhet` | `sak` |
 | `sass` | `sass` |
+| `slutprojekt` | `slut` |
 | `sveltekit` | `svkit` |
 | `sveltekit-api` | `svapi` |
