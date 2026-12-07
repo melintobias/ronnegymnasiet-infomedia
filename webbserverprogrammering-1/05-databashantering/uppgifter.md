@@ -1,82 +1,88 @@
+---
+titel: Uppgifter i Databashantering
+kurs: webbserverprogrammering-1
+moment: 05-databashantering
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [databaser, sql, mariadb, phpmyadmin, join, referensintegritet]
+---
+
+# Uppgifter i Databashantering
+
+_Webbserverprogrammering 1 · Moment 5 · Databashantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [Databashantering](databashantering.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+
 ## Teoriuppgifter
 
-*Lämnas in dessa uppgifter i Fronter.\*
-
-1.  Ge exempel på 3 andra databashanterare förutom MySQL.
-
-2.  Vad är en relationsdatabas?
-
-3.  Vad är en post?
-
-4.  Vad är ett fält
-
-5.  Förklara begreppen ***primärnyckel*** och ***främmande nyckel***. Hur används dessa för att koppla ihop data i olika tabeller?
-
-6.  Vad är fördelar respektive nackdelar med att tilldela fält ***index***?
+1. Ge exempel på tre andra databashanterare än MariaDB och MySQL.
+2. Vad är en relationsdatabas?
+3. Vad är en post?
+4. Vad är ett fält?
+5. Förklara begreppen _primärnyckel_ och _främmande nyckel_. Hur används de för att koppla ihop data i olika tabeller?
+6. Vilka är fördelarna och nackdelarna med att ge fält ett _index_?
 
 ## Praktiska uppgifter
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
-
 ### Uppgift 1
 
-#### *Ändra så att användaren world inte kan köra DELETE på databasen world.*
+Ändra rättigheterna så att användaren `world` inte kan köra `DELETE` i databasen `world`.
 
 ### Uppgift 2
 
-- Skapa databasen *egytalk* om du inte redan gjort detta.
+- Skapa databasen `egytalk` om du inte redan har gjort det.
+- Skapa tabellen `user` i `egytalk` som i [genomgången](databashantering.md#skapa-en-databas-med-tabeller).
+- Skapa tabellen `post` i `egytalk` enligt tabellen nedan. Skapa sedan [referensintegritet](databashantering.md#referensintegritet) mellan `post` och `user` i phpMyAdmin.
+- Lägg till några poster i `post`. Värdet i `uid` måste finnas i tabellen `user`.
 
-- Skapa tabellen *user* i databasen *egytalk* på det sätt vi gått igenom.
+| Fältnamn | Typ | Längd | Attribut | Index | A_I |
+| --- | --- | --- | --- | --- | --- |
+| pid | INT | | UNSIGNED | PRIMARY | ✓ |
+| uid | CHAR | 36 | | INDEX | |
+| post_txt | TEXT | | | | |
+| date | DATETIME | | | | |
 
-- Skapa tabellen *post* i databasen *egytalk* enligt nedan. Skapa sedan referensintegritet mellan tabellerna *post* och *user* i phpMyAdmin.
-
-- Lägg även till ett antal poster i tabellen post. Tänk på att uid blir måste matcha mellan tabellerna.
-
-|          |          |             |          |         |     |
-|----------|----------|-------------|----------|---------|-----|
-| Fältnamn | Typ      | Längd/Värde | Attribut | Index   | A_I |
-| pid      | INT      |             | UNSIGNED | PRIMARY | X   |
-| uid      | CHAR     | 36          |          | INDEX   |     |
-| post_txt | TEXT     |             |          |         |     |
-| date     | DATETIME |             |          |         |     |
+A_I står för `AUTO_INCREMENT`. Det gör att `pid` automatiskt får nästa lediga nummer.
 
 ### Uppgift 3
 
-*Innan du börjar med dessa uppgifter bör du gå igenom "SQL med en tabell" i teorin. Där finns en mängd färdiga SQL-frågor som du kan ha hjälp av för att besvara frågorna nedan.*
+Använd databasen `world`. Frågorna i [SQL med en tabell](databashantering.md#sql-med-en-tabell) hjälper dig att lösa uppgifterna.
 
-#### Skriv en fråga som filtrerar ut alla länder som slutar med ”land”.
+1. Skriv en fråga som hämtar alla länder vars namn slutar på ”land”.
+2. Skriv en fråga som räknar hur många länder som slutar på ”land”.
+3. Skriv en fråga som räknar ut summan av alla länders invånare.
+4. Skriv en fråga som hämtar alla städer i Sverige och Finland i bokstavsordning. _(svårare)_
+5. Skriv en fråga som hämtar alla länder med en yta mellan 500 och 1 000 kvadratkilometer, sorterade efter storlek.
+6. Vad gör följande fråga? Kör den bara inloggad som `world`, och bara om du har gjort uppgift 1.
 
-#### Skriv en fråga som beräknar hur många länder som slutar med ”land”.
-
-#### Skriv en fråga som beräknar summan av alla länders invånare.
-
-#### ⬈Skriv en fråga som sorterar alla städer i sverige och finland i bokstavsordning.
-
-#### Skriv en fråga som visar alla länder med en yta mellan 500 och 1000 sorterade i storleksordning.
-
-6.  Vad gör följande fråga? Kör INTE frågan om du inte gjort uppgift 1.\
-    DELETE FROM country WHERE Name LIKE 'A%'
+   ```sql
+   DELETE FROM country WHERE Name LIKE 'A%';
+   ```
 
 ### Uppgift 4
 
-- Skapa tabellen *comment* i databasen *egytalk*. Du skall ***själv välja*** vilka egenskaper de olika fälten skall tilldelas där jag markerat med "…".
+- Skapa tabellen `comment` i `egytalk`. Välj själv typ och längd där det står ”…” i tabellen nedan.
+- Skapa referensintegritet mellan `post` och `comment` i phpMyAdmin.
+- Skapa referensintegritet mellan `user` och `comment` i phpMyAdmin.
+- Lägg till några kommentarer. `uid` är id:t för personen som kommenterar inlägget, och `pid` är id:t för inlägget.
 
-- Skapa sedan referensintegritet mellan tabellerna *post* och *comment* i phpMyAdmin.
+| Fältnamn | Typ | Längd | Attribut | Index | A_I |
+| --- | --- | --- | --- | --- | --- |
+| cid | … | | UNSIGNED | PRIMARY | ✓ |
+| pid | … | | UNSIGNED | INDEX | |
+| comment_txt | … | … | | | |
+| date | … | | | | |
+| uid | CHAR | 36 | | INDEX | |
 
-- Skapa sedan referensintegritet mellan tabellerna *user* och *comment* i phpMyAdmin.
+### Uppgift 5 (svårare)
 
-- Lägg även till några kommentarer i tabellen och ange rätt *uid*. *uid* är den personen som kommenterat en annan användares postad text.
+Använd databasen `egytalk` och läs [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning).
 
-| Fältnamn    | Typ  | Längd/Värde | Attribut | Index   | A_I |
-|-------------|------|-------------|----------|---------|-----|
-| cid         | …    |             | UNSIGNED | PRIMARY | x   |
-| pid         | …    |             | UNSIGNED | INDEX   |     |
-| comment_txt | …    | …           |          |         |     |
-| date        | …    |             |          |         |     |
-| uid         | CHAR | 36          |          | INDEX   |     |
-
-### ⬈Uppgift 5
-
-1.  Skriv en fråga som visar alla statusinlägg från person med uid = …. Där punkterna ersätts med ett uid från tabellen user.
-
-2.  Skriv en fråga som visar alla kommentarer till ett postat inlägg med pid = 3.
+1. Skriv en fråga som hämtar alla inlägg från en viss användare. Välj ett `uid` från tabellen `user`.
+2. Skriv en fråga som hämtar alla kommentarer till inlägget med `pid` 3.
