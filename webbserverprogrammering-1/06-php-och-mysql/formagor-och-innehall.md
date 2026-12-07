@@ -1,129 +1,61 @@
-Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i PHP och MySQL
+kurs: webbserverprogrammering-1
+moment: 06-php-och-mysql
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, pdo, mariadb, api, mvc, bedömning, gy11]
+---
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+# Förmågor och innehåll i PHP och MySQL
 
-2.  ~~Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.~~
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  ~~Dokumentation av utvecklingsprocess och färdig produkt.~~
+Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+## Centralt innehåll i momentet
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv skillnaden mellan en sida som PHP bygger på servern och ett API som skickar JSON till en front-end. |
+| Grundläggande PHP | Anslut till databasen med PDO och använd förberedda frågor, loopar, sessioner och funktioner eller klasser. |
+| HTTP och samspel mellan klient och server | Skicka parametrar till API:er med GET och POST och förklara hur svaret når klienten som JSON. |
+| Datalagring i relationsdatabas | Hämta, sök efter och lägg till poster i `world` och `egytalk` från PHP. |
+| Kodpraxis och separation av logik | Lägg databaskoden i en modell, skilj den från vyn och kontrollern enligt MVC och kommentera funktionerna. |
+| Kvalitetssäkring | Testa API:erna i webbläsaren eller med `curl`, och prova inloggningen med rätt och fel uppgifter. |
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+## Förmågor som du tränar
 
-7.  Datalagring i relationsdatabas eller med annan teknik.
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Förklara hur PDO, förberedda frågor och JSON fungerar och hur de hänger ihop med front-end. |
+| Planera och utvärdera | Planera vilka API:er och modellmetoder EGY Talk behöver och utvärdera hur väl de fungerar. |
+| Separera logik | Dela upp koden i modell, vy och kontroller, så att databaskoden bara finns i modellen. |
+| Strukturera och skriva kod | Skriv funktioner eller metoder med tydliga namn och dokumentationskommentarer. |
+| Lagra data mellan sidvisningar | Spara användare, inlägg och kommentarer permanent i databasen och inloggningen i sessionen. |
+| Identifiera hot | Förklara hur en SQL-injektion går till och hur platshållare förhindrar den. |
+| Använda fackspråk | Använd begrepp som PDO, förberedd fråga, SQL-injektion, API, JSON och MVC när du redovisar. |
 
-8.  ~~Teckenkodning. Begrepp, standarder och handhavande.~~
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur väl presentationslogiken är skild från övrig logik och hur avancerad lösning du har för permanent datalagring. För A krävs en helt databaserad webbplats eller en jämförbart avancerad produkt.
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
+## Läs mer
 
-10. Applikationsarkitektur och separation av olika slags logik.
+### Filmer
 
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
+- [PHP och MySQL, grunder](https://youtu.be/HPXwn8c92gs) visar hur PHP ansluter till databasen.
+- [Interaktivitet och SQL-injektioner](https://youtu.be/Yh7wXsVPom4) visar sökningen och hur en SQL-injektion går till.
+- [Lägg till användare via formulär](https://youtu.be/LC7YxFc3hMA) visar hur du sparar en ny användare.
+- [Inloggning med PHP och MySQL](https://youtu.be/pWHLqNrqwN4) visar inloggningen, inläggen och kommentarerna.
+- [API:er med PHP](https://youtu.be/w7F3uV-SnmU) visar hur du skapar API:er som svarar med JSON.
+- [MVC och separation av logik, del 1](https://youtu.be/apAzKrlfaJI) och [del 2](https://youtu.be/D0YSZ1j3Uh0) visar hur du delar upp koden enligt MVC.
 
-12. ~~Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.~~
+### Presentationer
 
-Förmågor som tränas på momentet
-
-<table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 27%" />
-<col style="width: 28%" />
-<col style="width: 26%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>Förmåga/Kunskap</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg E</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg C</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg A</strong></p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p><strong>Teknik och betydelse</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>översiktligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Planering, dokumentation och utvärdering</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>översiktligt</strong> applikationens funktion.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> applikationens funktion <strong>och arkitektur</strong>.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation. <strong>Vid behov reviderar eleven planen.</strong></p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> och nyanserat applikationens funktion, <strong>arkitektur och mjukvarugränssnitt.</strong></p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationsarkitektur, separation av logik</p>
-</blockquote></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare applikationen där presentations­logiken <strong>i begränsad utsträckning</strong> är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Utveckla applikationer enligt standarder och riktlinjer för god praxis</p>
-</blockquote></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>i begränsad utsträckning</strong> är <strong>läsbar</strong> och <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>några tester.</strong></p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>utförligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>god</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>flera tester,</strong> <strong>även manuella.</strong></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationslogik för såväl server- som klientsidan</p>
-</blockquote></td>
-<td><p>Applikationen uppvisar <strong>enkel</strong> funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>datapersistens mellan sidvisningar</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>permanent datalagring</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering <strong>för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt</strong> och tillhandahåller en lösning <strong>med viss komplexitet</strong> för <strong>permanent datalagring</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Identifiera och motarbeta attacker genom effektiva åtgärder.</p>
-</blockquote></td>
-<td><p>Eleven identifierar ett <strong>fåtal</strong> sårbarheter eller hot och vidtar <strong>enkla</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar <strong>flera</strong> sårbarheter eller hot och vidtar <strong>avancerade</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Kommunikation</p>
-</blockquote></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet enkel</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med säkerhet</strong> terminologi.</p></td>
-</tr>
-</tbody>
-</table>
+- [Anslut till MySQL med PHP](https://docs.google.com/presentation/d/1neiIoBPgM0MxwbeoB_HlG4qQdIri10Epc-IzoFXxUHE/edit?usp=sharing) sammanfattar hur PHP ansluter till databasen.
+- [API:er med PHP](https://docs.google.com/presentation/d/1ebQg942mwV7-eM8xFag5uguWp1ZgxgRuqhobaoBeroY/edit?usp=sharing) sammanfattar API:er.
