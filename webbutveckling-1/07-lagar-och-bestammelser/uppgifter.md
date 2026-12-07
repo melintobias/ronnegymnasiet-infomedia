@@ -70,7 +70,7 @@ Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.o
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) beskriver hur lagar, etik och integritet ingår i kursen.
+- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) beskriver hur lagar och etiska överväganden ingår i nivån.
 
 ### Externa resurser
 

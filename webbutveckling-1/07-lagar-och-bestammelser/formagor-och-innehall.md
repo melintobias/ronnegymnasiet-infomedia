@@ -23,7 +23,7 @@ I momentet tränar du på att förklara och tillämpa regler för webbpublicerin
 
 ## Centralt innehåll
 
-- Regler för hantering och publicering av digital information, till exempel upphovsrätt, dataskydd och regler för elektronisk kommunikation.[^pul]
+- Regler för hantering av digital information, till exempel upphovsrätt och bestämmelser om personuppgifter.
 - Etiska överväganden, till exempel vilka uppgifter en webbplats behöver samla in och hur de bör hanteras.
 
 ## Läs mer
@@ -32,6 +32,4 @@ I momentet tränar du på att förklara och tillämpa regler för webbpublicerin
 
 - [Lagar, bestämmelser och etik](lagar-och-bestammelser.md) går igenom regler och begrepp för momentet.
 - [Uppgifter om lagar, bestämmelser och etik](uppgifter.md) låter dig tillämpa reglerna på konkreta situationer.
-- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) anger kursens syfte, centrala innehåll och betygskriterier.
-
-[^pul]: Ämnesplanen för kursen WEUWEB01 nämner personuppgiftslagen (PuL). Den [upphävdes den 25 maj 2018](https://data.riksdagen.se/dokument/sfs-1998-204.html), då EU:s dataskyddsförordning började tillämpas.
+- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.

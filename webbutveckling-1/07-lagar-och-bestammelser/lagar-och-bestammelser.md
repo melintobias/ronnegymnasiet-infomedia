@@ -38,7 +38,7 @@ Förkortningen **a11y** står för *accessibility*. Talet 11 motsvarar bokstäve
 
 ## Personuppgifter och integritet
 
-En personuppgift är information som direkt eller indirekt kan knytas till en levande person. Ett formulär kan samla in namn och e-postadresser. Även foton och logguppgifter kan vara personuppgifter om någon går att identifiera. EU:s dataskyddsförordning (GDPR) började tillämpas den 25 maj 2018.[^pul] Den gäller bland annat för behandling inom ramen för en verksamhet som är etablerad i EU. Den kan även gälla en verksamhet utanför EU som erbjuder varor eller tjänster till personer i EU eller övervakar deras beteende här. [GDPR, artiklarna 3 och 4](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
+En personuppgift är information som direkt eller indirekt kan knytas till en levande person. Ett formulär kan samla in namn och e-postadresser. Även foton och logguppgifter kan vara personuppgifter om någon går att identifiera. EU:s dataskyddsförordning (GDPR) började tillämpas den 25 maj 2018.[^pul] Den gäller bland annat för behandling inom ramen för en verksamhet som är etablerad i EU. Den kan även gälla en verksamhet utanför EU som erbjuder varor eller tjänster till personer i EU eller övervakar deras beteende här. [GDPR, artiklarna 3 och 4 samt skäl 27](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
 
 | Princip | Tillämpning på en webbplats |
 | --- | --- |
@@ -52,13 +52,13 @@ En personuppgift är information som direkt eller indirekt kan knytas till en le
 
 Registrerade kan bland annat ha rätt till tillgång, rättelse och radering. Personuppgiftsincidenter ska som huvudregel anmälas till tillsynsmyndigheten inom 72 timmar efter att den ansvarige fått vetskap om dem, om incidenten kan medföra risk för personers rättigheter och friheter. Krav på dataskyddsombud gäller i vissa fall, exempelvis för myndigheter och vid vissa typer av storskalig behandling. [GDPR, artiklarna 5–6, 15–17, 33 och 37](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
 
-EU:s regler om integritet i elektronisk kommunikation finns bland annat i ePrivacy-direktivet. I Sverige måste en webbplats enligt lagen om elektronisk kommunikation normalt informera besökaren och få samtycke innan den lagrar eller hämtar uppgifter på besökarens enhet. Undantag gäller bland annat för kakor som behövs för en tjänst besökaren har begärt, exempelvis en fungerande varukorg. Om uppgifterna är personuppgifter behöver behandlingen också följa GDPR. Separata EU-regler gäller för [brottsbekämpande myndigheter](https://eur-lex.europa.eu/eli/dir/2016/680/oj?locale=sv) och [EU:s institutioner och organ](https://eur-lex.europa.eu/eli/reg/2018/1725/oj?locale=sv). [PTS om kakor](https://pts.se/internet-och-telefoni/kakor-cookies).
+EU:s regler om integritet i elektronisk kommunikation finns bland annat i ePrivacy-direktivet. I Sverige måste en webbplats enligt lagen om elektronisk kommunikation normalt informera besökaren om ändamålet och få samtycke innan den lagrar eller hämtar uppgifter på besökarens enhet. Undantag gäller bland annat för kakor som behövs för en tjänst besökaren har begärt, exempelvis en fungerande varukorg. Om uppgifterna är personuppgifter behöver behandlingen också följa GDPR. Separata EU-regler gäller för [brottsbekämpande myndigheter](https://eur-lex.europa.eu/eli/dir/2016/680/oj?locale=sv) och [EU:s institutioner och organ](https://eur-lex.europa.eu/eli/reg/2018/1725/oj?locale=sv). [Lag (2022:482) om elektronisk kommunikation, 9 kap. 28 §](https://data.riksdagen.se/dokument/sfs-2022-482.html) och [PTS om kakor](https://pts.se/internet-och-telefoni/kakor-cookies).
 
 ## Upphovsrätt
 
 Upphovsrätt uppstår automatiskt för ett tillräckligt originellt verk. Ekonomiska rättigheter gör att rättighetshavaren som huvudregel bestämmer över kopiering och publicering. Ideella rättigheter omfattar bland annat rätten att bli namngiven enligt god sed. Skyddstiden för verk är som huvudregel upphovspersonens livstid plus 70 år, räknat från utgången av dödsåret. En fotografisk bild kan ha skydd även om den saknar den originalitet som krävs för ett fotografiskt verk. [Upphovsrättslagen, 1–3, 43 och 49 a §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
-När du publicerar material som någon annan har skapat behöver du stöd i en licens, ett tillstånd eller ett undantag i lagen. En uppgift om upphovspersonen ersätter i sig inget tillstånd. Organisationer som Stim och Sami kan förvalta rättigheter kollektivt. [Upphovsrättslagen](https://data.riksdagen.se/dokument/sfs-1960-729.html) och [lagen om kollektiv förvaltning av upphovsrätt](https://data.riksdagen.se/dokument/sfs-2016-977.html).
+När du publicerar material som någon annan har skapat behöver du stöd i en licens, ett tillstånd eller ett undantag i lagen. En uppgift om upphovspersonen ersätter i sig inget tillstånd. Organisationer som Stim och SAMI kan förvalta rättigheter kollektivt. [Upphovsrättslagen](https://data.riksdagen.se/dokument/sfs-1960-729.html) och [lagen om kollektiv förvaltning av upphovsrätt](https://data.riksdagen.se/dokument/sfs-2016-977.html).
 
 EU:s [upphovsrättsdirektiv från 2001](https://eur-lex.europa.eu/eli/dir/2001/29/oj?locale=sv) behandlar bland annat kopiering och tillgängliggörande. [DSM-direktivet](https://eur-lex.europa.eu/eli/dir/2019/790/oj?locale=sv) innehåller regler för vissa plattformar där användare delar innehåll. [Databasdirektivet](https://eur-lex.europa.eu/eli/dir/1996/9/oj?locale=sv) innehåller både regler om upphovsrätt för originella databaser och ett särskilt skydd som kan gälla vid en väsentlig investering. På internationell nivå finns bland annat [WIPO:s upphovsrättsfördrag](https://www.wipo.int/treaties/en/ip/wct/) och [WIPO:s fördrag om framföranden och fonogram](https://www.wipo.int/treaties/en/ip/wppt/).
 
@@ -76,9 +76,9 @@ Tredjepartskod är kod från andra utvecklare, till exempel ett bibliotek som in
 
 För bilder och video används ofta Creative Commons-licenser. **CC BY** tillåter bland annat kommersiell användning och bearbetning med krav på erkännande. **CC BY-NC** begränsar användningen till icke-kommersiella ändamål. **CC BY-SA** kräver att delade bearbetningar har samma eller en kompatibel licens. Kontrollera villkoren vid originalkällan och ange upphovsperson, licens och eventuella ändringar. [Creative Commons licensöversikt](https://creativecommons.org/share-your-work/cclicenses/).
 
-## Koppling till kursen
+## Koppling till ämnesplanen
 
-I Webbutveckling 1 ingår att förklara regler för publicering och att tillämpa dem i det egna arbetet. Momentet tar också upp etiska avvägningar kring integritet, hantering av känsliga uppgifter, säkerhetsrisker med tredjepartskod och kriterier vid val av webbhotell. [Skolverkets ämnesplan för kursen WEUWEB01](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf).
+På nivå 1 ingår regler för hantering av digital information, däribland upphovsrätt och bestämmelser om personuppgifter, samt etiska överväganden i webbutveckling. I momentet tillämpar du reglerna på webbpublicering och resonerar om integritet. Kakor och risker med tredjepartskod ingår som fördjupning. [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
 
 Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
