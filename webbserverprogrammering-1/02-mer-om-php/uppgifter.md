@@ -1,136 +1,123 @@
-##  Teoriuppgifter
+---
+titel: Uppgifter i Mer om PHP
+kurs: webbserverprogrammering-1
+moment: 02-mer-om-php
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, utf-8, arrayer, funktioner, formulär, klasser, inloggning]
+---
 
-*Lämnas in dessa uppgifter i Fronter.*
+# Uppgifter i Mer om PHP
 
-1.  Beskriv likheter och skillnader mellan UTF-8 och ASCII.
+_Webbserverprogrammering 1 · Moment 2 · Mer om PHP · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Vad är mb\_-funktioner i PHP?
+Läs [Mer om PHP](mer-om-php.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
 
-3.  Visa med exempel hur du
+## Teoriuppgifter
 
-    1.  skapar och lägger till värden i en associativ-array
-
-    2.  skriver ut alla värden och nycklar i en associativ-array
-
-4.  Vad gör funktionen ***htmlspecialchars***?
-
-5.  Om jag endast skall skriva ut siffror, behöver jag då ange vilken teckenkodning som används? Motivera! Här får du undersöka och tänka, alternativt använda google.
+1. Beskriv likheter och skillnader mellan UTF-8 och ASCII.
+2. Vad är `mb_`-funktionerna i PHP, och när behöver du dem?
+3. Visa med exempel hur du
+   1. skapar en associativ array och lägger till värden i den
+   2. skriver ut alla nycklar och värden i en associativ array.
+4. Vad gör funktionen `htmlspecialchars()`, och när ska du använda den?
+5. Om du bara skriver ut siffror, behöver du då ange vilken teckenkodning sidan använder? Motivera ditt svar. Undersök gärna på egen hand.
 
 ## Praktiska uppgifter
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
-
 ### Uppgift 1
 
-Visa hur funktionen strip_tags fungerar om du vill tillåta vissa taggar. Vilken nackdel finns det med att tillåta vissa taggar? [<u>Exempel</u>](https://www.w3schools.com/php/func_string_strip_tags.asp)
+Visa hur funktionen [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) fungerar när du tillåter vissa taggar. Vilka nackdelar finns det med att tillåta vissa taggar?[^strip-tags]
 
 ### Uppgift 2
 
-Gör ett program i PHP som skriver ut talen 1.0 till 5.0 i steg om 0.1. D v s 1.0, 1.1, 1.2, …, 5.0.\
-Använd **for** och **while** loopen. D.v.s. samma sak två gånger!
+Skriv ett PHP-program som skriver ut talen 1.0 till 5.0 i steg om 0.1, alltså 1.0, 1.1, 1.2 … 5.0. Gör det två gånger: en gång med `for` och en gång med `while`.[^flyttal]
 
 ### Uppgift 3
 
-<table>
-<tbody>
-<tr>
-<td><blockquote>
-<p>$page["head"] = "&lt;h1&gt;Välkommen&lt;/h1&gt;";<br />
-$page["main"] = "&lt;p&gt;Detta är innehållet på min sida&lt;/p&gt;";<br />
-$page["footer"] = "&lt;hr&gt;&lt;p&gt;Min sidfoot&lt;/p&gt;";</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Skapa en PHP-sida som skriver ut allt innehåll i den associativa arrayen nedan med en `foreach`-loop.
 
-Ta koden ovan och skapa en PHP-sida som skriver ut allt innehåll i den associativa arrayen med en foreach-loop.
+```php
+<?php
+$sida["head"] = "<h1>Välkommen</h1>";
+$sida["main"] = "<p>Detta är innehållet på min sida</p>";
+$sida["footer"] = "<hr><p>Min sidfot</p>";
+```
 
 ### Uppgift 4
 
-Fortsätt på teorins matematikfunktioner. Lägg till funktioner för division och subtraktion. Alla matematikfunktioner skall ligga i en och samma separata fil. Skapa sedan en php-fil som inkluderar och använder funktionerna.
+Utgå från funktionen `raknaOmTillKronor()` i [genomgången](mer-om-php.md#funktioner). Skriv funktioner för addition, subtraktion, multiplikation och division. Lägg alla funktioner i en egen fil. Skapa sedan en PHP-sida som läser in filen med `require_once` och använder funktionerna.
 
 ### Uppgift 5
 
-Skapa ett formulär som läser in användardata om en person som skall ha ett tänkt konto på er webbplats.
+Skapa ett formulär där en person registrerar ett tänkt konto på din webbplats med:
 
-Följande data är lämplig
+- förnamn
+- efternamn
+- användarnamn
+- lösenord.
 
-- Förnamn
+Formuläret skickar uppgifterna med POST till en PHP-sida som
 
-- Efternamn
+- kontrollerar att sidan anropades med POST och att alla fält finns, till exempel med `$_SERVER["REQUEST_METHOD"]` och `isset()`
+- tar bort mellanslag i början och slutet med `trim()`
+- skickar tillbaka användaren till formuläret med `header("Location: formular.html")` och `exit` om något saknas
+- skriver ut förnamn, efternamn och användarnamn med `htmlspecialchars()`.
 
-- Användarnamn
-
-- Lösenord
-
-När man klickar på skicka knappen skall all information skickas till en PHP-sida som.
-
-- Säkrar att anropet av PHP-sidan anropas från rätt sida (sidan med formuläret). Använd ***isset()***.
-
-- Skyddar mot skadlig kod (strip_tags eller htmlspecialchars) och filtrerar bort mellanslag och backslash-tecken.
-
-- Omdirigeras tillbaka till sidan med formuläret om något går fel. header("location: ...");
-
-- Skriver ut förnamn, efternamn, användarnamn och lösenord
+Skriv inte ut lösenordet.[^losenord]
 
 ### Uppgift 6
 
-Skapa i en separat fil en funktion med namnet ***cleanData(\$data)*** som tar emot parametern ***\$data***. Funktionen skall rensa ***\$data*** från skadlig kod och ta bort eventuella mellanslag och backslash-tecken. Därefter returneras den filtrerade datan.
-
-Du skall nu använda funktionen i **uppgift 5** istället för att rensa den skadlig kod direkt i koden.
+Skriv funktionen `cleanData($data)` i en egen fil. Funktionen tar bort mellanslag i början och slutet av `$data` och returnerar resultatet. Använd funktionen i uppgift 5 i stället för att rensa värdena direkt i koden.[^cleandata]
 
 ### Uppgift 7
 
-Gör samma sida som i **uppgift 5/6**, men nu skall php-koden ligga på samma sida som formuläret. När man klickar på skicka-knappen skall sidan anropa sig själv.
+Gör samma sida som i uppgift 5 och 6, men lägg PHP-koden på samma sida som formuläret. När användaren klickar på skicka-knappen anropar sidan sig själv. Läs fortfarande in `cleanData()` från den separata filen.
 
-Självklart skall du fortfarande includera funktionen ***cleanData***.
-
-Tips!
-
-Om man i form taggen inte anger action, så anropar sidan sig självt.
+Tips: Utelämnar du `action` i `form`-taggen skickas formuläret till samma sida.
 
 ### Uppgift 8
 
-***Gör endast denna uppgift om du inte vill göra uppgifterna nedan av svårare karaktär.***
+_Gör den här uppgiften om du inte vill göra de svårare uppgifterna 9 och 10._
 
-Implementera exemplet i filmen [<u>Login med PHP</u>](https://youtu.be/w87N5kpxzvQ).
+Bygg exemplet i filmen [Login med PHP](https://youtu.be/w87N5kpxzvQ). Ta bort mellanslag i början och slutet av användarnamnet, och skriv ut det med `htmlspecialchars()`.
 
-Lägg till så att du filtrera bort mellanslag, backlslash-tecken och skadlig kod från användarnamnet.
+### Uppgift 9 (svårare)
 
-### ↗Uppgift 8
+Gör samma sida som i uppgift 8, men skapa en klass `User` som lagrar användarens uppgifter.
 
-Gör samma sida som i uppgiften ovan, men skapa en klass ***User*** som används till att lagra användardata.
+### Uppgift 10 (svårast)
 
-### ↑Uppgift 9
+Här väljer du själv hur du löser uppgiften.
 
-Här får du stor frihet i hur du löser uppgiften.
+- Använd klassen `Person` från genomgången eller en egen klass. Användarnamn och lösenord ska vara egenskaper.
+- Spara några användare i en JSON-fil, se [Spara och läsa objektens data](mer-om-php.md#spara-och-läsa-objektens-data). Blir det för svårt kan du i stället skapa användarna i en array direkt i PHP-koden, som i filmen [Login med PHP](https://youtu.be/w87N5kpxzvQ).
+- Skapa ett inloggningsformulär med användarnamn och lösenord.
+- Kontrollera uppgifterna mot användarna. Finns användaren och stämmer lösenordet skriver du ut användarens uppgifter, utom lösenordet. Annars skickas användaren tillbaka till formuläret.
+- Tänk på säkerheten.[^hash]
 
-- Använd klassen Person eller egen klass. Dock skall användarnamn och lösenord ingå som egenskaper
+#### Frivilligt för betygen C och A
 
-- Skapa en fil med ett antal användare, se exemplet i slutet av teorin.\
-  *Om detta blir för svårt kan du skapa en php-fil där ett antal instanser av klassen skapas i en array, se filmen [<u>Login med PHP</u>](https://youtu.be/w87N5kpxzvQ).*
+- Lägg filen med användare utanför webbroten, alltså i `www` men inte i `www/public`.
+- Lägg till ett formulär där nya användare kan registreras och sparas i filen:
+  1. Läs in uppgifterna från formuläret.
+  2. Läs in användarna från filen till en array.
+  3. Skapa ett nytt objekt av din klass.
+  4. Lägg till objektet i arrayen.
+  5. Spara arrayen i filen igen.
 
-- Skapa ett formulär som gör det möjligt att man kan logga in med användarnamn och lösen.
+[^strip-tags]: `strip_tags()` kontrollerar inte attributen i de taggar du tillåter, så till exempel `onclick` följer med. PHP:s dokumentation avråder därför från att använda funktionen som skydd mot XSS. Använd `htmlspecialchars()` när du skriver ut text.
 
-- Formulärets användarnamn och lösenord skall testas. Om användare med rätt lösenord finns i filen skall du skriva ut all information om den användaren. I annat fall skall man omdirigeras till formuläret.
+[^flyttal]: Decimaltal lagras inte exakt i datorn. Lägger du till 0.1 upprepade gånger kan värdet bli 4.999999… i stället för 5. Räkna därför med heltal (10 till 50) och dela med 10, eller formatera utskriften med `number_format()`. Se [Floating point numbers](https://www.php.net/manual/en/language.types.float.php).
 
-- Beakta olika säkerhetsaspekter.
+[^losenord]: Tidigare skulle även lösenordet skrivas ut. Ett lösenord ska aldrig visas eller sparas i klartext.
 
-#### Frivillig uppgift för bedömning enligt kunskapskraven C-A
+[^cleandata]: Tidigare tog funktionen även bort bakåtsnedstreck och HTML-taggar. Det förstör giltig text och skyddar inte på rätt ställe. Koda i stället texten med `htmlspecialchars()` när den skrivs ut.
 
-- Placera filen med användare utanför webbroten (public) men innanför www-katalogen..
-
-- Vidareutveckla så att ny användare kan läggas till i filen.\
-  Detta sker med ett formulär där nya användare kan skrivas in. PHP-koden skall därefter ta information från formuläret och lägga till användaren i filen.
-
-***För att lägga in nya användare i filen. Kort pseudokod***
-
-- Läs in namn, användarnamn och lösenord från formuläret i nya variabler.
-
-- Läs in filen (med användare) i en array (personArray).
-
-- Skapa en ny instans av klassen Person (eller vad du döpt din klass till).
-
-- Lägg till den nya instansen till arrayen (personArray)
-
-- Spara arrayen (personArray) till fil (med samma namn som tidigare)
+[^hash]: Spara lösenord med [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) och kontrollera dem med [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php), aldrig i klartext. Se [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
