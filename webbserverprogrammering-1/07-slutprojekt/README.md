@@ -1,0 +1,17 @@
+# Slutprojekt
+
+_Webbserverprogrammering 1 · Moment 7 · Slutprojekt_
+
+## Innehåll
+
+- [Slutprojekt](slutprojekt.md) (uppgift)
+
+## Läs mer
+
+### Filmer
+
+- [Genomgång av EgyTalk-projektet](https://youtu.be/3r5v6fdEQ7w) går igenom startmallen till EGY Talk.
+
+### Kod och filer
+
+- [egytalk-template](kod/egytalk-template/README.md) är startmallen till EGY Talk.

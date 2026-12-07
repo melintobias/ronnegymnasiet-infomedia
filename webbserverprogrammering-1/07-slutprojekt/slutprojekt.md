@@ -1,39 +1,59 @@
-# **M7 Slutprojekt**
+---
+titel: Slutprojekt
+kurs: webbserverprogrammering-1
+moment: 07-slutprojekt
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, mariadb, sessioner, säkerhet, projekt, redovisning]
+---
 
-**Betyg E - D**
+# Slutprojekt
 
-För er som har mål att klara kursen på nivå E - D i betyg räcker det att redovisa moment 3, 5 och 6 muntligt. Övriga moment skall också vara klara samt prov på SQL med godkänt resultat.
+_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## **Projektet**
+## Betyg E–D
 
-Slutför projektet med egytalk, en mall finns tillgänglig i planeringen eller gör en enskilt helt egen webblösning, exempelvis ditt gymnasiearbete om du jobbat med detta ditt gymnasiearbete. Din webblösning kommer ligga som grund för ditt slutbetyg på kursens praktiska delar.
+Om du siktar på betyget E eller D räcker det att redovisa uppgifterna i moment 3, 5 och 6 muntligt:
 
-Följande skall ingå i din webbplats
+- [Moment 3: Mallar, sessioner och filhantering](../03-mallar-och-sessioner/README.md)
+- [Moment 5: Databashantering](../05-databashantering/README.md)
+- [Moment 6: PHP och MySQL](../06-php-och-mysql/README.md)
 
-- Koden skall vara väl dokumenterad och följa kodstandarder.
+De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
 
-- Några enkla välskrivna webbsidor med html, css, och php.
+## Projektet
 
-- Databas med minst två tabeller, helst inte för många.
+Gör klart EGY Talk med [startmallen egytalk-template](kod/egytalk-template/README.md). Du kan också göra en helt egen webblösning, till exempel ditt gymnasiearbete om det handlar om en webbplats. Webblösningen ligger till grund för ditt betyg på kursens praktiska delar.
 
-- Sessioner skall användas på något sätt.
+Webbplatsen ska ha:
 
-- Koden SKALL vara välskriven, hellre välskriven kod än mycket kod.
+- några enkla, välskrivna webbsidor med HTML, CSS och PHP
+- en databas med minst två tabeller, men helst inte för många
+- sessioner för något ändamål
+- rätt hantering av teckenkodning
+- väldokumenterad kod som följer en kodstandard[^kodstandard]
 
-- Hänsyn skall tas till problem med teckenkodning
+Skriv hellre lite välskriven kod än mycket kod. Ge variabler tydliga namn, använd konsekventa indrag och lagom med tomrum, kommentera koden och dela upp långa kodavsnitt i mindre, logiska delar.
 
-Följande bör även ingå
+Webbplatsen bör även:
 
-- Säkerhet skall beaktas
+- ta hänsyn till säkerheten
+- hantera användare
+- låta användarna påverka innehållet
+- separera logiken från användargränssnittet, som `dbFunctions.php` och `DbEgyTalk.php` i mallen
 
-- Systemet skall hantera användare
+## Redovisning
 
-- Användare skall kunna påverka innehållet
+Du redovisar projektet muntligt.
 
-- Logiken är separerad från användargränssnittet (dbFunctions.php/DbEgyTalk.php)
+## Läs mer
 
-Tänk på namngivning av variabler, indrag, lagom med luft, kommentarer, dela upp mycket kod i mindre logiska bitar mm.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-Redovisning sker muntligt.
-
-.
+[^kodstandard]: PHP-FIG:s [PER Coding Style](https://www.php-fig.org/per/coding-style/) är en vanlig kodstandard för PHP. Den ersätter PSR-12.

@@ -1,6 +1,6 @@
 # egytalk-template – startmall
 
-Startmall till slutprojektet i moment 7. Mallen bygger på [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
+Startmall till [Slutprojekt](../../slutprojekt.md) i moment 7. Mallen bygger på [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
 
 EGY Talk är ett litet socialt nätverk. Mallen har layout, inloggningsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
 
