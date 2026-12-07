@@ -12,15 +12,12 @@ författare:
     roll: revision
 taggar: [vpn, openvpn, nätverk, te3inf]
 ---
-
 # VPN-åtkomst till EDT-nätet
-
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+*Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)*
 
 För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inloggningsuppgifter och en OpenVPN-profil som slutar på `.ovpn`. Certifikat och nycklar kan ligga i filen eller i separata filer som profilen hänvisar till.[^ovpn]
 
 ## Inloggningsuppgifter
-
 - **Användarnamn:** `08XXXX`
 - **Lösenord:** skickas av läraren
 - **Din server:** `172.17.50.1xx`
@@ -47,7 +44,6 @@ Stegen följer skrivbordsmiljön i skärmbilden. Andra skrivbordsmiljöer kan ha
 5. Aktivera VPN-anslutningen i nätverksmenyn i aktivitetsfältet.
 
 ## Windows
-
 1. Installera [OpenVPN Connect](https://openvpn.net/client/).
 2. Starta OpenVPN Connect från Start-menyn. Stäng introduktionen om den visas.
 3. Välj **Upload File** under **Import Profile** och välj din `.ovpn`-fil.[^macos]
@@ -55,7 +51,6 @@ Stegen följer skrivbordsmiljön i skärmbilden. Andra skrivbordsmiljöer kan ha
 5. Skriv in användarnamn och lösenord och klicka på **Connect**. På din egen dator kan du välja **Save password** om du vill spara lösenordet.
 
 ## Testa anslutningen
-
 Anslut till din server med ssh, se [Anslut till webbservern med ssh](webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).[^fjarrskrivbord]
 
 För att testa hemifrån-anslutningen i skolan måste du vara uppkopplad mot ett annat nät än EDT, till exempel genom att dela internet från mobilen. Tänk på att det drar mobildata.
