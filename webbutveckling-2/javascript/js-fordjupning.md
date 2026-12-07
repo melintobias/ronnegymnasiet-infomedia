@@ -1,910 +1,770 @@
-### Detta ska vi behärska utöver det vi lärt oss i webbutveckling 1
+---
+titel: Fördjupning i JavaScript
+kurs: webbutveckling-2
+moment: javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom, async, fetch, moduler]
+---
+
+# Fördjupning i JavaScript
+
+_Webbutveckling 2 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:
 
 - skapa dokumentobjekt med JavaScript
+- använda anonyma funktioner och arrow-funktioner
+- använda asynkrona funktioner (_promise_) med `async` och `await` för att hämta data med `fetch`
+- använda JSON
+- loopa med `for...of`, `forEach` och `map`
+- exportera och importera moduler.
 
-- anonyma funktioner
+Flera av avsnitten förklaras utförligare i [Grunder i JavaScript](js-grunder.md). Exempel som du bör testa själv är markerade med 🛠️.
 
-- arrow-funktioner
+## Deklarera variabler
 
-- asynkrona funktioner (promise) med **await** och **async** för att hantera fetch-request
+Regel: Använd `const` i första hand, `let` i andra hand och aldrig `var`.
 
-- JSON
+**const** deklarerar en variabel som inte kan tilldelas ett nytt värde efter den första tilldelningen. Värdet som variabeln pekar på kan ändå ändras. Innehållet i ett objekt eller en array som deklarerats med `const` kan till exempel ändras, men variabeln kan inte peka på ett nytt objekt eller en ny array.
 
-- loopar med for-of forEach och map
+**let** tillåter att variabeln tilldelas nya värden efter deklarationen. Använd bara `let` när variabeln ska kunna få ett nytt värde eller peka på ett nytt objekt eller en ny array.
 
-- exportera och importera moduler
+```js
+const parent = document.querySelector("ol"); // Bäst, om parent inte ska ändras
+let list = document.querySelector("ol"); // Om list ska kunna tilldelas igen
+var old = document.querySelector("ol"); // Undvik
+```
 
-# Deklarera variabler
+Variabeln med `var` gäller i hela funktionen och inte bara i blocket där den deklareras, vilket lätt orsakar fel.[^var]
 
-Regel: Använd **const** före **let** och undvik helt **var**.
+## Skapa dokumentobjekt med JavaScript
 
-**const:** Deklarerar en variabel som inte kan omtilldelas efter sin initiala tilldelning. Värdet som
+### Läsa in dokumentobjekt
 
-**const** pekar på är inte nödvändigtvis oföränderligt (t.ex. kan objekt och arrayer som
+Ett nytt dokumentobjekt måste placeras inuti ett annat dokumentobjekt, föräldern (_parent_). Det nya objektet kallas då barn (_child_) till det objekt det placeras i.
 
-deklarerats med **const** fortfarande ändras internt, men referensen kan inte ändras).
+Det här är metoder för att läsa in dokumentobjekt från en webbsida. Nästan alltid läser man in ett enskilt objekt, med någon av de två första.
 
-**let:** Tillåter omtilldelning av variabeln efter deklarationen. Använd **let** endast let då
+| Metod                                  | Returnerar                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `document.getElementById("x")`         | Elementet med `id="x"`.                                                                                       |
+| `document.querySelector("x")`          | Det första elementet som matchar CSS-selektorn `x`, till exempel `"p"`, `".klass"`, `"#id"` eller `"main p"`. |
+| `document.getElementsByClassName("x")` | En samling med alla element som har klassen `x`.[^samling]                                                    |
+| `document.getElementsByTagName("x")`   | En samling med alla element av typen `x`, till exempel `h1`, `p`, `section` eller `div`.                      |
 
-variabeln skall kunna tilldelas nya värden eller referera till nytt objekt/array.
+### Skapa ett nytt element
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>const parent = document.querySelector("ol");</p>
-<p><mark>let parent = document.querySelector("ol");</mark></p>
-<p>var parent = document.querySelector("ol");</p></td>
-</tr>
-</tbody>
-</table>
+Med JavaScript kan du skapa helt nya HTML-element. Här lägger vi till ett nytt barnelement i ett befintligt element.
 
-# Skapa dokumentobjekt i JavaScript
-
-## Läsa in dokumetobjekt
-
-När man skapar ett nytt dokumentobjekt så måste det placeras inuti ett annat dokumentobjekt (parent). Det nya dokumentobjektet kallas då "child" i förhållande till det dokumentobjekt det placeras i.
-
-Metoder att "läsa in" dokumentobjekt från en webbsida. Nästan uteslutande läser man in ett enskilt objekt (de gröna).
-
-|  |  |
-|----|:---|
-| **Metod** | **Funktion** |
-| document.getElementByID('x') | returnerar det objektet med **id="x"** |
-| document.querySelector('x') | returnerar det första objektet som matchar x. Där x kan vara ett taggnamn, klassnamn, id eller annat attribut. |
-| document.getElementsByClassName('x') | returnerar en ***array*** med alla element med klassnamnet x |
-| document.getElementsByTagName('x') | returnerar en ***array*** med alla element med av taggen x. Där x kan vara, h1,p, section, div mm. |
-
-## Skapa ett nytt element
-
-Det går att skapa helt nya html-element med JavaScript. Vi kommer titta på hur man lägger till ett nytt "barn-element" (child) till ett befintligt element (parent) i koden.
-
-Jag utgår från en numrerad lista, ***ol***, med ett antal list-element, ***li***. Tanken är att vi skall lägga till ett li-element sist i vår numrerad lista. JavaScript-koden ligger efter body i html-filen.
+Vi utgår från en numrerad lista, `ol`, med några listelement, `li`, och lägger till ett nytt `li` sist i listan. Skriptet ligger sist i `body`, så att listan är inläst när koden körs.
 
 #### Exempel 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;h2&gt;Lägg till element&lt;/h2&gt;</p>
-<p>&lt;ol id="letterList"&gt;</p>
-<p>&lt;li&gt;AAAA&lt;/li&gt;</p>
-<p>&lt;li&gt;BBBB&lt;/li&gt;</p>
-<p>&lt;li&gt;CCCC&lt;/li&gt;</p>
-<p>&lt;li&gt;DDDD&lt;/li&gt;</p>
-<p>&lt;li&gt;EEEE&lt;/li&gt;</p>
-<p>&lt;/ol&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const parent = document.querySelector("ol");</p>
-<p>const newChild = document.createElement("li");</p>
-<p>const content = document.createTextNode("FFFF Nytt!"); // Skapar text till LI</p>
-<p>newChild.appendChild(content); // Lägger till texten ovan.</p>
-<p>parent.appendChild(newChild);</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lägg till element</title>
+  </head>
+  <body>
+    <main>
+      <h2>Lägg till element</h2>
+      <ol id="letterList">
+        <li>AAAA</li>
+        <li>BBBB</li>
+        <li>CCCC</li>
+        <li>DDDD</li>
+        <li>EEEE</li>
+      </ol>
+    </main>
+    <script>
+      const parent = document.querySelector("ol");
+      const newChild = document.createElement("li");
+      const content = document.createTextNode("FFFF Nytt!"); // Texten till li
+      newChild.appendChild(content); // Lägger till texten i li
+      parent.appendChild(newChild); // Lägger till li sist i ol
+    </script>
+  </body>
+</html>
+```
 
-Här använder jag ***document***.querySelector(**"ol"**). Detta är en metod som hämtar första förekomsten av ett visst element. På så sätt slipper jag använda ett ID och ***document***.getElementById(**"letterList"**).
+`document.querySelector("ol")` hämtar den första förekomsten av elementet `ol`. Då slipper vi ge listan ett id och använda `document.getElementById("letterList")`.
 
-Här är "ol" ***parent*** till "li". Man säger att "li" är ***child*** till "ol". På samma sätt blir ***content*** ett child-element till "li".
+Här är `ol` förälder till `li`. Man säger att `li` är barn till `ol`. På samma sätt blir textnoden `content` ett barn till `li`.
 
-## Praktiska exempel med DOM och JavaScript
+### Praktiska exempel med DOM och JavaScript
 
-Vi lär oss detta genom att titta på några exempel
+I exemplen läses JavaScript-filen in i `head` med attributet `defer`. Då körs skriptet först när hela HTML-dokumentet är inläst.[^defer]
 
 #### Exempel 1 🛠️
 
-Vi ska skapa 3 nya p-element i main. Nedan visas sidan i en DOM-vy.
+Vi ska skapa tre nya `p`-element i `main`. Bilden visar sidans DOM-träd. De streckade `p`-elementen är de som ska skapas.
 
-![](../img/javascript/js-fordjupning-1.png)
+![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../img/javascript/js-grunder-dom-main.png)
 
-Här kommer **main** vara förälder (parent), till de 3 p-elementen som då blir deras barn (child). Vi kommer lägga 2 p-element i slutet av main och ett i början av main.
+`main` blir förälder till de tre `p`-elementen, som blir dess barn. Vi lägger två `p`-element sist i `main` och ett först.
 
-Nedan beskrivs det vi skall göra i pseudokod
+Så här gör vi, i pseudokod:
 
-1.  Läs in main-elementet i "parent"
+1. Läs in `main`-elementet i variabeln `parent`.
+2. Skapa tre `p`-element (`document.createElement`).
+3. Lägg till innehåll i `p`-elementen (`textContent`, `innerText` eller `createTextNode`).
+4. Lägg till `p`-elementen i `main` (`appendChild` och `prepend`).
 
-2.  Skapa 3 p-element (<span class="mark">*document*.createElement)</span>
+**HTML**
 
-3.  Skapa och lägga till innehåll i p-elementen (<span class="mark">innerText, textContent eller createTextNode</span>)
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM</title>
+    <script src="js/createDOM.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Dynamisk DOM med JavaScript</h1>
+    </header>
+    <main>
+      <h2>DOM med JavaScript</h2>
+    </main>
+    <footer></footer>
+  </body>
+</html>
+```
 
-4.  Lägg till p-elementen under main, parent (<span class="mark">appendChild, prepend)</span>
+**createDOM.js**
 
-**html 🛠️\**
-Det **gråa** markerar vad som skall läggas till och var.
+```js
+function createDOM() {
+  const parent = document.querySelector("main");
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;DOM&lt;/title&gt;</p>
-<p>&lt;script src="js/createDOM.js"&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;header&gt;</p>
-<p>&lt;h1&gt;Dynamisk DOM med JavaScript&lt;/h1&gt;</p>
-<p>&lt;/header&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;p&gt;Lisa&lt;/p&gt;</p>
-<p>&lt;h2&gt;DOM med JavaScript&lt;/h2&gt;</p>
-<p>&lt;p&gt;Henrik&lt;/p&gt;</p>
-<p>&lt;p&gt;Bygren&lt;/p&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;footer&gt;</p>
-<p>&lt;/footer&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+  // Skapar tre p-element
+  const p1 = document.createElement("p");
+  const p2 = document.createElement("p");
+  const p3 = document.createElement("p");
 
-**createDOM.js 🛠️\**
+  // Innehåll, version 1
+  p1.innerText = "Henrik med JS";
+  // Innehåll, version 2
+  p2.textContent = "Bygren med JS";
+  // Innehåll, version 3
+  const textNode = document.createTextNode("Lisa med JS");
+  p3.appendChild(textNode);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>function init(){</p>
-<p>createDOM();</p>
-<p>}</p>
-<p>function createDOM(){</p>
-<p>const parent = document.querySelector('main');</p>
-<p>// Skapar dynamiskt 3 p-element</p>
-<p>const p1 = document.createElement("p");</p>
-<p>const p2 = document.createElement("p");</p>
-<p>const p3 = document.createElement("p");</p>
-<p>// v1 innehåll</p>
-<p>p1.innerText = 'Henrik med JS';</p>
-<p>//v2 innehåll</p>
-<p>p2.textContent = 'Bygren med JS';</p>
-<p>//v3 innehåll</p>
-<p>const txtNode = document.createTextNode('Lisa med JS');</p>
-<p>p3.appendChild(txtNode);</p>
-<p>// Lägger till p-elementen i main</p>
-<p>parent.appendChild(p1); // sist</p>
-<p>parent.appendChild(p2); // sist</p>
-<p>parent.prepend(p3); // först</p>
-<p>}</p>
-<p>window.addEventListener('load', init);</p></td>
-</tr>
-</tbody>
-</table>
+  // Lägger till p-elementen i main
+  parent.appendChild(p1); // sist
+  parent.appendChild(p2); // sist
+  parent.prepend(p3); // först
+}
+
+createDOM();
+```
+
+När skriptet har körts innehåller `main`:
+
+```html
+<main>
+  <p>Lisa med JS</p>
+  <h2>DOM med JavaScript</h2>
+  <p>Henrik med JS</p>
+  <p>Bygren med JS</p>
+</main>
+```
 
 #### Exempel 2 🛠️
 
-Här skall vi skapa en tabell i main med 2 rader och 3 kolumner. Tabellen skall se ut som nedan.
+Nu skapar vi en tabell med två rader och tre kolumner i `main`. Tabellen ska se ut så här:
 
-![](../img/javascript/js-fordjupning-2.png)
+![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../img/javascript/js-grunder-tabell.png)
 
-Om vi enbart tittar på DOM från ***main***.
+Så här ser DOM-trädet ut från `main`. De streckade elementen ska skapas:
 
-![](../img/javascript/js-fordjupning-1.png)
+![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../img/javascript/js-grunder-dom-tabell.png)
 
-Här får vi först skapa en ***table*** som ett barn till ***main***. ***table*** kommer vara förälder till två barn, ***tr***. ***tr*** i sin tur kommer ha 3 barn vardera, ***td***.
+Först skapar vi en `table` som barn till `main`. `table` blir förälder till två barn, `tr`, som i sin tur får tre barn vardera, `td`.
 
-Kortfattat kommer vi göra följande
+Kortfattat gör vi så här:
 
-1.  Skapa ett nytt element **table**.
+1. Skapa ett nytt element, `table`.
+2. Skapa ett nytt element, `tr`.
+3. Skapa tre nya element, `td`.
+4. Lägg till de tre `td` i `tr`.
+5. Lägg till `tr` i `table`.
+6. Upprepa steg 2–5 en gång till.
+7. Lägg till `table` i `main`.
 
-2.  Skapa ett nytt element **tr**
+**HTML**
 
-3.  skapa 3 nya element **td**.
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tabell med JS</title>
+    <!-- Testa även med createTable2.js -->
+    <script src="js/createTable.js" defer></script>
+    <style>
+      table {
+        border-collapse: collapse;
+      }
 
-4.  lägg till de 3 **td** till **tr**.
+      td {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tabell med JavaScript</h1>
+    </main>
+  </body>
+</html>
+```
 
-5.  lägg till **tr** till **table**
+**createTable.js, version 1**
 
-6.  gör pkt 2-5 en gång till
+En bättre version följer nedan.
 
-7.  lägg till **table** till **main**.
+```js
+function createTable() {
+  const main = document.querySelector("main");
+  const table = document.createElement("table");
 
-**html**
+  // Rad 1
+  let tr = document.createElement("tr"); // let eftersom tr tilldelas igen nedan
+  let td1 = document.createElement("td");
+  td1.textContent = "A";
+  let td2 = document.createElement("td");
+  td2.textContent = "B";
+  let td3 = document.createElement("td");
+  td3.textContent = "C";
+  tr.appendChild(td1);
+  tr.appendChild(td2);
+  tr.appendChild(td3);
+  table.appendChild(tr);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;Tabell med JS&lt;/title&gt;</p>
-<p>&lt;!-- Testa även med createTabel_2.js--&gt;</p>
-<p>&lt;script src="js/createTable.js"&gt;&lt;/script&gt;</p>
-<p>&lt;style&gt;</p>
-<p>table{</p>
-<p>border-collapse: collapse;</p>
-<p>}</p>
-<p>td{</p>
-<p>border:1px solid black;</p>
-<p>}</p>
-<p>&lt;/style&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;h1&gt;Tabell med JavaScript&lt;/h1&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+  // Rad 2
+  tr = document.createElement("tr");
+  td1 = document.createElement("td");
+  td1.textContent = "D";
+  td2 = document.createElement("td");
+  td2.textContent = "E";
+  td3 = document.createElement("td");
+  td3.textContent = "F";
+  tr.appendChild(td1);
+  tr.appendChild(td2);
+  tr.appendChild(td3);
+  table.appendChild(tr);
 
-**createTable.js version 1\**
-Bättre version följer...
+  // table till main
+  main.appendChild(table);
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>function init() {</p>
-<p>createTbl();</p>
-<p>}</p>
-<p>function createTbl() {</p>
-<p>const main = document.querySelector('main');</p>
-<p>const table = document.createElement('table');</p>
-<p>// Rad 1</p>
-<p>let tr = document.createElement('tr'); // <strong>let</strong> då <strong>tr</strong> omtilldelas längre ner</p>
-<p>let td1 = document.createElement('td');</p>
-<p>td1.textContent = 'A';</p>
-<p>let td2 = document.createElement('td');</p>
-<p>td2.textContent = 'B';</p>
-<p>let td3 = document.createElement('td');</p>
-<p>td3.textContent = 'C';</p>
-<p>tr.appendChild(td1);</p>
-<p>tr.appendChild(td2);</p>
-<p>tr.appendChild(td3);</p>
-<p>table.appendChild(tr);</p>
-<p>// Rad 2</p>
-<p>tr = document.createElement('tr');</p>
-<p>td1 = document.createElement('td');</p>
-<p>td1.textContent = 'D';</p>
-<p>td2 = document.createElement('td');</p>
-<p>td2.textContent = 'E';</p>
-<p>td3 = document.createElement('td');</p>
-<p>td3.textContent = 'F';</p>
-<p>tr.appendChild(td1);</p>
-<p>tr.appendChild(td2);</p>
-<p>tr.appendChild(td3);</p>
-<p>table.appendChild(tr);</p>
-<p>// table till main</p>
-<p>main.appendChild(table);</p>
-<p>}</p>
-<p>window.addEventListener('load', init);</p></td>
-</tr>
-</tbody>
-</table>
+createTable();
+```
 
-**createTable.js version 2\**
-Bättre version!!!
+**createTable2.js, version 2**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>function init() {</p>
-<p>createTbl();</p>
-<p>}</p>
-<p>function createTbl() {</p>
-<p>const main = document.querySelector('main');</p>
-<p>const table = document.createElement('table');</p>
-<p>const content = ['A', 'B', 'C', 'D', 'E', 'F'];</p>
-<p>let i = 0;</p>
-<p>for (let row = 0; row &lt; 2; row++) {</p>
-<p>let tr = document.createElement('tr');</p>
-<p>for (let cell = 0; cell &lt; 3; cell++) {</p>
-<p>const td = document.createElement('td');</p>
-<p>td.innerText = content[i];</p>
-<p>tr.appendChild(td);</p>
-<p>i++;</p>
-<p>}</p>
-<p>table.appendChild(tr);</p>
-<p>}</p>
-<p>main.appendChild(table);</p>
-<p>}</p>
-<p>window.addEventListener('load', init);</p></td>
-</tr>
-</tbody>
-</table>
+En bättre version med loopar:
 
-\
-=
+```js
+function createTable() {
+  const main = document.querySelector("main");
+  const table = document.createElement("table");
+  const content = ["A", "B", "C", "D", "E", "F"];
+  let i = 0;
 
-# Funktioner
+  for (let row = 0; row < 2; row++) {
+    const tr = document.createElement("tr");
+    for (let cell = 0; cell < 3; cell++) {
+      const td = document.createElement("td");
+      td.textContent = content[i];
+      tr.appendChild(td);
+      i++;
+    }
+    table.appendChild(tr);
+  }
 
-Funktioner kan skapas på flera olika sätt i JavaScript. Nedan visas några exempel på funktioner som är identiska men kodade på olika sätt. Resultaten skrivs ut i konsolen och här av underordnad betydelse.
+  main.appendChild(table);
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>// Traditionell funktion</mark></p>
-<p><mark>function <em>add_1</em>(t1, t2){</mark></p>
-<p><mark>sum = t1 + t2;</mark></p>
-<p><mark>return sum;</mark></p>
-<p><mark>}</mark></p>
-<p><mark>// Referens till anonym funktion</mark></p>
-<p>const <mark><em>add_2</em> = function(t1, t2){</mark></p>
-<p><mark>sum = t1 + t2;</mark></p>
-<p><mark>return sum;</mark></p>
-<p><mark>}</mark></p>
-<p><mark>// Referens till arrow-funktion</mark></p>
-<p>const <mark><em>add_3</em> = (t1, t2) =&gt; {</mark></p>
-<p><mark>sum = t1 + t2;</mark></p>
-<p><mark>return sum;</mark></p>
-<p><mark>}</mark></p>
-<p><mark>// Komprimerad variant om vi endast har en rad. Slipper {} och return.</mark></p>
-<p>const <mark><em>add_4</em> = (t1, t2) =&gt; t1 + t2;</mark></p>
-<p>const <mark>summa_1 = <em>add_1</em>(3, 4);</mark></p>
-<p>const <mark>summa_2 = <em>add_2</em>(2, 3);</mark></p>
-<p>const <mark>summa_3 = <em>add_3</em>(1, 1);</mark></p>
-<p>const <mark>summa_4 = <em>add_4</em>(4, 5);</mark></p>
-<p><mark>console.log(summa_1 + ", " + summa_2 + ", " + summa_3 + ", " + summa_4);</mark></p></td>
-</tr>
-</tbody>
-</table>
+createTable();
+```
 
-En och samma funktion kan skrivas på följande sätt som ett praktiskt exempel.
+## Funktioner
+
+Funktioner kan skapas på flera sätt i JavaScript. Här är fyra funktioner som gör samma sak men är skrivna på olika sätt. Resultatet skrivs ut i konsolen.
+
+```js
+// Traditionell funktion
+function add1(t1, t2) {
+  const sum = t1 + t2;
+  return sum;
+}
+
+// Variabel som refererar till en anonym funktion
+const add2 = function (t1, t2) {
+  const sum = t1 + t2;
+  return sum;
+};
+
+// Variabel som refererar till en arrow-funktion
+const add3 = (t1, t2) => {
+  const sum = t1 + t2;
+  return sum;
+};
+
+// Kortare variant när funktionen bara returnerar ett uttryck.
+// Då behövs varken {} eller return.
+const add4 = (t1, t2) => t1 + t2;
+
+const sum1 = add1(3, 4);
+const sum2 = add2(2, 3);
+const sum3 = add3(1, 1);
+const sum4 = add4(4, 5);
+console.log(sum1 + ", " + sum2 + ", " + sum3 + ", " + sum4); // 7, 5, 2, 9
+```
+
+En funktion som är kopplad till en händelse kan skrivas på samma sätt. Här är ett praktiskt exempel.
 
 **script.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>function init(){</p>
-<p>document.getElementById("p1").addEventListener("click", clickP1);</p>
-<p>document.getElementById("p2").addEventListener("click", clickP2);</p>
-<p>document.getElementById("p3").addEventListener("click", clickP3);</p>
-<p><em>/** NY! Vanligast bland JS-programmerare. Här skapas en "anonym"</em></p>
-<p><em>funktion */</em></p>
-<p>document.getElementById("p4").addEventListener("click", function(e){</p>
-<p>e.currentTarget.innerText = "Test 4";</p>
-<p>});</p>
-<p><em>/** NY! Vanligast bland JS-programmerare. Här skapas en "anonym" s.k</em></p>
-<p><em>arrow-funktion */</em></p>
-<p>document.getElementById("p5").addEventListener("click", (e) =&gt; {</p>
-<p>e.currentTarget.innerText = "Test 5";</p>
-<p>});</p>
-<p>}</p>
-<p><em>/** Så här har vi skapat funktioner fram tills nu */</em></p>
-<p>function clickP1(e){</p>
-<p>e.currentTarget.innerText = "Test 1";</p>
-<p>}</p>
-<p><em>/** NY! En variabel tilldelas en funktion */</em></p>
-<p>let clickP2 = function(e){</p>
-<p>e.currentTarget.innerText = "Test 2";</p>
-<p>}</p>
-<p><em>/** NY! En variabel tilldelas en s.k arrow-funktion */</em></p>
-<p>let clickP3 = (e) =&gt; {</p>
-<p>e.currentTarget.innerText = "Test 3";</p>
-<p>}</p>
-<p>window.addEventListener("load", init);</p></td>
-</tr>
-</tbody>
-</table>
+```js
+/** Så här har vi skapat funktioner hittills */
+function clickP1(e) {
+  e.currentTarget.textContent = "Test 1";
+}
+
+/** NY! En variabel tilldelas en anonym funktion */
+const clickP2 = function (e) {
+  e.currentTarget.textContent = "Test 2";
+};
+
+/** NY! En variabel tilldelas en arrow-funktion */
+const clickP3 = (e) => {
+  e.currentTarget.textContent = "Test 3";
+};
+
+document.getElementById("p1").addEventListener("click", clickP1);
+document.getElementById("p2").addEventListener("click", clickP2);
+document.getElementById("p3").addEventListener("click", clickP3);
+
+/** NY! Vanligt bland JavaScript-programmerare: en anonym funktion */
+document.getElementById("p4").addEventListener("click", function (e) {
+  e.currentTarget.textContent = "Test 4";
+});
+
+/** NY! Vanligt bland JavaScript-programmerare: en anonym arrow-funktion */
+document.getElementById("p5").addEventListener("click", (e) => {
+  e.currentTarget.textContent = "Test 5";
+});
+```
+
+Funktionerna `clickP2` och `clickP3` måste deklareras innan de används. En vanlig funktionsdeklaration, som `clickP1`, kan däremot anropas var som helst i filen.
 
 **test.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;script src="script.js"&gt;&lt;/script&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;JS Funktioner&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;p id="p1"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p2"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p3"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p4"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p5"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS-funktioner</title>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <p id="p1">Klicka här!</p>
+    <p id="p2">Klicka här!</p>
+    <p id="p3">Klicka här!</p>
+    <p id="p4">Klicka här!</p>
+    <p id="p5">Klicka här!</p>
+  </body>
+</html>
+```
 
-### Anonyma- och arrow-funktioner 
+### Anonyma funktioner och arrow-funktioner
 
-Anonyma funktioner är en funktion som skriv där den skall användas, eller anropas, i koden.
+En anonym funktion är en funktion utan namn som skrivs där den ska användas.
 
-När man skapa en händelselyssnare i JavaScript kopplar man en funktion som skall exekveras då händelsen triggas.
+När du skapar en händelselyssnare kopplar du en funktion som ska köras när händelsen inträffar. Hittills har vi angett namnet på en funktion:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>document.getElementById("p1").addEventListener('click', <strong><mark>clickP</mark></strong>);</p>
-<p>function <strong><mark>clickP(e)</mark></strong>{</p>
-<p>e.currentTarget.innerText = "Test";</p>
-<p>}</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  document.getElementById("p1").addEventListener("click", clickP);
 
-Vanlig är att istället för att referera till en funktion så skriver man en anonym funktion direkt i händelsehanteraren. Fördelen är att koden kopplas direkt till just den händelsehanteraren.
+  function clickP(e) {
+    e.currentTarget.textContent = "Test";
+  }
+</script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const p1 = document.getElementById("p1");</p>
-<p>p1.addEventListener('click', <mark>function<strong>(e)</strong>{</mark></p>
-<p><mark>e.currentTarget.innerText = "Test";</mark></p>
-<p><mark>}</mark>);</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Det är vanligt att i stället skriva en anonym funktion direkt i anropet. Fördelen är att koden hör ihop med just den händelselyssnaren.
 
-I JavaScript finns även s.k. ***arrow-funktioner***. Dessa gör att vi kan förkorta ytterligare.
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  const p1 = document.getElementById("p1");
+  p1.addEventListener("click", function (e) {
+    e.currentTarget.textContent = "Test";
+  });
+</script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const p1 = document.getElementById("p1");</p>
-<p>p1.addEventListener('click', <mark><strong>(e) =&gt;</strong> { e.currentTarget.innerText = "Test";</mark></p>
-<p><mark>}</mark>);</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Med en _arrow-funktion_ blir koden ännu kortare:
 
-Om man enbart har ***en*** parameter, **(e) =\> { }**, till arrow-funktioner så behövs inga parenteser, **e =\> { }**. Om man däremot har fler parametrar (eller inga) till funktionen så krävs parenteser.
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  const p1 = document.getElementById("p1");
+  p1.addEventListener("click", (e) => {
+    e.currentTarget.textContent = "Test";
+  });
+</script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const p1 = document.getElementById("p1");</p>
-<p>p1.addEventListener('click', <mark><strong>e =&gt;</strong> e.currentTarget.innerText = "Test"</mark>);</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Om arrow-funktionen har exakt **en** parameter behövs inga parenteser: `e => { }` i stället för `(e) => { }`. Har den flera parametrar eller inga alls krävs parenteser.
 
-# Array och Repetitionssatser
+Består funktionen av en enda sats kan även klammerparenteserna utelämnas:
 
-## Array
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  const p1 = document.getElementById("p1");
+  p1.addEventListener("click", (e) => (e.currentTarget.textContent = "Test"));
+</script>
+```
 
-I JavaScript fungerar detta på liknande sätt som i php.
+Utan klammerparenteser returnerar arrow-funktionen värdet av uttrycket. När uttrycket är en tilldelning skrivs det därför ofta inom parenteser för att visa att tilldelningen är avsiktlig.[^arrow]
 
-Deklarationen av en array kan göras på olika sätt.
+## Arrayer och loopar
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>const arrayOne = new Array(); // Skapar tom array</strong></p>
-<p><strong>const arrayTwo = []; // Skapar tom array</strong></p>
-<p><strong>const arrayThree = [1,2,3,4]; // Skapar och initierar en array med tal</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Array
 
-Lägga till värden (sist) i en array.
+Arrayer fungerar ungefär som i PHP. En array kan deklareras på olika sätt:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>arrayOne.push(1);</strong></p>
-<p><strong>arrayOne.push(2);</strong></p>
-<p><strong>arrayOne.push(3);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+const arrayOne = new Array(); // Skapar en tom array
+const arrayTwo = []; // Skapar en tom array (vanligast)
+const arrayThree = [1, 2, 3, 4]; // Skapar en array med tal
+```
 
-Utskrift av innehållet på en viss position i array:en.
+Lägg till värden sist i en array:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>document.write(arrayOne[2]);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+arrayTwo.push(1);
+arrayTwo.push(2);
+arrayTwo.push(3);
+```
 
-## Loopar med array
+Skriv ut värdet på en viss position i arrayen:
 
-Metoden "**document.getElementsByTagName**" returnerar ***alltid*** en array av html-element. Detta är naturligt då ett visst element kan förekomma flera gånger på samma sida. Även om det i vissa fall endast finns ett element av en viss typ så returneras en array. Elementet ligger då naturligtvis på position 0 och arrayen får längden (length) 1.
+```js
+console.log(arrayTwo[2]); // 3
+```
 
-### for - loopen
+### Loopar med arrayer
 
-#### Exempel **🛠️**
+`document.getElementsByTagName` returnerar alltid en samling av HTML-element, eftersom ett element kan förekomma flera gånger på samma sida. Om det bara finns ett element av typen ligger det på index 0, och samlingens längd (`length`) är 1.
 
-Exempel med for-loop
+#### for-loopen 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;script&gt;</strong></p>
-<p>const arrayOne = ["hello", "-","world","!"];</p>
-<p>for(let i = 0; i&lt;arrayOne.length; i++){</p>
-<p>document.write(arrayOne[i]);</p>
-<p>}</p>
-<p><strong>&lt;/script&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```html
+<script>
+  const words = ["hello", "-", "world", "!"];
+  for (let i = 0; i < words.length; i++) {
+    console.log(words[i]);
+  }
+</script>
+```
 
-### for-of loopen
+#### for...of-loopen
 
-För er som gillar att använda foreach-alternativet så finns det även något liknande i JavaScript.
+Om du gillar `foreach` i PHP finns något liknande i JavaScript:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;script&gt;</strong></p>
-<p>const arrayOne = ["hello", "-","world","!"];</p>
-<p><strong>for(const item of arrayOne){</strong></p>
-<p><strong>console.log(item);</strong></p>
-<p><strong>}</strong></p>
-<p><strong>&lt;/script&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```html
+<script>
+  const words = ["hello", "-", "world", "!"];
+  for (const word of words) {
+    console.log(word);
+  }
+</script>
+```
 
-#### Exempel **🛠️**
+#### Exempel 🛠️
 
-Exempel med for-loop och ***document.getElementsByTagName***. JS-koden byter endast textfärgen på alla p-element på sidan.
+Här kombineras `for...of` med `document.getElementsByTagName`. Koden ändrar textfärgen på alla `p`-element på sidan.
 
-#### 
+```html
+<body>
+  <h1>for...of</h1>
+  <p>Lite text 1</p>
+  <p>Lite text 2</p>
+  <p>Lite text 3</p>
+  <script>
+    const elements = document.getElementsByTagName("p");
+    for (const element of elements) {
+      element.style.color = "red";
+    }
+  </script>
+</body>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>h1</strong>&gt;innerHTML&lt;/<strong>h1</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 1&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 2&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 3&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>const <em><mark>elementArray</mark> </em></strong>= <em><strong>document</strong></em>.getElementsByTagName(<strong>"p"</strong>);</p>
-<blockquote>
-<p><strong>for(const element of <em><mark>elementArray</mark></em>){</strong></p>
-<p><strong><em><mark>element</mark></em>.style.color = "Red";</strong></p>
-</blockquote>
-<p><strong>}</strong></p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p></td>
-</tr>
-</tbody>
-</table>
+### Loopar med forEach och map
 
-### Repetitionssatser med forEach och map
+Arrayer har metoden `forEach`, som är en kortare variant av for-loopen. Metoden `map` loopar också igenom en array, men skapar en ny array av de värden som funktionen returnerar. Båda tar en funktion som parameter, och funktionen anropas med varje element i arrayen.
 
-I JavaScripts klass Array finns det en komprimerad version av for-loopen, ***forEach***. Metoden ***map*** i klassen Array loopar även den igenom en array men med skillnaden att den skapar en ny array. Gemensamt för bägge är att varje element skickas som parameter till en bestämd funktion.
+`map` används mycket i ramverk och bibliotek som React.
 
-Map används mycket i ramverk/bibliotek som React.
+#### Exempel med forEach och map 🛠️
 
-### Exempel forEach och map tillsammans **🛠️**
-
-Bägge metoderna tar som parameter en funktion som körs för varje position i arrayen. Skillnaden är att funktionen kopplad till map måste returnera då en ny array skapas.
-
-Exemplet nedan visar hur vi bygger upp en ul-lista med olika namn som ligger i en array.
+Exemplet bygger upp en `ul`-lista med namn som ligger i en array.
 
 **test.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Funktioner i JS&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p><em>&lt;!-- "ul" där vi med JS lägger till 5 namn placerade i "li" --&gt;</em></p>
-<p>&lt;ul&gt;&lt;/ul&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const nameArr = ['Henrik', 'Eva', 'Jan', 'Lisa', 'René'];</p>
-<p><em>// ------------ MAP ------------</em></p>
-<p>const liArr = nameArr.map(name =&gt; {</p>
-<p>let li = document.createElement('li');</p>
-<p>li.textContent= name;</p>
-<p>return li;</p>
-<p>})</p>
-<p>const ulFragment = document.createDocumentFragment();</p>
-<p><em>// ------------ FOR-EACH ------------</em></p>
-<p>liArr.forEach(li =&gt; ulFragment.appendChild(li));</p>
-<p>const ul = document.querySelector('ul');</p>
-<p>ul.appendChild(ulFragment);</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funktioner i JS</title>
+  </head>
+  <body>
+    <!-- ul där JavaScript lägger till fem namn i li-element -->
+    <ul></ul>
+    <script>
+      const names = ["Henrik", "Eva", "Jan", "Lisa", "René"];
 
-Samma exempel som ovan men med **for - of**.
+      // ------------ map ------------
+      const listItems = names.map((name) => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        return li;
+      });
 
-**test.html**
+      // ------------ forEach ------------
+      const ul = document.querySelector("ul");
+      listItems.forEach((li) => ul.appendChild(li));
+    </script>
+  </body>
+</html>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Funktioner i JS&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;!-- "ul" där vi med JS lägger till 5 namn placerade i "li" --&gt;</p>
-<p>&lt;ul&gt;&lt;/ul&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const nameArr = ['Henrik', 'Eva', 'Jan', 'Lisa', 'René'];</p>
-<p>const ulFragment = document.createDocumentFragment();</p>
-<p>const ul = document.querySelector('ul');</p>
-<p>// ------------ for-of ------------</p>
-<p>for (const name of nameArr) {</p>
-<p>const li = document.createElement('li');</p>
-<p>li.textContent = name;</p>
-<p>ulFragment.appendChild(li);</p>
-<p>}</p>
-<p>ul.appendChild(ulFragment);</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Samma exempel med `for...of`:
 
-\
-=
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funktioner i JS</title>
+  </head>
+  <body>
+    <!-- ul där JavaScript lägger till fem namn i li-element -->
+    <ul></ul>
+    <script>
+      const names = ["Henrik", "Eva", "Jan", "Lisa", "René"];
+      const ul = document.querySelector("ul");
 
-# Asynkrona funktioner 
+      // ------------ for...of ------------
+      for (const name of names) {
+        const li = document.createElement("li");
+        li.textContent = name;
+        ul.appendChild(li);
+      }
+    </script>
+  </body>
+</html>
+```
 
-## Promise
+## Asynkrona funktioner
 
-***Promise*** är en klass i JavaScript vars instans utför ***asynkrona*** operationer och returnerar ett resultat eller ett fel (error). Vid ett ***synkront*** anrop, stannar programmet och inväntar resultatet från anropet, vilket kan ta tid och applikationen kan upplevas ”hänga sig”. Detta kallas ***Blocking***. Vid ett ***asynkront*** anrop fortsätter programmet exekvera kod utan att ”vänta på” resultatet. När väl resultatet kommer så hanteras det av en callback-funktion. På så sätt upplever man inte att programmet ”hänger” sig, ***Non Blocking***.
+### Synkront och asynkront
 
-![](../img/javascript/js-fordjupning-3.png)
+Vid ett **synkront** anrop stannar programmet och väntar på resultatet. Det kan ta tid, och under tiden kan applikationen upplevas som att den har hängt sig. Det kallas _blocking_.
 
-## async och await
+Vid ett **asynkront** anrop fortsätter programmet att köra annan kod medan det väntar. När resultatet kommer tas det om hand, och programmet upplevs inte som att det hänger sig. Det kallas _non-blocking_.
 
-I JavaScript finns den inbyggda funktionen ***fetch*** som är asynkron. Fetch hämtar data från API:n. Detta kommer vi arbeta med i nästa delmoment
+![Synkront väntar programmet efter anropet i steg 3 tills steg 4–7 är klara. Asynkront fortsätter det med steg 8 och 9 och tar emot resultatet i steg 10.](../img/javascript/js-fordjupning-synkront-asynkront.png)
 
-Oftast används ***await*** före ett fetch-anrop. Då väntar programmet på resultatet från fetch utan att gå vidare och exekvera kod. Problemet är att när man använder ***await*** måste det ligga i en ***async*** function. Förenklat kan det se ut som nedan.
+### Promise
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>async</mark> function fetchCustomer() {</p>
-<p>const url = "https://data.egyweb.se/api/company/readCustomer.php";</p>
-<p>const customers = <mark>await</mark> fetch(url);</p>
-<p>}</p>
-<p>fetchCustomer(); // kör anropet av API:et</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Ett **promise** är ett objekt som representerar resultatet av en asynkron operation som ännu inte är klar. Ett promise uppfylls antingen med ett resultat eller avvisas med ett fel (_error_).[^promise]
 
-Tyvärr kommer inte resultatet direkt från fetch utan man måste hämta det med ytterligare ett asynkront anrop som även detta är ett s.k. promise.
+### async och await
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>async</mark> function fetchCustomer() {</p>
-<p>const url = "https://data.egyweb.se/api/company/readCustomer.php";</p>
-<p>const response = <mark>await</mark> fetch(url);</p>
-<p>const customers = <mark>await</mark> response.json();</p>
-<p>for(const customer of customers){</p>
-<p>console.log(customer.name);</p>
-<p>}</p>
-<p>}</p>
-<p>fetchCustomer(); // kör anropet av API:et</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+JavaScript har den inbyggda funktionen `fetch`, som hämtar data från till exempel ett API. `fetch` är asynkron och returnerar ett promise. Det arbetar vi med i [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing).
 
-Resultatet skrivs ut i webbläsarens konsol (välj Inspektera i webbläsaren).
+Oftast skriver man `await` före anropet av `fetch`. Då väntar funktionen på resultatet innan den kör nästa rad, medan resten av sidan fortsätter att fungera. `await` får bara användas i en funktion som är deklarerad med `async`.[^await] Förenklat kan det se ut så här:
 
-**Varför man skriver console.log(customer.name**) **kommer vi att behandla i nästa delmoment.**
+```js
+async function fetchCustomers() {
+  const url = "https://data.egyweb.se/api/company/readCustomer.php";
+  const response = await fetch(url);
+}
 
-\
--
+fetchCustomers(); // Anropar API:et
+```
 
-# Moduler, export och import
+`fetch` ger dock inte själva datan direkt, utan ett svar (_response_). Datan läses ut med ett nytt asynkront anrop, `response.json()`, som också returnerar ett promise:
 
-I JavaScript använder man s.k. moduler för att bryta ner kod i olika filer. Moduler importeras från externa filer med nyckelordet ***import*** och exporteras med ***export***.
+```js
+async function fetchCustomers() {
+  const url = "https://data.egyweb.se/api/company/readCustomer.php";
+  const response = await fetch(url);
+  const customers = await response.json();
+  for (const customer of customers) {
+    console.log(customer.name);
+  }
+}
 
-Moduler kan exporteras på två olika sätt. Med eller utan namn. Vid export av namngivna moduler kan flera moduler exporteras från en och samma fil. Icke namngivna moduler kan bara finnas i en fil per modul.
+fetchCustomers(); // Anropar API:et
+```
 
-### Namngiven export och import\
+Resultatet skrivs ut i webbläsarens konsol (högerklicka, välj **Inspektera** och sedan **Console**).[^fel]
+
+Varför vi skriver `console.log(customer.name)` går vi igenom i [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing).
+
+## Moduler, export och import
+
+I JavaScript delar man upp koden i filer med hjälp av **moduler**. En modul är en JavaScript-fil som exporterar variabler och funktioner med `export`. Andra filer importerar dem med `import`.[^moduler]
+
+Det finns två sorters export: namngiven export och standardexport. En modul kan ha flera namngivna exporter men bara en standardexport.
+
+### Namngiven export och import
 
 **data.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>export let <mark>data</mark> = [3, 4, 5, 6];</p>
-<p>export function <mark>max</mark>(arr){</p>
-<p>let max = arr[0];</p>
-<p>for(let i = 1; i &lt; arr.length; i++){</p>
-<p>if(max &lt; arr[i])</p>
-<p>max = arr[i];</p>
-<p>}</p>
-<p>return max;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```js
+export const data = [3, 4, 5, 6];
 
-Import av modulerna ovan (ligger i samma katalog)
+export function max(arr) {
+  let max = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (max < arr[i]) {
+      max = arr[i];
+    }
+  }
+  return max;
+}
+```
 
-|  |
-|----|
-| import {<span class="mark">data</span>, <span class="mark">max</span>} from './data.js'; |
+Importera variabeln och funktionen ovan från en fil i samma katalog:
 
-Namnen måste överensstämma i båda filerna.
+```js
+import { data, max } from "./data.js";
+```
 
-### Icke namngiven export och import
+Namnen måste vara desamma i båda filerna.[^max]
 
-Exporteras med nyckelordet ***default*** efter ***export***.
+### Standardexport och import
+
+En standardexport skrivs med nyckelordet `default` efter `export`.
 
 **data.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>export default function <mark>max</mark>(arr){</p>
-<p>let max = arr[0];</p>
-<p>for(let i = 1; i &lt; arr.length; i++){</p>
-<p>if(max &lt; arr[i])</p>
-<p>max = arr[i];</p>
-<p>}</p>
-<p>return max;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```js
+export default function max(arr) {
+  let max = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (max < arr[i]) {
+      max = arr[i];
+    }
+  }
+  return max;
+}
+```
 
-Funktionen som exporteras kan vara anonym.
+Funktionen som exporteras kan vara anonym:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>export default function(arr){</p>
-<p>. . .</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```js
+export default function (arr) {
+  // ...
+}
+```
 
-Importen kan ske med valfritt namn på funktionen som importeras.
+Vid importen väljer du själv vilket namn funktionen ska få, och namnet skrivs utan klammerparenteser:
 
-|                                                            |
-|------------------------------------------------------------|
-| import <span class="mark">maximun</span> from './data.js'; |
+```js
+import maximum from "./data.js";
+```
 
-Här behövs inte klamrar runt namnet man importerar funktionen till.
+### Moduler i HTML
 
-Om man skall använda import skall script-taggen använda attributet ***type="module"***.
+För att kunna använda `import` måste `script`-elementet ha attributet `type="module"`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;script type="module"&gt;</p>
-<p>import {data, max} from './js/data.js';</p>
-<p>for(let nr of data){</p>
-<p>console.log(nr);</p>
-<p>}</p>
-<p>console.log("Max: " + max(data));</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<script type="module">
+  import { data, max } from "./js/data.js";
+
+  for (const nr of data) {
+    console.log(nr);
+  }
+  console.log("Max: " + max(data));
+</script>
+```
+
+Moduler fungerar inte när du öppnar HTML-filen direkt från datorn (`file://`). Sidan måste visas via en webbserver, till exempel tillägget Live Server i VS Code eller `npx serve`.[^webbserver] Moduler körs också automatiskt först när HTML-dokumentet är inläst, precis som skript med `defer`.
+
+## Läs mer
+
+### Filmer
+
+- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
+- [Funktioner](https://youtu.be/SH6tnJ3QTWg): Anonyma funktioner, arrow-funktioner och loopar med `for...of`, `map` och `forEach`.
+- [Map och forEach](https://youtu.be/ztEEKq9Ut-g): En äldre genomgång av hur `map` och `forEach` loopar igenom arrayer.
+- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
+- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
+- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
+- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
+- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
+
+### Presentationer
+
+- [DOM och JavaScript](https://docs.google.com/presentation/d/1WLkgCvgCVxAsC8AqoacwS4cW5bXYGOdZE8YPyQRXLko/edit?usp=sharing): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
+- [JSON – Ett utbytesformat](https://docs.google.com/presentation/d/1FDQFDQ5pydA4xGzXOxI7mLnHzjK8surR7yzN7M7MRoQ/edit?usp=sharing): JSON-formatets uppbyggnad och användning.
+- [API och JavaScript](https://docs.google.com/presentation/d/1AAeMybPMkRPOjlBs-o0_D9v7UDFoMszZAG7Za6OXYuU/edit?usp=sharing): Hur JavaScript hämtar data från API:er.
+
+### Dokument
+
+- [Grunder i JavaScript](js-grunder.md): DOM, variabler, händelsehantering, funktioner och loopar med många exempel.
+- [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing): Hur JavaScript hämtar och visar data från API:er.
+- [Uppgifter att redovisa](https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing): Momentets uppgifter i JavaScript.
+
+### Externa resurser
+
+- [JavaScript på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript): Mozillas guider och referens för JavaScript.
+- [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises): MDN:s guide till promise, `async` och `await`.
+- [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules): MDN:s guide till moduler med `import` och `export`.
+
+[^var]: MDN, [var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var) och [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
+
+[^samling]: Samlingen är en `HTMLCollection` och inte en riktig array. Se [Grunder i JavaScript](js-grunder.md#element-av-viss-typ-documentgetelementsbytagname).
+
+[^defer]: MDN, [The script element: defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer). Tidigare anropades koden i stället från en funktion, `init()`, med `window.addEventListener("load", init)`.
+
+[^arrow]: MDN, [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Tidigare skrev exemplet `e => e.currentTarget.innerText = "Test"`, vilket fungerar men lätt kan förväxlas med en jämförelse.
+
+[^promise]: MDN, [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Tidigare beskrev materialet `Promise` som en klass vars instans utför den asynkrona operationen. Själva operationen, till exempel en nätverksförfrågan, utförs av webbläsaren. Ett promise håller bara reda på resultatet.
+
+[^await]: Undantaget är JavaScript-moduler, där `await` även får användas utanför funktioner. Se MDN, [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await).
+
+[^fel]: I riktiga applikationer bör du även hantera fel, till exempel med `try...catch` och genom att kontrollera `response.ok`. Se MDN, [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#checking_response_status).
+
+[^moduler]: MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+
+[^max]: Funktionen visar hur en loop hittar det största talet. JavaScript har också den inbyggda funktionen `Math.max()`, som ger samma resultat med `Math.max(...data)`. Se MDN, [Math.max()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max).
+
+[^webbserver]: MDN, [JavaScript modules: Other differences between modules and classic scripts](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#other_differences_between_modules_and_classic_scripts).
