@@ -1,37 +1,39 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll för HTML-grunder
+kurs: webbutveckling-1
+moment: 02-html-grunder
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [html, semantik, tillgänglighet, validering]
+---
 
-*Webbens betydelse och funktion*
+# Förmågor och innehåll för HTML-grunder
 
-- Grundläggande terminologi inom området webbutveckling.
+_Webbutveckling 1 · Moment 2 · HTML-grunder · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-*Webbsidor*
+## Förmågor
 
-- Märkspråk och deras inbördes roller, syntax och semantik med fokus på standarderna för HTML (hypertext markup language) ~~och CSS (cascading style sheets).~~
+I momentet tränar du på att strukturera webbinnehåll med HTML och använda standarder för att göra webbplatsen tillgänglig och möjlig att använda i olika webbläsare.
 
-- Skapande av webbsidor med HTML ~~och CSS.~~
+## Centralt innehåll
 
-- ~~Introduktion till responsiv design.~~
+- Webbutvecklingens grundläggande begrepp samt HTML:s roll, syntax och semantik.
+- Skapande och redigering av webbsidor. Val av teckenkodning och av bild- och medieformat som lämpar sig för webben.
+- Grundläggande val av typsnitt, färg och layout när du skissar gränssnittet.
+- Tillgänglig HTML och anpassning av bilder och medier.
+- Validering av HTML-kod och test av webbplatsens funktion i olika webbläsare och miljöer.
+- Planering, skiss, kodning, kontroll och dokumentation i ett mindre webbprojekt.
 
-- Översikt av alternativa metoder för att skapa och redigera webbsidor.
+## Läs mer
 
-- Användning av bilder och media i lämpliga format för webben.
+### Dokument
 
-- Kvalitetssäkring av webblösningars funktion och validering av koders kvalitet.
-
-- Teckenkodning, begrepp, standarder och handhavande.
-
-- Introduktion till typsnitt, färgscheman och principer för layout av gränssnitt.
-
-- ~~Orientering om javascript och DOM (dokumentobjektsmodellen).~~
-
-*Tillgänglighet*
-
-- Riktlinjer för god praxis och tillgänglighet inom webbutveckling.
-
-- Introduktion till hantering och anpassning av kod, bilder och media för att uppnå tillgänglighet.
-
-- Interoperabilitet genom standarder och testning på olika användaragenter.
-
-*Webbutvecklingsprocessen*
-
-- Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design. Kodning och verifiering av funktion och dokumentation.
+- [Grunderna i HTML](html-grunder.md) förklarar hur du väljer element efter innehållet.
+- [Uppgifter om grunderna i HTML](uppgifter.md) låter dig planera, bygga och testa en webbplats.
+- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) anger kursens syfte, centrala innehåll och betygskriterier.
