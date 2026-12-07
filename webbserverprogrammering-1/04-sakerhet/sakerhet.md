@@ -160,7 +160,7 @@ En sida med krypterad anslutning har en adress som börjar med `https` i ställe
 
 Vid XSS skriver angriparen in skadlig kod, oftast JavaScript, i till exempel ett formulär på klotterplanket. Sparas koden och skrivs ut utan kodning körs den i webbläsaren hos alla som besöker klotterplanket. Koden kan till exempel skicka besökaren vidare till en annan webbplats, ändra sidans innehåll eller göra saker i besökarens namn.[^xss]
 
-Skydda dig genom att koda all text från användare med `htmlspecialchars()` när den skrivs ut, se [Klotterplank](../03-mallar-och-sessioner/mallar-och-sessioner.md#klotterplank).
+Skydda dig genom att koda all text från användare med `htmlspecialchars()` när den skrivs ut; se [Klotterplank](../03-mallar-och-sessioner/mallar-och-sessioner.md#klotterplank).
 
 Se filmen [XSS i praktiken](https://youtu.be/fkz5Knm9w08).
 
@@ -274,7 +274,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^kapning]: Se [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
-[^regenerate]: Tidigare angavs att `session_regenerate_id(true)` även kör `session_destroy()`. Funktionen raderar den gamla sessionens data men startar en ny, tom session. Vill du avsluta sessionen helt använder du `session_destroy()`, se [moment 3](../03-mallar-och-sessioner/mallar-och-sessioner.md#exempel-2-sidor-för-in--och-utloggning). Se [`session_regenerate_id()`](https://www.php.net/manual/en/function.session-regenerate-id.php).
+[^regenerate]: Tidigare angavs att `session_regenerate_id(true)` även kör `session_destroy()`. Funktionen raderar den gamla sessionens data men startar en ny, tom session. Vill du avsluta sessionen helt använder du `session_destroy()`; se [moment 3](../03-mallar-och-sessioner/mallar-och-sessioner.md#exempel-2-sidor-för-in--och-utloggning). Se [`session_regenerate_id()`](https://www.php.net/manual/en/function.session-regenerate-id.php).
 
 [^cookie-installningar]: Se [Sessions and Security](https://www.php.net/manual/en/session.security.ini.php) och [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) på MDN.
 
