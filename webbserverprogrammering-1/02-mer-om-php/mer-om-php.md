@@ -122,7 +122,7 @@ switch ($val) {
 
 Kontrollera indata på servern även om HTML-formuläret har egna kontroller. Ett namnfält kan exempelvis kräva en sträng som innehåller minst ett tecken efter att omgivande blanksteg tagits bort. Kontrollera UTF-8 när du behöver säkerställa att texten följer kodningen. När värdet skrivs i HTML-text kodar du det med `htmlspecialchars()`.[^indata]
 
-Spara följande som `namn.php` och öppna sidan via webbservern. Prova att skicka ett namn med å, ä eller ö.
+Spara följande som `namn.php` och öppna sidan via webbservern. Prova att skicka ett namn med Å, Ä eller Ö.
 
 ```php
 <?php

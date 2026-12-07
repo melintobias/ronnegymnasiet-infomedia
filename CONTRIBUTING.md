@@ -2,7 +2,9 @@
 
 ## Konventioner
 - Dokument skrivs i Markdown.
-- Mappnamn är slugs med gemener, utan mellanslag och å/ä/ö.
+- Skriv enskilda bokstäver i versaler i löptext, till exempel Å, Ä och Ö. Återge exakt skiftläge i kod och när ett exempel avser en viss teckenform.
+- Skriv produktnamnet ”Code – OSS” med citattecken och tankstreck.
+- Mappnamn är slugs med gemener, utan mellanslag eller bokstäverna Å, Ä och Ö.
 - Filreferenser är relativa, om inte annat anges.
 - Kod formateras med områdets standardverktyg, t.ex. Prettier (frontend) och Ruff (Python).
 

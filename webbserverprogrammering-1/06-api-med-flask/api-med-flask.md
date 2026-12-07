@@ -1254,7 +1254,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^cors]: Se [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) och [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN. Tidigare stod det att paketet heter `python-cors` i pacman. Det heter `python-flask-cors`.
 
-[^sort-keys]: `jsonify` sorterar nycklarna i bokstavsordning och skriver tecken som å, ä och ö som koder, till exempel `å`. Det är giltig JSON, och webbläsaren visar tecknen som vanligt. Se [JSON](https://flask.palletsprojects.com/en/stable/api/#module-flask.json) i Flask dokumentation.
+[^sort-keys]: `jsonify` sorterar nycklarna i bokstavsordning och skriver tecken som Å, Ä och Ö som Unicode-escape-sekvenser, till exempel `\u00c5` för Å. Det är giltig JSON, och webbläsaren visar tecknen som vanligt. Se [JSON](https://flask.palletsprojects.com/en/stable/api/#module-flask.json) i Flask dokumentation.
 
 [^status]: Se [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) på MDN.
 

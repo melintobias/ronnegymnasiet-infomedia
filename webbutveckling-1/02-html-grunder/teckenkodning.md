@@ -24,7 +24,7 @@ En teckenkodning anger hur text representeras som byte. I UTF-8 kodas bokstaven 
 | Kodning | Egenskaper |
 | --- | --- |
 | ASCII | 128 möjliga värden med sju bitar, bland annat engelska bokstäver, siffror och styrtecken. |
-| ISO-8859-1 | En byte per kodposition. Innehåller västeuropeiska bokstäver som å, ä och ö. Eurotecknet saknas. |
+| ISO-8859-1 | En byte per kodposition. Innehåller västeuropeiska bokstäver som Å, Ä och Ö. Eurotecknet saknas. |
 | Windows-1252 | En byte per kodposition. Många värden motsvarar ISO-8859-1. Vissa byte står för andra tecken, exempelvis `85` hexadecimalt för ellipstecknet. |
 | UTF-8 | En till fyra byte per Unicode-kodpunkt. Värdena för ASCII är desamma som i UTF-8. |
 

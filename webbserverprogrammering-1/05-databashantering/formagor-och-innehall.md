@@ -27,7 +27,7 @@ Bedömningsstödet kopplar [genomgången](databashantering.md) och [uppgifterna]
 | Grundfunktioner i ett programspråk | Skriv SQL-frågor med `SELECT`, `INSERT`, `UPDATE` och `DELETE`, och skapa lösenordshashar med PHP. |
 | HTTP och samspel mellan klient och server | Förklara hur webbservern, PHP och databashanteraren samarbetar när en sida hämtar data. |
 | Datalagring i relationsdatabas | Skapa databaser och tabeller med primärnycklar, främmande nycklar och referensintegritet i phpMyAdmin. |
-| Teckenkodning | Välj teckenkodningen `utf8mb4` och en svensk kollationering så att å, ä och ö lagras och sorteras rätt. |
+| Teckenkodning | Välj teckenkodningen `utf8mb4` och en svensk kollationering så att Å, Ä och Ö lagras och sorteras rätt. |
 | Kodpraxis | Ge databaser, tabeller och fält tydliga och konsekventa namn och välj lämpliga datatyper. |
 | Grundläggande säkerhet | Skapa en databasanvändare med bara de rättigheter som behövs och lagra lösenord som hashar. |
 

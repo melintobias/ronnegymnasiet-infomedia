@@ -24,7 +24,7 @@ En kort sammanfattning av hur du startar ett nytt SvelteKit-projekt. Stegen för
 ## Installera första gången
 
 - [Node.js](https://nodejs.org/en/download/) (LTS-versionen, minst 22.17) och npm
-- VS Code, Code - OSS eller VSCodium
+- VS Code, ”Code – OSS” eller VSCodium
 - Tillägget [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
 
 ## Starta ett nytt projekt

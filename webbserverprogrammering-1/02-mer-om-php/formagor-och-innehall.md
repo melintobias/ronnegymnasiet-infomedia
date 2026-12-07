@@ -27,7 +27,7 @@ Bedömningsstödet kopplar [genomgången](mer-om-php.md) och [uppgifterna](uppgi
 | Dokumentation | Kommentera dina funktioner och beskriv vad filen med funktioner innehåller. |
 | Grundläggande PHP | Använd loopar, villkor, arrayer, funktioner och klasser. |
 | HTTP och samspel mellan klient och server | Kontrollera att en sida anropades med POST och skicka användaren vidare med `header("Location: …")`. |
-| Teckenkodning | Förklara skillnaden mellan ASCII och UTF-8 och använd `mb_`-funktioner för text med å, ä och ö. |
+| Teckenkodning | Förklara skillnaden mellan ASCII och UTF-8 och använd `mb_`-funktioner för text med Å, Ä och Ö. |
 | Kodpraxis och separation av logik | Lägg funktioner i en egen fil och läs in den med `require_once`. |
 | Kvalitetssäkring | Prova formulären med tomma fält, mellanslag och specialtecken. |
 | Grundläggande säkerhet | Kontrollera indata på servern, skriv ut text med `htmlspecialchars()` och spara aldrig lösenord i klartext. |

@@ -83,7 +83,7 @@ Många ramverk skapar så kallade _single page applications_ (SPA). Hela webbpla
 
 Kursen utgår från Linux-distributionen **Manjaro**, men du kan lika gärna använda Windows, macOS eller en annan distribution. Det som skiljer är främst installationen av programvara i början av kursen.
 
-Kursen förutsätter att **VS Code**, **Code - OSS** eller **VSCodium** är installerat, men andra utvecklingsmiljöer fungerar också.
+Kursen förutsätter att **VS Code**, **”Code – OSS”** eller **VSCodium** är installerat, men andra utvecklingsmiljöer fungerar också.
 
 **Webbplats:** [sveltekit.egyweb.se](https://sveltekit.egyweb.se/) visar hur projektet i kursen kommer att se ut.
 

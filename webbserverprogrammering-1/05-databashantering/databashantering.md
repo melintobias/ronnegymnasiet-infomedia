@@ -133,7 +133,7 @@ Databasen `egytalk` används resten av kursen.
 
 1. Öppna fliken **Databaser** (_Databases_). Skriv `egytalk` som namn och välj kollationeringen `utf8mb4_swedish_ci`. Klicka på **Skapa** (_Create_).
 
-   Kollationeringen bestämmer hur text jämförs och sorteras. Med `utf8mb4_swedish_ci` sorteras å, ä och ö som i svenskan. Andra språk sorterar på andra sätt.
+   Kollationeringen bestämmer hur text jämförs och sorteras. Med `utf8mb4_swedish_ci` sorteras Å, Ä och Ö som i svenskan. Andra språk sorterar på andra sätt.
 
 2. Klicka på `egytalk` i listan till vänster. Skriv `user` som tabellnamn under **Skapa tabell** (_Create table_), välj 5 kolumner och klicka på **Kör**.
 3. Fyll i fälten enligt tabellen i [Tabeller](#tabeller). Välj `PRIMARY` som index för `uid` och `UNIQUE` för `username`. Klicka på **Spara** (_Save_). Du kan ändra strukturen i efterhand under fliken **Struktur** (_Structure_).

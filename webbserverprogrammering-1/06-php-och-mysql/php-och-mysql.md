@@ -64,7 +64,7 @@ Använd samma användarnamn och lösenord som när du skapade användaren `world
 
 Anslut aldrig som `root` från PHP. Användarnamnet och lösenordet står i klartext i filen. Om någon kommer åt dem blir skadan mindre när användaren bara har rättigheter till en databas.
 
-`charset=utf8mb4` gör att å, ä, ö och andra tecken skickas rätt mellan PHP och databasen.[^utf8mb4] Om anslutningen eller en fråga misslyckas kastar PDO ett undantag (_exception_) med ett felmeddelande.[^errmode]
+`charset=utf8mb4` gör att Å, Ä, Ö och andra tecken skickas rätt mellan PHP och databasen.[^utf8mb4] Om anslutningen eller en fråga misslyckas kastar PDO ett undantag (_exception_) med ett felmeddelande.[^errmode]
 
 ### Hämta data från databasen
 
@@ -429,7 +429,7 @@ Med API:er kan du helt separera front-end och back-end. I Webbutveckling 2 skriv
 
 ### Göra om en sida till ett API
 
-Exemplet hämtar alla länder i databasen `world`. I stället för att skriva ut HTML gör API:et om resultatet till JSON med `json_encode()`. `JSON_UNESCAPED_UNICODE` gör att å, ä och ö skrivs som de är.
+Exemplet hämtar alla länder i databasen `world`. I stället för att skriva ut HTML gör API:et om resultatet till JSON med `json_encode()`. `JSON_UNESCAPED_UNICODE` gör att Å, Ä och Ö skrivs som de är.
 
 **www/public/api/countries.php**
 

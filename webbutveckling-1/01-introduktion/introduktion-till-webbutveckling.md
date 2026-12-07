@@ -43,7 +43,7 @@ FTP används för att överföra filer. FTPS är FTP med TLS-skydd och kan anvä
 
 En integrerad utvecklingsmiljö (IDE) samlar verktyg för att skriva, köra och felsöka kod. I det här exemplet räcker en kodredigerare och en webbläsare. [IBM om utvecklingsmiljöer](https://www.ibm.com/think/topics/integrated-development-environment).
 
-1. Installera [Visual Studio Code](https://code.visualstudio.com/download) eller [VSCodium](https://vscodium.com/). På Manjaro kan du även söka efter Code – OSS i **Lägg till/Ta bort programvara**.
+1. Installera [Visual Studio Code](https://code.visualstudio.com/download) eller [VSCodium](https://vscodium.com/). På Manjaro kan du även söka efter ”Code – OSS” i **Lägg till/Ta bort programvara**.
 2. Skapa en mapp för ditt första webbprojekt och öppna den med **File → Open Folder** i redigeraren.
 3. Skapa filen `index.html` i mappen. Skriv av koden nedan och spara filen.
 4. Öppna filen i webbläsaren. Ändra texten i ett stycke, spara och uppdatera sidan. Du kan också öppna [exempelfilen](kod/forsta-webbsidan/index.html) direkt.
@@ -64,7 +64,7 @@ En integrerad utvecklingsmiljö (IDE) samlar verktyg för att skriva, köra och 
 </html>
 ```
 
-`lang="sv"` anger sidans språk. UTF-8 gör att sidan kan innehålla bland annat å, ä och ö. Inställningen för visningsområdet hjälper sidan att anpassas till mobilens skärmbredd. [HTML-standarden](https://html.spec.whatwg.org/multipage/semantics.html) och [MDN om visningsområdet](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
+`lang="sv"` anger sidans språk. UTF-8 gör att sidan kan innehålla bland annat Å, Ä och Ö. Inställningen för visningsområdet hjälper sidan att anpassas till mobilens skärmbredd. [HTML-standarden](https://html.spec.whatwg.org/multipage/semantics.html) och [MDN om visningsområdet](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
 
 Om du vill förhandsgranska sidan via en lokal webbserver kan du installera [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer). Högerklicka sedan på `index.html` och välj **Open with Live Server**. Tillägget uppdaterar sidan när du sparar ändringar.
 

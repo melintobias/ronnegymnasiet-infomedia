@@ -29,7 +29,7 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 | Grundläggande PHP | Använd variabler, villkor, loopar, funktioner eller klasser, formulär och sessioner i PHP. |
 | HTTP och samspel mellan klient och server | Förklara hur webbläsaren och servern utbyter data med GET, POST, cookies och sessioner. |
 | Datalagring i relationsdatabas | Lagra webbplatsens innehåll i en databas med minst två tabeller som hör ihop. |
-| Teckenkodning | Använd UTF-8 i sidorna och `utf8mb4` i databasen, så att å, ä, ö och andra tecken visas rätt. |
+| Teckenkodning | Använd UTF-8 i sidorna och `utf8mb4` i databasen, så att Å, Ä, Ö och andra tecken visas rätt. |
 | Kodpraxis och separation av logik | Följ en kodstandard, kommentera koden och lägg databaskoden i en modell skild från sidorna. |
 | Kvalitetssäkring | Testa webbplatsens funktioner, säkerhet och kodkvalitet, både med tester och för hand. |
 | Grundläggande säkerhet | Hitta hot som SQL-injektion, XSS och sessionskapning och skydda webbplatsen mot dem. |

@@ -29,7 +29,7 @@ Attribut anges i starttaggen. I `<a href="https://www.dn.se/">Dagens Nyheter</a>
 
 Börja dokumentet med `<!doctype html>`. Deklarationen får webbläsaren att använda standardläget.[^doctype] Ange sidans språk i `html`, lägg titel och andra uppgifter om dokumentet i `head` och lägg sidans innehåll i `body`.
 
-Ange `<meta charset="utf-8">` tidigt i `head` och spara filen som UTF-8. UTF-8 använder en till fyra byte per Unicode-kodpunkt. Fel teckenkodning kan göra att exempelvis å, ä eller ö visas som flera felaktiga tecken.[^kodning] [HTML-standarden om kodning](https://html.spec.whatwg.org/multipage/semantics.html#charset) och [Encoding Standard](https://encoding.spec.whatwg.org/).
+Ange `<meta charset="utf-8">` tidigt i `head` och spara filen som UTF-8. UTF-8 använder en till fyra byte per Unicode-kodpunkt. Fel teckenkodning kan göra att exempelvis Å, Ä eller Ö visas som flera felaktiga tecken.[^kodning] [HTML-standarden om kodning](https://html.spec.whatwg.org/multipage/semantics.html#charset) och [Encoding Standard](https://encoding.spec.whatwg.org/).
 
 Öppna [exempelsidan](kod/semantisk-webbsida/index.html) i webbläsaren. Här är sidans HTML.
 
@@ -161,5 +161,5 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^xhtml]: XHTML följde XML-syntax och skrev exempelvis `<br />`. I HTML är snedstrecket tillåtet på tomma HTML-element men har ingen funktion där.
 [^doctype]: Äldre HTML-versioner använde längre deklarationer som kunde hänvisa till en dokumenttypsdefinition. Saknad eller olämplig deklaration kan få webbläsaren att använda ett kompatibilitetsläge.
-[^kodning]: ASCII saknar å, ä och ö. Äldre västeuropeiska sidor kan använda exempelvis Windows-1252 eller ange ISO-8859-1, som webbläsare behandlar som etikett för Windows-1252.
+[^kodning]: ASCII saknar Å, Ä och Ö. Äldre västeuropeiska sidor kan använda exempelvis Windows-1252 eller ange ISO-8859-1, som webbläsare behandlar som etikett för Windows-1252.
 [^flash]: Äldre sidor använde bland annat `embed` för Flash. Flash är utfasat och vanlig video spelas i dag upp med `video`.

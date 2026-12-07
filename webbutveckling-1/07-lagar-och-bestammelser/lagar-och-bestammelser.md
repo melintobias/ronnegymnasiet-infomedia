@@ -34,7 +34,7 @@ WCAG bygger på fyra principer.
 
 Börja med HTML-element som redan har rätt beteende och betydelse. En knapp skapad med `<button>` är till exempel möjlig att fokusera och aktivera med tangentbordet. WAI-ARIA kan beskriva en komponents roll, namn eller tillstånd för hjälpmedel. Egenskapen `aria-expanded` kan ange om en meny är öppen. Koden måste också ändra tillståndet när menyn öppnas och stängs. [W3C:s vägledning om ARIA](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/).
 
-Förkortningen **a11y** står för *accessibility*. Talet 11 motsvarar bokstäverna mellan a och y. [The A11Y Project](https://www.a11yproject.com/).
+Förkortningen **a11y** står för *accessibility*. Talet 11 motsvarar bokstäverna mellan A och Y. [The A11Y Project](https://www.a11yproject.com/).
 
 ## Personuppgifter och integritet
 
