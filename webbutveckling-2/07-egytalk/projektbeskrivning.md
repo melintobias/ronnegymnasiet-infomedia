@@ -62,7 +62,7 @@ I originalets bedömningsstöd är kraven på dokumentation efter genomfört arb
 ### Presentationer
 
 - [Backend i EGY Talk](egytalk-backend.md). Presentationen kompletterar filmen om serverdelen.
-- [Frontend i EGY Talk](https://docs.google.com/presentation/d/1ptYAf7EtC9_JTIWIcGTjqThzDpis2uIH5dXpWZeXRXo/edit?usp=sharing). Presentationen kompletterar filmen om klientdelen.
+- [Frontend i EGY Talk](egytalk-frontend.md). Presentationen kompletterar filmen om klientdelen.
 
 ### Dokument
 
