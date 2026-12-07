@@ -13,4 +13,4 @@ Följ [CONTRIBUTING.md](CONTRIBUTING.md). Bearbeta uppladdade dokument ett i tag
 - Varje kurs har en egen tråd, worktree och gren med kursens slug.
 - Föreslå en förkortning för varje nytt moment och vänta på användarens godkännande innan första commit. För in den i CONTRIBUTING.md.
 - Föreslå nya värden för `typ` på samma sätt.
-- Efter varje dokument: rebasa grenen på `main` och fast-forwarda `main` i huvudkatalogen (`git -C <huvudkatalog> merge --ff-only <gren>`). Pusha inte.
+- Efter varje dokument: rebasa grenen på `main` och fast-forwarda `main` i huvudkatalogen (`git -C <huvudkatalog> merge --ff-only <gren>`). Pusha sedan `main` (`git -C <huvudkatalog> push origin main`).
