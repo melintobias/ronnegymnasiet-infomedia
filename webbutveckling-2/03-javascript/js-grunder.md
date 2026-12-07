@@ -1292,8 +1292,8 @@ Om arrow-funktionen har exakt **en** parameter behövs inga parenteser: `e => { 
 ### Dokument
 
 - [Fördjupning i JavaScript](js-fordjupning.md): Variabler, funktioner och loopar i sammandrag samt asynkrona funktioner med `async` och `await` och moduler med `import` och `export`.
-- [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing): Hur JavaScript hämtar och visar data från API:er.
-- [Uppgifter att redovisa](https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing): Momentets uppgifter i JavaScript.
+- [JavaScript och API](js-api.md): Hur JavaScript hämtar och visar data från API:er.
+- [Uppgifter att redovisa](uppgifter.md): Momentets uppgifter i JavaScript.
 
 ### Externa resurser
 

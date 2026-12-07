@@ -605,7 +605,7 @@ Ett **promise** är ett objekt som representerar resultatet av en asynkron opera
 
 ### async och await
 
-JavaScript har den inbyggda funktionen `fetch`, som hämtar data från till exempel ett API. `fetch` är asynkron och returnerar ett promise. Det arbetar vi med i [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing).
+JavaScript har den inbyggda funktionen `fetch`, som hämtar data från till exempel ett API. `fetch` är asynkron och returnerar ett promise. Det arbetar vi med i [JavaScript och API](js-api.md).
 
 Oftast skriver man `await` före anropet av `fetch`. Då väntar funktionen på resultatet innan den kör nästa rad, medan resten av sidan fortsätter att fungera. `await` får bara användas i en funktion som är deklarerad med `async`.[^await] Förenklat kan det se ut så här:
 
@@ -635,7 +635,7 @@ fetchCustomers(); // Anropar API:et
 
 Resultatet skrivs ut i webbläsarens konsol (högerklicka, välj **Inspektera** och sedan **Console**).[^fel]
 
-Varför vi skriver `console.log(customer.name)` går vi igenom i [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing).
+Varför vi skriver `console.log(customer.name)` går vi igenom i [JavaScript och API](js-api.md).
 
 ## Moduler, export och import
 
@@ -740,8 +740,8 @@ Moduler fungerar inte när du öppnar HTML-filen direkt från datorn (`file://`)
 ### Dokument
 
 - [Grunder i JavaScript](js-grunder.md): DOM, variabler, händelsehantering, funktioner och loopar med många exempel.
-- [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing): Hur JavaScript hämtar och visar data från API:er.
-- [Uppgifter att redovisa](https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing): Momentets uppgifter i JavaScript.
+- [JavaScript och API](js-api.md): Hur JavaScript hämtar och visar data från API:er.
+- [Uppgifter att redovisa](uppgifter.md): Momentets uppgifter i JavaScript.
 
 ### Externa resurser
 

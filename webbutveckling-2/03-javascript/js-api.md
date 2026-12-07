@@ -874,7 +874,7 @@ const response = await fetch(url, {
 
 - [Grunder i JavaScript](js-grunder.md): DOM, variabler, händelsehantering, funktioner och loopar med många exempel.
 - [Fördjupning i JavaScript](js-fordjupning.md): Variabler, funktioner och loopar i sammandrag samt asynkrona funktioner och moduler.
-- [Uppgifter att redovisa](https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing): Momentets uppgifter i JavaScript.
+- [Uppgifter att redovisa](uppgifter.md): Momentets uppgifter i JavaScript.
 
 ### Kod och filer
 
