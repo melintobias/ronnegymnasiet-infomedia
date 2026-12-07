@@ -1,108 +1,84 @@
+---
+titel: Uppgifter i Mer säkerhet
+kurs: webbserverprogrammering-1
+moment: 04-sakerhet
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, säkerhet, xss, csrf, lfi, lösenord, sessioner]
+---
+
+# Uppgifter i Mer säkerhet
+
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [Mer säkerhet](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+
 ## Teoriuppgifter
 
-*Lämnas in dessa uppgifter i Fronter.\*
-
-1.  Vad är en XSS-attack och hur kan man enkelt försvåra den. Varför skall man placera känsliga filer utanför webbroten?
-
-2.  Varför skall man filtrera data från formulär och länkar (get)?
-
-3.  Varför bör man använda ***PASSWORD_DEFAULT*** när man använder funktionen ***password_hash***?
-
-4.  Ge exempel på hur man kan försvåra sessionskapningar?
-
-5.  Vad är TSL (eller SSL)?
-
-6.  Beskriv kortfattat följande attackmetoder.
-
-    1.  XSS
-
-    2.  CSRF
-
-    3.  LFI
+1. Vad är en XSS-attack, och hur kan du enkelt försvåra den?
+2. Varför ska känsliga filer ligga utanför webbroten?
+3. Varför ska du kontrollera data från formulär och länkar?
+4. Varför bör du använda `PASSWORD_DEFAULT` när du använder funktionen `password_hash()`?
+5. Ge exempel på hur du kan försvåra sessionskapning.
+6. Vad är TLS, och hur hänger det ihop med SSL och HTTPS?
+7. Beskriv kortfattat attackmetoderna
+   1. XSS
+   2. CSRF
+   3. LFI.
 
 ## Praktiska uppgifter
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
-
 ### Uppgift 1
 
-Skapa en enkel inloggning med krypterat lösenord. Placera Lösenordet i en php-fil utanför webbrooten. Använd gärna en webbplats från tidigare moment.
+Skapa en enkel inloggning med ett hashat lösenord. Lägg hashen i en PHP-fil utanför webbroten. Utgå gärna från en webbplats från ett tidigare moment.
 
-I mitt fall blev sökvägen
+I docker-lemp kan filen ligga i `www/inc/losenord.php`, medan sidorna ligger i `www/public`. Från `www/public/index.php` läser du in filen med:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>include('../../../include/pwd.php');</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```php
+require __DIR__ . '/../inc/losenord.php';
+```
 
-Min fil (pwd.php) ser ut som nedan
+`losenord.php` kan se ut så här (lösenordet är `12345`):
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-$hashCode = '$2y$10$YcT3gCMi2H9KZcFQHw0kfOzG.FdWeQqkcjr9mPsWAKxVNTZRWJZWy';<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
+```php
+<?php
+$hash = '$2y$12$zguIb9Tsy4kxnY23C/84v.b2KLmLTcJcg3vG7PNyYWW70MshQKkMO';
+```
 
 ### Uppgift 2
 
-Utgå från tidigare uppgift i momentet med formulär och sessioner. Se till att göra lämpliga filtreringar med ***filter_input*** och försvåra för *sessionskapning*.
+Utgå från en tidigare uppgift med formulär och sessioner. Kontrollera indata med `filter_input()` där det passar, och försvåra sessionskapning.
 
-Om du har för få formulär, så kan du alltid skapa nya!
+Har du för få formulär kan du skapa nya.
 
-### ↗Uppgift 3
+### Uppgift 3 (svårare)
 
-Gör så att ditt klotterplank försvårar CSRF-attacker.
+Skydda ditt klotterplank mot CSRF-attacker med en token.
 
-### ↑Uppgift 4
+### Uppgift 4 (svårast)
 
-Skapa en associativ array med användarnamnet är nyckeln och det krypterade lösenordet dess innehåll. Arrayen skall placeras utanför webbrooten och innehålla minst 3 användare.
+Skapa en associativ array där användarnamnet är nyckeln och det hashade lösenordet är värdet. Lägg arrayen utanför webbroten och ge den minst tre användare.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php<br />
-$user['admin'] = '$2y$10$YcT3gCMi2H9KZcFQHw0kfOzG.FdWeQqkcjr9mPsWAKxVNTZRWJZWy';<br />
-<br />
-$user['hank'] = '$2y$10$tNz6IpDfK9MjRnRKphU2pucWS90LRIetR/8eKOItrNCbqQP0S5FOO';<br />
-<br />
-. . .</p>
-<p>?&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```php
+<?php
+$anvandare['admin'] = '$2y$12$zguIb9Tsy4kxnY23C/84v.b2KLmLTcJcg3vG7PNyYWW70MshQKkMO'; // 12345
+$anvandare['hank'] = '$2y$12$NlmBLXAq9zA/OIIihVdtLeZ4ijAaSFIbN22NEFbee6dKaY7gQLeV.';  // hemligt
+// …
+```
 
-Gör nu om inloggningen så att olika personer kan logga in i systemet. På sidorna skall användarnamnet skrivas ut för den inloggade. Utgå helst från tidigare uppgift.
+Gör om inloggningen så att flera personer kan logga in. Skriv ut den inloggades användarnamn på sidorna. Utgå helst från en tidigare uppgift.
 
-Om ett formulär skickar användarnamnet med nyckeln ”usr” kan man kontrollera att användaren existerar med
+Skickar formuläret användarnamnet med nyckeln `usr` kontrollerar du att användaren finns med:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>$key = $_POST['usr'];<br />
-if(isset($user[$key])){<br />
-. . .<br />
-}</td>
-</tr>
-</tbody>
-</table>
+```php
+$namn = $_POST['usr'] ?? '';
+if (isset($anvandare[$namn])) {
+    // …
+}
+```
