@@ -51,7 +51,7 @@ Stegen följer skrivbordsmiljön i skärmbilden. Andra skrivbordsmiljöer kan ha
 5. Skriv in användarnamn och lösenord och klicka på **Connect**. På din egen dator kan du välja **Save password** om du vill spara lösenordet.
 
 ## Testa anslutningen
-Anslut till din server med ssh, se [Anslut till webbservern med ssh](webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).[^fjarrskrivbord]
+Anslut till din server med ssh; se [Anslut till webbservern med ssh](webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).[^fjarrskrivbord]
 
 För att testa hemifrån-anslutningen i skolan måste du vara uppkopplad mot ett annat nät än EDT, till exempel genom att dela internet från mobilen. Tänk på att det drar mobildata.
 
