@@ -76,17 +76,17 @@ If you rely on cross-origin access to static assets in dev, configure it in your
 
 - [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Security-CORS-for-static-assets-in-development-is-handled-by-Vite)
 
-### Move adapter-node `ORIGIN` to `paths.origin`
+### Check the public origin for adapter-node
 
-The adapter-node `ORIGIN` environment variable is removed.
+With `paths.origin` configured, SvelteKit uses that origin for CSRF checks and prerendering. When `paths.origin` is unset, adapter-node still accepts the runtime environment variable `ORIGIN`.
 
 #### What to do
 
-Find where `ORIGIN` is set (`.env` files, scripts, hosting dashboard, ...) and move the public-facing origin to `paths.origin` in `sveltekit(...)`. Do not delete `ORIGIN`: it is ignored by adapter-node now and may have other uses.
+Set `paths.origin` in `sveltekit(...)` if the public origin is known at build time. For a runtime setting, leave `paths.origin` unset and supply `ORIGIN` when starting the build.
 
 #### References
 
-- [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Adapters-adapter-node)
+- [Node adapter origin settings](https://svelte.dev/docs/kit/adapter-node#Environment-variables)
 
 ## Final verification
 

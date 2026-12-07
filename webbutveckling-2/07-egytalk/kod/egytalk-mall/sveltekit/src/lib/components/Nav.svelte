@@ -179,7 +179,7 @@
       top: 15px;
       &:hover {
         background-color: transparent;
-        color: alpha($color: #000000);
+        color: #000000;
       }
 
       &::after {
