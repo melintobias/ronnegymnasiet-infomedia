@@ -5,6 +5,7 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt_
 ## Innehåll
 
 - [Slutprojekt](slutprojekt.md) (uppgift)
+- [Förmågor och innehåll i Slutprojekt](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 

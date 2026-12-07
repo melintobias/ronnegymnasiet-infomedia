@@ -48,6 +48,8 @@ Webbplatsen bör även:
 - låta användarna påverka innehållet
 - separera logiken från användargränssnittet, som `dbFunctions.php` och `DbEgyTalk.php` i mallen
 
+[Förmågor och innehåll i Slutprojekt](formagor-och-innehall.md) visar vad som bedöms.
+
 ## Redovisning
 
 Du redovisar projektet muntligt.
