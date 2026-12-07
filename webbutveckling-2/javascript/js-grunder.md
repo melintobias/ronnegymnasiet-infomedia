@@ -1,1790 +1,1327 @@
-**Momentet börjar med repetition av JavaScript från Webbutveckling 1 kursen. Om du behöver repetera mer Javascript finns det i [<u>planeringen för Webbutveckling 1</u>](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).**
+---
+titel: Grunder i JavaScript
+kurs: webbutveckling-2
+moment: javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom, händelser, funktioner, array]
+---
 
-Detta ska vi behärska utöver det vi lärt oss i webbutveckling 1
+# Grunder i JavaScript
+
+_Webbutveckling 2 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i [planeringen för Webbutveckling 1](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).
+
+Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:
 
 - skapa dokumentobjekt med JavaScript
+- använda anonyma funktioner
+- använda arrow-funktioner
+- loopa med `for...of`, `forEach` och `map`.
 
-- anonyma funktioner
+Exempel som du bör testa själv är markerade med 🛠️.
 
-- arrow-funktioner
+## Dokumentobjektmodellen (DOM)
 
-- loopa med for-of, forEach och map
+Filmer:
 
-# Dokument Objekt Modellen
+- [DOM och JavaScript 1, teori](https://youtu.be/4nuiKkSSUn4)
+- [DOM och JavaScript 2, teori + exempel 1](https://youtu.be/8c-hbmegwSw)
+- [DOM och JavaScript grunder 3, exempel 2](https://youtu.be/_dKXdbX5xHM)
+- [DOM och JavaScript grunder 4, exempel 3](https://youtu.be/Wwjssi5-3rA)
+- [DOM och JavaScript grunder 5, exempel 4](https://youtu.be/btifa98wKoQ)
+- [DOM och JavaScript grunder 6, exempel 5](https://youtu.be/-CJXgfZgN0k)
+- [DOM och JavaScript grunder 7, exempel 6](https://youtu.be/pL8FTzOWpfU)
 
-## Filmer til avsnittet
+Ett HTML-dokument består av ett antal så kallade dokumentobjekt. Objekten kan beskrivas med en trädstruktur, DOM-trädet.[^dom]
 
-![](../img/javascript/js-grunder-1.png) [DOM och JavaScript Grunder, Teori\
-![](../img/javascript/js-grunder-1.png)](https://youtu.be/4nuiKkSSUn4) [DOM och JavaScript Grunder, Teori + exempel 1\
-![](../img/javascript/js-grunder-1.png)](https://youtu.be/8c-hbmegwSw) [DOM och JavaScript grunder 3, exempel 2](https://youtu.be/_dKXdbX5xHM)
+![DOM-trädet för ett dokument med head, title, body, h1 och en tabell med två rader](../img/javascript/js-grunder-dom-trad.png)
 
-![](../img/javascript/js-grunder-1.png) [DOM och JavaScript grunder 4, exempel 3](https://youtu.be/Wwjssi5-3rA)
+Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
 
-![](../img/javascript/js-grunder-1.png) [DOM och JavaScript grunder 5, exempel 4](https://youtu.be/btifa98wKoQ)
+```html
+<html>
+  <head>
+    <title></title>
+  </head>
+  <body>
+    <h1></h1>
+    <table>
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+    </table>
+  </body>
+</html>
+```
 
-![](../img/javascript/js-grunder-1.png) [DOM och JavaScript grunder 6, exempel 5](https://youtu.be/-CJXgfZgN0k)
+## Programmera i JavaScript
 
-![](../img/javascript/js-grunder-1.png) [DOM och JavaScript grunder 7, exempel 6](https://youtu.be/pL8FTzOWpfU)
-
-## DOM i praktiken
-
-Ett html-dokument är uppbyggt av ett antal så kallade dokumentobjekt. Objekten kan beskrivas med en trädstruktur.
-
-![](../img/javascript/js-grunder-2.png)
-
-Förenklad html-kod som DOM-trädet ovan beskriver.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;html&gt;</strong></p>
-<p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;title&gt;&lt;/title&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;h1&gt;&lt;/h1&gt;</strong></p>
-<p><strong>&lt;table&gt;</strong></p>
-<p><strong>&lt;tr&gt;</strong></p>
-<p><strong>&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;</strong></p>
-<p><strong>&lt;/tr&gt;</strong></p>
-<p><strong>&lt;tr&gt;</strong></p>
-<p><strong>&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;</strong></p>
-<p><strong>&lt;/tr&gt;</strong></p>
-<p><strong>&lt;/table&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-<p><strong>&lt;/html&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-# 
-
-# Programmera i JavaScript
-
-## Variabler
+### Variabler
 
 #### let
 
-Variabler i JavaScript deklareras med nyckelordet ***let***. Det går att deklarera variabler utan nyckelordet let, men då blir dessa variabler globala. Detta bör undvikas!
+Variabler i JavaScript deklareras med nyckelordet `let`. Det går att skapa variabler utan nyckelord, men då blir de globala. Det ska du undvika.[^global]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>let x = 5;</strong></p>
-<p><strong>y = 3; // Bör undvikas!</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+let x = 5;
+y = 3; // Undvik!
+```
 
-|  |
-|----|
-| *Tidigare användes enbart **var** för att deklarera variabler. Nyckelordet skapade många problem och fel. **let** har andra [<u>egenskaper</u>](https://www.w3schools.com/js/js_let.asp) och fungerar mer naturligt.*![](../img/javascript/js-grunder-3.png) |
+Tidigare användes bara `var` för att deklarera variabler. Det orsakade många fel, eftersom en variabel som deklareras med `var` gäller i hela funktionen och inte bara i blocket där den deklareras. `let` fungerar mer som man förväntar sig.[^let]
 
 #### const
 
-Om variabelns värde inte kommer ändras efter tilldelning bör man använda nyckelordet ***const*** i stället för ***let,*** vilket är vanligt i JavaScript.
+Om variabelns värde inte ska ändras efter tilldelningen använder du `const` i stället för `let`. Det är vanligt i JavaScript.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>const x = 5;</strong></p>
-<p><strong>x = 3; // Fungerar inte, då variabelns värde inte får ändras.</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+const x = 5;
+x = 3; // Fel: en konstant kan inte tilldelas ett nytt värde.
+```
 
-## Villkor, operatorer och loopar
+### Villkor, operatorer och loopar
 
-Villkor, operatorer och loopar fungerar på samma sätt som i php och java.
+Villkor, operatorer och loopar fungerar på samma sätt som i PHP och Java.
 
 **if-satsen**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>if(x == 5){</strong></p>
-<p><strong>alert("x == " + x);</strong></p>
-<p><strong>}else{</strong></p>
-<p><strong>alert("x != " + x);</strong></p>
-<p><strong>}</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+if (x === 5) {
+  alert("x är 5");
+} else {
+  alert("x är inte 5");
+}
+```
 
 **for-loopen**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>for(let i = 0; i &lt; 5; i++){</strong></p>
-<p><strong>alert("i == " + i);</strong></p>
-<p><strong>}</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+for (let i = 0; i < 5; i++) {
+  alert("i = " + i);
+}
+```
 
-**\
-while-loopen**
+**while-loopen**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>let i = 0;</strong></p>
-<p><strong>while(i &lt; 5){</strong></p>
-<p><strong>alert("i == " + i);</strong></p>
-<p><strong>i++</strong></p>
-<p><strong>}</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+let i = 0;
+while (i < 5) {
+  alert("i = " + i);
+  i++;
+}
+```
 
-### Jämförelse operatorerna == eller ===
+#### Jämförelseoperatorerna == och ===
 
-Om du använder === testar du även att båda sidor är av samma datatyp. 0 === ”0” är inte sant, men 0 == ”0” är sant.
+Med `===` testar du även att båda sidor har samma datatyp. `0 === "0"` är falskt, men `0 == "0"` är sant. Använd `===` och `!==` om du inte har ett särskilt skäl att låta JavaScript omvandla datatyperna.[^jamforelse]
 
 ## Utskrifter med JavaScript
 
-Utskrifter kan ske på en mängd olika sätt i JavaScript. Här går jag igenom några metoder.
+JavaScript kan skriva ut på flera sätt. Här går vi igenom några.
 
 ### I konsolen
 
-Används ofta för att testa utan att webbsidan påverkas. För att se resultatet måste man i Chromium och Firefox högerklicka och välja Inspektera. Därefter välj Console.\
-![](../img/javascript/js-grunder-4.png)
+Konsolen används ofta för att testa utan att webbsidan påverkas. Du ser den i Chromium och Firefox genom att högerklicka på sidan, välja **Inspektera** och sedan fliken **Console** (Konsol).
 
-<table style="width:49%;">
-<colgroup>
-<col style="width: 49%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;script&gt;</strong></p>
-<p><strong>let</strong> sum = 4 + 3;</p>
-<p><strong>console.log("Summan = "</strong> + sum<strong>);</strong></p>
-<p><strong>&lt;/script&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+![Konsolen i Chromium med utskriften Summan = 7](../img/javascript/js-grunder-konsol.png)
 
-### Direkt i koden
-
-Om utskrift sker direkt i koden kan det se ut som följande.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;script&gt;</strong></p>
-<p><strong>document.write("&lt;p&gt;Hello World!&lt;/p&gt;");</strong></p>
-<p><strong>&lt;/script&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-Utskriften sker där script-elementet är placerad.
+```html
+<script>
+  const sum = 4 + 3;
+  console.log("Summan = " + sum);
+</script>
+```
 
 ### Meddelandefönster
 
-Här öppnas ett separat fönster som man sedan får ”klicka ner”.
+Här öppnas ett separat fönster som användaren måste stänga.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>alert("Meddelandefönster");</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+alert("Meddelandefönster");
+```
 
-### Inuti ett element (läsa in och modifiera dokumentobjekt)
+### I ett element
 
-Detta bygger på att man först läser in ett specifikt html-element (dokumentobjekt).
+Oftast skriver man ut i ett befintligt HTML-element. Då läser man först in elementet (dokumentobjektet) och ändrar sedan dess innehåll.[^document-write]
 
-#### Med unik ID, document.getElementById
+## Läsa in och ändra dokumentobjekt
 
-Man kan skriva in eller över text i ett html-element med ett unikt id.
+### Med unikt id: document.getElementById
+
+Du kan skriva in eller ersätta text i ett HTML-element som har ett unikt `id`.
 
 #### Exempel 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;body&gt;</p>
-<p>&lt;<strong>h1</strong>&gt;innerHTML&lt;/<strong>h1</strong>&gt;</p>
-<p>&lt;<strong>p id="txtOne"</strong>&gt;Lite text ...&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em>element </em></strong>= <em><strong>document</strong></em>.getElementById(<strong>"txtOne"</strong>);</p>
-<p><em><strong>element</strong></em>.<strong>innerHTML</strong> = <strong>"JavaScript skriver ut!"</strong>;</p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<body>
+  <h1>innerHTML</h1>
+  <p id="txtOne">Lite text ...</p>
+  <script>
+    const element = document.getElementById("txtOne");
+    element.innerHTML = "JavaScript skriver ut!";
+  </script>
+</body>
+```
 
-Att jag placerat scripten sist i koden och inte i headern eller separat fil beror på att elementet **\<p id=*"txtOne"*\>** först måste läsas in i webbläsaren innan koden körs. Detta problem kommer vi lösa senare då vi placerar all JavaScript-kod i separata filer
+Skriptet ligger sist i `body` eftersom elementet `<p id="txtOne">` måste vara inläst innan koden körs. Senare lägger vi JavaScript-koden i separata filer och löser problemet på ett annat sätt.
 
-##### innerHTML 
+#### innerHTML, textContent och innerText
 
-Denna egenskap tillåter även att man skriver in html-element. Det finns andra varianter som endast tillåter text. Oftast är dessa att föredra.
+`innerHTML` tolkar texten som HTML, så den kan även innehålla HTML-element. `textContent` och `innerText` skriver bara text. Oftast är de att föredra, eftersom text som kommer från användaren annars kan innehålla skadlig HTML-kod.[^innerhtml]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em>element </em></strong>= <em><strong>document</strong></em>.getElementById(<strong>"txtOne"</strong>);</p>
-<blockquote>
-<p><em><strong>element</strong></em>.<strong>innerText</strong> = <strong>"JavaScript skriver ut!"</strong>; <em>// Version 1</em></p>
-<p><em><strong>element</strong></em>.<strong>textContent</strong> = <strong>"JavaScript skriver ut!"</strong>; <em>// Version 2</em></p>
-</blockquote>
-<p>&lt;/<strong>script</strong>&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```js
+const element = document.getElementById("txtOne");
+element.textContent = "JavaScript skriver ut!"; // Version 1
+element.innerText = "JavaScript skriver ut!"; // Version 2
+```
 
-#### \
-För element av viss typ (tag name), document.getElementsByTagName
+### Element av viss typ: document.getElementsByTagName
 
-Lägg märke till plural s:et i metoden.
+Lägg märke till plural-s:et i metodens namn.
 
-Eftersom en tagg inte behöver förekomma ensam på sidan så lagras elementen alltid som en array. Även om det bara förekommer ett element av den valda taggen.
-
-.
+Eftersom en tagg kan förekomma flera gånger på sidan returnerar metoden alltid en samling av element, även om det bara finns ett element av den valda typen. Samlingen fungerar ungefär som en array: elementen har index från 0, och antalet finns i `length`.[^htmlcollection]
 
 #### Exempel 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>h1</strong>&gt;innerHTML&lt;/<strong>h1</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 1&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 2&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em><mark>elementArray</mark> </em></strong>= <em><strong>document</strong></em>.getElementsByTagName(<strong>"p"</strong>);</p>
-<p><em><strong><mark>elementArray</mark></strong></em>[0].<strong>innerText</strong> = <strong>"Första p-elementet"</strong>;</p>
-<p><em><strong><mark>elementArray</mark></strong></em>[1].<strong>innerText</strong> = <strong>"Andra p-elementet"</strong>;</p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<body>
+  <h1>innerHTML</h1>
+  <p>Lite text 1</p>
+  <p>Lite text 2</p>
+  <script>
+    const elements = document.getElementsByTagName("p");
+    elements[0].textContent = "Första p-elementet";
+    elements[1].textContent = "Andra p-elementet";
+  </script>
+</body>
+```
 
-#### Andra alternativ, document.getElement…
+### Andra sätt att hämta element
 
-|  |  |
-|:---|:---|
-| document.getElementsByClassName('x') | returnerar en ***array*** med alla element med klassnamnet x |
-| document.querySelector('x') | returnerar det första objektet som matchar x. Där x kan vara ett taggnamn, klassnamn, id eller annat attribut. |
-| document.getElementsByTagName('x') | returnerar en ***array*** med alla element med av taggen x. Där x kan vara, h1,p, section, div mm. |
+| Metod                                  | Returnerar                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `document.getElementsByClassName("x")` | En samling med alla element som har klassen `x`.                                                              |
+| `document.getElementsByTagName("x")`   | En samling med alla element av typen `x`, till exempel `h1`, `p`, `section` eller `div`.                      |
+| `document.querySelector("x")`          | Det första elementet som matchar CSS-selektorn `x`, till exempel `"p"`, `".klass"`, `"#id"` eller `"main p"`. |
+| `document.querySelectorAll("x")`       | En samling med alla element som matchar CSS-selektorn `x`.                                                    |
 
-### Skapa nytt element
+### Skapa ett nytt element
 
-Det går att skapa helt nya html-element med JavaScript. Vi kommer titta på hur man lägger till ett nytt "barn-element" (child) till ett befintligt element (parent) i koden.
+Med JavaScript kan du skapa helt nya HTML-element. Här lägger vi till ett nytt barnelement (_child_) i ett befintligt element (_parent_).
 
-Jag utgår från en numrerad lista, ***ol***, med ett antal list-element, ***li***. Tanken är att vi skall lägga till ett li-element sist i vår numrerad lista. JavaScript-koden ligger efter body i html-filen.
+Vi utgår från en numrerad lista, `ol`, med några listelement, `li`, och lägger till ett nytt `li` sist i listan.
 
 #### Exempel 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!DOCTYPE <strong>html</strong>&gt;</p>
-<p>&lt;<strong>html lang="sv"</strong>&gt;</p>
-<p>&lt;<strong>head</strong>&gt;</p>
-<p>&lt;<strong>meta charset="UTF-8"</strong>&gt;</p>
-<p>&lt;/<strong>head</strong>&gt;</p>
-<p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>main</strong>&gt;</p>
-<p>&lt;<strong>h2</strong>&gt;Lägg till element&lt;/<strong>h2</strong>&gt;</p>
-<p>&lt;<strong>ol id = "letterList"</strong>&gt;</p>
-<p>&lt;<strong>li</strong>&gt;AAAA&lt;/<strong>li</strong>&gt;</p>
-<p>&lt;<strong>li</strong>&gt;BBBB&lt;/<strong>li</strong>&gt;</p>
-<p>&lt;<strong>li</strong>&gt;CCCC&lt;/<strong>li</strong>&gt;</p>
-<p>&lt;<strong>li</strong>&gt;DDDD&lt;/<strong>li</strong>&gt;</p>
-<p>&lt;<strong>li</strong>&gt;EEEE&lt;/<strong>li</strong>&gt;</p>
-<p>&lt;/<strong>ol</strong>&gt;</p>
-<p>&lt;/<strong>main</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em>parent </em></strong>= <em><strong>document</strong></em>.querySelector(<strong>"ol"</strong>);</p>
-<p><strong>let <em>newChild </em></strong>= <em><strong>document</strong></em>.createElement(<strong>"li"</strong>);</p>
-<p><strong>let</strong> <strong>content</strong> = <em><strong>document</strong></em>.createTextNode(<strong>"FFFF Nytt!"</strong>); <em>// För att skapa text till LI</em></p>
-<p><em><strong>newChild</strong></em>.appendChild(<strong>content</strong>); <em>// Lägger till texten ovan.</em></p>
-<p><em><strong>parent</strong></em>.appendChild(<em><strong>newChild</strong></em>);</p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>html</strong>&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lägg till element</title>
+  </head>
+  <body>
+    <main>
+      <h2>Lägg till element</h2>
+      <ol id="letterList">
+        <li>AAAA</li>
+        <li>BBBB</li>
+        <li>CCCC</li>
+        <li>DDDD</li>
+        <li>EEEE</li>
+      </ol>
+    </main>
+    <script>
+      const parent = document.querySelector("ol");
+      const newChild = document.createElement("li");
+      const content = document.createTextNode("FFFF Nytt!"); // Texten till li
+      newChild.appendChild(content); // Lägger till texten i li
+      parent.appendChild(newChild); // Lägger till li sist i ol
+    </script>
+  </body>
+</html>
+```
 
-Här använder jag ***document***.querySelector(**"ol"**). Detta är en metod som hämtar första förekomsten av ett visst element. På så sätt slipper jag använda ett ID eller alternativ läsa in ol som element i en array på position 0.
+`document.querySelector("ol")` hämtar den första förekomsten av elementet `ol`. Då slipper vi använda ett id eller hämta elementet på index 0 i en samling.
 
-Här är "ol" ***parent*** till "li". Man säger hatt "li" är ***child*** till "ol". På samma sätt blir ***content*** ett child-element till "li".
+Här är `ol` förälder (_parent_) till `li`. Man säger att `li` är barn (_child_) till `ol`. På samma sätt blir textnoden `content` ett barn till `li`.
 
-Senare i momentet (längre ner) kommer vi fördjupa oss i hur man skapar dokumentobjekt. Detta kan upplevas som lite "knöligt" i JavaScript. Det är något som många frontendramverk förenklat hur man skapar dokumentobjekt.
+Längre ner i dokumentet fördjupar vi oss i hur man skapar dokumentobjekt. Det kan kännas lite omständligt i JavaScript, och det är något som många front-end-ramverk har förenklat.
 
-## Förändra stilmallen för ett element
+### Ändra stilen för ett element
 
-Det går att förändra stilmallen för olika html-element med hjälp av JavaScript.
+Med JavaScript kan du ändra stilen för HTML-element.
 
-### Exempel **🛠️\**
+#### Exempel 🛠️
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;h1&gt;style&lt;/h1&gt;</strong></p>
-<p><strong>&lt;p id=<em>"texOne"</em>&gt;<u>Lite</u> text 1&lt;/p&gt;</strong></p>
-<p><strong>&lt;script&gt;</strong></p>
-</blockquote>
-<p><strong>document.getElementById("texOne").style.color = "Red";</strong></p>
-<p><strong>document.getElementById("texOne").style.background = "Green";</strong></p>
-<p><strong>document.getElementById("texOne").style.fontFamily = "Arial";<br />
-</strong></p>
-<p><strong>document.getElementsByTagName("h1")[0].style.fontSize = "small" ;</strong></p>
-<blockquote>
-<p><strong>&lt;/script&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<body>
+  <h1>style</h1>
+  <p id="textOne">Lite text 1</p>
+  <script>
+    document.getElementById("textOne").style.color = "red";
+    document.getElementById("textOne").style.background = "green";
+    document.getElementById("textOne").style.fontFamily = "Arial";
+    document.getElementsByTagName("h1")[0].style.fontSize = "small";
+  </script>
+</body>
+```
 
-Om man i stilmallen skriver font-family blir detta oftast fontFamily i JavaScript.
+En CSS-egenskap med bindestreck, som `font-family`, skrivs i JavaScript i camelCase: `fontFamily`.
 
-En enklare variant är att referera till elementet med en variabel.
+Det blir enklare om du sparar elementet i en variabel:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;h1&gt;style&lt;/h1&gt;</strong></p>
-<p><strong>&lt;p id=<em>"texOne"</em>&gt;<u>Lite</u> text 1&lt;/p&gt;</strong></p>
-<p><strong>&lt;script&gt;</strong></p>
-<p><strong>let <mark>element</mark> = getElementById("texOne");</strong></p>
-</blockquote>
-<p><strong><mark>element</mark>.style.color = "Red";</strong></p>
-<p><strong><mark>element</mark>.style.background = "Green";</strong></p>
-<p><strong><mark>element</mark>.style.fontFamily = "Arial";<br />
-</strong></p>
-<p><strong>document.getElementsByTagName("h1")[0].style.fontSize = "small" ;</strong></p>
-<blockquote>
-<p><strong>&lt;/script&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<body>
+  <h1>style</h1>
+  <p id="textOne">Lite text 1</p>
+  <script>
+    const element = document.getElementById("textOne");
+    element.style.color = "red";
+    element.style.background = "green";
+    element.style.fontFamily = "Arial";
+    document.getElementsByTagName("h1")[0].style.fontSize = "small";
+  </script>
+</body>
+```
 
-## 
-
-## Array och Repetitionssatser
+## Arrayer och loopar
 
 ### Array
 
-I JavaScript fungerar detta på liknande sätt som i php.
+Arrayer fungerar ungefär som i PHP. En array kan deklareras på olika sätt:
 
-Deklarationen av en array kan göras på olika sätt.
+```js
+const arrayOne = new Array(); // Skapar en tom array
+const arrayTwo = []; // Skapar en tom array (vanligast)
+const arrayThree = [1, 2, 3, 4]; // Skapar en array med tal
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>const arrayOne = new Array(); // Skapar tom array</strong></p>
-<p><strong>const arrayTwo = []; // Skapar tom array</strong></p>
-<p><strong>const arrayThree = [1,2,3,4]; // Skapar och initierar en array med tal</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Lägg till värden sist i en array:
 
-Lägga till värden (sist) i en array.
+```js
+arrayTwo.push(1);
+arrayTwo.push(2);
+arrayTwo.push(3);
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>arrayOne.push(1);</strong></p>
-<p><strong>arrayOne.push(2);</strong></p>
-<p><strong>arrayOne.push(3);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Skriv ut värdet på en viss position i arrayen:
 
-Utskrift av innehållet på en viss position i array:en.
+```js
+console.log(arrayTwo[2]); // 3
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>document.write(arrayOne[2]);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Arrayen deklareras med `const` trots att innehållet ändras. `const` hindrar bara att variabeln tilldelas en ny array, inte att arrayens innehåll ändras.
 
-### Loopar med array
+### Loopar med arrayer
 
-Metoden "**document.getElementsByTagName**" returnerar ***alltid*** en array av html-element. Detta är naturligt då ett visst element kan förekomma flera gånger på samma sida. Även om det i vissa fall endast finns ett element av en viss typ så returneras en array. Elementet ligger då naturligtvis på position 0 och arrayen får längden (length) 1.
+`document.getElementsByTagName` returnerar alltid en samling av HTML-element, eftersom ett element kan förekomma flera gånger på samma sida. Om det bara finns ett element av typen ligger det på index 0, och samlingens längd (`length`) är 1.
 
-### for - loopen
+### for-loopen
 
 #### Exempel 🛠️
 
-Exempel med for-loop
+```html
+<script>
+  const words = ["hello", "-", "world", "!"];
+  for (let i = 0; i < words.length; i++) {
+    console.log(words[i]);
+  }
+</script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;script&gt;</strong></p>
-<p>const arrayOne = ["hello", "-","world","!"];</p>
-<p>for(let i = 0; i&lt;arrayOne.length; i++){</p>
-<p>document.write(arrayOne[i]);</p>
-<p>}</p>
-<p><strong>&lt;/script&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+### for...of-loopen
 
-### for-of loopen
+Om du gillar `foreach` i PHP finns något liknande i JavaScript:
 
-För er som gillar att använda foreach-alternativet så finns det även något liknande i JavaScript.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;script&gt;</strong></p>
-<p>const arrayOne = ["hello", "-","world","!"];</p>
-<p><strong>for(const item of arrayOne){</strong></p>
-<p><strong>console.log(item);</strong></p>
-<p><strong>}</strong></p>
-<p><strong>&lt;/script&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```html
+<script>
+  const words = ["hello", "-", "world", "!"];
+  for (const word of words) {
+    console.log(word);
+  }
+</script>
+```
 
 #### Exempel 🛠️
 
-Exempel med for-loop och ***document.getElementsByTagName***. JS-koden byter endast textfärgen på alla p-element på sidan.
+Här kombineras `for...of` med `document.getElementsByTagName`. Koden ändrar textfärgen på alla `p`-element på sidan.
 
-#### 
+```html
+<body>
+  <h1>for...of</h1>
+  <p>Lite text 1</p>
+  <p>Lite text 2</p>
+  <p>Lite text 3</p>
+  <script>
+    const elements = document.getElementsByTagName("p");
+    for (const element of elements) {
+      element.style.color = "red";
+    }
+  </script>
+</body>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>h1</strong>&gt;innerHTML&lt;/<strong>h1</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 1&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 2&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>p</strong>&gt;Lite text 3&lt;/<strong>p</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>const <em><mark>elementArray</mark> </em></strong>= <em><strong>document</strong></em>.getElementsByTagName(<strong>"p"</strong>);</p>
-<blockquote>
-<p><strong>for(const element of <em><mark>elementArray</mark></em>){</strong></p>
-<p><strong><em><mark>element</mark></em>.style.color = "Red";</strong></p>
-</blockquote>
-<p><strong>}</strong></p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p></td>
-</tr>
-</tbody>
-</table>
+### Loopar med forEach och map
 
-### Repetitionssatser med forEach och map
+Arrayer har metoden `forEach`, som är en kortare variant av for-loopen. Metoden `map` loopar också igenom en array, men skapar en ny array av de värden som funktionen returnerar. Båda tar en funktion som parameter, och funktionen anropas med varje element i arrayen.[^foreach-map]
 
-I JavaScripts klass Array finns det en komprimerad version av for-loopen, ***forEach***. Metoden ***map*** i klassen Array loopar även den igenom en array men med skillnaden att den skapar en ny array. Gemensamt för bägge är att varje element skickas som parameter till en bestämd funktion.
+`map` används mycket i ramverk och bibliotek som React.
 
-Map används mycket i ramverk/bibliotek som React.
+#### Exempel med forEach och map 🛠️
 
-### Exempel forEach och map tillsammans **🛠️**
-
-Bägge metoderna tar som parameter en funktion som körs för varje position i arrayen. Skillnaden är att funktionen kopplad till map måste returnera då en ny array skapas.
-
-Exemplet nedan visar hur vi bygger upp en ul-lista med olika namn som ligger i en array.
+Exemplet bygger upp en `ul`-lista med namn som ligger i en array. Funktionerna skrivs som arrow-funktioner, som vi går igenom i avsnittet [Anonyma funktioner och arrow-funktioner](#anonyma-funktioner-och-arrow-funktioner).
 
 **test.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Funktioner i JS&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p><em>&lt;!-- "ul" där vi med JS lägger till 5 namn placerade i "li" --&gt;</em></p>
-<p>&lt;ul&gt;&lt;/ul&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const nameArr = ['Henrik', 'Eva', 'Jan', 'Lisa', 'René'];</p>
-<p><em>// ------------ MAP ------------</em></p>
-<p>const liArr = nameArr.map(name =&gt; {</p>
-<p>let li = document.createElement('li');</p>
-<p>li.textContent= name;</p>
-<p>return li;</p>
-<p>})</p>
-<p>const ulFragment = document.createDocumentFragment();</p>
-<p><em>// ------------ FOR-EACH ------------</em></p>
-<p>liArr.forEach(li =&gt; ulFragment.appendChild(li));</p>
-<p>const ul = document.querySelector('ul');</p>
-<p>ul.appendChild(ulFragment);</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funktioner i JS</title>
+  </head>
+  <body>
+    <!-- ul där JavaScript lägger till fem namn i li-element -->
+    <ul></ul>
+    <script>
+      const names = ["Henrik", "Eva", "Jan", "Lisa", "René"];
 
-Samma exempel som ovan men med **for - of**.
+      // ------------ map ------------
+      const listItems = names.map((name) => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        return li;
+      });
 
-**test.html**
+      // ------------ forEach ------------
+      const ul = document.querySelector("ul");
+      listItems.forEach((li) => ul.appendChild(li));
+    </script>
+  </body>
+</html>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;Funktioner i JS&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;!-- "ul" där vi med JS lägger till 5 namn placerade i "li" --&gt;</p>
-<p>&lt;ul&gt;&lt;/ul&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;script&gt;</p>
-<p>const nameArr = ['Henrik', 'Eva', 'Jan', 'Lisa', 'René'];</p>
-<p>const ulFragment = document.createDocumentFragment();</p>
-<p>const ul = document.querySelector('ul');</p>
-<p>// ------------ for-of ------------</p>
-<p>for (const name of nameArr) {</p>
-<p>const li = document.createElement('li');</p>
-<p>li.textContent = name;</p>
-<p>ulFragment.appendChild(li);</p>
-<p>}</p>
-<p>ul.appendChild(ulFragment);</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Samma exempel med `for...of`:
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funktioner i JS</title>
+  </head>
+  <body>
+    <!-- ul där JavaScript lägger till fem namn i li-element -->
+    <ul></ul>
+    <script>
+      const names = ["Henrik", "Eva", "Jan", "Lisa", "René"];
+      const ul = document.querySelector("ul");
+
+      // ------------ for...of ------------
+      for (const name of names) {
+        const li = document.createElement("li");
+        li.textContent = name;
+        ul.appendChild(li);
+      }
+    </script>
+  </body>
+</html>
+```
 
 ## Funktioner
 
-Vi tittar på funktioner i JavaScript för att kunna dra nytta av detta när vi går in på händelsehantering.
+Vi tittar på funktioner för att kunna använda dem i händelsehanteringen.
 
-En funktion består av kodavsnitt som exekveras när ett anrop av funktionen sker. Om man vill att funktionen ska returnera ett värde så använder man nyckelordet "return".
+En funktion är ett kodavsnitt som körs när funktionen anropas. Om funktionen ska returnera ett värde använder du nyckelordet `return`.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;script&gt;</strong></p>
-<p><strong>function myFunction(){</strong></p>
-<p><strong>kod…</strong></p>
-<p><strong>return ….; // Endast om funktionen skall returnera något.</strong></p>
-<p><strong>}</strong></p>
-<p><strong>&lt;/script&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+function myFunction() {
+  // Kod ...
+  return 42; // Bara om funktionen ska returnera något
+}
+```
 
-Anrop av funktionen sker genom att ange funktionens namn.
+Funktionen anropas med sitt namn följt av parenteser:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>&lt;script&gt;</strong></p>
-<p><strong>myFunction();</strong></p>
-<p><strong>&lt;/script&gt;</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+myFunction();
+```
 
-### \
-Exempel **🛠️**
+### Exempel 🛠️
 
-Jag börjar med att skapa en funktion, ***sum(x, y)***, som returnerar summan av de två tal som skickas till funktionen. Funktionen skapas i en separat fil.
+Funktionen `sum(x, y)` returnerar summan av de två tal som skickas till den. Funktionen ligger i en separat fil.
 
 **calc.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>function</strong> <em>sum</em>(x, y){</p>
-<p><strong>let</strong> sum = x + y;</p>
-<p><strong>return</strong> sum;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```js
+function sum(x, y) {
+  return x + y;
+}
+```
 
-Html-filen läser in ***calc.js*** i ***head***. I ***body*** så skriver vi in JavaScript direkt i koden. Koden anropar funktionen sum med talen 5 och 3. Resultatet tas emot av variabeln ***summa***. Därefter skrivs resultatet ut på webbsidan.
+HTML-filen läser in `calc.js` i `head`. I `body` anropar ett skript funktionen `sum` med talen 3 och 5. Resultatet sparas i variabeln `result` och skrivs sedan ut på sidan.
 
 **index.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE <strong>html</strong>&gt;</p>
-<p>&lt;<strong>html lang="sv"</strong>&gt;</p>
-<p>&lt;<strong>head</strong>&gt;</p>
-<p>&lt;<strong>meta charset="UTF-8"</strong>&gt;</p>
-<p>&lt;<strong>title</strong>&gt;Kalk&lt;/<strong>title</strong>&gt;</p>
-<p><mark>&lt;<strong>script src="calc.js"</strong>&gt;&lt;/<strong>script</strong>&gt;</mark> <em>&lt;!-- Läser in js-filen --&gt;</em></p>
-<p>&lt;/<strong>head</strong>&gt;</p>
-<p>&lt;<strong>body</strong>&gt;</p>
-<p>&lt;<strong>h1</strong>&gt;Kalkylator&lt;/<strong>h1</strong>&gt;</p>
-<p>&lt;<strong>script</strong>&gt;</p>
-<p><strong>let <em>summa </em></strong>= <em><strong>sum</strong></em>(3,5);</p>
-<p><em><strong>document</strong></em>.write(<strong>"&lt;p&gt; summan = "</strong> + <em><strong>summa</strong></em> + <strong>"&lt;/p&gt;"</strong>);</p>
-<p>&lt;/<strong>script</strong>&gt;</p>
-<p>&lt;/<strong>body</strong>&gt;</p>
-<p>&lt;/<strong>html</strong>&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-## 
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kalk</title>
+    <script src="calc.js"></script>
+    <!-- Läser in js-filen -->
+  </head>
+  <body>
+    <h1>Kalkylator</h1>
+    <p id="output"></p>
+    <script>
+      const result = sum(3, 5);
+      document.getElementById("output").textContent = "Summan = " + result;
+    </script>
+  </body>
+</html>
+```
 
 ## Händelsehantering och inläsning av data
 
-Alla dokumentobjekt (html-element) kan utlösa händelser som sedan startar ett JavaScript i form av ett funktionsanrop. Nedan beskrivs några vanliga händelser som kan utlösas. Fler finner man på [<u>http://www.w3schools.com/tags/ref_eventattributes.asp</u>](http://www.w3schools.com/tags/ref_eventattributes.asp).
+Alla dokumentobjekt (HTML-element) kan utlösa händelser som sedan anropar en JavaScript-funktion. Här är några vanliga händelser. Fler finns i MDN:s [lista över händelser](https://developer.mozilla.org/en-US/docs/Web/API/Element#events).
 
-|              |                                |
-|--------------|--------------------------------|
-| **Attribut** | **Händelse**                   |
-| click        | Musklick                       |
-| dblclick     | Dubbelklick med musen          |
-| keydown      | En knapp trycks ned            |
-| keyup        | En knapp släpps upp            |
-| submit       | När ett formulär skall skickas |
-| mouseover    | Muspekaren går över objektet   |
-| mouseout     | Muspekaren lämnar objektet     |
-| load         | Objektet har laddats           |
+| Händelse    | Inträffar när                            |
+| ----------- | ---------------------------------------- |
+| `click`     | man klickar med musen                    |
+| `dblclick`  | man dubbelklickar med musen              |
+| `keydown`   | en tangent trycks ned                    |
+| `keyup`     | en tangent släpps upp                    |
+| `input`     | värdet i ett formulärfält ändras         |
+| `submit`    | ett formulär ska skickas                 |
+| `mouseover` | muspekaren förs in över elementet        |
+| `mouseout`  | muspekaren lämnar elementet              |
+| `load`      | sidan eller objektet har laddats färdigt |
 
-För att skapa en händelselyssnare ska följande steg implementeras.
+En händelselyssnare skapas i två steg:
 
-- Skapa den funktion som skall anropas då händelsen utlöses.
+1. Skapa den funktion som ska anropas när händelsen inträffar.
+2. Registrera händelsen på rätt element med `addEventListener` och ange funktionen:
 
-- Registrera så att rätt element känner av en viss händelse och anropar funktionen som skapades ovan.
+   ```js
+   element.addEventListener("händelse", funktionensNamn);
+   ```
 
-Problemet kommer bli att man inte kan registrera några händelser innan hela sidan är laddad. Om vi har javascripten i en separat fil så kommer den laddas före själva sidan med alla dokumentobjekt.
+Händelser kan bara registreras på element som redan finns. Om JavaScript-koden ligger i en separat fil som läses in i `head` körs den innan resten av sidan har lästs in. Lös det genom att lägga till attributet `defer` på `script`-elementet. Då väntar webbläsaren med att köra skriptet tills hela HTML-dokumentet är inläst:[^defer]
 
-För att lösa detta kan man skapa en händelsehanterare som exekverar när sidan är laddad. I funktionen kopplad till load-händelsen placeras sedan övriga händelsehanterare. Nedan följer en mall för detta
+```html
+<script src="script/script.js" defer></script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>function</strong> <em>init</em>(){</p>
-<p><em>// Registrera övriga händelser här</em></p>
-<p>Objektet.addEventListener(<strong>"händelse"</strong>, funktionens_namn);</p>
-<p>}</p>
-<p><em><strong>window</strong></em>.addEventListener(<strong>"load"</strong>,<em>init</em>); <em>// Placeras längst ner i JavaScript-filen</em></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-En händelse registreras på följande sätt
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>Objektet.addEventListener<strong>("händelse", funktionens_namn);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-### 
+> [!NOTE]
+> I exemplen reagerar även rubriker, stycken och bilder på klick. Det fungerar med mus, men inte med tangentbord. I riktiga projekt bör det man ska klicka på vara en knapp (`button`) eller en länk (`a`).
 
 ### Praktiska exempel med händelsehantering
 
 #### Exempel 1 🛠️
 
-Vi skapar i detta exempel en sida där rubriken reagerar på ett ”klick” och byter innehåll.
+Rubriken reagerar på ett klick och byter innehåll.
 
-Först skapar vi html-sidan.
+Skapa först HTML-sidan:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang=<em>"sv"</em>&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;title&gt;JavaScript&lt;/title&gt;</p>
-<p>&lt;meta charset=<em>"UTF-8"</em>&gt;</p>
-<p>&lt;script type=<em>"text/javascript"</em> src=<em>"script/script.js"</em>&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h2 id=<em>"headOne"</em>&gt;Klicka på rubriken&lt;/h2&gt;</p>
-<p>&lt;p&gt;bla bla ...&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <h2 id="headOne">Klicka på rubriken</h2>
+    <p>bla bla ...</p>
+  </body>
+</html>
+```
 
-Därefter skapar vi JavaScript-filen med namnet ***script.js*** och ligger i underkatalogen ***script***.
+Skapa sedan JavaScript-filen `script.js` i underkatalogen `script`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><em>/**</em></p>
-<p><em>* Anropas efter att sidan laddats klart. Se längst ner!</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>init</em>(){</p>
-<p><strong>let</strong> element = <em><strong>document</strong></em>.getElementById(<strong>'headOne'</strong>);</p>
-<p>element.addEventListener(<strong>"click"</strong>,<em>changeTxt</em>);</p>
-<p>}</p>
-<p><em>/**</em></p>
-<p><em>* Anropas då man klickar på elementet med id = headOne</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>changeTxt</em>(e){</p>
-<p><em><strong>document</strong></em>.getElementById(<strong>"headOne"</strong>).<strong>innerHTML</strong> = <strong>"Nytt innehåll"</strong>;</p>
-<p><em>// Alternativ lösning. Bra om flera element delar samma funktion.</em></p>
-<p>e.<strong>target</strong>.<strong>innerHTML</strong> = <strong>"Nytt innehåll"</strong>;</p>
-<p>}</p>
-<p><em>/**</em></p>
-<p><em>* Skapar en händelselyssnare till sidan som skall anropa init()-</em></p>
-<p><em>* funktionen ovan. Triggas när sidan laddat klart "load"</em></p>
-<p><em>*/</em></p>
-<p><em><strong>window</strong></em>.addEventListener(<strong>"load"</strong>,<em>init</em>);</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+/**
+ * Anropas när man klickar på elementet med id="headOne".
+ */
+function changeText(e) {
+  document.getElementById("headOne").textContent = "Nytt innehåll";
+  // Alternativ lösning. Bra om flera element delar samma funktion.
+  e.currentTarget.textContent = "Nytt innehåll";
+}
+
+const heading = document.getElementById("headOne");
+heading.addEventListener("click", changeText);
+```
+
+Parametern `e` är ett händelseobjekt med information om händelsen. `e.currentTarget` är elementet som händelselyssnaren sitter på.
 
 #### Exempel 2 🛠️
 
-I detta exempel skapar vi ett formulär där ett värde kan matas in. När man klickar på knappen skall kvadraten på det inmatade talet beräknas och skrivas ut i ett div-element.
+Ett formulär där man skriver in ett tal. När man klickar på knappen beräknas kvadraten på talet och skrivs ut i ett `div`-element.
 
-![](../img/javascript/js-grunder-5.png)
+![Textrutan med talet 12, knappen Kvadrera och resultatet 144](../img/javascript/js-grunder-kvadrera.png)
 
-**Html-sidan**
+**HTML-sidan**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang=<em>"sv"</em>&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;title&gt;JavaScript&lt;/title&gt;</p>
-<p>&lt;meta charset=<em>"UTF-8"</em>&gt;</p>
-<p>&lt;script type=<em>"text/javascript"</em> src=<em>"script/script.js"</em>&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;form&gt;</p>
-<p>&lt;input type=<em>"text"</em> size=<em>"10"</em> id=<em>"digit"</em> value=<em>"10"</em>&gt;</p>
-<p>&lt;button type=<em>"button"</em> id=<em>"calc"</em>&gt;Kvadrera&lt;/button&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;div id=<em>"result"</em>&gt;&lt;/div&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <form>
+      <input type="text" size="10" id="digit" value="10" aria-label="Tal" />
+      <button type="button" id="calc">Kvadrera</button>
+    </form>
+    <div id="result"></div>
+  </body>
+</html>
+```
 
-I javascriptet skall vi hämta värdet från input-rutan. Detta gör man med
+Värdet i textrutan hämtas med:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong><em>document</em>.getElementById('digit').value</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+document.getElementById("digit").value;
+```
 
-Därefter skall värdet lagras i variabeln number. Eftersom allt som läses in tolkas som text måste vi omvandla till heltal. Detta gör vi med funktionen
+Allt som läses in från en textruta är text, så värdet måste omvandlas till ett tal. Det gör du med funktionen `Number()`:[^number]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong><em>parseInt</em>();</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+let number = Number(document.getElementById("digit").value);
+```
 
-Hela inläsningen ser då ut som nedan
+Hela JavaScript-filen:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>let number = <em>parseInt</em>(<em>document</em>.getElementById('digit').value);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```js
+/**
+ * Anropas när man klickar på knappen med id="calc".
+ */
+function calculate() {
+  let number = Number(document.getElementById("digit").value);
+  number *= number;
+  document.getElementById("result").textContent = number;
+}
 
-Vår JavaScript-fil i sin helhet.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><em><strong>/**</strong></em></p>
-<p><em><strong>* Anropas efter att sidan laddats klart. Se längst ner!</strong></em></p>
-<p><em><strong>*/</strong></em></p>
-<p><strong>function <em>init</em>(){</strong></p>
-<p><strong>let element = <em>document</em>.getElementById('calc');</strong></p>
-<p><strong>element.addEventListener("click",<em>calculate</em>);</strong></p>
-<p><strong>}</strong></p>
-<p><em><strong>/**</strong></em></p>
-<p><em><strong>* Anropas då man klickar på knapp med id = calc</strong></em></p>
-<p><em><strong>*/</strong></em></p>
-<p><strong>function <em>calculate</em>(e){</strong></p>
-<p><strong>let number = <em>parseInt</em>(<em>document</em>.getElementById('digit').value);</strong></p>
-<p><strong>number *= number;</strong></p>
-<p><strong><em>document</em>.getElementById('result').innerHTML = number;</strong></p>
-<p><strong>}</strong></p>
-<p><em><strong>/**</strong></em></p>
-<p><em><strong>* Skapar en händelselyssnare till sidan som skall anropa init()-</strong></em></p>
-<p><em><strong>* funktionen ovan. Lyssnar när sidan laddat klart "load"</strong></em></p>
-<p><em><strong>*/</strong></em></p>
-<p><strong><em>window</em>.addEventListener("load",<em>init</em>);</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+document.getElementById("calc").addEventListener("click", calculate);
+```
 
 #### Exempel 3 🛠️
 
-Detta enkla exempel visar hur man kan kontrollera ett inmatningsfält i ett formulär. Om fältet är felaktigt ifyllt så skickas inte formulärdatan. Samtidigt skall bakgrunden på fältet färgas rött och en meddelanderuta visas (alert). Vi kommer bara kontrollera om fältet för e-post innehåller ett @ eller inte.
+Exemplet visar hur man kontrollerar ett inmatningsfält i ett formulär. Om fältet är felaktigt ifyllt skickas inte formuläret. I stället blir fältets bakgrund röd och ett meddelande visas. Vi kontrollerar bara om fältet för e-post innehåller ett `@`.[^email]
 
-![](../img/javascript/js-grunder-6.png) ![](../img/javascript/js-grunder-7.png)
+![Formuläret med fältet E-post och knappen Skicka](../img/javascript/js-grunder-epost.png)
 
-Html-sidan
+![Fältet E-post med röd bakgrund efter en felaktig adress](../img/javascript/js-grunder-epost-fel.png)
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang=<em>"sv"</em>&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;title&gt;JavaScript&lt;/title&gt;</p>
-<p>&lt;meta charset=<em>"UTF-8"</em>&gt;</p>
-<p>&lt;script type=<em>"text/javascript"</em> src=<em>"script/script.js"</em>&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;form id=<em>"myForm"</em> method = <em>"get"</em> action=<em>"nySida.php"</em>&gt;</p>
-<p>&lt;label&gt;E-post: &lt;/label&gt;</p>
-<p>&lt;input type=<em>"text"</em> size=<em>"10"</em> id=<em>"mail"</em>&gt;</p>
-<p>&lt;button type=<em>"submit"</em>&gt;Skicka&lt;/button&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;div id=<em>"result"</em>&gt;&lt;/div&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+**HTML-sidan**
 
-För att slippa fel kan man skapa sidan nySida.php
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <form id="myForm" method="get" action="nySida.php">
+      <label for="mail">E-post:</label>
+      <input type="text" size="10" id="mail" name="mail" />
+      <button type="submit">Skicka</button>
+    </form>
+  </body>
+</html>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;?php</strong></p>
-<p><strong><em>header</em>('Content-type: text/plain; charset=utf-8');</strong></p>
-<p><strong>echo "Din e-post: " . $_GET["mail"];</strong></p>
-<p><strong>?&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+Formuläret skickar e-postadressen till `nySida.php`. Om du har tillgång till PHP kan du skapa sidan för att se vad som skickas:
 
-I vår JavaScript-fil får vi nu utnyttja inparametern e till vår funktion. Börjar nu plocka bort kommentarer som nu känns överflödiga.
+```php
+<?php
+header("Content-Type: text/plain; charset=utf-8");
+echo "Din e-post: " . ($_GET["mail"] ?? "");
+```
 
-JavaScript-filen i sin helhet
+Nu använder vi parametern `e` i funktionen.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>function</strong> <em>init</em>(){</p>
-<p><strong>let</strong> element = <em><strong>document</strong></em>.getElementById(<strong>'myForm'</strong>);</p>
-<p>element.addEventListener(<strong>"submit"</strong>,<em>evaluate</em>);</p>
-<p>}</p>
-<p><em>/**</em></p>
-<p><em>* Anropas då formuläret (id = myForm) skall skickas.</em></p>
-<p><em>* Om textfältet med id=mail inte innhåller @ så stannar</em></p>
-<p><em>* Man kvar på sidan och text-fältet får röd bakgrundsfärg.</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>evaluate</em>(e){</p>
-<p><strong>let</strong> text = <em><strong>document</strong></em>.getElementById(<strong>'mail'</strong>).<strong>value</strong>;</p>
-<p><em>// indexOf() returnerar -1 om texten inte finns</em></p>
-<p><strong>if</strong>(text.indexOf(<strong>"@"</strong>) == -1){</p>
-<p><em>alert</em>(<strong>"Felaktig e-post!"</strong>);</p>
-<p>e.preventDefault(); <em>// Ser till att vi stannar kvar på sidan</em></p>
-<p><em>// Färgar bakgrunden röd</em></p>
-<p><em><strong>document</strong></em>.getElementById(<strong>'mail'</strong>).<strong>style</strong>.<strong>background</strong> = <strong>"red"</strong>;</p>
-<p>}</p>
-<p>}</p>
-<p><em><strong>window</strong></em>.addEventListener(<strong>"load"</strong>,<em>init</em>);</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+**JavaScript-filen**
 
-Om man vill testa om ett fält är tomt kan man skriva i funktionen evaluate()
+```js
+/**
+ * Anropas när formuläret med id="myForm" ska skickas.
+ * Om textfältet med id="mail" inte innehåller @ stannar
+ * man kvar på sidan och textfältet får röd bakgrund.
+ */
+function validate(e) {
+  const field = document.getElementById("mail");
+  if (!field.value.includes("@")) {
+    alert("Felaktig e-post!");
+    e.preventDefault(); // Stoppar formuläret, så att vi stannar kvar på sidan
+    field.style.background = "red";
+  }
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>if(text.trim().length === 0)</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+document.getElementById("myForm").addEventListener("submit", validate);
+```
 
-#### Exempel 4 🛠️ 
+Vill du testa om ett fält är tomt kan du skriva så här i `validate()`:
 
-Koppla flera element till samma händelsehanterare.
+```js
+if (field.value.trim().length === 0) {
+  // Fältet är tomt eller innehåller bara blanksteg
+}
+```
 
-Om man klickar på ett av styckena skall texten i det stycket visas i div-elementet och inuti ett h1-h4 element.
+#### Exempel 4 🛠️
 
-Html-filen.
+Flera element kopplas till samma händelsehanterare. När man klickar på ett av styckena visas stycket text i `div`-elementet, inuti ett `h1`–`h4`-element.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang=<em>"sv"</em>&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;title&gt;JavaScript&lt;/title&gt;</p>
-<p>&lt;meta charset=<em>"UTF-8"</em>&gt;</p>
-<p>&lt;script type=<em>"text/javascript"</em> src=<em>"script/script.js"</em>&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;p id = <em>"p1"</em>&gt;Text 1&lt;/p&gt;</p>
-<p>&lt;p id = <em>"p2"</em>&gt;Text 2&lt;/p&gt;</p>
-<p>&lt;p id = <em>"p3"</em>&gt;Text 3&lt;/p&gt;</p>
-<p>&lt;p id = <em>"p4"</em>&gt;Text 4&lt;/p&gt;</p>
-<p>&lt;div id=<em>"display"</em>&gt;&lt;/div&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+**HTML-filen**
 
-JavaScriptfilen utnyttjar lite stränghantering för att klara uppgiften. Funktionen init() skulle kunna göras bättre.
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <p id="p1">Text 1</p>
+    <p id="p2">Text 2</p>
+    <p id="p3">Text 3</p>
+    <p id="p4">Text 4</p>
+    <div id="display"></div>
+  </body>
+</html>
+```
 
-JavaScript-filen
+JavaScript-filen använder lite stränghantering för att välja rubriknivå. Registreringen av händelserna skulle kunna göras bättre med en loop.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>function</strong> <em>init</em>(){</p>
-<p><em><strong>document</strong></em>.getElementById(<strong>'p1'</strong>).addEventListener(<strong>"click"</strong>,<em>display</em>);</p>
-<p><em><strong>document</strong></em>.getElementById(<strong>'p2'</strong>).addEventListener(<strong>"click"</strong>,<em>display</em>);</p>
-<p><em><strong>document</strong></em>.getElementById(<strong>'p3'</strong>).addEventListener(<strong>"click"</strong>,<em>display</em>);</p>
-<p><em><strong>document</strong></em>.getElementById(<strong>'p4'</strong>).addEventListener(<strong>"click"</strong>,<em>display</em>);</p>
-<p>}</p>
-<p><em>/**</em></p>
-<p><em>* Anropas då man klickar på p-element med id = p1-4</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>display</em>(e){</p>
-<p><strong>let</strong> txtToDisplay = e.<strong>currentTarget</strong>.<strong>innerHTML</strong>;</p>
-<p><strong>let</strong> nr = <em>parseInt</em>(e.<strong>target</strong>.<strong>id</strong>.substring(1, 2));</p>
-<p><em><strong>document</strong></em>.getElementById(<strong>'display'</strong>).<strong>innerHTML</strong> = <strong>"&lt;h"</strong>+nr+<strong>"&gt;"</strong> + txtToDisplay + <strong>"&lt;/h"</strong>+nr+<strong>"&gt;"</strong>;</p>
-<p>}</p>
-<p><em><strong>window</strong></em>.addEventListener(<strong>"load"</strong>,<em>init</em>);</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+**JavaScript-filen**
+
+```js
+/**
+ * Anropas när man klickar på p-elementen med id="p1" till id="p4".
+ */
+function display(e) {
+  const text = e.currentTarget.textContent;
+  const nr = Number(e.currentTarget.id.slice(1)); // "p3" ger 3
+  document.getElementById("display").innerHTML =
+    "<h" + nr + ">" + text + "</h" + nr + ">";
+}
+
+document.getElementById("p1").addEventListener("click", display);
+document.getElementById("p2").addEventListener("click", display);
+document.getElementById("p3").addEventListener("click", display);
+document.getElementById("p4").addEventListener("click", display);
+```
+
+Här fungerar `innerHTML` eftersom texten kommer från vår egen sida och vi vill skapa ett rubrikelement.
 
 #### Exempel 5 🛠️
 
-Detta exempel visar en mycket enkel bildvisare. Här kommer vi bara använda en bild, eller rättare sagt två.
+En mycket enkel bildvisare. När man klickar på miniatyrbilden visas en större bild på sidan.
 
-När man klickar på miniatyrbilden skall en större bild visas på sidan.
+- Döp en valfri bild till `b1.png`. JPG går också bra, men döp den då till `b1.jpg` och ändra i koden.
+- Skapa en miniatyr av bilden och döp den till `b1thumb.png`.
+- Spara bilderna i underkatalogen `img`.
 
-- Döp en valfri bild till b1.png. Det går bra med jpg men ändra då namn till b1.jpg.
+**HTML-filen**
 
-- Skapa en miniatyr av b1.png och döp den till b1thumb.png
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <h1>Enkel bildvisare</h1>
+    <img id="i1" src="img/b1thumb.png" alt="Skidåkare" />
+    <div><img id="imgView" alt="" /></div>
+  </body>
+</html>
+```
 
-- Spara bilderna i en underkatalog med namnet img.
+**JavaScript-filen**
 
-Html-filen
+```js
+// Läser in den stora bilden i förväg, så att den visas direkt
+const imageNormal = new Image();
+imageNormal.src = "img/b1.png";
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang=<em>"sv"</em>&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;title&gt;JavaScript&lt;/title&gt;</p>
-<p>&lt;meta charset=<em>"UTF-8"</em>&gt;</p>
-<p>&lt;script src=<em>"script/script.js"</em>&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Bildvisare Enkel&lt;/h1&gt;</p>
-<p>&lt;img id =<em>"i1"</em> src = <em>"img/b1thumb.png"</em> alt=<em>"Skidåkare!"</em>&gt;</p>
-<p>&lt;div&gt;&lt;img id = <em>"imgView"</em>&gt;&lt;/img&gt;&lt;/div&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+/**
+ * Anropas när man klickar på elementet med id="i1".
+ */
+function changeImg() {
+  const view = document.getElementById("imgView");
+  view.src = imageNormal.src;
+  view.alt = "Skidåkare i stort format";
+}
 
-JavaScript-filen
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>let imageNormal = new Image();</p>
-<p>imageNormal.src = "img/b1.png"</p>
-<p>function init(){</p>
-<p>let element = document.getElementById('i1');</p>
-<p>element.addEventListener("click",changeImg);</p>
-<p>}</p>
-<p>/**</p>
-<p>* Anropas då man klickar på elementet med id = i1</p>
-<p>*/</p>
-<p>function changeImg(e){</p>
-<p>document.getElementById("imgView").src = imageNormal.src;</p>
-<p>}</p>
-<p>window.addEventListener("load",init);</p></td>
-</tr>
-</tbody>
-</table>
+document.getElementById("i1").addEventListener("click", changeImg);
+```
 
 #### Exempel 6A 🛠️
 
-I detta exempel visar jag hur man kan expandera och minimera ett textavsnitt på liknande sätt som tidningen [<u>Omni.se</u>](https://omni.se/). När man öppnar sidan är artiklarna (article) klippta i höjdled, i mitt exempel 100px. När man klickar i översta artikeln expanderas den så att hela texten visas. När man klickar en andra gång så minimeras artikeln igen.
+Exemplet visar hur man kan expandera och minimera ett textavsnitt, ungefär som på nyhetssajten [Omni](https://omni.se/). När sidan öppnas är artiklarna (`article`) avklippta på höjden, i exemplet till 100 pixlar. När man klickar på den översta artikeln expanderas den så att hela texten visas. När man klickar igen minimeras den.
 
-Detta gör vi enklast genom att ändra stilmallen för article med ***id='a_1'*** och dess\
-***height= 100px/auto***.
+Det gör vi enklast genom att ändra stilen för artikeln med `id="a_1"`, så att `height` växlar mellan `100px` och `auto`.
 
-Vi gör detta endast i första artikeln. I exempel 6B så visas hur detta fungerar för alla artiklar.
+Vi gör det bara i den första artikeln. Exempel 6B visar hur det fungerar för alla artiklar.
 
-Html-filen
+**HTML-filen**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;title&gt;News-feed&lt;/title&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;script src="js/script.js"&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;h1&gt;Mer eller mindre text&lt;/h1&gt;</p>
-<p>&lt;article id="a_1" style ="border: 1px solid black; height: 100px; overflow: hidden; width: 650px; margin:5px;"&gt;</p>
-<p>&lt;h3 style="margin: 0"&gt;Lorem ipsum&lt;/h3&gt;</p>
-<p>&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et luctus augue. Mauris facilisis dui non velit aliquet pretium. Aliquam ornare enim eget libero fringilla consectetur. In hac habitasse platea dictumst. Morbi nibh orci, condimentum in nibh id, tincidunt imperdiet metus. &lt;/p&gt;</p>
-<p>&lt;p&gt;Suspendisse vulputate vitae erat dapibus posuere. Mauris facilisis dui non velit aliquet pretium. Aliquam ornare enim eget libero fringilla consectetur.&lt;/p&gt;</p>
-<p>&lt;/article&gt;</p>
-<p>&lt;article style ="border: 1px solid black; height: 100px; overflow: hidden; width: 650px; margin:5px;"&gt;</p>
-<p>&lt;h3 style="margin: 0"&gt;Suspendisse vulputate&lt;/h3&gt;</p>
-<p>&lt;p&gt;Suspendisse vulputate vitae erat dapibus posuere. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et luctus augue. Mauris facilisis dui non velit aliquet pretium. Aliquam ornare enim eget libero fringilla consectetur. In hac habitasse platea dictumst. Morbi nibh orci, condimentum in nibh id, tincidunt imperdiet metus. &lt;/p&gt;</p>
-<p>&lt;p&gt;Suspendisse vulputate vitae erat dapibus posuere. Mauris facilisis dui non velit aliquet pretium. Aliquam ornare enim eget libero fringilla consectetur.&lt;/p&gt;</p>
-<p>&lt;/article&gt;</p>
-<p>&lt;article style ="border: 1px solid black; height: 100px; overflow: hidden; width: 650px; margin:5px;"&gt;</p>
-<p>&lt;h3 style="margin: 0"&gt;Mauris facilisis&lt;/h3&gt;</p>
-<p>&lt;p&gt;Mauris facilisis dui non velit aliquet pretium. Suspendisse vulputate vitae erat dapibus posuere. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et luctus augue. Mauris facilisis dui non velit aliquet pretium. Aliquam ornare enim eget libero fringilla consectetur. In hac habitasse platea dictumst. Morbi nibh orci, condimentum in nibh id, tincidunt imperdiet metus. &lt;/p&gt;</p>
-<p>&lt;p&gt;Suspendisse vulputate vitae erat dapibus posuere. Mauris facilisis dui non velit aliquet pretium. Aliquam ornare enim eget libero fringilla consectetur.&lt;/p&gt;</p>
-<p>&lt;/article&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nyhetsflöde</title>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Mer eller mindre text</h1>
+      <article
+        id="a_1"
+        style="border: 1px solid black; height: 100px; overflow: hidden; width: 650px; margin: 5px"
+      >
+        <h3 style="margin: 0">Lorem ipsum</h3>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras et
+          luctus augue. Mauris facilisis dui non velit aliquet pretium. Aliquam
+          ornare enim eget libero fringilla consectetur. In hac habitasse platea
+          dictumst. Morbi nibh orci, condimentum in nibh id, tincidunt imperdiet
+          metus.
+        </p>
+        <p>
+          Suspendisse vulputate vitae erat dapibus posuere. Mauris facilisis dui
+          non velit aliquet pretium. Aliquam ornare enim eget libero fringilla
+          consectetur.
+        </p>
+      </article>
+      <article
+        style="border: 1px solid black; height: 100px; overflow: hidden; width: 650px; margin: 5px"
+      >
+        <h3 style="margin: 0">Suspendisse vulputate</h3>
+        <p>
+          Suspendisse vulputate vitae erat dapibus posuere. Lorem ipsum dolor
+          sit amet, consectetur adipiscing elit. Cras et luctus augue. Mauris
+          facilisis dui non velit aliquet pretium. Aliquam ornare enim eget
+          libero fringilla consectetur. In hac habitasse platea dictumst. Morbi
+          nibh orci, condimentum in nibh id, tincidunt imperdiet metus.
+        </p>
+        <p>
+          Suspendisse vulputate vitae erat dapibus posuere. Mauris facilisis dui
+          non velit aliquet pretium. Aliquam ornare enim eget libero fringilla
+          consectetur.
+        </p>
+      </article>
+      <article
+        style="border: 1px solid black; height: 100px; overflow: hidden; width: 650px; margin: 5px"
+      >
+        <h3 style="margin: 0">Mauris facilisis</h3>
+        <p>
+          Mauris facilisis dui non velit aliquet pretium. Suspendisse vulputate
+          vitae erat dapibus posuere. Lorem ipsum dolor sit amet, consectetur
+          adipiscing elit. Cras et luctus augue. Mauris facilisis dui non velit
+          aliquet pretium. Aliquam ornare enim eget libero fringilla
+          consectetur. In hac habitasse platea dictumst. Morbi nibh orci,
+          condimentum in nibh id, tincidunt imperdiet metus.
+        </p>
+        <p>
+          Suspendisse vulputate vitae erat dapibus posuere. Mauris facilisis dui
+          non velit aliquet pretium. Aliquam ornare enim eget libero fringilla
+          consectetur.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
+```
 
-JavaScript-filen
+**JavaScript-filen**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function</strong> <em>init</em>(){</p>
-<blockquote>
-<p><strong>let</strong> element= <em><strong>document</strong></em>.getElementById(<strong>'a_1'</strong>);</p>
-<p>element.addEventListener(<strong>"click"</strong>,<em>expandCollapse</em>)</p>
-</blockquote>
-<p>}</p>
-<p>function expandCollapse(e){</p>
-<p>/**</p>
-<p>* curretTarget ger det elment som är kopplad till händelselyssnaren</p>
-<p>* target som används tidigare är det element som vi faktiskt</p>
-<p>* klickade på.</p>
-<p>* Prova genom att byta currentTarget till target</p>
-<p>*/</p>
-<p>let article = e.currentTarget;</p>
-<p>if(article.style.height == '100px'){</p>
-<p>article.style.height = 'auto';</p>
-<p>}else{</p>
-<p>article.style.height = '100px';</p>
-<p>}</p>
-<p>}</p>
-<p>window.addEventListener("load",init);</p></td>
-</tr>
-</tbody>
-</table>
+```js
+function expandCollapse(e) {
+  /**
+   * currentTarget är elementet som händelselyssnaren sitter på.
+   * target är elementet som man faktiskt klickade på.
+   * Prova att byta currentTarget mot target.
+   */
+  const article = e.currentTarget;
+  if (article.style.height === "100px") {
+    article.style.height = "auto";
+  } else {
+    article.style.height = "100px";
+  }
+}
 
-#### 
+document.getElementById("a_1").addEventListener("click", expandCollapse);
+```
 
 #### Exempel 6B 🛠️
 
-Nu skall samtliga artiklar skall ha samma egenskaper. Det är då ohållbart att utnyttja id för varje artikel. I stället läser vi in alla article i en array och tilldelar dessa samma händelse.
+Nu ska alla artiklar fungera på samma sätt. Det blir ohållbart att använda ett id för varje artikel. I stället läser vi in alla `article`-element och ger dem samma händelselyssnare.
 
-Vi behöver då endast göra förändring i funktionen ***init***.
+Ersätt den sista raden i JavaScript-filen med:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function init(){</strong></p>
-<p><strong>// .getElementsByTagName läser alltid in i en array.</strong></p>
-<p><strong>let elementArray = document.getElementsByTagName('article');</strong></p>
-<p><strong>// Går igenom alla element i elemetArray och tildelar samma händelse-</strong></p>
-<p><strong>// lyssnare.</strong></p>
-<p><strong>for(let i = 0; i &lt; elementArray.length; i++){</strong></p>
-<p><strong>elementArray[i].addEventListener("click",expandCollapse)</strong></p>
-<p><strong>}</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```js
+// getElementsByTagName returnerar alltid en samling.
+const articles = document.getElementsByTagName("article");
 
-#### 
+// Ger alla artiklar samma händelselyssnare.
+for (const article of articles) {
+  article.addEventListener("click", expandCollapse);
+}
+```
 
 #### Exempel 6C 🛠️
 
-I nuläget står css-egenskaperna för våra article-element i tagarna, vilket känns fel då alla har samma egenskap. Om vi istället flyttar detta till en separat fil får vi ett mindre problem med koden. Testa detta! Ni kommer upptäcka att ni måste klicka 2 ggr innan artikeln expanderas 1:a gången. Detta beror på att ***section.style.*** inte returnerar css-reglerna som står i separat fil.
+Nu står CSS-reglerna för artiklarna i varje tagg, vilket känns fel eftersom alla har samma regler. Flytta reglerna till en separat stilmall, till exempel:
 
-För att lösa detta gör vi en mindre förändring i expandCollapse-funktionen.
+```css
+article {
+  border: 1px solid black;
+  height: 100px;
+  overflow: hidden;
+  width: 650px;
+  margin: 5px;
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>function <em>expandCollapse</em>(e){</strong></p>
-<p><em><strong>/**</strong></em></p>
-<p><em><strong>* curretTarget ger det element som är kopplad till händelselyssnaren</strong></em></p>
-<p><em><strong>* target som använts tidigare är det element som vi faktiskt</strong></em></p>
-<p><em><strong>* klickade på.</strong></em></p>
-<p><em><strong>* Prova genom att byta currentTarget till target</strong></em></p>
-<p><em><strong>*/</strong></em></p>
-<p><strong>let article = e.currentTarget;</strong></p>
-<p><em><strong>// Tar reda på css-reglerna för elementet</strong></em></p>
-<p><strong>let elementStyle = <em>getComputedStyle</em>(article);</strong></p>
-<p><strong>if(elementStyle.height == '100px'){</strong></p>
-<p><strong>article.style.height = 'auto';</strong></p>
-<p><strong>}else{</strong></p>
-<p><strong>article.style.height = '100px';</strong></p>
-<p><strong>}</strong></p>
-<p><strong>}</strong></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Testa! Du upptäcker att du måste klicka två gånger innan en artikel expanderas första gången. Det beror på att `article.style` bara innehåller stilen i elementets `style`-attribut, inte reglerna i stilmallen.
 
-#### 
+Lös det med funktionen `getComputedStyle()`, som returnerar den stil som faktiskt gäller för elementet:
 
-# Skapa html-element dynamiskt med JavaScript
+```js
+function expandCollapse(e) {
+  const article = e.currentTarget;
+  // Tar reda på vilka CSS-regler som gäller för elementet
+  const elementStyle = getComputedStyle(article);
+  if (elementStyle.height === "100px") {
+    article.style.height = "auto";
+  } else {
+    article.style.height = "100px";
+  }
+}
+```
 
-Titeln skulle även kunnat heta "Skapa ***dokumentobjekt*** dynamiskt med JavaScript". Detta skulle tydligare visa kopplingen till DOM.
+## Skapa HTML-element dynamiskt med JavaScript
 
-***Dynamisk*** innebär att html-elementen skapas när JavaScripten körs. Det vill säga sidan uppdateras med nytt innehåll och då även med nya html-element (dokumentobjekt).
+Film: [Dynamiska dokumentobjekt med JavaScript](https://youtu.be/qu3SCeSV6oI)
 
-## Filmer till avsnittet
+Rubriken skulle även kunna vara ”Skapa _dokumentobjekt_ dynamiskt med JavaScript”, vilket tydligare visar kopplingen till DOM.
 
-![](../img/javascript/js-grunder-1.png) <span class="mark">[Dynamiska dokumentobjekt med JavaScript](https://youtu.be/qu3SCeSV6oI)</span>
+_Dynamiskt_ innebär att HTML-elementen skapas när JavaScript-koden körs. Sidan uppdateras alltså med nytt innehåll och nya HTML-element (dokumentobjekt).
 
-## Praktiska exempel med dokumentobjekt och JavaScript
+### Exempel 1 🛠️
 
-Vi lär oss detta genom att titta på några exempel
+Vi ska skapa tre nya `p`-element i `main`. Bilden visar sidans DOM-träd. De streckade `p`-elementen är de som ska skapas.
 
-#### Exempel 1 **🛠️**
+![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../img/javascript/js-grunder-dom-main.png)
 
-Vi ska skapa 3 nya p-element i main. Nedan visas sidan i en DOM-vy.
+`main` blir förälder (_parent_) till de tre `p`-elementen, som blir dess barn (_children_). Vi lägger två `p`-element sist i `main` och ett först.
 
-![](../img/javascript/js-grunder-2.png)
+Så här gör vi, i pseudokod:
 
-Här kommer **main** vara förälder (parent), till de 3 p-elementen som då blir dess barn (child). Vi kommer lägga 2 p-element i slute av main och ett i början av main.
+1. Läs in `main`-elementet i variabeln `parent`.
+2. Skapa tre `p`-element (`document.createElement`).
+3. Lägg till innehåll i `p`-elementen (`textContent`, `innerText` eller `createTextNode`).
+4. Lägg till `p`-elementen i `main` (`appendChild` och `prepend`).
 
-Nedan beskrivs det vi skall göra i pseudokod
+**HTML**
 
-1.  Läs in main-elementet i "parent"
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM</title>
+    <script src="createDOM.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Dynamisk DOM med JavaScript</h1>
+    </header>
+    <main>
+      <h2>DOM med JavaScript</h2>
+    </main>
+    <footer></footer>
+  </body>
+</html>
+```
 
-2.  Skapa 3 p-element (<span class="mark">*document*.createElement)</span>
+**createDOM.js**
 
-3.  Skapa och lägga till innehåll i p-elementen (<span class="mark">innerText, textContent eller createTextNode</span>)
+```js
+function createDOM() {
+  const parent = document.querySelector("main");
 
-4.  Lägg till p-elementen under main, parent (<span class="mark">appendChild, prepend)</span>
+  // Skapar tre p-element
+  const p1 = document.createElement("p");
+  const p2 = document.createElement("p");
+  const p3 = document.createElement("p");
 
-**html 🛠️\**
-Det **gråa** markerar vad som skall läggas till och var.
+  // Innehåll, version 1
+  p1.innerText = "Henrik";
+  // Innehåll, version 2
+  p2.textContent = "Bygren";
+  // Innehåll, version 3
+  const textNode = document.createTextNode("Lisa");
+  p3.appendChild(textNode);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;DOM&lt;/title&gt;</p>
-<p>&lt;script src="createDOM.js"&gt;&lt;/script&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;header&gt;</p>
-<p>&lt;h1&gt;Dynamisk DOM med JavaScript&lt;/h1&gt;</p>
-<p>&lt;/header&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;p&gt;Lisa&lt;/p&gt;</p>
-<p>&lt;h1&gt;DOM med JavaScript&lt;/h1&gt;</p>
-<p>&lt;p&gt;Henrik&lt;/p&gt;</p>
-<p>&lt;p&gt;Bygren&lt;/p&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;footer&gt;</p>
-<p>&lt;/footer&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+  // Lägger till p-elementen i main
+  parent.appendChild(p1); // sist
+  parent.appendChild(p2); // sist
+  parent.prepend(p3); // först
+}
 
-**createDOM.js 🛠️\**
+createDOM();
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>function <em>init</em>(){</strong></p>
-<p><strong><em>createDOM</em>();</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function <em>createDOM</em>(){</strong></p>
-<p><strong>let parent = <em>document</em>.querySelector('main');</strong></p>
-<p><em><strong>// Skapar dynamiskt 3 p-element</strong></em></p>
-<p><strong>let p1 = <em>document</em>.createElement("p");</strong></p>
-<p><strong>let p2 = <em>document</em>.createElement("p");</strong></p>
-<p><strong>let p3 = <em>document</em>.createElement("p");</strong></p>
-<p><em><strong>// v1 innehåll</strong></em></p>
-<p><strong>p1.innerText = 'Henrik';</strong></p>
-<p><em><strong>//v2 innehåll</strong></em></p>
-<p><strong>p2.textContent = 'Bygren';</strong></p>
-<p><em><strong>//v3 innehåll</strong></em></p>
-<p><strong>let txtNode = <em>document</em>.createTextNode('Lisa');</strong></p>
-<p><strong>p3.appendChild(txtNode);</strong></p>
-<p><em><strong>// Lägger till p-elementen i main</strong></em></p>
-<p><strong>parent.appendChild(p1); <em>// sist</em></strong></p>
-<p><strong>parent.appendChild(p2); <em>// sist</em></strong></p>
-<p><strong>parent.prepend(p3); <em>// först</em></strong></p>
-<p><strong>}</strong></p>
-<p><strong><em>window</em>.addEventListener('load', <em>init</em>);</strong></p></td>
-</tr>
-</tbody>
-</table>
+När skriptet har körts innehåller `main`:
 
-#### Exempel 2 🛠️
+```html
+<main>
+  <p>Lisa</p>
+  <h2>DOM med JavaScript</h2>
+  <p>Henrik</p>
+  <p>Bygren</p>
+</main>
+```
 
-Här skall vi skapa en tabell i main med 2 rader och 3 kolumner. Tabellen skall se ut som nedan.
+### Exempel 2 🛠️
 
-![](../img/javascript/js-grunder-8.png)
+Nu skapar vi en tabell med två rader och tre kolumner i `main`. Tabellen ska se ut så här:
 
-Om vi enbart tittar på DOM från ***main***.
+![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../img/javascript/js-grunder-tabell.png)
 
-![](../img/javascript/js-grunder-2.png)
+Så här ser DOM-trädet ut från `main`. De streckade elementen ska skapas:
 
-Här får vi först skapa en ***table*** som ett barn till ***main***. ***table*** kommer vara förälder till två barn, ***tr***. ***tr*** i sin tur kommer ha 3 barn vardera, ***td***.
+![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../img/javascript/js-grunder-dom-tabell.png)
 
-Kortfattat kommer vi göra följande
+Först skapar vi en `table` som barn till `main`. `table` blir förälder till två barn, `tr`, som i sin tur får tre barn vardera, `td`.
 
-1.  Skapa ett nytt element **table**.
+Kortfattat gör vi så här:
 
-2.  Skapa ett nytt element **tr**
+1. Skapa ett nytt element, `table`.
+2. Skapa ett nytt element, `tr`.
+3. Skapa tre nya element, `td`.
+4. Lägg till de tre `td` i `tr`.
+5. Lägg till `tr` i `table`.
+6. Upprepa steg 2–5 en gång till.
+7. Lägg till `table` i `main`.
 
-3.  skapa 3 nya element **td**.
+**HTML**
 
-4.  lägg till de 3 **td** till **tr**.
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tabell med JS</title>
+    <script src="createTable.js" defer></script>
+    <style>
+      table {
+        border-collapse: collapse;
+      }
 
-5.  lägg till **tr** till **table**
+      td {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tabell med JavaScript</h1>
+    </main>
+  </body>
+</html>
+```
 
-6.  gör pkt 2-5 en gång till
+**createTable.js, version 1**
 
-7.  lägg till **table** till **main**.
+En bättre version följer nedan.
 
-**html**
+```js
+function createTable() {
+  const main = document.querySelector("main");
+  const table = document.createElement("table");
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;title&gt;Tabell med JS&lt;/title&gt;</p>
-<p>&lt;script src="createTabel.js"&gt;&lt;/script&gt;</p>
-<p>&lt;style&gt;</p>
-<p>table{</p>
-<p>border-collapse: collapse;</p>
-<p>}</p>
-<p>td{</p>
-<p>border:1px solid black;</p>
-<p>}</p>
-<p>&lt;/style&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;main&gt;</p>
-<p>&lt;h1&gt;Tabell med JavaScript&lt;/h1&gt;</p>
-<p>&lt;/main&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+  // Rad 1
+  let tr = document.createElement("tr");
+  let td1 = document.createElement("td");
+  td1.textContent = "A";
+  let td2 = document.createElement("td");
+  td2.textContent = "B";
+  let td3 = document.createElement("td");
+  td3.textContent = "C";
+  tr.appendChild(td1);
+  tr.appendChild(td2);
+  tr.appendChild(td3);
+  table.appendChild(tr);
 
-**createTabel.js version 1\**
-Bättre version följer...
+  // Rad 2
+  tr = document.createElement("tr");
+  td1 = document.createElement("td");
+  td1.textContent = "D";
+  td2 = document.createElement("td");
+  td2.textContent = "E";
+  td3 = document.createElement("td");
+  td3.textContent = "F";
+  tr.appendChild(td1);
+  tr.appendChild(td2);
+  tr.appendChild(td3);
+  table.appendChild(tr);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>function <em>init</em>(){</strong></p>
-<p><strong><em>createTbl</em>();</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function <em>createTbl</em>(){</strong></p>
-<p><strong>let main = <em>document</em>.querySelector('main');</strong></p>
-<p><strong>let table = <em>document</em>.createElement('table');</strong></p>
-<p><em><strong>// Rad 1</strong></em></p>
-<p><strong>let tr = <em>document</em>.createElement('tr');</strong></p>
-<p><strong>let td1 = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td1.textContent = 'A';</strong></p>
-<p><strong>let td2 = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td2.textContent = 'B';</strong></p>
-<p><strong>let td3 = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td3.textContent = 'C';</strong></p>
-<p><strong>tr.appendChild(td1);</strong></p>
-<p><strong>tr.appendChild(td2);</strong></p>
-<p><strong>tr.appendChild(td3);</strong></p>
-<p><strong>table.appendChild(tr);</strong></p>
-<p><em><strong>// Rad 2</strong></em></p>
-<p><strong>tr = <em>document</em>.createElement('tr');</strong></p>
-<p><strong>td1 = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td1.textContent = 'D';</strong></p>
-<p><strong>td2 = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td2.textContent = 'E';</strong></p>
-<p><strong>td3 = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td3.textContent = 'F';</strong></p>
-<p><strong>tr.appendChild(td1);</strong></p>
-<p><strong>tr.appendChild(td2);</strong></p>
-<p><strong>tr.appendChild(td3);</strong></p>
-<p><strong>table.appendChild(tr);</strong></p>
-<p><em><strong>// table till main</strong></em></p>
-<p><strong>main.appendChild(table);</strong></p>
-<p><strong>}</strong></p>
-<p><strong><em>window</em>.addEventListener('load', <em>init</em>);</strong></p></td>
-</tr>
-</tbody>
-</table>
+  // table till main
+  main.appendChild(table);
+}
 
-**createTabel.js version 2\**
-Bättre version!!!
+createTable();
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function <em>init</em>(){</strong></p>
-<p><strong><em>createTbl</em>();</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function <em>createTbl</em>(){</strong></p>
-<p><strong>let main = <em>document</em>.querySelector('main');</strong></p>
-<p><strong>let table = <em>document</em>.createElement('table');</strong></p>
-<p><strong>let content = ['A','B','C','D','E','F'];</strong></p>
-<p><strong>let i = 0;</strong></p>
-<p><strong>for(let row = 0; row &lt; 2; row++ ){</strong></p>
-<p><strong>let tr = <em>document</em>.createElement('tr');</strong></p>
-<p><strong>for(let cell = 0; cell &lt; 3; cell++){</strong></p>
-<p><strong>let td = <em>document</em>.createElement('td');</strong></p>
-<p><strong>td.innerText = content[i];</strong></p>
-<p><strong>tr.appendChild(td);</strong></p>
-<p><strong>i++;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>table.appendChild(tr);</strong></p>
-<p><strong>}</strong></p>
-<p><strong>main.appendChild(table);</strong></p>
-<p><strong>}</strong></p>
-<p><strong><em>window</em>.addEventListener('load', <em>init</em>);</strong></p></td>
-</tr>
-</tbody>
-</table>
+**createTable.js, version 2**
 
-\
--
+En bättre version med loopar:
 
-# Mer om funktioner i JavaScript
+```js
+function createTable() {
+  const main = document.querySelector("main");
+  const table = document.createElement("table");
+  const content = ["A", "B", "C", "D", "E", "F"];
+  let i = 0;
 
-## Filmer till avsnittet
+  for (let row = 0; row < 2; row++) {
+    const tr = document.createElement("tr");
+    for (let cell = 0; cell < 3; cell++) {
+      const td = document.createElement("td");
+      td.textContent = content[i];
+      tr.appendChild(td);
+      i++;
+    }
+    table.appendChild(tr);
+  }
 
-![](../img/javascript/js-grunder-1.png) <span class="mark">[Mer om funktioner i JavaScript](https://youtu.be/0dW2bfmRoR4)</span>
+  main.appendChild(table);
+}
 
-## Anonyma- och arrowfunktioner
+createTable();
+```
 
-Funktioner kan skapas på flera olika sätt i JavaScript. Nedan visas några exempel på funktioner som är identiska men kodade på olika sätt. Resultaten skrivs ut i konsolen och här av underordnad betydelse.
+## Mer om funktioner i JavaScript
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><mark>// Traditionell funktion</mark></p>
-<p><mark>function <em>add_1</em>(t1, t2){</mark></p>
-<p><mark>sum = t1 + t2;</mark></p>
-<p><mark>return sum;</mark></p>
-<p><mark>}</mark></p>
-<p><mark>// Referens till anonym funktion</mark></p>
-<p><mark>let <em>add_2</em> = function(t1, t2){</mark></p>
-<p><mark>sum = t1 + t2;</mark></p>
-<p><mark>return sum;</mark></p>
-<p><mark>}</mark></p>
-<p><mark>// Referens till arrow-funktion</mark></p>
-<p><mark>let <em>add_3</em> = (t1, t2) =&gt; {</mark></p>
-<p><mark>sum = t1 + t2;</mark></p>
-<p><mark>return sum;</mark></p>
-<p><mark>}</mark></p>
-<p><mark>// Komprimerad variant om vi endast har en rad. Slipper {} och return.</mark></p>
-<p><mark>let <em>add_4</em> = (t1, t2) =&gt; t1 + t2;</mark></p>
-<p><mark>let summa_1 = <em>add_1</em>(3, 4);</mark></p>
-<p><mark>let summa_2 = <em>add_2</em>(2, 3);</mark></p>
-<p><mark>let summa_3 = <em>add_3</em>(1, 1);</mark></p>
-<p><mark>let summa_4 = <em>add_4</em>(4, 5);</mark></p>
-<p><mark>console.log(summa_1 + ", " + summa_2 + ", " + summa_3 + ", " + summa_4);</mark></p></td>
-</tr>
-</tbody>
-</table>
+Film: [Anonyma- och arrowfunktioner](https://youtu.be/0dW2bfmRoR4)
 
-En och samma funktion kan skrivas på följande sätt som ett praktiskt exempel.
+### Olika sätt att skriva funktioner
+
+Funktioner kan skapas på flera sätt i JavaScript. Här är fyra funktioner som gör samma sak men är skrivna på olika sätt. Resultatet skrivs ut i konsolen.
+
+```js
+// Traditionell funktion
+function add1(t1, t2) {
+  const sum = t1 + t2;
+  return sum;
+}
+
+// Variabel som refererar till en anonym funktion
+const add2 = function (t1, t2) {
+  const sum = t1 + t2;
+  return sum;
+};
+
+// Variabel som refererar till en arrow-funktion
+const add3 = (t1, t2) => {
+  const sum = t1 + t2;
+  return sum;
+};
+
+// Kortare variant när funktionen bara returnerar ett uttryck.
+// Då behövs varken {} eller return.
+const add4 = (t1, t2) => t1 + t2;
+
+const sum1 = add1(3, 4);
+const sum2 = add2(2, 3);
+const sum3 = add3(1, 1);
+const sum4 = add4(4, 5);
+console.log(sum1 + ", " + sum2 + ", " + sum3 + ", " + sum4); // 7, 5, 2, 9
+```
+
+En funktion som är kopplad till en händelse kan skrivas på samma sätt. Här är ett praktiskt exempel.
 
 **script.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>function init(){</p>
-<p>document.getElementById("p1").addEventListener("click", clickP1);</p>
-<p>document.getElementById("p2").addEventListener("click", clickP2);</p>
-<p>document.getElementById("p3").addEventListener("click", clickP3);</p>
-<p><em>/** NY! Vanligast bland JS-programmerare. Här skapas en "anonym"</em></p>
-<p><em>funktion */</em></p>
-<p>document.getElementById("p4").addEventListener("click", function(e){</p>
-<p>e.currentTarget.innerText = "Test 4";</p>
-<p>});</p>
-<p><em>/** NY! Vanligast bland JS-programmerare. Här skapas en "anonym" s.k</em></p>
-<p><em>arrow-funktion */</em></p>
-<p>document.getElementById("p5").addEventListener("click", (e) =&gt; {</p>
-<p>e.currentTarget.innerText = "Test 5";</p>
-<p>});</p>
-<p>}</p>
-<p><em>/** Så här har vi skapat funktioner fram tills nu */</em></p>
-<p>function clickP1(e){</p>
-<p>e.currentTarget.innerText = "Test 1";</p>
-<p>}</p>
-<p><em>/** NY! En variabel tilldelas en funktion */</em></p>
-<p>let clickP2 = function(e){</p>
-<p>e.currentTarget.innerText = "Test 2";</p>
-<p>}</p>
-<p><em>/** NY! En variabel tilldelas en s.k arrow-funktion */</em></p>
-<p>let clickP3 = (e) =&gt; {</p>
-<p>e.currentTarget.innerText = "Test 3";</p>
-<p>}</p>
-<p>window.addEventListener("load", init);</p></td>
-</tr>
-</tbody>
-</table>
+```js
+/** Så här har vi skapat funktioner hittills */
+function clickP1(e) {
+  e.currentTarget.textContent = "Test 1";
+}
+
+/** NY! En variabel tilldelas en anonym funktion */
+const clickP2 = function (e) {
+  e.currentTarget.textContent = "Test 2";
+};
+
+/** NY! En variabel tilldelas en arrow-funktion */
+const clickP3 = (e) => {
+  e.currentTarget.textContent = "Test 3";
+};
+
+document.getElementById("p1").addEventListener("click", clickP1);
+document.getElementById("p2").addEventListener("click", clickP2);
+document.getElementById("p3").addEventListener("click", clickP3);
+
+/** NY! Vanligt bland JavaScript-programmerare: en anonym funktion */
+document.getElementById("p4").addEventListener("click", function (e) {
+  e.currentTarget.textContent = "Test 4";
+});
+
+/** NY! Vanligt bland JavaScript-programmerare: en anonym arrow-funktion */
+document.getElementById("p5").addEventListener("click", (e) => {
+  e.currentTarget.textContent = "Test 5";
+});
+```
+
+Funktionerna `clickP2` och `clickP3` måste deklareras innan de används. En vanlig funktionsdeklaration, som `clickP1`, kan däremot anropas var som helst i filen.[^hoisting]
 
 **test.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;script src="script.js"&gt;&lt;/script&gt;</p>
-<p>&lt;meta charset="UTF-8"&gt;</p>
-<p>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p>&lt;title&gt;JS Funktioner&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;p id="p1"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p2"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p3"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p4"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;p id="p5"&gt;Klicka här!&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS-funktioner</title>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <p id="p1">Klicka här!</p>
+    <p id="p2">Klicka här!</p>
+    <p id="p3">Klicka här!</p>
+    <p id="p4">Klicka här!</p>
+    <p id="p5">Klicka här!</p>
+  </body>
+</html>
+```
 
-### Anonyma- och arrow-funktioner 
+### Anonyma funktioner och arrow-funktioner
 
-Anonyma funktioner är en funktion som skriv där den skall användas, eller anropas, i koden.
+En anonym funktion är en funktion utan namn som skrivs där den ska användas.
 
-När man skapa en händelselyssnare i JavaScript kopplar man en funktion som skall exekveras då händelsen triggas.
+När du skapar en händelselyssnare kopplar du en funktion som ska köras när händelsen inträffar. Hittills har vi angett namnet på en funktion:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>document.getElementById("p1").addEventListener('click', <strong><mark>clickP</mark></strong>);</p>
-<p>function <strong><mark>clickP(e)</mark></strong>{</p>
-<p>e.currentTarget.innerText = "Test";</p>
-<p>}</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  document.getElementById("p1").addEventListener("click", clickP);
 
-Vanlig är att istället för att referera till en funktion så skriver man en anonym funktion direkt i händelsehanteraren. Fördelen är att koden kopplas direkt till just den händelsehanteraren.
+  function clickP(e) {
+    e.currentTarget.textContent = "Test";
+  }
+</script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>document.getElementById("p1").addEventListener('click', <mark>function<strong>(e)</strong>{</mark></p>
-<p><mark>e.currentTarget.innerText = "Test";</mark></p>
-<p><mark>}</mark>);</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Det är vanligt att i stället skriva en anonym funktion direkt i anropet. Fördelen är att koden hör ihop med just den händelselyssnaren.
 
-I JavaScript finns även s.k. ***arrow-funktioner***. Dessa gör att vi kan förkorta ytterligare.
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  document.getElementById("p1").addEventListener("click", function (e) {
+    e.currentTarget.textContent = "Test";
+  });
+</script>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;p id="p1"&gt;Clicka här!&lt;/p&gt;</p>
-<p>&lt;script&gt;</p>
-<p>document.getElementById("p1").addEventListener('click', <mark><strong>(e) =&gt;</strong> {</mark></p>
-<p><mark>e.currentTarget.innerText = "Test";</mark></p>
-<p><mark>}</mark>);</p>
-<p>&lt;/script&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Med en _arrow-funktion_ blir koden ännu kortare:
 
-Om man enbart har ***en*** parameter, **(e) =\> { }**, till arrow-funktioner så behövs inga parenteser, **e =\> { }**. Om man däremot har fler parametrar (eller inga) till funktionen så krävs parenteser.
+```html
+<p id="p1">Klicka här!</p>
+<script>
+  document.getElementById("p1").addEventListener("click", (e) => {
+    e.currentTarget.textContent = "Test";
+  });
+</script>
+```
+
+Om arrow-funktionen har exakt **en** parameter behövs inga parenteser: `e => { }` i stället för `(e) => { }`. Har den flera parametrar eller inga alls krävs parenteser.[^arrow]
+
+## Läs mer
+
+### Filmer
+
+- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
+- [Funktioner](https://youtu.be/SH6tnJ3QTWg): Anonyma funktioner, arrow-funktioner och loopar med `for...of`, `map` och `forEach`.
+- [Map och forEach](https://youtu.be/ztEEKq9Ut-g): En äldre genomgång av hur `map` och `forEach` loopar igenom arrayer.
+- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
+- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
+- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
+- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
+- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
+
+### Presentationer
+
+- [DOM och JavaScript](https://docs.google.com/presentation/d/1WLkgCvgCVxAsC8AqoacwS4cW5bXYGOdZE8YPyQRXLko/edit?usp=sharing): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
+- [JSON – Ett utbytesformat](https://docs.google.com/presentation/d/1FDQFDQ5pydA4xGzXOxI7mLnHzjK8surR7yzN7M7MRoQ/edit?usp=sharing): JSON-formatets uppbyggnad och användning.
+- [API och JavaScript](https://docs.google.com/presentation/d/1AAeMybPMkRPOjlBs-o0_D9v7UDFoMszZAG7Za6OXYuU/edit?usp=sharing): Hur JavaScript hämtar data från API:er.
+
+### Dokument
+
+- [JavaScript Fördjupning](https://docs.google.com/document/d/1Zw-tOnYZPYXfSjKF9wPctjBFi80ZLwXEKCwNDJcAJ9U/edit?usp=sharing): Fördjupning i JavaScript, bland annat asynkron kod och moduler.
+- [JavaScript och API](https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing): Hur JavaScript hämtar och visar data från API:er.
+- [Uppgifter att redovisa](https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing): Momentets uppgifter i JavaScript.
+
+### Externa resurser
+
+- [JavaScript på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript): Mozillas guider och referens för JavaScript.
+- [Introduktion till DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction): MDN:s förklaring av dokumentobjektmodellen.
+
+[^dom]: MDN, [Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).
+
+[^global]: I _strict mode_, som gäller automatiskt i bland annat JavaScript-moduler, blir det i stället ett fel. Se MDN, [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
+
+[^let]: MDN, [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let). Tidigare länkade materialet till W3Schools.
+
+[^jamforelse]: MDN, [Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+
+[^document-write]: Tidigare visade materialet även `document.write()`, som skriver ut där skriptet står. Metoden avråds från eftersom den kan skriva över hela sidan och bryter mot hur moderna sidor laddas. Se MDN, [Document: write()](https://developer.mozilla.org/en-US/docs/Web/API/Document/write).
+
+[^innerhtml]: MDN, [Element: innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations). `innerText` tar hänsyn till CSS och visar bara synlig text, medan `textContent` ger all text. Se MDN, [Node: textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent#differences_from_innertext).
+
+[^htmlcollection]: Samlingen är en `HTMLCollection` och inte en riktig array. Den går att loopa igenom med `for` och `for...of`, men saknar array-metoder som `forEach` och `map`. `querySelectorAll` returnerar i stället en `NodeList`, som har `forEach`. Se MDN, [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) och [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList).
+
+[^foreach-map]: MDN, [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) och [Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map). Tidigare samlade exemplet listelementen i ett `DocumentFragment` innan de lades till i listan. Det behövs inte för några få element.
+
+[^defer]: MDN, [The script element: defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer). Filmerna och tidigare versioner av materialet registrerar i stället händelserna i en funktion, `init()`, som anropas med `window.addEventListener("load", init)`. Det fungerar fortfarande, men `load` väntar även på att alla bilder har laddats.
+
+[^number]: Tidigare användes `parseInt()`, som bara ger heltal och ignorerar text efter talet, så att `"12abc"` blir 12. `Number()` ger `NaN` (_not a number_) om texten inte är ett tal. Se MDN, [Number() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number).
+
+[^email]: HTML har inbyggd kontroll av e-postadresser med `<input type="email">`, och med attributet `required` får fältet inte vara tomt. Här använder vi `type="text"` för att öva på JavaScript. Se MDN, [input type="email"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email).
+
+[^hoisting]: Funktionsdeklarationer lyfts upp (_hoisting_) och finns i hela filen, men variabler som deklareras med `const` och `let` går inte att använda före deklarationen. Se MDN, [Hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting).
+
+[^arrow]: MDN, [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Prettier och många kodstandarder skriver ändå alltid parenteser, `(e) => { }`, vilket exemplen här också gör.
