@@ -1,83 +1,101 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i introduktionen
+kurs: webbserverprogrammering-1
+moment: introduktion
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, docker, include, git]
+---
 
-1.  Varför behöver vi tillgång till en webbserver när vi arbetar med php?
+# Uppgifter i introduktionen
 
-2.  Förklara hela processen när en webbläsare anropar en php-sida.
+_Webbserverprogrammering 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Varför måste vi anropa våra php-sidor via adresserna 127.0.0.1 eller “localhost” istället för att öppna sidorna genom att klistra in sökvägen på datorn till filerna i adressfältet?
+Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introduktion till PHP och Docker](php-och-docker.md) innan du börjar.
 
-4.  Kan en php-sida sparas på valfritt ställe på datorn? Om inte var skall den i så fall sparas.
+## Teoriuppgifter
 
-5.  Ge exempel på två olika serverskriptspråk
+1. Varför behöver du en webbserver när du arbetar med PHP?
+2. Förklara hela processen när en webbläsare begär en PHP-sida.
+3. Varför måste du öppna dina PHP-sidor via `localhost` eller `127.0.0.1` i stället för att klistra in sökvägen till filen i adressfältet?
+4. Kan en PHP-sida sparas var som helst på datorn? Om inte, var ska den sparas?
+5. Ge exempel på två serverskriptspråk.
+6. Ge exempel på ett klientskriptspråk.
+7. Varför måste filer med PHP-kod ha ändelsen `.php`?
+8. Nämn några skillnader mellan PHP och JavaScript.
+9. Varför är det viktigt att förstå begreppet _exekveringsmiljö_ vid webbutveckling?
+10. Redogör kortfattat för begreppen frontend och backend.
 
-6.  Ge ett exempel på ett klientskriptspråk
-
-7.  Varför måste filer innehållande php-kod döpas med ändelsen .php?
-
-8.  Nämn några skillnader mellan PHP och Javascript.
-
-9.  Varför är begreppet *exekveringsmiljö* viktigt att förstå vid webbutveckling?
-
-10. Redogör kortfattat för begreppen front-end och back-end.
-
-# Praktisk uppgift
+## Praktiska uppgifter
 
 ### Uppgift 0
 
-Installera VS Code eller valfri IDE samt docker.
+Installera VS Code eller en annan utvecklingsmiljö samt Docker. Se [Installera Docker](php-och-docker.md#installera-docker).
 
 ### Uppgift 1
 
-Utvidga [<u>matematiktestet</u>](https://docs.google.com/document/d/1V-AfeGh0ucq3Txcpkdz3sowElHufOwQyTVptnWo_9g8/edit?tab=t.0#bookmark=id.csbr0wx24yc1) i teorin så att det fungerar med 5 frågor.
+Utvidga [matematiktestet](php-och-docker.md#exempel-matematiktest) i genomgången så att det har fem frågor.
 
 ### Uppgift 2
 
-Lägg till ett fält i formuläret så att test-deltagaren kan mata in sitt namn. När testet är utfört skall namnet och resultatet skrivas ut.
+Lägg till ett fält i formuläret där deltagaren skriver in sitt namn. När testet är rättat ska namnet och resultatet skrivas ut.
 
 ### Uppgift 3
 
-Funktionen ***include()*** i php är användbar för webbutvecklare, utan att man behöver några djupare kunskaper i php.
+Med `include` i PHP kan du hämta in innehåll från andra filer. Det är användbart även utan djupare kunskaper i PHP. Titta först på filmen [Klipp och klistra med PHP](https://youtu.be/fVVjUuBy9RA).
 
-Börja med att titta på filmen “[<u>Klipp och klistra med PHP</u>](https://www.youtube.com/watch?v=fVVjUuBy9RA)”.
+På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma på alla sidor. Skriver du in samma kod på varje sida måste du ändra på alla ställen när koden ändras. Med `include` räcker det att ändra på ett ställe.
 
-På webbplatser är innehållet i elementen header, footer och nav ofta densamma. Det är onödigt att skriva in samma kod flera gånger. Dessutom om koden ändras, så måste det göras på samtliga sidor.
+1. Välj en webbsida.
+2. Klipp ut elementen `header`, `footer` och `nav` och spara dem i varsin fil: `header.html`, `footer.html` och `nav.html`. Ligger `nav` inuti `header` behöver du ingen `nav.html`.
+3. Byt namn på sidan så att den slutar på `.php`.
+4. Skriv följande där du klippte ut `header`:
 
-Med ***include()*** kan du länka in innehåll från olika filer till en.
+   ```php
+   <?php include 'header.html'; ?>
+   ```
 
-1.  Välj ut en valfri webbsida
+5. Gör likadant med `footer` och `nav`.[^include]
 
-2.  Klipp ut ***header***, ***footer***, och ***nav*** och spara dessa i 3 separata filer med namnen nedan. Om din *nav* ligger inuti headern behövs inte filen *nav.html*.\
-    ***header.html\
-    footer.html\
-    nav.html***
+### Uppgift 4 (endast TE)
 
-3.  Där du klippte ut header koden, skriver du nu istället\
-    \<?php **include**('header.html'); ?\>
+1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
+2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på [docker-lemp](https://github.com/ByHe/docker-lemp).
+3. Klona projektet till din webbserver.[^webbserver] Starta Docker-miljön (första gången tar det en stund) och kontrollera att du når webbplatsen på servern med webbläsaren. Projektet är nu publikt i skolans lokala nät.
+4. Skapa grenen `dev` och pusha den till GitHub:
 
-4.  Fortsätt på samma sätt med footer och nav
+   ```sh
+   git switch -c dev
+   git push -u origin dev
+   ```
 
-### Uppgift 4 (Endast TE)
+   Utvecklingen sker nu i `dev`.
 
-Skapa ett repository på github med exempelvis namnet "wsp_m0".
+När du ska uppdatera den publika webbplatsen gör du så här:
 
-Skapa även ett lokalt repository med VS Code eller valfri IDE som du kopplar till "wsp_0". Projektet skall byggas som ett Docker-projekt.
+1. Spara ändringarna i `dev` med `git add` och `git commit`.
+2. Slå ihop `dev` med `main`:
 
-Klona projektet till din webbserver. Starta Docker-miljön (kan ta tid 1: gången) och kontrollera att du kan besöka din webbplats på servern via webbläsaren. Projektet bör nu vara "publikt", i vårt lokala nätverk.
+   ```sh
+   git switch main
+   git merge dev
+   ```
 
-Skapa en ny gren, branch, med namnet ***dev***. Utvecklingen skall nu ske i grenen dev. Tänk på att "pusha" upp den nya grenen till gitea, ***git push -u origin dev.***
+3. Ladda upp till GitHub med `git push`.
+4. Hämta den nya versionen till webbservern med `git pull`.
+5. Kontrollera att allt fungerar genom att besöka webbplatsen med webbläsaren.
+6. Gå tillbaka till `dev` med `git switch dev`.
 
-När det är dags att uppdatera den publika webbplatsen skall du
+Läs om hur Git fungerar i [Git med GitHub](https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit?usp=sharing).[^git-switch]
 
-1.  Slå samman dev- med main-grenen, ***merge***.
+[^include]: `include` är en språkkonstruktion, inte en funktion, så parenteser behövs inte. Använd `require` om sidan inte fungerar utan filen: då avbryts körningen om filen saknas. Se [include](https://www.php.net/manual/en/function.include.php) och [require](https://www.php.net/manual/en/function.require.php).
 
-2.  Spara lokalt, ***add*** och ***commit***.
+[^webbserver]: Hur du ansluter till din webbserver beskrivs i [Anslut till webbservern med ssh](https://docs.google.com/document/d/1FYeMGNACifHVC1H9xRpesCg5G9LpDKxDWwqnt8hnwbk/edit?usp=sharing).
 
-3.  Ladda upp till github, ***push***.
-
-4.  ladda ner den nya versionen till webbservern, ***pull***.
-
-5.  kontrollera att allt fungerar genom att besöka din webbplats med webbläsaren.
-
-Docker-mallen kan du ladda ner från [<u>github</u>](https://github.com/ByHe/docker-lemp).
-
-Läs om hur git fungerar i [<u>Webbutveckling 1 i momentet om GIT</u>](https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit?usp=sharing).
+[^git-switch]: `git switch` ersätter `git checkout` för att byta gren sedan Git 2.23. Se [git-switch](https://git-scm.com/docs/git-switch).
