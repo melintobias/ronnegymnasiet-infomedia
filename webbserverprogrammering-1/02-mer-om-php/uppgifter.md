@@ -112,6 +112,10 @@ Här väljer du själv hur du löser uppgiften.
   4. Lägg till objektet i arrayen.
   5. Spara arrayen i filen igen.
 
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
 [^strip-tags]: `strip_tags()` kontrollerar inte attributen i de taggar du tillåter, så till exempel `onclick` följer med. PHP:s dokumentation avråder därför från att använda funktionen som skydd mot XSS. Använd `htmlspecialchars()` när du skriver ut text.
 
 [^flyttal]: Decimaltal lagras inte exakt i datorn. Lägger du till 0.1 upprepade gånger kan värdet bli 4.999999… i stället för 5. Räkna därför med heltal (10 till 50) och dela med 10, eller formatera utskriften med `number_format()`. Se [Floating point numbers](https://www.php.net/manual/en/language.types.float.php).

@@ -229,18 +229,7 @@ Exemplet skriver över JSON-filen varje gång det körs. För en separat övning
 
 ## Läs mer
 
-### Filmer
-
-- [Teckenkodning](https://youtu.be/k-_79Ip7ZGc) går igenom vanliga teckenkodningar.
-- [Mer om PHP](https://youtu.be/Lg2JRA-rMGI) tar upp bland annat associativa arrayer.
-- [Funktioner i separat fil](https://youtu.be/yczBtIb0RQo) visar hur funktioner kan delas mellan filer.
-- [Säkerhet](https://youtu.be/rvcIzzxI8CY) introducerar säkerhet i PHP.
-- [Kontroll av formulärdata](https://youtu.be/-_OSbr5Zgq0) visar hur du kan kontrollera inskickade värden.
-- [Inloggning med PHP](https://youtu.be/w87N5kpxzvQ) introducerar inloggning.
-
-### Presentationer
-
-- [Teckenkodning](https://drive.google.com/open?id=1gmzcPTs4kku6X8W771ITPu7vG-leqaZpffmkyc5BGcw) går igenom kodningar och hur de används.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^tecken]: Ett synligt tecken kan bestå av flera Unicode-kodpunkter. Använd [`grapheme_strlen()`](https://www.php.net/manual/en/function.grapheme-strlen.php) om du behöver räkna sådana grupper.
 [^indata]: Se [`mb_check_encoding()`](https://www.php.net/manual/en/function.mb-check-encoding.php) och [`htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php) i PHP:s dokumentation. Originalet använde också `strip_tags()`. PHP:s dokumentation om [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) hänvisar till kontextanpassad kodning för skydd mot XSS.
