@@ -176,7 +176,7 @@ Sätt aldrig ihop en fråga med text från besökaren, som `"... WHERE Name LIKE
 
 ### Lägga till data i en tabell
 
-Nu byter du till databasen `egytalk` från moment 5. Säkerheten är avskalad så att du kan fokusera på databaskoden. På en riktig webbplats skyddar du också formulären mot CSRF, se [moment 4](../04-sakerhet/sakerhet.md#csrf-cross-site-request-forgery).
+Nu byter du till databasen `egytalk` från moment 5. Säkerheten är avskalad så att du kan fokusera på databaskoden. På en riktig webbplats skyddar du också formulären mot CSRF; se [moment 4](../04-sakerhet/sakerhet.md#csrf-cross-site-request-forgery).
 
 Skapa en användare `egytalk` med rättigheter till databasen `egytalk`, på samma sätt som du skapade `world` i moment 5. Kopiera `db.inc.php` till `www/inc/egytalk.inc.php` och byt användare, lösenord och databas:
 
@@ -495,7 +495,7 @@ I webbserverprogrammering blir uppdelningen naturlig. HTML-sidan med ett formul�
 
 ### Steg 1: dela upp det tidigare exemplet
 
-Först skapar du en fil med funktioner som fungerar som modell. Spara den som `www/model/dbFunctions.php`, utanför webbroten. Du kan också samla funktionerna i en klass, se steg 2.
+Först skapar du en fil med funktioner som fungerar som modell. Spara den som `www/model/dbFunctions.php`, utanför webbroten. Du kan också samla funktionerna i en klass; se steg 2.
 
 **www/model/dbFunctions.php**
 
