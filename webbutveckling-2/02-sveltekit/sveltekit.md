@@ -17,7 +17,7 @@ taggar: [sveltekit, svelte, javascript, komponenter, reaktivitet]
 
 _Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../05-sveltekit-api/).
+Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
 Materialet är licensierat under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.sv): det får fritt spridas och ändras, men inte användas kommersiellt. Vinstdrivande skolor och företag får alltså inte använda det. Vissa bilder har en annan licens.
 
@@ -1151,7 +1151,7 @@ Ett element kan få en CSS-klass när ett villkor är sant och förlora den när
 </style>
 ```
 
-Det finns bättre sätt att visa och dölja element i Svelte. Dem går vi igenom i avsnittet om logikblock i [momentet SvelteKit och API](../05-sveltekit-api/).
+Det finns bättre sätt att visa och dölja element i Svelte. Dem går vi igenom i avsnittet om logikblock i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
 ## 2.7 Komponenter, props och händelser
 

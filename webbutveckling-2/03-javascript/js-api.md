@@ -892,7 +892,7 @@ const response = await fetch(url, {
 
 [^append]: MDN, [Element: append()](https://developer.mozilla.org/en-US/docs/Web/API/Element/append). Tidigare samlade exemplet artiklarna i ett `DocumentFragment` och skrev adressen med `innerHTML`. Med `innerHTML` kan data från ett API innehålla HTML-kod som körs på sidan.
 
-[^await-block]: Svelte, [{#await ...}](https://svelte.dev/docs/svelte/await). I SvelteKit hämtar man oftast data i en `load`-funktion i stället, vilket du lär dig i [momentet SvelteKit och API](https://docs.google.com/document/d/12fEBUlL6htgr6S-dGB-hNfkRM8jqnkbz9GmpCwy7c8c/edit#bookmark=id.xehxilsmnz8e).
+[^await-block]: Svelte, [{#await ...}](https://svelte.dev/docs/svelte/await). I SvelteKit hämtar man oftast data i en `load`-funktion i stället, vilket du lär dig i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
 [^nyckel]: En nyckel i JavaScript-kod som körs i webbläsaren är alltid synlig för den som besöker sidan. Riktiga API-nycklar ska därför ligga på servern. Lägg heller aldrig `apiKey.js` i ett publikt Git-repo, utan lägg till filen i `.gitignore`.
 
