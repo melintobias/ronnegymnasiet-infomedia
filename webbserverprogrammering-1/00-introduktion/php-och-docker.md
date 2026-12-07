@@ -33,7 +33,7 @@ Serverskript körs på en webbserver. Med en webbserver på den egna datorn kan 
 > [!NOTE]
 > Ansluter du till skolans nät med OpenVPN kan skolans interna IP-adresser krocka med Dockers interna nät. Det åtgärdas i [Byt Dockers interna nät](#byt-dockers-interna-nät).
 
-Uppdatera systemet (gör det hemma, det tar tid):
+Uppdatera systemet (det tar tid, så gör det hemma):
 
 ```sh
 sudo pacman -Syu
