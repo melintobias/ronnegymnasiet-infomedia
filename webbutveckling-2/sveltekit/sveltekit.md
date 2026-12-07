@@ -89,7 +89,7 @@ Kursen förutsätter att **VS Code**, **Code - OSS** eller **VSCodium** är inst
 
 **Filmer:** SvelteKit skapar många filer och kataloger, och ramverkets struktur är svår att förstå enbart från text. Därför hör de flesta avsnitten ihop med en film.
 
-**Extramaterial:** När du lär dig ett nytt ramverk är det viktigt att fokusera på grunderna. Därför finns ett separat dokument med [tips och trix](https://docs.google.com/document/d/1U1xORugQRr1ejqKDSx23pkHaxqot8gn3m7jpKPNZ6O0/edit?usp=sharing).
+**Extramaterial:** När du lär dig ett nytt ramverk är det viktigt att fokusera på grunderna. Därför finns ett separat dokument med [tips och trix](snabbguide.md).
 
 ## 2.1 Skapa en utvecklingsmiljö för SvelteKit
 
@@ -1324,7 +1324,7 @@ För att använda `KeyBoard.svelte` i `Reactive.svelte` behöver du:
 
 ### Dokument
 
-- [Tips och trix (snabbguide)](https://docs.google.com/document/d/1U1xORugQRr1ejqKDSx23pkHaxqot8gn3m7jpKPNZ6O0/edit?usp=sharing): Kortfattad sammanfattning av det viktigaste i SvelteKit.
+- [Snabbguide till SvelteKit](snabbguide.md): Kortfattad sammanfattning av det viktigaste i SvelteKit.
 
 ### Kod och filer
 

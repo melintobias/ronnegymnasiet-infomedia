@@ -1,174 +1,197 @@
-# Snabbstart
+---
+titel: Snabbguide till SvelteKit
+kurs: webbutveckling-2
+moment: sveltekit
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [sveltekit, npm, scss, alias, snabbguide]
+---
 
-|  |  |
-|----|----|
-| ![](../img/sveltekit/snabbguide-1.png) | [<u>Snabbguide</u>](https://youtu.be/6uW4EicvPnA) |
+# Snabbguide till SvelteKit
 
-## Installera, första gången
+_Webbutveckling 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- ***NodeJS***
+Film: [Snabbguide](https://youtu.be/6uW4EicvPnA)
 
-- ***VS Code*** eller Code OSS eller Codium
+En kort sammanfattning av hur du startar ett nytt SvelteKit-projekt. Stegen förklaras utförligare i [teorin om SvelteKit](sveltekit.md), avsnitt 2.1–2.3. Guiden utgår från SvelteKit 3.[^versioner]
 
-- ***Svelte for VS Code*** som är ett plugin till VS Code
+## Installera första gången
 
-## I VS Code inför ett nytt projekt
+- [Node.js](https://nodejs.org/en/download/) (LTS-versionen, minst 22.17) och npm
+- VS Code, Code - OSS eller VSCodium
+- Tillägget [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
 
-- Skapa ett SvelteKit projekt
+## Starta ett nytt projekt
 
-|                      |
-|----------------------|
-| **\$** npx sv create |
+1. Skapa ett SvelteKit-projekt. Välj mallen **SvelteKit minimal**, ingen TypeScript och npm som pakethanterare:
 
-- Installera stöd för scss.
+   ```sh
+   npx sv create
+   ```
 
-|                                     |
-|-------------------------------------|
-| **\$** npm install -D sass-embedded |
+2. Installera stöd för SCSS:
 
-- Skapa filen **global.scss** i katalogen **src/lib** och lägg till stilmall för exempelvis H1**.**
+   ```sh
+   npm install -D sass-embedded
+   ```
 
-- Lägg till i filen **+layout.svelte. Ligger** i katalogen **routes**. Länka in global.scss som skapades ovan,
+3. Skapa filen `global.scss` i katalogen `src/lib` och lägg till en regel, till exempel för `h1`.
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;script&gt;</p>
-<p>import favicon from '$lib/assets/favicon.svg';</p>
-<p><mark>import '$lib/global.scss';</mark></p>
-<p>let { children } = $props();</p>
-<p>&lt;/script&gt;</p>
-<p>&lt;svelte:head&gt;</p>
-<p>&lt;link rel="icon" href={favicon} /&gt;</p>
-<p>&lt;/svelte:head&gt;</p>
-<p>{@render children()}</p></td>
-</tr>
-</tbody>
-</table>
+4. Importera `global.scss` i `src/routes/+layout.svelte`. Den nya raden är markerad med en kommentar:
 
-***\***
+   ```svelte
+   <script>
+     import favicon from "#lib/assets/favicon.svg";
+     import "#lib/global.scss"; // Ny rad
 
-- Installera eventuellt node adaptern. Behövs endast om applikationen skall kunna köras fristående på exempelvis en server. Kan med fördel göras senare.
+     let { children } = $props();
+   </script>
 
-|                                     |
-|-------------------------------------|
-| **\$** npm i @sveltejs/adapter-node |
+   <svelte:head>
+     <link rel="icon" href={favicon} />
+   </svelte:head>
 
-- Öppna **vite.config.js** och ändra enligt det gulmarkerade. Ändra inte adapter-auto om adapter-node inte har installerats. Första raden nedan.
+   {@render children()}
+   ```
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>import adapter from '@sveltejs/adapter-<mark>node</mark>';</p>
-<p>import { sveltekit } from '@sveltejs/kit/vite';</p>
-<p>import { defineConfig } from 'vite';</p>
-<p>export default defineConfig({</p>
-<p>plugins: [</p>
-<p>sveltekit({</p>
-<p>compilerOptions: {</p>
-<p>runes: ({ filename }) =&gt;</p>
-<p>filename.split(/[/\\]/).includes('node_modules') ? undefined : true</p>
-<p>},</p>
-<p>adapter: adapter()</p>
-<p>})</p>
-<p>]</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+5. Installera Node-adaptern om applikationen ska kunna köras fristående, till exempel på en server. Det kan du lika gärna göra senare.
 
-- Kör i utvecklarläge
+   ```sh
+   npm install -D @sveltejs/adapter-node
+   ```
 
-|                    |
-|--------------------|
-| **\$** npm run dev |
+6. Öppna `vite.config.js` och byt `adapter-auto` mot `adapter-node` på första raden. Gör det bara om du har installerat Node-adaptern.
 
-- Bygg för distribution
+   ```js
+   import adapter from "@sveltejs/adapter-node"; // Var adapter-auto
+   import { sveltekit } from "@sveltejs/kit/vite";
+   import { defineConfig } from "vite";
 
-|                      |
-|----------------------|
-| **\$** npm run build |
+   export default defineConfig({
+     plugins: [
+       sveltekit({
+         compilerOptions: {
+           // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+           runes: ({ filename }) =>
+             filename.split(/[/\\]/).includes("node_modules")
+               ? undefined
+               : true,
+         },
+         adapter: adapter(),
+       }),
+     ],
+   });
+   ```
 
-- Kör den byggda applikationen
+## Kör, bygg och distribuera
 
-|                            |
-|----------------------------|
-| **\$** node build/index.js |
+Kör i utvecklingsläge på <http://localhost:5173>:
 
-- Distribuera den byggda applikationen genom att flytta **build**-katalogen och **package.json** dit där den skall köras. Där filen package.json ligger skall applikationen installeras med
+```sh
+npm run dev
+```
 
-|              |
-|--------------|
-| **\$** npm i |
+Bygg för distribution:
 
-Därefter kan *appen* exekveras enligt punkten ovan.
+```sh
+npm run build
+```
 
-# 
+Kör den byggda applikationen på <http://localhost:3000>:
 
-# 
+```sh
+node build/index.js
+```
 
-\
-=
+Distribuera den byggda applikationen genom att flytta katalogen `build` och filerna `package.json` och `package-lock.json` dit där den ska köras. Installera sedan paketen i samma katalog som `package.json`:[^distribuera]
 
-# Skapa alias till kataloger
+```sh
+npm ci --omit dev
+```
 
-## Alias \$lib
+Därefter startar du appen med `node build/index.js` som ovan.
 
-Alias till sökvägar på det sätt SvelteKit har förkonfigurerat ***\$lib*** till ***/src/lib*** underlättar arbetet.
+## Alias till kataloger
 
-Istället för att exempelvis skriva
+### Aliaset #lib
 
-|                                |
-|:-------------------------------|
-| ../../src/lib/scss/global.scss |
+SvelteKit-mallen har aliaset `#lib`, som pekar på katalogen `src/lib`. Det underlättar arbetet. I stället för en relativ sökväg som
 
-Kan man skriva
+```js
+import "../../lib/scss/global.scss";
+```
 
-|                        |
-|:-----------------------|
-| \$lib/scss/global.scss |
+kan du skriva
 
-Sökvägen blir absolut och om man förflyttar filer blir det enklare att hantera sökvägar.
+```js
+import "#lib/scss/global.scss";
+```
 
-## \*Skapa ett eget alias
+Sökvägen blir densamma var filen som importerar den ligger. Det gör det också enklare att flytta filer.
 
-Det kan vara skönt att i ett projekt skapa egna alias. Om vi skall skapa ett alias till katalogen ***components*** i katalogen src (**/src/components**) behöver vi ändra i vite.config.js.
+### Skapa ett eget alias
 
-#### Uppdatera filen vite.config.js
+Ibland är det smidigt med egna alias i ett projekt. Aliaset `#lib` är definierat i fältet `imports` i `package.json`, och där lägger du till egna alias på samma sätt.[^subpath] Namnet måste börja med `#`.
 
-Även filen vite.config.json måste ändras. Det nya är markerat med Gul text.
+Så här skapar du aliaset `#components` för katalogen `src/components`. Den nya raden är markerad med en kommentar:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>import adapter from '@sveltejs/adapter-auto';</p>
-<p>import { sveltekit } from '@sveltejs/kit/vite';</p>
-<p>import { defineConfig } from 'vite';</p>
-<p>export default defineConfig({</p>
-<p>plugins: [</p>
-<p>sveltekit({</p>
-<p>compilerOptions: {</p>
-<p>runes: ({ <em>filename</em> }) =&gt;</p>
-<p><em>filename</em>.split(/[/\\]/).includes('node_modules') ? undefined : true</p>
-<p>},</p>
-<p>adapter: adapter()</p>
-<p>})</p>
-<p>],</p>
-<p>resolve: {</p>
-<p>alias: {</p>
-<p>'$components': new URL('./src/components', import.meta.url).pathname</p>
-<p>}</p>
-<p>}</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+```jsonc
+{
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*",
+    "#components/*": "./src/components/*", // Ny rad
+  },
+}
+```
+
+JSON tillåter inte kommentarer, så skriv bara in raden utan kommentaren i `package.json`. Nu kan du importera komponenter med aliaset, till exempel:
+
+```js
+import Nav from "#components/Nav.svelte";
+```
+
+## Läs mer
+
+### Filmer
+
+- [Snabbguide](https://youtu.be/6uW4EicvPnA): Genomgång av stegen i den här guiden.
+- [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg): Installation av Node.js och npm, som behövs för att skapa och köra SvelteKit-projekt.
+- [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ): Hur du skapar ett projekt, testkör det och bygger det med Node-adaptern.
+- [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY): Genomgång av projektmallens filer och kataloger och hur du lägger till stöd för SCSS.
+- [4 Sidor, komponenter och layout](https://youtu.be/VAZvWe9LhUw): Hur sidor, komponenter och `+layout.svelte` hänger ihop.
+- [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds): Bygget av den första webbapplikationen med sidor, sidhuvud och sidfot.
+- [5.2 SvelteKit-projekt, del 2 (menyn)](https://youtu.be/Jm100ml3q_8): Menyn som fälls ut på små skärmar och markerar den aktiva sidan.
+- [6.1 Reaktivitet, del 1 (teori)](https://youtu.be/xn6q-vy5gyY): Teorin bakom reaktivitet och runor i Svelte.
+- [6.2 Reaktivitet, del 2 (praktiskt i VS Code)](https://youtu.be/OUKfIn0D9TM): Exemplen om reaktivitet genomgångna i VS Code.
+- [7 Komponenter, props och events](https://youtu.be/7xEVErzTUC8): Hur komponenter tar emot props och skickar händelser vidare.
+
+### Presentationer
+
+- [Komponenter och navigering](https://docs.google.com/presentation/d/1lc7cDZlgXRNj20g9SrcLkGhCa2muxSm8K70YnAQcVvo/edit?usp=sharing): Hur en sida delas upp i komponenter och hur sidor routas i SvelteKit.
+- [Reaktivitet med SvelteKit](https://docs.google.com/presentation/d/1roZWLtloZJ3o3wpc2ZI4f0avLMp7ooQxEfAAggzw8og/edit?usp=sharing): JavaScript i HTML, runor och reaktiva variabler.
+
+### Dokument
+
+- [Teorin om SvelteKit](sveltekit.md): Den utförliga genomgången av SvelteKit, från installation till komponenter, reaktivitet och props.
+
+### Kod och filer
+
+- [app-1](kod/app-1/): Den färdiga webbapplikationen med alla exempel från kapitel 2 i teorin.
+
+### Externa resurser
+
+- [Svelte-handledningen](https://svelte.dev/tutorial/svelte/welcome-to-svelte): Officiell interaktiv handledning i Svelte och SvelteKit.
+- [SvelteKits dokumentation](https://svelte.dev/docs/kit/introduction): Officiell dokumentation för SvelteKit.
+
+[^versioner]: Filmen visar SvelteKit 2, där aliaset hette `$lib` och konfigurationen låg i `svelte.config.js`. Se [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+
+[^distribuera]: SvelteKit, [Node servers: Deploying](https://svelte.dev/docs/kit/adapter-node#Deploying). Tidigare användes `npm i`, som även installerar utvecklingspaket.
+
+[^subpath]: SvelteKit, [$lib](https://svelte.dev/docs/kit/$lib), och Node.js, [Subpath imports](https://nodejs.org/api/packages.html#subpath-imports). Tidigare skapades egna alias med `resolve.alias` i `vite.config.js` eller med SvelteKits inställning `alias`. Inställningen `alias` är föråldrad sedan SvelteKit 3.
