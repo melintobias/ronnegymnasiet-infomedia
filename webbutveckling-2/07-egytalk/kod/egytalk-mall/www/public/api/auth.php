@@ -2,10 +2,10 @@
 /**
  * Autentiserar användare.
  * Om inget postat så kontrolleras om sessionsvariabeln lever (=)
- * 
+ *
  * @param $_POST['username']  användarnamn vid inloggning
- * @param $_POST['pwd']       lösenord 
- * @return {"auth": true/false, "userdata": {uid, firstname, surname}/null} 
+ * @param $_POST['pwd']       lösenord
+ * @return {"auth": true/false, "userdata": {uid, firstname, surname}/null}
  */
 session_start();
 

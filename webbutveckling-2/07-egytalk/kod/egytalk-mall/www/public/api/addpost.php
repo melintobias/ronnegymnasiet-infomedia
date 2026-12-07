@@ -1,7 +1,7 @@
 <?php
 /**
  * Lägger till en post
- * 
+ *
  * @param $_POST['post_txt']  Postade texten
  * @return {"success": true/false} beroende på om det gick att lägga till en post
  */

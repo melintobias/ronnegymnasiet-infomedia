@@ -1,7 +1,7 @@
 <?php
 /**
  * Hämtar användarlistan om användaren är inloggad
- * 
+ *
  * @return array $result Innehåller användarlistan om användaren är inloggad, annars tom array
  */
 session_start();

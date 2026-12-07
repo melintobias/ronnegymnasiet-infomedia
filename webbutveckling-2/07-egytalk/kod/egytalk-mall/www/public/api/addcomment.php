@@ -1,7 +1,7 @@
 <?php
 /**
  * Lägger till en kommentar
- * 
+ *
  * @param $_POST['pid']  pid för post som skall kommenteras
  * @param $_POST['comment_txt']  pid för post som skall kommenteras
  * @return {"success": true/false} beroende på om det gick att lägga till en post

@@ -2,7 +2,7 @@
 
 /**
  * Lägger till en användare
- * 
+ *
  * @param $_POST['firstname']   förnamn
  * @param $_POST['surname']     eftrenamn
  * @param $_POST['user']        användarnamn

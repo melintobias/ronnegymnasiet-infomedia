@@ -7,4 +7,3 @@ Kör endast
 cd sveltekit
 npm install
 ````
-

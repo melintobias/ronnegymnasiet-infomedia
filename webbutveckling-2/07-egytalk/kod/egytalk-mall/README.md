@@ -1,51 +1,18 @@
-## Projekt EGY Talk med SvelteKit
+# EGY Talk – projektmall
 
-Bygger på Svelte >= 5
+Startkod för [moment 7 i Webbutveckling 2](../../projektbeskrivning.md). Mallen bygger på [Henrik Bygrens EGY Talk-mall](https://github.com/ByHe/egytalk-sveltekit-v5-mall/tree/979626773e0d79406996829d9e8544c17a71bb8b) och använder Svelte 5 och SvelteKit 3.
 
-### Innan du börjar
-Se till att du har minst version 23.3.0 av nodejs.    
-Kontrollera i terminalen med 
-````bash
-node -v
-````
+## Starta utvecklingsmiljön
 
-### Installation
-Ladda ner eller klona projektet. 
-Alla nödvändiga paket är redan tillagda i SvelteKit.
+1. Installera Docker med Compose och Node.js enligt [kraven för Vite](https://vite.dev/guide/).
+2. Kör `npm ci --ignore-scripts` i katalogen `sveltekit`. Det installerar projektets låsta beroenden.
+3. Kör `docker compose up -d` i katalogen där `docker-compose.yml` ligger. Öppna <http://localhost>.
+4. Öppna phpMyAdmin på <http://localhost:8080> och importera kursens SQL-export för databasen `egytalk`. SQL-exporten distribueras separat från den här mallen. Använd en separat databasanvändare och använd samma lokala inställningar i Compose-konfigurationen och `www/model/DbEgyTalk.php`.
 
-Öppna i VS Code och kör i terminalen
-````bash
-cd sveltekit
-npm install
-````
-Inga flera installationer behövs!
+Kör `docker compose logs -f node` i mallens rotkatalog om du behöver se loggen för SvelteKit. `docker compose down` stoppar tjänsterna. Frontend kan byggas separat med `npm run build` i `sveltekit`.
 
-#### Importera database egytalk
-Öppna phpmyadmin (localhost:8080) och importera databasen egytalk.
+## Filer att arbeta i
 
-#### www/model/DbEgyTalk.php
-I konstruktorn finns anslutningen. Ändra om så behövs.
-````php
-<?php
-    // Definierar konstanter med användarinformation.
-    define ('DB_USER', 'egytalk'); // Se till att användaren finns. Undvik root.
-    define ('DB_PASSWORD', '12345'); // Byt till eget lösenord
-    define ('DB_HOST', 'mariadb');
-    define ('DB_NAME', 'egytalk');   
-
-    // Skapar en anslutning till MariaDB och databasen dbName
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';
-    $db = new PDO($dsn, DB_USER, DB_PASSWORD);
-````
-
-#### API:er
-    www/public/api
-#### Starta servern (containern) med
-    docker-compose up -d
-#### Stoppa servern (containern) med
-    docker-compose down
-#### Serverns url
-    localhost
-#### phpmyadmin
-    localhost:8080
-
+- `sveltekit/src/routes/` innehåller sidorna och `sveltekit/src/lib/components/` innehåller komponenterna.
+- `www/public/api/` innehåller PHP-endpoints och `www/model/DbEgyTalk.php` hanterar databasåtkomsten.
+- Kommentarerna i koden markerar de delar du fyller i som elev. I några komponenter kan du aktivera de förberedda SCSS-reglerna när tillhörande HTML har lagts till.

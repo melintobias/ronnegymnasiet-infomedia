@@ -2,7 +2,7 @@
 /**
  * Hämtar inställningar för den inloggade användaren
  * Inställningarna kan var mail och phone om det är tillagt i tabellen user
- * 
+ *
  * @return  {mail, phone}|null
  */
 session_start();

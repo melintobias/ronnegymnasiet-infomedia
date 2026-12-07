@@ -23,7 +23,7 @@ Stäm av din idé och projektets omfattning med läraren innan du börjar. Om du
 
 ### EGY Talk eller egen motsvarande lösning (C–A)
 
-Bygg vidare på [EGY Talk-mallen](https://github.com/ByHe/egytalk-sveltekit-v5-mall) eller genomför ett motsvarande eget projekt, exempelvis ett relevant gymnasiearbete. Lösningen ska hantera användare, låta dem påverka innehållet och ta hänsyn till säkerhet, särskilt i serverkoden. Håll gränssnitt, serverlogik och databasåtkomst åtskilda. I mallen hanterar `www/model/DbEgyTalk.php` databasåtkomsten.
+Bygg vidare på [EGY Talk-mallen](kod/egytalk-mall/README.md) eller genomför ett motsvarande eget projekt, exempelvis ett relevant gymnasiearbete. Lösningen ska hantera användare, låta dem påverka innehållet och ta hänsyn till säkerhet, särskilt i serverkoden. Håll gränssnitt, serverlogik och databasåtkomst åtskilda. I mallen hanterar `www/model/DbEgyTalk.php` databasåtkomsten.
 
 Följ mallens README för att starta utvecklingsmiljön och importera databasen `egytalk`. Läs [kapitel 3.5 i SvelteKit och API](../05-sveltekit-api/sveltekit-api.md#35-egna-apier-med-php-och-docker) för att se hur SvelteKit och PHP kommunicerar i kursens Docker-miljö. Lösningen ligger till grund för bedömningen av projektets praktiska delar i Webbutveckling och, där det är aktuellt, Webbserverprogrammering.
 
@@ -70,7 +70,7 @@ I originalets bedömningsstöd är kraven på dokumentation efter genomfört arb
 
 ### Kod och filer
 
-- [EGY Talk-mallen](https://github.com/ByHe/egytalk-sveltekit-v5-mall). Kursens startkod innehåller SvelteKit, PHP och Docker Compose.
+- [EGY Talk-mallen](kod/egytalk-mall/README.md). Kursens startkod innehåller SvelteKit, PHP och Docker Compose.
 
 ### Externa resurser
 

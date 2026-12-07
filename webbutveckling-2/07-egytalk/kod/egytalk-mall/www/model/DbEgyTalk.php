@@ -69,14 +69,14 @@ class DbEgyTalk
 
    /**
     * Hämtar anvädardata från användare med secifikt användarID
-    * 
+    *
     * @param  $uid      användarID
     * @return $response användardata eller tom [] om ingen anvädare hittats eller fel inträffat
     */
    function getUserFromUid($uid)
    {
       $response = [];
-      
+
       // Egen kod!
 
       return $response;
@@ -92,7 +92,7 @@ class DbEgyTalk
       $posts = [];
 
       try {
-         $sqlkod = "SELECT post.*, user.firstname, user.surname FROM post 
+         $sqlkod = "SELECT post.*, user.firstname, user.surname FROM post
                 NATURAL JOIN user ORDER BY post.date DESC";
          $stmt = $this->db->prepare($sqlkod);
          $stmt->execute();
@@ -223,7 +223,7 @@ class DbEgyTalk
       try {
 
          // Egen kod!
-      
+
       } catch (Exception $e) {}
 
       return $users;
@@ -290,7 +290,7 @@ class DbEgyTalk
    /**
     * Verifierar om lösenord överenstämmer med användarens lösenord
     *
-    * @param $uid    Användarens uid 
+    * @param $uid    Användarens uid
     * @param $pwd    Lösenord som skall testas
     * @return true   om löseordet är korrekt
     */
@@ -305,7 +305,7 @@ class DbEgyTalk
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
             $verified = password_verify($pwd, $user['password']);
          }
-            
+
       } catch (Exception $e) {}
 
       return $verified;
@@ -322,9 +322,9 @@ class DbEgyTalk
    function setPassword($uid, $oldpwd, $pwd){
       $success = false;
       if($this->verifyPassword($uid, $oldpwd)){
-         
+
          try {
-            
+
             // Egen kod!
 
             //$success = $stmt->execute();
