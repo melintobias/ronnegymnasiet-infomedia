@@ -44,12 +44,4 @@ Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bla
 
 ## Läs mer
 
-### Filmer
-
-- [Formulär med HTML](https://youtu.be/0AOymXC5G-Y) visar hur du bygger formulär med olika inmatningselement.
-- [Formulär och PHP](https://youtu.be/TbNNz0YjPSY) visar hur PHP tar emot data från formulär.
-- [Länk med data](https://youtu.be/270OtV6w6bo) visar hur en länk skickar värden till en PHP-sida.
-
-### Presentationer
-
-- [Formulär → PHP](https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing) visar hur formulärdata skickas från webbläsaren till PHP.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

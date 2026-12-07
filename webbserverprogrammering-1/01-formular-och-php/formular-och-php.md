@@ -384,15 +384,7 @@ echo "Temperaturen är {$temp}°"; // Gradtecknet direkt efter $temp
 
 ## Läs mer
 
-### Filmer
-
-- [Formulär med HTML](https://youtu.be/0AOymXC5G-Y): Hur du bygger formulär med olika inmatningselement.
-- [Formulär och PHP](https://youtu.be/TbNNz0YjPSY): Hur en PHP-sida tar emot och behandlar data från ett formulär.
-- [Länk med data](https://youtu.be/270OtV6w6bo): Hur du skickar data till en PHP-sida via en länk och läser den med `$_GET`.
-
-### Presentationer
-
-- [Formulär → PHP](https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing): Hur formulärdata skickas från webbläsaren till en PHP-sida.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^xampp]: Tidigare användes programpaketet XAMPP för att köra PHP lokalt.
 
