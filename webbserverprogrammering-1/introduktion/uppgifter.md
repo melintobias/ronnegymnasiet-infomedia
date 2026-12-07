@@ -96,6 +96,6 @@ Läs om hur Git fungerar i [Git med GitHub](https://docs.google.com/document/d/1
 
 [^include]: `include` är en språkkonstruktion, inte en funktion, så parenteser behövs inte. Använd `require` om sidan inte fungerar utan filen: då avbryts körningen om filen saknas. Se [include](https://www.php.net/manual/en/function.include.php) och [require](https://www.php.net/manual/en/function.require.php).
 
-[^webbserver]: Hur du ansluter till din webbserver beskrivs i [Anslut till webbservern med ssh](https://docs.google.com/document/d/1FYeMGNACifHVC1H9xRpesCg5G9LpDKxDWwqnt8hnwbk/edit?usp=sharing).
+[^webbserver]: Hur du ansluter till din webbserver beskrivs i [Anslut till webbservern med ssh](webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).
 
 [^git-switch]: `git switch` ersätter `git checkout` för att byta gren sedan Git 2.23. Se [git-switch](https://git-scm.com/docs/git-switch).

@@ -54,7 +54,7 @@ Spara `.ovpn`-filen på ett säkert ställe på datorn. Du behöver den när du 
 
 ## Testa anslutningen
 
-Anslut till din server med ssh, se [Anslut till webbservern med ssh](https://docs.google.com/document/d/1FYeMGNACifHVC1H9xRpesCg5G9LpDKxDWwqnt8hnwbk/edit?usp=sharing).[^fjarrskrivbord]
+Anslut till din server med ssh, se [Anslut till webbservern med ssh](webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).[^fjarrskrivbord]
 
 För att testa hemifrån-anslutningen i skolan måste du vara uppkopplad mot ett annat nät än EDT, till exempel genom att dela internet från mobilen. Tänk på att det drar mobildata.
 

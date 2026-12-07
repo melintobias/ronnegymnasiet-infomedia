@@ -1,424 +1,311 @@
-# Anslut till webbservern med ssh
+---
+titel: Konfigurera din webbserver
+kurs: webbserverprogrammering-1
+moment: introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [ssh, ubuntu, docker, nginx, reverse-proxy, te3inf]
+---
 
-SSH används för att via i terminalen ansluta till er personliga lokala webbserver och fjärrstyra den. Kommunikationen är krypterad och säker.
+# Konfigurera din webbserver
 
-[<u>Dina personliga uppgifter hittar du längst ner i detta dokument.</u>](#wis1abb1euw)
+_Webbserverprogrammering 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Detta måste du ha**
+Varje elev i TE3inf har en egen Ubuntu-server i skolans EDT-nät. Här installerar du Docker på servern och lär dig köra flera webbapplikationer på den samtidigt.
 
-- IP till din server (172.17.50.101-119)
+## Anslut till webbservern med ssh
 
-- Användarnamn (te3-1xx) där xx = 01-19 beroende på server.
+Med ssh ansluter du till servern från terminalen och fjärrstyr den. Kommunikationen är krypterad.
 
-- Lösenord (12345, byts efter installation)
+Du behöver:
 
-Öppna terminalen och skriv med dina personliga uppgifter (se ovan).
+- **Serverns IP-adress:** `172.17.50.1xx`, där `xx` är 01–19 beroende på server.
+- **Användarnamn:** `te3-1xx`, med samma siffror.
+- **Lösenord:** startlösenordet får du av läraren.
 
-|                                |
-|--------------------------------|
-| ssh användarnamn@172.17.50.1xx |
+Hemifrån behöver du först ansluta till skolans nät med [VPN](vpn-klient.md).
 
-Skriv in lösen och du är inne i servern.
+Anslut med dina uppgifter:
 
-Skriv
+```sh
+ssh te3-1xx@172.17.50.1xx
+```
 
-|     |
-|-----|
-| pwd |
+Skriv lösenordet, så är du inne på servern. Kontrollera att du står i hemkatalogen:
 
-Så ser du att du befinner dig i hemkatalogen på din webbserver.
+```sh
+pwd
+```
 
-Byt lösenord (VÄNTA MED DETTA TILLS ALLT ÄR INSTALLERAT)
+Uppdatera paketlistan och installera de senaste versionerna av programmen:
 
-|        |
-|--------|
-| passwd |
+```sh
+sudo apt update
+sudo apt upgrade
+```
 
-Uppdatera databasen med senaste programvara
+Byt lösenord när allt är installerat:
 
-|                 |
-|-----------------|
-| sudo apt update |
+```sh
+passwd
+```
 
-Installera de senaste programversionerna efter uppdateringen.
+## Installera Docker och Compose
 
-|                  |
-|------------------|
-| sudo apt upgrade |
+Kontrollera först om Docker och Compose redan är installerade:
 
-# 
+```sh
+docker -v
+docker compose version
+```
 
-# Installera Docker och Compose
+Vi installerar Docker från Dockers eget paketförråd i stället för den version som finns i Ubuntus förråd.[^docker-ubuntu] Lägg till förrådet:
 
-Kontrollera först så att docker och compose inte redan är installerat.
+```sh
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-|           |
-|-----------|
-| docker -v |
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
 
-|                        |
-|------------------------|
-| docker compose version |
+sudo apt update
+```
 
-### Docker
+Installera Docker och Compose:[^compose-plugin]
 
-*Ignorera eventuella varningar under installationen. Inte viktigt då servrarna endast körs i vårt lokala nätverk.*
+```sh
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
 
-Det blir lite "meck" då vi väljer att inte installera den version som finns i Ubuntus officiella förråd.
+Lägg till ditt konto i gruppen `docker`, så slipper du skriva `sudo` före Docker-kommandon:[^docker-grupp]
 
-|  |
-|----|
-| sudo apt install apt-transport-https ca-certificates curl gnupg-agent software-properties-common |
+```sh
+sudo usermod -aG docker $USER
+newgrp docker
+```
 
-|  |
-|----|
-| curl -fsSL https://download.docker.com/linux/ubuntu/gpg \| sudo apt-key add - |
+### Byt Dockers interna nät
 
-|  |
-|----|
-| sudo add-apt-repository "deb \[arch=amd64\] https://download.docker.com/linux/ubuntu \$(lsb_release -cs) stable" |
+Serverns adress, 172.17.50.1xx, ligger i samma intervall som Dockers interna nät, 172.17.0.0/16. Byt därför Dockers nät till 172.30.0.0/16 på samma sätt som på din egen dator, se [Byt Dockers interna nät](php-och-docker.md#byt-dockers-interna-nät).
 
-Uppdaterar lokala databasen med tillgängliga program.
+```sh
+sudo nano /etc/docker/daemon.json
+```
 
-|                 |
-|-----------------|
-| sudo apt update |
-
-Installera Docker
-
-|                                                        |
-|--------------------------------------------------------|
-| sudo apt install docker-ce docker-ce-cli containerd.io |
-
-Gör att man slipper använda sudo till docker-kommandon. Byt ut ditt användarnamn, te3-1xx med rätt siffror istället för xx.
-
-|                                |
-|--------------------------------|
-| sudo gpasswd -a te3-1xx docker |
-
-|               |
-|---------------|
-| newgrp docker |
-
-### Compose
-
-|                                 |
-|---------------------------------|
-| mkdir -p ~/.docker/cli-plugins/ |
-
-Byt v2.38.2 (2025-08-18) mot senaste versionen.
-
-|  |
-|----|
-| curl -SL https://github.com/docker/compose/releases/download/v2.38.2/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose |
-
-|                                               |
-|-----------------------------------------------|
-| chmod +x ~/.docker/cli-plugins/docker-compose |
-
-|                                   |
-|-----------------------------------|
-| sudo nano /etc/docker/daemon.json |
-
-I texteditorn som nu öppnas kopierar du in
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>{</p>
-<p>"default-address-pools": [</p>
-<p>{</p>
-<p>"base": "172.30.0.0/16",</p>
-<p>"size": 24</p>
-<p>}</p>
-<p>]</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-(Detta gäller endast default-nätverket, inte om du ger containrar egna subnätverk.)
-
-Spara med ***Ctrl+o*** och tryck returtangenten.\
-Avsluta nano med ***Ctrl+x***.
-
-Starta nu om docker i terminalen med
-
-|                               |
-|-------------------------------|
-| sudo systemctl restart docker |
-
-# Installera node och npm
-
-Kontrollera först så att nodejs och npm inte redan är installerat
-
-|         |
-|---------|
-| node -v |
-
-|        |
-|--------|
-| npm -v |
-
-Installera npm och node
-
-|                             |
-|-----------------------------|
-| sudo apt install nodejs npm |
-
-\
-=
-
-# Varför Ubuntu som server
-
-Det korta svaret är att Ubuntu är den i särklass vanligaste distributionen för webbservrar. Som två, och betydligt ovanligare, kommer Debian.
-
-# Nginx\*
-
-*Installera endast Nginx om du skall drifta flera webbapplikationer på din server. Du bör vänta med detta tills behovet dyker upp eller om du känner dig säker på vad du gör.*
-
-Ubuntu-servern har inte Nginx installerad som standard. Det fungerar att köra utan Nginx på servern om man bara kör ett enda Docker-projekt åt gången (då det projektet tar port 80). På en produktionsserver där flera projekt ska vara igång samtidigt kör man istället Nginx direkt på servern.
-
-I varje projekts docker-compose.yml-fil ändrar man vilken extern port applikationen lyssnar på (t.ex. 3000 eller 5000). Serverns Nginx tar emot all inkommande trafik på port 80 och kopplar sedan besökaren till rätt projekt via dessa portar.
-
-## Nginx som Reverse Proxy 
-
-Nginx fungerar som en trafikdirigent (reverse proxy) som tar emot all trafik på port 80 och skickar vidare den till rätt Docker-container baserat på domännamnet.
-
-## Installation av Nginx på servern
-
-1.  Uppdatera paketlistan:
-
-|                 |
-|-----------------|
-| sudo apt update |
-
-2.  Installera Nginx:
-
-|                        |
-|------------------------|
-| sudo apt install nginx |
-
-3.  Kontrollera att tjänsten körs:
-
-|                             |
-|-----------------------------|
-| sudo systemctl status nginx |
-
-### Konfiguration av subdomäner/domäner (Domain-based routing)
-
-I Nginx-konfigurationen (vanligtvis */etc/nginx/sites-available/default*) kan du styra trafiken baserat på domännamnet:
-
-server {
-
-listen 80;
-
-server_name calc.local;
-
-location / {
-
-proxy_pass http://127.0.0.1:3000;
-
+```json
+{
+  "default-address-pools": [{ "base": "172.30.0.0/16", "size": 24 }]
 }
+```
 
-}
+Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd>. Avsluta nano med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Starta sedan om Docker:
 
+```sh
+sudo systemctl restart docker
+```
+
+Inställningen gäller nät som Docker skapar automatiskt, inte nät där du själv anger adresser i `docker-compose.yml`.
+
+## Installera Node.js och npm
+
+Kontrollera först om Node.js och npm redan är installerade:
+
+```sh
+node -v
+npm -v
+```
+
+Installera annars:[^node-version]
+
+```sh
+sudo apt install nodejs npm
+```
+
+## Varför Ubuntu som server?
+
+Ubuntu är den klart vanligaste Linuxdistributionen bland webbservrar. Tvåa, men betydligt ovanligare, är Debian.[^w3techs]
+
+## Flera webbapplikationer på en server
+
+> [!NOTE]
+> Installera bara nginx på servern om du ska köra flera webbapplikationer samtidigt. Vänta tills behovet uppstår.
+
+Ett enda Docker-projekt kan köras utan nginx på servern. Projektet tar då port 80. Ska flera projekt köras samtidigt, som på en produktionsserver, installerar du nginx direkt på servern.
+
+Varje projekt får då en egen extern port i sin `docker-compose.yml`, till exempel 3000 eller 5000. nginx på servern tar emot all trafik på port 80 och skickar den vidare till rätt projekt utifrån domännamnet. nginx fungerar då som _reverse proxy_.
+
+```mermaid
+flowchart LR
+    W[Webbläsare] -->|calc.test:80| N[nginx på servern]
+    W -->|data.test:80| N
+    N -->|127.0.0.1:3000| A[Projekt calc]
+    N -->|127.0.0.1:5000| B[Projekt data]
+```
+
+### Installera nginx
+
+```sh
+sudo apt update
+sudo apt install nginx
+```
+
+Kontrollera att tjänsten körs:
+
+```sh
+sudo systemctl status nginx
+```
+
+### Konfigurera domäner
+
+Skapa en konfigurationsfil per applikation i `/etc/nginx/sites-available/` i stället för att ändra i standardfilen `default`. Exempel för `calc.test`:
+
+```sh
+sudo nano /etc/nginx/sites-available/calc.conf
+```
+
+```nginx
 server {
+    listen 80;
+    server_name calc.test;
 
-listen 80;
-
-server_name data.local;
-
-location / {
-
-proxy_pass http://127.0.0.1:5000;
-
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
 }
+```
 
-}
+Raderna med `proxy_set_header` skickar med det domännamn och den IP-adress som besökaren använde. Utan dem ser applikationen bara anrop från nginx.[^proxy-headers]
 
-\
-Efter ändringar i konfigurationsfilen, kontrollera ***alltid*** syntaxen med
+Aktivera konfigurationen med en symbolisk länk från `sites-available` till `sites-enabled`:
 
-|               |
-|---------------|
-| sudo nginx -t |
+```sh
+sudo ln -s /etc/nginx/sites-available/calc.conf /etc/nginx/sites-enabled/
+```
 
-och starta om Nginx med:
+Gör likadant för `data.test` med port 5000. Kontrollera **alltid** syntaxen efter en ändring och starta sedan om nginx:
 
-|                              |
-|------------------------------|
-| sudo systemctl restart nginx |
+```sh
+sudo nginx -t
+sudo systemctl restart nginx
+```
 
-## Docker Compose konfiguration (PHP och NodeJS=
+### Anpassa docker-compose.yml
 
-För att starta din container via Docker Compose på servern, använd följande konfiguration i din *docker-compose.yml*-fil. Detta mappar porten 3000. Alla "container_name:" måste skilja mellan de olika applikationerna lägg till "-3000" och "-5000" på namnen. Ta även bort raden "- 443:443" för nginx om den finns, äldre version.
+Varje applikation behöver en egen extern port och egna containernamn. Lägg till portnumret i varje `container_name`, till exempel `-3000` och `-5000`.
 
-**PHP-projektmall**
+För ett PHP-projekt baserat på [docker-lemp](https://github.com/ByHe/docker-lemp) ändrar du tjänsten `nginx` så här (övriga tjänster byter bara namn):[^https-port]
 
-nginx:
+```yaml
+services:
+  nginx:
+    image: nginx:1.28.1-alpine
+    container_name: nginx-3000
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Stockholm
+    ports:
+      - "3000:80"
+    volumes:
+      - ./www/public:/var/www/public:ro,z
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro,z
+    depends_on:
+      - php
+    networks:
+      - app-network
+```
 
-image: nginx:1.28.1-alpine
+Ett Node.js-projekt med MariaDB kan se ut så här:
 
-container_name: nginx**<span class="mark">-3000</span>**
+```yaml
+services:
+  node-server:
+    image: node:lts-alpine
+    container_name: node-server-3000
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./www:/app:z
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - mariadb
+    environment:
+      TZ: Europe/Stockholm
+    networks:
+      - app-network
 
-restart: unless-stopped
-
-environment:
-
-TZ: Europe/Stockholm
-
-ports:
-
-\- "**<span class="mark">3000</span>**:80"
-
-volumes:
-
-\- ./www/public:/var/www/public:ro,z
-
-\- ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro,z
-
-\- ./config/ssl:/etc/ssl:ro,z
-
-depends_on:
-
-\- php
-
-networks:
-
-\- app-network
-
-
-
-**NodeJS projektmall**
-
-services:
-
-node-server:
-
-image: node:lts-alpine
-
-container_name: node-server**<span class="mark">-3000</span>**
-
-restart: unless-stopped
-
-working_dir: /app
-
-volumes:
-
-\- ./www:/app:z
-
-ports:
-
-\- **<span class="mark">3000</span>**:3000"
-
-env_file:
-
-\- path: .env
-
-required: false
-
-command: sh -c "npm install && npm run dev"
-
-depends_on:
-
-\- mariadb
-
-environment:
-
-\- TZ=Europe/Stockholm
+  mariadb:
+    image: mariadb:lts
+    container_name: mariadb-3000
+    restart: unless-stopped
+    volumes:
+      - ./db:/var/lib/mysql:z
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-12345}
+      MARIADB_DATABASE: ${DB_NAME:-webbserver_db}
+      TZ: Europe/Stockholm
+    networks:
+      - app-network
 
 networks:
+  app-network:
+```
 
-\- app-network
+`${DB_ROOT_PASSWORD:-12345}` hämtar lösenordet från filen `.env` och använder `12345` om variabeln saknas.[^env]
 
-mariadb:
+### Använd domännamnen från Manjaro
 
-image: mariadb:latest
+För att slippa komma ihåg IP-adresser och portar kan du lägga in domännamnen i din dators `hosts`-fil:
 
-container_name: mariadb<span class="mark">-3000</span>
+```sh
+sudo nano /etc/hosts
+```
 
-restart: unless-stopped
+Lägg till en rad längst ned med din servers IP-adress:
 
-volumes:
+```text
+172.17.50.1xx calc.test data.test
+```
 
-\- ./db:/var/lib/mysql:z
+Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Nu kan du skriva `http://calc.test` eller `http://data.test` i webbläsaren i stället för IP-adressen.[^test-doman]
 
-environment:
+[^docker-ubuntu]: Ubuntus eget paket är ofta en äldre version. Kommandona följer [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Tidigare lades nyckeln till med `apt-key`, som numera är avvecklat.
 
-MYSQL_ROOT_PASSWORD: \${DB_ROOT_PASSWORD:-12345}
+[^compose-plugin]: Compose installeras som tillägget `docker-compose-plugin` och uppdateras med övriga paket. Tidigare laddades Compose ned manuellt till `~/.docker/cli-plugins/`.
 
-MYSQL_DATABASE: \${DB_NAME:-webbserver_db}
+[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
-TZ: Europe/Stockholm
+[^node-version]: Ubuntus paket innehåller ofta en äldre version av Node.js. Behöver du en aktuell LTS-version, se [Download Node.js](https://nodejs.org/en/download).
 
-networks:
+[^w3techs]: Se [Usage statistics and market share of Linux for websites](https://w3techs.com/technologies/details/os-linux) på W3Techs.
 
-\- app-network
+[^proxy-headers]: Se [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/).
 
-
+[^https-port]: Äldre versioner av docker-lemp öppnade även port 443 och monterade `./config/ssl`. Ta bort de raderna om de finns.
 
-## Arbeta lokalt från Manjaro Linux
+[^env]: Se [Set environment variables within your container's environment](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/). MariaDB-avbildningen läser både `MARIADB_*` och de äldre namnen `MYSQL_*`, se [mariadb på Docker Hub](https://hub.docker.com/_/mariadb).
 
-För att slippa komma ihåg IP-adresser eller portnummer kan du använda din lokala hosts-fil.
-
-### Konfigurera hosts-filen
-
-1.  Öppna hosts-filen i din terminal:
-
-|                      |
-|----------------------|
-| sudo nano /etc/hosts |
-
-2.  Lägg till en rad längst ner i filen för din server (använd din servers IP, t.ex. 172.17.50.1xx):
-
-|                                     |
-|-------------------------------------|
-| 172.17.50.1xx calc.local data.local |
-
-3.  Spara med ***Ctrl+o***, tryck Enter, och avsluta med ***Ctrl+x***.
-
-Nu kan du i webbläsaren skriva <u>http://data.local</u> eller <u>http://calc.local</u> istället för IP-adressen.
-
-## Nginx med separerade konfigurationsfiler
-
-Normalt undviker man att skriva konfigurationen i */etc/nginx/sites-available*.
-
-Istället är det rekommenderat att skapa separata konfigurationsfiler för varje applikation.
-
-1.  **Skapa en konfigurationsfil**\
-    Skapa en ny fil för din applikation i /etc/nginx/sites-available/. Exempelvis för *calc.local*:
-
-|                                                |
-|------------------------------------------------|
-| sudo nano /etc/nginx/sites-available/calc.conf |
-
-2.  Klistra in din *server*-block-konfiguration (se tidigare exempel) i filen och spara.
-
-3.  **Aktivera konfigurationen**\
-    Skapa en symbolisk länk (symlink) från *sites-available* till *sites-enabled* för att aktivera den:
-
-|  |
-|----|
-| sudo ln -s /etc/nginx/sites-available/calc.conf /etc/nginx/sites-enabled/ |
-
-4.  **Kontrollera och starta om**\
-    Testa att konfigurationen är korrekt:
-
-|               |
-|---------------|
-| sudo nginx -t |
-
-Om allt ser bra ut, starta om Nginx:
-
-|                              |
-|------------------------------|
-| sudo systemctl restart nginx |
-
-\
-=
-
-# IP-adresser i gruppen
+[^test-doman]: Tidigare användes domäner som slutar på `.local`. De är reserverade för mDNS ([RFC 6762](https://www.rfc-editor.org/rfc/rfc6762)) och kan krocka med tjänster som Avahi. `.test` är reserverad för test och används aldrig på internet ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).
