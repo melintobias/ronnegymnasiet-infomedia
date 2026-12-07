@@ -193,7 +193,7 @@ echo $person->namn(), PHP_EOL;
 
 ### Spara och läsa objektens data
 
-Spara de värden du behöver som JSON. När du läser filen kan du skapa nya objekt från värdena. Kör exemplet med `php personer.php` i en katalog där du får skapa filer. Det använder samma klass som i föregående exempel. Spara först klassdefinitionen, utan den avslutande provkörningen, som `Person.php` och koden nedan som `personer.php` i samma katalog.[^json]
+Spara de värden du behöver som JSON. När du läser filen kan du skapa nya objekt från värdena. Spara klassdefinitionen från föregående exempel, utan den avslutande provkörningen, som `www/Person.php` i kursens Docker-projekt. Spara koden nedan som `www/personer.php`. Kör `docker compose exec php php /var/www/personer.php` från projektkatalogen med Docker-miljön igång. JSON-filen sparas bredvid skriptet, utanför webbserverns publika katalog.[^json] [Docker Compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/).
 
 ```php
 <?php
@@ -225,7 +225,7 @@ foreach ($sparadePoster as $post) {
 }
 ```
 
-För att lägga till en person i en befintlig fil, läs först listan, lägg till en post och spara den uppdaterade listan. Exemplet är avsett att köras av en person i taget. Använd en databas om flera webbanrop behöver kunna uppdatera samma lista samtidigt.
+Exemplet skriver över JSON-filen varje gång det körs. För en separat övning där du lägger till en person i en befintlig fil, läs först den sparade listan, lägg till en post och spara den uppdaterade listan. Övningen är avsedd att köras av en person i taget. Använd en databas om flera webbanrop behöver kunna uppdatera samma lista samtidigt. [PHP:s dokumentation om `file_put_contents()`](https://www.php.net/manual/en/function.file-put-contents.php).
 
 ## Läs mer
 
