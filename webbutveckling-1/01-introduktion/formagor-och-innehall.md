@@ -1,9 +1,36 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll för introduktionen
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [webbteknik, begrepp]
+---
 
-*Webbens betydelse och funktion*
+# Förmågor och innehåll för introduktionen
 
-- Webben som plattform och dess samhällspåverkan.
+_Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Teknisk orientering om webbens protokoll, adresser och samspelet mellan klient och server.
+## Förmågor
 
-- Grundläggande terminologi inom området webbutveckling.
+I momentet tränar du på att beskriva webben som plattform och förklara hur en webbsida når webbläsaren.
+
+## Centralt innehåll
+
+- Webben som plattform och dess betydelse för samhället.
+- Protokoll, adresser och samspelet mellan klient och server.
+- Grundläggande begrepp inom webbutveckling.
+
+## Läs mer
+
+### Dokument
+
+- [Introduktion till webbutveckling](introduktion-till-webbutveckling.md) förklarar hur en webbläsare hämtar en sida.
+- [Introduktionsuppgifter i webbutveckling](uppgifter.md) låter dig förklara begreppen och skapa en sida.
+- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) anger kursens syfte, centrala innehåll och betygskriterier.
