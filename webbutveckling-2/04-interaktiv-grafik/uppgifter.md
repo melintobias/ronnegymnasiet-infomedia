@@ -87,6 +87,6 @@ Ge `Sprite` de publika egenskaperna `dx` och `dy` i konstruktorn. De anger röre
 - [Kod till film 4.1](kod/film-41/index.html). Här finns startkoden till den första filmen.
 - [Kod till film 4.2](kod/film-42/index.html). Här finns koden till den andra filmen.
 - [Kod till film 4.3](kod/film-43/view.html). Här finns koden till den tredje filmen.
-- [Kodmall till AlienAttack](https://drive.google.com/file/d/1rUPEhqnPYGUd4ULfzZvAt2sl-1--k_xV/view?usp=sharing). Mallen är utgångspunkt för de senare speluppgifterna.
+- [Kodmall till AlienAttack](kod/alienattack/index.html). Mallen är utgångspunkt för de senare speluppgifterna.
 
 [^variabler]: Originalet föreslog `let` för alla tidigare `var`-deklarationer. Se [MDN:s guide om deklarationer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations) för hur `let`, `const` och `var` skiljer sig.
