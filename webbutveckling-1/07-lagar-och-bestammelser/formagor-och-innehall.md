@@ -28,8 +28,4 @@ I momentet tränar du på att förklara och tillämpa regler för webbpublicerin
 
 ## Läs mer
 
-### Dokument
-
-- [Lagar, bestämmelser och etik](lagar-och-bestammelser.md) går igenom regler och begrepp för momentet.
-- [Uppgifter om lagar, bestämmelser och etik](uppgifter.md) låter dig tillämpa reglerna på konkreta situationer.
-- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

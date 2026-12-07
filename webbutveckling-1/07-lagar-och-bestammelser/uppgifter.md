@@ -68,9 +68,7 @@ Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.o
 
 ## Läs mer
 
-### Dokument
-
-- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) beskriver hur lagar och etiska överväganden ingår i nivån.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Externa resurser
 

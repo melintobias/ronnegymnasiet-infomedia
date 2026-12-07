@@ -84,6 +84,8 @@ Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.o
 
 ## Läs mer
 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
 ### Filmer
 
 - [Tillgänglighet i praktiken](https://www.youtube.com/watch?v=2oiBKSjOOFE) visar exempel på tillgänglighetsarbete.
