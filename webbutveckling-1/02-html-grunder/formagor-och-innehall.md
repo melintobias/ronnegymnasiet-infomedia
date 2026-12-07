@@ -36,4 +36,4 @@ I momentet tränar du på att strukturera webbinnehåll med HTML och använda st
 
 - [Grunderna i HTML](html-grunder.md) förklarar hur du väljer element efter innehållet.
 - [Uppgifter om grunderna i HTML](uppgifter.md) låter dig planera, bygga och testa en webbplats.
-- [Skolverkets ämnesplan för Webbutveckling 1](https://syllabuswebb.skolverket.se/subject/WEU/2/pdf) anger kursens syfte, centrala innehåll och betygskriterier.
+- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
