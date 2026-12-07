@@ -51,6 +51,8 @@ Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som l
 
 ### Dokument
 
+- [SvelteKit och EGY Talk](../07-egytalk/projektbeskrivning.md). Moment 7 beskriver det större projektet med EGY Talk.
+
 - [SvelteKit och API](sveltekit-api.md). Kapitel 3 går igenom logikblock, API World, ruttparametrar, formulär och Docker.
 - [Snabbguide](../02-sveltekit/snabbguide.md). Snabbguiden visar återkommande SvelteKit-mönster.
 

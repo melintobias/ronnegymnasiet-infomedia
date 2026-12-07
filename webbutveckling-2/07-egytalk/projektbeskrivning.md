@@ -1,154 +1,82 @@
-## Viktigt innan du börjar
+---
+titel: Projektbeskrivning för SvelteKit och EGY Talk
+kurs: webbutveckling-2
+moment: 07-egytalk
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [sveltekit, egytalk, api, projekt, scss]
+---
 
-- Du kan även bygga upp en webbplats som arbetar mot ett valfritt API.
+# Projektbeskrivning för SvelteKit och EGY Talk
 
-- API:et du valt att använda skall meddelas till läraren.
+_Webbutveckling 2 · Moment 7 · SvelteKit och EGY Talk · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Anmäl också om dina ambitioner är att nå E-D, D-C eller C-A i slutbetyg på kursen.\
-  Om du är osäker behöver du inte anmäla. Det API du valt får ingen annan i kursen använda i projektet, d.v.s. "först till kvarn".
+Stäm av din idé och projektets omfattning med läraren innan du börjar. Om du väljer ett externt API, anmäl vilket. Ett API tilldelas den elev som anmäler det först. Du kan också uppge vilket betygsintervall du siktar på (E–D, D–C eller C–A) om du redan har bestämt dig.
 
-## Projektet (C-A)
+## Välj projekt
 
-Slutför projektet med **egytalk**, en mall finns tillgänglig i planeringen eller gör en enskilt helt egen webblösning, exempelvis ditt gymnasiearbete om du jobbat med detta i ditt gymnasiearbete. Din webblösning kommer att ligga som grund för ditt slutbetyg på kursens praktiska delar (även Webbserverprogrammering)
+### EGY Talk eller egen motsvarande lösning (C–A)
 
-- Säkerhet skall beaktas (främst back-end)
+Bygg vidare på [EGY Talk-mallen](https://github.com/ByHe/egytalk-sveltekit-v5-mall) eller genomför ett motsvarande eget projekt, exempelvis ett relevant gymnasiearbete. Lösningen ska hantera användare, låta dem påverka innehållet och ta hänsyn till säkerhet, särskilt i serverkoden. Håll gränssnitt, serverlogik och databasåtkomst åtskilda. I mallen hanterar `www/model/DbEgyTalk.php` databasåtkomsten.
 
-- Systemet skall hantera användare
+Följ mallens README för att starta utvecklingsmiljön och importera databasen `egytalk`. Läs [kapitel 3.5 i SvelteKit och API](../05-sveltekit-api/sveltekit-api.md#35-egna-apier-med-php-och-docker) för att se hur SvelteKit och PHP kommunicerar i kursens Docker-miljö. Lösningen ligger till grund för bedömningen av projektets praktiska delar i Webbutveckling och, där det är aktuellt, Webbserverprogrammering.
 
-- Användare skall kunna påverka innehållet
+### Webbplats med externa API:er (E–C)
 
-- Logiken är separerad från användargränssnittet (dbFunctions.php/DbEgyTalk.php)
+Bygg en webbplats med en eller flera sidor som hämtar och visar data från ett eller flera externa API:er. Prova ditt API innan du väljer det. Kontrollera vilken data du får och om du behöver registrera en nyckel. Under Läs mer finns exempel på var du kan hitta API:er.
 
-### Installation
+## Genomförande
 
-Läs noga igenom [<u>installationsbeskrivningen</u>](https://gitea.egyweb.se/byhe/egytalk-sveltekit/src/branch/main/README.md).
+Använd asynkrona anrop för att hämta eller skicka data utan att ladda om hela sidan. Skriv stilmallarna i SCSS. Namnge filer och kataloger konsekvent och använd en struktur som gör koden lätt att hitta. Indentera koden konsekvent och kommentera sådant som behöver förklaras. Anpassa bildfiler och annan media till den storlek och kvalitet webbplatsen behöver.
 
-## Projektet (E-C)
+## Bedömning vid muntlig redovisning
 
-Skapa en egen webblösning med externa api:er.
+Visa hur lösningen fungerar, förklara dina teknikval och resonera om kodens styrkor, svagheter och möjliga förbättringar. Beskriv hur du planerade arbetet och vilka tester du gjorde. Tabellen sammanfattar originalets bedömningsstöd för kursplanen i Gy11. Den fullständiga ämnesplanen finns hos Skolverket.[^kursplan]
 
-Exempel där du kan hitta API:er. Var noga att kontrollera att dessa går att använda innan du börjar. Varje enskild länk nedan ger tillgång till flera olika API:er.
+| Förmåga                   | E                                                                                                                                                  | C                                                                                                                                                                                                        | A                                                                                                                                                                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Begrepp                   | Använder områdets terminologi med viss säkerhet. Beskriver webben som plattform översiktligt och gör en enkel jämförelse med ett annat alternativ. | Använder terminologin med viss säkerhet. Beskriver webben som plattform utförligt och jämför välgrundat med några alternativ.                                                                            | Använder terminologin med säkerhet. Beskriver webben utförligt och nyanserat och jämför välgrundat och nyanserat med flera alternativ.                                                                                        |
+| Planering och utvärdering | Gör en enkel projektplan, utvecklar i samråd med handledaren och ger enkla omdömen om arbetet och resultatet.                                      | Gör en genomarbetad plan, utvecklar efter samråd och utvärderar nyanserat. Resonerar om avvikelser och motiverar övergripande sina val.                                                                  | Gör en genomarbetad plan, reviderar den vid behov och utvecklar efter samråd. Utvärderar utförligt och nyanserat, motiverar val och föreslår förbättringar.                                                                   |
+| Webbteknik                | Följer relevanta standarder med tillfredsställande resultat, bearbetar media och använder en enkel funktion från ett bibliotek eller ramverk.      | Följer standarder med tillfredsställande resultat och använder flera tekniker för märkspråk och stilmallar. Bearbetar media i flera steg och använder några funktioner från ett bibliotek eller ramverk. | Följer standarder med gott resultat, använder flera tekniker och genererar stilmallskod i omfattande utsträckning. Bearbetar media med gott resultat och använder flera komplexa funktioner från ett bibliotek eller ramverk. |
+| Optimering och test       | Gör något funktionstest, använder automatiserad tillgänglighetskontroll med viss säkerhet och vidtar någon åtgärd för snabbare medieöverföring.    | Gör några funktionstester, kombinerar automatiserade tillgänglighetstester med viss manuell testning och vidtar några åtgärder för snabbare medieöverföring.                                             | Gör flera funktionstester, även manuella. Testar tillgänglighet med automatiserade verktyg, simuleringar och manuella kontroller. Optimerar medier och begränsar antalet överföringar per sida.                               |
+| Applikationsarkitektur    | Skiljer i begränsad utsträckning på innehåll, design och beteende.                                                                                 | Skiljer på innehåll, design och beteende.                                                                                                                                                                | Skiljer i omfattande utsträckning på innehåll, design och beteende.                                                                                                                                                           |
+| Lagar och etik            | Redogör översiktligt för webbpubliceringens regler, följer dem och resonerar enkelt om etik och integritet.                                        | Redogör utförligt för reglerna, följer dem och resonerar välgrundat om etik och integritet.                                                                                                              | Redogör utförligt och nyanserat för reglerna, följer dem och resonerar välgrundat och nyanserat om etik och integritet.                                                                                                       |
+| Säkerhet                  | Beaktar säkerhet i arbetet och produkten och gör något säkerhetstest.                                                                              | Beaktar säkerhet i arbetet och produkten och gör några säkerhetstester.                                                                                                                                  | Beaktar säkerhet i arbetet och produkten och gör flera säkerhetstester.                                                                                                                                                       |
 
-[<u>https://oppnadata.se/</u>](https://oppnadata.se/) Svenska myndigheter
+I originalets bedömningsstöd är kraven på dokumentation efter genomfört arbete och den särskilda delen om DOM-skript, interaktiv grafik och animation överstrukna för det här projektet.
 
-[<u>http://www.omdbapi.com/</u>](http://www.omdbapi.com/) IMDB, filmdatabas
+## Läs mer
 
-[<u>https://rapidapi.com/</u>](https://rapidapi.com/) Mängder med API:er
+### Filmer
 
-[<u>https://api.nasa.gov/</u>](https://api.nasa.gov/) Nasa
+- [1. Genomgång av funktionaliteten](https://youtu.be/8PC4DSDRENg). Filmen visar vad användarna kan göra i EGY Talk.
+- [2. Backend](https://youtu.be/CzCmH6P_W3c). Filmen handlar om serverkoden och databasåtkomsten.
+- [3. Frontend](https://youtu.be/UeGCkI-OxB0). Filmen handlar om SvelteKit-klienten och hur den använder API:et.
 
-[<u>https://opendata.ecdc.europa.eu/covid19/casedistribution/json/</u>](https://opendata.ecdc.europa.eu/covid19/casedistribution/json/) European Centre for Disease Prevention and Control\
-[<u>https://about-corona.net/documentation</u>](https://about-corona.net/documentation) Olika datakällor. Bl.a Johns Hopkins.
+### Presentationer
 
-Ni som spelar mycket kan säkert hitta spelrelaterade API:er. Har haft elever som jobbat med olika API:er till spel, Detta för att kunna presentera data som skall vara "up-to-date" på deras webbplatser.
+- [Backend i EGY Talk](https://docs.google.com/presentation/d/1eSkDBJTXR9gyi38_elIs1lio3SNimCKK19kGAajas3E/edit?usp=sharing). Presentationen kompletterar filmen om serverdelen.
+- [Frontend i EGY Talk](https://docs.google.com/presentation/d/1ptYAf7EtC9_JTIWIcGTjqThzDpis2uIH5dXpWZeXRXo/edit?usp=sharing). Presentationen kompletterar filmen om klientdelen.
 
-## Projektbeskrivning
+### Dokument
 
-Projektet skall bestå av en eller flera sidor som utnyttjar AJAX och även ett eller flera externa API:er.
+- [SvelteKit och API](../05-sveltekit-api/sveltekit-api.md). Teorin visar hur SvelteKit hämtar data och tar emot formulär.
 
-CSS skall byggas med SCSS-tekniken.
+### Kod och filer
 
-## Titta extra på följande
+- [EGY Talk-mallen](https://github.com/ByHe/egytalk-sveltekit-v5-mall). Kursens startkod innehåller SvelteKit, PHP och Docker Compose.
 
-Struktur i kod med **kommentarer** och tydlig **namngivning**.
+### Externa resurser
 
-Använd inte mellanslag vid namngivning och åäö. Var även ***konsekven*** med hur du namnger dina bilder, kataloger, filer och css-regler. Ex. minFil.html eller min_fil.html.
+- [Sveriges dataportal](https://www.dataportal.se/sv/). Sök efter data från svenska myndigheter och andra organisationer.
+- [OMDb API](https://www.omdbapi.com/). API:et ger åtkomst till filmdata och kräver en nyckel.
+- [NASA Open APIs](https://api.nasa.gov/). NASA samlar flera API:er och beskriver hur du hämtar en nyckel.
+- [RapidAPI](https://rapidapi.com/). Katalogen samlar API:er från olika leverantörer med egna villkor.
 
-Minimera storlek på bilder.
-
-Logisk **katalogstruktur.**
-
-**Korrekta indrag**
-
-## Bedömning
-
-Bolla med läraren dina ideér för att få lämplig nivå på projektet
-
-Vid bedömning kommer jag titta på hur väl du behärskar
-
-- olika teknikerna, främst ***JavaScript***
-
-- hur komplexa dina lösningar är
-
-- struktur på kod med all vad det innebär
-
-- begrepp i ämnet
-
-- att se styrkor, svagheter och potentiella förbättring av sin kod
-
-***Tänk på att du själv väljer din nivå och att detta projekt betygsätts.***
-
-Detta bedöms vid en muntlig redovisning.
-
-<table>
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 25%" />
-<col style="width: 29%" />
-<col style="width: 30%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Förmåga</strong></p></td>
-<td style="text-align: center;"><p><strong>E</strong></p></td>
-<td style="text-align: center;"><p><strong>C</strong></p></td>
-<td style="text-align: center;"><p><strong>A</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Begrepp</strong></p></td>
-<td style="text-align: center;"><p><mark>Eleven använder <strong>med</strong> <strong>viss säkerhet</strong> terminologi inom området.</mark></p>
-<p>Eleven beskriver <strong>översiktligt</strong> webben som plattform samt gör en <strong>enkel</strong> jämförelse med <strong>något</strong> annat alternativ.</p></td>
-<td style="text-align: center;"><p><mark>Eleven använder <strong>med</strong> <strong>viss säkerhet</strong> terminologi inom området.</mark></p>
-<p>Eleven beskriver <strong>utförligt</strong> webben som plattform samt gör en <strong>välgrundad</strong> jämförelse med <strong>några</strong> andra alternativ.</p></td>
-<td style="text-align: center;"><p><mark>Eleven använder <strong>med</strong> <strong>säkerhet</strong> terminologi inom området.</mark></p>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> webben som plattform samt gör en <strong>välgrundad och nyanserad</strong> jämförelse med <strong>flera</strong> andra alternativ.</p></td>
-</tr>
-<tr>
-<td><p><strong>Planering, dokumentation och utvärdering</strong></p></td>
-<td style="text-align: center;"><p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt produkt. Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare produkten.</p>
-<p><del>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt</del> utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat</p></td>
-<td style="text-align: center;"><p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt produkt. Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare produkten.</p>
-<p><del>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt</del> utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p>
-<p><strong>I utvärderingen resonerar eleven kring eventuella avvikelser samt motiverar översiktligt de val som har gjorts.</strong></p></td>
-<td style="text-align: center;"><p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt produkt, <strong>vid behov reviderar eleven planen</strong>. Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare produkten.</p>
-<p><del>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts <strong>med koppling till generella principer och testresultat</strong> samt</del> utvärderar med <strong>utförliga och</strong> <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p>
-<p><strong>I utvärderingen resonerar eleven kring eventuella avvikelser samt motiverar utförligt de val som har gjorts.</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Tekniker som används för att bygga webbplatser</strong></p></td>
-<td style="text-align: center;"><p>I arbetet utvecklar eleven kod som med <strong>tillfredsställande</strong> resultat följer standarder och som omfattar <strong>någon</strong> teknik för märkspråk och stilmallar där eleven <strong>i begränsad utsträckning</strong> använder tekniker för att generera stilmallskod.</p>
-<p>I arbetet bearbetar eleven med <strong>tillfredsställande</strong> resultat text, bild och eventuell annan media så att de blir anpassade för att fungera i produkten.</p>
-<p><del>Eleven utvecklar med <strong>tillfredsställande</strong> funktionalitet inom något eller några av områdena domskript, interaktiv 2D-grafik, 3D-grafik eller animationer.</del> I sitt arbete inkluderar eleven <strong>någon enkel</strong> funktion från ett klassbibliotek eller ramverk inom områdena design eller skript.</p></td>
-<td style="text-align: center;"><p>I arbetet utvecklar eleven kod som med <strong>tillfredsställande</strong> resultat följer standarder och som omfattar <strong>några</strong> tekniker för märkspråk och stilmallar där eleven använder tekniker för att generera stilmallskod.</p>
-<p>I arbetet bearbetar eleven med <strong>tillfredsställande</strong> resultat <strong>och via flera moment</strong> text, bild och eventuell annan media så att de blir anpassade för att fungera i produkten.</p>
-<p><del>Eleven utvecklar med <strong>tillfredsställande</strong> resultat funktionalitet inom något eller några av områdena domskript, interaktiv 2D-grafik, 3D-grafik eller animationer.</del> I sitt arbete inkluderar eleven <strong>några</strong> funktioner från ett klassbibliotek eller ramverk inom områdena design eller skript.</p></td>
-<td style="text-align: center;"><p>I arbetet utvecklar eleven kod som med <strong>gott</strong> resultat följer standarder och som omfattar <strong>flera</strong> tekniker för märkspråk och stilmallar där eleven <strong>i</strong> <strong>omfattande utsträckning</strong> använder tekniker för att generera stilmallskod.</p>
-<p>I arbetet bearbetar eleven med <strong>gott</strong> resultat <strong>och via flera moment</strong> text, bild och eventuell annan media så att de blir anpassade för att fungera i produkten.</p>
-<p><del>Eleven utvecklar med <strong>gott</strong> resultat funktionalitet inom något eller några av områdena domskript, interaktiv 2D-grafik, 3D-grafik eller animationer.</del> I sitt arbete inkluderar eleven <strong>flera</strong> funktioner <strong>av komplex natur</strong> från ett klassbibliotek eller ramverk inom områdena design eller skript.</p></td>
-</tr>
-<tr>
-<td><p><strong>Optimering/test</strong></p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet när det gäller funktion vilket eleven kontrollerar med hjälp av <strong>någon</strong> test. Dessutom kontrollerar eleven <strong>med viss säkerhet</strong> produktens tillgänglighet med automatiserade tester. Eleven vidtar <strong>någon</strong> åtgärd för att åstadkomma snabb överföring av bilder och andra mediafiler.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet när det gäller funktion vilket eleven kontrollerar med hjälp av <strong>några</strong> tester. Dessutom kontrollerar eleven <strong>med viss säkerhet</strong> produktens tillgänglighet med automatiserade tester <strong>och begränsad</strong> <strong>manuell testning</strong>. Eleven vidtar <strong>några</strong> åtgärder för att åstadkomma snabb överföring av bilder och andra mediafiler.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>god</strong> kvalitet när det gäller funktion vilket eleven kontrollerar med hjälp av <strong>flera</strong> tester, <strong>även manuella</strong>. Dessutom kontrollerar eleven <strong>med säkerhet</strong> produktens tillgänglighet med automatiserade tester <strong>och simuleringar samt manuella tester</strong>. Eleven vidtar <strong>optimeringar av</strong> bilder och andra mediafiler för att åstadkomma snabb överföring av dessa <strong>och vidtar åtgärder för att reducera antalet överföringar per sida</strong>.</p></td>
-</tr>
-<tr>
-<td><p><strong>Applikationsarkitektur</strong></p></td>
-<td style="text-align: center;"><p>Att logiker som styr innehåll, design och beteende <strong>i begränsad utsträckning</strong> är åtskilda</p></td>
-<td style="text-align: center;"><p>Att logiker som styr innehåll, design och beteende är åtskilda.</p></td>
-<td style="text-align: center;"><p>Att logiker som styr innehåll, design och beteende <strong>i omfattande utsträckning</strong> är åtskilda.</p></td>
-</tr>
-<tr>
-<td><p><strong>Lagar/Etik</strong></p></td>
-<td style="text-align: center;"><p><mark>Eleven redogör <strong>översiktligt</strong> för innehållet i lagar och andra bestämmelser som rör publicering på webben samt följer dem i sitt arbete. Dessutom för eleven <strong>enkla</strong> resonemang kring webbrelaterade frågor om etik och integritet.</mark></p></td>
-<td style="text-align: center;"><p><mark>Eleven redogör <strong>utförligt</strong> för innehållet i lagar och andra bestämmelser som rör publicering på webben samt följer dem i sitt arbete. Dessutom för eleven <strong>välgrundade</strong> resonemang kring webbrelaterade frågor om etik och integritet.</mark></p></td>
-<td style="text-align: center;"><p><mark>Eleven redogör <strong>utförligt och nyanserat</strong> för innehållet i lagar och andra bestämmelser som rör publicering på webben samt följer dem i sitt arbete. Dessutom för eleven <strong>välgrundade och nyanserade</strong> resonemang kring webbrelaterade frågor om etik och integritet.</mark></p></td>
-</tr>
-<tr>
-<td><p><strong>Säkerhet</strong></p></td>
-<td style="text-align: center;"><p><mark>Eleven tar hänsyn till säkerhetsaspekter i sitt arbete och i fråga om produkten samt kontrollerar produktens säkerhet med <strong>någon</strong> test.</mark></p></td>
-<td style="text-align: center;"><p><mark>Eleven tar hänsyn till säkerhetsaspekter i sitt arbete och i fråga om produkten samt kontrollerar produktens säkerhet med <strong>några</strong> tester.</mark></p></td>
-<td style="text-align: center;"><p><mark>Eleven tar hänsyn till säkerhetsaspekter i sitt arbete och i fråga om produkten samt kontrollerar produktens säkerhet med <strong>flera</strong> tester.</mark></p></td>
-</tr>
-</tbody>
-</table>
+[^kursplan]: Originalets bedömningsstöd bygger på kursen Webbutveckling 2 i [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). För Gy25 har [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) en annan struktur.
