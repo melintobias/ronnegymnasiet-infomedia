@@ -1,165 +1,73 @@
-## Bild 1
+---
+titel: JSON som utbytesformat
+kurs: webbutveckling-2
+moment: 03-javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [json, javascript, dataformat]
+---
 
-````text
-JSON - Ett utbytesformat
-id
-namn
-telefon
-1
-Henrik Bygren
-876 03
-2
-Mia Larsson
-899 07
-3
-Karl Johansson
-877 01
-<?xml version="1.0"?>
-<personer>
-<person id="1">
-<namn>Henrik Bygren</namn>
-<telefon>876 03</telefon>
-</person>
-<person id="2">
-<namn>Mia Larsson</namn>
-<telefon>899 07</telefon>
-</person>
-<person id="3">
-<namn>Karl Johansson</namn>
-<telefon>877 01</telefon>
-</person>
-</personer>
-[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},
- {"id":2,"namn":"Mia Larsson","telefon":"233 22"},
- {"id":3,"namn":"Karl Johansson","telefon":"322 33"}]
-XML
-JSON
-- id: 1
-  namn: Henrik Bygren
-  telefon: 234 23
-- id: 2
-  namn: Mia Larsson
-  telefon: 233 22
-- id: 3
-  namn: Karl Johansson
-  telefon: 322 33
-YAML
-````
+# JSON som utbytesformat
 
-## Bild 2
+_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-````text
-{"nyckel": "värde"}
-{"nyckel_1": "värde_1", "nyckel_2": "värde_2", "nyckel_3": "värde_3"}
-{"id": 1,"namn":"Henrik Bygren","telefon":"076 256 95 16"}
-Samma som ovan men med ett verkligt innehåll.
-Ett JSON-objekt skrivs mellan två klamrar ”{ }”.
-I JSON struktureras objektets data med en tillhörande nyckel. Varje nyckel - data separeras med  ett komma.
-Självklart kan ett objekt innehålla flera värden. Dessa separeras då med ett komma-tecken.
-JSON-objekt
-````
+JSON är ett textformat för strukturerade värden. En tabell med personer kan också uttryckas i till exempel XML eller YAML. JSON använder klamrar för objekt och hakparenteser för arrayer. Objektnamn och textvärden skrivs med dubbla citattecken. Värden kan också vara tal, `true`, `false`, `null`, objekt eller arrayer. Se [JSON-standarden RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).
 
-## Bild 3
-
-````text
-let jsonObj ={"id": 1,"namn":"Henrik Bygren","telefon":"076 256 95 16"};
-jsonObj.id
-jsonObj.namn
-jsonObj.telefon
-För att komma åt de olika värdena i objektet
-JSON till JavaScript
-let jsonObj = JSON.parse('{"id": 1,"namn":"Henrik Bygren","telefon":"076 256 95 16"}');
-JSON-formatet kan kan tilldelas direkt i JavaScript
-För att konvertera en json-sträng till ett json-objekt i JavaScript skriver man
-````
-
-## Bild 4
-
-````text
-JSON Array
-[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},
- {"id":2,"namn":"Mia Larsson","telefon":"233 22"},
- {"id":3,"namn":"Karl Johansson","telefon":"322 33"}]
-Ofta kommer json i form av en array av json-objekt. En sådan array kan se ut som nedan.
-let jsonObj = JSON.parse('[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},{"id":2,"namn":"Mia Larsson","telefon":"233 22"},{"id":3,"namn":"Karl Johansson","telefon":"322 33"}]');
-Arrayen innesluts mellan [ och ]. Varje json-objekt separeras med ett komma-tecken.Koden nedan visar hur vi läser in en json-array.
-jsonObj[2].namn;
-För att komma åt det tredje objektet med index "namn" skriver man
-````
-
-## Bild 5
-
-````text
-JSON Array - Praktiskt exempel
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-   <meta charset="UTF-8">
-   <title>JSON - Array</title>
-</head>
-<body>
-<script>
-let jsonObj = JSON.parse('[{"id":1,"namn":"Henrik Bygren","telefon":"234 23"},{"id":2,"namn":"Mia Larsson","telefon":"233 22"},{"id":3,"namn":"Karl Johansson","telefon":"322 33"}]');
-for(let i = 0; i < jsonObj.length; i++){
-document.write(jsonObj[i].id);
-document.write('<br>');
-document.write(jsonObj[i].namn);
-document.write('<br>');
-document.write(jsonObj[i].telefon);
-document.write('<hr>');
-   }
-</script>
-</body>
-</html>
-````
-
-## Bild 6
-
-````text
-{"nyckel_1": "värde_1", "nyckel_2": "värde_2", "nyckel_3": "värde_3"}
-JSON-objekt
-Värdet kan vara ett nytt objekt eller array
-{"nyckel_1": {"nyckel_1.1": "v_1.1","nyckel_1.2": "v_1.2"},"nyckel_2": "värde_2",...}
-````
-
-## Bild 7
-
-````text
-Nästlade JSON-objekt
-{
-"id": "0001",
-"type": "donut",
-"name": "Cake",
-"ppu": 0.55,
-"batters": {
-"batter":   [
-       { "id": "1001", "type": "Regular" },
-       { "id": "1002", "type": "Chocolate" },
-       { "id": "1003", "type": "Blueberry" },
-       { "id": "1004", "type": "Devil's Food" }
-   ]
-   },
-"topping":[
-   { "id": "5001", "type": "None" },
-   { "id": "5002", "type": "Glazed" },
-   { "id": "5005", "type": "Sugar" },
-   { "id": "5007", "type": "Powdered Sugar" },
-   { "id": "5006", "type": "Chocolate with Sprinkles" },
-   { "id": "5003", "type": "Chocolate" },
-   { "id": "5004", "type": "Maple" }
+```json
+[
+  { "id": 1, "namn": "Eva", "telefon": "010-000 00 01" },
+  { "id": 2, "namn": "Kim", "telefon": "010-000 00 02" }
 ]
+```
+
+## Från JSON-text till JavaScript
+
+En JavaScript-objektliteral som `{ namn: "Eva" }` skapar ett objekt direkt. `JSON.parse()` läser i stället en text och returnerar motsvarande JavaScript-värde. `JSON.stringify()` gör om ett JavaScript-värde till JSON-text. När JSON kommer från `fetch()` kan du läsa in det med `await response.json()`.[^json]
+
+```js
+const people = JSON.parse('[{"id":1,"namn":"Eva"},{"id":2,"namn":"Kim"}]');
+for (const person of people) {
+  console.log(person.namn);
 }
-jsonObj.batters.batter[2].type
-jsonObj.topping[4].type
-Mer i teorin hur du arbetar praktiskt med detta i JavaScript.
-````
+```
 
-## Bild 8
+## Nästlade värden
 
-````text
-jsonObj.batters.batter[2].type
-Nästlade JSON-objekt
-Alternativ skrivsätt
-jsonObj['batters']['batter'][2]['type']
-jsonObj['batters'].batter.[2].type
-````
+När ett objekt innehåller en array kan du kombinera punktnotation och hakparenteser. Arrayer börjar på index `0`.
+
+```js
+const recipe = JSON.parse('{"dough":{"flavors":["vanilj","choklad"]}}');
+console.log(recipe.dough.flavors[1]);
+console.log(recipe["dough"]["flavors"][1]);
+```
+
+Här ger båda uttrycken `choklad`. Hakparenteser behövs bland annat om namnet kommer från en variabel.
+
+## Läs mer
+
+### Filmer
+
+- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
+- [Funktioner](https://youtu.be/SH6tnJ3QTWg): Anonyma funktioner, arrow-funktioner och loopar med `for...of`, `map` och `forEach`.
+- [Map och forEach](https://youtu.be/ztEEKq9Ut-g): En äldre genomgång av hur `map` och `forEach` loopar igenom arrayer.
+- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
+- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
+- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
+- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
+- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
+
+### Dokument
+
+- [JavaScript och API](js-api.md#json-javascript-object-notation). Teorin visar hur nästlade objekt används i webbsidor.
+
+### Externa resurser
+
+- [Working with JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON). MDN visar hur du läser och bearbetar JSON i JavaScript.
+
+[^json]: Se MDN:s referenser för [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) och [Response.json](https://developer.mozilla.org/en-US/docs/Web/API/Response/json).

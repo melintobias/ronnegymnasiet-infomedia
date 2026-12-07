@@ -867,7 +867,7 @@ const response = await fetch(url, {
 ### Presentationer
 
 - [DOM och JavaScript](dom-och-javascript.md): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
-- [JSON – Ett utbytesformat](https://docs.google.com/presentation/d/1FDQFDQ5pydA4xGzXOxI7mLnHzjK8surR7yzN7M7MRoQ/edit?usp=sharing): JSON-formatets uppbyggnad och användning.
+- [JSON – Ett utbytesformat](json.md): JSON-formatets uppbyggnad och användning.
 - [API och JavaScript](https://docs.google.com/presentation/d/1AAeMybPMkRPOjlBs-o0_D9v7UDFoMszZAG7Za6OXYuU/edit?usp=sharing): Hur JavaScript hämtar data från API:er.
 
 ### Dokument
