@@ -1214,7 +1214,7 @@ def get_users():
 
 ### Logga ut
 
-Servern loggar ut användaren genom att be webbläsaren ta bort cookien. `delete_cookie()` måste få samma inställningar som cookien skapades med, annars tas den inte bort.
+Servern loggar ut användaren genom att be webbläsaren ta bort cookien. `delete_cookie()` måste få samma inställningar som cookien skapades med. Annars tas den inte bort.
 
 ```python
 @router.route("/logout", methods=["POST"])
