@@ -103,15 +103,13 @@ I en komponent kan du också läsa sökvägsparametern via `page.params.code` ef
 **`src/routes/api/greeting/+server.js`**
 
 ```js
-import { json } from "@sveltejs/kit";
-
 export async function POST({ request }) {
   const data = await request.formData();
   const name = data.get("name");
   if (typeof name !== "string" || !name.trim()) {
-    return json({ message: "Ange ditt namn." }, { status: 400 });
+    return Response.json({ message: "Ange ditt namn." }, { status: 400 });
   }
-  return json({ message: `Hej, ${name.trim()}!` });
+  return Response.json({ message: `Hej, ${name.trim()}!` });
 }
 ```
 
@@ -145,7 +143,7 @@ export async function POST({ request }) {
 <p role="status">{message}</p>
 ```
 
-Öppna `/greeting` med `npm run dev`. Om du kör det byggda projektet med Node-adaptern, sätt `ORIGIN` till den adress du använder i webbläsaren. Se [Node-adapterns dokumentation om ORIGIN](https://svelte.dev/docs/kit/adapter-node#Environment-variables-ORIGIN-PROTOCOL_HEADER-HOST_HEADER-and-PORT_HEADER).
+Öppna `/greeting` med `npm run dev`. För ett byggt projekt med Node-adaptern kan du ange formulärens betrodda ursprung med `paths.origin`. Om `paths.origin` saknas kan du ange `ORIGIN` när Node-servern startar. [Node-adapterns inställningar](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
 
 `+server.js` passar när flera klienter ska kunna använda samma HTTP-endpoint. Om formuläret bara hör till en SvelteKit-sida kan en [form action](https://svelte.dev/docs/kit/form-actions) i `+page.server.js` ta emot formuläret, även när webbläsarens JavaScript är avstängt.[^routing]
 
