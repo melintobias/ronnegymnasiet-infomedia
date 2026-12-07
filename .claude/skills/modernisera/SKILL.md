@@ -34,4 +34,5 @@ Rapportera PR-länk och bedömningspunkter per moment.
 - **Länkar.** Hämta varje extern länk. Död eller omdirigerad till annat innehåll: ersätt med aktuell källa eller arkiverad version. Kontrollera att källan fortfarande stöder påståendet.
 - **Interna referenser.** Varje relativ länk och ankare pekar på en befintlig fil eller rubrik.
 - **Metadata.** Blocket följer CONTRIBUTING.md: fälten finns, `kurs` och `moment` motsvarar mapparna, `typ` är ett tillåtet värde, den synliga raden stämmer med frontmatter.
+- **Läs mer.** Avsnittet följer CONTRIBUTING.md. Länkar till material som migrerats till repot görs relativa.
 - **Terminologi.** Samma begrepp heter samma sak i hela kursen.

@@ -46,6 +46,30 @@ _Webbutveckling 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://githu
 - Originalförfattaren är Henrik Bygren, om inte annat framgår av dokumentet.
 - Varje namn länkar till personens GitHub-profil.
 
+## Läs mer
+Kompletterande länkar samlas under `## Läs mer`, sist i dokumentet (före fotnoterna). Länkarna grupperas under H3-rubriker i denna ordning; tomma grupper utelämnas:
+
+1. Filmer
+2. Presentationer
+3. Dokument
+4. Kod och filer
+5. Externa resurser
+
+```markdown
+## Läs mer
+
+### Filmer
+
+- [HTML5 repetition](https://youtu.be/64cX01eT9xg): Repetition av HTML5-strukturen från Webbutveckling 1.
+
+### Externa resurser
+
+- [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass-syntaxen.
+```
+
+- Varje länk har en beskrivande titel och en mening om vad den tar upp.
+- Material som finns i repot länkas relativt. Övrigt länkas med originallänken tills materialet migrerats.
+
 ## Modernisering
 Befintligt material granskas regelbundet med skillen [`modernisera`](.claude/skills/modernisera/SKILL.md), som öppnar en PR per moment på grenen `modernisera/<kurs>/<moment>`.
 
