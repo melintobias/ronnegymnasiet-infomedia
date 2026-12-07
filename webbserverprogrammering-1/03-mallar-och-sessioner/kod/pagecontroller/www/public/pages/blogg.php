@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<title>Länka in sidor med PHP</title>
-	<link href="../css/styleSheet.css" rel="stylesheet" type="text/css">
+	<link href="../css/styleSheet.css" rel="stylesheet">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
 					<li><a href="../index.php">Hem</a></li>
 					<li><a href="blogg.php">Blogg</a></li>
 					<li><a href="bilder.php">Bilder</a></li>
-					<li><a href="Kontakt.php">Kontakt</a></li>
+					<li><a href="kontakt.php">Kontakt</a></li>
 				</ul>
 			</nav>
 			<aside>
@@ -35,11 +35,11 @@
 		</section>
 		<!-- End leftColumn -->
 
-		<main role="main">
+		<main>
 			<section>
 				<hgroup>
 					<h1>Min blogg Nu</h1>
-					<h2>I dag gör vi mallar</h2>
+					<p>I dag gör vi mallar</p>
 				</hgroup>
 				<p>Lorem ipsum id duo autem qualisque, cu laoreet eleifend cum. Eu sea
 					vidit altera civibus, harum deserunt argumentum ne vim. Eu paulo
@@ -52,7 +52,7 @@
 
 		<footer>
 			<span id="footerLeft">© Sidlayoutarna</span>
-			<span id="footerRight"><a href="mailto:xxx@doman">xxx@doman</a></span>
+			<span id="footerRight"><a href="mailto:namn@example.com">namn@example.com</a></span>
 		</footer>
 		<!-- End footer -->
 	</div>
