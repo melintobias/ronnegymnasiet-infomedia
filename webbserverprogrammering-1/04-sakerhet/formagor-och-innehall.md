@@ -1,129 +1,62 @@
-Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i Mer säkerhet
+kurs: webbserverprogrammering-1
+moment: 04-sakerhet
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, säkerhet, xss, csrf, lfi, bedömning, gy11]
+---
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+# Förmågor och innehåll i Mer säkerhet
 
-2.  Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Dokumentation av utvecklingsprocess och färdig produkt.
+Bedömningsstödet kopplar [genomgången](sakerhet.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+Momentet behövs för att nå betyget C eller A på förmågan att identifiera hot och motverka attacker.
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+## Centralt innehåll i momentet
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv vilka delar av en PHP-webbplats som körs på servern och vilka som körs i webbläsaren, och var attackerna sker. |
+| Utvecklingsprocess | Planera vilka skydd webbplatsen behöver och prova dem innan du går vidare. |
+| Dokumentation | Beskriv vilka hot du har skyddat webbplatsen mot och hur skydden fungerar. |
+| Grundläggande PHP | Använd `password_hash()`, `password_verify()`, `filter_input()`, `htmlspecialchars()` och sessionsfunktioner. |
+| HTTP och samspel mellan klient och server | Förklara hur TLS skyddar trafiken och hur sessions-id:t i en cookie kan kapas. |
+| Teckenkodning | Förklara hur `htmlspecialchars()` kodar tecken som `<`, `>` och `"` så att webbläsaren visar dem som text. |
+| Kodpraxis och separation av logik | Lägg lösenordshashar och andra känsliga filer utanför webbroten och läs in dem med `require`. |
+| Kvalitetssäkring | Prova att skicka skadlig indata, till exempel ett `<script>`-element eller ett formulär utan token, och kontrollera att skydden fungerar. |
+| Grundläggande säkerhet | Identifiera XSS, CSRF, LFI och sessionskapning, och motverka dem med kodning av utdata, token, tillåtna värden och säkra sessionsinställningar. |
 
-7.  ~~Datalagring i relationsdatabas eller med annan teknik.~~
+## Förmågor som du tränar
 
-8.  Teckenkodning. Begrepp, standarder och handhavande.
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Förklara skillnaden mellan en hash och kryptering och hur TLS hänger ihop med HTTPS. |
+| Planera och utvärdera | Gå igenom en tidigare uppgift, lista dess sårbarheter och utvärdera vilka skydd som fungerade. |
+| Separera logik | Håll användaruppgifter och lösenordshashar i en egen fil utanför webbroten. |
+| Strukturera och skriva kod | Samla kontrollen av indata och token på ett ställe i stället för att upprepa den på varje sida. |
+| Lagra data mellan sidvisningar | Spara inloggningen och CSRF-token i sessionen och byt sessions-id när besökaren loggar in. |
+| Identifiera hot | Beskriv hur XSS, CSRF, LFI och sessionskapning går till och vilka åtgärder som motverkar dem. |
+| Använda fackspråk | Använd begrepp som hash, salt, token, sessionskapning, XSS, CSRF och LFI när du redovisar. |
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur många sårbarheter du identifierar och hur avancerade åtgärder du vidtar för att förhindra att produkten utnyttjas.
 
-10. Applikationsarkitektur och separation av olika slags logik.
+## Läs mer
 
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
+### Filmer
 
-12. Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.
+- [Mer om säkerhet](https://youtu.be/pUbR_tMvb68) ger en översikt över säkerhet i webbapplikationer med PHP.
+- [XSS i praktiken](https://youtu.be/fkz5Knm9w08) visar hur en XSS-attack går till och hur du skyddar dig.
+- [CSRF i praktiken](https://youtu.be/J-1_ltgLKow) visar hur en CSRF-attack går till och hur en token skyddar formulär.
 
-Förmågor som tränas på momentet
+### Externa resurser
 
-<table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 27%" />
-<col style="width: 28%" />
-<col style="width: 26%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>Förmåga/Kunskap</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg E</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg C</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg A</strong></p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p><strong>Teknik och betydelse</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>översiktligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Planering, dokumentation och utvärdering</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>översiktligt</strong> applikationens funktion.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> applikationens funktion <strong>och arkitektur</strong>.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation. <strong>Vid behov reviderar eleven planen.</strong></p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> och nyanserat applikationens funktion, <strong>arkitektur och mjukvarugränssnitt.</strong></p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationsarkitektur, separation av logik</p>
-</blockquote></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare applikationen där presentations­logiken <strong>i begränsad utsträckning</strong> är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Utveckla applikationer enligt standarder och riktlinjer för god praxis</p>
-</blockquote></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>i begränsad utsträckning</strong> är <strong>läsbar</strong> och <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>några tester.</strong></p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>utförligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>god</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>flera tester,</strong> <strong>även manuella.</strong></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationslogik för såväl server- som klientsidan</p>
-</blockquote></td>
-<td><p>Applikationen uppvisar <strong>enkel</strong> funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>datapersistens mellan sidvisningar</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>permanent datalagring</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering <strong>för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt</strong> och tillhandahåller en lösning <strong>med viss komplexitet</strong> för <strong>permanent datalagring</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Identifiera och motarbeta attacker genom effektiva åtgärder.</p>
-</blockquote></td>
-<td><p>Eleven identifierar ett <strong>fåtal</strong> sårbarheter eller hot och vidtar <strong>enkla</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar <strong>flera</strong> sårbarheter eller hot och vidtar <strong>avancerade</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Kommunikation</p>
-</blockquote></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet enkel</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med säkerhet</strong> terminologi.</p></td>
-</tr>
-</tbody>
-</table>
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) beskriver de vanligaste säkerhetsriskerna i webbapplikationer.
