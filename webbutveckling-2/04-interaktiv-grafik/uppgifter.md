@@ -1,70 +1,92 @@
-# Praktiska uppgifter
+---
+titel: Praktiska uppgifter i interaktiv grafik
+kurs: webbutveckling-2
+moment: 04-interaktiv-grafik
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, canvas, spel, klasser]
+---
+
+# Praktiska uppgifter i interaktiv grafik
+
+_Webbutveckling 2 · Moment 4 · Interaktiv grafik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Efter film 1
 
 ### Uppgift 1
 
-1)  Ändra alla ***var*** till ***let*** i koden.
-
-2)  Se till att fågeln inte kan passera utanför kanterna på vår canvas.
-
-3)  Som ovan, men man skall inte behöva ändra i koden om storleken på vår canvas ändras.
+1. Gå igenom koden till film 4.1. Ersätt `var` med `const` där variabeln behåller samma värde och med `let` där den tilldelas ett nytt värde.[^variabler]
+2. Begränsa fågelns position så att hela bilden stannar inom ritytans kanter.
+3. Läs ritytans mått från `canvas.width` och `canvas.height`. Ändra båda måtten i HTML och kontrollera att begränsningen fungerar även med de nya måtten.
 
 ## Efter film 3
 
 ### Uppgift 2
 
-Gör ett eget enkelt spel där figurer skall elimineras genom krockar.
+Gör ett eget enkelt spel där figurer försvinner när de kolliderar. Använd `const` och `let` när du skriver eller bearbetar spelkoden.
 
-Byt ***var*** till ***let*** i koden. Om du känner dig säker kan du även använda **const istället** för **let** vid vissa deklarationer.
+### Uppgift 3
 
-### Uppgift 3\
-
-Gör om klasserna i filen model.js enligt ECMA-Script 6 standarden genom att använda "class" istället för "function" samt byt ***var*** till ***let*** i koden.
+Skriv om konstruktorfunktionerna i `model.js` till `class`-deklarationer. Flytta in metoderna i klasserna och testa att spelet fungerar efter ändringen. Se [exemplet med klassen Sprite](interaktiv-grafik.md#film-2-och-3).
 
 ## Efter film 4 eller 5
 
 ### Uppgift 4
 
-Förbättra spelet så att det är lätt att ändra antalet rymdfigurer och ändra canvasstorleken.
+Gör det enkelt att ändra antalet rymdfigurer och ritytans mått. Prova att ändra båda och kontrollera att figurerna fortfarande ryms på spelytan.
 
-### ↗Uppgift 5
+### Uppgift 5 – fördjupning
 
-1)  Ändra alla ***var*** till ***let*** i koden.
+1. Byt ut `var` mot `const` eller `let` i spelkoden.
+2. Lägg till möjlighet att starta om spelet.
+3. Visa en animation när en fiende träffas.
+4. Utveckla spelet med till exempel nya rörelser, ljud eller figurer.
+5. Skriv om konstruktorfunktionerna till `class`-deklarationer.
 
-2)  Lägg till möjlighet att starta ett nytt spel.
+## För dig som också läser Programmering 2
 
-3)  Skapa en animation när en fiende träffas.
-
-4)  Förbättra spelet med rörelserna, mer ljud, andra figurer mm.
-
-5)  Gör om klasserna enligt ECMAS 6 standarden genom att använda "class" istället för "function".
-
-###
-
-## Om du läser Programmering 2, AlienAttack 2040
+Utgå från kursens kodmall för AlienAttack 2040.
 
 ### Uppgift 6
 
-Gör så att vi utnyttjar arv som beskrivs i teorin.
+Använd arv för att samla gemensam kod för spelfigurer i en basklass. Se [exemplet med klassen Box](interaktiv-grafik.md#film-4-och-5).
 
-### ↑Uppgift 7\
-Här skall vi först förändra Sprit-klassen.\
+### Uppgift 7
 
-**Skap följande instansvariabler i Sprite vilket görs i konstruktorn**
+Ge `Sprite` de publika egenskaperna `dx` och `dy` i konstruktorn. De anger rörelseriktningen i x- respektive y-led. Lägg sedan till två metoder.
 
-**dx** och **dy** som skall avgöra riktning på rörelsen i x- och y-led.
+| Metod             | Uppgift                                                                          |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `draw(ctx)`       | Ritar figuren på ritytan med den angivna 2D-kontexten.                           |
+| `move(deltaTime)` | Uppdaterar figurens position utifrån riktningen och tiden sedan förra bildrutan. |
 
-Dessa blir publika varför vi inte behöver åtkomst-metoder.
+Ändra `load.js` så att spelet använder båda metoderna. Om du hinner kan du flytta fler uppgifter till objekten som ansvarar för dem.
 
-**Skap följande metoder i Sprite-klassen**
+## Läs mer
 
-|                 |                              |
-|:----------------|:-----------------------------|
-| **Metod**       | **Funktion**                 |
-| draw(ctx)       | Se teorin                    |
-| move(deltaTime) | Uppdaterar spritens position |
+### Filmer
 
-Förändra nu ***load.js*** så att de nya metoderna i stället utnyttjas.
+- [4.1 Spelprogrammering](https://youtu.be/kmw2MtPcq7U). Genomgången introducerar spelytan och spelets grundstruktur.
+- [4.2 Spelprogrammering](https://youtu.be/MmHF8cY_40Q). Genomgången fortsätter med en spriteklass.
+- [4.3 Spelprogrammering](https://youtu.be/t7ZFo37ItxQ). Genomgången bygger vidare på spelets spritekod.
+- [4.4 Fullständigt spel](https://youtu.be/e-MUVRBjutg). Filmen går igenom det färdiga spelet.
+- [4.5 Snabbgenomgång av AlienAttack](https://youtu.be/_YBgQP0uGjs). Filmen visar hur AlienAttack är uppbyggt.
 
-Vi tid över så kan du göra spelet ännu mer objektorienterat.
+### Dokument
+
+- [Interaktiv grafik med JavaScript](interaktiv-grafik.md). Teorin visar hur canvas, tangentbordshändelser, spellopen och klasser fungerar.
+
+### Kod och filer
+
+- [Kod till film 4.1](https://drive.google.com/file/d/0BwuO1EwfSGcNYk02a0VULWpDSmM/view?usp=sharing&resourcekey=0-WvIUkMVQ7cosf0TwKmlyEg). Här finns startkoden till den första filmen.
+- [Kod till film 4.2](https://drive.google.com/file/d/0BwuO1EwfSGcNR0JYX0tWZjh5QWM/view?usp=sharing&resourcekey=0-M4Dx0cxAjlCAUAwG3qSXqA). Här finns koden till den andra filmen.
+- [Kod till film 4.3](https://drive.google.com/file/d/0BwuO1EwfSGcNTHJSMHI2aEFzVXM/view?usp=sharing&resourcekey=0-K8XDmwA-2sKiZBd6By0J0Q). Här finns koden till den tredje filmen.
+- [Kodmall till AlienAttack](https://drive.google.com/file/d/1rUPEhqnPYGUd4ULfzZvAt2sl-1--k_xV/view?usp=sharing). Mallen är utgångspunkt för de senare speluppgifterna.
+
+[^variabler]: Originalet föreslog `let` för alla tidigare `var`-deklarationer. Se [MDN:s guide om deklarationer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations) för hur `let`, `const` och `var` skiljer sig.

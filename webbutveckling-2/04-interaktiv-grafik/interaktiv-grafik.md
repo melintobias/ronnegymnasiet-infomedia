@@ -101,6 +101,10 @@ class Box extends Position {
 - [4.4 Fullständigt spel](https://youtu.be/e-MUVRBjutg). Filmen går igenom det färdiga spelet.
 - [4.5 Snabbgenomgång av AlienAttack](https://youtu.be/_YBgQP0uGjs). Filmen visar hur AlienAttack är uppbyggt.
 
+### Dokument
+
+- [Praktiska uppgifter i interaktiv grafik](uppgifter.md). Uppgifterna följer filmerna och går från rörelse på en canvas till ett spel med spelfigurer.
+
 ### Kod och filer
 
 - [Canvasexemplet](kod/canvas-fagel/index.html). Öppna exemplet och styr fågeln med piltangenterna.
