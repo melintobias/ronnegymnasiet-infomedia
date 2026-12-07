@@ -14,10 +14,10 @@ Varje dokument läggs till i tre commits:
 
 1. `docs`: originalfilen, oförändrad.
 2. `chore`: råkonvertering till Markdown som ersätter originalet. Kör kommandot i dokumentets mapp:
-   `pandoc <original> -t gfm --wrap=none --extract-media=<dokument> --lua-filter=<repo>/verktyg/markdown-bilder.lua -o <dokument>.md`
+   `pandoc <original> -t gfm --wrap=none --extract-media=../img/<moment> --lua-filter=<repo>/verktyg/markdown-bilder.lua -o <dokument>.md`
 3. `docs`: bearbetad version.
 
-Bilderna hamnar i `<dokument>/media/`. Filtret [`markdown-bilder.lua`](verktyg/markdown-bilder.lua) tar bort storleksattributen så att bilderna skrivs som Markdown i stället för `<img>`. I bearbetningen placeras bilderna där de hör hemma i texten, och rent dekorativa bilder tas bort.
+Bilderna hamnar i `<kurs>/img/<moment>/`. Filtret [`markdown-bilder.lua`](verktyg/markdown-bilder.lua) döper om dem till `<dokument>-<n>.<ext>` och skriver dem som Markdown i stället för HTML. I bearbetningen får bilderna beskrivande namn (`<dokument>-<beskrivning>.<ext>`) och placeras där de hör hemma i texten. Rent dekorativa bilder tas bort.
 
 ## Metadata
 Varje dokument inleds med YAML-frontmatter och en synlig rad under rubriken:
