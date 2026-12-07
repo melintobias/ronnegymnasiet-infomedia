@@ -103,7 +103,7 @@ Med Git sparar du versioner av projektets filer i ett **repo**. En **commit** sp
 
 ![Grenen cssextra börjar vid en commit på huvudgrenen och sammanfogas med den efter tre nya commits.](../.img/01-introduktion/introduktion-till-webbutveckling-git-grenar.png)
 
-I bilden heter huvudgrenen `master`. Den kan också heta exempelvis `main`.
+I bilden heter huvudgrenen `master`. Numera heter den oftast `main`, som är standard för nya repon på GitHub.[^main]
 
 Ditt lokala repo finns på din dator. Ett fjärrrepo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärrrepon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. [Pro Git](https://git-scm.com/book/en/v2).
 
@@ -136,3 +136,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^ssl]: Äldre material talar ofta om SSL. TLS ersatte SSL, även om uttrycket ”SSL-certifikat” fortfarande används.
 [^html5]: HTML5 var namnet på en tidigare version av standarden. WHATWG underhåller i dag HTML som en löpande uppdaterad standard.
 [^ajax]: AJAX står för Asynchronous JavaScript and XML. Tekniken omfattar även svar i andra format, till exempel JSON.
+[^main]: GitHub bytte standardnamnet för nya repon från `master` till `main` i oktober 2020. Se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Git väljer namnet med inställningen `init.defaultBranch`, se [git init](https://git-scm.com/docs/git-init).
