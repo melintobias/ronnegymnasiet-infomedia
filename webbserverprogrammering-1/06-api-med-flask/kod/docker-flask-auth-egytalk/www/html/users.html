@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Användare</title>
+   <style>
+      li {
+         list-style-type: none;
+      }
+   </style>
+</head>
+<body>
+   <section>
+      <h1>Användare</h1>
+      <ul id="userList"></ul>
+   </section>
+   <a href="index.html">Tillbaka till start</a>
+
+   <script>
+      async function getUsers() {
+         const ul = document.getElementById('userList')
+         const response = await fetch('/api/users')
+         const result = await response.json()
+
+         // Skicka besökaren till inloggningen om JWT-cookien saknas eller är ogiltig
+         if (!result.success) {
+            window.location = 'login.html'
+            return
+         }
+
+         for (const user of result.userInfo) {
+            const li = document.createElement('li')
+            li.innerText = user.firstName + ' ' + user.surName
+            ul.appendChild(li)
+         }
+      }
+
+      getUsers()
+   </script>
+</body>
+</html>

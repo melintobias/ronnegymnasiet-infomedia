@@ -1,0 +1,49 @@
+services:
+
+  web:
+    image: nginx:1.28.1-alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./www/html:/var/www/html:ro
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - server
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/python/Dockerfile
+    container_name: server
+    restart: unless-stopped
+    working_dir: /usr/src/server
+    volumes:
+      - ./www/server:/usr/src/server
+    command: python server.py
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:11.8.5
+    container_name: mariadb
+    restart: unless-stopped
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    environment:
+      MARIADB_ROOT_PASSWORD: 12345
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: pma
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mariadb
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - mariadb
+
+volumes:
+  mariadb_data:

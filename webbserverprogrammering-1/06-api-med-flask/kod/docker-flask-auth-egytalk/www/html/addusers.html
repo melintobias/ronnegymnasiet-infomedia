@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lägg till användare</title>
+</head>
+<body>
+    <h1>Lägg till användare</h1>
+    <form id="userForm">
+        <label for="firstName">Förnamn</label><br>
+        <input type="text" id="firstName" name="firstName" required><br>
+
+        <label for="surName">Efternamn</label><br>
+        <input type="text" id="surName" name="surName" required><br>
+
+        <label for="userName">Användarnamn</label><br>
+        <input type="text" id="userName" name="userName" required><br>
+
+        <label for="password">Lösenord</label><br>
+        <input type="password" id="password" name="password" required><br>
+
+        <input type="submit" value="Lägg till användare">
+    </form>
+
+    <a href="index.html">Tillbaka till start</a>
+
+    <script>
+        const userForm = document.getElementById('userForm')
+        userForm.addEventListener('submit', addUser)
+
+        async function addUser(e) {
+            e.preventDefault() // Stoppar formuläret från att ladda om sidan
+
+            const data = new URLSearchParams(new FormData(userForm))
+
+            const response = await fetch('/api/users', {
+                method: 'POST',
+                body: data
+            })
+
+            let result = { success: false }
+            try {
+                result = await response.json()
+            } catch (err) {
+                console.error(err)
+            }
+
+            alert(result.success ? 'Ny användare tillagd' : 'Kunde inte lägga till användaren')
+        }
+    </script>
+</body>
+</html>

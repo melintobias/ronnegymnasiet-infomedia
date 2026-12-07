@@ -1,0 +1,5 @@
+Flask
+bcrypt
+PyJWT
+mysql-connector-python
+python-dotenv
