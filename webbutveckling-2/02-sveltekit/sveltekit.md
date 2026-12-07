@@ -173,7 +173,7 @@ Det nya projektet har redan en startsida, `src/routes/+page.svelte`, så du kan 
 npm run dev
 ```
 
-Utvecklingsservern startar på port 5173. Öppna <http://localhost:5173> i webbläsaren. Varje gång du sparar en ändring laddas sidan om automatiskt.
+Utvecklingsservern använder normalt port 5173. Öppna <http://localhost:5173> i webbläsaren. När du sparar uppdaterar Vite berörda moduler eller laddar om sidan om ändringen kräver det. [Vites dokumentation om HMR](https://vite.dev/guide/features.html#hot-module-replacement).
 
 Stäng servern med **Ctrl + C** i terminalen.
 
@@ -853,7 +853,7 @@ Lägg helst händelselyssnare för klick på element som går att klicka på, so
 
 ### Runor
 
-Sedan version 5 använder Svelte så kallade _runor_ (_runes_). Det är Svelte-specifika funktioner som styr reaktiviteten. Deras namn börjar med dollartecken (`$`). Några av de vanligaste:
+Sedan version 5 använder Svelte så kallade _runor_ (_runes_). Runorna är syntax som Sveltes kompilator använder för att styra reaktiviteten. Deras namn börjar med dollartecken (`$`). [Sveltes dokumentation om runor](https://svelte.dev/docs/svelte/what-are-runes).
 
 | Runa       | Effekt                                                                               |
 | ---------- | ------------------------------------------------------------------------------------ |
@@ -1043,7 +1043,7 @@ Placera sedan komponenten var du vill i HTML-koden i `Reactive.svelte`:
 
 Ibland behöver flera komponenter samma reaktiva värde. Då skapar du det i en fil som slutar på `.svelte.js`, där runor fungerar även utanför komponenter.[^stores] Ett reaktivt värde som exporteras från en sådan fil kan inte tilldelas ett nytt värde. Exportera därför ett objekt och ändra dess egenskaper.[^delat-state]
 
-Använd delade värden med försiktighet, eftersom onödiga globala värden gör applikationen ostrukturerad. De passar för data som behövs på många ställen, till exempel en varukorg i en webbshop.
+I webbläsaren kan flera komponenter dela tillstånd för till exempel en varukorg. På servern kan samma modul användas för flera besökare. Förvara användarspecifika värden i en session eller i data som hör till den enskilda begäran. [SvelteKit om delat tillstånd på servern](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server).
 
 #### Räknare med ett delat reaktivt värde
 
