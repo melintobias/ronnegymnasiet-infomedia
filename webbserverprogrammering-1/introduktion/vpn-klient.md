@@ -1,58 +1,67 @@
-**VPN åtkomst hemifrån till nätverket på EDT**
+---
+titel: VPN-åtkomst till EDT-nätet
+kurs: webbserverprogrammering-1
+moment: introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [vpn, openvpn, nätverk, te3inf]
+---
 
-För att få åtkomst till EDT nätverket i skolan så behöver du ett VPN konto.\
-Du kommer att få inloggningsuppgifter och ett certifikat (en speciell fil).
+# VPN-åtkomst till EDT-nätet
 
-**Inloggningsuppgifter till VPN**
+_Webbserverprogrammering 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Användarnamn: 08XXXX
+För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inloggningsuppgifter och en konfigurationsfil som slutar på `.ovpn`. Filen innehåller certifikatet som anslutningen använder.[^ovpn]
 
-Lösen: skickas av lärare
+## Inloggningsuppgifter
 
-IP-server: 172.17.50.1xx
+- **Användarnamn:** `08XXXX`
+- **Lösenord:** skickas av läraren
+- **Din server:** `172.17.50.1xx`
 
-**Manjaro**
+Spara `.ovpn`-filen på ett säkert ställe på datorn. Du behöver den när du skapar anslutningen.
 
-- Spara ditt vpn-certifikat på ett säkert ställe på datorn. Du skall senare länka certifikatet till vpn-anslutningen.
+## Manjaro
 
-- Öppna Systeminställningar och välj till vänster "*Nätverk/Anslutningar*" och klicka på **+** knappen ner till höger, "Lägg till ny anslutning".\
-  ![](../img/introduktion/vpn-klient-1.png)
+1. Öppna **Systeminställningar** och välj **Nätverk → Anslutningar**.
+2. Klicka på **+** längst ned till höger för att lägga till en ny anslutning.
+3. Välj **Importera VPN-anslutning…** längst ned i listan och klicka på **Skapa**. Välj sedan din `.ovpn`-fil.
 
-- Välj "Importera VPN-anslutning…", markerat i bilden nedan.
+   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../img/introduktion/vpn-klient-importera.png)
 
-  Klicka på "Skapa". Leta därefter upp vpn-certifikatet och godkänn.\
-  ![](../img/introduktion/vpn-klient-2.png)
+   Saknas OpenVPN bland anslutningstyperna installerar du stödet för NetworkManager:[^nm-openvpn]
 
-- Klicka på den nya anslutningen och skriv in användarnamn och lösenord som bilden visar.\
-  ![](../img/introduktion/vpn-klient-3.png)
+   ```sh
+   sudo pacman -S networkmanager-openvpn
+   ```
 
-- VPN-anslutningen aktiveras via fönstret för nätverk. Markerad i bilden nedan.\
-  ![](../img/introduktion/vpn-klient-3.png)
+4. Klicka på den nya anslutningen och skriv in ditt användarnamn och lösenord.
+5. Aktivera VPN-anslutningen i nätverksmenyn i aktivitetsfältet.
 
-**Windows**
+## Windows
 
-Installera openvpn, länken nedan**.**
+1. Installera [OpenVPN Connect](https://openvpn.net/client/).
+2. Starta OpenVPN Connect från Start-menyn. Stäng introduktionen om den visas.
+3. Välj **Upload File** under **Import Profile** och välj din `.ovpn`-fil.[^macos]
+4. Skriv in ditt användarnamn. Kryssa i **Save password** och skriv in lösenordet.
+5. Klicka på **Connect**.
 
-[<u>https://openvpn.net/client-connect-vpn-for-windows/</u>](https://openvpn.net/client-connect-vpn-for-windows/)
+## Testa anslutningen
 
-Efter installationen så hittar du en mapp i Finder under Program som heter OpenVPN Connect.\
-Inne i den mappen så startar du OpenVPN Connect.
+Anslut till din server med ssh, se [Anslut till webbservern med ssh](https://docs.google.com/document/d/1FYeMGNACifHVC1H9xRpesCg5G9LpDKxDWwqnt8hnwbk/edit?usp=sharing).[^fjarrskrivbord]
 
-Då startar Onboard Tour.
+För att testa hemifrån-anslutningen i skolan måste du vara uppkopplad mot ett annat nät än EDT, till exempel genom att dela internet från mobilen. Tänk på att det drar mobildata.
 
-Du kan stänga den.
+[^ovpn]: En `.ovpn`-fil är en OpenVPN-profil. Samma fil fungerar i både Windows, macOS och Linux. Se [OpenVPN Connect](https://openvpn.net/client/).
 
-När du sen får upp Import Profile så väljer du FILE (uppe till höger)\
-Droppa den filen som du fick skickat till dig av mig här som slutar på OVPN (Viscosity fil) Samma fil används till både Mac och Windows om du väljer detta program som VPN klient..
+[^nm-openvpn]: Se paketet [networkmanager-openvpn](https://archlinux.org/packages/extra/x86_64/networkmanager-openvpn/).
 
-Skriv in ditt användarnamn som du fick
+[^macos]: OpenVPN Connect finns även för macOS och fungerar på samma sätt. Programmets knappar kan ha andra namn i olika versioner.
 
-Kryssa för rutan Save Password och skriv i lösenordet du fick
-
-Klicka sen på Add längst uppe till höger
-
-Prova sen att ansluta
-
-För att se så allt fungerar så ska du nu kunna komma åt din server via Microsoft Remote Desktop Appen.\
-\
-Om du sitter i skolan så kan du testa genom att inte vara ansluten med WiFi till EDT utan ett annat nät. Har du inte åtkomst till något annat WiFi så kan du kanske dela din mobiltelefon och ansluta via det mobila nätverket. Tänk då på att du gör av med Data från ditt mobilabonnemang så håll inte på för länge.
+[^fjarrskrivbord]: Tidigare testades anslutningen med appen Microsoft Remote Desktop, som ersatts av [Windows App](https://learn.microsoft.com/en-us/windows-app/overview).
