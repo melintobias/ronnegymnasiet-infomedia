@@ -86,3 +86,7 @@ Använd databasen `egytalk` och läs [SQL med flera tabeller](databashantering.m
 
 1. Skriv en fråga som hämtar alla inlägg från en viss användare. Välj ett `uid` från tabellen `user`.
 2. Skriv en fråga som hämtar alla kommentarer till inlägget med `pid` 3.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
