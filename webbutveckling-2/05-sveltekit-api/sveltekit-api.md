@@ -177,7 +177,7 @@ Om PHP-endpointen kräver en inloggningssession måste anropet få rätt session
 
 ### Presentationer
 
-- [Logikblock i Svelte](https://docs.google.com/presentation/d/13zIxYF9UFAzq3sPQwA3Y3jnBqKa_OWgldPpqgKbGeU0/edit?usp=sharing). Presentationen sammanfattar Sveltes logikblock med exempel.
+- [Logikblock i Svelte](logikblock.md). Presentationen sammanfattar Sveltes logikblock med exempel.
 
 ### Dokument
 

@@ -47,7 +47,7 @@ Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som l
 
 ### Presentationer
 
-- [Logikblock i Svelte](https://docs.google.com/presentation/d/13zIxYF9UFAzq3sPQwA3Y3jnBqKa_OWgldPpqgKbGeU0/edit?usp=sharing). Presentationen sammanfattar Sveltes logikblock med exempel.
+- [Logikblock i Svelte](logikblock.md). Presentationen sammanfattar Sveltes logikblock med exempel.
 
 ### Dokument
 
