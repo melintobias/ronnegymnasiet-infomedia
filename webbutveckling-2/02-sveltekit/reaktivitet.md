@@ -1,216 +1,76 @@
-## Bild 1
+---
+titel: Reaktivitet i Svelte
+kurs: webbutveckling-2
+moment: 02-sveltekit
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [svelte, reaktivitet, runor]
+---
 
-````text
-Injicera JavaScript i html
+# Reaktivitet i Svelte
+
+_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+## Uttryck och händelser
+
+Skriv ett JavaScript-uttryck innanför `{` och `}` för att visa dess värde i en Svelte-komponent. En händelse kan anropa en funktion, till exempel `onclick={changeName}`, eller en pilfunktion direkt i mallen. I Svelte 5 anger runor hur komponenten ska reagera på ändringar.[^runor]
+
+| Runa                 | Användning                                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$state(startvärde)` | Skapar reaktivt tillstånd som gränssnittet uppdateras efter.                                                                                   |
+| `$derived(uttryck)`  | Beräknar ett värde från annat reaktivt tillstånd. Använd `$derived.by(() => …)` när beräkningen behöver flera satser.                          |
+| `$effect(fn)`        | Samordnar tillstånd med något utanför Sveltes rendering, till exempel ett ritbibliotek. `$effect.pre(fn)` kör effekten före DOM-uppdateringen. |
+| `$props()`           | Ger komponenten tillgång till värden som föräldern skickar in.                                                                                 |
+
+```svelte
 <script>
-let name = 'Henrik Bygren';
-let age = 99;
-function getPhone(){
-return'076 256 95 16';
-   }
+  let count = $state(0);
+  let name = $state("Eva");
+  let square = $derived(count * count);
 </script>
-<article>
-<h2>Exempel på JavaScript i html</h2>
-<p>Namn: {name}</p>
-<p>Ålder: {age}</p>
-<p>Tele: {getPhone()}</p>
-</article>
-<style lang="scss">
-</style>
-JavaScript injiceras i html mellan { och }.
-````
 
-## Bild 2
+<label>Namn <input bind:value={name} /></label>
+<button onclick={() => count--}>Minska</button>
+<button onclick={() => count++}>Öka</button>
+<p>{name}: kvadraten av {count} är {square}.</p>
+```
 
-````text
-Runor (Runes) i Svelte
-Runa
-Effekt
-$state
-Gör en variabel reaktiv.
-$derived
-Gör att en variabels värde uppdateras då en reaktiv variabel förändras och blir också reaktiv.
-$effect
-Kör en funktion då värdet på en reaktiv variabel ändras.
-$props
-Gör så att variabeln kan nås utanför komponenten/sidan. Blir då även reaktiv.
-I Svelte används sedan version 5 något som kallas för runor eller runes på engelska. Det är en uppsättning svelte-specifika funktioner som skapar reaktivitet. Funktionerna har gemensamt att namen börjar med ett dollar-tecken ($).
-Några av de vanligaste runorna
-````
+## Delat tillstånd och DOM
 
-## Bild 3
+- **Tvåvägsbindning.** `bind:value` uppdaterar både inmatningsfältet och variabeln när användaren skriver.
+- **Delad räknare.** En `.svelte.js`-fil kan exportera ett objekt från `$state`. [Öka-knappen](kod/app-1/src/lib/components/IncBtn.svelte) och [Minska-knappen](kod/app-1/src/lib/components/DecBtn.svelte) importerar samma räknarobjekt. Tillstånd som tillhör en viss användare behöver en annan lösning vid serverrendering.[^server]
+- **Elementreferens.** `bind:this={element}` ger en referens till ett DOM-element efter montering. Den kan användas för att till exempel flytta fokus.
+- **Villkorlig stil.** `class:hide={hide}` sätter klassen `hide` när värdet är sant. Om innehållet ska tas bort ur DOM kan du använda ett `if`-block.
 
-````text
-Händelselyssnare i SvelteKit
-Händelselyssnare Exempel
-onclick
-onmouseenter
-<script>
-let name = $state('Henrik Bygren');
-functionchangeName(){
-       name = 'Jan Johansson';
-   }
-</script>
-<buttononclick={changeName}>Byt Namn</button>
-<!-- Med arrow-funktion -->
-<button onclick={() => name = 'Eva Larsson'}>Byt Namn</button>
-<p>Namn: {name}</p>
-````
+## Läs mer
 
-## Bild 4
+### Filmer
 
-````text
-Reaktiva variabler
-<script>
-let num = $state(0);
-functiondecrease(){
-num--;
-   }
-functionincrease(){
-num++;
-   }
-</script>
-<fieldset>
-<legend>Klassisk räknare</legend>
-<buttononclick={decrease}>-</button>
-   <output>{num}</output>
-   <buttononclick={increase}>+</button>
-</fieldset>
-<stylelang="scss">
-// Bör redan finnas från förra exemplet
-</style>
-````
+- [Snabbguide](https://youtu.be/6uW4EicvPnA): Genomgång av stegen för att starta ett nytt SvelteKit-projekt.
+- [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg): Installation av Node.js och npm, som behövs för att skapa och köra SvelteKit-projekt.
+- [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ): Hur du skapar ett projekt, testkör det och bygger det med Node-adaptern.
+- [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY): Genomgång av projektmallens filer och kataloger och hur du lägger till stöd för SCSS.
+- [4 Sidor, komponenter och layout](https://youtu.be/VAZvWe9LhUw): Hur sidor, komponenter och `+layout.svelte` hänger ihop.
+- [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds): Bygget av den första webbapplikationen med sidor, sidhuvud och sidfot.
+- [5.2 SvelteKit-projekt, del 2 (menyn)](https://youtu.be/Jm100ml3q_8): Menyn som fälls ut på små skärmar och markerar den aktiva sidan.
+- [6.1 Reaktivitet, del 1 (teori)](https://youtu.be/xn6q-vy5gyY): Teorin bakom reaktivitet och runor i Svelte.
+- [6.2 Reaktivitet, del 2 (praktiskt i VS Code)](https://youtu.be/OUKfIn0D9TM): Exemplen om reaktivitet genomgångna i VS Code.
+- [7 Komponenter, props och events](https://youtu.be/7xEVErzTUC8): Hur komponenter tar emot props och skickar händelser vidare.
 
-## Bild 5
+### Dokument
 
-````text
-Reaktiva uttryck med $derived och $derived.by
-<script>
-let num = $state(0);
-   let square = $derived(num * num);
-// let square = $derived.by(() => num * num);
-</script>
-<fieldset>
-<legend>Kvadrering av räknaren ovan</legend>
-<buttononclick={() => num++}>+</button>
-<pclass="react">Kvadraten av {num} = {square}</p>
-</fieldset>
-<stylelang="scss">
-// Hämtas från länken till scss-filen
-</style>
-letsquare = $derive(num * num);
-Används för få en variabel att bli reaktiv då en anna variabel ändras.
-När num ändras kommer äve square att ändras.$derived används för att göra uttrycket reaktivt.
-````
+- [SvelteKit, kapitel 1–2](sveltekit.md). I reaktivitetsavsnittet finns fler exempel på räknare, bindning och komponenter.
 
-## Bild 6
+### Kod och filer
 
-````text
-Reaktiva uttryck med $effect och $effect.pre
-<script>
-let num = $state(0);
-   let square = 0;
-$effect(()=>{ // eller $effect.pre
-      square = num*num;
-   });
-</script>
-<fieldset>
-<legend>Kvadrering av räknaren ovan</legend>
-    <buttononclick={() => num++}>+</button>
-<pclass="react">Kvadraten av {num} = {square}</p>
-</fieldset>
-<stylelang="scss">
-// Hämtas från länken till scss-filen
-</style>
-let square = 0
-$effect(()=>{ // eller $effect.pre
-   square = num*num;
-})
-Denna funktion bör endast användas om inget av de tidigare nämnda $derived-funktionerna fungerar. $effekt tar en funktion som parameter. Funktionen körs om någon reaktiv variabel i funktionen ändras. Skulle kunna ersätta koden för square i föregående exempel med
-````
+- [Komponenten Reactive.svelte](kod/app-1/src/lib/components/Reactive.svelte). Öppna sidan `/course` i exempelprojektet för att prova komponenten.
 
-## Bild 7
+[^runor]: Se Sveltes dokumentation för [runor](https://svelte.dev/docs/svelte/what-are-runes), [$derived](https://svelte.dev/docs/svelte/$derived) och [$effect](https://svelte.dev/docs/svelte/$effect). Originalet visade också en effekt för att räkna ut kvadraten. Ett härlett värde uttrycker den beräkningen direkt.
 
-````text
-Tvåvägskoppling med bind
-<script>
-let name = $state('Namn');
-</script>
-<inputtype="text"bind:value={name}/>
-<buttononclick={() => name = 'Henrik'}>Mitt namn</button>
-<p>Inskriven text: <strong>{name}</strong></p>
-<inputtype="text"bind:value={name}/>
-Man kan göra så att variabelns värde uppdateras från DOM. Vi får då en tvåvägskoppling. I SvelteKit kan man göra detta med bind:.
-Nedan binder man inputs egenskap value till variabeln txt. I value lagras det som skrivs in i inmatningsrutan. När något skrivs in i så uppdateras variabeln txt. På samma sätt uppdateras inmatningsrutans innehåll om variabeln txt ändras någon annanstans i komponenten.
-````
-
-## Bild 8
-
-````text
-Stores, globala reaktiva objekt
-Ett objekts värde i en "store" är tillgängligt och reaktivt i hela applikationen.
-Det vi behöver är
-En store som lagra räknarens värde (src/lib/stores/counter.js)
-En komponent som ökar räknarens värde (src/lib/IncBtn.svelte)
-En komponent minskar räknarens värde (src/lib/DecBtn.svelte)
-I Reactive.svelte importera "storen"  och komponenterna ovan för att kunna skapa enligt bilden.
-Räknare som bygger på en store
-exportconst counter = $state({value: 0});
-src/lib/stores/counter.js
-<script>
-import {counter} from'$lib/stores/counter.svelte.js';
-</script>
-<buttononclick={() => counter.value++}>+</button>
-src/lib/components/IncBtn.svelte
-<script>
-import {counter} from'$lib/stores/counter.svelte.js';
-import IncBtn from'./IncBtn.svelte';
-import DecBtn from'./DecBtn.svelte';
-</script>
-<fieldset>
-<legend>Counter Store</legend>
-<IncBtn /><output>{counter.value}</output><DecBtn />
-</fieldset>
-src/lib/components/Reactive.svelte
-````
-
-## Bild 9
-
-````text
-Koppla html-element med Svelte och bind:this
-<script>
-let section = $state();
-function changeBgColor(){
-section.style.backgroundColor = "green";
-  }
-</script>
-<sectionbind:this={section}>
-<h2>Section</h2>
-<p>Denna section kopplas till variabeln "section" med <b>bind:this</b></p>
-</section>
-<buttontype="button"onclick={changeBgColor}>Byt bakgrundsfärg</button>
-I JavaScript används document.getElement… i olika varianter för att referera till ett html-element.I Svelte är det brukligt att "binda" en reaktiv variabel till html-elementet. Se exemplet nedan.
-````
-
-## Bild 10
-
-````text
-Reaktiv CSS
-<script>
-lethide = $state(false);
-</script>
-<buttontype="button"onclick={() =>hide = !hide}>Visa/Dölj</button>
-<sectionclass:hide = {hide}>
-<h2>Synlig</h2>
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
-     Provident voluptatum rem quasi maxime nam odio natus
-     distinctio.
-</p>
-</section>
-<style>
-.hide {
-display: none;
-  }
-</style>
-Det går att tilldela ett element en css-klass om ett villkor är true. Om false så tilldelas elementet inte klassen.
-````
+[^server]: Se [tillståndshantering i SvelteKit](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server) och [Sveltes dokumentation om bind](https://svelte.dev/docs/svelte/bind).

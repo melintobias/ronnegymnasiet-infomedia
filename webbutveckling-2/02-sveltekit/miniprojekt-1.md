@@ -63,7 +63,7 @@ Kunskapskraven för kursen finns i dokumentet [Kunskapskrav för kursen](https:/
 ### Presentationer
 
 - [Komponenter och navigering](komponenter-och-navigering.md): Hur en sida delas upp i komponenter och hur sidor routas i SvelteKit.
-- [Reaktivitet med SvelteKit](https://docs.google.com/presentation/d/1roZWLtloZJ3o3wpc2ZI4f0avLMp7ooQxEfAAggzw8og/edit?usp=sharing): JavaScript i HTML, runor och reaktiva variabler.
+- [Reaktivitet med SvelteKit](reaktivitet.md): JavaScript i HTML, runor och reaktiva variabler.
 
 ### Dokument
 
