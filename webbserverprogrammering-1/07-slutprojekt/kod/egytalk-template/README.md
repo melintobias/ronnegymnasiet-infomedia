@@ -1,37 +1,41 @@
-## Docker-compose LEMP
-### Inkluderar
-- nginx -> localhost:80
-- php   
-- mariadb -> mariadb
-- phpmyadmin -> localhost:8080
-- composer
+# egytalk-template – startmall
 
-### HowTo
+Startmall till slutprojektet i moment 7. Mallen bygger på [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
 
-##### Webbroten
-    www/public
-##### Starta servern (containern) med
-    docker-compose up -d
-##### Stoppa servern (containern) med
-    docker-compose down
-##### Serverns url
-    localhost
-##### phpmyadmin
-    localhost:8080
-##### Anslut till MariaDB med php
+EGY Talk är ett litet socialt nätverk. Mallen har layout, inloggningsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
 
-````php
-<?php
-    // Definierar konstanter med användarinformation.
-    define ('DB_USER', 'userName'); // Användare i MariaDB
-    define ('DB_PASSWORD', '12345');
-    define ('DB_HOST', 'mariadb');
-    define ('DB_NAME', 'dbName');   // Databasen som anslutning skall ske till
+## Kör mallen
 
-    // Skapar en anslutning till MariaDB och databasen dbName
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';
-    $db = new PDO($dsn, DB_USER, DB_PASSWORD);
-?> // Ej nödvändigt att avslut "ren" php med ?>
-````
-### ToDo
-    Stöd för https, TLS (ssl).
+1. Hämta [docker-lemp](https://github.com/ByHe/docker-lemp), se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
+2. Kopiera mapparna `inc`, `model` och `public` i `www` här till `www` i docker-lemp. Ersätt den befintliga `www/public/index.php`.
+3. Skapa databasen `egytalk` med tabellerna `user`, `post` och `comment` enligt [uppgifterna i moment 5](../../../05-databashantering/uppgifter.md). Skapa en användare `egytalk` med lösenordet `12345` och rättigheter till databasen, eller ändra uppgifterna i `www/inc/db.inc.php`, `www/model/dbFunctions.php` och `www/model/DbEgyTalk.php`.
+4. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
+
+Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten, så att ingen kan anropa dem direkt i webbläsaren.
+
+## Filer
+
+- `www/public/index.php` är startsidan. Den visar inloggningsformuläret för den som inte är inloggad.
+- `www/public/flow/index.php` ska visa flödet för den som är inloggad.
+- `www/public/controller/ctrlFunctions.php` har funktioner för inloggning, inlägg och utloggning.
+- `www/inc/` har sidhuvud, meny, sidfot, inloggningsformulär och en databasanslutning.
+- `www/model/dbFunctions.php` hämtar data med funktioner.
+- `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet.
+- `www/public/css/` och `www/public/images/` ger sidan dess utseende. `style.css` är kompilerad från `style.scss`.
+
+## Ändringar från originalet
+
+- Tidigare innehöll mallen en egen Docker-miljö med nginx, PHP, MariaDB och phpMyAdmin. Den är ersatt av docker-lemp, som används i hela kursen.
+- Databasanslutningen använder `utf8mb4`, som klarar alla Unicode-tecken.[^utf8mb4]
+- Sidhuvud och sidfot visar namnet från `$_SESSION['firstname']` och `$_SESSION['surname']`. Tidigare läste de `$_SESSION['name']`, som aldrig sattes.
+- Länken till inställningarna går till `/preferences`. Tidigare var den felstavad.
+- Inloggningen byter sessions-id med `session_regenerate_id(true)`, som skyddar mot sessionsfixering.[^fixation]
+- Inmatning saneras inte längre när den sparas. Escapa i stället texten med `htmlspecialchars()` när du skriver ut den.[^escape]
+- Inläggen hämtas med `JOIN ... ON` och sorteras med det senaste först. Tidigare användes `NATURAL JOIN` och äldst först.
+- Klockslaget för ett nytt inlägg sätts av databasen med `NOW()`. Tidigare angav koden timmen med `h`, alltså 1–12 utan fm/em.
+
+[^utf8mb4]: MariaDB:s `utf8` är ett alias för `utf8mb3`, som bara klarar tecken på högst tre byte och därför inte till exempel emojier. Se [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
+
+[^fixation]: Se [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change) från OWASP.
+
+[^escape]: Sanering vid inmatning förstör texten, till exempel blir `<` till `&lt;` i databasen, och skyddar ändå inte i alla sammanhang. Se [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) från OWASP.

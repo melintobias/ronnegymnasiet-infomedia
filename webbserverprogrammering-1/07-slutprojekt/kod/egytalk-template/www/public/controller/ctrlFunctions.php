@@ -1,54 +1,59 @@
 <?php
-if (session_status() == PHP_SESSION_NONE)  session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-include_once('../model/dbFunctions.php');
+require_once __DIR__ . '/../../model/dbFunctions.php';
 
 /**
- * Kontrollerar av användare och lösen.
- * Skapar global sessions-array med användarinformation.
+ * Kontrollerar användarnamn och lösenord.
+ * Sparar användarens uppgifter i sessionen om inloggningen lyckas.
  *
- * @param  $userName  Användarnamn
- * @param  $passWord  Lösenord
- * @return $response användardata eller tom [] om inloggning misslyckas
+ * @param string $username Användarnamnet
+ * @param string $password Lösenordet
+ * @return bool true om inloggningen lyckades, annars false
  */
-function auth($userName, $password){
-   $success = false;
-   $userName = trim(filter_var($userName, FILTER_SANITIZE_SPECIAL_CHARS));
+function auth(string $username, string $password): bool
+{
+    $db = connectToDb();
+    $user = getUser($db, trim($username), $password);
 
-   $db = connectToDb();
-   $response = getUser($db, $userName, $password);
+    if (empty($user)) {
+        return false;
+    }
 
-   if (!empty($response)) {
-      session_regenerate_id();
+    // Nytt sessions-id efter inloggningen skyddar mot sessionsfixering
+    session_regenerate_id(true);
 
-      $_SESSION['uid'] = $response['uid'];
-      $_SESSION['username'] = $response['username'];
-      $_SESSION['firstname'] = $response['firstname'];
-      $_SESSION['surname'] = $response['surname'];
+    $_SESSION['uid'] = $user['uid'];
+    $_SESSION['username'] = $user['username'];
+    $_SESSION['firstname'] = $user['firstname'];
+    $_SESSION['surname'] = $user['surname'];
 
-      $success = true;
-   }
-
-   return $success;
+    return true;
 }
 
 /**
- * Hämtar användares status-uppdateringar i tabellen post
+ * Hämtar en användares inlägg i tabellen post.
  *
- * @param $uid Användarens uid
- * @return array med alla status-uppdateringar
+ * @param string $uid Användarens uid
+ * @return array Inläggen, eller en tom array om ingen är inloggad
  */
-function getPostsFromUser($uid){
-   if(!isset($_SESSION['uid']))
-      return [];
+function getPostsFromUser(string $uid): array
+{
+    if (!isset($_SESSION['uid'])) {
+        return [];
+    }
 
-   $db = connectToDb();
-   return getPosts($db, $uid);
+    $db = connectToDb();
+    return getPosts($db, $uid);
 }
+
 /**
- * Loggar ut genom att ta bort sessionen
+ * Loggar ut genom att ta bort sessionen.
  */
-function logOut(){
-   $_SESSION = array();
-   session_destroy();
+function logOut(): void
+{
+    $_SESSION = [];
+    session_destroy();
 }

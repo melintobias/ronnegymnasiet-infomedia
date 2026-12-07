@@ -1,127 +1,106 @@
 <?php
-
 /**
- * Instans av klassen skapar en koppling till databasen egytalk
- * och tillhandahåller ett antal metoder för att hämta och manipulera data i databasen.
- *
+ * Ansluter till databasen egytalk och har metoder för att hämta
+ * och ändra data i databasen.
  */
 class DbEgyTalk
 {
-    /**
-     * Används i metoder med    $this->db
-     */
-    private $db;
+    private const DB_USER = 'egytalk';
+    private const DB_PASSWORD = '12345';
+    private const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp
+    private const DB_NAME = 'egytalk';
 
-    /**
-     * DbEgyTalk constructor.
-     *
-     * Skapar en koppling till databaseb egytalk
-     */
-    public function __construct(){
-        // Definierar konstanter med användarinformation.
-        define('DB_USER', 'egytalk');
-        define('DB_PASSWORD', '12345');
-        define('DB_HOST', 'mariadb');
-        define('DB_NAME', 'egytalk');
+    /** Anslutningen, som metoderna når med $this->db */
+    private PDO $db;
 
-        // Skapar en anslutning till MySql och databasen egytalk
-        $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';
-        $this->db = new PDO($dsn, DB_USER, DB_PASSWORD);
+    public function __construct()
+    {
+        $dsn = 'mysql:host=' . self::DB_HOST . ';dbname=' . self::DB_NAME . ';charset=utf8mb4';
+        $this->db = new PDO($dsn, self::DB_USER, self::DB_PASSWORD);
     }
 
     /**
-     * Hämtar alla poster som gjorts på egytalk
+     * Hämtar de 30 senaste inläggen och namnet på den som skrev dem.
      *
-     * @return array med alla posterr
+     * @return array Inläggen
      */
-    function getAllPosts() {
-        $posts = [];
-        
-        try{
-            $sqlkod = "SELECT post.*, user.firstname, user.surname, user.username FROM post 
-                NATURAL JOIN user ORDER BY post.date LIMIT 0,30";
-            /* Kör frågan mot databasen egytalk och tabellen Status */
-            $stmt = $this->db->prepare($sqlkod);
-            $stmt->execute();
+    public function getAllPosts(): array
+    {
+        $sql = 'SELECT post.*, user.firstname, user.surname, user.username
+                FROM post
+                JOIN user ON post.uid = user.uid
+                ORDER BY post.date DESC
+                LIMIT 30';
 
-            $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }catch(Exception $e){}
-        
-        return $posts;
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
-     * Hämtar poster för en användare,
-     * sorterade efter publiceringsdatum
+     * Hämtar en användares inlägg, sorterade efter datum.
      *
-     * @param   $uid    användar-ID för användaren
-     * @param   $limit  antal poster, default = 10
-     * @return  array med statusuppdateringar sorterade efter datum
+     * @param string $uid Användarens uid
+     * @param int $limit Högsta antal inlägg
+     * @return array Inläggen
      */
-    function getPosts($uid, $limit = 10) {
+    public function getPosts(string $uid, int $limit = 10): array
+    {
         $posts = [];
-        
-        // Egen kod
+
+        // Egen kod!
 
         return $posts;
     }
 
     /**
-     * Hämtar alla kommentarer till en post
+     * Hämtar kommentarerna till ett inlägg, sorterade efter datum.
      *
-     * @param  $pid postens ID-nummer
-     * @param   $limit  antal kommentarer, default = 5
-     * @return array med kommentarer sorterade efter datum
+     * @param int $pid Inläggets pid
+     * @param int $limit Högsta antal kommentarer
+     * @return array Kommentarerna
      */
-    function getComments($pid, $limit = 5) {
+    public function getComments(int $pid, int $limit = 5): array
+    {
         $comments = [];
 
-        // Egen kod
+        // Egen kod!
 
         return $comments;
     }
 
     /**
-     * Kontrollerar av användare och lösen.
-     * Skapar global sessions-array med användarinformation.
+     * Kontrollerar användarnamn och lösenord.
      *
-     * @param  $userName  Användarnamn
-     * @param  $passWord  Lösenord
-     * @return $response användardata eller tom [] om inloggning misslyckas
+     * @param string $username Användarnamnet
+     * @param string $password Lösenordet
+     * @return array Användarens uppgifter utan lösenordshashen, eller en tom array om inloggningen misslyckas
      */
-    function getUser($userName, $passWord) {
-        $userName = trim(filter_var($userName, FILTER_UNSAFE_RAW));
-        $response = [];
-
-        /* Bygger upp sql frågan */
-        $stmt = $this->db->prepare("SELECT * FROM user WHERE username = :user");
-        $stmt->bindValue(":user", $userName);
+    public function getUser(string $username, string $password): array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM user WHERE username = :username');
+        $stmt->bindValue(':username', trim($username));
         $stmt->execute();
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-
-        /** Kontroll att resultat finns */
-        if ($stmt->rowCount() == 1) {
-            // Hämtar användaren, kan endast vara 1 person
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
-            // Kontrollerar lösenordet, och allt ok.
-            if (password_verify($passWord, $user['password'])) {
-                $response['uid'] = $user['uid'];
-                $response['username'] = $user['username'];
-                $response['firstname'] = $user['firstname'];
-                $response['surname'] = $user['surname'];
-            }
+        if ($user && password_verify($password, $user['password'])) {
+            // Skicka aldrig hashen vidare
+            unset($user['password']);
+            return $user;
         }
 
-        return $response;
+        return [];
     }
 
     /**
-     * Hämtar anvädardata från användare med secifikt användarID
-     * 
-     * @param  $uid  användarID
-     * @return $response användardata eller tom [] om ingen anvädare hittats eller fel inträffat
+     * Hämtar användaren med ett visst uid.
+     *
+     * @param string $uid Användarens uid
+     * @return array Användarens uppgifter utan lösenordshashen, eller en tom array om användaren inte finns
      */
-    function getUserFromUid($uid) {
+    public function getUserFromUid(string $uid): array
+    {
         $response = [];
 
         // Egen kod!
@@ -130,72 +109,64 @@ class DbEgyTalk
     }
 
     /**
-     * Skapar ny samtalstråd.
+     * Lägger till ett inlägg.
      *
-     * @param  $uid       Användar-ID
-     * @param  $postTxt   Postat inlägg
-     * @return true om det lyckades, annars false
+     * @param string $uid Användarens uid
+     * @param string $postTxt Inlägget
+     * @return bool true om det lyckades, annars false
      */
-    function addPost($uid, $postTxt){
-        $stmt = $this->db->prepare("INSERT INTO post(uid, post_txt, date) VALUES(:uid, :post, :date)");
-
-        $stmt->bindValue(":uid", $uid);
-        $stmt->bindValue(":post", $postTxt);
-        $stmt->bindValue(":date", date("Y-m-d h:i:s"));
+    public function addPost(string $uid, string $postTxt): bool
+    {
+        $stmt = $this->db->prepare('INSERT INTO post (uid, post_txt, date) VALUES (:uid, :post, NOW())');
+        $stmt->bindValue(':uid', $uid);
+        $stmt->bindValue(':post', $postTxt);
 
         return $stmt->execute();
     }
 
     /**
-     * Lägger till en ny kommentar till en post.
+     * Lägger till en kommentar till ett inlägg.
      *
-     * @param  $userID    Användar-ID för den som skriver kommentaren
-     * @param  $statusID  Status-ID för statusuppdatering som kommenteras
-     * @param  $comment   Kommentar
-     * @return true om det lyckades, annars false
+     * @param string $uid Användarens uid, alltså den som skriver kommentaren
+     * @param int $pid Inläggets pid
+     * @param string $comment Kommentaren
+     * @return bool true om det lyckades, annars false
      */
-    function addComment($uid, $pid, $comment) {
-        $pid = filter_var($pid, FILTER_SANITIZE_NUMBER_INT);
-        $comment = filter_var($comment, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    public function addComment(string $uid, int $pid, string $comment): bool
+    {
+        // Egen kod! Returnera resultatet av execute().
 
-        // Egen kod!
-
-        return $stmt->execute();
+        return false;
     }
 
     /**
-     * Lägger till en ny användare
+     * Lägger till en användare med ett hashat lösenord.
      *
-     * @param  $fname   Förnamn
-     * @param  $sname   Efternamn
-     * @param  $user    Användarnamn
-     * @param  $pwd     Lösenord
-     * @return true om det lyckades, annars false
+     * @param string $firstname Förnamn
+     * @param string $surname Efternamn
+     * @param string $username Användarnamn
+     * @param string $password Lösenord
+     * @return bool true om det lyckades, annars false
      */
-    function addUser($fname, $sname, $user, $pwd){
-        $fname = filter_var($fname, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $sname = filter_var($sname, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $user = filter_var($user, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $pwd = password_hash($pwd, PASSWORD_DEFAULT);
+    public function addUser(string $firstname, string $surname, string $username, string $password): bool
+    {
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-        // Egen kod!
+        // Egen kod! Returnera resultatet av execute().
 
-        return $stmt->execute();
+        return false;
     }
 
     /**
-     * Söker efter användare.
+     * Söker efter användare vars förnamn innehåller sökordet.
      *
-     * @param  $user    Sökord
-     * @return array med användare
+     * @param string $search Sökordet
+     * @return array Användarna, utan lösenordshashar
      */
-    function findUsers($user){
-        $searchWord = filter_var($user, FILTER_UNSAFE_RAW);
-
-        /* Bygger upp sql frågan */
-        $stmt = $this->db->prepare("SELECT * FROM user WHERE firstname LIKE :search");
-        $stmt->bindValue(":search", "%$user%");
-
+    public function findUsers(string $search): array
+    {
+        $stmt = $this->db->prepare('SELECT uid, firstname, surname, username FROM user WHERE firstname LIKE :search');
+        $stmt->bindValue(':search', '%' . $search . '%');
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
