@@ -115,9 +115,10 @@ En licens för öppen källkod ger rätt att använda, granska, ändra och dela 
 
 ## Läs mer
 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
 ### Filmer
 
-- [VS Code och den första webbsidan](https://youtu.be/gQjk9c1qTS0) visar hur du skapar och öppnar en HTML-fil.
 - [Linux, filsystemet och terminalen](https://youtu.be/wU3zzmmATBM) introducerar mappar och terminalarbete i Linux.
 
 ### Dokument

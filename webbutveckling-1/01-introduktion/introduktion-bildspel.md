@@ -55,8 +55,4 @@ Ett fjärrrepo kan delas av flera personer. Med `git push` överför du commits 
 
 ## Läs mer
 
-### Dokument
-
-- [Kursplaneringen](https://docs.google.com/document/u/0/d/1nGFOz_5gTD-VAEjxHffrnKcBFjA-5KzaTrPycLm3OdU/pub?pli=1) visar vad du ska arbeta med under varje moment.
-- [Introduktion till webbutveckling](introduktion-till-webbutveckling.md) går igenom teknikerna och visar hur du skapar en första webbsida.
-- [Introduktionsuppgifterna](uppgifter.md) låter dig förklara begreppen och prova dem i praktiken.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

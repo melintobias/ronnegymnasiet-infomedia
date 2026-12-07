@@ -40,10 +40,4 @@ Använd [genomgången](introduktion-till-webbutveckling.md). Förklara begreppen
 
 ## Läs mer
 
-### Filmer
-
-- [VS Code och den första webbsidan](https://youtu.be/gQjk9c1qTS0) visar hur du skapar och öppnar en HTML-fil.
-
-### Dokument
-
-- [Kursplaneringen](https://docs.google.com/document/u/0/d/1nGFOz_5gTD-VAEjxHffrnKcBFjA-5KzaTrPycLm3OdU/pub?pli=1) anger när kursens prov och inlämningar ligger.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

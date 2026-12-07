@@ -29,8 +29,8 @@ I momentet tränar du på att beskriva webben som plattform och förklara hur en
 
 ## Läs mer
 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
 ### Dokument
 
-- [Introduktion till webbutveckling](introduktion-till-webbutveckling.md) förklarar hur en webbläsare hämtar en sida.
-- [Introduktionsuppgifter i webbutveckling](uppgifter.md) låter dig förklara begreppen och skapa en sida.
 - [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
