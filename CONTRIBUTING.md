@@ -1,14 +1,12 @@
 # Bidra
 
 ## Konventioner
-
 - Dokument skrivs i Markdown.
 - Mappnamn är slugs med gemener, utan mellanslag och å/ä/ö.
 - Filreferenser är relativa, om inte annat anges.
 - Kod formateras med områdets standardverktyg, t.ex. Prettier (frontend) och Ruff (Python).
 
 ## Nytt dokument
-
 Varje dokument läggs till i tre commits:
 
 1. `docs`: originalfilen, oförändrad.
@@ -16,20 +14,49 @@ Varje dokument läggs till i tre commits:
    `pandoc <original> -t gfm --wrap=none -o <dokument>.md`
 3. `docs`: bearbetad version.
 
-## Commits
+## Metadata
+Varje dokument inleds med YAML-frontmatter och en synlig rad under rubriken:
 
+```markdown
+---
+titel: Introduktion till HTML
+kurs: webbutveckling-2
+moment: html-grunder
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [html, semantik]
+---
+
+# Introduktion till HTML
+
+_Webbutveckling 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+```
+
+- `kurs` och `moment` är mappnamnen.
+- `typ` är ett av: `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd`, `planering`.
+- Originalförfattaren är Henrik Bygren, om inte annat framgår av dokumentet.
+- Varje namn länkar till personens GitHub-profil.
+
+## Commits
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) på svenska, med scope `kurs,moment`:
 
 ```
 docs(webutv1,html): modernisera introduktion till HTML
 ```
 
-Kursnivån skrivs direkt efter förkortningen.
+Kursnivån (1) skrivs direkt efter förkortningen (webutv): `webutv1`
 
 | Kurs                    | Förkortning |
-| ----------------------- | ----------- |
+|-------------------------|-------------|
 | Programmering           | `prog`      |
 | Webbserverprogrammering | `websrv`    |
 | Webbutveckling          | `webutv`    |
 
-Momentförkortningar läggs till här när de bestäms.
+| Moment | Förkortning |
+|--------|-------------|
