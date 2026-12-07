@@ -2,6 +2,7 @@ Textutskrift av originalpresentationen. API-nyckeln är maskerad.
 
 ## Bild 1
 
+````text
 API och JavaScript
 API
 Ett API (Application Programming Interface) är ett gränssnitt som låter olika program eller system kommunicera med varandra.
@@ -20,18 +21,24 @@ A
 P
 I
 Data
+````
 
 ## Bild 2
 
+````text
 API i webbläsaren
+````
 
 ## Bild 3
 
+````text
 API och end-points
 API och JavaScript
+````
 
 ## Bild 4
 
+````text
 CRUD och API:et customer
 Endpoint
 Funktion
@@ -86,9 +93,11 @@ Uppsala
 072-32198
 API: https://data.egyweb.se/api/company/
 Dokumentation: https://data.egyweb.se/api/company/doc.html
+````
 
 ## Bild 5
 
+````text
 Fetch och API:et customer
 constresponse = awaitfetch(url, {
 headers: {
@@ -101,9 +110,11 @@ body:data
 const customerList = await response.json();
 I JavaScript används fetch för att anropa ett API (eg. end-point). Anrop av ett API kan ske med metoderna get, post, put (, patch) och delete.
 Funktionen fetch är en asynkron funktion.
+````
 
 ## Bild 6
 
+````text
 Endpoint readCustomer.php (READ-GET)
 URL:https://data.egyweb.se/api/company/readCustomer.php
 asyncfunction getCustomer() {
@@ -119,9 +130,11 @@ for (let customer of customerList) {
      }
   };
   getCustomer();
+````
 
 ## Bild 7
 
+````text
 Endpoint createCustomer.php (POST)
 constform = e.target; // Eller hämta formuläret med getElementById
 constdata = newFormData(form);
@@ -139,9 +152,11 @@ URL:https://data.egyweb.se/api/company/createCustomer.php
 Kräver autentisering
 Ange metod och body
 Bör ange 'content-type'
+````
 
 ## Bild 8
 
+````text
 Endpoint updateCustomer.php (PUT)
 URL:https://data.egyweb.se/api/company/updateCustomer.php
 Kräver autentisering
@@ -155,9 +170,11 @@ headers: {
 method:'PUT',
 body:JSON.stringify(data)
 });
+````
 
 ## Bild 9
 
+````text
 Endpoint deleteCustomer.php (DELETE)
 URL:https://data.egyweb.se/api/company/deleteCustomer.php
 Kräver autentisering
@@ -172,3 +189,4 @@ headers: {
 method:'DELETE',
 body:JSON.stringify(data)
 });
+````
