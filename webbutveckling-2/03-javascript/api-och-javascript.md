@@ -51,25 +51,6 @@ För `POST`, `PUT` och `DELETE` följer du formatet och autentiseringen som resp
 
 ## Läs mer
 
-### Filmer
-
-- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
-- [Anonyma- och arrowfunktioner](https://youtu.be/SH6tnJ3QTWg): Hur du skriver anonyma funktioner och arrow-funktioner.
-- [For-of, Map och forEach](https://www.youtube.com/watch?v=ztEEKq9Ut-g): Hur du loopar igenom arrayer med `for...of`, `map` och `forEach`.
-- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
-- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
-- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
-- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
-- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
-
-### Dokument
-
-- [JavaScript och API](js-api.md). Teorin visar hur kund-API:ets endpoints används i praktiken.
-- [JSON som utbytesformat](json.md). Genomgången visar hur du läser och tolkar objekt och listor i JSON.
-- [Uppgifter i DOM, API och JavaScript](uppgifter.md). Uppgifterna använder kund-API:et och flera externa API:er.
-
-### Externa resurser
-
-- [Kund-API:ets dokumentation](https://data.egyweb.se/api/company/doc.html). Dokumentationen listar metoder, parametrar och format för kund-API:et.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^fetch]: Se [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel och de olika typerna av anropsdata.

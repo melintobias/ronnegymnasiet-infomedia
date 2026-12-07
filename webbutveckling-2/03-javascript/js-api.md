@@ -864,38 +864,11 @@ const response = await fetch(url, {
 
 ## Läs mer
 
-### Filmer
-
-- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
-- [Anonyma- och arrowfunktioner](https://youtu.be/SH6tnJ3QTWg): Hur du skriver anonyma funktioner och arrow-funktioner.
-- [For-of, Map och forEach](https://www.youtube.com/watch?v=ztEEKq9Ut-g): Hur du loopar igenom arrayer med `for...of`, `map` och `forEach`.
-- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
-- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
-- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
-- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
-- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
-
-### Presentationer
-
-- [DOM och JavaScript](dom-och-javascript.md): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
-- [JSON – Ett utbytesformat](json.md): JSON-formatets uppbyggnad och användning.
-- [API och JavaScript](api-och-javascript.md): Hur JavaScript hämtar data från API:er.
-
-### Dokument
-
-- [Grunder i JavaScript](js-grunder.md): DOM, variabler, händelsehantering, funktioner och loopar med många exempel.
-- [Fördjupning i JavaScript](js-fordjupning.md): Variabler, funktioner och loopar i sammandrag samt asynkrona funktioner och moduler.
-- [Uppgifter att redovisa](uppgifter.md): Momentets uppgifter i JavaScript.
-
-### Kod och filer
-
-- [Fullständigt exempel med CSS och felhantering](kund-api-kod.md): Sidor som lägger till och uppdaterar kunder med kund-API:et.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Externa resurser
 
-- [Kund-API:ets dokumentation](https://data.egyweb.se/api/company/doc.html): Beskrivning av kursens kund-API och dess endpoints.
 - [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch): MDN:s guide till `fetch`.
-- [Working with JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON): MDN:s introduktion till JSON i JavaScript.
 
 [^rest]: REST står för _Representational State Transfer_. [Roy Fieldings beskrivning av REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
 

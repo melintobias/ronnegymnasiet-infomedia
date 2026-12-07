@@ -1290,32 +1290,10 @@ Om arrow-funktionen har exakt **en** parameter behövs inga parenteser: `e => { 
 
 ## Läs mer
 
-### Filmer
-
-- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
-- [Anonyma- och arrowfunktioner](https://youtu.be/SH6tnJ3QTWg): Hur du skriver anonyma funktioner och arrow-funktioner.
-- [For-of, Map och forEach](https://www.youtube.com/watch?v=ztEEKq9Ut-g): Hur du loopar igenom arrayer med `for...of`, `map` och `forEach`.
-- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
-- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
-- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
-- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
-- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
-
-### Presentationer
-
-- [DOM och JavaScript](dom-och-javascript.md): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
-- [JSON – Ett utbytesformat](json.md): JSON-formatets uppbyggnad och användning.
-- [API och JavaScript](api-och-javascript.md): Hur JavaScript hämtar data från API:er.
-
-### Dokument
-
-- [Fördjupning i JavaScript](js-fordjupning.md): Variabler, funktioner och loopar i sammandrag samt asynkrona funktioner med `async` och `await` och moduler med `import` och `export`.
-- [JavaScript och API](js-api.md): Hur JavaScript hämtar och visar data från API:er.
-- [Uppgifter att redovisa](uppgifter.md): Momentets uppgifter i JavaScript.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Externa resurser
 
-- [JavaScript på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript): Mozillas guider och referens för JavaScript.
 - [Introduktion till DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction): MDN:s förklaring av dokumentobjektmodellen.
 
 [^dom]: MDN, [Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).

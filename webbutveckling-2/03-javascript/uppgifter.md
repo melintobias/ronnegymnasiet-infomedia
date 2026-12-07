@@ -181,28 +181,7 @@ Kör exemplet under [Inloggning med POST](js-api.md#inloggning-med-post) i teori
 
 ## Läs mer
 
-### Filmer
-
-- [Dokumentobjekt med JavaScript](https://youtu.be/ucU108qjASI): Hur du hämtar, ändrar och skapar dokumentobjekt med JavaScript.
-- [Anonyma- och arrowfunktioner](https://youtu.be/SH6tnJ3QTWg): Hur du skriver anonyma funktioner och arrow-funktioner.
-- [For-of, Map och forEach](https://www.youtube.com/watch?v=ztEEKq9Ut-g): Hur du loopar igenom arrayer med `for...of`, `map` och `forEach`.
-- [async-await](https://youtu.be/PRpX2Knmu_w): Hur du väntar på asynkrona anrop med `async` och `await`.
-- [import och export](https://youtu.be/uqo9-xX9rnc): Hur du delar upp JavaScript-kod i moduler med `import` och `export`.
-- [JSON – Ett utbytesformat](https://youtu.be/n_tHmCSW2FA): Vad JSON är och hur formatet används för att utbyta data.
-- [API och JavaScript (teori)](https://youtu.be/5oGJNbdprVc): Vad ett API är och hur JavaScript hämtar data från det.
-- [API och JavaScript (praktiskt)](https://youtu.be/zGtKbI0pFS0): Ett praktiskt exempel där JavaScript hämtar och visar data från ett API.
-
-### Presentationer
-
-- [DOM och JavaScript](dom-och-javascript.md): DOM-trädet och hur JavaScript läser in, ändrar och skapar dokumentobjekt.
-- [JSON – Ett utbytesformat](json.md): JSON-formatets uppbyggnad och användning.
-- [API och JavaScript](api-och-javascript.md): Hur JavaScript hämtar data från API:er.
-
-### Dokument
-
-- [Grunder i JavaScript](js-grunder.md). Genomgången visar hur du arbetar med DOM, formulär och händelser.
-- [Fördjupning i JavaScript](js-fordjupning.md). Genomgången tar upp asynkrona funktioner och moduler.
-- [JavaScript och API](js-api.md). Genomgången innehåller exempel med JSON och `fetch()`.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^mouse]: `mouseover` bubblar och kan utlösas när pekaren rör sig mellan underordnade element. Se [MDN:s jämförelse av mushändelser](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event#usage_notes).
 
