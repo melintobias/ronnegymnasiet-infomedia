@@ -407,21 +407,7 @@ Meddelandena sparas som de skrevs och kodas med `htmlspecialchars()` först när
 
 ## Läs mer
 
-### Filmer
-
-- [Länka in i mall med PHP (Page Controller)](https://youtu.be/mVemrJfW8-4): Hur du gör om en webbplats till en mall med page controller.
-- [Sessioner och inloggning](https://youtu.be/5mtn6e3dNPs): Hur sessioner fungerar och hur du bygger en inloggning.
-- [Inloggning till vår PHP-mall](https://youtu.be/gg9n_I4GrFg): Hur du lägger till inloggning i mallen.
-- [Filhantering](https://youtu.be/uqRAFbYKpHU): Hur du läser och skriver filer med PHP.
-
-### Presentationer
-
-- [Mallar och PageController](https://docs.google.com/presentation/d/1SGRiKESwdkWx8q5UX6tj-pxmtMeRnDuOCGTT5u3OyFY/edit?usp=sharing): Hur en page controller länkar in sidor i en mall.
-- [Sessioner med PHP](https://docs.google.com/presentation/d/119Ejw3WRkT-WEk3_R8tSv12Xm3T3ZcqpprTkXdUgE-4/edit?usp=sharing): Hur sessioner håller reda på besökaren mellan sidorna.
-
-### Kod och filer
-
-- [pagecontroller](kod/pagecontroller/README.md): Startmallen som genomgången och uppgifterna bygger på.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^dir]: Se [Magic constants](https://www.php.net/manual/en/language.constants.magic.php). Tidigare skrevs sökvägarna utan `__DIR__`, till exempel `include('inc/header.php')`. Det fungerar så länge sidan anropas från samma mapp.
 
