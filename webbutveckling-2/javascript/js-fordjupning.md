@@ -108,7 +108,7 @@ I exemplen läses JavaScript-filen in i `head` med attributet `defer`. Då körs
 
 Vi ska skapa tre nya `p`-element i `main`. Bilden visar sidans DOM-träd. De streckade `p`-elementen är de som ska skapas.
 
-![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../img/javascript/js-grunder-dom-main.png)
+![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../.img/javascript/js-grunder-dom-main.png)
 
 `main` blir förälder till de tre `p`-elementen, som blir dess barn. Vi lägger två `p`-element sist i `main` och ett först.
 
@@ -184,11 +184,11 @@ När skriptet har körts innehåller `main`:
 
 Nu skapar vi en tabell med två rader och tre kolumner i `main`. Tabellen ska se ut så här:
 
-![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../img/javascript/js-grunder-tabell.png)
+![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../.img/javascript/js-grunder-tabell.png)
 
 Så här ser DOM-trädet ut från `main`. De streckade elementen ska skapas:
 
-![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../img/javascript/js-grunder-dom-tabell.png)
+![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../.img/javascript/js-grunder-dom-tabell.png)
 
 Först skapar vi en `table` som barn till `main`. `table` blir förälder till två barn, `tr`, som i sin tur får tre barn vardera, `td`.
 
@@ -597,7 +597,7 @@ Vid ett **synkront** anrop stannar programmet och väntar på resultatet. Det ka
 
 Vid ett **asynkront** anrop fortsätter programmet att köra annan kod medan det väntar. När resultatet kommer tas det om hand, och programmet upplevs inte som att det hänger sig. Det kallas _non-blocking_.
 
-![Synkront väntar programmet efter anropet i steg 3 tills steg 4–7 är klara. Asynkront fortsätter det med steg 8 och 9 och tar emot resultatet i steg 10.](../img/javascript/js-fordjupning-synkront-asynkront.png)
+![Synkront väntar programmet efter anropet i steg 3 tills steg 4–7 är klara. Asynkront fortsätter det med steg 8 och 9 och tar emot resultatet i steg 10.](../.img/javascript/js-fordjupning-synkront-asynkront.png)
 
 ### Promise
 

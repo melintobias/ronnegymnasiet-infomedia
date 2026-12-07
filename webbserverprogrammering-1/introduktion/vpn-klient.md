@@ -33,7 +33,7 @@ Spara `.ovpn`-filen på ett säkert ställe på datorn. Du behöver den när du 
 2. Klicka på **+** längst ned till höger för att lägga till en ny anslutning.
 3. Välj **Importera VPN-anslutning…** längst ned i listan och klicka på **Skapa**. Välj sedan din `.ovpn`-fil.
 
-   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../img/introduktion/vpn-klient-importera.png)
+   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../.img/introduktion/vpn-klient-importera.png)
 
    Saknas OpenVPN bland anslutningstyperna installerar du stödet för NetworkManager:[^nm-openvpn]
 
