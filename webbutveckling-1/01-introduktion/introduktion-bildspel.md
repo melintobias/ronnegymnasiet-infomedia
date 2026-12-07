@@ -1,245 +1,62 @@
-## Bild 1
+---
+titel: Kursens upplägg och webbens grunder
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [webbteknik, dns, http, git]
+---
 
-Kursens planering och utförande
+# Kursens upplägg och webbens grunder
 
-Gå igenom teori och ev filmer.
+_Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Gör teoriuppgifter och lämna in.
+## Så arbetar du med kursens moment
 
-Gör Praktiska uppgifter och redovisa. Bockas av i Fronter.
+1. Läs teorin och se filmerna som hör till momentet.
+2. Gör teoriuppgifterna för att träna på att förklara begreppen med egna ord.
+3. Gör och redovisa de praktiska uppgifterna. Använd responsen för att förbättra arbetet.
+4. Följ kursplaneringen för projekt, redovisningar och begreppsprov.
 
-Prov på Begrepp sker digitalt och tar upp det du gjort i uppgifterna.
+## Så hämtar webbläsaren en sida
 
-Inlämningar betygsbedömsinte. Till dessa ges respons.
+Webbläsaren är klienten. En webbserver tar emot klientens HTTP-begäran och svarar med exempelvis en HTML-sida. Om adressen slutar på ett snedstreck kan servern vara inställd på att skicka en standardfil som `index.html`. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) och [Apaches dokumentation om DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex).
 
-Mini- och slutprojekt betygsbedöms, liksom prov på begrepp.
+När du skriver `https://www.example.org/` behöver webbläsaren en IP-adress för värdnamnet. DNS kan ge svaret från cache eller fråga vidare. Vid en fullständig uppslagning hänvisar rotnamnservern vidare till servrarna för toppdomänen, som i sin tur kan hänvisa till domänens namnservrar. DNS-roten använder 13 namngivna rotserveridentiteter med många instanser runt om i världen. I DNS kan ett fullständigt domännamn skrivas med en avslutande punkt. Du behöver normalt inte skriva den i webbläsaren. [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) och [rotserveroperatörernas karta](https://root-servers.org/).
 
-Planeringen, hjärtat i kursen
+IPv4 har färre möjliga adresser än IPv6. Två lokala nät kan använda samma privata IPv4-adresser. Routern kan låta flera enheter dela en publik IPv4-adress när de kommunicerar med internet. [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918), [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022) och [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200).
 
-Utförandet av kursen/Moment
+## Protokoll och portar
 
-![](../.img/01-introduktion/introduktion-bildspel-image8.png)
+| Protokoll | Användning |
+| --- | --- |
+| [HTTP](https://www.rfc-editor.org/rfc/rfc9110.html) | Begäran och svar på webben. Standardporten är 80. |
+| [HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html) | HTTP skyddat med TLS. Standardporten är 443. |
+| [FTP och FTPS](https://www.rfc-editor.org/rfc/rfc4217) | Filöverföring. FTPS använder TLS för att skydda anslutningen. |
+| [SSH och SFTP](https://www.openssh.org/manual.html) | SSH ger åtkomst till exempelvis en fjärrterminal, vanligen på port 22. SFTP överför filer över SSH. |
 
-## Bild 2
+Ett portnummer hjälper operativsystemet att leverera trafiken till rätt tjänst. I `http://localhost:5500/` anger `5500` vilket portnummer den lokala webbservern lyssnar på. Du kan utelämna portnumret när du använder protokollets standardport.
 
-Från Webbserver till Webbläsare
+## Versionshantering med Git
 
-Webbserver
+Ett lokalt Git-repo sparar projektets historik. Du kan prova en ändring på en gren, skapa commits och sammanfoga grenen med huvudgrenen när ändringen är klar. [Pro Git](https://git-scm.com/book/en/v2).
 
-En webbserver kan i princip vara en vanlig dator där en webbplats sidor ligger. Oftast består datorn av delar som är anpassad för det en webbserver skall göra. På samma sätt som en speldator är uppbyggd av exempelvis bättre grafikkort. Webbservern skall också ha en programvara installerad för att fungera. Begreppet webbserver kan dels betyda hårdvaran, datorn, men även mjukvaran, programmet som gör att datorn fungerar som en webbserver.
+![En gren utgår från en commit på huvudgrenen och sammanfogas med den efter tre nya commits.](../.img/01-introduktion/introduktion-till-webbutveckling-git-grenar.png)
 
-De vanligaste webbservrarna (mjukvara) är
+Ett fjärrrepo kan delas av flera personer. Med `git push` överför du commits och med `git pull` hämtar och integrerar du ändringar i din lokala gren. GitHub, GitLab och Bitbucket är exempel på tjänster som kan lagra ett fjärrrepo.
 
-Nginx
+![Två datorer kan skicka ändringar till samma fjärrrepo och hämta ändringar från det.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
 
-Apache
+## Läs mer
 
-Microsoft IIS
+### Dokument
 
-## Bild 3
-
-Klient
-
-Termen klient används för den dator som surfar på Internet och besöker olika webbplatser. Klient kan även betyda webbläsare, vilket är den programvara som används för att kunna besöka olika webbplatser på olika webbservrar.
-
-Några vanliga klientprogram; webbläsare
-
-Chrome, Chromium
-
-Firefox
-
-Edge (Chromium)
-
-Brave
-
-Safari
-
-Från Webbserver till Webbläsare
-
-## Bild 4
-
-Från Webbserver till Webbläsare
-
-Interaktion mellan klient och server
-
-När vi besöker en webbplats så anger vi adressen till servern där webbplatsens sidor ligger. Klienten, vår webbläsare, skickar en begäran om att få tillgång till en webbsida. Om inget namn anges på webbsidan antar server att den sökta sidan heter index.html eller index.htm.
-
-Servern svarar med att leverera den önskade sidan om den finns på webbservern.
-
-![](../.img/01-introduktion/introduktion-bildspel-image3.png)
-
-## Bild 5
-
-Från Webbserver till Webbläsare
-
-IP-adresser
-
-IPv4 för få adresser
-
-Router
-
-Internet, WAN
-
-Lokalt nätverk, LAN
-
-Router
-
-Lokalt nätverk, LAN
-
-wan: 195.2.1.3
-
-lan: 192.168.1.1
-
-192.168.1.3
-
-192.168.1.4
-
-192.168.1.5
-
-192.168.1.3
-
-192.168.1.5
-
-192.168.1.4
-
-wan: 185.21.211..4
-
-lan: 192.168.1.1
-
-![](../.img/01-introduktion/introduktion-bildspel-image10.png)
-
-![](../.img/01-introduktion/introduktion-bildspel-image1.png)
-
-![](../.img/01-introduktion/introduktion-bildspel-image2.png)
-
-## Bild 6
-
-Från Webbserver till Webbläsare
-
-Domännamn och DNS (Domain Name System)
-
-När man besöker en webbplats använder man inte ip-adressen utan webbplatsens domännamn. Man talar om en webbsidas URL (Uniform Resource Locator).
-
-Domännamn måste översättas till ip-adresser. Detta görs av DNS-servrar (Domain Name System). Man kan se en url som en bakvänd sökväg. Först kommer webbläsaren gå till en rotnamnserver som som dedikerar vidare till en DNS-server för den specifika topp-domänen. Därifrån pekar dns-servern till den dns-server som handhar den specifika domänen. Där ligger ip-adressen till webbservern.
-
-En url slutar alltid med en punkt(.) vilket anger rotnamnservern. Punkten behövs inte skrivas in. URL:n till skolverket skulle m.a.o. egentligen bli
-
-https://skolverket.se.
-
-![](../.img/01-introduktion/introduktion-bildspel-image9.png)
-
-## Bild 7
-
-Rotnamnservrar
-
-![](../.img/01-introduktion/introduktion-bildspel-image5.png)
-
-## Bild 8
-
-Från Webbserver till Webbläsare
-
-Kommunikationsprotokoll
-
-https://skolverket.se | Protokoll anger spelreglerna för dataöverföring
-
-HTTP
-
-HTTP (Port 80)
-
-HyperText Transfer Protocol är grunden för webben. Webbläsaren skickar en begäran (request) till en server, som svarar med att skicka tillbaka den efterfrågade sidan.
-
-TLS
-
-HTTPS (Port 443)
-
-Krypterad variant av HTTP för säker kommunikation (t.ex. vid inloggning). Använde tidigare SSL, men drivs nu av det moderna protokollet TLS (Transport Layer Security).
-
-FTPs
-
-FTP & FTPS
-
-File Transfer Protocol används vid överföring av filer till webbservern. Vi använder främst den säkra varianten FTPS, som använder TLS-kryptering för säkra filöverföringar.
-
-SSH
-
-SSH (Port 22)
-
-Secure Shell tillåter säker fjärrstyrning av servrar via ett krypterat terminalgränssnitt. Det används även för säker filöverföring via SFTP, som helt bygger på SSH-protokollet.
-
-Säker kryptering och autentisering över nätverk
-
-Både HTTPS, FTPS och SSH skyddar känslig data från avlyssning. Medan TLS (HTTPS/FTPS) främst säkrar kommunikation och verifierar webbplatser via certifikat, möjliggör SSH direkt fjärradministration och autentisering med kryptografiska nyckelpar, vilket ger robust säkerhet för systemadministratörer och utvecklare.
-
-![](../.img/01-introduktion/introduktion-bildspel-image4.png)
-
-![](../.img/01-introduktion/introduktion-bildspel-image13.png)
-
-![](../.img/01-introduktion/introduktion-bildspel-image7.png)
-
-![](../.img/01-introduktion/introduktion-bildspel-image16.jpg)
-
-## Bild 9
-
-Från Webbserver till Webbläsare
-
-Portar
-
-När man anger url:n till en webbplats kan man även ange vilken port som skall användas vid kommunikationen. Standardporten för http är 80 och för https 443. Portnummer kan anges efter url:n.
-
-Eftersom port 80 är standar behöver den inte anges. Detsamma gäller övriga protokoll som använder sina standardportar.
-
-Vad är en port
-
-En dator eller server kan ha många samtidiga kommunikationer. Porten är ett sätt att hålla reda på vilken process i datorn (program) som hanterar respektive kommunikation. Portarna är inga verkliga portar i datorn, utan en referens för att koppla rätt information till rätt process.
-
-Om man använder Skype och en webbläsare samtidigt, så måste datorn (operativsystemet) hålla reda på vilket program som skall ha vilken information. Det är detta portar används till.
-
-Ibland använder olika program samma port, vilket kan leda till att det ena, eller båda, programmen inte fungerar.
-
-## Bild 10
-
-Versionshantering med Git
-
-Git är ett versionshanteringssystem utvecklat av Linus Torvalds 2005.
-
-Programmet underlättar programmering i projekt och skapar "snapshots", versioner, av koden vid olika tidpunkter. Detta gör det möjligt att återställa till äldre versioner men även arbeta med sidospår, grenar.
-
-Repository
-
-Ett repository är det stället där man lagrar olika versioner av koden. Ordet repository är engelskt och kan översättas till förvaringsplats eller lagringsyta.
-
-Lokalt repository
-
-Ett lokalt repository ligger på samma dator som du arbetar på med ett projekt. Här sparas alla versioner och sidospår av det du utvecklar lokalt på din dator. Om det blir fel kan du gå tillbaka till en äldre fungerande version.
-
-## Bild 11
-
-Branch/Gren
-
-Ofta när man testar nya funktioner så skapar man en ny gren (branch). Då skapas en kopia av projektet och det man kodar påverkar inte ursprungskoden, huvudgrenen eller master branch. Är man nöjd kan man slå ihop grenen (merge) med huvudgrenen. Är man missnöjd är det bara att återgå till huvudgrenen och fortsätta sitt arbete och kanske skapa nya grenar.
-
-Versionshantering med Git
-
-![](../.img/01-introduktion/introduktion-bildspel-image6.png)
-
-## Bild 12
-
-Remote repository
-
-Remot repository kan översättas till fjärrlagring och är en molnbaserad lagringsplats för olika versioner av ett mjukvaruprojekt.
-
-github.com
-
-gitlab.com
-
-bitbucket.org
-
-Versionshantering med Git
-
-![](../.img/01-introduktion/introduktion-bildspel-image15.png)
-
-<https://github.com>
-
-<https://gitlab.com>
-
-<https://bitbucket.org>
+- [Kursplaneringen](https://docs.google.com/document/u/0/d/1nGFOz_5gTD-VAEjxHffrnKcBFjA-5KzaTrPycLm3OdU/pub?pli=1) visar vad du ska arbeta med under varje moment.
+- [Introduktion till webbutveckling](introduktion-till-webbutveckling.md) går igenom teknikerna och visar hur du skapar en första webbsida.
+- [Introduktionsuppgifterna](uppgifter.md) låter dig förklara begreppen och prova dem i praktiken.
