@@ -1,125 +1,125 @@
+---
+titel: Uppgifter i formulär och PHP
+kurs: webbserverprogrammering-1
+moment: formular-och-php
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [html, php, formulär, get, post]
+---
+
+# Uppgifter i formulär och PHP
+
+_Webbserverprogrammering 1 · Formulär och PHP · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [Formulär och PHP](formular-och-php.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+
 ## Teoriuppgifter
 
-*Lämnas in dessa uppgifter i Fronter.\*
+1. Vad är ett formulär?
+2. Vilka HTTP-metoder kan du använda för att skicka formulärdata till en server?
+3. Mellan vilka taggar skriver du PHP-kod i en HTML-sida?
+4. Visa hur du tilldelar en PHP-variabel värdet 12,5.
+5. Hur läser en PHP-sida data som skickats från ett formulär med GET respektive POST?
+6. Hur anger du i formuläret vilken sida som ska ta emot uppgifterna?
+7. Skriv en HTML-länk som skickar värdena Henrik och 12,6 till en PHP-sida.
+8. Vilken HTTP-metod används när du följer länken, och var hittar PHP värdena?
 
-1.  Vad är ett formulär?
+## Praktiska uppgifter
 
-2.  Med vilka metoder kan man skicka data från ett formulär?
+### Uppgift 1 · Räkna om dollar till kronor
 
-3.  Mellan vilka taggar skriver man php-kod?
+Skapa ett formulär med ett beloppsfält som heter `currency`. Skicka beloppet med POST till `valuta.php`. Använd 9,70 kronor per dollar som fast kurs i övningen.
 
-4.  Visa hur man deklarerar och tilldelar en variabel värdet 12,5.
+Spara följande kod som `valuta.php` i samma mapp som formuläret. [PHP:s filter för tal](https://www.php.net/manual/en/filter.constants.php) används för att kontrollera beloppet innan uträkningen.
 
-5.  Hur tar en php-sida emot data från ett formulär.
+```php
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Valuta</title>
+  </head>
+  <body>
+    <h1>Belopp i kronor</h1>
+    <?php
+    $dollar = filter_input(INPUT_POST, 'currency', FILTER_VALIDATE_FLOAT);
+    $kurs = 9.70;
 
-6.  Hur anger man till vilken sida ett formulärs data skall skickas?
+    if ($dollar === null || $dollar === false || $dollar < 0) {
+        echo '<p>Ange ett belopp på minst 0 dollar.</p>';
+    } else {
+        $kronor = number_format($dollar * $kurs, 2, ',', ' ');
+        echo "<p>Beloppet motsvarar $kronor kr.</p>";
+    }
+    ?>
+  </body>
+</html>
+```
 
-7.  Ge exempel på hur man kan skicka värdena “Henrik” och 12,6 till en php-sida m.h.a en länk?
+### Uppgift 2a · Namn och ålder
 
-8.  Med vilken metod tar en php-sida emot data från en länk?
+Bygg ett formulär med ett fält för namn och ett för ålder.
 
-## Praktiska Uppgifter
+### Uppgift 2b · År kvar till pension
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
+Låt formuläret från uppgift 2a anropa en PHP-sida. Skriv ut namnet och beräkna hur många år som återstår till 67 års ålder. Använd 67 som pensionsålder i övningen. Visa 0 år om personen redan har fyllt 67.
 
-### Uppgift 1
+### Uppgift 3 · Addera två tal
 
-Skapa ett formulär där man kan mata in ett belopp i valutan dollar.
+Spara formuläret som en HTML-fil. Skapa sedan `calculate.php` i samma mapp. PHP-sidan ska läsa de två talen, beräkna summan och skriva ut den.
 
-När man klickar på skicka-knappen skall en ny sida anropas som beräknar och skriver ut antalet kronor som beloppet motsvarar.\
-![](../.img/formular-och-php/uppgifter-1.png)\
-Inmatningsfältet i ditt formulär bör tilldelas namnet ***currency***.
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Kalkylator</title>
+  </head>
+  <body>
+    <h1>Kalkylator</h1>
+    <form action="calculate.php" method="post">
+      <label for="n1">Första talet</label>
+      <input type="number" id="n1" name="n1" step="any" required>
+      <label for="n2">Andra talet</label>
+      <input type="number" id="n2" name="n2" step="any" required>
+      <button type="submit">Beräkna</button>
+    </form>
+  </body>
+</html>
+```
 
-Sidan som formuläret anropar skall ha följande kod.
+### Uppgift 4 · Skicka uppgifter via en länk
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="utf-8"&gt;</p>
-<p>&lt;title&gt;Valuta&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Valutan i kronor&lt;/h1&gt;</p>
-<blockquote>
-<p>&lt;?php</p>
-<p>$dollar = $_POST['currency'];</p>
-<p>$sek = $dollar * 9.7;</p>
-<p>echo "&lt;p&gt;$dollar $ = $sek kr&lt;/p&gt;";</p>
-<p>?&gt;</p>
-</blockquote>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Skapa en länk som skickar namn och födelseår till en PHP-sida. Skriv ut namnet och hur gammal personen fyller i år.
 
-Inmatningsfältet i ditt formulär bör tilldelas namnet ***currency***.
+### Uppgift 5 · Quiz
 
-### Uppgift 2a
+Gör ett eget quiz med minst fyra frågor. Utgå från [quizexemplet i genomgången](formular-och-php.md#exempel-quiz).
 
-Gör ett formulär där man kan skriva in namn och ålder i.
+### Uppgift 6 · Olika återkoppling beroende på poäng
 
-### Uppgift 2b
+Lägg till två frågor i quizet från uppgift 5. Använd villkor i PHP för att visa olika återkoppling beroende på antalet rätt.
 
-Formuläret i ***uppgift 2a*** skall nu anropa en php-sida som
+| Antal rätt | Exempel på återkoppling |
+| --- | --- |
+| 0–2 | Läs på och försök igen. |
+| 3–4 | Du har koll på flera av frågorna. |
+| 5 eller fler | Du behärskar det mesta. |
 
-skriver ut namnet och antal år kvar till pension (antag att man går i pension vid 67 års ålder).
+## Läs mer
 
-### Uppgift 3
+### Filmer
 
-Utgå från formuläret nedan.
+- [Formulär med HTML](https://youtu.be/0AOymXC5G-Y) visar hur du bygger formulär med olika inmatningselement.
+- [Formulär och PHP](https://youtu.be/TbNNz0YjPSY) visar hur PHP tar emot data från formulär.
+- [Länk med data](https://youtu.be/270OtV6w6bo) visar hur en länk skickar värden till en PHP-sida.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang="sv"&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Matematik-test&lt;/h1&gt;</p>
-<p>&lt;form action="calculate.php" method="post"&gt;</p>
-<p>&lt;fieldset&gt;</p>
-<p>&lt;legend&gt;Kalkylator&lt;/legend&gt;</p>
-<p>&lt;input type="number" name="n1"&gt; +</p>
-<p>&lt;input type="number" name="n2"&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Beräkna"&gt;</p>
-<p>&lt;/fieldset&gt;a</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;/body&gt;</p></td>
-</tr>
-</tbody>
-</table>
+### Presentationer
 
-Skapa PHP-sidan som beräknar och skriver ut summan av de två talen.
-
-### Uppgift 4
-
-Skapa en sida med en länk som skickar ditt namn och födelseår till en PHP-sida. PHP-sidan skall skriva ut ditt namn och ditt ålder.
-
-### Uppgift 5
-
-Gör en egen quiz med minst 4 frågor. Utgå från exemplet i teorin.
-
-### ↗ Uppgift 6
-
-Utvidga uppgift 5 med ytterligare 2 frågor och så den ger beröm för olika antal poäng.
-
-Exempelvis
-
-0-2 Läs på mer och försök igen
-
-3-4 Godkänd
-
-5- Bra, du behärskar det mesta.
-
-I teorin så beskrivs **inte** if-satsen, men den fungerar på samma sätt som i Java.
+- [Formulär → PHP](https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing) visar hur formulärdata skickas från webbläsaren till PHP.
