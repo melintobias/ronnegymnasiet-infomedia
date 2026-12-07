@@ -1,517 +1,466 @@
-**PHP är en kryptisk förkortning av *Hypertext Preprocessor*. Skillnaden mot JavaScript, som körs i webbläsaren, är att skripten körs på webbservern. Detta innebär att när en PHP-sida laddas in av webbläsaren har php-koden redan körts på servern, därefter levereras resultatet till klienten (webbläsaren).**
+---
+titel: Introduktion till PHP och Docker
+kurs: webbserverprogrammering-1
+moment: introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, docker, docker-compose, webbserver, klient-server]
+---
 
-**Detta avsnitt är endast tänk som en orientering i vad serverprogrammering är och\
-hur det fungerar.**![info-803717_960_720.png](../img/introduktion/php-och-docker-1.png)
+# Introduktion till PHP och Docker
 
-# 1 Installation av webbserver på datorn [![](../img/introduktion/php-och-docker-2.png)](https://youtu.be/7GRTxStiF5I)
+_Webbserverprogrammering 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Eftersom serverskript körs på en webbserver, kan det vara bra att ha en webbserver lokalt på den egna datorn. Med den kan vi sedan enklare testa vår kod lokalt på datorn.
+PHP står för _PHP: Hypertext Preprocessor_.[^akronym] Till skillnad från JavaScript, som körs i webbläsaren, körs PHP-koden på webbservern. När webbläsaren hämtar en PHP-sida har koden redan körts, och webbläsaren (klienten) får bara resultatet.
 
-## 1.1 Installera Docker och Docker-Compose
+Genomgången ger en översikt över vad serverprogrammering är och hur det fungerar.
 
-*Om ni kopplar upp er med OpenVPN mot skolans interna nätverket är det så olyckligt att de interna ip-adresserna krockar med Dockers interna ip-nätverk. Det kan i vissa fall leda till problem. Detta åtgärdas under konfigureringen.*![info-803717_960_720.png](../img/introduktion/php-och-docker-1.png)
+## Installera en webbserver på datorn
 
-### Linux, Manjaro
+Serverskript körs på en webbserver. Med en webbserver på den egna datorn kan du testa din kod lokalt. I kursen kör vi webbservern i Docker.
 
-#### Docker terminal
+### Installera Docker
 
-Öppna terminalen och uppdatera (gör hemma och hoppa över)
+- **Windows och macOS:** Installera [Docker Desktop](https://docs.docker.com/desktop/). Docker Compose ingår.
+- **Linux (Manjaro):** Följ stegen nedan.
 
-|                  |
-|------------------|
-| sudo pacman -Syu |
+> [!NOTE]
+> Ansluter du till skolans nät med OpenVPN kan skolans interna IP-adresser krocka med Dockers interna nät. Det åtgärdas i [Byt Dockers interna nät](#byt-dockers-interna-nät).
 
-Installera docker
+Uppdatera systemet (gör det hemma, det tar tid):
 
-|                       |
-|-----------------------|
-| sudo pacman -S docker |
+```sh
+sudo pacman -Syu
+```
 
-Se till att docker alltid är aktiv
+Installera Docker och Docker Compose:
 
-|                                    |
-|------------------------------------|
-| sudo systemctl enable --now docker |
+```sh
+sudo pacman -S docker docker-compose
+```
 
-Om det inte fungerar så hoppa över och gå vidare. Kör kommandot efter en omstart av datorn.
+Starta Docker och låt det starta automatiskt med datorn:
 
-#### Docker-compose
+```sh
+sudo systemctl enable --now docker
+```
 
-Installera docker-compose
+Fungerar inte kommandot, starta om datorn och kör det igen.
 
-|                               |
-|-------------------------------|
-| sudo pacman -S docker-compose |
+#### Kör Docker utan sudo
 
-#### Ta bort sudo med docker
+Lägg till ditt användarkonto i gruppen `docker`[^docker-grupp] och aktivera gruppen i terminalen:
 
-För att slippa använda sudo med docker. Byt ut ***\<user\>*** mot ditt användarnamn till datorn.
+```sh
+sudo usermod -aG docker $USER
+newgrp docker
+```
 
-**OBS! Tecknen \< \> skall inte vara kvar (**för mig sudo gpasswd -a bygren docker)
+`$USER` ersätts automatiskt med ditt användarnamn.
 
-|                                 |
-|---------------------------------|
-| sudo gpasswd -a \<user\> docker |
+#### Byt Dockers interna nät
 
-|               |
-|---------------|
-| newgrp docker |
+Docker hämtar adresser till sina interna nät ur adressintervall som börjar på 172.17.0.0/16.[^adresspooler] Om skolans nät använder samma adresser uppstår problem. Byt därför till 172.30.0.0/16, även om du inte märkt några problem på EDT-nätet.
 
-#### Byt dockers interna IP-Nät i Manjaro
+Skapa konfigurationsfilen:
 
-Gör även detta om du inte upptäcker några problem på EDT- nätverket. Problem kan i vissa fall inträffa om det lokala nätverket krockar med dockers interna ip-nät.
+```sh
+sudo mkdir -p /etc/docker
+sudo nano /etc/docker/daemon.json
+```
 
-Docker har ip-nätet: 172.17.0.1/16
+Skriv in följande i texteditorn (eller ändra adressen om filen redan har innehåll):
 
-För att byta det till 172.30.0.0/16
+```json
+{
+  "default-address-pools": [{ "base": "172.30.0.0/16", "size": 24 }]
+}
+```
 
-Öppna terminalen och skriv in
+Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd>. Avsluta nano med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Starta sedan om Docker:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>sudo mkdir /etc/docker/</p>
-<p>sudo nano /etc/docker/daemon.json</p></td>
-</tr>
-</tbody>
-</table>
+```sh
+sudo systemctl restart docker
+```
 
-I texteditorn som nu öppnas skriver du in (eller ändrar ip:n)
+Fungerar inte kommandot, starta om datorn.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>{</p>
-<p>"default-address-pools": [</p>
-<p>{</p>
-<p>"base": "172.30.0.0/16",</p>
-<p>"size": 24</p>
-<p>}</p>
-<p>]</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+### Docker och Docker Compose
 
-Spara med ***Ctrl+o*** och tryck returtangenten.\
-Avsluta nano med ***Ctrl+x***.
+Du behöver inte förstå Docker i detalj. Vi använder färdiga Compose-mallar för att köra lokala webbservrar.
 
-Starta nu om docker i terminalen med
+- **Docker** kör program i _containrar_. En container är avskild från resten av datorn och fungerar likadant oavsett operativsystem. Containrar påminner om virtuella maskiner men är betydligt lättare.
+- **Docker Compose** startar flera containrar som körs samtidigt och kommunicerar med varandra i ett internt nät. Du kan nå containrarna utifrån via öppnade portar. En hel Compose-miljö startas och stoppas med ett kommando, och du kan köra flera kopior av samma miljö.
 
-|                               |
-|-------------------------------|
-| sudo systemctl restart docker |
+![Docker kör en container. Docker Compose kör flera containrar som kommunicerar med varandra i ett gemensamt nät.](../img/introduktion/php-och-docker-docker-och-compose.png)
 
-Om det inte fungerar så hoppa över och gå vidare. Kör kommandot efter en omstart av datorn.
+### Webbservermiljön docker-lemp
 
-## 1.2 Vad är Docker och Docker-Compose
+Filen `docker-compose.yml` styr vilka containrar som startas och hur. Vår miljö, [docker-lemp](https://github.com/ByHe/docker-lemp), innehåller:
 
-Syftet i nuläget är inte att i detalj förstå docker och docker-compose utan att endast använda färdiga docker-compose "mallar" för att köra lokala webbservrar.
+- **nginx:** webbservern.
+- **php:** kör PHP-koden (PHP 8.5 med PHP-FPM).
+- **mariadb:** databashanteraren.
+- **phpmyadmin:** webbgränssnitt för att administrera MariaDB.[^composer]
 
-### Docker
+I början av kursen använder vi bara webbservern och PHP.
 
-Docker gör det möjligt att köra program, applikationer, i en container. Dessa applikationer kan köras oberoende vilket operativsystem man har på datorn och är helt separerade från det övriga systemet på datorn. Containrar påminner om virtuella maskiner men är betydligt mer "lättviktiga".
+![Inne i Docker Compose: nginx, MariaDB och phpMyAdmin. Utanför: VS Code arbetar i www/public, som är kopplad till /var/www/public i nginx. Webbläsaren når nginx via localhost eller 127.0.0.1 och phpMyAdmin via localhost:8080.](../img/introduktion/php-och-docker-compose-miljo.png)
 
-### Docker-Compose
+Du når webbservern genom att skriva `localhost` eller `127.0.0.1` i webbläsarens adressfält. Webbservern hämtar sidorna från mappen `www/public` i projektet.
 
-Gör det möjligt att skapa en container-miljö med flera olika containrar som körs samtidigt i ett slutet system. Applikationerna/kontainrarna kan kommunicera med varandra i ett internt nätverk.\
-\
-![](../img/introduktion/php-och-docker-3.png)
+### Hämta docker-lemp
 
-Det går även att utifrån kommunicera in i containrarna via olika "tunnlar". Det är enkelt att starta och stoppa en docker-compose applikation. Man kan även att ha flera instanser av samma applikation utan att fler installationer behöver göras.
+Hämta [docker-lemp](https://github.com/ByHe/docker-lemp) från GitHub, till exempel med **Code → Download ZIP**, och packa upp den där du vill ha din webbserver. Öppna mappen i VS Code. Den innehåller en komplett webbservermiljö:
 
-## 1.3 Webbserver med Docker-Compose
+```text
+docker-lemp/
+├── config/
+├── db/
+├── docker/
+├── www/
+│   └── public/
+│       └── index.php
+├── docker-compose.yml
+└── README.md
+```
 
-### Applikationer i webbservern
+- **`www/public`:** Här lägger du dina webbsidor. Mappen är kopplad till webbserverns webbrot inne i containern. Filen `index.php` finns redan där, så att du kan testa att webbservern fungerar.
+- **`docker-compose.yml`:** Instruktioner och inställningar för att bygga, köra och koppla ihop containrarna.
 
-Docker-compose använder en fil, ***docker-compose.yml***, som styr vilka containrar som installeras och körs och hur. I vårt fall körs en webbservermiljö. Följande program ingår
+### Starta webbservern
 
-- nginx (webbserver)
+Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. Du kan ha flera webbservrar på datorn genom att packa upp fler kopior, men börja med en.
 
-- php (språkstöd för php)
+1. Öppna `webbserver-1` i VS Code.[^atom]
+2. Öppna terminalen och kontrollera att du står i mappen `webbserver-1`.
+3. Starta webbservern:
 
-- mariadb (databas)
+   ```sh
+   docker compose up -d
+   ```
 
-- phpmyadmin (admin verktyg för mariaDB)
+   Första gången laddas och byggs containrarna, vilket tar en stund. Därefter startar webbservern snabbt.
+
+4. Skriv `localhost` eller `127.0.0.1` i webbläsarens adressfält. Nu ska du se sidan `index.php`.
+5. Ändra i `index.php` och ladda om sidan i webbläsaren.
+6. Stoppa webbservern:
+
+   ```sh
+   docker compose down
+   ```
+
+### När Docker krånglar
+
+Ibland körs containrar i bakgrunden från en annan miljö. De kan blockera portarna eller containernamnen, så att din miljö inte startar. Lista alla containrar:
+
+```sh
+docker ps -a
+```
+
+Stoppa och ta bort alla containrar:
+
+```sh
+docker stop $(docker ps -aq)
+docker rm $(docker ps -aq)
+```
 
-- composer
+Dina webbsidor och databaser ligger i projektmappen (`www` och `db`) och finns kvar.
 
-I början av kursen utnyttjar vi enbart webbservern med php-stöd.
+### Testa egna PHP-sidor
 
-### Strukturen på vår webbmiljö i docker-compose
+PHP-sidorna måste ligga i webbserverns publika mapp, alltså `www/public` i projektet.
 
-![](../img/introduktion/php-och-docker-4.png)
+1. Skapa mappen `www/public/phptest`.
+2. Skapa filen `index.php` i mappen med följande innehåll:
 
-Bilden visar hur vi kan nå webbserver genom att i webbläsarens adressfält skriva in **localhost** eller ip-adressen **127.0.0.1**.
-
-I docker-compose läser webbservern in webbsidor till sin publika katalog via "www/public".
-
-### Docker-compose-katalogen
-
-Hämta docker-miljön från [<u>https://github.com/ByHe/docker-lemp</u>](https://github.com/ByHe/docker-lemp) och packa upp den på lämpligt ställe där du önskar din webbserver.
-
-Öppna de uppackade katalogen i VS code eller valfri IDE. I VS Code ser det ut som bilden visar och innehåller en komplett webbserver-miljö.
-
-![](../img/introduktion/php-och-docker-5.png)
-
-i katalogen ***www/public*** placeras dina webbsidor. Denna katalog "tunnlas" till webbserverns webbkatalog inne i dess container. Det ligger redan en fil i katalogen så du kan testa när webbservern väl startats.
-
-Filen ***docker-compose.yml*** innehåller alla instruktioner och inställningar för att kunna installera, köra och kommunicera mellan och utanför containrarna.
-
-### Starta en webbserver
-
-Byt namn på katalogen ***docker-lemp*** till exempelvis ***webserver-1***. Det går bra att skapa flera webbservrar på din dator. Packa i så fall upp ***docker-lemp.tgz*** och byt namn på den uppackade katalogen så har du ytterligare en webbserver. Vänta dock med detta. Vi börjar med en webbserver.
-
-- Öppna ***webbserver-1*** med exempelvis Atom.
-
-- Öppna terminalen och se till att du befinner dig i rätt katalog (webserver-1).
-
-- Skriv
-
-|                      |
-|----------------------|
-| docker compose up -d |
-
-- Första gången laddas ett antal containrar ner och installeras vilket tar lite tid. Därefter kommer det gå fort att starta en ny webbservern.
-
-- Gå till webbläsaren och skriv in **localhost** eller **127.0.0.1** i adressfältet. Nu bör du se sidan index.php.
-
-- Prova att ändra i index.php i Atom och uppdatera därefter webbläsaren.
-
-- Du stoppar webbservern med
-
-|                     |
-|---------------------|
-| docker compose down |
-
-### \
-När Docker krånglar
-
-Ibland kan det ligga containrar i bakgrunden som körs, vilket gör att man inte kan starta sin egna docker-miljö.
-
-För att stänga ner alla containrar
-
-|                                                                  |
-|------------------------------------------------------------------|
-| docker stop \$(docker ps -a -q) && docker rm \$(docker ps -a -q) |
-
-## 1.4 Testa egna sidor med serverskript
-
-För att få våra PHP-sidor att fungera måste dessa ligga i webbserverns publika webb-katalog. För oss i ***www/public*** inuti vår docker-katalog (webserver-1).
-
-Skapa en underkatalog med namnet ***phpTest*** (*www/public*/***phpTest***) )eller annat valfritt namn.
-
-- Skapa ett php dokument med namnet ***index.php*** med följande innehåll
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang=<em>"sv"</em>&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;PHP - TEST&lt;/h1&gt;</p>
-<p>&lt;?php</p>
-<p>$version = PHP_VERSION;</p>
-<p><strong>echo</strong> "&lt;h2&gt;Hello PHP " . $version . "&lt;h2&gt;";</p>
-<p>?&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-- Spara filen i katalogen ***phpTest***.
-
-- Öppna webbläsaren och skriv “**localhost/phpTest**”.\
-  Om allt gått bra kommer du se resultatet av din php-sida.
-
-- Välj nu att visa “sidkälla”. Lägg märke till att du inte ser någon php-kod, endast resultatet av vad koden gjort.
-
-# 2 Grunderna i PHP 
-
-## 2.1 Några skillnader i PHP-programmering
-
-Språket påminner mycket om JavaScript. Några av skillnaderna är att
-
-- variabler börjar med ett ***\$***-tecken
-
-- utskrifter sker med ***echo*** eller ***print***.
-
-- vid utskrift av flera delar, “klistras” dessa ihop med punkter, “.”.
-
-- filer med php-kod måste sluta med ***.php***
-
-- php-kod skrivs mellan ***\<?php*** och ***?\>***. Detta för att separera php från html och JavaScript.
-
-PHP-kod kan bäddas in i en HTML-sida.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang=<em>"sv"</em>&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;PHP-test&lt;/h1&gt;</p>
-<p>&lt;?php</p>
-<p>$tal1 = 5;</p>
-<p>$tal2 = 3;</p>
-<p>$sum = $tal1 + $tal2;</p>
-<p><strong>echo</strong>("&lt;p&gt;" . $tal1 . " + " . $tal2 . " = " . $sum . "&lt;p&gt;");</p>
-<p>?&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-## 2.2 Processen
-
-För att beskriva processen utgår vi från bilden nedan.\
-![](../img/introduktion/php-och-docker-6.png)
-
-- En webbläsare, klienten, anropar *index.php* på en server.
-
-- Webbservern tolkar innehållet på sidan. Om php-kod dyker upp, så exekveras (processas) den. Övrig html-kod förändras inte.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang=<em>"sv"</em>&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;PHP-test&lt;/h1&gt;</p>
-<p>&lt;?php</p>
-<p>$tal1 = 5;</p>
-<p>$tal2 = 3;</p>
-<p>$sum = $tal1 + $tal2;</p>
-<p><strong>echo</strong> ("&lt;p&gt;" . $tal1 . " + " . $tal2 . " = " . $sum . "&lt;p&gt;");</p>
-<p>?&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-- Resultatet av körningen alstrar en ny sida (se nedan) med samma namn som levereras till webbläsaren, klienten.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang=<em>"sv"</em>&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;PHP-test&lt;/h1&gt;</p>
-<p>&lt;p&gt;5 + 3 = 8&lt;p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-En stor skillnad mot JavaScript är, förutom att koden körs på webbservern, att koden blir “osynlig” för besökare.
-
-## 2.3 Formulär med PHP.
-
-I momentet med Javascript tittade vi på hur vi kunde koppla ihop formulär med JavaScript. Vi gjorde bl.a. en liten kalkylator.
-
-Det går även att göra liknande med php. Skillnaden är nu att allt sker på servern, vilket gör att man måste tänka på var koden körs på ett annat sätt.
-
-### 2.3.1 Enkelt matematiktest
-
-För att visa hur det fungerar tittar vi på ett exempel med ett matematiktest.
-
-Vi gör ett formulär med ett antal uppgifter som en användare skall svara på. När testet är utfört skall det rättas.
-
-**Formuläret (test.html)**![Skärmavbild 2017-02-07 kl. 09.25.50.png](../img/introduktion/php-och-docker-7.png)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang=<em>"sv"</em>&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Matematik-test&lt;/h1&gt;</p>
-<p>&lt;form action=<em>"evaluate.php"</em> method=<em>"post"</em>&gt;</p>
-<p>&lt;fieldset&gt;</p>
-<p>&lt;legend&gt;Frågor&lt;/legend&gt;</p>
-<p>&lt;label&gt;4 + 5 = &lt;/label&gt;</p>
-<p>&lt;input type=<em>"text"</em> name=<em>"q1"</em>&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;label&gt;3 x 5 = &lt;/label&gt;</p>
-<p>&lt;input type=<em>"text"</em> name=<em>"q2"</em>&gt;</p>
-<p>&lt;br&gt;</p>
-<p>&lt;input type=<em>"submit"</em> value=<em>"Rätta"</em>&gt;</p>
-<p>&lt;/fieldset&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+   ```php
+   <!doctype html>
+   <html lang="sv">
+     <head>
+       <meta charset="utf-8">
+       <title>PHP-test</title>
+     </head>
+     <body>
+       <h1>PHP-test</h1>
+       <?php
+       $version = PHP_VERSION;
+       echo "<h2>Hej PHP " . $version . "</h2>";
+       ?>
+     </body>
+   </html>
+   ```
+
+3. Gå till `localhost/phptest/` i webbläsaren. Fungerar allt ser du resultatet av PHP-sidan.
+4. Visa sidans källkod. Du ser ingen PHP-kod, bara resultatet av den.
+
+## Grunderna i PHP
+
+### Skillnader mot JavaScript
+
+PHP påminner om JavaScript. Några skillnader:
+
+- Variabler börjar med `$`.
+- Du skriver ut med `echo` eller `print`.
+- Strängar sätts ihop med punkt, `.`.
+- Filer med PHP-kod slutar på `.php`.
+- PHP-koden skrivs mellan `<?php` och `?>`, så att den hålls isär från HTML och JavaScript.[^sluttagg]
+
+PHP-kod kan bäddas in i en HTML-sida:
+
+```php
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>PHP-test</title>
+  </head>
+  <body>
+    <h1>PHP-test</h1>
+    <?php
+    $tal1 = 5;
+    $tal2 = 3;
+    $summa = $tal1 + $tal2;
+    echo "<p>" . $tal1 . " + " . $tal2 . " = " . $summa . "</p>";
+    ?>
+  </body>
+</html>
+```
+
+### Från PHP-kod till HTML
+
+```mermaid
+sequenceDiagram
+    participant K as Webbläsare (klient)
+    participant S as Webbserver med PHP
+    K->>S: Begär index.php
+    S->>S: Kör PHP-koden i index.php
+    S-->>K: Skickar resultatet (bara HTML)
+```
+
+1. Webbläsaren (klienten) begär `index.php` från servern.
+2. Webbservern läser sidan. PHP-koden körs, övrig HTML lämnas orörd.
+3. Resultatet blir en ny sida som skickas till webbläsaren. Exemplet ovan blir:
+
+   ```html
+   <!doctype html>
+   <html lang="sv">
+     <head>
+       <meta charset="utf-8">
+       <title>PHP-test</title>
+     </head>
+     <body>
+       <h1>PHP-test</h1>
+       <p>5 + 3 = 8</p>
+     </body>
+   </html>
+   ```
+
+Förutom att koden körs på servern är en stor skillnad mot JavaScript att besökaren aldrig ser PHP-koden.
+
+### Formulär med PHP
+
+Med JavaScript kan du koppla ett formulär till kod som körs i webbläsaren, till exempel en kalkylator. Med PHP sker allt på servern. Därför måste du tänka på ett annat sätt kring var koden körs.
+
+#### Exempel: matematiktest
+
+Formuläret innehåller några uppgifter som användaren svarar på. När användaren klickar på **Rätta** rättas testet.
+
+![Formuläret med frågorna 4 + 5 och 3 × 5 och knappen Rätta.](../img/introduktion/php-och-docker-formular.png)
+
+`test.html`:
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Matematiktest</title>
+  </head>
+  <body>
+    <h1>Matematiktest</h1>
+    <form action="evaluate.php" method="post">
+      <fieldset>
+        <legend>Frågor</legend>
+        <label>4 + 5 = <input type="text" name="q1" inputmode="numeric"></label>
+        <br>
+        <label>3 × 5 = <input type="text" name="q2" inputmode="numeric"></label>
+        <br>
+        <input type="submit" value="Rätta">
+      </fieldset>
+    </form>
+  </body>
+</html>
+```
 
 Raden
 
-|                                                  |
-|--------------------------------------------------|
-| \<form action=*"evaluate.php"* method=*"post"*\> |
+```html
+<form action="evaluate.php" method="post">
+```
 
-talar om att sidan ***evaluate.php*** skall anropas med metoden ***post*** då man klickar på knappen “Rätta”. Det som matats in i inmatningsrutorna kommer då “postas” med namnen *q1* och *q2*. Hur dessa postade värden tas emot ser vi på i filen *evaluate.php*.
+anger att sidan `evaluate.php` anropas med metoden `post` när användaren klickar på **Rätta**. Det som skrivits i textfälten skickas då med namnen `q1` och `q2`.
 
-**evaluate.php**
+`evaluate.php`:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang=<em>"sv"</em>&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Matematiktest&lt;/h1&gt;</p>
-<p>&lt;h2&gt;Resultat&lt;/h2&gt;</p>
-<p>&lt;?php</p>
-<p>$ans1 = $_POST['q1'];</p>
-<p>$ans2 = $_POST['q2'];</p>
-<p>$points = 0;</p>
-<p><strong>if</strong>($ans1 == 9)</p>
-<p>$points++;</p>
-<p><strong>if</strong>($ans2 == 15)</p>
-<p>$points++;</p>
-<p><strong>echo</strong>("&lt;p&gt;Du fick " . $points . " av 2 möjliga&lt;/p&gt;");</p>
-<p>?&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
+```php
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Matematiktest</title>
+  </head>
+  <body>
+    <h1>Matematiktest</h1>
+    <h2>Resultat</h2>
+    <?php
+    $svar1 = $_POST["q1"] ?? "";
+    $svar2 = $_POST["q2"] ?? "";
+    $poang = 0;
 
-Det är på raderna
+    if ($svar1 == 9) {
+        $poang++;
+    }
+    if ($svar2 == 15) {
+        $poang++;
+    }
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>$ans1 = $_POST['q1'];</p>
-<p>$ans2 = $_POST['q2'];</p></td>
-</tr>
-</tbody>
-</table>
+    echo "<p>Du fick " . $poang . " av 2 möjliga.</p>";
+    ?>
+  </body>
+</html>
+```
 
-det “magiska” sker. Här tar vi emot de postade värdena från formuläret, *q1* och *g2*. Dessa lagras i variablerna *ans1* och *ans2*. Resten är ren programmering.
+Det viktiga sker på raderna
 
-Fördelen med att göra denna quiz i PHP i stället för JavaScript är att användaren inte kan tjuvkika på koden för att lista ut de rätta svaren.
+```php
+$svar1 = $_POST["q1"] ?? "";
+$svar2 = $_POST["q2"] ?? "";
+```
 
-# 3 Hur används serverskript 
+Här tar sidan emot värdena `q1` och `q2` från formuläret och sparar dem i variablerna `$svar1` och `$svar2`. Operatorn `??` ger en tom sträng om värdet saknas, till exempel om någon öppnar `evaluate.php` direkt utan att skicka formuläret.[^null-koalescens] Resten är vanlig programmering.
 
-Ofta används serverskript tillsammans med en databashanterare. Här kan serverskripten hämta information från en databas för att med den bygga upp en efterfrågad sida.
+Fördelen med att göra testet i PHP i stället för JavaScript är att användaren inte kan läsa koden och se de rätta svaren.
 
-I kursen Webbserverprogrammering 1 kommer vi fördjupa oss i tekniken bakom sociala\
-nätverk.![info-803717_960_720.png](../img/introduktion/php-och-docker-1.png)
+## Hur serverskript används
 
-## 3.1 Några exempel hur serverskript kan användas
+Serverskript används ofta tillsammans med en databashanterare. Skripten hämtar information ur databasen och bygger upp sidan som användaren begärt.
 
-Vi studerar FaceBook och några scenarion. FaceBook är delvis skrivet i PHP. Scenarierna beskriver hur det “skulle” kunna fungera i en något förenklad form.
+I kursen fördjupar vi oss i tekniken bakom sociala nätverk.
 
-### 3.1.1 Person som loggar in på FaceBook
+### Exempel: Facebook
 
-- Användaren fyller i ett formulär med användarnamn och lösenord. Därefter klickar användaren på knappen “logga in”.\
-  ![](../img/introduktion/php-och-docker-8.png)
+Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygger på PHP.[^hack] Scenarierna nedan visar förenklat hur det _skulle kunna_ fungera.
 
-- Nu “postas” inloggningsinformationen till en ny php-sida.
+#### Användaren loggar in
 
-- Php-sidan tar emot det “postade” innehållet från startsidan, och undersöker om användarnamn och lösenordet matchar varandra i databasen.
+1. Användaren fyller i användarnamn och lösenord och klickar på **Logga in**.
 
-- Om så är fallet kommer ytterligare information hämtas från databasen och bygga upp en personlig sida; många utskrifter. Det är inlägg och kommentarer från vänner mm.
+   ![Facebooks inloggningsformulär med fälten för e-post och lösenord.](../img/introduktion/php-och-docker-facebook-inloggning.png)
 
-- Dessutom skapas en cookie[^1] med information om vem du är. På det viset kan FB hålla reda på vem du är när du växlar mellan olika av FB’s sidor.
+2. Inloggningsuppgifterna skickas (postas) till en PHP-sida.
+3. PHP-sidan kontrollerar om användarnamnet och lösenordet stämmer mot databasen.
+4. Stämmer de hämtar sidan mer information ur databasen, till exempel inlägg och kommentarer från vänner, och bygger upp en personlig sida.
+5. Servern skapar också en _cookie_[^cookie] som identifierar dig. Så vet Facebook vem du är när du går mellan olika sidor.
 
-### 3.1.2 Inloggad person gör en statusuppdatering
+#### Den inloggade användaren skriver ett inlägg
 
-- När ett inlägg skrivs och skickas, kommer texten i inmatningsrutan att “postas” till en ny php-sida.\
-  ![](../img/introduktion/php-och-docker-9.png)
+1. Användaren skriver ett inlägg och klickar på **Skicka**. Texten postas till en PHP-sida.
 
-- Den postade texten kan först sparas i en php-variabel. Alla php-sidor har även tillgång till informationen i *cookien*. På så sätt vet man vem som skrivit inlägget. Nu sparas texten med tid, datum och vem som skrivit i databasen. Därefter anropas föregående sida. D.v.s vi kommer tillbaka till startsidan men nu med nytt innehåll.
+   ![Rutan för att skriva ett nytt inlägg på Facebook.](../img/introduktion/php-och-docker-facebook-inlagg.png)
 
-### 3.1.3 Inloggad person kommenterar en statusuppdatering.
+2. PHP-sidan tar emot texten. Via cookien vet sidan vem som skrev inlägget.
+3. Texten sparas i databasen med datum, tid och författare.
+4. Webbläsaren skickas tillbaka till startsidan, som nu visar det nya inlägget.
 
-- Du skriver en kommentar och när du trycker på retur-tangenten anropas en php-sida dit texten “postas”. Men det finns även ett antal gömda (hidden) fält med bl.a. information om vilket statusinlägg du kommenterar.\
-  ![Skärmavbild 2017-02-07 kl. 14.01.47.png](../img/introduktion/php-och-docker-10.png)
+#### Den inloggade användaren kommenterar ett inlägg
 
-- Texten tillsammans med din personliga identitet från cookien och information från det gömda fälten sparas nu i databasen. I databasen är nu din kommentar “kopplad” till den statusuppdatering du kommenterade.
+1. Användaren skriver en kommentar och trycker på <kbd>Enter</kbd>. Texten postas till en PHP-sida, tillsammans med dolda fält (`<input type="hidden">`) som bland annat anger vilket inlägg kommentaren gäller.
 
-# 4 Exekveringsmiljö
+   ![Ett kommentarsfält under ett inlägg på Facebook.](../img/introduktion/php-och-docker-facebook-kommentar.png)
 
-Exekveringsmiljö[^2] handlar om var din kod körs. Detta är viktigt att förstå, speciellt i webbutveckling då koden kan köras på flera olika ställen.
+2. Texten sparas i databasen tillsammans med din identitet från cookien och informationen från de dolda fälten. Kommentaren är nu kopplad till inlägget.
 
-Att JavaScript körs i webbläsaren medans PHP körs på servern kan vara lätt att blanda ihop då man har en lokal webbserver på datorn. Men det är viktigt att kunna skilja på var koden körs, annars kommer man lätt att hamna i svårlösta problem.
+## Exekveringsmiljö
 
-Man bör även tänka på att serverprogram kan ligga på fysiskt åtskilda servrar. Det är vanligt att själva databashanteraren ligger på en egen server.
+Exekveringsmiljön[^exekveringsmiljo] är den plats där koden körs. I webbutveckling kan koden köras på flera ställen, och det är viktigt att hålla isär dem.
 
-## 4.1 Fördelar och nackdelar
+JavaScript körs i webbläsaren och PHP på servern. Det är lätt att blanda ihop när webbservern ligger på den egna datorn. Kan du inte skilja på var koden körs hamnar du lätt i problem som är svåra att lösa.
 
-### 4.1.1 Fördelar med JavaScript, klientskript
+Serverprogrammen kan också ligga på olika fysiska servrar. Det är vanligt att databashanteraren har en egen server.
 
-- Servern blir mindre belastad då koden körs i webbläsaren.
+### Fördelar med klientskript (JavaScript)
 
-- Programmen blir plattformsoberoende. Samma applikation kan köras på pc som mac.
+- Servern belastas mindre eftersom koden körs i webbläsaren.
+- Samma kod fungerar i alla moderna webbläsare, oavsett operativsystem.
+- Sidan kan uppdateras utan att laddas om.
 
-- Sidorna kan dynamiskt uppdateras, utan att “ladda om”.
+### Fördelar med serverskript (PHP)
 
-### 4.1.2 Fördelar med PHP, serverskript
+- Klienter med begränsade resurser, som Chromebooks och mobiler, avlastas.
+- Resultatet blir detsamma i alla webbläsare, eftersom koden alltid körs i samma miljö.
+- Koden är inte åtkomlig utanför servern, vilket ger bättre säkerhet.
 
-- Avlasta klienter som har begränsade resurser, som chromebook’s och mobila enheter.
+### Nackdelar
 
-- Resultatet är oberoende av webbläsare, eftersom koden har samma exekveringsmiljö.
+Vänd på fördelarna för den ena miljön, så får du nackdelarna för den andra.
 
-- Koden är inte tillgänglig utanför servern, säkerhet.
+## Backend och frontend
 
-### 4.1.3 Nackdelar
+Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 
-Vilka är då nackdelarna? Ganska enkelt! Det är bara vända på fördelarna för en miljö, så får man nackdelarna för programmering i den andra miljön.
+- **Frontend** är utveckling för klienten, det vill säga HTML, CSS och JavaScript.
+- **Backend** är utveckling på servern med serverskript, som PHP, och databaser. Hit hör också drift och underhåll av servrar.
 
-# 5 Back-end och front-end
+## Läs mer
 
-Beroende på vad en utvecklare arbetar med används ofta begreppen back-end och front-end.
+### Filmer
 
-## 5.1 Front-end
+- [Docker som webbserver](https://youtu.be/7GRTxStiF5I): Hur du installerar och startar en lokal webbserver med Docker.
+- [Docker som webbserver med VS Code](https://youtu.be/Etiz-qA7RzY): Hur du arbetar med webbservern i docker-lemp från VS Code.
+- [Lokal utveckling och publicering, arbetsflödet](https://youtu.be/v9CC3suz5C4): Arbetsflödet från utveckling på den egna datorn till publicering i produktion.
+- [Klient/Server-skript](https://youtu.be/vkPcGQOxCKM): Skillnaden mellan skript som körs i klienten och på servern.
+- [CopyPaste med PHP](https://youtu.be/fVVjUuBy9RA): Hur du återanvänder kod i flera sidor med `include`.
 
-Begreppet *front end* brukar oftast förknippas med utveckling mot klient-sidan, d.v.s. utveckling med HTML, CSS och JavaScript.
+### Presentationer
 
-## 5.2 Back-end
+- [Introduktion](https://docs.google.com/presentation/d/1TLWDVob3dhLONGJIsVF19zmKvlaXi_vLPcIabn-_AIg/edit?usp=sharing): Vad webbserverprogrammering är, vanliga backend-språk och hur servern tolkar en PHP-sida.
+- [Arbetsflödet i projekt](https://docs.google.com/presentation/d/17b36BONTzoZaVEmoWr9e78JCVLVvV5pfOxU4DSAx4iE/edit?usp=sharing): Hur koden går från lokalt repo via GitHub till skolans webbserver, med grenarna main, dev och feature.
+- [Git projektflöden](https://docs.google.com/presentation/d/15OSK5kyzXwor4MYE7XXeJCmtgvISKfoQmxUYNRnJid0/edit?usp=sharing): Grenar och sammanslagningar i Git när flera arbetar i samma projekt.
 
-Utveckling på servernivå med serverskript, som PHP, och databashanterare, benämns ofta som back-end. Back-end innefattar även arbetet med skötsel och underhåll av servrar.
+### Dokument
 
-[^1]: En fil med information som lagras på datorn. Detta går att stänga av.
+- [Kunskapskrav för kursen](https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub): Kunskapskraven för betygen E, C och A i Webbserverprogrammering 1, ordnade efter förmåga.
+- [Centralt innehåll](https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub): Det centrala innehåll som undervisningen i Webbserverprogrammering 1 ska behandla.
+- [Webbutveckling 1](https://docs.google.com/document/d/1oFbpIGvoqQsW28a_VG4HMFJ9iwBaEfaQuLm_P5-sY_4/pub): Planeringen för Webbutveckling 1, kursen som Webbserverprogrammering 1 bygger på.
+- [Git med GitHub](https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit?usp=sharing): Hur Git fungerar och hur du arbetar med repon på GitHub.
 
-[^2]: Benämns även med “körtidsmiljö” eller på engelska “runtime environment”
+### Kod och filer
+
+- [docker-lemp](https://github.com/ByHe/docker-lemp): Webbservermiljön med nginx, PHP, MariaDB och phpMyAdmin som används i kursen.
+
+[^akronym]: Akronymen är rekursiv: den innehåller sig själv. Ursprungligen stod PHP för _Personal Home Page_. Se [History of PHP](https://www.php.net/manual/en/history.php.php).
+
+[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
+
+[^adresspooler]: Docker väljer nätens adresser ur _default address pools_, som kan ändras i `/etc/docker/daemon.json`. Se [Networking overview](https://docs.docker.com/engine/network/).
+
+[^atom]: Tidigare användes textredigeraren Atom, som lades ned i december 2022. Se [Sunsetting Atom](https://github.blog/news-insights/product-news/sunsetting-atom/).
+
+[^composer]: Tidigare ingick även pakethanteraren Composer i miljön.
+
+[^sluttagg]: Innehåller filen bara PHP-kod bör du utelämna `?>` i slutet. Då kan inga oavsiktliga blanksteg efter taggen skickas till webbläsaren. Se [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
+
+[^null-koalescens]: Utan `??` ger PHP en varning om att nyckeln saknas. Se [Null coalescing operator](https://www.php.net/manual/en/language.operators.comparison.php#language.operators.comparison.coalesce).
+
+[^hack]: Se [Hack: a new programming language for HHVM](https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/).
+
+[^cookie]: En liten mängd data som servern ber webbläsaren spara och skicka med vid varje anrop. Vid inloggning innehåller den oftast ett slumpmässigt sessions-id, inte själva uppgifterna om dig. Du kan blockera cookies i webbläsaren, men då fungerar inte inloggningen. Se [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies).
+
+[^exekveringsmiljo]: Kallas även körtidsmiljö, på engelska _runtime environment_.
