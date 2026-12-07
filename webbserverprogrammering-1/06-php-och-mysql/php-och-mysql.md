@@ -1,994 +1,791 @@
-# Introduktion till detta moment
-
-Jag kommer visa ett antal mycket avskalade exempel. Detta för att fokusera på de som är viktigt i detta moment. Du får själv lägga till nödvändig html-kod till de olika exemplen.
+---
+titel: PHP och MySQL
+kurs: webbserverprogrammering-1
+moment: 06-php-och-mysql
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
+---
 
-När du sedan skall implementera detta på en webbplats, krävs en hel del strukturering. Se till att dela upp funktioner i olika filer.
+# PHP och MySQL
 
-Jag kommer använda PDO för att ansluta till MySQL. PDO är ett gränssnitt för php att kommunicera med databaser. Fördelarna med PDO (finns andra alternativ) är att man per automatik skyddas mot SQL-injektioner. Man kan även ansluta till andra databaser än MySQL utan att behövs skriva om koden.
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Vi kommer
-
-- via formulär skapa ny användare som sparas i databasen.
-
-- spara poster och kommentarer
-
-- visa poster och kommentarer
-
-# Kommunikation mellan PHP och MySQL
-
-## Kontakta databasen
-
-Först skapar vi en fil som kommer användas i de flesta exemplen. Den sköter inloggningen till databasservern och databasen *world*. Denna fil kommer att inkluderas (include) i nästkommande exempel.
-
-**db.inc.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-// Definierar konstanter med användarinformation.<br />
-define ('DB_USER', 'world');<br />
-define ('DB_PASSWORD', '12345');<br />
-define ('DB_HOST', 'mariadb'); // 'Om docker annars 'localhost'<br />
-define ('DB_NAME', 'world');<br />
-<br />
-// Skapar en anslutning till MySql och databasen world<br />
-$dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';<br />
-$db = new PDO($dsn, DB_USER, DB_PASSWORD);<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
-
-Tänk på att användarnamn och lösen, skall vara densamma som du angav när du skapade en användare till *world*, i förra uppgiften.
-
-Om du använder **docker** skall **localhost** ändras tilll **mariadb**.
-
-Använd aldrig root vid anslutningar med PHP. Om någon kommer åt användarnamn och lösenord, som står i klartext ovan, blir skadan begränsad när du skapat en användare med begränsade rättigheter.
-
-Filen ***db.inc.php*** sparas i underkatalogen ***inc***.
-
-## Hämta data från en databas m.h.a. PHP
-
-Exemplet hämtar alla länder som börjar med bokstaven S och ligger i Europa. Städerna sorteras efter namn. I exemplet visas endast ländernas namn och antalet invånare.
-
-Som jag nämnt tidigare visas inte någon tillhörande html-kod.
-
-**getCountries.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-include_once('inc/db.inc.php');<br />
-/* Bygger upp sql frågan */<br />
-$sqlkod = "SELECT Name, Population FROM country WHERE Name LIKE 'S%' AND Continent = 'Europe'<br />
-ORDER BY Name";<br />
-<br />
-/* Kör frågan mot databasen world och tabellen country */<br />
-$stmt = $db-&gt;prepare($sqlkod);<br />
-$stmt-&gt;execute();<br />
-<br />
-/* Anger teckenkodningen för webbläsaren */<br />
-header('Content-Type: text/html; charset=utf-8');<br />
-<br />
-/* skriver ut resultatet på webbsidan. */<br />
-while($row = $stmt-&gt;fetch(PDO::FETCH_ASSOC)){<br />
-echo "&lt;strong&gt;Land: &lt;/strong&gt;".$row['Name'];<br />
-echo " &lt;strong&gt;Antal invånare: &lt;/strong&gt;".$row['Population'];<br />
-echo "&lt;br /&gt;&lt;hr /&gt;";<br />
-}<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
-
-**För att skapa kontakt med databasen inkluderas *db.inc.php* som ligger i katalogen *inc*.**
-
-|                                 |
-|---------------------------------|
-| include_once('inc/db.inc.php'); |
-
-**Bygg upp en fråga som sparas i *\$sqlkod*.**
-
-|  |
-|----|
-| \$sqlkod = "SELECT Name, Population FROM country WHERE Name LIKE 'S%' AND Continent = 'Europe' |
-
-**Förbered frågan och kör den mot MySQL.**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>$stmt = $db-&gt;prepare($sqlkod);<br />
-$stmt-&gt;execute();</td>
-</tr>
-</tbody>
-</table>
-
-**Presentera resultatet.**
-
-While-loopen exekveras så länge “rader” med data finns i ”tabellen”, som lagras i fältet *\$row*. I *\$row\['Namn'\]* ligger innehållet från fältet Namn. På samma sätt fungerar *\$row\['Population'\]*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>while($row = $stmt-&gt;fetch(PDO::FETCH_ASSOC)){<br />
-echo "&lt;strong&gt;Land: &lt;/strong&gt;".$row['Name'];<br />
-echo " &lt;strong&gt;Antal invånare: &lt;/strong&gt;".$row['Population'];<br />
-echo "&lt;br /&gt;&lt;hr /&gt;";<br />
-}</td>
-</tr>
-</tbody>
-</table>
-
-Ett alternativt sätt att presentera resultatet är att använda en foreach-loop istället. För att göra detta byter du ut while-loopen oven mot koden nedan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>$result = $stmt-&gt;fetchAll(PDO::<em>FETCH_ASSOC</em>);</strong></p>
-<p><strong>foreach</strong>( $result <strong>as</strong> $row ){<br />
-echo "&lt;strong&gt;Land: &lt;/strong&gt;".$row['Name'];<br />
-echo " &lt;strong&gt;Antal invånare: &lt;/strong&gt;".$row['Population'];<br />
-echo "&lt;br /&gt;&lt;hr /&gt;";<br />
-}</p></td>
-</tr>
-</tbody>
-</table>
-
-Detta sätt är att föredra. Jag kommer använda bägge sätten för att ni skall förstå bägge metoderna.
-
-\
-Söka i databasen
------------------
-
-För att göra detta kommer vi skapa ett formulär där användaren kan skriva in ett sökord. Formuläret kommer anropa en sida som sedan söker efter sökordet i databasen. Den sidan kommer vara mycket lik filen *showCountries.php* i förra avsnittet. Därför kommer jag använda samma namn.
-
-**showForm.html**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;!DOCTYPE html&gt;<br />
-&lt;html lang = 'sv'&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8"&gt;<br />
-&lt;title&gt;Sök länder&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-<br />
-&lt;form method="post" action="showCountries.php"&gt;<br />
-&lt;label&gt;Land: &lt;/label&gt;<br />
-&lt;input type="text" name="country" size="20"&gt;<br />
-<br />
-&lt;input type="submit" value="Submit" name="Sök"&gt;<br />
-&lt;/form&gt;<br />
-<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</td>
-</tr>
-</tbody>
-</table>
-
-**showCountries.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-include_once('inc/db.inc.php');<br />
-<br />
-if(isset($_POST['country'])){<br />
-$country = filter_input(INPUT_POST, 'country',FILTER_SANITIZE_SPECIAL_CHARS);<br />
-<br />
-/**Kör frågan mot databasen world och tabellen country.<br />
-* ? ERSÄTTS I RADEN UNDER MED EN PARAMETER<br />
-*/<br />
-$stmt= $db-&gt;prepare("SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name");<br />
-$stmt-&gt;bindValue(1, "$country%", PDO::PARAM_STR);<br />
-$stmt-&gt;execute();<br />
-<br />
-/* Anger teckenkodningen för webbläsaren */<br />
-header('Content-Type: text/html; charset=utf-8');<br />
-<br />
-/* skriver ut resultatet på webbsidan. */<br />
-while($row = $stmt-&gt;fetch(PDO::FETCH_ASSOC)){<br />
-echo "&lt;strong&gt;Land: &lt;/strong&gt;".$row['Name'];<br />
-echo " &lt;strong&gt;Antal invånare: &lt;/strong&gt;".$row['Population'];<br />
-echo "&lt;br /&gt;&lt;hr /&gt;";<br />
-}<br />
-}<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
-
-Vi tittar på de 2 rader som skiljer sig åt från förra exemplet.
-
-- Här hittar vi ett ?-tecken i sql-uttrycket. Detta kommer “ersättas” med innehållet i variabeln *\$country* (följt av ett %-tecken) som som i sin tur får sitt värde från *\$\_POST\['country'\]*.
-
-|  |
-|----|
-| \$stmt= \$db-\>prepare("SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name"); |
-
-- Denna rad “kopplar” "\$country%" till ?-tecknet i sql-uttrycket.
-
-- 1:an betyder att det är det första ?-tecknet som skall ersättas. Kan finnas flera!\
-  PDO::PARAM_STR anger att uttrycket är en sträng. Kan utelämnas eftersom det är default. Om man däremot skickat ett tal hade det varit nödvändigt att ange rätt typ.
-
-|                                                      |
-|------------------------------------------------------|
-| \$stmt-\>bindValue(1, "\$country%", PDO::PARAM_STR); |
-
-Ett bättre och tydligare sätt att skriva dessa rader är att i stället för ?-tecknet använda sig av parametrar.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>$stmt= $db-&gt;prepare("SELECT Name, Population FROM country WHERE Name LIKE :country ORDER BY Name");<br />
-<br />
-$stmt-&gt;bindValue(":country", "$country%", PDO::PARAM_STR);</td>
-</tr>
-</tbody>
-</table>
-
-Detta kallas för **prepared statments**. ?-tecknet eller parametern, *“:country”* fungerar som en platshållare i sql-uttrycket. Fördelen med denna metod som PDO använder är att man förhindrar **sql-injektioner**, vilket tas upp i filmen.
-
-En bra interaktiv sida som visar hur SQL-injektioner fungerar: [<u>https://sv.wikipedia.org/wiki/SQL-injektion</u>](https://sv.wikipedia.org/wiki/SQL-injektion)
-
-## Lägg till data i en tabell med PHP ![](../.img/06-php-och-mysql/php-och-mysql-1.png)
-
-**Tänk på att säkerheten är avskalad för att vi skall kunna fokusera på uppgiften.**
-
-Vi kommer nu byta till databasen vi skapade i momentet om databashantering, ***egytalk***.
-
-Skapa en ny katalog/projekt för detta samt skapa filen *db.inc.php* i en underkatalog som heter *inc.* Ange korrekt information för att ansluta till databasen.
-
-Jag visar hur man kan lägga till en ny användare i tabellen *users*. Först behövs ett formulär, där data om en ny användare kan skrivas in. Därefter skapar vi php-kod för att lägga in formulärdatan i tabellen *user*.
-
-#### Inmatningsformuläret
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;!DOCTYPE html&gt;<br />
-&lt;html lang = 'sv'&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="utf-8"&gt;<br />
-&lt;title&gt;Lägg till användare&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;form method="post" action="addUser.php"&gt;<br />
-&lt;label&gt;Förnamn:&lt;/label&gt; &lt;input type="text" name="firstName" size="20"&gt;&lt;br&gt;<br />
-&lt;label&gt;Efternamn:&lt;/label&gt; &lt;input type="text" name="surName" size="20"&gt;&lt;br&gt;<br />
-&lt;label&gt;Användarnamn:&lt;/label&gt; &lt;input type="text" name="userName" size="20"&gt;&lt;br&gt;<br />
-&lt;label&gt;Lösenord:&lt;/label&gt; &lt;input type="password" name="pwd" size="20"&gt;&lt;br&gt;<br />
-<br />
-&lt;input type="submit" value="Submit" name="Sök"/&gt;<br />
-&lt;/form&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</td>
-</tr>
-</tbody>
-</table>
-
-#### Lägg till användare, addUser.php
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php<br />
-if(isset($_POST['firstName'],$_POST['surName'],$_POST['userName'],$_POST['pwd'])){<br />
-include_once('inc/db.inc.php');<br />
-<br />
-$fname = filter_input(INPUT_POST, 'firstName', FILTER_SANITIZE_SPECIAL_CHARS);<br />
-$sname = filter_input(INPUT_POST, 'surName', FILTER_SANITIZE_SPECIAL_CHARS);<br />
-$user = filter_input(INPUT_POST, 'userName', FILTER_SANITIZE_SPECIAL_CHARS);<br />
-$pwd = password_hash($_POST['pwd'], PASSWORD_DEFAULT);<br />
-<br />
-/* Bygger upp sql frågan */<br />
-$stmt= $db-&gt;prepare("INSERT INTO user(uid, firstname, surname, username, password) VALUES(UUID(), :fn, :sn,:user,:pwd)");<br />
-<br />
-$stmt-&gt;bindValue(":fn", $fname);<br />
-$stmt-&gt;bindValue(":sn", $sname);<br />
-$stmt-&gt;bindValue(":user", $user);<br />
-$stmt-&gt;bindValue(":pwd", $pwd);<br />
-<br />
-// Om INSERT gick bra! Om man användarnamn är upptaget fungerar inte insert<br />
-try{</p>
-<p>$stmt-&gt;execute();<br />
-header('Location: addUserForm.html'); // Borde visa att allt gick bra!<br />
-}catch(Exception $e){<br />
-header('Content-Type: text/html; charset=utf-8');<br />
-echo "&lt;p&gt;Kunde inte lägga till användaren. Kontrollera användarnamnet&lt;/p&gt;";<br />
-echo "&lt;a href = 'addUserForm.html'&gt;Försök igen&lt;/a&gt;";<br />
-}<br />
-}<br />
-?&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-# Inloggning av användare i MariaDB ![](../.img/06-php-och-mysql/php-och-mysql-1.png)
-
-Vi börjar med att skapa en enkel index-sida som kan visa två olika innehåll beroende på om man är inloggad eller inte.
-
-**index.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;?php session_start(); ?&gt;</p>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="utf-8" &gt;</p>
-<p>&lt;title&gt;EGY Talk&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;?php</p>
-<p>if(isset($_SESSION['uid'])){</p>
-<p>include 'private.php';</p>
-<p>}else{</p>
-<p>include 'public.php';</p>
-<p>}</p>
-<p>?&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-**public.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;h1&gt; Här skrivs kod som alla kan se&lt;/h1&gt;</p>
-<p>&lt;p&gt;Offentligt!!&lt;/p&gt;</p>
-<p>&lt;a href="loggIn.php"&gt;Logga in&lt;/a&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-Denna fil (den publika) har en länk till inloggningen.
-
-**loggIn.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;?php</p>
-<p>session_start();</p>
-<p>if(isset($_POST['password'], $_POST['user'])){</p>
-<p>include_once 'inc/db.inc.php';</p>
-<p>$user = filter_input(INPUT_POST, 'user', FILTER_UNSAFE_RAW);</p>
-<p>$pwd = $_POST['password'];</p>
-<p>/* Bygger upp sql frågan */</p>
-<p>$stmt= $db-&gt;prepare("SELECT * FROM user WHERE username = :user");</p>
-<p>$stmt-&gt;bindValue(":user", $user);</p>
-<p>$stmt-&gt;execute();</p>
-<p>/** Kontroll att resultat finns */</p>
-<p>if($stmt-&gt;rowCount() == 1){</p>
-<p>// Hämtar användaren, kan endast kunna vara 1 person</p>
-<p>$user = $stmt-&gt;fetch(PDO::FETCH_ASSOC);</p>
-<p>// Kontrollerar lösenordet, och allt ok.</p>
-<p>if(password_verify($pwd, $user['password'])){</p>
-<p>session_regenerate_id(true);</p>
-<p>$_SESSION['uid'] = $user['uid'];</p>
-<p>$_SESSION['username'] = $user['username'];</p>
-<p>$_SESSION['name'] = $user['surname']." ".$user['firstname'];</p>
-<p>header("Location: index.php");</p>
-<p>exit();</p>
-<p>}</p>
-<p>}</p>
-<p>}</p>
-<p>?&gt;</p>
-<p>&lt;!DOCTYPE html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;</p>
-<p>&lt;meta charset="utf-8" &gt;</p>
-<p>&lt;title&gt;Sessioner&lt;/title&gt;</p>
-<p>&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;form method="post" &gt;</p>
-<p>Username: &lt;input type="text" name="user" size="20" /&gt;&lt;br /&gt;</p>
-<p>Password: &lt;input type="password" name="password" size="20" /&gt;&lt;br /&gt;</p>
-<p>&lt;input type="submit" value="Logga in" name="login"/&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-Här ligger formuläret på samma sida som php-koden för att logga in. Här bör man egentligen separera php-koden från formuläret. Om inloggningen lyckas skapas fyra sessionsvariabler med användarinformation, därefter omdirigeras man till index.php. Om inloggningen misslyckas visas formuläret åter.\
-\
-**private.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-include 'include/db.inc.php';<br />
-echo "&lt;p&gt;user: " . $_SESSION['name'] . "&lt;/p&gt;";<br />
-echo "&lt;p&gt;username: " . $_SESSION['username'] . "&lt;/p&gt;";<br />
-echo "&lt;p&gt;user-id: " . $_SESSION['uid'] . "&lt;/p&gt;";<br />
-<br />
-$sqlkod = "SELECT post.*, user.firstname, user.surname, user.username FROM post NATURAL JOIN user WHERE post.uid = :uid ORDER BY post.date DESC LIMIT 0,30";<br />
-<br />
-$stmt = $db-&gt;prepare($sqlkod);<br />
-$stmt-&gt;bindValue(":uid",$_SESSION['uid']);<br />
-$stmt-&gt;execute();<br />
-<br />
-while($row = $stmt-&gt;fetch(PDO::FETCH_ASSOC)){<br />
-echo "&lt;article&gt;";<br />
-echo "&lt;p&gt;&lt;strong&gt;".$row['firstname'] . " " .$row['surname'] . "&lt;/strong&gt;&lt;/p&gt;";<br />
-echo "&lt;p&gt;" . $row['post_txt'] . "&lt;/p&gt;";<br />
-echo "&lt;p class='time'&gt;&lt;time&gt;" . $row['date'] . "&lt;time&gt;&lt;/p&gt;";<br />
-<br />
-/**<br />
-* Hämta kommentarer till detta pid från egytalk<br />
-*/<br />
-<br />
-echo "&lt;section&gt;";<br />
-/**<br />
-* Kommentarer skall visas här<br />
-* Varje kommentar skall inneslutas i ett article-element<br />
-*/<br />
-echo "&lt;/section&gt;";<br />
-echo "&lt;/article&gt;";<br />
-<br />
-include 'inc/commentForm.php';<br />
-}<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
-
-Först visas innehållet i alla sessionsvariabler. Därefter publiceras alla inlägg gjorda av den inloggade användaren.
-
-Svårigheten blir att visa tillhörande kommentarer. För varje nytt inlägg får vi söka efter tillhörande kommentarer. Se filmen för genomgång av hur koden fungerar.
-
-Efter varje inlägg inkluderas ett formulär där man kan skriva in kommentarer till inlägget. *commentForm.php* ligger i underkatalogen *inc*.
-
-**commentForm.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;form action="inc/addComment.php" method="post"&gt;<br />
-&lt;textarea placeholder="Skriv något här..." cols="35" rows="2" name="comment"&gt;&lt;/textarea&gt;<br />
-&lt;input type="hidden" name="pid" value="&lt;?php echo $row['pid'] ?&gt;"&gt;<br />
-&lt;input type="submit" value="Kommentera"&gt;<br />
-&lt;br&gt;<br />
-&lt;/form&gt;</td>
-</tr>
-</tbody>
-</table>
-
-Lägg märke till det gömda fältet “pid” som får värdet \$row\['pid'\]. På detta sätt kan vi skicka med vilket inlägg som skall kommenteras.
-
-Formuläret anropar a*ddComment.php* i katalogen *inc*.
-
-**addComment.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php<br />
-session_start();<br />
-<br />
-if(isset($_POST['comment'], $_POST['pid'])){<br />
-include 'db.inc.php';<br />
-<br />
-$pid = filter_input(INPUT_POST, 'pid', FILTER_SANITIZE_NUMBER_INT);<br />
-$comment = filter_input(INPUT_POST, 'comment', FILTER_SANITIZE_SPECIAL_CHARS);<br />
-<br />
-<br />
-$stmt= $db-&gt;prepare("INSERT INTO comment(pid, uid, comment_txt, date)<br />
-VALUES(:pid, :uid, :com, :date)");<br />
-<br />
-$stmt-&gt;bindValue(":pid", $pid);</p>
-<p>$stmt-&gt;bindValue(":uid", $_SESSION['uid']);<br />
-$stmt-&gt;bindValue(":com", $comment);<br />
-$stmt-&gt;bindValue(":date", date("Y-m-d h:i:s"));<br />
-<br />
-$stmt-&gt;execute();<br />
-}<br />
-<br />
-/** Dirigerar om till index.php */<br />
-header('Location: ../index.php');<br />
-?&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-# REST API ⬈
-
-*Rest API kännetecknas bl.a. av att kommunikationen mellan program sker med webbens protokoll, dvs med http-anrop. API är enkelt att testa direkt i webbläsaren då det bara är att skriva in anropet i adressfältet. Ibland används nycklar för att förhindra otillåten användning.*
-
-*Våra API:n kommer att leverera resultat i [<u>json-formatet</u>](https://www.w3schools.com/whatis/whatis_json.asp). Senare är detta tänkt att kunna kopplas till kursen Webbutveckling 2.*
-
-## API en separation mellan back-end och front-end
-
-Tanken med API:er är att helt separera frontend från backen. Framöver, i webbutveckling 2, kommer våra webb-sidor enbart vara sidor skrivna med html, css och javascript. Alla data hämtas och renderas med JavaScript eller med något ramverk (SvelteKit) i stället för PHP.
-
-PHP kommer enbart att leverera rådata till front-end via s.k. API:er och då i json-formatet. Framöver blir det ganska "torrt" då vi enbart kommer att "spotta" ut rådata.
-
-![](../.img/06-php-och-mysql/php-och-mysql-2.png)
-
-### Exempel på API:n
-
-#### Konvertera till API
-
-Enklast att visa hur det fungerar är genom ett enkelt exempel. Koden nedan (db.inc.php är inte med av utrymmesskäl) visar hur vi skapar en sida som renderar alla länder från databasen world.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-include_once('../inc/db.inc.php');<br />
-/* Bygger upp sql frågan */<br />
-$sqlkod = "SELECT * FROM country ORDER BY Name";<br />
-<br />
-/* Kör frågan mot databasen world och tabellen country */<br />
-$stmt = $db-&gt;prepare($sqlkod);<br />
-$stmt-&gt;execute();<br />
-<br />
-/* Anger teckenkodningen för webbläsaren */<br />
-header('Content-Type: text/html; charset=utf-8');<br />
-<br />
-/* skriver ut resultatet på webbsidan. */<br />
-while($row = $stmt-&gt;fetch(PDO::FETCH_ASSOC)){<br />
-echo "&lt;strong&gt;Land: &lt;/strong&gt;".$row['Name'];<br />
-echo " &lt;strong&gt;Antal invånare: &lt;/strong&gt;".$row['Population'];<br />
-echo "&lt;br /&gt;&lt;hr /&gt;";<br />
-}<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
-
-Om vi skall göra om detta till ett API skall endast rådata spottas ut i json-formatet. Endast det grönmarkerade i koden ovan skall bytas ut mot det som visas i koden nedan. Markerad med gul färg.
-
-Exemplet är placerat i ***www/public/api/countries.php*** och ***db.inc.php*** ligger i ***/www/inc***.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>include_once('../../inc/db.inc.php');</p>
-<p>/* Bygger upp sql frågan */</p>
-<p>$sqlkod = "SELECT * FROM country ORDER BY Name";</p>
-<p>/* Kör frågan mot databasen world och tabellen country */</p>
-<p>$stmt = $db-&gt;prepare($sqlkod);</p>
-<p>$stmt-&gt;execute();</p>
-<p><mark>$result = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</mark></p>
-<p><mark>/* Anger att datan är i json-formatet */</mark></p>
-<p><mark>header('Content-Type: application/json');</mark></p>
-<p><mark>// Gör om arrayen till en array med json-objekt</mark></p>
-<p><mark>echo json_encode($result, JSON_UNESCAPED_UNICODE);</mark></p></td>
-</tr>
-</tbody>
-</table>
-
-Testa genom att skriva in i webbläsarens adressfält: http://localhost/*api/countries.php*
-
-**API med GET-metoden**
-
-API:n kan ta emot parametrar med metoden GET. I exemplet skall API:et returnera alla städer som börjar med en eller flera bokstäver.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>include_once('../../inc/db.inc.php');</p>
-<p><mark>$country = $_GET['country']; // Läser in parameter</mark></p>
-<p>/* Bygger upp sql frågan */</p>
-<p>$sqlkod = "SELECT * FROM country WHERE <mark>name LIKE :country"</mark>;</p>
-<p>/* Kör frågan mot databasen world och tabellen country */</p>
-<p>$stmt = $db-&gt;prepare($sqlkod);</p>
-<p><mark>$stmt-&gt;bindValue(":country", "$country%");</mark></p>
-<p>$stmt-&gt;execute();</p>
-<p>$result = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</p>
-<p>/* Anger att datan är i json-formatet */</p>
-<p>header('Content-Type: application/json');</p>
-<p>// Gör om arrayen till en array med json-objekt</p>
-<p>echo json_encode($result, JSON_UNESCAPED_UNICODE);</p></td>
-</tr>
-</tbody>
-</table>
-
-Testa genom att skriva in i webbläsarens adressfält: http://localhost/*api/countries.php?country=sw*
-
-**API med POST-metoden**
-
-Själva API:et förändras inte mer än att GET byts ut mot POST i koden. Det går inte att testa genom att anropa via webbläsarens adressfält. Test får göras via JS- eller PHP-sidor.
-
-# MVC-Arkitekturen, separation av logiken ⬆⬈
-
-Model-View-Controller är en modell som används vid programvaruutveckling. Vid utveckling av stora program är det lämpligt att separera data (Model, Modell) och gränssnittet mot användaren (View, Vy) . Detta för att gränssnittet mot användaren skall kunna ändras och se olika ut för olika användare utan att exempelvis databasen struktur skall behöva ändras. MVC löser detta genom att introducera ett mellanliggande lager (Controller). Controllern sköter kommunikationen mellan Modellen och Vyn.
-
-I kursen webbserverprogrammering blir detta ett naturligt upplägg. Här skapar vi vår html fil med ett eventuellt formulär (View). Formuläret skickar datan till en php-fil (Controller) som bearbetar informationen och kontaktar databas (Model). Databasen skickar tillbaka eventuell data till php filen som bearbetar datan och presenterar den i html-format.
-
-## Model (modell)
-
-Programmets bild av verkligheten. I Webbserverprogrammeringen är detta oftast databasen med dess tabeller. Förändringar i databasen skall inte medföra att förändringar måste göras i de övriga delarna. I modellen kan även PHP komma in med kod som hämtar, uppdaterar och tar bort data i databasen.
-
-## View (gränssnitt/vy)
-
-Gränssnittet mot användaren. I Webbserverprogrammeringen är detta html med formulär och JavaScript. Här kan även PHP användas för att presentera ett resultat.
-
-## Controller (kontroller/logik)
-
-Controllern är programmets logik och sköter samspelet mellan modellen och vyn. I Webbserverprogrammeringen är det oftast php-kod som skickar och tar emot information från databasen via modellen till vår front-end (gränssnittet/vyn).
-
-![](../.img/06-php-och-mysql/php-och-mysql-2.png)
-
-## Steg 1, förbättring av tidigare exempel ↗
-
-Först skapar vi en fil med funktioner i PHP som kommer fungera som vår modell. Här skulle man med fördel skapa en klass med databas-metoder i stället. Placera filen ***dbFunctions.php*** utanför webbroten i en katalog med namnet ***model***.
-
-**dbFunctions.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;?php<br />
-/**<br />
-* Anluter till databasen och returnerar ett PDO-objekt<br />
-* @return PDO Objektet som returneras<br />
-*/<br />
-function connectToDb(){<br />
-// Definierar konstanter med användarinformation.<br />
-define ('DB_USER', 'egytalk');<br />
-define ('DB_PASSWORD', '12345');<br />
-define ('DB_HOST', 'mariadb'); // mariadb om docker annars localhost<br />
-define ('DB_NAME', 'egytalk');<br />
-<br />
-// Skapar en anslutning till MySql och databasen egytalk<br />
-$dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';<br />
-$db = new PDO($dsn, DB_USER, DB_PASSWORD);<br />
-<br />
-return $db;<br />
-}<br />
-<br />
-/**<br />
-* Hämtar alla status-uppdateringar i tabellen post<br />
-*<br />
-* @param $db PDO-objekt<br />
-* @return array med alla status-uppdateringar<br />
-*/<br />
-function getAllPosts($db){<br />
-$sqlkod = "SELECT post.*, user.firstname, user.surname, user.username FROM post NATURAL JOIN user ORDER BY post.date LIMIT 0,30";<br />
-<br />
-/* Kör frågan mot databasen egytalk och tabellen post */<br />
-$stmt = $db-&gt;prepare($sqlkod);<br />
-$stmt-&gt;execute();<br />
-<br />
-return $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);<br />
-}<br />
-?&gt;</td>
-</tr>
-</tbody>
-</table>
-
-Därefter förändrar vi vår fil privat.php som kommer vara vår view (och controller). Här har jag gjort en liten förändring så att alla statusuppdateringar visas från alla användare. Dessutom är formuläret för kommentarer borta.
-
-**privat.php**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php<br />
-if(isset($_SESSION['uid'])){<br />
-include_once '../model/dbFunctions.php';<br />
-<br />
-$db = connectToDb();<br />
-$postRows = getAllPosts($db);<br />
-<br />
-foreach ($postRows as $row){<br />
-echo "&lt;p&gt;&lt;strong&gt;".$row['firstname'] . " " .$row['surname'] . "&lt;/strong&gt;&lt;/p&gt;";<br />
-echo "&lt;p&gt;" . $row['post_txt'] . "&lt;/p&gt;";<br />
-echo "&lt;p class='time'&gt;&lt;time&gt;" . $row['date'] . "&lt;time&gt;&lt;/p&gt;";<br />
-echo "&lt;hr&gt;";<br />
-// Skapa funktionen getComments i dBFunctions.php.<br />
-// $commentsRows = getComments($db, $row['pid']);</p>
-<p>echo "&lt;section&gt;";<br />
-/**<br />
-* Kommentarer skall visas här<br />
-* Varje kommentar skall inneslutas i ett article-element<br />
-*/<br />
-echo "&lt;/section&gt;";<br />
-echo "&lt;/article&gt;";<br />
-}<br />
-}<br />
-?&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-## Steg 2, renodlad back-end med PHP och MVC ￪
-
-Detta avsnitt visar hur PHP kan användas som renodlad back-end. Detta innebär att vår front-end kommer att bestå av html, css och javascript. Tanken är att vi kopplar detta till kursen Webbutveckling 2 när vi arbetar mot API:er. Då kan vi skapa både egna API:er och front-end som kommunicerar med varandra. **I detta avsnitt visas ingen frontend.**
-
-Du väljer själv om du vill jobba objektorienterat med filen ***DbEgyTalk.php*** eller med filen ***dbFunctions.php*** och då enbart med funktioner. Det är små skillnader i hur koden skall implementeras.
-
-Föregående exemplet med MVC slogs view och controller ihop. I normala fall är view en html-sida med javascript. JavaScript hämtar datan från servern (controller och model) och bygger upp sidan utefter datan som hämtats. Här är SvelteKit och React bra ramverk för att förenkla arbetet med View, applikationens front-end. Här är controllern serverns gränssnitt mot front-end-koden. Kontrollern kan även kallas ett API.
-
-![](../.img/06-php-och-mysql/php-och-mysql-3.png)
-
-### REST API
-
-Rest API kännetecknas bl.a. av att kommunikationen mellan program sker med webbens protokoll, d.v.s med http-anrop. API är enkelt att testa direkt i webbläsaren då det bara är att skriva in anropet i adressfältet. Ibland används nycklar för att förhindra otillåten användning.
-
-Våra API:n kommer att leverera resultat i [<u>json-formatet</u>](https://www.w3schools.com/whatis/whatis_json.asp). Senare är detta tänkt att kunna kopplas till kursen ***Webbutveckling 2***.
+I det här momentet kopplar du PHP till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen är avskalade så att du kan fokusera på databaskoden. Lägg själv till den HTML som behövs. När du bygger en riktig webbplats behöver du strukturera koden och dela upp den i flera filer.
+
+Du kommer att
+
+- hämta och söka efter data i databasen
+- lägga till användare via ett formulär
+- logga in användare och visa inlägg
+- skapa API:er som skickar data som JSON
+- dela upp koden enligt MVC.
+
+PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar med flera olika databashanterare, så du behöver inte skriva om koden om du byter databashanterare. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
+
+Exemplen utgår från mappstrukturen i [docker-lemp](https://github.com/ByHe/docker-lemp). Bara filerna i `public` kan nås från webbläsaren.
+
+```text
+www/
+├── inc/      filer som bara inkluderas, till exempel inloggning till databasen
+├── model/    modellen i MVC, se slutet av genomgången
+└── public/   webbroten
+    └── api/  API:erna
+```
+
+## Kommunikation mellan PHP och MariaDB
+
+### Ansluta till databasen
+
+Skapa först en fil som ansluter till databasen `world`. Du inkluderar den i de flesta exemplen. Spara filen som `www/inc/db.inc.php`, utanför webbroten.
+
+**www/inc/db.inc.php**
+
+```php
+<?php
+// Uppgifter för att logga in i databasen
+const DB_USER = 'world';
+const DB_PASSWORD = '12345';
+const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp
+const DB_NAME = 'world';
+
+// Ansluter till MariaDB och databasen world
+$dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+$db = new PDO($dsn, DB_USER, DB_PASSWORD);
+```
+
+Använd samma användarnamn och lösenord som när du skapade användaren `world` i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter). I docker-lemp heter databasservern `mariadb`.[^localhost]
+
+Anslut aldrig som `root` från PHP. Användarnamnet och lösenordet står i klartext i filen. Om någon kommer åt dem blir skadan mindre när användaren bara har rättigheter till en databas.
+
+`charset=utf8mb4` gör att å, ä, ö och andra tecken skickas rätt mellan PHP och databasen.[^utf8mb4] Om anslutningen eller en fråga misslyckas kastar PDO ett undantag (_exception_) med ett felmeddelande.[^errmode]
+
+### Hämta data från databasen
+
+Exemplet hämtar namn och antal invånare för alla länder i Europa som börjar på S, sorterade efter namn.
+
+**www/public/getCountries.php**
+
+```php
+<?php
+require __DIR__ . '/../inc/db.inc.php';
+
+// Frågan som ska köras
+$sql = "SELECT Name, Population FROM country
+        WHERE Name LIKE 'S%' AND Continent = 'Europe'
+        ORDER BY Name";
+
+// Förbereder och kör frågan
+$stmt = $db->prepare($sql);
+$stmt->execute();
+
+// Skriver ut resultatet
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    echo '<p><strong>Land:</strong> ' . htmlspecialchars($row['Name']);
+    echo ' <strong>Antal invånare:</strong> ' . $row['Population'] . '</p>';
+}
+```
+
+Koden gör så här:
+
+1. `require` läser in `db.inc.php`, som skapar anslutningen `$db`. `__DIR__` är mappen som filen ligger i.
+2. `$sql` innehåller frågan.
+3. `prepare()` förbereder frågan och `execute()` kör den mot databasen.
+4. `while`-loopen körs en gång för varje post i resultatet. `fetch()` hämtar nästa post som en associativ array, där `$row['Name']` innehåller fältet `Name`.
+
+Namnet skrivs ut med `htmlspecialchars()`, som i [moment 4](../04-sakerhet/sakerhet.md#kontrollera-och-koda-data).[^header]
+
+Du kan också hämta alla poster på en gång med `fetchAll()` och loopa igenom dem med `foreach`. Byt ut `while`-loopen mot:
+
+```php
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+foreach ($result as $row) {
+    echo '<p><strong>Land:</strong> ' . htmlspecialchars($row['Name']);
+    echo ' <strong>Antal invånare:</strong> ' . $row['Population'] . '</p>';
+}
+```
+
+Båda sätten används i genomgången. `fetchAll()` är ofta tydligast när du vill skicka resultatet vidare, till exempel till ett API.
+
+### Söka i databasen
+
+Nu skapar du ett formulär där besökaren skriver ett sökord. Formuläret skickar sökordet till en sida som söker efter länder som börjar på det.
+
+**www/public/showForm.html**
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <title>Sök länder</title>
+</head>
+<body>
+    <form method="post" action="showCountries.php">
+        <label for="country">Land:</label>
+        <input type="text" id="country" name="country">
+        <button>Sök</button>
+    </form>
+</body>
+</html>
+```
+
+**www/public/showCountries.php**
+
+```php
+<?php
+require __DIR__ . '/../inc/db.inc.php';
+
+$country = trim($_POST['country'] ?? '');
+
+if ($country !== '') {
+    // ? är en platshållare som får sitt värde på nästa rad
+    $stmt = $db->prepare('SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name');
+    $stmt->bindValue(1, "$country%", PDO::PARAM_STR);
+    $stmt->execute();
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        echo '<p><strong>Land:</strong> ' . htmlspecialchars($row['Name']);
+        echo ' <strong>Antal invånare:</strong> ' . $row['Population'] . '</p>';
+    }
+}
+```
+
+Två saker skiljer sig från förra exemplet:
+
+- Frågan innehåller ett frågetecken, `?`. Det är en _platshållare_ som ersätts med värdet i `bindValue()`.
+- `bindValue(1, "$country%", PDO::PARAM_STR)` kopplar sökordet följt av `%` till den första platshållaren. Det kan finnas flera. `PDO::PARAM_STR` anger att värdet är en sträng. Det är standardvärdet och kan utelämnas, men för heltal anger du `PDO::PARAM_INT`.
+
+Det blir tydligare med en namngiven platshållare i stället för `?`:
+
+```php
+$stmt = $db->prepare('SELECT Name, Population FROM country WHERE Name LIKE :country ORDER BY Name');
+$stmt->bindValue(':country', "$country%", PDO::PARAM_STR);
+```
+
+Det här kallas _förberedda frågor_ (_prepared statements_). Databasen tar emot frågan och värdena var för sig, så värdet tolkas alltid som data och aldrig som SQL. Det förhindrar _SQL-injektioner_, där en angripare skriver SQL-kod i ett formulär för att ändra frågan. Filmen om interaktivitet och SQL-injektioner under [Läs mer](#läs-mer) visar hur en attack går till.[^sanitize]
+
+Sätt aldrig ihop en fråga med text från besökaren, som `"... WHERE Name LIKE '$country%'"`. Använd alltid platshållare.
+
+### Lägga till data i en tabell
+
+Nu byter du till databasen `egytalk` från moment 5. Säkerheten är avskalad så att du kan fokusera på databaskoden. På en riktig webbplats skyddar du också formulären mot CSRF, se [moment 4](../04-sakerhet/sakerhet.md#csrf-cross-site-request-forgery).
+
+Skapa en användare `egytalk` med rättigheter till databasen `egytalk`, på samma sätt som du skapade `world` i moment 5. Kopiera `db.inc.php` till `www/inc/egytalk.inc.php` och byt användare, lösenord och databas:
+
+```php
+const DB_USER = 'egytalk';
+const DB_PASSWORD = '12345';
+const DB_HOST = 'mariadb';
+const DB_NAME = 'egytalk';
+```
+
+Exemplet lägger till en ny användare i tabellen `user`. Först behövs ett formulär.
+
+**www/public/addUserForm.html**
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <title>Lägg till användare</title>
+</head>
+<body>
+    <form method="post" action="addUser.php">
+        <p><label for="firstname">Förnamn:</label> <input type="text" id="firstname" name="firstname" required></p>
+        <p><label for="surname">Efternamn:</label> <input type="text" id="surname" name="surname" required></p>
+        <p><label for="username">Användarnamn:</label> <input type="text" id="username" name="username" required></p>
+        <p><label for="password">Lösenord:</label> <input type="password" id="password" name="password" required></p>
+        <button>Lägg till</button>
+    </form>
+</body>
+</html>
+```
+
+**www/public/addUser.php**
+
+```php
+<?php
+require __DIR__ . '/../inc/egytalk.inc.php';
+
+$firstname = trim($_POST['firstname'] ?? '');
+$surname = trim($_POST['surname'] ?? '');
+$username = trim($_POST['username'] ?? '');
+$password = $_POST['password'] ?? '';
+
+// Skicka tillbaka besökaren till formuläret om något fält är tomt
+if ($firstname === '' || $surname === '' || $username === '' || $password === '') {
+    header('Location: addUserForm.html');
+    exit;
+}
+
+$stmt = $db->prepare('INSERT INTO user (uid, firstname, surname, username, password)
+                      VALUES (UUID(), :firstname, :surname, :username, :password)');
+$stmt->bindValue(':firstname', $firstname);
+$stmt->bindValue(':surname', $surname);
+$stmt->bindValue(':username', $username);
+$stmt->bindValue(':password', password_hash($password, PASSWORD_DEFAULT));
+
+try {
+    $stmt->execute();
+} catch (PDOException $e) {
+    // username är UNIQUE, så INSERT misslyckas om användarnamnet är upptaget
+    echo '<p>Kunde inte lägga till användaren. Användarnamnet kan vara upptaget.</p>';
+    echo '<p><a href="addUserForm.html">Försök igen</a></p>';
+    exit;
+}
+
+header('Location: addUserForm.html');
+exit;
+```
+
+`UUID()` i frågan låter MariaDB skapa användarens `uid`. Lösenordet sparas som en hash, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord). Om användarnamnet redan finns misslyckas `execute()` eftersom fältet är `UNIQUE`. Då fångar `catch` undantaget och visar ett meddelande.
+
+## Inloggning med MariaDB
+
+Startsidan visar olika innehåll beroende på om besökaren är inloggad eller inte. Innehållet ligger i två filer i `www/inc`, som bara kan nås genom startsidan.
+
+**www/public/index.php**
+
+```php
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <title>EGY Talk</title>
+</head>
+<body>
+<?php
+if (isset($_SESSION['uid'])) {
+    include __DIR__ . '/../inc/private.php';
+} else {
+    include __DIR__ . '/../inc/public.php';
+}
+?>
+</body>
+</html>
+```
+
+**www/inc/public.php**
+
+```html
+<h1>EGY Talk</h1>
+<p>Det här kan alla se.</p>
+<p><a href="login.php">Logga in</a></p>
+```
+
+Den publika sidan länkar till inloggningen.
+
+**www/public/login.php**
+
+```php
+<?php
+session_start();
+
+if (isset($_POST['username'], $_POST['password'])) {
+    require __DIR__ . '/../inc/egytalk.inc.php';
+
+    $stmt = $db->prepare('SELECT * FROM user WHERE username = :username');
+    $stmt->bindValue(':username', trim($_POST['username']));
+    $stmt->execute();
+
+    // username är UNIQUE, så frågan ger högst en användare
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($_POST['password'], $user['password'])) {
+        session_regenerate_id(true);
+        $_SESSION['uid'] = $user['uid'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['name'] = $user['firstname'] . ' ' . $user['surname'];
+        header('Location: index.php');
+        exit;
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <title>Logga in</title>
+</head>
+<body>
+    <form method="post">
+        <p><label for="username">Användarnamn:</label> <input type="text" id="username" name="username" required></p>
+        <p><label for="password">Lösenord:</label> <input type="password" id="password" name="password" required></p>
+        <button>Logga in</button>
+    </form>
+</body>
+</html>
+```
+
+Här ligger formuläret i samma fil som koden som loggar in. Egentligen bör PHP-koden och formuläret separeras. Om inloggningen lyckas sparas tre sessionsvariabler med uppgifter om användaren, och besökaren skickas till `index.php`. Annars visas formuläret igen.
+
+`fetch()` returnerar `false` om ingen användare har det användarnamnet. Därför fungerar `$user && password_verify(...)` både när användaren saknas och när lösenordet är fel.[^rowcount]
+
+**www/inc/private.php**
+
+```php
+<?php
+require __DIR__ . '/egytalk.inc.php';
+
+echo '<p>Namn: ' . htmlspecialchars($_SESSION['name']) . '</p>';
+echo '<p>Användarnamn: ' . htmlspecialchars($_SESSION['username']) . '</p>';
+echo '<p>Användar-id: ' . htmlspecialchars($_SESSION['uid']) . '</p>';
+
+$sql = 'SELECT post.*, user.firstname, user.surname, user.username
+        FROM post
+        JOIN user ON post.uid = user.uid
+        WHERE post.uid = :uid
+        ORDER BY post.date DESC
+        LIMIT 30';
+
+$stmt = $db->prepare($sql);
+$stmt->bindValue(':uid', $_SESSION['uid']);
+$stmt->execute();
+
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    echo '<article>';
+    echo '<p><strong>' . htmlspecialchars($row['firstname'] . ' ' . $row['surname']) . '</strong></p>';
+    echo '<p>' . htmlspecialchars($row['post_txt']) . '</p>';
+    echo '<p class="time"><time>' . $row['date'] . '</time></p>';
+
+    echo '<section>';
+    // Hämta och visa kommentarerna till inlägget här.
+    // Lägg varje kommentar i ett eget article-element.
+    echo '</section>';
+
+    include __DIR__ . '/commentForm.php';
+    echo '</article>';
+}
+```
+
+Först visas sessionsvariablerna. Sedan visas den inloggade användarens inlägg, med det senaste först.[^natural-join]
+
+Det svåra är att visa kommentarerna. För varje inlägg behöver du hämta kommentarerna med inläggets `pid`. Filmen om inloggning under [Läs mer](#läs-mer) går igenom hur koden fungerar.
+
+Efter varje inlägg inkluderas ett formulär för att kommentera inlägget.
+
+**www/inc/commentForm.php**
+
+```php
+<form action="addComment.php" method="post">
+    <textarea name="comment" rows="2" cols="35" placeholder="Skriv något här …" required></textarea>
+    <input type="hidden" name="pid" value="<?= $row['pid'] ?>">
+    <button>Kommentera</button>
+</form>
+```
+
+Det dolda fältet `pid` får värdet `$row['pid']`. Så skickar formuläret med vilket inlägg kommentaren gäller.
+
+Formuläret skickar kommentaren till `addComment.php`.
+
+**www/public/addComment.php**
+
+```php
+<?php
+session_start();
+
+$pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT);
+$comment = trim($_POST['comment'] ?? '');
+
+// Bara inloggade får kommentera, och kommentaren får inte vara tom
+if (isset($_SESSION['uid']) && $pid && $comment !== '') {
+    require __DIR__ . '/../inc/egytalk.inc.php';
+
+    $stmt = $db->prepare('INSERT INTO comment (pid, uid, comment_txt, date)
+                          VALUES (:pid, :uid, :comment, NOW())');
+    $stmt->bindValue(':pid', $pid, PDO::PARAM_INT);
+    $stmt->bindValue(':uid', $_SESSION['uid']);
+    $stmt->bindValue(':comment', $comment);
+    $stmt->execute();
+}
+
+header('Location: index.php');
+exit;
+```
+
+`FILTER_VALIDATE_INT` ger `false` om `pid` inte är ett heltal. `NOW()` låter databasen sätta datum och tid.[^addcomment]
+
+## REST API (fördjupning)
+
+Ett REST API låter program kommunicera med webbens protokoll, alltså med HTTP-anrop. Du kan testa ett API direkt i webbläsaren genom att skriva anropet i adressfältet. Ibland krävs en nyckel för att förhindra otillåten användning.
+
+API:erna i momentet svarar med [JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON). Tanken är att du ska kunna använda dem i kursen Webbutveckling 2.
+
+### Ett API skiljer front-end från back-end
+
+Med API:er kan du helt separera front-end och back-end. I Webbutveckling 2 skriver du webbsidorna med HTML, CSS och JavaScript. JavaScript eller ett ramverk som SvelteKit hämtar data och bygger sidan i stället för PHP. PHP skickar bara rådata som JSON via API:er.
+
+### Göra om en sida till ett API
+
+Exemplet hämtar alla länder i databasen `world`. I stället för att skriva ut HTML gör API:et om resultatet till JSON med `json_encode()`. `JSON_UNESCAPED_UNICODE` gör att å, ä och ö skrivs som de är.
+
+**www/public/api/countries.php**
+
+```php
+<?php
+require __DIR__ . '/../../inc/db.inc.php';
+
+$stmt = $db->prepare('SELECT * FROM country ORDER BY Name');
+$stmt->execute();
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Anger att svaret är JSON
+header('Content-Type: application/json');
+// Gör om arrayen till JSON
+echo json_encode($result, JSON_UNESCAPED_UNICODE);
+```
+
+Testa genom att öppna `http://localhost/api/countries.php` i webbläsaren.
+
+### API med GET
+
+Ett API kan ta emot parametrar med GET. Exemplet returnerar alla länder som börjar på en eller flera bokstäver.
+
+**www/public/api/countries.php**
+
+```php
+<?php
+require __DIR__ . '/../../inc/db.inc.php';
+
+// Läser parametern country i adressen
+$country = $_GET['country'] ?? '';
+
+$stmt = $db->prepare('SELECT * FROM country WHERE Name LIKE :country ORDER BY Name');
+$stmt->bindValue(':country', "$country%");
+$stmt->execute();
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+header('Content-Type: application/json');
+echo json_encode($result, JSON_UNESCAPED_UNICODE);
+```
+
+Testa med `http://localhost/api/countries.php?country=sw`.
+
+### API med POST
+
+Med POST byter du `$_GET` mot `$_POST` i koden. Du kan inte testa ett POST-anrop i adressfältet, men du kan använda `curl` i terminalen:[^curl]
+
+```bash
+curl -d "country=sw" http://localhost/api/countries.php
+```
+
+Du kan också anropa API:et från JavaScript med `fetch()` eller från ett formulär.
+
+## MVC: separera logiken (fördjupning)
+
+_Model-View-Controller_ (MVC) är ett sätt att dela upp ett program i tre delar.[^mvc] Data (_model_, modell) och gränssnittet mot användaren (_view_, vy) hålls isär. Då kan gränssnittet ändras, eller se olika ut för olika användare, utan att databasens struktur behöver ändras. Ett mellanliggande lager (_controller_) sköter kommunikationen mellan modellen och vyn.
+
+I webbserverprogrammering blir uppdelningen naturlig. HTML-sidan med ett formulär är vyn. Formuläret skickar data till en PHP-fil, kontrollern, som bearbetar den och anropar modellen. Modellen hämtar data från databasen och lämnar tillbaka den till kontrollern, som presenterar den som HTML eller JSON.
+
+- **Model:** programmets bild av verkligheten. I webbserverprogrammering är det oftast databasen och PHP-koden som hämtar, ändrar och tar bort data i den. Ändringar i databasen ska inte kräva ändringar i de andra delarna.
+- **View:** gränssnittet mot användaren, alltså HTML, CSS och JavaScript. PHP kan också användas för att presentera ett resultat.
+- **Controller:** programmets logik, som sköter samspelet mellan modellen och vyn. I webbserverprogrammering är det oftast PHP-kod som tar emot anrop från vyn, kontrollerar data och anropar modellen.
+
+### Steg 1: dela upp det tidigare exemplet
+
+Först skapar du en fil med funktioner som fungerar som modell. Spara den som `www/model/dbFunctions.php`, utanför webbroten. Du kan också samla funktionerna i en klass, se steg 2.
+
+**www/model/dbFunctions.php**
+
+```php
+<?php
+// Uppgifter för att logga in i databasen
+const DB_USER = 'egytalk';
+const DB_PASSWORD = '12345';
+const DB_HOST = 'mariadb';
+const DB_NAME = 'egytalk';
+
+/**
+ * Ansluter till databasen egytalk.
+ *
+ * @return PDO Anslutningen till databasen
+ */
+function connectToDb(): PDO
+{
+    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+    return new PDO($dsn, DB_USER, DB_PASSWORD);
+}
+
+/**
+ * Hämtar de 30 senaste inläggen och namnet på den som skrev dem.
+ *
+ * @param PDO $db Anslutningen till databasen
+ * @return array Inläggen
+ */
+function getAllPosts(PDO $db): array
+{
+    $sql = 'SELECT post.*, user.firstname, user.surname, user.username
+            FROM post
+            JOIN user ON post.uid = user.uid
+            ORDER BY post.date DESC
+            LIMIT 30';
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+```
+
+Ändra sedan `private.php`, som nu är både vy och kontroller. Den visar inlägg från alla användare, och formuläret för kommentarer är borttaget.
+
+**www/inc/private.php**
+
+```php
+<?php
+require_once __DIR__ . '/../model/dbFunctions.php';
+
+$db = connectToDb();
+$posts = getAllPosts($db);
+
+foreach ($posts as $row) {
+    echo '<article>';
+    echo '<p><strong>' . htmlspecialchars($row['firstname'] . ' ' . $row['surname']) . '</strong></p>';
+    echo '<p>' . htmlspecialchars($row['post_txt']) . '</p>';
+    echo '<p class="time"><time>' . $row['date'] . '</time></p>';
+
+    // Skapa funktionen getComments() i dbFunctions.php:
+    // $comments = getComments($db, $row['pid']);
+
+    echo '<section>';
+    // Lägg varje kommentar i ett eget article-element.
+    echo '</section>';
+    echo '</article>';
+}
+```
+
+### Steg 2: PHP som renodlad back-end
+
+Det här avsnittet visar hur PHP kan användas som renodlad back-end. Front-end består då av HTML, CSS och JavaScript, och den kopplar du till API:erna i Webbutveckling 2. Avsnittet visar ingen front-end.
+
+Du väljer själv om du arbetar objektorienterat med klassen `DbEgyTalk` eller med funktionerna i `dbFunctions.php`. Skillnaderna i koden är små.
+
+I steg 1 var vyn och kontrollern ihopslagna. Oftast är vyn en HTML-sida med JavaScript, som hämtar data från servern och bygger sidan utifrån den. Ramverk som SvelteKit och React förenklar arbetet med vyn. Kontrollern blir då serverns gränssnitt mot front-end, alltså ett API.
+
+![Vyn är en sida i EGY Talk med inlägg och kommentarer, byggd med HTML och JavaScript. Den kommunicerar med kontrollern på servern, som är skriven i PHP. Kontrollern anropar modellen, som består av dbFunctions eller DbEgyTalk och databasen egytalk.](../.img/06-php-och-mysql/php-och-mysql-mvc.png)
 
 #### Ett första API
 
-Skapa katalogen API direkt under webbroten. I katalogen skapar du API:et nedan.
+Skapa mappen `api` i webbroten och lägg API:et där.
 
-**getposts.php**
+**www/public/api/getposts.php**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>include_once('../../model/dbFunctions.php');</p>
-<p>$db = connectToDb();</p>
-<p>$result = getAllPosts($db);</p>
-<p>// Behövs för session-cookies och anger att formatet är json</p>
-<p>header('Access-Control-Allow-Credentials: true');</p>
-<p>header('Content-Type: application/json');</p>
-<p>// Gör om arrayen till en array med json-objekt</p>
-<p>echo json_encode($result, JSON_UNESCAPED_UNICODE);</p></td>
-</tr>
-</tbody>
-</table>
+```php
+<?php
+require_once __DIR__ . '/../../model/dbFunctions.php';
 
-Man kan undra vad som skiljer API:et/kontrollern från modellen förutom att man gör om resultatet till ***json*** och använder ***echo*** istället för ***return***. I API:et/kontrollern kan man kontrollera att data som skickas med GET eller POST är korrekta. Vid fel skall lämpligt felmeddelande kunna returneras i lämpligt json-format.
+$db = connectToDb();
+$result = getAllPosts($db);
 
-***Testa API:et i webbläsaren!***
+header('Content-Type: application/json');
+echo json_encode($result, JSON_UNESCAPED_UNICODE);
+```
+
+Testa API:et i webbläsaren.
+
+Skillnaden mellan API:et och modellen är inte bara att API:et gör om resultatet till JSON och använder `echo` i stället för `return`. API:et, alltså kontrollern, kontrollerar också att data som skickas med GET eller POST är korrekt. Vid fel returnerar det ett felmeddelande som JSON.[^cors]
 
 #### Autentisering
 
-Detta exempel använder sig av en modell i form av en ***klass***. Den visas efter själva API:et. Vi skall helt enkelt autentisera en användare som försöker logga in.
+Det här exemplet använder en modell i form av en klass, som visas efter API:et. API:et loggar in en användare.
 
-Skapa filen ***auth.php*** i katalogen ***api***.
+**www/public/api/auth.php**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>session_start();</p>
-<p>include('../../model/DbEgyTalk.php');</p>
-<p><mark>$db = new DbEgyTalk();</mark></p>
-<p>$response['auth'] = false;</p>
-<p>$response['userdata'] = null;</p>
-<p>// Om redan inlogggad skicka data</p>
-<p>if (isset($_SESSION['uid'])) {</p>
-<p>$user = $db-&gt;getUserFromUid($_SESSION['uid']);</p>
-<p>} else if (isset($_POST['username'], $_POST['pwd'])) {</p>
-<p>$user = $db-&gt;auth($_POST['username'], $_POST['pwd']);</p>
-<p>}</p>
-<p>if (isset($user) &amp;&amp; !empty($user)) {</p>
-<p>$response['auth'] = true;</p>
-<p>$response['userdata'] = $user;</p>
-<p>session_regenerate_id();</p>
-<p>$_SESSION['uid'] = $user['uid'];</p>
-<p>}</p>
-<p>header('Access-Control-Allow-Credentials: true');</p>
-<p>header('Content-Type: application/json');</p>
-<p>echo json_encode($response, JSON_UNESCAPED_UNICODE);</p></td>
-</tr>
-</tbody>
-</table>
+```php
+<?php
+session_start();
+require_once __DIR__ . '/../../model/DbEgyTalk.php';
 
-I klassen ***DbEgyTalk.php*** visar jag endast konstruktorn och metoden ***auth*** och ***getAllPosts***. Självklart går det bra att lägga in metoden auth i filen dbFunctions.php om man inte vill arbeta objektorienterat.
+$db = new DbEgyTalk();
+$response = ['auth' => false, 'userdata' => null];
+$user = [];
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>/**</p>
-<p>* Instans av klassen skapar en koppling till databasen egytalk</p>
-<p>* och tillhandahåller ett antal metoder för att hämta och manipulera</p>
-<p>* data i databasen.</p>
-<p>*</p>
-<p>*/</p>
-<p>class DbEgyTalk {</p>
-<p>/**</p>
-<p>* Används i metoder genom $this-&gt;db&lt;/code&gt;</p>
-<p>*/</p>
-<p>private $db;</p>
-<p>/**</p>
-<p>* DbEgyTalk constructor.</p>
-<p>*</p>
-<p>* Skapar en koppling till databaseb egytalk</p>
-<p>*/</p>
-<p>public function __construct(){</p>
-<p>// Definierar konstanter med användarinformation.</p>
-<p>define('DB_USER', 'egytalk');</p>
-<p>define('DB_PASSWORD', '12345');</p>
-<p>define('DB_HOST', 'mariadb');</p>
-<p>define('DB_NAME', 'egytalk');</p>
-<p>// Skapar en anslutning till MySql och databasen world</p>
-<p>$dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8';</p>
-<p>$this-&gt;db = new PDO($dsn, DB_USER, DB_PASSWORD);</p>
-<p>}</p>
-<p>/**</p>
-<p>* Kontrollerar av användare och lösen.</p>
-<p>* Skapar global sessions-array med användarinformation.</p>
-<p>*</p>
-<p>* @param $userName Användarnamn</p>
-<p>* @param $passWord Lösenord</p>
-<p>* @return $response användardata eller tom []</p>
-<p>*/</p>
-<p>function auth($userName, $passWord) {</p>
-<p>$userName = trim(filter_var($userName, FILTER_UNSAFE_RAW));</p>
-<p>$response = [];</p>
-<p>/* Bygger upp sql frågan */</p>
-<p>$stmt = $this-&gt;db-&gt;prepare("SELECT * FROM user WHERE username = :user");</p>
-<p>$stmt-&gt;bindValue(":user", $userName);</p>
-<p>$stmt-&gt;execute();</p>
-<p>/** Kontroll att resultat finns */</p>
-<p>if ($stmt-&gt;rowCount() == 1) {</p>
-<p>// Hämtar användaren, kan endast vara 1 person</p>
-<p>$user = $stmt-&gt;fetch(PDO::FETCH_ASSOC);</p>
-<p>// Kontrollerar lösenordet, och allt ok.</p>
-<p>if (password_verify($passWord, $user['password'])) {</p>
-<p>$response['uid'] = $user['uid'];</p>
-<p>$response['username'] = $user['username'];</p>
-<p>$response['firstname'] = $user['firstname'];</p>
-<p>$response['surname'] = $user['surname'];</p>
-<p>}</p>
-<p>}</p>
-<p>return $response;</p>
-<p>}</p>
-<p>/**</p>
-<p>* Hämtar alla status-uppdateringar i tabellen post</p>
-<p>*</p>
-<p>* @return array med alla status-uppdateringar</p>
-<p>*/</p>
-<p>function getAllPosts(){</p>
-<p>$sqlkod = "SELECT post.*, user.firstname, user.surname, user.username FROM post NATURAL JOIN user ORDER BY post.date";</p>
-<p>/* Kör frågan mot databasen egytalk och tabellen post */</p>
-<p>$stmt = $this-&gt;db-&gt;prepare($sqlkod);</p>
-<p>$stmt-&gt;execute();</p>
-<p>return $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+if (isset($_SESSION['uid'])) {
+    // Redan inloggad
+    $user = $db->getUserFromUid($_SESSION['uid']);
+} elseif (isset($_POST['username'], $_POST['password'])) {
+    $user = $db->auth($_POST['username'], $_POST['password']);
 
-Skapa själv metoden ***getUserFromUid*** och gärna fler metoder för ett framtida projekt. I Kursen Webbutveckling 2 är det meningen att vi skall använda detta och skapa en front-end till ett nytt projekt.
+    if ($user) {
+        session_regenerate_id(true);
+        $_SESSION['uid'] = $user['uid'];
+    }
+}
 
-Tänk på att skydda alla API:er där autentisering är nödvändig för att komma åt datan. Ett enkelt sätt är att utgå från mallen nedan.
+if ($user) {
+    $response['auth'] = true;
+    $response['userdata'] = $user;
+}
 
-API-mall till EGYTalk
+header('Content-Type: application/json');
+echo json_encode($response, JSON_UNESCAPED_UNICODE);
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>session_start();</p>
-<p>$response['auth'] = false;</p>
-<p>$response['userdata'] = null;</p>
-<p>if (isset($_SESSION['uid'])) {</p>
-<p>$response['auth'] = true;</p>
-<p>/**</p>
-<p>* KOD!</p>
-<p>* Resultate läggs i $response['userdata']<br />
-*/</p>
-<p>}</p>
-<p>echo json_encode($response, JSON_UNESCAPED_UNICODE);</p></td>
-</tr>
-</tbody>
-</table>
+Klassen `DbEgyTalk` har en konstruktor och metoderna `auth()` och `getAllPosts()`. Du kan också lägga `auth()` som en funktion i `dbFunctions.php` om du inte vill arbeta objektorienterat.
 
-#### Ny variant av API som returnerar alla poster
+**www/model/DbEgyTalk.php**
 
-**getposts.php**
+```php
+<?php
+/**
+ * Ansluter till databasen egytalk och har metoder för att hämta
+ * och ändra data i databasen.
+ */
+class DbEgyTalk
+{
+    private const DB_USER = 'egytalk';
+    private const DB_PASSWORD = '12345';
+    private const DB_HOST = 'mariadb';
+    private const DB_NAME = 'egytalk';
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;?php</p>
-<p>session_start();</p>
-<p>$response['auth'] = false;</p>
-<p>$response['userdata'] = null;</p>
-<p>if (isset($_SESSION['uid'])) {</p>
-<p>$response['auth'] = true;</p>
-<p>include('../../model/DbEgyTalk.php');</p>
-<p>$db = new DbEgyTalk();</p>
-<p>$response['userdata'] = $db-&gt;getAllPosts();</p>
-<p>}</p>
-<p>// Behövs för session-cookies och anger att formatet är json</p>
-<p>header('Access-Control-Allow-Credentials: true');</p>
-<p>header('Content-Type: application/json');</p>
-<p>// Gör om arrayen till en array med json-objekt</p>
-<p>echo json_encode($response, JSON_UNESCAPED_UNICODE);</p></td>
-</tr>
-</tbody>
-</table>
+    /** Anslutningen, som metoderna når med $this->db */
+    private PDO $db;
+
+    public function __construct()
+    {
+        $dsn = 'mysql:host=' . self::DB_HOST . ';dbname=' . self::DB_NAME . ';charset=utf8mb4';
+        $this->db = new PDO($dsn, self::DB_USER, self::DB_PASSWORD);
+    }
+
+    /**
+     * Kontrollerar användarnamn och lösenord.
+     *
+     * @param string $username Användarnamnet
+     * @param string $password Lösenordet
+     * @return array Användarens uppgifter, eller en tom array om inloggningen misslyckas
+     */
+    public function auth(string $username, string $password): array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM user WHERE username = :username');
+        $stmt->bindValue(':username', trim($username));
+        $stmt->execute();
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user && password_verify($password, $user['password'])) {
+            // Skicka aldrig hashen vidare
+            unset($user['password']);
+            return $user;
+        }
+
+        return [];
+    }
+
+    /**
+     * Hämtar de 30 senaste inläggen och namnet på den som skrev dem.
+     *
+     * @return array Inläggen
+     */
+    public function getAllPosts(): array
+    {
+        $sql = 'SELECT post.*, user.firstname, user.surname, user.username
+                FROM post
+                JOIN user ON post.uid = user.uid
+                ORDER BY post.date DESC
+                LIMIT 30';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+}
+```
+
+Skapa själv metoden `getUserFromUid()`, som `auth.php` använder. Den ska hämta användaren med ett visst `uid`, utan lösenordshashen. Lägg gärna till fler metoder för ett kommande projekt. I Webbutveckling 2 är tanken att du använder dem och skapar en front-end.
+
+Skydda alla API:er som bara inloggade ska komma åt. Du kan utgå från den här mallen:
+
+```php
+<?php
+session_start();
+
+$response = ['auth' => false, 'userdata' => null];
+
+if (isset($_SESSION['uid'])) {
+    $response['auth'] = true;
+    // Din kod här. Lägg resultatet i $response['userdata'].
+}
+
+header('Content-Type: application/json');
+echo json_encode($response, JSON_UNESCAPED_UNICODE);
+```
+
+#### API som returnerar alla inlägg till inloggade
+
+**www/public/api/getposts.php**
+
+```php
+<?php
+session_start();
+
+$response = ['auth' => false, 'userdata' => null];
+
+if (isset($_SESSION['uid'])) {
+    require_once __DIR__ . '/../../model/DbEgyTalk.php';
+
+    $db = new DbEgyTalk();
+    $response['auth'] = true;
+    $response['userdata'] = $db->getAllPosts();
+}
+
+header('Content-Type: application/json');
+echo json_encode($response, JSON_UNESCAPED_UNICODE);
+```
+
+## Läs mer
+
+### Filmer
+
+- [PHP och MySQL, grunder](https://youtu.be/HPXwn8c92gs) visar hur PHP ansluter till databasen.
+- [Interaktivitet och SQL-injektioner](https://youtu.be/Yh7wXsVPom4) visar sökningen och hur en SQL-injektion går till.
+- [Lägg till användare via formulär](https://youtu.be/LC7YxFc3hMA) visar hur du sparar en ny användare.
+- [Inloggning med PHP och MySQL](https://youtu.be/pWHLqNrqwN4) visar inloggningen, inläggen och kommentarerna.
+- [API:er med PHP](https://youtu.be/w7F3uV-SnmU) visar hur du skapar API:er som svarar med JSON.
+- [MVC och separation av logik, del 1](https://youtu.be/apAzKrlfaJI) och [del 2](https://youtu.be/D0YSZ1j3Uh0) visar hur du delar upp koden enligt MVC.
+
+### Presentationer
+
+- [Anslut till MySQL med PHP](https://docs.google.com/presentation/d/1neiIoBPgM0MxwbeoB_HlG4qQdIri10Epc-IzoFXxUHE/edit?usp=sharing) sammanfattar hur PHP ansluter till databasen.
+- [API:er med PHP](https://docs.google.com/presentation/d/1ebQg942mwV7-eM8xFag5uguWp1ZgxgRuqhobaoBeroY/edit?usp=sharing) sammanfattar API:er.
+
+### Externa resurser
+
+- [Prepared statements and stored procedures](https://www.php.net/manual/en/pdo.prepared-statements.php) i PHP:s manual.
+- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) beskriver hur du skyddar dig mot SQL-injektioner.
+- [SQL-injektion](https://sv.wikipedia.org/wiki/SQL-injektion) på Wikipedia.
+
+[^pdo]: Tidigare stod det att PDO automatiskt skyddar mot SQL-injektioner. Skyddet gäller bara när värden skickas via platshållare. En fråga som sätts ihop med text från besökaren är lika sårbar med PDO. Se [Prepared statements and stored procedures](https://www.php.net/manual/en/pdo.prepared-statements.php).
+
+[^localhost]: Tidigare beskrevs även XAMPP, där databasservern heter `localhost`.
+
+[^utf8mb4]: Tidigare användes `charset=utf8`. I MariaDB betyder `utf8` en äldre variant, `utf8mb3`, som inte kan lagra alla tecken, till exempel emojier. Se [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
+
+[^errmode]: Sedan PHP 8.0 kastar PDO undantag som standard. Tidigare misslyckades frågor tyst om du inte själv ändrade felhanteringen. Se [PHP 8.0: Backward Incompatible Changes](https://www.php.net/manual/en/migration80.incompatible.php).
+
+[^header]: Tidigare angav exemplen teckenkodningen med `header('Content-Type: text/html; charset=utf-8')`. PHP skickar UTF-8 som standard sedan version 5.6, så raden behövs inte. Se [`default_charset`](https://www.php.net/manual/en/ini.core.php#ini.default-charset).
+
+[^sanitize]: Tidigare filtrerades sökordet med `FILTER_SANITIZE_SPECIAL_CHARS` innan det användes i frågan. Filtret gör om tecken som `'` och `&` till HTML-koder, så sökningar på sådana tecken slutar fungera. Platshållare skyddar databasen, och `htmlspecialchars()` vid utskrift skyddar mot XSS. Se [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
+
+[^rowcount]: Tidigare kontrollerades resultatet med `rowCount() == 1`. Enligt PHP:s manual ger `rowCount()` inte alltid antalet poster för `SELECT` i alla databashanterare. Se [`PDOStatement::rowCount()`](https://www.php.net/manual/en/pdostatement.rowcount.php).
+
+[^natural-join]: Tidigare användes `NATURAL JOIN`, som kopplar ihop tabellerna på alla fält med samma namn. Om du senare lägger till ett fält med samma namn i båda tabellerna ändras frågan utan att det syns. `JOIN ... ON` visar tydligt vilka fält som kopplas ihop. Se [JOIN Syntax](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax) i MariaDB:s dokumentation.
+
+[^addcomment]: Tidigare låg `addComment.php` i mappen `inc`. I docker-lemp ligger `inc` utanför webbroten, så formuläret kan inte skicka data dit. Datumet skapades med `date("Y-m-d h:i:s")`, där `h` ger timmar från 1 till 12, så eftermiddagar sparades fel. `H` ger 0–23. Filen kontrollerade inte heller att besökaren var inloggad. Se [DateTimeInterface::format](https://www.php.net/manual/en/datetime.format.php).
+
+[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
+
+[^mvc]: Se [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN.
+
+[^cors]: Tidigare skickade API:erna även `Access-Control-Allow-Credentials: true`. Rubriken behövs bara när front-end ligger på en annan adress (_origin_) än API:et, och då krävs även `Access-Control-Allow-Origin`. Se [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN.
