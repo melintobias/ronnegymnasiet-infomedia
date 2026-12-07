@@ -274,7 +274,7 @@ app.use(function (req, res, next) {
 })
 ```
 
-Funktionen skriver ut ”Hello Express Server” i serverns terminal vid varje anrop. Den måste avslutas med `next()`, annars körs inga fler middleware-funktioner.
+Funktionen skriver ut ”Hello Express Server” i serverns terminal vid varje anrop. Den måste avslutas med `next()`. Annars körs inga fler middleware-funktioner.
 
 ```js
 app.get('/api/users', function (req, res) {
@@ -1226,7 +1226,7 @@ router.get('/auth', async function (req, res) {
 
 ### Logga ut
 
-Servern loggar ut användaren genom att be webbläsaren ta bort cookien. `res.clearCookie()` måste få samma inställningar som cookien skapades med, annars tas den inte bort.
+Servern loggar ut användaren genom att be webbläsaren ta bort cookien. `res.clearCookie()` måste få samma inställningar som cookien skapades med. Annars tas den inte bort.
 
 ```js
 /**

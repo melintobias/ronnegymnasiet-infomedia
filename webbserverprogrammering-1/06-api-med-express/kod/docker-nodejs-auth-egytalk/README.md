@@ -15,7 +15,7 @@ Docker-miljö med en Express-server som loggar in användare i databasen `egytal
 
 ## Kom igång
 
-1. Kopiera `www/server/.env.example` till `www/server/.env` och byt `JWT_SECRET` mot en lång slumpad sträng, se [TUTORIAL.md](TUTORIAL.md#konfiguration).
+1. Kopiera `www/server/.env.example` till `www/server/.env` och byt `JWT_SECRET` mot en lång slumpad sträng; se [TUTORIAL.md](TUTORIAL.md#konfiguration).
 2. Starta miljön i projektets rotkatalog:
 
    ```bash
