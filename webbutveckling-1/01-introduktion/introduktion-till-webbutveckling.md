@@ -1,0 +1,133 @@
+---
+titel: Introduktion till webbutveckling
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [webbteknik, html, http, git]
+---
+
+# Introduktion till webbutveckling
+
+_Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se hur en webbläsare hämtar en sida, hur webbplatsens olika delar samarbetar och hur du sparar ändringar med Git.
+
+## Från webbserver till webbläsare
+
+Webbläsaren är en **klient**. När du öppnar en webbadress skickar den en HTTP-begäran till webbservern. Servern skickar tillbaka ett svar med en statuskod och ofta innehåll, till exempel HTML. När webbläsaren läser HTML-filen kan den behöva hämta fler resurser som bilder och stilmallar. En server kan leverera en sparad fil eller skapa svaret när begäran kommer in. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
+
+### IP-adresser, DNS och webbadresser
+
+En IP-adress används för att leda nätverkstrafik till rätt mottagare. IPv4 använder 32 bitar och IPv6 använder 128 bitar. Trafiken från flera enheter i ett hemnät kan dela en publik IPv4-adress genom adressöversättning i routern. [RFC 791](https://www.rfc-editor.org/rfc/rfc791), [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) och [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022).
+
+En URL anger hur en resurs nås. I `https://www.example.org:443/kurser/` är `https` schemat, `www.example.org` värdnamnet, `443` porten och `/kurser/` sökvägen. DNS kan översätta värdnamnet till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare i DNS-hierarkin. [URL-standarden](https://url.spec.whatwg.org/) och [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034).
+
+Om webbadressen saknar portnummer används normalt port 80 för HTTP och 443 för HTTPS. Portnumret hjälper mottagaren att skilja mellan tjänster på samma IP-adress. En webbadress som slutar med `/` kan leda till en standardfil som `index.html` om servern är inställd för det. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) och [Apaches dokumentation om DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex).
+
+### HTTPS och filöverföring
+
+HTTPS skyddar HTTP-trafiken med TLS. Webbläsaren kontrollerar serverns identitet med hjälp av ett certifikat. TLS skyddar också trafiken mot avlyssning och ändring under överföringen.[^ssl] [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
+
+FTP används för att överföra filer. FTPS är FTP med TLS-skydd och kan användas om webbhotellet erbjuder det. [RFC 4217](https://www.rfc-editor.org/rfc/rfc4217).
+
+## Din första webbsida
+
+1. Installera [Visual Studio Code](https://code.visualstudio.com/download) eller [VSCodium](https://vscodium.com/). På Manjaro kan du även söka efter Code – OSS i **Lägg till/Ta bort programvara**.
+2. Skapa en mapp för ditt första webbprojekt och öppna den med **File → Open Folder** i redigeraren.
+3. Skapa filen `index.html` i mappen. Skriv av koden nedan och spara filen.
+4. Öppna filen i webbläsaren. Ändra texten i ett stycke, spara och uppdatera sidan. Du kan också öppna [exempelfilen](kod/forsta-webbsidan/index.html) direkt.
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Min första webbsida</title>
+  </head>
+  <body>
+    <h1>Min första webbsida</h1>
+    <p>Här skriver jag om vad jag lär mig i kursen.</p>
+    <p><a href="https://www.dn.se/">Besök Dagens Nyheter</a>.</p>
+  </body>
+</html>
+```
+
+`lang="sv"` anger sidans språk. UTF-8 gör att sidan kan innehålla bland annat å, ä och ö. Inställningen för visningsområdet hjälper sidan att anpassas till mobilens skärmbredd. [HTML-standarden](https://html.spec.whatwg.org/multipage/semantics.html) och [MDN om visningsområdet](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
+
+Om du vill förhandsgranska sidan via en lokal webbserver kan du installera [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer). Högerklicka sedan på `index.html` och välj **Open with Live Server**. Tillägget uppdaterar sidan när du sparar ändringar.
+
+## Så hänger webbteknikerna ihop
+
+| Teknik | Vad den används till |
+| --- | --- |
+| HTML | Beskriver innehåll och struktur, till exempel rubriker, stycken, listor och länkar. |
+| CSS | Styr presentationen, till exempel layout, färger, typsnitt och animationer. |
+| DOM | Representerar dokumentet som ett träd av noder som JavaScript kan läsa och ändra. |
+| JavaScript | Gör sidan interaktiv, till exempel genom att reagera på klick och uppdatera innehåll. |
+| Serverkod | Tar emot begäranden, behandlar data och kan hämta uppgifter från en databas. |
+| Databas | Lagrar uppgifter, till exempel butikens produkter. En relationsdatabas kan sökas med SQL. |
+| Webb-API | Anger hur program kan begära och utbyta data, ofta i JSON-format. |
+
+[HTML-standarden](https://html.spec.whatwg.org/), [W3C:s översikt över CSS](https://www.w3.org/TR/css/), [DOM-standarden](https://dom.spec.whatwg.org/) och [RFC 8259 om JSON](https://www.rfc-editor.org/rfc/rfc8259).[^html5]
+
+I exempelsidan är elementet `html` förälder till `head` och `body`. Rubriken och styckena är barn till `body`. Ett element kan själv vara både förälder och barn. Stycket runt länken är till exempel barn till `body` och förälder till `a`.
+
+När någon söker efter en jacka i en webbutik kan JavaScript skicka sökordet till butikens API med `fetch()`. Serverkoden kan söka i databasen och svara med en lista över produkter i JSON-format. JavaScript läser svaret och uppdaterar resultatlistan utan att hela sidan laddas om.[^ajax] [Fetch-standarden](https://fetch.spec.whatwg.org/).
+
+```json
+{
+  "produkter": [
+    { "id": 1, "namn": "Regnjacka" },
+    { "id": 2, "namn": "Vinterjacka" }
+  ]
+}
+```
+
+HTML, CSS och JavaScript som körs i webbläsaren ingår i webbplatsens **frontend**. Serverkod och databashantering ingår i dess **backend**. Ett ramverk kan ge färdig struktur och gemensamma funktioner för arbetet i båda delarna.
+
+## Versionshantering med Git
+
+Med Git sparar du versioner av projektets filer i ett **repo**. En **commit** sparar en ögonblicksbild av de ändringar du valt att ta med. En **gren** gör det möjligt att arbeta vidare med en ändring separat och senare sammanfoga arbetet med huvudgrenen.
+
+![Grenen cssextra börjar vid en commit på huvudgrenen och sammanfogas med den efter tre nya commits.](../.img/01-introduktion/introduktion-till-webbutveckling-git-grenar.png)
+
+I bilden heter huvudgrenen `master`. Den kan också heta exempelvis `main`.
+
+Ditt lokala repo finns på din dator. Ett fjärrrepo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärrrepon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. [Pro Git](https://git-scm.com/book/en/v2).
+
+![Två datorer kan skicka ändringar till samma fjärrrepo med push och hämta ändringar med pull.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
+
+## Öppen källkod
+
+En licens för öppen källkod ger rätt att använda, granska, ändra och dela koden enligt licensens villkor. MIT, Apache 2.0 och GPL är exempel på sådana licenser. Proprietär programvara har en licens som kan begränsa åtkomst till källkoden eller rätten att ändra och dela den. [Open Source Initiative](https://opensource.org/osd).
+
+## Läs mer
+
+### Filmer
+
+- [VS Code och den första webbsidan](https://youtu.be/gQjk9c1qTS0) visar hur du skapar och öppnar en HTML-fil.
+- [Linux, filsystemet och terminalen](https://youtu.be/wU3zzmmATBM) introducerar mappar och terminalarbete i Linux.
+
+### Dokument
+
+- [Centralt innehåll](https://docs.google.com/document/d/1IAzeDL5noqnrvMdJGUBYDp7tuyOymPwKMBraHsbGGBs/edit) ger en översikt över kursens innehåll enligt planeringen.
+- [Kunskapskrav för kursen](https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit) är planeringens underlag om bedömning.
+- [Terminologi och begrepp](https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit) samlar begrepp för repetition.
+
+### Externa resurser
+
+- [Referens över HTML-element](https://www.w3schools.com/tags/ref_byfunc.asp) grupperar elementen efter funktion.
+- [Guide till CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) visar hur ett rutnät kan styra sidans layout.
+- [Optimera bilder för webben](https://seo.se/optimera-bilder-for-webben/) tar upp filstorlek och bildformat.
+
+[^ssl]: Äldre material talar ofta om SSL. TLS ersatte SSL, även om uttrycket ”SSL-certifikat” fortfarande används.
+[^html5]: HTML5 var namnet på en tidigare version av standarden. WHATWG underhåller i dag HTML som en löpande uppdaterad standard.
+[^ajax]: AJAX står för Asynchronous JavaScript and XML. Tekniken omfattar även svar i andra format, till exempel JSON.
