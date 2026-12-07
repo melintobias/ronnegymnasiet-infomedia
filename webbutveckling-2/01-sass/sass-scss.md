@@ -25,7 +25,7 @@ Kursens centrala innehåll omfattar ”språk med stöd för variabler för att 
 
 Sass är språket, och det har två syntaxer:[^syntax]
 
-- **SCSS** (filändelsen `.scss`) bygger på CSS. All giltig CSS är också giltig SCSS. Den här genomgången använder SCSS.
+- **SCSS** (filändelsen `.scss`) bygger på CSS. Nästan all giltig CSS är också giltig SCSS. Den här genomgången använder SCSS. [Sass dokumentation om syntax](https://sass-lang.com/documentation/syntax/).
 - **Den indragna syntaxen** (filändelsen `.sass`) är den ursprungliga. Den använder indrag i stället för klammerparenteser och semikolon.
 
 Eftersom SCSS är den vanligaste syntaxen kallas den ofta för Sass. Less är ett annat språk med samma syfte.
@@ -321,7 +321,7 @@ header {
 }
 ```
 
-`style.scss` läser in `_header.scss`. Understrecket och filändelsen skrivs inte ut, och `@use` måste stå först i filen:
+`style.scss` läser in `_header.scss`. Understrecket och filändelsen utelämnas. Placera `@use` före stilreglerna. `@forward` och variabler som används för konfiguration får stå före `@use`. [Sass dokumentation om `@use`](https://sass-lang.com/documentation/at-rules/use/).
 
 ```scss
 @use "header";
