@@ -174,7 +174,7 @@ import Nav from "#components/Nav.svelte";
 
 ### Presentationer
 
-- [Komponenter och navigering](https://docs.google.com/presentation/d/1lc7cDZlgXRNj20g9SrcLkGhCa2muxSm8K70YnAQcVvo/edit?usp=sharing): Hur en sida delas upp i komponenter och hur sidor routas i SvelteKit.
+- [Komponenter och navigering](komponenter-och-navigering.md): Hur en sida delas upp i komponenter och hur sidor routas i SvelteKit.
 - [Reaktivitet med SvelteKit](https://docs.google.com/presentation/d/1roZWLtloZJ3o3wpc2ZI4f0avLMp7ooQxEfAAggzw8og/edit?usp=sharing): JavaScript i HTML, runor och reaktiva variabler.
 
 ### Dokument

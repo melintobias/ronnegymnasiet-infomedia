@@ -1,207 +1,60 @@
-## Bild 1
+---
+titel: Komponenter och navigering i SvelteKit
+kurs: webbutveckling-2
+moment: 02-sveltekit
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [sveltekit, komponenter, routing]
+---
 
-````text
-LÄRDIG
-````
+# Komponenter och navigering i SvelteKit
 
-## Bild 2
+_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-````text
-index.html
-____________
-____________
-____________
-____________
-____________
-style.css
-____________
-____________
-____________
-script.js
-____________
-____________
-____________
-+page.svelte
-____________
-____________
-____________
-____________
-____________
-Header.svelte
-____________
-____________
-Nav.svelte
-____________
-Footer.svelte
-____________
-Separation av kod
-Nedbrytning av kod (SvelteKit)
-Olika sätt att strukturera kod
-````
+## Dela upp en sida
 
-## Bild 3
+På en enkel HTML-sida kan du placera innehåll, stilar och skript i `index.html`, `style.css` och `script.js`. I Svelte kan du dessutom dela upp gränssnittet efter ansvar. Komponenter som `Header.svelte`, `Nav.svelte` och `Footer.svelte` kan innehålla egen markup, kod och stil. Importerade komponentnamn skrivs med stor begynnelsebokstav, som `<Nav />`. HTML-element skrivs med gemener, som `<nav>`.
 
-````text
-Komponenter
-I SvelteKit, liksom React, arbetar man med s.k. komponenter. I SvelteKit kan man betrakta en komponent som en logisk avgränsad del av en webbsida.
-Komponenter har filändelsen .svelte.
-Nedan en avskalad bild av hur komponenten Header.svelte länkar in komponenten Nav.svelte i Header.
-<script>
-importNavfrom'$lib/components/Nav.svelte';
-</script>
-<header>
-   <h1>Välkommen</h1>
-<Nav />
-</header>
-<style>/** css-regler för komponenten */</style>
-Komponenternas namn börjar med en versal för att skilja på komponenter och html-taggar.
-Nav = komponent	nav = html element
-````
+## Sidor och layout
 
-## Bild 4
+| Fil                             | Uppgift                                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/app.html`                  | HTML-mall med `%sveltekit.head%` för rubrikmetadata och `%sveltekit.body%` för appens innehåll. |
+| `src/routes/+page.svelte`       | Startsidan `/`.                                                                                 |
+| `src/routes/about/+page.svelte` | Sidan `/about`.                                                                                 |
+| `src/routes/+layout.svelte`     | Delad layout runt sidorna, till exempel sidhuvud, meny och sidfot.                              |
 
-````text
-Sidor
-I SvelteKit är sidor och komponenter uppbyggda med samma teknik, vilket underlättar.
-Skillnaden är att sidor placeras i katalogen src/routes med namnet +page.svelte och kan därmed renderas.
-Varje undersida skapas i en ny underkatalog i routes. Om du skapar en sida i underkatalogen about (src/routes/about) med namnet +page.svelte kan den visas i webbläsaren genom att i adressfältet skriva
-http://localhost:5173/about
-Detta kallas att sidorna "routas" efter katalognamnet.
-Sidor renderas i app.html
-Sidor (Pages)
-````
+I layouten skickar SvelteKit sidans innehåll som `children`. Layouten anropar `{@render children()}` där sidan ska visas. En sida kan ge dokumentet en egen titel med `<svelte:head>`. En vanlig länk som `<a href="/about">Om oss</a>` räcker för navigering från webbplatsens rot. Om appen körs under en undersökväg kan du skapa länken med `resolve()` från `$app/paths`.[^routing]
 
-## Bild 5
+Följ flödet från [app.html](kod/app-1/src/app.html) via [layouten](kod/app-1/src/routes/+layout.svelte) till [Om-sidan](kod/app-1/src/routes/about/+page.svelte). [Sidhuvudet](kod/app-1/src/lib/components/Header.svelte) använder [menykomponenten](kod/app-1/src/lib/components/Nav.svelte).
 
-````text
-<script>
-importNavfrom'$lib/components/Nav.svelte';
-</script>
-<header>
-   <h1>Välkommen till SvelteKit</h1>
-   <Nav />
-</header>
-<style> /* css */</style>
-Header.svelte
-<html>
-<head>
-   <title>. . .</title>
-</head>
-<body>
-   <header>
-      <h1>Välkommen till SvelteKit</h1>
-      <nav>...</nav>
-   </header>
-   <main>
-      <h2>Min sida</h2>
-      <p>Lite information</p>
-   </main>
-<footer>
-     . . .
-   </footer>
-</body>
-</html>
-app.html
-<script> // JavaScript </script>
-<footer>
-  . . .
-</footer>
-<style> /* css */</style>
-Footer.svelte
-<script> // JavaScript </script>
-<svelte:head>
-   <title>Sida</title>
-</svelte:head>
-   <h2>Min sida</h2>
-   <p>Lite information</p>
-<style> /* css */</style>
-+page.svelte
-<script> // JavaScript </script>
-<nav>
-  . . .
-</nav>
-<style> /* css */</style>
-Nav.svelte
-````
+## Läs mer
 
-## Bild 6
+### Filmer
 
-````text
-<script> // JavaScript </script>
-<svelte:head>
-   <title>Om mig</title>
-</svelte:head>
-<h1>Min sida</h1>
-<!-- Övrig html-kod -->
-<style> /* css */</style>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-   <meta charset="utf-8" />
-   <link rel="icon" href="%svelte.assets%/favicon.png" />
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   %sveltekit.head%
-</head>
-<body>
-<div>%sveltekit.body%</div>
-</body>
-</html>
-about/+page.svelte
-app.html
-SPA = Single Page Application
-````
+- [Snabbguide](https://youtu.be/6uW4EicvPnA): Genomgång av stegen för att starta ett nytt SvelteKit-projekt.
+- [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg): Installation av Node.js och npm, som behövs för att skapa och köra SvelteKit-projekt.
+- [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ): Hur du skapar ett projekt, testkör det och bygger det med Node-adaptern.
+- [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY): Genomgång av projektmallens filer och kataloger och hur du lägger till stöd för SCSS.
+- [4 Sidor, komponenter och layout](https://youtu.be/VAZvWe9LhUw): Hur sidor, komponenter och `+layout.svelte` hänger ihop.
+- [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds): Bygget av den första webbapplikationen med sidor, sidhuvud och sidfot.
+- [5.2 SvelteKit-projekt, del 2 (menyn)](https://youtu.be/Jm100ml3q_8): Menyn som fälls ut på små skärmar och markerar den aktiva sidan.
+- [6.1 Reaktivitet, del 1 (teori)](https://youtu.be/xn6q-vy5gyY): Teorin bakom reaktivitet och runor i Svelte.
+- [6.2 Reaktivitet, del 2 (praktiskt i VS Code)](https://youtu.be/OUKfIn0D9TM): Exemplen om reaktivitet genomgångna i VS Code.
+- [7 Komponenter, props och events](https://youtu.be/7xEVErzTUC8): Hur komponenter tar emot props och skickar händelser vidare.
 
-## Bild 7
+### Dokument
 
-````text
-Rendera med +layout.svelte
-<script>
-importNavfrom'$lib/components/Nav.svelte';
-</script>
-<header>
-   <h1>Välkommen till SvelteKit</h1>
-   <Nav />
-</header>
-<style> /* css */</style>
-Header.svelte
-<!DOCTYPE html>
-<html lang="en">
-<head>
-   <meta charset="utf-8" />
-   %svelte.head%
-</head>
-<body>
-   <div>%svelte.body%</div>
-</body>
-</html>
-app.html
-<script>
-importHeaderfrom'$lib/components/Header.svelte';
-   importFooterfrom'$lib/components/Footer.svelte';
-   import'$lib/global.scss';
-   let { children } = $props();
-</script>
-<Header />
-<main>
-   {@render children()}
-</main>
-<Footer />
-+layout.svelte
-<footer>
-  . . .
-</footer>
-<style>
-   /* css */
-</style>
-Footer.svelte
-<script> // JavaScript </script>
-<svelte:head>
-   <title>Sida</title>
-</svelte:head>
-<main>
-   <h2>Min sida</h2>
-   <p>Lite information</p>
-</main>
-<style> /* css */</style>
-+page.svelte
-````
+- [SvelteKit, kapitel 1–2](sveltekit.md). Genomgången visar hur du skapar och delar upp ett projekt.
+
+### Kod och filer
+
+- [App 1](kod/app-1/README.md). Exemplet innehåller en delad layout och navigering mellan sidorna.
+
+[^routing]: Se [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing), [projektstruktur](https://svelte.dev/docs/kit/project-structure) och [migrering till SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). Originalet använder `$lib`, som byttes till `#lib` i SvelteKit 3.
