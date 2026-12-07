@@ -37,16 +37,4 @@ Använd `user`, `post` och `comment` som utgångspunkt när du läser databassch
 
 ## Läs mer
 
-### Filmer
-
-- [1. Genomgång av funktionaliteten](https://youtu.be/8PC4DSDRENg). Filmen visar vad användarna kan göra i EGY Talk.
-- [2. Backend](https://youtu.be/CzCmH6P_W3c). Filmen handlar om serverkoden och databasåtkomsten.
-- [3. Frontend](https://youtu.be/UeGCkI-OxB0). Filmen handlar om SvelteKit-klienten och hur den använder API:et.
-
-### Dokument
-
-- [Projektbeskrivning](projektbeskrivning.md). Dokumentet anger projektets krav och hur arbetet redovisas.
-
-### Kod och filer
-
-- [EGY Talk-mallen](kod/egytalk-mall/README.md). Här finns PHP-endpoints och modellen för databasåtkomst.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

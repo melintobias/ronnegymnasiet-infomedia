@@ -53,24 +53,11 @@ I originalets bedömningsstöd är kraven på dokumentation efter genomfört arb
 
 ## Läs mer
 
-### Filmer
-
-- [1. Genomgång av funktionaliteten](https://youtu.be/8PC4DSDRENg). Filmen visar vad användarna kan göra i EGY Talk.
-- [2. Backend](https://youtu.be/CzCmH6P_W3c). Filmen handlar om serverkoden och databasåtkomsten.
-- [3. Frontend](https://youtu.be/UeGCkI-OxB0). Filmen handlar om SvelteKit-klienten och hur den använder API:et.
-
-### Presentationer
-
-- [Backend i EGY Talk](egytalk-backend.md). Presentationen kompletterar filmen om serverdelen.
-- [Frontend i EGY Talk](egytalk-frontend.md). Presentationen kompletterar filmen om klientdelen.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 ### Dokument
 
 - [SvelteKit och API](../05-sveltekit-api/sveltekit-api.md). Teorin visar hur SvelteKit hämtar data och tar emot formulär.
-
-### Kod och filer
-
-- [EGY Talk-mallen](kod/egytalk-mall/README.md). Kursens startkod innehåller SvelteKit, PHP och Docker Compose.
 
 ### Externa resurser
 
