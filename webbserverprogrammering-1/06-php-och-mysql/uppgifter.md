@@ -1,342 +1,215 @@
+---
+titel: Uppgifter i PHP och MySQL
+kurs: webbserverprogrammering-1
+moment: 06-php-och-mysql
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
+---
+
+# Uppgifter i PHP och MySQL
+
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [PHP och MySQL](php-och-mysql.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+
 ## Teoriuppgifter
 
-*Lämnas in dessa uppgifter i Fronter.\*
-
-1.  Vad är en SQL-injektion.
-
-2.  Hur kan man skydda sig mot SQL.injektioner?
+1. Vad är en SQL-injektion?
+2. Hur kan du skydda dig mot SQL-injektioner?
 
 ## Praktiska uppgifter
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
-
 ### Uppgift 1
 
-Gör ett PHP-program som skriver ut alla städer som börjar med bokstaven ”Z”
+Skriv ett PHP-program som skriver ut alla städer i databasen `world` som börjar på bokstaven Z.
 
 ### Uppgift 2
 
-Skapa en enkel webbplats där man kan söka efter städer. Resultatet skall presentera staden och antalet invånare. Sortering ska ske efter städernas namn.
+Skapa en enkel webbplats där besökaren kan söka efter städer. Visa stadens namn och antal invånare, sorterat efter namn.
 
 ### Uppgift 3
 
-Skapa en enkel webbplats, där man kan lägga till användare i tabellen user.
+Skapa en enkel webbplats där besökaren kan lägga till användare i tabellen `user`.
 
-### ⬈Uppgift 4
+### Uppgift 4 (svårare)
 
-Utgå från en tidigare uppgift i moment 3 eller 4.
+Utgå från en uppgift i moment 3 eller 4. Skapa en webbplats där olika användare kan logga in. Hämta användarna från tabellen `user` i databasen `egytalk`.
 
-Skapa en webbplats där olika användare kan logga in.
-
-Användarinformation hämtas från tabellen *user* i databasen egytalk.
-
-### Uppgifter på API med db world
+## API:er med databasen world
 
 ### Uppgift 5
 
-Skapa ett API som returnerar alla länder med namn, antal invånare och landskod i json-formatet. Beskrivs i film och teori.
+Skapa ett API som returnerar namn, antal invånare och landskod för alla länder som JSON. Genomgången och filmen om API:er visar hur.
 
 ### Uppgift 6
 
-Skapa ett API som ovan men tar emot en parameter "name". API:et skall returnera alla länder som börjar med "name" i json-formatet. Anropet av API:et kan se ut som nedan. Beskrivs i film.
+Skapa ett API som ovan, men som tar emot parametern `name` och returnerar alla länder vars namn börjar på värdet. Filmen visar hur. Anropet kan se ut så här:
 
-localhost/api/getcountriesbyname.php?name=sw
+```text
+http://localhost/api/getcountriesbyname.php?name=sw
+```
 
 ### Uppgift 7
 
-Skapa ett API som tar emot landskoden som parameter och returnerar alla städer i aktuellt land. Valfri information om städerna skall returneras i json-formatet. API:et kan se ut som nedan.
+Skapa ett API som tar emot en landskod och returnerar alla städer i landet som JSON. Välj själv vilka uppgifter om städerna som ska ingå. Anropet kan se ut så här:
 
-***localhost/api/getcities.php?code=swe***
+```text
+http://localhost/api/getcities.php?code=swe
+```
 
-## Uppgifter på API med databasen egytalk
+## API:er med databasen egytalk
 
-|  |  |
-|----|----|
-| ![](../.img/06-php-och-mysql/uppgifter-1.png) | Uppgifterna kommer till nytta i slutprojektet för Webbutveckling 2 på de högsta betygsnivåerna, |
+Uppgifterna är användbara i slutprojektet i Webbutveckling 2 på de högre betygsnivåerna.
 
-Utgå från MVC-arkitekturen. Som **modell** skapar du klassen ***DbEgyTalk.php*** eller ***dbFunctions.php*** enligt teorin. ***Controllern*** blir de API:er du skalpar.
+Utgå från [MVC](php-och-mysql.md#mvc-separera-logiken-fördjupning). Modellen är klassen `DbEgyTalk` eller funktionerna i `dbFunctions.php` från genomgången. Kontrollerna är API:erna som du skapar.
 
-### **⬈**Uppgift 8
+### Uppgift 8 (svårare)
 
-Skapa metoden/funktionen ***getUserFromUid(\$uid)*** i ***DbEgyTalk.php*** eller ***getUserFromUid(\$db, \$uid)*** i ***dbFunctions.php***.
+Skapa metoden `getUserFromUid($uid)` i `DbEgyTalk.php`, eller funktionen `getUserFromUid($db, $uid)` i `dbFunctions.php`. Den liknar metoden `auth()`, men returnerar inte lösenordshashen.
 
-Metoden kommer och bör ha stora likheter med metoden ***auth(\$userName, \$passWord)***.
+Metoden är svår att testa innan du har ett projekt som använder den. Den behövs för projekt som kräver inloggning, till exempel slutprojektet EGY Talk.
 
-Det är svårt att kontrollera metoden innan du börjat med ett eventuellt framtida projekt. Metoden behövs för att kunna bygga vidare på ett projekt som kräver inloggning/autentisering. (Slutprojekt EgyTalk)
+### Uppgift 9 (svårare)
 
-### ⬈Uppgift 9
+Skapa ett API som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit. Svaret kan se ut så här:
 
-Skapa ett API som tar emot ett uid och returnerar alla postade inlägg av personen med angivet uid.
+```json
+[
+    {
+        "pid": 1,
+        "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+        "post_txt": "Jag mår bra i dag",
+        "date": "2022-10-27 20:22:34"
+    },
+    {
+        "pid": 3,
+        "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+        "post_txt": "Kul fest i går",
+        "date": "2022-10-20 19:33:09"
+    }
+]
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><mark>{</mark></p>
-<p><mark>"posts": [</mark></p>
-<p><mark>{</mark></p>
-<p><mark>"pid": 3,</mark></p>
-<p><mark>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</mark></p>
-<p><mark>"post_txt": "Kalle!",</mark></p>
-<p><mark>"date": "2022-10-27T15:01:54.000Z"</mark></p>
-<p><mark>},</mark></p>
-<p><mark>{</mark></p>
-<p><mark>"pid": 8,</mark></p>
-<p><mark>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</mark></p>
-<p><mark>"post_txt": "Skall på konsert i kväll. Häng på!",</mark></p>
-<p><mark>"date": "2022-11-01T17:39:15.000Z"</mark></p>
-<p><mark>}</mark></p>
-<p><mark>]</mark></p>
-<p><mark>}</mark></p></td>
-</tr>
-</tbody>
-</table>
+### Uppgift 10 (svårast)
 
-### ⬆Uppgift 10
+Ändra API:et från uppgift 9 så att det även returnerar kommentarerna till varje inlägg. Svaret ska visa vem som skrev varje kommentar och när.
 
-Skapa ett API som tar emot ett uid och returnerar alla postade inlägg med kommentarer. Vem som skrivit kommentarerna och när skall även framgå i resultatet.
+Algoritm:
 
-Modifiera det du gjorde i uppgift 9.
+1. Hämta personens alla inlägg och spara dem i arrayen `$posts`.
+2. Loopa igenom `$posts` och hämta kommentarerna till varje inlägg.
+3. Lägg kommentarerna i inlägget under en ny nyckel, till exempel `comments`.
 
-Algoritm
+Anropet kan se ut så här:
 
-1.  Hämta alla poster för en person som sparas i arrayen **posts**.
+```text
+http://localhost/api/getpostsbyuid.php?uid=faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d
+```
 
-2.  Loopa igenom arrayen posts
+Svaret kan se ut så här:
 
-3.  och hämta alla kommentarer till varje post
+```json
+[
+    {
+        "pid": 1,
+        "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+        "post_txt": "Jag mår bra i dag",
+        "date": "2022-10-27 20:22:34",
+        "comments": [
+            {
+                "cid": 1,
+                "pid": 1,
+                "comment_txt": "Skönt att höra!",
+                "date": "2022-10-27 21:05:10",
+                "uid": "79a8c722-887a-492a-8f4e-3d5b6c7e8f90",
+                "firstname": "Eva",
+                "surname": "Hansson"
+            }
+        ]
+    },
+    {
+        "pid": 3,
+        "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+        "post_txt": "Kul fest i går",
+        "date": "2022-10-20 19:33:09",
+        "comments": [
+            {
+                "cid": 2,
+                "pid": 3,
+                "comment_txt": "Det var det!",
+                "date": "2022-10-21 09:12:44",
+                "uid": "1180012d-57f3-4dc4-9a1e-0c2f6d1b7a10",
+                "firstname": "Henrik",
+                "surname": "Bygren"
+            },
+            {
+                "cid": 3,
+                "pid": 3,
+                "comment_txt": "Håller med.",
+                "date": "2022-10-21 11:30:02",
+                "uid": "72036e5c-517d-11ed-bdc3-0242ac120002",
+                "firstname": "Felix",
+                "surname": "Fellert"
+            }
+        ]
+    }
+]
+```
 
-4.  Lägg till i arrayen, posts, kommentarerna till den aktuella posten. Ett nytt associativt index behövs. I mitt fall "comments", se nedan på resultatet av körningen.
+### Uppgift 11 (svårast)
 
-**Exempel:** http://localhost/api/getpostbyuid.php?uid=4f998b98-585e-11ed-807c-0242ac1e0003
+Skapa ett API som returnerar alla inlägg med kommentarer. Svaret ska visa vem som skrev varje inlägg och kommentar och när.
 
-Resultat
+Anropet kan se ut så här:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>[</p>
-<p>{</p>
-<p>"pid": 3,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Kalle!",</p>
-<p>"date": "2022-10-27T15:01:54.000Z",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 2,</p>
-<p>"pid": 3,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"comment_txt": "Bra",</p>
-<p>"date": "2022-11-02T07:27:15.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Skall på konsert i kväll. Häng på!",</p>
-<p>"date": "2022-11-01T17:39:15.000Z",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 3,</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "Test 1",</p>
-<p>"date": "2022-11-02T09:07:51.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>},</p>
-<p>{</p>
-<p>"cid": 5,</p>
-<p>"pid": 8,</p>
-<p>"uid": "9d6e1ae5-59ea-11ed-a460-0242c0a81002",</p>
-<p>"comment_txt": "Jepp! Du har rätt.",</p>
-<p>"date": "2022-12-02T08:24:17.000Z",</p>
-<p>"firstname": "Björn",</p>
-<p>"surname": "Åberg"</p>
-<p>}</p>
-<p>]</p>
-<p>}</p>
-<p>]</p></td>
-</tr>
-</tbody>
-</table>
+```text
+http://localhost/api/getallposts.php
+```
 
-### ⬆Uppgift 11
+Början av svaret kan se ut så här:
 
-Skapa ett API som returnerar alla postade inlägg med kommentarer. Vem som skrivit inlägg och kommentarerna samt när ska även framgå i resultatet.
-
-**Exempel:** http://localhost/api/getallposts.php
-
-Resultat
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>[</p>
-<p>{</p>
-<p>"pid": 3,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Kalle!",</p>
-<p>"date": "2022-10-27T15:01:54.000Z",</p>
-<p>"firstname": "Anders",</p>
-<p>"surname": "Larsson",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 2,</p>
-<p>"pid": 3,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"comment_txt": "Bra",</p>
-<p>"date": "2022-11-02T07:27:15.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 1,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Hej",</p>
-<p>"date": "2022-10-30T15:01:02.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 1,</p>
-<p>"pid": 1,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "Kommentar från Henrik Bygren eller...",</p>
-<p>"date": "2022-11-02T07:20:22.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>},</p>
-<p>{</p>
-<p>"cid": 6,</p>
-<p>"pid": 1,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "asdas",</p>
-<p>"date": "2024-01-24T08:14:32.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 5,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Bra skrivet.",</p>
-<p>"date": "2022-11-01T08:36:51.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 4,</p>
-<p>"pid": 5,</p>
-<p>"uid": "4556c7b3-59c0-11ed-bf0e-0242ac1f0002",</p>
-<p>"comment_txt": "Kul det du skriver!",</p>
-<p>"date": "2022-12-02T09:21:52.000Z",</p>
-<p>"firstname": "Filip",</p>
-<p>"surname": "Älgström"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 6,</p>
-<p>"uid": "ffa6fea0-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Intressant inlägg!",</p>
-<p>"date": "2022-11-01T09:36:51.000Z",</p>
-<p>"firstname": "Mia",</p>
-<p>"surname": "Johansson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 7,</p>
-<p>"uid": "ffa6fea0-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "KOmmer hem idag.",</p>
-<p>"date": "2022-11-01T08:39:15.000Z",</p>
-<p>"firstname": "Mia",</p>
-<p>"surname": "Johansson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f999910-585e-11ed-807c-0242ac1e0003",</p>
-<p>"post_txt": "Skall på konsert i kväll. Häng på!",</p>
-<p>"date": "2022-11-01T17:39:15.000Z",</p>
-<p>"firstname": "Anders",</p>
-<p>"surname": "Larsson",</p>
-<p>"comments": [</p>
-<p>{</p>
-<p>"cid": 3,</p>
-<p>"pid": 8,</p>
-<p>"uid": "4f998b98-585e-11ed-807c-0242ac1e0003",</p>
-<p>"comment_txt": "Test 1",</p>
-<p>"date": "2022-11-02T09:07:51.000Z",</p>
-<p>"firstname": "Henrik",</p>
-<p>"surname": "Bygren"</p>
-<p>},</p>
-<p>{</p>
-<p>"cid": 5,</p>
-<p>"pid": 8,</p>
-<p>"uid": "9d6e1ae5-59ea-11ed-a460-0242c0a81002",</p>
-<p>"comment_txt": "Jepp! Du har rätt.",</p>
-<p>"date": "2022-12-02T08:24:17.000Z",</p>
-<p>"firstname": "Björn",</p>
-<p>"surname": "Åberg"</p>
-<p>}</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 9,</p>
-<p>"uid": "4556c4c5-59c0-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Hej Test",</p>
-<p>"date": "2023-03-31T08:49:47.000Z",</p>
-<p>"firstname": "Ajna",</p>
-<p>"surname": "Andersson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 10,</p>
-<p>"uid": "79e89465-5b5b-11ed-9e4f-0242c0a82002",</p>
-<p>"post_txt": "Jobbigt med SQL-prov!!",</p>
-<p>"date": "2023-05-15T08:17:48.000Z",</p>
-<p>"firstname": "Börje",</p>
-<p>"surname": "Nilsson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 11,</p>
-<p>"uid": "ffa6fbc4-59bf-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Jag skall gå på Studentbalen om ni andra går.",</p>
-<p>"date": "2023-05-07T08:13:18.000Z",</p>
-<p>"firstname": "Lisa",</p>
-<p>"surname": "Svensson",</p>
-<p>"comments": []</p>
-<p>},</p>
-<p>{</p>
-<p>"pid": 12,</p>
-<p>"uid": "4556c4c5-59c0-11ed-bf0e-0242ac1f0002",</p>
-<p>"post_txt": "Kul!",</p>
-<p>"date": "2024-02-05T09:27:53.000Z",</p>
-<p>"firstname": "Ajna",</p>
-<p>"surname": "Andersson",</p>
-<p>"comments": []</p>
-<p>}</p>
-<p>]</p></td>
-</tr>
-</tbody>
-</table>
+```json
+[
+    {
+        "pid": 5,
+        "uid": "1180012d-57f3-4dc4-9a1e-0c2f6d1b7a10",
+        "post_txt": "Mycket för lite",
+        "date": "2022-11-02 07:55:58",
+        "firstname": "Henrik",
+        "surname": "Bygren",
+        "comments": [
+            {
+                "cid": 4,
+                "pid": 5,
+                "comment_txt": "Haha, sant.",
+                "date": "2022-11-02 08:10:31",
+                "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
+                "firstname": "Julia",
+                "surname": "Mak"
+            }
+        ]
+    },
+    {
+        "pid": 4,
+        "uid": "79a8c722-887a-492a-8f4e-3d5b6c7e8f90",
+        "post_txt": "Det här tycker jag fler borde läsa",
+        "date": "2022-11-01 23:55:21",
+        "firstname": "Eva",
+        "surname": "Hansson",
+        "comments": []
+    }
+]
+```
 
 ### Uppgift 12
 
-Se till att api:ets inlägg och kommentarer sorteras i datumordning.
+Se till att API:ernas inlägg och kommentarer sorteras efter datum.[^format]
+
+[^format]: Tidigare visade exemplen datum som `2022-10-27T15:01:54.000Z` och svaret i uppgift 9 låg under nyckeln `posts`. Det formatet kommer från ett API skrivet i JavaScript. PHP och PDO returnerar datum från MariaDB som `2022-10-27 20:22:34`. Exemplen här är körda med PHP 8.5 och MariaDB 11.8.
