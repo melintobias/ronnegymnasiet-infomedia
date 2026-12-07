@@ -25,11 +25,11 @@ Exempel som du bör testa själv är markerade med 🛠️.
 
 Ett **API** (_Application Programming Interface_) är ett gränssnitt som låter olika program eller system kommunicera med varandra. Det fungerar som en mellanhand som gör att data kan delas på ett strukturerat sätt, till exempel när en webbsida hämtar data från en server.
 
-### REST API
+### REST och HTTP-API:er
 
-Ett **REST API** är ett sätt för olika system att kommunicera över internet, oftast med HTTP-förfrågningar.[^rest]
+**REST** är en arkitekturstil för distribuerade system. Ett REST-API identifierar resurser och överför representationer av dem med ett enhetligt gränssnitt. Exemplen i det här dokumentet använder HTTP-API:er.[^rest]
 
-Vid anropen används olika metoder: GET, POST, PUT, PATCH och DELETE. Metoden anges vid anropet, men GET är standard och behöver inte anges.
+HTTP har metoder som `GET`, `POST`, `PUT`, `PATCH` och `DELETE`. `GET` är standard i `fetch()` och används normalt när du öppnar en adress i webbläsaren.
 
 Många API:er går att testa direkt i webbläsaren, med metoden GET. Webbläsaren anropar API:et, som skickar tillbaka ett resultat. Testa med kursens egna test-API:er.
 
@@ -351,7 +351,7 @@ Vi utgår från API:et <https://data.egyweb.se/api/company>, som har fyra endpoi
 | `updateCustomer.php` | Uppdaterar en kunds uppgifter      | PUT    |
 | `deleteCustomer.php` | Tar bort en kund                   | DELETE |
 
-API:et är av typen **CRUD** (_create, read, update, delete_), som är den vanligaste typen av API. Metoden ska alltid anges, utom GET, som är standard. Därför har vi i de tidigare exemplen kunnat anropa API:er från webbläsarens adressfält.
+API:et erbjuder **CRUD** (_create, read, update, delete_). I `fetch()` anger du en metod när anropet ska använda något annat än `GET`.
 
 API:et arbetar mot tabellen `customer`. Från början innehåller den följande kunder, men innehållet ändras när ni testar API:et:
 
@@ -373,7 +373,7 @@ Dokumentationen för kundregistret: <https://data.egyweb.se/api/company/doc.html
 
 I JavaScript anropar du ett API (en endpoint) med funktionen `fetch`. Anropet kan använda metoderna GET, POST, PUT, PATCH och DELETE. GET är standard, och det är den metoden webbläsaren har använt i de tidigare exemplen.
 
-`fetch` är asynkron och returnerar ett promise. Oftast skriver man `await` före anropet. Då väntar funktionen på resultatet innan den kör nästa rad, och `await` får bara användas i en funktion som är deklarerad med `async`. Det förklaras närmare i [Fördjupning i JavaScript](js-fordjupning.md#async-och-await).
+`fetch` är asynkron och returnerar ett promise. Med `await` väntar den aktuella funktionen på svaret innan den fortsätter. Använd `await` i en `async`-funktion eller på toppnivån i en JavaScript-modul. Se [Fördjupning i JavaScript](js-fordjupning.md#async-och-await).
 
 ```js
 async function fetchCustomers() {
@@ -384,17 +384,18 @@ async function fetchCustomers() {
 fetchCustomers(); // Anropar API:et
 ```
 
-Svaret från `fetch` innehåller inte bara datan utan även metadata, till exempel statuskoden. JSON-datan läses ut med ett nytt asynkront anrop, `response.json()`:
+Svaret från `fetch` innehåller en statuskod. Kontrollera `response.ok` före behandling av ett lyckat svar. Läs sedan JSON-innehållet med det asynkrona anropet `response.json()`. [Fetch-standarden](https://fetch.spec.whatwg.org/#fetch-method).
 
 ```js
 async function fetchCustomers() {
   const url = "https://data.egyweb.se/api/company/readCustomer.php";
   const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const customers = await response.json();
   console.log(customers);
 }
 
-fetchCustomers(); // Anropar API:et
+fetchCustomers().catch((error) => console.error("Kunde inte läsa kunderna.", error));
 ```
 
 ### readCustomer.php med fetch (READ – GET)
@@ -423,6 +424,7 @@ All data från API:et skrivs ut i konsolen.
       async function getCustomers() {
         const url = "https://data.egyweb.se/api/company/readCustomer.php";
         const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const customers = await response.json();
         for (const customer of customers) {
           console.log("Namn: " + customer.name);
@@ -439,7 +441,7 @@ All data från API:et skrivs ut i konsolen.
         }
       }
 
-      getCustomers();
+      getCustomers().catch((error) => console.error("Kunde inte läsa kunderna.", error));
     </script>
   </body>
 </html>
@@ -472,6 +474,7 @@ Här bygger JavaScript-koden upp synliga element på webbsidan. Det är inte hel
       async function getCustomers() {
         const url = "https://data.egyweb.se/api/company/readCustomer.php";
         const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const customers = await response.json();
         renderCustomers(customers);
       }
@@ -497,7 +500,10 @@ Här bygger JavaScript-koden upp synliga element på webbsidan. Det är inte hel
         }
       }
 
-      getCustomers();
+      getCustomers().catch((error) => {
+        document.getElementById("customers").textContent = "Kunde inte läsa kunderna.";
+        console.error(error);
+      });
     </script>
   </body>
 </html>
@@ -512,7 +518,8 @@ I SvelteKit hade samma sida kunnat se ut så här. HTML och JavaScript ligger i 
   async function getCustomers() {
     const url = "https://data.egyweb.se/api/company/readCustomer.php";
     const response = await fetch(url);
-    return await response.json();
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
   }
 </script>
 
@@ -526,6 +533,8 @@ I SvelteKit hade samma sida kunnat se ut så här. HTML och JavaScript ligger i 
       </address>
       <hr />
     {/each}
+  {:catch error}
+    <p>Kunde inte läsa kunderna. {error.message}</p>
   {/await}
 </section>
 ```
@@ -644,7 +653,7 @@ Det finns ett [fullständigt exempel med CSS och felhantering](kund-api-kod.md).
 
 ### updateCustomer.php med fetch (UPDATE – PUT)
 
-Endpointen uppdaterar en kund i registret. Här skickar vi datan som en JSON-body, alltså i formatet JSON. Det är det vanligaste sättet att skicka data till API:er.
+Kursens endpoint accepterar `PUT` med bara de kundfält som ska ändras, tillsammans med kundens ID. Det är kurs-API:ets kontrakt. I HTTP betyder `PUT` normalt att skapa eller ersätta resursens tillstånd, medan `PATCH` används för att beskriva partiella ändringar. [RFC 9110 om PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4) och [RFC 5789 om PATCH](https://www.rfc-editor.org/rfc/rfc5789.html#section-2).
 
 `JSON.stringify()` gör om ett JavaScript-objekt till en JSON-sträng, alltså tvärtom mot `JSON.parse()`.
 
@@ -657,6 +666,7 @@ const url = "https://data.egyweb.se/api/company/updateCustomer.php";
 const response = await fetch(url, {
   headers: {
     Authorization: "Key " + apiKey,
+    "Content-Type": "application/json",
   },
   method: "PUT",
   body: JSON.stringify(data),
@@ -694,6 +704,7 @@ Exemplet ändrar `name` och `zipcode` för kunden med `id` 2. Byt gärna kund oc
         const response = await fetch(url, {
           headers: {
             Authorization: "Key " + apiKey,
+            "Content-Type": "application/json",
           },
           method: "PUT",
           body: JSON.stringify(data),
@@ -886,7 +897,7 @@ const response = await fetch(url, {
 - [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch): MDN:s guide till `fetch`.
 - [Working with JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON): MDN:s introduktion till JSON i JavaScript.
 
-[^rest]: REST står för _Representational State Transfer_. Se MDN, [REST](https://developer.mozilla.org/en-US/docs/Glossary/REST).
+[^rest]: REST står för _Representational State Transfer_. [Roy Fieldings beskrivning av REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
 
 [^json]: MDN, [JSON](https://developer.mozilla.org/en-US/docs/Glossary/JSON). Tidigare stod det att JSON är det format som JavaScript lagrar sina objekt i. Det stämmer inte: objekt i JavaScript kan till exempel innehålla funktioner, vilket JSON inte kan.
 

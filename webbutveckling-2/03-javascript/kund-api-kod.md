@@ -22,6 +22,8 @@ Exemplen har två formulär med gemensam JavaScript och CSS. Servera mappen `kod
 - [Skapa kund](kod/kund-api/index.html) skickar namn, adress och telefon till `createCustomer.php` med `POST`. `FormData` samlar fälten och webbläsaren sätter innehållstypen.
 - [Uppdatera kund](kod/kund-api/uppdatera.html) skickar kundens numeriska ID och de ifyllda ändringarna till `updateCustomer.php` med `PUT` och `Content-Type: application/json`. Tomma fält utelämnas för att deras värden ska bevaras.
 
+Om du kör exemplen från en annan origin måste kund-API:et godkänna webbläsarens CORS-förkontroll. Det gäller bland annat metoden `PUT` och anropshuvudena `Authorization` och `Content-Type: application/json`. [Fetch-standarden om CORS-förkontroll](https://fetch.spec.whatwg.org/#cors-preflight-fetch).
+
 [JavaScript-filen](kod/kund-api/customer.js) kontrollerar `response.ok`, visar API:ets felmeddelande som text och återaktiverar formuläret efter anropet. Testnyckeln skickas i `Authorization` och ingår inte i formulärdatan. En nyckel som används från webbläsaren är synlig där, så i en riktig applikation med en hemlig API-nyckel ska anropet göras från servern.[^api]
 
 ## Läs mer

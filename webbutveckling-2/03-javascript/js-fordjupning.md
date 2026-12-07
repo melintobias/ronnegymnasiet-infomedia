@@ -607,7 +607,7 @@ Ett **promise** är ett objekt som representerar resultatet av en asynkron opera
 
 JavaScript har den inbyggda funktionen `fetch`, som hämtar data från till exempel ett API. `fetch` är asynkron och returnerar ett promise. Det arbetar vi med i [JavaScript och API](js-api.md).
 
-Oftast skriver man `await` före anropet av `fetch`. Då väntar funktionen på resultatet innan den kör nästa rad, medan resten av sidan fortsätter att fungera. `await` får bara användas i en funktion som är deklarerad med `async`.[^await] Förenklat kan det se ut så här:
+Med `await` väntar den aktuella funktionen på resultatet innan den fortsätter. Under tiden kan resten av sidan fortsätta fungera. Använd `await` i en `async`-funktion eller på toppnivån i en JavaScript-modul.[^await]
 
 ```js
 async function fetchCustomers() {
@@ -624,13 +624,14 @@ fetchCustomers(); // Anropar API:et
 async function fetchCustomers() {
   const url = "https://data.egyweb.se/api/company/readCustomer.php";
   const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const customers = await response.json();
   for (const customer of customers) {
     console.log(customer.name);
   }
 }
 
-fetchCustomers(); // Anropar API:et
+fetchCustomers().catch((error) => console.error("Kunde inte läsa kunderna.", error));
 ```
 
 Resultatet skrivs ut i webbläsarens konsol (högerklicka, välj **Inspektera** och sedan **Console**).[^fel]
@@ -759,9 +760,9 @@ Moduler fungerar inte när du öppnar HTML-filen direkt från datorn (`file://`)
 
 [^promise]: MDN, [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Tidigare beskrev materialet `Promise` som en klass vars instans utför den asynkrona operationen. Själva operationen, till exempel en nätverksförfrågan, utförs av webbläsaren. Ett promise håller bara reda på resultatet.
 
-[^await]: Undantaget är JavaScript-moduler, där `await` även får användas utanför funktioner. Se MDN, [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await).
+[^await]: [ECMAScript-standarden om moduler](https://tc39.es/ecma262/#sec-module-semantics).
 
-[^fel]: I riktiga applikationer bör du även hantera fel, till exempel med `try...catch` och genom att kontrollera `response.ok`. Se MDN, [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#checking_response_status).
+[^fel]: `fetch()` kan uppfylla sitt promise även vid HTTP-fel. `response.ok` skiljer lyckade HTTP-svar från sådana fel. Det avslutande `catch` hanterar även nätverksfel. [Fetch-standarden](https://fetch.spec.whatwg.org/#fetch-method).
 
 [^moduler]: MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
 

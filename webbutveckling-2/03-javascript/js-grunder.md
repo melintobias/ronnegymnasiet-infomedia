@@ -42,7 +42,21 @@ Filmer:
 
 Ett HTML-dokument består av ett antal så kallade dokumentobjekt. Objekten kan beskrivas med en trädstruktur, DOM-trädet.[^dom]
 
-![DOM-trädet för ett dokument med head, title, body, h1 och en tabell med två rader](../.img/03-javascript/js-grunder-dom-trad.png)
+```text
+html
+├── head
+│   └── title
+└── body
+    ├── h1
+    └── table
+        └── tbody
+            ├── tr
+            │   ├── td
+            │   └── td
+            └── tr
+                ├── td
+                └── td
+```
 
 Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
 
@@ -54,18 +68,22 @@ Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
   <body>
     <h1></h1>
     <table>
-      <tr>
-        <td></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td></td>
-        <td></td>
-      </tr>
+      <tbody>
+        <tr>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
     </table>
   </body>
 </html>
 ```
+
+Om du utelämnar `tbody` i den här HTML-koden infogar webbläsaren ändå elementet i DOM-trädet. [HTML-standarden om tabelltolkning](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-intable).
 
 ## Programmera i JavaScript
 
@@ -73,7 +91,7 @@ Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
 
 #### let
 
-Variabler i JavaScript deklareras med nyckelordet `let`. Det går att skapa variabler utan nyckelord, men då blir de globala. Det ska du undvika.[^global]
+Använd `let` för variabler som ska kunna tilldelas ett nytt värde. Tilldelning till ett odeklarerat namn kan skapa en global egenskap i ett vanligt, icke-strikt skript. I strikt kod, inklusive JavaScript-moduler, ger tilldelningen `ReferenceError`.[^global]
 
 ```js
 let x = 5;
@@ -1302,7 +1320,7 @@ Om arrow-funktionen har exakt **en** parameter behövs inga parenteser: `e => { 
 
 [^dom]: MDN, [Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).
 
-[^global]: I _strict mode_, som gäller automatiskt i bland annat JavaScript-moduler, blir det i stället ett fel. Se MDN, [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
+[^global]: [ECMAScript-standarden om tilldelning](https://tc39.es/ecma262/#sec-putvalue).
 
 [^let]: MDN, [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let). Tidigare länkade materialet till W3Schools.
 
