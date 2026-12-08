@@ -31,7 +31,7 @@ Som programmerare behöver du vara noggrann och kunna ge enkla, tydliga instrukt
 
 ### Programmeringsspråk
 
-Det finns många programmeringsspråk, och de skiljer sig åt beroende på vad de används till. Vissa används för program på webbservrar, andra för 3D-spel. Men processorn förstår bara ett språk: ***maskinkod***.
+Det finns många programmeringsspråk, och de skiljer sig åt beroende på vad de används till. Vissa används för program på webbservrar. Andra används för 3D-spel. Men processorn förstår bara ett språk: ***maskinkod***.
 
 #### Hur instruerar man en dator med ett språk den inte förstår?
 
@@ -45,7 +45,7 @@ Det mest maskinnära språket är ***assembler***. Dess instruktioner motsvarar 
 
 #### Varför räcker inte assembler?
 
-Assembler kan liknas vid att vägleda en person som är helt vilse. Du måste ge detaljerade instruktioner: gå 125 meter rakt fram, sväng 90° höger, fortsätt 293 meter, sväng 90° vänster och så vidare.
+Assembler kan liknas vid att vägleda en person som är helt vilse. Du måste till exempel ange att personen ska gå 125 meter rakt fram, svänga 90° höger, fortsätta 293 meter, svänga 90° vänster och så vidare.
 
 Det är betydligt enklare att skriva in en adress i en karttjänst och låta den ta fram vägbeskrivningen. På samma sätt fungerar ***högnivåspråk***: varje instruktion översätts till flera maskininstruktioner. Det gör det mycket enklare att skapa stora program med god struktur.
 
@@ -62,7 +62,7 @@ Olika språk har utvecklats för olika tillämpningar. Språk för webbservrar h
 
 #### Utvecklas nya programmeringsspråk?
 
-Nya språk kommer ständigt för att möta nya krav på mjukvaruutveckling. Vissa överlever, andra inte. Kotlin är ett exempel: språket kom 2016 och är sedan 2019 Googles förstahandsval för Android-appar. [Android Developers](https://developer.android.com/kotlin/first).
+Nya språk kommer ständigt för att möta nya krav på mjukvaruutveckling. Vissa överlever. Andra gör det inte. Kotlin är ett exempel: språket kom 2016 och är sedan 2019 Googles förstahandsval för Android-appar. [Android Developers](https://developer.android.com/kotlin/first).
 
 ***Objektorienterad programmering*** (OOP) är ett av de mest spridda sätten att strukturera program, och Java bygger på det. I OOP delar man upp koden i moduler, *objekt*. Det liknar biltillverkning, där bottenplatta, motor, hjul och kaross utvecklas var för sig och sedan sätts ihop. Samma bottenplatta och motor kan användas i flera bilmodeller. På samma sätt har objekten i ett program avgränsade uppgifter och egenskaper.
 
