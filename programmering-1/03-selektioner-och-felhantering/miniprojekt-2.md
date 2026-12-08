@@ -1,67 +1,68 @@
-**Detta projekt bygger vidare på Miniprojekt 1. Spelet skall förbättras. Om du inte har importerat projektet finns det en länk till detta i Miniprojekt 1.**
+---
+titel: Miniprojekt 2
+kurs: programmering-1
+moment: 03-selektioner-och-felhantering
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, selektion, kollisionshantering]
+---
+
+# Miniprojekt 2
+
+_Programmering 1 · Moment 3 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+**Projektet bygger vidare på [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen [kod/miniprojekt-1](../02-introduktion-till-java/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Uppgifter markerade med ↑ är svårare.
 
 ## Programmet
 
-I projektet kommer ni endast skriva kod i *GameUpdate.java*. I Klassen finns 4 variabler deklarerade.
+Du skriver bara kod i `GameUpdate.java`. I klassen finns fyra variabler:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>int</strong> greenX = 900, greenY = 200;</p>
-<p><strong>int</strong> greyX = 10, greyY = 200;</p></td>
-</tr>
-</tbody>
-</table>
+```java
+int greenX = 900, greenY = 200;
+int greyX = 10, greyY = 200;
+```
 
-Detta är koordinaterna för de två olika flygplanen, ett grått och ett grönt.
+Variablerna är koordinaterna för de två flygplanen, ett grönt och ett grått. När en tangent är nedtryckt körs metoden som hör till tangenten. Den här metoden körs när vänster piltangent är nedtryckt:
 
-När en viss knapp trycks ner kommer den kod som är kopplad till knappen att köras.
+```java
+/**
+ * Anropas då vänster piltangent trycks ner
+ */
+public void leftKey() {
+    greenX = 10;
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>/**</p>
-<p>* Anropas då vänster piltangent trycks ner</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>void</strong> leftKey(){</p>
-<p>greenX = 10;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Skärmens koordinatsystem har origo i det övre vänstra hörnet, och y-koordinaten ökar nedåt. I spelet har det nedre högra hörnet koordinaten (1024, 720).
 
-Här är koden som körs då vänster piltangent trycks ner.
+![Skärmens koordinatsystem med origo (0, 0) uppe till vänster, x-axeln till 1024 åt höger och y-axeln till 720 nedåt.](../.img/02-introduktion-till-java/miniprojekt-1-1-koordinatsystem.png)
 
-Koordinatsystemet för en skärm är annorlunda mot ett vanligt koordinatsystem, då origo ligger i övre vänstra hörnet. Y-koordinaterna ökar positivt i vertikal riktning.
+När en bild ritas ut på en koordinat hamnar bildens övre vänstra hörn där.
 
-![](../.img/03-selektioner-och-felhantering/miniprojekt-2-1.png)
+![Det grå planet i en rektangel. Koordinaten (greyX, greyY) pekar på rektangelns övre vänstra hörn.](../.img/03-selektioner-och-felhantering/miniprojekt-2-bildens-koordinat.png)
 
-I vårt spel har nedre högra hörn koordinaten (1024; 720).
+## Uppgift 1
 
-När en bild placeras ut på sin koordinat är det koordinaten för bildens övre vänstra hörn.
+När du styr planen märker du att de kan flyga utanför skärmen.
 
-![](../.img/03-selektioner-och-felhantering/miniprojekt-2-1.png)
+Se till att planen inte kan lämna skärmen. Då behöver du veta hur breda och höga bilderna av planen är. Ta reda på det, till exempel genom att öppna bilderna i mappen `res`.
 
-## Uppgift 1 (alla)
+## Uppgift 2 ↑
 
-Om man kör programmet och trycket på knapparna för att styra planen, upptäcker man att dessa kan flyga utanför skärmen
+Kollisionshantering är viktigt i spelprogrammering. Programmet måste kunna avgöra när två föremål krockar.
 
-***Uppgiften*** är att få planen att inte kunna lämna skärmen. För att lösa uppgiften måste man veta bredd och höjd på bilderna av planen. Undersök detta!
+Ett sätt är att undersöka om bilderna överlappar varandra. Bilderna är rektangulära, så det räcker att jämföra två rektanglar.
 
-## ↑Uppgift 2 (utmaning)
+![Det grå och det gröna planet, var och ett i en rektangel. Rektanglarna överlappar varandra.](../.img/03-selektioner-och-felhantering/miniprojekt-2-kollision.png)
 
-Kollisionshantering är viktigt inom spelprogrammering. Som programmerare måste man kunna veta när två föremål kolliderar.
+Se till att planen flyttas tillbaka till sina startlägen när de kolliderar. Skissa först rektanglarna i ett enkelt koordinatsystem och ta reda på vilka villkor som gäller när de överlappar.
 
-En metod för detta är att undersöka om bilderna ligger över varandra. Bilderna är rektangulära.
+## Läs mer
 
-![](../.img/03-selektioner-och-felhantering/miniprojekt-2-2.png)
-
-***Uppgiften*** är att när planen kolliderar skall koordinaterna för planen bli dess startläge.
-
-För att klara denna uppgift är det viktigt att skissa i ett enkelt koordinatsystem.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
