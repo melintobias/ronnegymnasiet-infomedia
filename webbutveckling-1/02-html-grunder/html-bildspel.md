@@ -19,9 +19,9 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 
 ## Så är HTML uppbyggt
 
-Skriv `<!doctype html>` först i filen så att webbläsaren använder standardläget. Lägg dokumentets titel och teckenkodning i `head`, sidans innehåll i `body` och ange språk med exempelvis `<html lang="sv">`. [HTML-standarden](https://html.spec.whatwg.org/multipage/syntax.html).
+Skriv `<!doctype html>` först i filen så att webbläsaren använder standardläget. Lägg dokumentets titel och teckenkodning i `head` och sidans innehåll i `body`. Ange språk med exempelvis `<html lang="sv">`. [HTML-standarden](https://html.spec.whatwg.org/multipage/syntax.html).
 
-Starttaggen i `<p>Ett stycke text.</p>` öppnar elementet och sluttaggen avslutar det. `img`, `br` och `hr` är exempel på element som saknar sluttagg. `img` bäddar in en bild, `br` skapar en radbrytning inom ett textblock och `hr` anger ett tematiskt avbrott.
+Starttaggen i `<p>Ett stycke text.</p>` öppnar elementet och sluttaggen avslutar det. `img`, `br` och `hr` är exempel på element som saknar sluttagg. `img` bäddar in en bild. `br` skapar en radbrytning inom ett textblock och `hr` anger ett tematiskt avbrott.
 
 Attribut står i starttaggen och beskriver exempelvis vart en länk går. I `<a href="https://www.dn.se/">Dagens Nyheter</a>` är `href` länkens adress. En bild får sin sökväg från `src` och sin alternativa text från `alt`. Ange bildens bredd och höjd med `width` och `height` när proportionerna är kända. [HTML-standarden om bilder](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element).
 
