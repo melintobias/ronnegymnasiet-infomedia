@@ -9,22 +9,30 @@ const register = [
   'extra',
 ];
 const labels = {
-  'i-repot': 'Finns i repot',
-  kvar: 'Återstår',
-  okontrollerat: 'Ej färdigkontrollerat',
+  'i-repot': 'I repot',
   länkad: 'Länkat',
-  externt: 'Avsiktligt externt',
+  okontrollerat: 'Ej kontrollerat',
+  kvar: 'Återstår',
+  externt: 'Externt',
+};
+const descriptions = {
+  'i-repot': 'Angiven repofil eller kodmapp finns i repot. Innehållet kan fortfarande ha uppföljning.',
+  länkad: 'Materialet hänvisar till en extern resurs.',
+  okontrollerat: 'Källan eller dess motsvarighet i repot behöver undersökas.',
+  kvar: 'Ett känt arbete återstår, till exempel en saknad bilaga eller en migrering på en separat gren.',
+  externt: 'Ett separat repo som avsiktligt hämtas från sin egen källa.',
 };
 const repository = 'https://github.com/melintobias/ronnegymnasiet-infomedia';
 const form = document.getElementById('filter');
 const search = document.getElementById('sok');
-const state = document.getElementById('lage');
+const stateGroup = document.getElementById('lagen');
 const deviation = document.getElementById('avvikelse');
 const tree = document.getElementById('trad');
 const status = document.getElementById('status');
 const records = new Map();
-const openBranches = new Set();
+const toggled = new Map();
 let roots = [];
+let stateFilter = '';
 
 function create(tag, text = '', className = '') {
   const element = document.createElement(tag);
@@ -37,9 +45,19 @@ function normalize(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 }
 
+// Kursernas rotposter använder det äldre fältnamnet `reprofil`.
+function repoFile(item) {
+  return item.repofil ?? item.reprofil;
+}
+
+function colored(element, state) {
+  element.style.setProperty('--c', state ? `var(--${state})` : 'var(--none)');
+  return element;
+}
+
 function recordText(item) {
   return [
-    item.titel, item.typ, item.reprofil, item.anteckning,
+    item.titel, item.typ, repoFile(item), item.anteckning,
     item.avvikelse?.bedömning, item.avvikelse?.tidpunkt,
     ...(item.källor ?? []).flatMap((link) => [link.titel, link.fil, link.url]),
   ].filter(Boolean).join(' ');
@@ -47,8 +65,7 @@ function recordText(item) {
 
 function select(item, query, inheritedText = '') {
   const target = records.get(item.hänvisning);
-  const ownText = recordText(item);
-  const branchText = inheritedText + ' ' + ownText;
+  const branchText = inheritedText + ' ' + recordText(item);
   const haystack = normalize(branchText + (target ? ' ' + recordText(target) : ''));
   const matchesWords = query.words.every((word) => haystack.includes(word));
   const matchesState = !query.state || item.läge === query.state;
@@ -64,21 +81,30 @@ function select(item, query, inheritedText = '') {
   return {item, children, matches};
 }
 
-function count(branch) {
-  const counts = {};
-  function visit({item, children, matches}) {
-    if (item.läge && matches) counts[item.läge] = (counts[item.läge] ?? 0) + 1;
-    children.forEach(visit);
-  }
-  visit(branch);
+function count(branch, counts = {}) {
+  const {item, children, matches} = branch;
+  if (item.läge && matches) counts[item.läge] = (counts[item.läge] ?? 0) + 1;
+  children.forEach((child) => count(child, counts));
   return counts;
 }
 
 function countText(counts) {
-  return Object.entries(labels)
-    .filter(([state]) => counts[state])
-    .map(([state, label]) => counts[state] + ' ' + label.toLowerCase())
-    .join(' · ');
+  return Object.keys(labels)
+    .filter((state) => counts[state])
+    .map((state) => counts[state] + ' ' + labels[state].toLowerCase())
+    .join(', ');
+}
+
+function segments(counts, className) {
+  const bar = create('span', '', className);
+  for (const state of Object.keys(labels)) {
+    if (!counts[state]) continue;
+    const segment = colored(create('span'), state);
+    segment.style.flex = counts[state];
+    bar.append(segment);
+  }
+  bar.title = countText(counts);
+  return bar;
 }
 
 function projectLink(file) {
@@ -87,62 +113,133 @@ function projectLink(file) {
   return repository + (isDirectory ? '/tree/main/' : '/blob/main/') + encoded;
 }
 
-function addLinks(node, item) {
-  const links = [...(item.källor ?? [])];
-  if (item.reprofil) links.unshift({titel: 'Öppna i repot', fil: item.reprofil});
-  if (item.hänvisning) links.unshift({titel: 'Visa posten i spåraren', id: item.hänvisning});
-  if (!links.length) return;
-  const group = create('div', '', 'links');
-  for (const link of links) {
-    const anchor = create('a', link.titel);
-    if (link.id) {
-      anchor.href = '#' + encodeURIComponent(link.id);
-      anchor.dataset.record = link.id;
-    } else {
-      const url = new URL(link.fil ? projectLink(link.fil) : link.url);
-      if (url.protocol !== 'https:') continue;
-      anchor.href = url.href;
-    }
-    group.append(anchor);
-  }
-  node.append(group);
+function externalLink(text, href, title) {
+  const url = new URL(href);
+  if (url.protocol !== 'https:') return null;
+  const anchor = create('a', text + ' ↗');
+  anchor.href = url.href;
+  anchor.title = title;
+  return anchor;
 }
 
-function display(branch, expand, isRoot = false) {
-  const {item, children} = branch;
-  const hasChildren = children.length > 0;
-  const node = create(hasChildren ? 'details' : 'article', '', isRoot ? 'course' : 'record');
-  const headline = create(hasChildren ? 'summary' : 'div');
-  node.id = item.id;
-  headline.append(create('span', item.titel, 'summary-title'));
+function recordLink(text, id) {
+  const anchor = create('a', text);
+  anchor.href = '#' + encodeURIComponent(id);
+  anchor.dataset.record = id;
+  return anchor;
+}
+
+function actions(item) {
+  const group = create('span', '', 'right');
   if (item.avvikelse) {
     const severity = item.avvikelse.bedömning;
-    headline.append(create('span', severity === 'Övrig' ? 'Belagd avvikelse' : severity,
-      severity === 'Allvarlig' ? 'flag serious' : 'flag'));
+    const flag = create('span', severity === 'Övrig' ? 'avvikelse' : severity.toLowerCase(),
+      severity === 'Allvarlig' ? 'flag serious' : 'flag');
+    flag.title = 'Belagd avvikelse. ' + item.avvikelse.tidpunkt;
+    group.append(flag);
   }
-  node.append(headline);
-
-  const metadata = [item.typ, labels[item.läge], item.avvikelse?.tidpunkt].filter(Boolean).join(' · ');
-  const summary = hasChildren ? countText(count(branch)) : '';
-  if (metadata) node.append(create('p', metadata, 'meta'));
-  if (summary) {
-    if (isRoot) headline.append(create('span', summary, 'meta course-count'));
-    else node.append(create('p', summary, 'meta'));
+  if (item.hänvisning) group.append(recordLink('visa posten', item.hänvisning));
+  const file = repoFile(item);
+  if (file) group.append(externalLink('repo', projectLink(file), 'Öppna i repot'));
+  // Flera källor av samma slag numreras efter den första: källa ↗ 2 3.
+  const kinds = new Map();
+  for (const source of item.källor ?? []) {
+    const kind = /original/i.test(source.titel) ? 'original' : 'källa';
+    const number = (kinds.get(kind) ?? 0) + 1;
+    const link = externalLink(number === 1 ? kind : String(number),
+      source.fil ? projectLink(source.fil) : source.url, source.titel);
+    if (!link) continue;
+    kinds.set(kind, number);
+    if (number > 1) link.textContent = String(number);
+    group.append(link);
   }
-  if (item.anteckning) node.append(create('p', item.anteckning, 'notes'));
-  addLinks(node, item);
+  return group;
+}
 
+// Hänvisningar utan eget innehåll samlas på en rad i stället för egna rader.
+function split(branch) {
+  const references = branch.children.filter(({item, children}) =>
+    item.hänvisning && !children.length && !item.läge && !item.källor);
+  const children = branch.children.filter((child) => !references.includes(child));
+  return {references, children};
+}
+
+function referenceLine(references) {
+  const line = create('p', '↪ hänvisar till', 'refs');
+  line.append(...references.map(({item}) => recordLink(item.titel, item.hänvisning)));
+  return line;
+}
+
+function marker(item) {
+  const dot = colored(create('span', '', item.läge ? 'dot' : 'dot hollow'), item.läge);
+  if (item.avvikelse) dot.classList.add('alert');
+  dot.title = labels[item.läge] ?? item.typ ?? '';
+  return dot;
+}
+
+function isOpen(item, expand, fallback) {
+  if (expand) return true;
+  return toggled.has(item.id) ? toggled.get(item.id) : fallback;
+}
+
+function remember(node, item, expand) {
+  node.addEventListener('toggle', () => {
+    if (!expand) toggled.set(item.id, node.open);
+  });
+}
+
+function display(branch, expand) {
+  const {item} = branch;
+  const {references, children} = split(branch);
+  const hasChildren = children.length > 0;
+  const node = create(hasChildren ? 'details' : 'div', '', item.typ === 'Moment' ? 'node moment' : 'node');
+  const row = create(hasChildren ? 'summary' : 'div', '', 'row');
+  const title = create('span', item.titel, 'title');
+  node.id = item.id;
+  title.title = item.titel;
+  row.append(marker(item));
+  if (hasChildren) row.append(create('span', '▶', 'caret'));
+  row.append(title, create('span', item.typ ?? '', 'typ'));
+  if (hasChildren) row.append(segments(count(branch), 'mini'));
+  row.append(actions(item));
+  node.append(row);
+
+  if (item.anteckning) node.append(create('p', '↳ ' + item.anteckning, 'note'));
+  if (references.length) node.append(referenceLine(references));
   if (hasChildren) {
-    node.open = expand || openBranches.has(item.id);
-    node.addEventListener('toggle', () => {
-      if (expand) return;
-      if (node.open) openBranches.add(item.id);
-      else openBranches.delete(item.id);
-    });
-    const group = create('div', '', 'children');
+    node.open = isOpen(item, expand, item.typ !== 'Moment');
+    remember(node, item, expand);
+    const group = create('div', '', 'kids');
     group.append(...children.map((child) => display(child, expand)));
     node.append(group);
   }
+  return node;
+}
+
+function displayCourse(branch, expand) {
+  const {item} = branch;
+  const counts = count(branch);
+  const node = create('details', '', 'course');
+  const summary = create('summary');
+  const heading = create('span');
+  const numbers = create('span', '', 'counts');
+  node.id = item.id;
+  heading.append(create('span', '▶', 'caret'), create('span', item.titel, 'title'));
+  for (const state of Object.keys(labels)) {
+    if (!counts[state]) continue;
+    const number = colored(create('span', String(counts[state])), state);
+    number.title = labels[state];
+    numbers.append(number);
+  }
+  summary.append(heading, numbers, segments(counts, 'progress'));
+  node.append(summary);
+  node.open = isOpen(item, expand, false);
+  remember(node, item, expand);
+  const {references, children} = split(branch);
+  const graph = create('div', '', 'graph');
+  graph.append(...children.map((child) => display(child, expand)));
+  if (references.length) graph.append(referenceLine(references));
+  node.append(graph);
   return node;
 }
 
@@ -150,12 +247,13 @@ function render() {
   const value = search.value.trim();
   const query = {
     words: value ? normalize(value).split(/\s+/) : [],
-    state: state.value,
+    state: stateFilter,
     deviation: deviation.value,
   };
   const expand = Boolean(value || query.state || query.deviation);
   const visible = roots.map((root) => select(root, query)).filter(Boolean);
-  tree.replaceChildren(...visible.map((branch) => display(branch, expand, true)));
+  tree.replaceChildren(...visible.map((branch) => displayCourse(branch, expand)));
+  deviation.classList.toggle('active', Boolean(query.deviation));
   const shown = visible.reduce((total, branch) =>
     total + Object.values(count(branch)).reduce((sum, n) => sum + n, 0), 0);
   status.textContent = visible.length
@@ -163,12 +261,33 @@ function render() {
     : 'Inga träffar.';
 }
 
+function buildStateFilter() {
+  const totals = {};
+  roots.forEach((root) => count(select(root, {words: []}), totals));
+  for (const state of Object.keys(labels)) {
+    const button = colored(create('button', '', 'pill'), state);
+    button.type = 'button';
+    button.title = descriptions[state];
+    button.dataset.state = state;
+    button.setAttribute('aria-pressed', 'false');
+    button.append(colored(create('span', '', 'dot'), state), labels[state], create('b', String(totals[state] ?? 0)));
+    stateGroup.append(button);
+  }
+  stateGroup.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    stateFilter = stateFilter === button.dataset.state ? '' : button.dataset.state;
+    for (const other of stateGroup.children) other.setAttribute('aria-pressed', String(other === button && stateFilter !== ''));
+    render();
+  });
+}
+
 function reveal(id) {
   const node = document.getElementById(id);
   if (!node) return;
   for (let ancestor = node; ancestor && ancestor !== tree; ancestor = ancestor.parentElement) {
     if (ancestor.tagName === 'DETAILS') {
-      openBranches.add(ancestor.id);
+      toggled.set(ancestor.id, true);
       ancestor.open = true;
     }
   }
@@ -178,17 +297,22 @@ function reveal(id) {
   focus.focus({preventScroll: true});
 }
 
+function resetFilters() {
+  form.reset();
+  stateFilter = '';
+  for (const button of stateGroup.children) button.setAttribute('aria-pressed', 'false');
+  render();
+}
+
 form.addEventListener('submit', (event) => event.preventDefault());
-form.addEventListener('input', render);
+search.addEventListener('input', render);
+deviation.addEventListener('change', render);
 tree.addEventListener('click', (event) => {
   const link = event.target.closest('a[data-record]');
   if (!link || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   const id = link.dataset.record;
-  if (!document.getElementById(id)) {
-    form.reset();
-    render();
-  }
+  if (!document.getElementById(id)) resetFilters();
   history.replaceState(null, '', '#' + encodeURIComponent(id));
   reveal(id);
 });
@@ -205,6 +329,7 @@ async function loadRegister() {
     (item.barn ?? []).forEach(index);
   }
   roots.forEach(index);
+  buildStateFilter();
   render();
   form.hidden = false;
   if (location.hash) reveal(decodeURIComponent(location.hash.slice(1)));
