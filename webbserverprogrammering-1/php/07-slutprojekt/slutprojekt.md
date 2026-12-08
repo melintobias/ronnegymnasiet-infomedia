@@ -39,7 +39,7 @@ Webbplatsen ska ha:
 - rätt hantering av teckenkodning
 - väldokumenterad kod som följer en kodstandard[^kodstandard]
 
-Skriv hellre lite välskriven kod än mycket kod. Ge variabler tydliga namn, använd konsekventa indrag och lagom med tomrum, kommentera koden och dela upp långa kodavsnitt i mindre, logiska delar.
+Skriv hellre lite välskriven kod än mycket kod. Ge variabler tydliga namn och använd konsekventa indrag och lagom med tomrum. Kommentera koden och dela upp långa kodavsnitt i mindre, logiska delar.
 
 Webbplatsen bör även:
 
