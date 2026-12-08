@@ -25,7 +25,7 @@ GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [
 
 - **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
 - **Säkrare utveckling.** Du kan prova idéer i en gren utan att riskera den fungerande koden, och du kan gå tillbaka till en tidigare version.
-- **Samarbete.** Med ett gemensamt fjärrepo har gruppen en gemensam kodbas.
+- **Samarbete.** Med ett gemensamt fjärr-repo har gruppen en gemensam kodbas.
 - **Öppen källkod.** Vem som helst kan granska och vidareutveckla Git, och programmet är gratis.
 
 ## Begrepp
@@ -35,14 +35,14 @@ GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [
 | Arbetskatalog (*working tree*) | Projektets filer som du redigerar. |
 | Staging area (*index*) | Mellanlager där du samlar de ändringar som ska ingå i nästa commit. |
 | Lokalt repo (*local repository*) | Projektets sparade versioner på din dator, i mappen `.git`. |
-| Fjärrepo (*remote repository*) | En kopia av repot på en server, till exempel GitHub. |
+| Fjärr-repo (*remote repository*) | En kopia av repot på en server, till exempel GitHub. |
 
 | Kommando | Vad det gör |
 | --- | --- |
 | `git add` | Lägger ändringar i staging area. |
 | `git commit` | Sparar innehållet i staging area som en ny version i det lokala repot. |
-| `git push` | Skickar nya commits från det lokala repot till fjärrepot. |
-| `git fetch` | Hämtar nya commits från fjärrepot till det lokala repot utan att ändra dina filer. |
+| `git push` | Skickar nya commits från det lokala repot till fjärr-repot. |
+| `git fetch` | Hämtar nya commits från fjärr-repot till det lokala repot utan att ändra dina filer. |
 | `git merge` | Slår ihop en gren med den gren du står i. |
 | `git pull` | Kör `git fetch` och slår sedan ihop eller rebaserar de hämtade ändringarna. |
 
@@ -54,7 +54,7 @@ flowchart LR
     A[Arbetskatalog] -- add --> S[Staging area] -- commit --> L[Lokalt repo]
   end
   subgraph GitHub
-    R[Fjärrepo]
+    R[Fjärr-repo]
   end
   L -- push --> R
 ```
@@ -62,7 +62,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   subgraph GitHub
-    R[Fjärrepo]
+    R[Fjärr-repo]
   end
   subgraph Datorn
     L[Lokalt repo] -- merge --> A[Arbetskatalog]
@@ -137,7 +137,7 @@ git config --global core.editor "code --wait"
 
 `init.defaultBranch main` gör att nya repon får grenen `main`.[^master] `pull.rebase true` gör att `git pull` lägger dina lokala commits ovanpå de hämtade i stället för att skapa en sammanslagningscommit. Det ger en rakare historik.[^pull] `core.editor` väljer VS Code som textredigerare när Git behöver ett meddelande av dig. [git config](https://git-scm.com/docs/git-config) och [Pro Git om förstagångsinställningar](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup).
 
-## Skapa ett fjärrepo på GitHub
+## Skapa ett fjärr-repo på GitHub
 
 1. Skapa ett konto på [github.com](https://github.com/).
 2. Klicka på **+** uppe till höger och välj **New repository**.
@@ -153,7 +153,7 @@ https://github.com/användarnamn/repo.git
 git@github.com:användarnamn/repo.git
 ```
 
-Den första adressen använder HTTPS och den andra SSH. I kursen ansluter vi med SSH-nyckel.[^https] [GitHub om fjärrepon](https://docs.github.com/en/get-started/git-basics/about-remote-repositories).
+Den första adressen använder HTTPS och den andra SSH. I kursen ansluter vi med SSH-nyckel.[^https] [GitHub om fjärr-repon](https://docs.github.com/en/get-started/git-basics/about-remote-repositories).
 
 ## Lokalt repo
 
@@ -207,14 +207,14 @@ En SSH-nyckel låter datorn logga in på GitHub utan lösenord. Du skapar ett ny
 
 ## Arbeta mot GitHub
 
-Koppla det lokala repot till fjärrepot och ladda upp grenen `main`. Byt ut adressen mot ditt repos SSH-adress:
+Koppla det lokala repot till fjärr-repot och ladda upp grenen `main`. Byt ut adressen mot ditt repos SSH-adress:
 
 ```bash
 git remote add origin git@github.com:användarnamn/miniprojekt-2.git
 git push -u origin main
 ```
 
-`origin` är det namn som det lokala repot använder för fjärrepot. `-u` kopplar den lokala grenen till grenen på GitHub, så att det därefter räcker med `git push` och `git pull`. [git push](https://git-scm.com/docs/git-push).
+`origin` är det namn som det lokala repot använder för fjärr-repot. `-u` kopplar den lokala grenen till grenen på GitHub, så att det därefter räcker med `git push` och `git pull`. [git push](https://git-scm.com/docs/git-push).
 
 Hela flödet för ett nytt projekt blir alltså:
 
@@ -487,11 +487,11 @@ gitGraph
 
 I diagrammet slås `funktion-1` ihop med `dev`, medan `funktion-2` blir en återvändsgränd som tas bort.
 
-Fjärrepot är navet som alla datorer synkar grenarna mot. Webbservern får koden från `main`, eller från en särskild gren för publicering, i stället för att någon kopierar filer dit för hand.
+Fjärr-repot är navet som alla datorer synkar grenarna mot. Webbservern får koden från `main`, eller från en särskild gren för publicering, i stället för att någon kopierar filer dit för hand.
 
 ```mermaid
 flowchart LR
-  D[Stationär dator] <-- "main, dev …" --> R[(Fjärrepo på GitHub)]
+  D[Stationär dator] <-- "main, dev …" --> R[(Fjärr-repo på GitHub)]
   B[Bärbar dator] <-- "main, dev …" --> R
   R -- "main eller release" --> W[Webbserver]
   D -. "FTP, scp eller push" .-> W

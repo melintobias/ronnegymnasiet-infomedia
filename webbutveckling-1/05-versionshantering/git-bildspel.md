@@ -57,13 +57,13 @@ Git är ett versionshanteringssystem. Det började utvecklas 2005 av Linux-utvec
 ## Varför Git?
 
 1. **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
-2. **Säkrare utveckling.** Du kan utveckla i ett sidospår utan att riskera den fungerande koden. Ett fjärrepo fungerar dessutom som säkerhetskopia.
-3. **Samarbete.** Med ett gemensamt fjärrepo kan hela gruppen arbeta i samma kodbas.
+2. **Säkrare utveckling.** Du kan utveckla i ett sidospår utan att riskera den fungerande koden. Ett fjärr-repo fungerar dessutom som säkerhetskopia.
+3. **Samarbete.** Med ett gemensamt fjärr-repo kan hela gruppen arbeta i samma kodbas.
 4. **Öppen källkod.** Vem som helst kan granska och förbättra Git, och programmet är gratis.
 
 ## GitHub
 
-GitHub förväxlas ofta med Git. Git är programmet som håller reda på versionerna. [GitHub](https://github.com/) är en webbtjänst som lagrar Git-repon på en server, så att du inte bara har projektet på din egen dator. När ni arbetar i grupp blir fjärrepot den gemensamma platsen där alla delar och synkar sin kod. Liknande tjänster är [GitLab](https://about.gitlab.com/), [Bitbucket](https://bitbucket.org/) och [Gitea](https://about.gitea.com/), som går att köra på en egen server. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
+GitHub förväxlas ofta med Git. Git är programmet som håller reda på versionerna. [GitHub](https://github.com/) är en webbtjänst som lagrar Git-repon på en server, så att du inte bara har projektet på din egen dator. När ni arbetar i grupp blir fjärr-repot den gemensamma platsen där alla delar och synkar sin kod. Liknande tjänster är [GitLab](https://about.gitlab.com/), [Bitbucket](https://bitbucket.org/) och [Gitea](https://about.gitea.com/), som går att köra på en egen server. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
 
 ## Spara och ladda upp
 
@@ -73,19 +73,19 @@ flowchart LR
     A[Arbetskatalog] -- add --> S[Staging area] -- commit --> L[Lokalt repo]
   end
   subgraph GitHub
-    R[Fjärrepo]
+    R[Fjärr-repo]
   end
   L -- push --> R
 ```
 
-`git add` lägger ändringar i staging area. `git commit` sparar dem som en ny version i det lokala repot. `git push` skickar de nya versionerna till fjärrepot på GitHub.
+`git add` lägger ändringar i staging area. `git commit` sparar dem som en ny version i det lokala repot. `git push` skickar de nya versionerna till fjärr-repot på GitHub.
 
 ## Hämta ändringar
 
 ```mermaid
 flowchart LR
   subgraph GitHub
-    R[Fjärrepo]
+    R[Fjärr-repo]
   end
   subgraph Datorn
     L[Lokalt repo] -- merge --> A[Arbetskatalog]
@@ -94,7 +94,7 @@ flowchart LR
   R -. "pull = fetch + merge" .-> A
 ```
 
-`git fetch` hämtar nya versioner från fjärrepot till det lokala repot. `git merge` för in dem i den gren du arbetar i. `git pull` gör båda stegen och uppdaterar projektet från GitHub. [git pull](https://git-scm.com/docs/git-pull).
+`git fetch` hämtar nya versioner från fjärr-repot till det lokala repot. `git merge` för in dem i den gren du arbetar i. `git pull` gör båda stegen och uppdaterar projektet från GitHub. [git pull](https://git-scm.com/docs/git-pull).
 
 ## Grenar
 

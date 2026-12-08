@@ -26,7 +26,7 @@ Använd genomgången [Git med GitHub](git-med-github.md) och svara med egna ord.
 3. Förklara begreppen:
    1. staging area
    2. lokalt repo (*local repository*)
-   3. fjärrepo (*remote repository*)
+   3. fjärr-repo (*remote repository*)
 4. Vad gör följande Git-kommandon?
    1. `add`
    2. `commit`
