@@ -35,7 +35,7 @@ Sidfoten innehåller en adress och en meny som ska ligga till vänster respektiv
 
 Lägg in en tabell med följande innehåll på sidan `html5.html`. Varannan rad ska ha grå bakgrund. Går det att använda pseudoklasser för det?
 
-| Version | Year |
+| Version | År |
 | --- | --- |
 | HTML | 1991 |
 | HTML 2.0 | 1995 |
