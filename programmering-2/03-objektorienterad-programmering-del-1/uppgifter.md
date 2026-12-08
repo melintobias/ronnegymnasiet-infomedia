@@ -1,124 +1,98 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i objektorienterad programmering del 1
+kurs: programmering-2
+moment: 03-objektorienterad-programmering-del-1
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, objektorientering, gränssnitt, polymorfism]
+---
 
-1.  Vad är en **klass**?
+# Uppgifter i objektorienterad programmering del 1
 
-2.  Vad är ett **objekt**?
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vad menas med att man skapar en **instans av en klass**?
+Utgå från [genomgången](objektorienterad-programmering.md). Lägg till [grafik- och spelbiblioteket](https://data.egyweb.se/graphics/) i projektet för uppgift 2–6.
 
-4.  Vad kallas en variabel som tillhör en klass?
+## Teoriuppgifter
 
-5.  Vad är skillnaden mellan **public** och **private**?
+1. Vad är en klass?
+2. Vad är ett objekt?
+3. Vad innebär det att skapa en instans av en klass?
+4. Vad kallas en variabel som deklareras direkt i en klass?
+5. Vad är skillnaden mellan `public` och `private`?
+6. Vad är en konstruktor och när körs den?
+7. Vad innebär det att deklarera ett fält eller en metod som `static`?
+8. Varför använder man åtkomstmetoder som börjar med `get` och `set`?
+9. Vad är ett gränssnitt i Java?
+10. Förklara nyckelorden `this` och `implements`.
+11. ↗ Förklara polymorfism med exempel från [uppgift 5](#uppgift-5-cirklar-och-rektanglar-i-samma-array). Använd gärna en kompletterande källa. Frågan är frivillig.
 
-6.  Vad är och gör en **konstruktor**?
+## Praktiska uppgifter
 
-7.  Vad innebär det att man deklarerar något med **static**?
+### Uppgift 1. Ohms lag
 
-8.  Varför använder man **set-** och **getmetoder** (åtkomstmetoder)?
+Utgå från klassen `Physics` i genomgången. Lägg till tre statiska metoder som beräknar spänning, ström respektive resistans enligt Ohms lag. Dokumentera parametrarna, enheterna och returvärdena med Javadoc.
 
-9.  Vad är ett gränssnitt?
+Generera HTML-dokumentationen med **Project → Generate Javadoc** i Eclipse eller kör följande i mappen med källfilen.
 
-10. Förklara följande nyckelord i Java\
-    a\) this\
-    b\) implements
+```sh
+javadoc -encoding UTF-8 -d api Physics.java
+```
 
-11. **Försök** förklara polymorfism utifrån uppgift 5 nedan. Använd google för att hitta svaret. ***Ej obligatoriskt att svara på denna uppgift***.
+Skapa en testklass och jämför resultaten för de tre metoderna med värden du har räknat ut för hand.
 
-# Praktiska uppgifter
+### Uppgift 2. Rektangelns konstruktor
 
-### Uppgift 1
+Byt parameternamnen i konstruktorn i teorins grafiska `Rectangle`-klass till `width`, `height`, `xPos`, `yPos` och `color`. Behåll typerna och parameterordningen. Använd `this` för att skilja fälten från parametrarna och kontrollera att programmet fortfarande kompilerar.
 
-**Uppgiften utgår från klassen *Physics* i avsnitt 3 (sist)**
+### Uppgift 3. Rendera fem rektanglar
 
-- Utvidga klassen med metoder för ohms-lag, 3 st.
+Skapa fem olika `Rectangle`-objekt och spara dem i en array. Kontrollera att `Rectangle` implementerar `Drawable` och har metoden `draw`. Kör först följande program med din klass för att kontrollera att en rektangel kan visas.
 
-- Skapa även kommentarer som följer javadoc-standarden[^1], på samma sätt som jag gjort.
+```java
+import java.awt.Color;
 
-- Skapa en dokumentation över klassen. I Eclipse väljer man ***Project/Generate Javadoc…***
+import se.egy.graphics.GameScreen;
 
-- Skriv en testklass som testar de olika metoderna.
+public class RectangleTest {
+    public static void main(String[] args) {
+        GameScreen screen = new GameScreen("Rektanglar", 800, 600, false);
+        Rectangle rectangle = new Rectangle(100, 300, 50, 70, Color.GREEN);
+        screen.render(rectangle);
+    }
+}
+```
 
-**Uppgifterna nedan utgår från programmen och klassen *Rectangle* i avsnitt 2 och 3.**
+Anropa sedan `render` med hela arrayen för att visa alla fem rektanglarna samtidigt.
 
-### Uppgift 2
+### Uppgift 4. Rendera fyra cirklar
 
-Ändra så att Rectangles konstruktor får nedanstående utseende.
+Skapa en klass `Circle` som implementerar `Drawable`. Använd `Graphics2D.fillOval` i `draw` och ange cirkelns diameter som både bredd och höjd. Spara fyra cirklar i en array och rendera dem med `GameScreen`.
 
-|  |
-|----|
-| **public** Rectangle(int width, int height, int xPos, int yPos, Color color) |
+### Uppgift 5. Cirklar och rektanglar i samma array
 
-Nu kommer ett antal fel uppkomma som du ska fixa-till.
+↗ Skapa en array av typen `Drawable[]` och fyll den med två cirklar och två rektanglar. Skicka arrayen till `GameScreen.render`. Fundera på hur biblioteket kan anropa `draw` för varje element och ändå rita rätt figur.
 
-### Uppgift 3
+### Uppgift 6. Flytta en rektangel
 
-Skapa 5 st olika rektanglar som sparas i en array. Dessa skall renderas med ***GameScreen***.
+↗ Bygg vidare på uppgift 3. Lägg till åtkomstmetoder för rektangelns x- och y-position. Vänta två sekunder efter den första renderingen, flytta sedan en rektangel och rendera hela arrayen igen.
 
-Klassen Rectangle måste m.a.o. implementera gränssnittet ***Drawable*** och då även metoden **draw**. Se teorin!
+Använd `Thread.sleep(2_000)` i programmets huvudtråd. Lägg till `throws InterruptedException` i deklarationen av `main` så att ett avbrott kan avsluta testprogrammet.[^avbrott]
 
-För att rendera **EN** rektangel fungerar nedanstående kod. Förutsatt att klassen ***Rectangel*** är korrekt skriven.
+## Läs mer
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> RectangleTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(<strong>String</strong>[] args) {</p>
-<p>GameScreen gs = <strong>new</strong> GameScreen("Rektanglar", 800, 600, <strong>false</strong>);</p>
-<p>Rectangle rect = <strong>new</strong> Rectangle(100,300,50,70, Color.green);</p>
-<p>gs.render(rect);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-OBS! Klassen ***GameScreen*** har även en metod ***render*** som tar emot en ***array*** eller ***ArrayList*** av ***Drawable***.
+### Externa resurser
 
-### Uppgift 4
+- [Kommandot javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html) beskriver hur du genererar API-dokumentation från Java-källkod.
+- [Graphics.fillOval](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Graphics.html#fillOval(int,int,int,int)) visar hur du anger ovalens begränsningsrektangel.
+- [Thread.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)) beskriver paustiden i millisekunder och när metoden kastar `InterruptedException`.
 
-Samma uppgift som ovan med skillnaden att du skall skapa en klass ***Circle***.
-
-Du skall rendera 4 cirklar på GameScreens spelyta.
-
-För att rendera en cirkel använder man
-
-|                                  |
-|:---------------------------------|
-| g.fillOval(x, y, width, height); |
-
-Tänk på att width och height är lika stora för en cirkel, radien.
-
-### ↗Uppgift 5
-
-Här skall du testa på en annan variant av ***polymorfism***. Vi skall lagra både cirklar och rektanglar i en och samma array med typen ***Drawable***. Detta är möjligt eftersom båda klasserna implementerat Drawable.
-
-Arrayen
-
-|                                                  |
-|--------------------------------------------------|
-| Drawable\[\] shapeArray = **new** Drawable\[4\]; |
-
-Detta kommer få till följd att endast metoden draw kommer kunna anropas då vi hanterar objekten i arrayen. Detta beror på att gränssnittet ***Drawable*** endast har deklarerat denna metod, se teorin och hur interface:t ser ut.
-
-Skapa två cirklar och två rektanglar i arrayen. Dessa skall nu renderas.
-
-### ↗Uppgift 6
-
-**Denna uppgift bygger vidare på uppgift 3.**
-
-Skapa set- och get-metoder för rektangelns x- och y-position.
-
-Lägg in en fördröjning på 2 sekunder efter renderingen av rektanglarna i RectangleTest.
-
-Byt därefter positionen på en av rektanglarna och rendera på nytt.
-
-En fördröjning på 2000 ms kan skapas med koden
-
-|  |
-|----|
-| **try**{ Thread.*sleep*(2000);}**catch**(Exception e){}; // pausar i 2000 ms = 2 s |
-
-[^1]: [<u>https://en.wikipedia.org/wiki/Javadoc</u>](https://en.wikipedia.org/wiki/Javadoc)
+[^avbrott]: Originalet fångade alla undantag med ett tomt `catch`-block och tappade därmed information om att pausen avbröts.
