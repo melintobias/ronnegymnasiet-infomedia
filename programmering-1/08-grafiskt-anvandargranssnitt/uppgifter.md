@@ -1,113 +1,111 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om grafiskt användargränssnitt
+kurs: programmering-1
+moment: 08-grafiskt-anvandargranssnitt
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering]
+---
 
-1.  Vad betyder GUI?
+# Uppgifter om grafiskt användargränssnitt
 
-2.  Vad innebär händelsestyrd programmering?
+_Programmering 1 · Moment 8 · Grafiskt användargränssnitt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vad heter fönster-klassen i Swing.
+Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-4.  Vilken metoder använder man för att ändra en komponents text?
+## Teoriuppgifter
 
-5.  Vilken metoder använder man för att hämta en komponents text?
+1. Vad betyder GUI?
+2. Vad innebär händelsestyrd programmering?
+3. Vad heter klassen för fönster i Swing?
+4. Vilken metod använder man för att ändra en komponents text?
+5. Vilken metod använder man för att hämta en komponents text?
+6. Hur omvandlar man text, `String`, till ett tal av typen `double`?
 
-6.  Hur omvandlar man text, String, till ett tal av datatypen double?
-
-# Praktiska uppgifter
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Gör ett program som summerar två tal. Ditt GUI skall se ut som bilden visar.
+Skriv ett program som summerar två tal. Gränssnittet ska se ut som på bilden.
 
-![](../.img/08-grafiskt-anvandargranssnitt/uppgifter-1.png)
+![Ett fönster med textfälten Tal 1 och Tal 2, ett plustecken mellan dem, ett likhetstecken och knappen Summera.](../.img/08-grafiskt-anvandargranssnitt/uppgifter-summera.png)
 
 ### Uppgift 2
 
-Gör om [<u>uppgift 3</u>](https://docs.google.com/document/d/1Eo69xd-Aa2bDlYFMf5czhEMI4nu8ZrDjn-8kTBzrlwg/edit?usp=sharing) i momentet om metoder (M6) så att du får ett program med ett grafiskt användargränssnitt.
+Gör om [uppgift 3](../06-metoder/uppgifter.md#uppgift-3) i momentet om metoder, omvandlingen från Fahrenheit till Celsius, till ett program med grafiskt användargränssnitt.
 
-### ↑Uppgift 3
+### Uppgift 3 ↑
 
-Utgå från exempel 3.1 med miniräknaren.
+Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-miniräknare).
 
-**OBS!** Denna uppgift är tidskrävande, men ger goda kunskaper i att programmera grafiska gränssnitt på avancerad nivå. Gör endast denna uppgift om du har tid över.
+**Obs!** Uppgiften tar tid men ger goda kunskaper i att programmera grafiska gränssnitt på avancerad nivå. Gör den bara om du har tid över.
 
-![](../.img/08-grafiskt-anvandargranssnitt/uppgifter-2.png)
+![Miniräknaren med en ny sista rad: AC, kvadratrot, x² och likhetstecken. Nollan tar bara en ruta.](../.img/08-grafiskt-anvandargranssnitt/uppgifter-kalkylator.png)
 
-Gör följande
+1. Gör knappen 0 lika stor som de andra knapparna.
+2. Lägg till en knapp för kvadratroten, √.
+3. Lägg till en knapp för kvadrering, x².
+4. Skapa händelselyssnare till knapparna som beräknar resultatet och visar det i displayen.
 
-- Minska storleken för knappen “0”.
+### Uppgift 4 ↑
 
-- Lägg till en knapp för roten ur, √.
+Genomgången visar metoden `addDigit`, som tar emot siffran som text. Skriv i stället en metod som tar emot siffran som ett heltal och visar den i displayen:
 
-- Lägg till en knapp för att kvadrera, x².
+```text
+public void digitToDisplay(int digit) {
+    // Din kod här
+}
+```
 
-- Skapa händelselyssnare till knapparna som beräknar och visar resultatet på skärmen
+Sifferknapparnas händelselyssnare ska bara anropa den nya metoden. Så här ser det ut för knappen 7:
 
-### ↑Uppgift 4
-
-När vi gjorde miniräknaren påtalade jag att lösningen för att lägga till siffror på displayen kunde förbättras. Koden i händelselyssnarna för sifferknapparna 0 till 9 är i stort sett identiskt. Ni skall därför skapa en metod som sköter detta. Metoden skall ta emot en siffra och sedan skriva ut den på displayen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> digitToDisplay(<strong>int</strong> digit){</p>
-<p>// Egen kod här!</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-I sifferknapparnas händelselyssnare skall nu enbart anropa den nya metoden.
-
-Exempel för knapp 7.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>buttonPanel.getB_7().addActionListener(<strong>new</strong> ActionListener() {</p>
-<p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>digitToDisplay(7);</p>
-<p>}</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
+```text
+buttonPanel.getB_7().addActionListener(e -> digitToDisplay(7));
+```
 
 ### Uppgift 5
 
-Gör ett program där man kan mata in personer med tillhörande information. När man trycker på knappen “Lägg till” skall informationen presenteras i en **JTextArea**. För att lägga till text i en **JTextArea** kan man använda metoden **append(String text)**.
+Skriv ett program där användaren kan mata in personer med namn, personnummer och telefonnummer. När användaren klickar på ***Lägg till*** ska uppgifterna visas i en `JTextArea`. Text läggs till i en `JTextArea` med metoden `append(String text)`.
 
-![](../.img/08-grafiskt-anvandargranssnitt/uppgifter-3.png)
+![Ett fönster med textfälten Namn, Personnummer och Telefon, knappen Lägg till och en lista med personer till höger.](../.img/08-grafiskt-anvandargranssnitt/uppgifter-personer.png)
 
-### ↗Uppgift 6
+### Uppgift 6 ↗
 
-Denna uppgift bygger vidare på uppgift 4 i detta moment och samma uppgift i momentet “Klasser och Objekt”. Där skapade vi en klass Person enligt klassdiagrammet nedan.
+Uppgiften bygger vidare på uppgift 5 här och på [uppgift 4](../07-klasser-och-objekt/uppgifter.md#uppgift-4-) i momentet om klasser och objekt. Där skapade du klassen `Person` enligt klassdiagrammet nedan.
 
-![](../.img/08-grafiskt-anvandargranssnitt/uppgifter-4.png)
+```mermaid
+classDiagram
+    class Person {
+        -String name
+        -String ssn
+        -String phone
+        +Person(String name, String ssn, String phone)
+        +getName() String
+        +getSsn() String
+        +getPhone() String
+        +setPhone(String phone) void
+    }
+```
 
-Kopiera in klassen Person till projektet i uppgift 4 i detta moment.
+Kopiera klassen `Person` till projektet från uppgift 5.
 
-Skapa en array med plats för 100 objekt av klassen Person.
+Skapa en array med plats för 100 objekt av klassen `Person` och en variabel som håller reda på nästa lediga index. Deklarera dem som instansvariabler i fönsterklassen:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>private</strong> Person[] personArray = <strong>new</strong> Person[100];</p>
-<p><strong>private</strong> <strong>int</strong> lastPos = 0;</p></td>
-</tr>
-</tbody>
-</table>
+```text
+private Person[] personArray = new Person[100];
+private int lastPos = 0;
+```
 
-När man klickar på knappen “Lägg till” skall ett nytt objekt av klassen Person skapas och läggas in i vår array på en ny position. **lastPos** håller reda på positionen för objekten i vår array.
+När användaren klickar på ***Lägg till*** ska ett nytt `Person`-objekt skapas och läggas in i arrayen på index `lastPos`, som sedan ökar med 1.
 
-Deklarationerna placeras före main-metoden.
+Programmet ser likadant ut som förut, men uppgiften fortsätter i nästa moment.
 
-Ingen synlig förändring sker av programmet, men vi kommer fortsätta med uppgiften i nästa avsnitt.
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
