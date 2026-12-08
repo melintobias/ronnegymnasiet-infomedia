@@ -13,11 +13,13 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Begrepp i kursen](begrepp.md) (instuderingsfrågor)
 - [Bedömningsmall för praktisk programmering](bedomningsmall.md) (bedömningsstöd)
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
+- [Git med Eclipse](git-med-eclipse.md) (genomgång)
 
 ## Läs mer
 
 ### Filmer
 
+- [Git med Eclipse](https://youtu.be/tuiWBU0BNUs): Så laddar du upp och klonar ett Eclipseprojekt med Git och GitHub.
 - [M 1.1 Kom igång med Eclipse (Windows)](https://youtu.be/Ahp1yKm42RU): Installation av Eclipse och JDK i Windows.
 - [M 1.1 Kom igång med Eclipse (Manjaro)](https://youtu.be/w7mNnyPOMto): Installation av Eclipse och JDK i Manjaro Linux.
 
