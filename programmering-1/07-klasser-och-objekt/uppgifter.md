@@ -17,7 +17,7 @@ taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, lejos]
 
 _Programmering 1 · Moment 7 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller ↑ är svårare. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med leJOS, se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
+Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller ↑ är svårare. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med leJOS. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
 
 ## Teoriuppgifter
 
