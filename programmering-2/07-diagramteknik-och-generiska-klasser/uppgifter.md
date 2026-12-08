@@ -1,87 +1,62 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i diagramteknik och generiska klasser
+kurs: programmering-2
+moment: 07-diagramteknik-och-generiska-klasser
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, uml, klassdiagram, generiska klasser]
+---
 
-Redovisas muntligt i samband med det praktiska.
+# Uppgifter i diagramteknik och generiska klasser
 
-1.  Vad är en **UML**?
+_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Vad är ett **Klassdiagram**?
+Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teorifrågorna muntligt tillsammans med den praktiska uppgiften.
 
-3.  Beskriv följande begrepp
+## Teoriuppgifter
 
-    1.  Generalisering
+1. Vad står UML för, och vad visar ett klassdiagram?
+2. Beskriv generalisering, association, delad aggregation och komposition. Förklara symbolerna du använder.
+3. Rita ett klassdiagram över klasserna i figuren. Utgå från spelprojektet i moment 6 och visa var bibliotekets `GameScreen` passar in. Förklara varför du valt varje relation.
+4. Vad är en generisk klass? Ge ett exempel och förklara vad klassens typparameter används till.
 
-    2.  Association
+![Klasserna GameMain, JFrame, Canvas, Entity, ShipEntity, AlienEntity och Image.](../.img/07-diagramteknik-och-generiska-klasser/uppgifter-klasspar.png)
 
-    3.  Aggregat
+## Praktiska uppgifter
 
-    4.  Komposition
+### Uppgift 1. Använd två typer av ägare
 
-4.  Beskriv relationerna mellan klasserna med UML-diagram\
-    ![](../.img/07-diagramteknik-och-generiska-klasser/uppgifter-1.png)\
-    Bra program för detta [<u>https://go.gliffy.com/go/html5/launch</u>](https://go.gliffy.com/go/html5/launch) välj sedan UML Clas eller [<u>https://www.draw.io/</u>](https://www.draw.io/) som inte kräver någon inloggning.
+Utgå från [Car i genomgången](diagramteknik-och-generiska-klasser.md#generiska-klasser) och [Person i moment 3](../03-objektorienterad-programmering-del-1/fran-klass-till-objekt.md#konstruktor-och-åtkomstmetoder). Lägg till en publik `toString()` i `Person` som returnerar namnet och märk metoden med `@Override`.
 
-5.  Vad är en **generisk klass**, ge exempel på en generisk klass?
+Kör sedan det här programmet. Spara det i `CarTest.java`. Förklara varför `getOwner()` får olika returtyper i de två anropen och hur samma klass kan hantera båda fallen.
 
-# Praktiska uppgifter
+```java
+public class CarTest {
+    public static void main(String[] args) {
+        Car<String> first = new Car<>("Lisa Exempel", "REG 123");
+        Car<Person> second = new Car<>(new Person("Robin Exempel", 30), "PEG 669");
 
-### Uppgift 1
+        System.out.println(first.getOwner());
+        System.out.println(second.getOwner());
+    }
+}
+```
 
-Skapa en klass Person, vilket du troligen gjort tidigare i Programmering 1.
+### Uppgift 2. Följ anropet till toString
 
-I klassen skall metoden
+↗ Förklara var `toString` deklareras i Javas klasshierarki och vad som händer när `println` får en `Person`. Använd dynamisk bindning och polymorfism i förklaringen.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>public String toString() {<br />
-return this.name;<br />
-}</td>
-</tr>
-</tbody>
-</table>
+## Läs mer
 
-finnas med.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-Testa sedan att allt fungerar i nedanstående program.
+### Externa resurser
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class Car&lt;T&gt; {</p>
-<p>private T owner;</p>
-<p>private String reg;</p>
-<p>public Car(T owner, String reg){</p>
-<p>this.owner = owner;</p>
-<p>this.reg = reg;</p>
-<p>}</p>
-<p>public T getOwner(){</p>
-<p>return owner;</p>
-<p>}</p>
-<p>public static void main(String[] args){</p>
-<p>Car&lt;String&gt; car1 = new Car&lt;String&gt;("Lisa O-son", "REG 123");</p>
-<p>Car&lt;Person&gt; car2 = new Car&lt;Person&gt;(new Person(“Kalle J-son”,”990402-1111”), "PEG 669");</p>
-<p>System.<em>out</em>.println(car1.getOwner());</p>
-<p>System.<em>out</em>.println(car2.getOwner());</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Din instansiering av Person kan se annorlunda ut.
-
-Förklara koden och hur detta kopplas till generiska klasser.
-
-### ↑Uppgift 2
-
-Förklara varför och hur ***toString***-metoden fungerar.
-
-Här får du koppla till arv och superklassen Object, googla.
-
-I förklaringen kopplar du ihop dynamisk bindning och polymorfism.
+- [Object.toString](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#toString()) beskriver vad en objektrepresentation ska innehålla.
+- [PrintStream.println](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html#println(java.lang.Object)) beskriver hur ett objekt omvandlas till text vid utskrift.
