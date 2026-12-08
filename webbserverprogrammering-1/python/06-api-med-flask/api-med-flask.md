@@ -535,7 +535,7 @@ Sidan [delete.html](kod/crud/html/delete.html) har bara ett fält för `uid` och
 
 ### Blueprints
 
-När API:et växer blir `server.py` lång. Med en _blueprint_ delar du upp routefunktionerna i flera filer, som små delar av applikationen. Flytta routefunktionerna till filen `router.py`, skapa en blueprint och byt `app` mot `router` i dekoratorerna.
+När API:et växer blir `server.py` lång. Med en _blueprint_ delar du upp routefunktionerna i flera filer, som små delar av applikationen. Flytta routefunktionerna till filen `router.py` och skapa en blueprint. Byt `app` mot `router` i dekoratorerna.
 
 **router.py** (början)
 
@@ -1246,7 +1246,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^python3]: I Windows heter kommandot ofta `python` eller `py` i stället för `python3`. Tidigare stod det `node test.py`, vilket kör JavaScript och inte Python.
 
-[^pip]: I andra system, eller om du vill hålla projektets paket åtskilda, installerar du paketen med pip i en virtuell miljö. Skapa den med `python3 -m venv .venv`, aktivera den med `source .venv/bin/activate` (i Windows `.venv\Scripts\activate`) och installera sedan paketen med `pip install -r requirements.txt`. Andra verktyg är [uv](https://docs.astral.sh/uv/), som skapar miljön och installerar paketen åt dig, och [Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/main), som även installerar Python. Se [venv](https://docs.python.org/3/library/venv.html) i Pythons dokumentation och [PEP 668](https://peps.python.org/pep-0668/), som beskriver varför system som Manjaro stoppar pip utanför virtuella miljöer.
+[^pip]: I andra system, eller om du vill hålla projektets paket åtskilda, installerar du paketen med pip i en virtuell miljö. Skapa den med `python3 -m venv .venv` och aktivera den med `source .venv/bin/activate` (i Windows `.venv\Scripts\activate`). Installera sedan paketen med `pip install -r requirements.txt`. Andra verktyg är [uv](https://docs.astral.sh/uv/), som skapar miljön och installerar paketen åt dig, och [Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/main), som även installerar Python. Se [venv](https://docs.python.org/3/library/venv.html) i Pythons dokumentation och [PEP 668](https://peps.python.org/pep-0668/), som beskriver varför system som Manjaro stoppar pip utanför virtuella miljöer.
 
 [^debug]: I debugläget kan den som når servern köra Python-kod via felsidorna. Se [Debug Mode](https://flask.palletsprojects.com/en/stable/quickstart/#debug-mode) i Flask dokumentation.
 
