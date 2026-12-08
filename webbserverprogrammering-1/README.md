@@ -2,7 +2,7 @@
 
 _Webbserverprogrammering 1 · Planering_
 
-Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med PHP och MariaDB i webbservermiljön docker-lemp. I moment 6 kan du också välja [Node.js med Express](nodejs/README.md) eller [Python med Flask](python/README.md).
+Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med PHP och MariaDB i webbservermiljön docker-lemp-v-2.x. I moment 6 kan du också välja [Node.js med Express](nodejs/README.md) eller [Python med Flask](python/README.md).
 
 ## Moment
 
@@ -28,7 +28,7 @@ Höstlovet är vecka 44, jullovet infaller under moment 6 och sportlovet är vec
 
 ### Kod och filer
 
-- [docker-lemp](https://github.com/ByHe/docker-lemp) är webbservermiljön som används för PHP.
+- [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) är webbservermiljön som används för PHP.
 
 [^m4]: Moment 4 behövs för att nå C och A på förmågan att identifiera hot.
 
