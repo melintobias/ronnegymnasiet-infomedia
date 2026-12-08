@@ -1,148 +1,110 @@
+---
+titel: Begrepp i kursen
+kurs: programmering-1
+moment: 01-introduktion
+typ: instuderingsfrågor
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [programmering, java, begrepp]
+---
+
+# Begrepp i kursen
+
+_Programmering 1 · Moment 1 · Introduktion · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Förklara varje begrepp med egna ord och ge gärna ett exempel.
+
 ## Moment 1
 
-- Lågnivåspråk\
-  Assembler, Maskinkod
-
-- Högnivåspråk\
-  Java, C/C++, PHP, C#, JavaScript
-
+- Lågnivåspråk: assembler, maskinkod
+- Högnivåspråk: Java, C/C++, PHP, C#, JavaScript
 - Kompilator
-
-- Flödesschema/Aktivitetsdiagram
-
+- Flödesschema (aktivitetsdiagram)
 - Sekvens, selektion och iteration
-
 - Variabel
-
 - Pseudokod
-
-- IDE\
-  Eclipse, IntelliJ, Netbeans, Visual Studio
-
-- RunTime Environment (RTE) / Exekveringsmiljö
-
-- Syntax-, körtids- och programmeringslogiska-fel
+- IDE: Eclipse, IntelliJ IDEA, NetBeans, Visual Studio Code
+- Exekveringsmiljö (runtime environment)
+- Syntaxfel, exekveringsfel (körtidsfel) och logiska fel
 
 ## Moment 2
 
 - Klass
-
-- Primitiva datatyper\
-  int, double, float och char
-
-- String Klassen
-
+- Primitiva datatyper: `int`, `double`, `float`, `char`
+- Klassen `String`
 - Typomvandling
-
-- Aritmetiska operatorer\
-  +, -, \*, /, %, ++, --, += , -=, \*=, /=.
-
-- Kommentarer\
-  //, /\* \*/
-
+- Aritmetiska operatorer: `+`, `-`, `*`, `/`, `%`
+- Tilldelningsoperatorer: `=`, `+=`, `-=`, `*=`, `/=`, `++`, `--`
+- Kommentarer: `//`, `/* */`
 - Namngivning av klasser och variabler
-
 - Indentering
-
-- Teckentabell\
-  Vad är en teckentabell
+- Teckentabell: vad är en teckentabell?
 
 ## Moment 3
 
-- Selektionssatser\
-  if-else, switc-case
-
+- Selektionssatser: `if-else`, `switch`
 - Villkor
-
-- Jämförande operatorer\
-  ==, !=, \>, \<, \>=, \<=
-
-- Logiska operatorer\
-  &&, \|\|, !
-
-- Datatypen boolean
-
-- Felhantering\
-  try-catch-satsen, debugger
+- Jämförelseoperatorer: `==`, `!=`, `<`, `>`, `<=`, `>=`
+- Logiska operatorer: `&&`, `||`, `!`
+- Datatypen `boolean`
+- Felhantering: `try-catch`, debugger
 
 ## Moment 4
 
-- Array, vektor, matris och fält\
-  Vad är?
-
-- Swap
+- Array (vektor, matris, fält): vad är det?
+- Byta plats på två element (swap)
 
 ## Moment 5
 
-- Repetitionssatser\
-  while-, for-, do-while-satsen
+- Repetitionssatser: `while`, `for`, `do-while`
 
 ## Moment 6
 
 - Metod
-
-- Parameter/argument
-
-- Returtyper\
-  int, double, String, void m.m.
-
-- Variablers synlighet, scope
-
+- Parameter och argument
+- Returtyper: `int`, `double`, `String`, `void` med flera
+- Variablers synlighet (scope)
 - Klassvariabel
-
 - Referens
-
 - Kommentarer och dokumentation
 
 ## Moment 7
 
 - Klass
-
 - Objekt, instans av en klass
-
-- Synlighet\
-  private och public
-
+- Synlighet: `private` och `public`
 - Konstruktor
-
-- Åtkomstmetoder\
-  Set- och getmetoder
-
-- Klassmedlemmar\
-  static
-
+- Åtkomstmetoder: set- och get-metoder
+- Klassmedlemmar: `static`
 - Arv
-
 - Klassdiagram
 
 ## Moment 8
 
-- GUI
-
+- Grafiskt användargränssnitt (GUI)
 - Swing
 
 ## Moment 9
 
-- Datastukturer\
-  Vad är?
-
-- ArrayList
-
-- HashMap
-
+- Datastrukturer: vad är det?
+- `ArrayList`
+- `HashMap`
 - Stack
-
-- Queue
+- Kö (queue)
 
 ## Moment 10
 
 - Algoritm
-
 - Linjär sökning
-
 - Binär sökning
-
-- Sorteringsalgoritmer\
-  bubbel- och/eller urvalssortering
-
+- Sorteringsalgoritmer: bubbelsortering och urvalssortering
 - Tidskomplexitet
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
