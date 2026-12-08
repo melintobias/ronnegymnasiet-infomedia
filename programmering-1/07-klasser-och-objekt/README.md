@@ -7,6 +7,7 @@ _Programmering 1 · Moment 7 · Klasser och objekt_
 - [Klasser och objekt](klasser-och-objekt.md) (genomgång)
 - [Uppgifter om klasser och objekt](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för klasser och objekt](formagor-och-innehall.md) (bedömningsstöd)
+- [Klasser och objekt i korthet](klasser-och-objekt-bildspel.md) (genomgång)
 
 ## Läs mer
 
