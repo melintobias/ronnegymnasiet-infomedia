@@ -54,7 +54,7 @@ När du startar datorn första gången börjar installationen av Windows. Alla s
 
    ![Diskhantering där disken har ett oallokerat område på 128 GB mellan C: och återställningspartitionen.](../.img/manjaro-linux/installation-av-manjaro-oallokerat.png)
 
-4. Tryck **Windows + R**, skriv `msconfig` och klicka på **OK**.
+4. Tryck **Windows + R** och skriv `msconfig`. Klicka på **OK**.
 5. Öppna fliken **Systemstart** och markera **Felsäker start**. Klicka på **OK**. Windows ska starta i felsäkert läge efter ändringarna i BIOS.[^felsaker]
 
    ![Systemkonfiguration med fliken Systemstart öppen och Felsäker start markerad.](../.img/manjaro-linux/installation-av-manjaro-felsaker-start.png)
@@ -70,7 +70,7 @@ När du startar datorn första gången börjar installationen av Windows. Alla s
    - **SATA Mode** till **AHCI**. Tryck **Ctrl + S** för att visa inställningen. Den finns bara på vissa datorer.
 9. Gå till menyn **Boot** och ändra **Secure Boot** till **Disabled**.[^secure-boot]
 10. Tryck **F10** för att spara och avsluta. Windows startar nu i felsäkert läge.
-11. Tryck **Windows + R**, skriv `msconfig` och klicka på **OK**. Öppna fliken **Systemstart** och avmarkera **Felsäker start**.
+11. Tryck **Windows + R** och skriv `msconfig`. Klicka på **OK**. Öppna fliken **Systemstart** och avmarkera **Felsäker start**.
 
 ## Installera Manjaro
 
@@ -140,14 +140,14 @@ Rotpartitionen är den del av disken där Linux filsystem finns.
 
    ![Steget Användare med namn, inloggningsnamn, datornamn och lösenord ifyllda.](../.img/manjaro-linux/installation-av-manjaro-anvandare.png)
 
-2. Slutför installationen. Starta om datorn, ta ut USB-minnet och håll ned **F12** för att öppna startmenyn.
+2. Slutför installationen. Starta om datorn och ta ut USB-minnet. Håll ned **F12** för att öppna startmenyn.
 3. Starta Manjaro och kontrollera att allt fungerar.
 
 Nu kan du välja mellan Windows och Linux när datorn startar.
 
 ## Inställningar direkt efter installationen
 
-Öppna **Systeminställningar**, välj **Landsinställningar → Datum och tid** och markera **Ställ in datum och tid automatiskt**.
+Öppna **Systeminställningar** och välj **Landsinställningar → Datum och tid**. Markera **Ställ in datum och tid automatiskt**.
 
 ## När du kommer hem
 
@@ -184,7 +184,7 @@ Ett mittenklick, till exempel med tre fingrar på styrplattan, klistrar in den m
 
    ![eduroam CAT med Ängelholms kommun vald och knappen för att ladda ned installationsprogrammet.](../.img/manjaro-linux/installation-av-manjaro-eduroam-cat.png)
 
-4. Öppna terminalen, gå till mappen där filen sparades och kör den:
+4. Öppna terminalen och gå till mappen där filen sparades. Kör sedan filen:
 
    ```sh
    cd ~/Hämtningar
@@ -217,7 +217,7 @@ Om du vill installera om Linux tar du först bort Linux startpost från EFI-part
 
 ### Ta bort startposten från EFI-partitionen
 
-1. Tryck **Windows + X**, välj **Terminal (administratör)** och kör:
+1. Tryck **Windows + X** och välj **Terminal (administratör)**. Kör sedan:
 
    ```powershell
    bcdedit /enum firmware
@@ -255,7 +255,7 @@ Det händer ibland efter en Windows-uppdatering.
 
 Windows-uppdateringar kan ändra BIOS-inställningarna.
 
-1. Tryck **Windows + X**, välj **Terminal (administratör)** och kör:
+1. Tryck **Windows + X** och välj **Terminal (administratör)**. Kör sedan:
 
    ```powershell
    bcdedit /set safeboot minimal
@@ -296,7 +296,7 @@ Använd lösningen när Manjaro inte längre finns som alternativ i BIOS. Kontro
    update-grub
    ```
 
-7. Skriv `exit`, starta om datorn och ta ut USB-minnet.
+7. Skriv `exit` och starta om datorn. Ta sedan ut USB-minnet.
 
 ### Windows startar långsamt efter ny Linux-installation
 
