@@ -8,6 +8,10 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Uppgifter i introduktionen](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen](formagor-och-innehall.md) (bedömningsstöd)
 - [Introduktion till programmering i korthet](introduktion-bildspel.md) (genomgång)
+- [Betygskriterier för kursen](betygskriterier.md) (bedömningsstöd)
+- [Centralt innehåll för kursen](centralt-innehall.md) (bedömningsstöd)
+- [Begrepp i kursen](begrepp.md) (instuderingsfrågor)
+- [Bedömningsmall för praktisk programmering](bedomningsmall.md) (bedömningsstöd)
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
 
 ## Läs mer
@@ -19,4 +23,4 @@ _Programmering 1 · Moment 1 · Introduktion_
 
 ### Presentationer
 
-- [Introduktion](https://docs.google.com/presentation/d/1xyyEMl0Up0gKEmUtX5ilnREF57SuBTm9U95KslNf8fw/edit): Originalpresentationen. Innehållet finns i [Introduktion till programmering i korthet](introduktion-bildspel.md).
+- [Introduktion](https://docs.google.com/presentation/d/1xyyEMl0Up0gKEmUtX5ilnREF57SuBTm9U95KslNf8fw/edit): Originalpresentationen om programmeringsspråk, flödesscheman, Java och AI.
