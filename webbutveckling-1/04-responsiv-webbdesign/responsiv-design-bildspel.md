@@ -1,320 +1,166 @@
-## Slide 1
+---
+titel: Responsiv design med rutnät och media queries
+kurs: webbutveckling-1
+moment: 04-responsiv-webbdesign
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [css, responsiv-design, css-grid, media-queries, mobile-first]
+---
 
-Webbutveckling 1       Responsiv Webbdesign
+# Responsiv design med rutnät och media queries
 
-Responsiv webbdesign handlar om att en webbplats skall visas på ett så tydligt och bra sätt som möjlig oberoende vilken bildskärm eller webbläsare besökaren använder. Framför allt så behöver vi kunna visa sidan på en surfplatta, mobil eller en ny dator med högupplöst skärm. Detta  utan att funktionaliteten och användarvänligheten av sidan nämnvärt försämras.
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-1.png "Google Shape;56;p13")
+Responsiv webbdesign innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
 
-## Slide 2
+## Exempel på responsiv design
 
-Exempel på responsiv design
+Samma sida får olika layout på mobil, surfplatta och dator. Exemplet byggs steg för steg i [genomgången](responsiv-webbdesign.md#responsiv-design-genom-ett-exempel).
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-2.png "Google Shape;62;p14")
+![Mobilvyn. Sidhuvudet har en menyknapp och alla sektioner ligger under varandra.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-mobil.png)
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-3.png "Google Shape;63;p14")
+![Surfplattevyn. Menyn ligger vågrätt under rubriken och sektionerna ligger två och två.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-surfplatta.png)
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-4.png "Google Shape;64;p14")
+![Datorvyn. Sektionerna har olika bredd och den grå sektionen sträcker sig över två rader.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-dator.png)
 
-## Slide 3
+## Flytande rutnät
 
-Fluid-grid
+Ett flytande rutnät (*fluid grid*) delar in sidan i lika breda kolumner, ofta 12. Sidans delar tar upp olika många kolumner beroende på skärmens bredd.
 
-Denna teknik bygger på att man delar in “sidan” i ett antal lika stora kolumner Nedan visas hur sidan delas upp i 12 kolumner.
+| Skärmbredd | Typ av skärm | Sektion 1 | Sektion 2 |
+| --- | --- | --- | --- |
+| under 768 px | mobil (grundläge) | 12 kolumner | 12 kolumner, under sektion 1 |
+| minst 768 px | surfplatta eller större | 4 kolumner | 8 kolumner |
+| minst 980 px | dator | 3 kolumner | 9 kolumner |
 
-Responsiva tekniker
+## Designa med kolumner
 
-| 1                            | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  |
-|------------------------------|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|
-| Sektion 1 Upptar 12 kolumner |     |     |     |     |     |     |     |     |     |     |     |
-|                              |     |     |     |     |     |     |     |     |     |     |     |
-| Sektion 2 Upptar 12 kolumner |     |     |     |     |     |     |     |     |     |     |     |
-| 1                            | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  |
+Skissa sidan på ett rutnät innan du kodar. Bestäm hur många kolumner varje del ska ta upp på varje skärmtyp.
 
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|----|----|----|----|----|----|----|----|----|----|----|----|
-| Sektion 1 Upptar 4 kolumner |  |  |  | Sektion 2 Upptar 8 kolumner |  |  |  |  |  |  |  |
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+![Handritad skiss på ett rutnät med tolv kolumner. Överst finns ett brett textfält med en bild och en mindre ruta. Därunder ligger sex lika stora bildrutor bredvid varandra. Längst ned finns en stor bild, ett textfält och två mindre rutor med text och bild.](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-skiss.jpg)
 
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|----|----|----|----|----|----|----|----|----|----|----|----|
-| Sektion 1 Upptar 3 kolumner |  |  | Sektion 2 Upptar 9 kolumner |  |  |  |  |  |  |  |  |
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+## Mobile first och desktop first
 
-S kärmupplösning \< 768 px. DEFAULT typ Mobil
+Med **mobile first** gör du först webbplatsens disposition och design för mobilen. En liten skärm tvingar dig att bestämma vad som är viktigast. Resultatet blir ofta en renare och mer användbar design. Det är lättare att bygga ut en mobil design till en större skärm än att krympa en design för datorn till en mobil.
 
-S kärmupplösning ≥ 768 px. Typ läsplatta eller större
+Med **desktop first** utgår du från stora skärmar. Alla anser inte att mobile first alltid är bäst. Desktop first kan till exempel passa när du vill pröva en mer kreativ design för stora skärmar.
 
-S kärmupplösning ≥ 980 px. Typ lågupplöst datorskärm eller större.
+## Första steget: viewport
 
-## Slide 4
+Utan särskild instruktion visar många mobiler sidan i ett virtuellt fönster som är bredare än skärmen och förminskar sedan resultatet. Texten blir mycket liten och media queries för smala skärmar slår aldrig till. Lägg därför till taggen nedan i `head`. [MDN om viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
 
-Designa med kolumner
+```html
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+```
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-5.png "Google Shape;82;p16")
+## Kolumner med CSS Grid
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-6.png "Google Shape;83;p16")
+`main` blir ett rutnät med 6 lika breda kolumner. På mobilen tar varje sektion upp hela bredden om inget annat anges.
 
-## Slide 5
-
-Designa med kolumner
-
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-7.png "Google Shape;89;p17")
-
-## Slide 6
-
-| @media  ( min-width :  768px ) {      regel :  egenskap ;      regel :  egenskap ;  } @media  ( min-width :  1280px ) {      regel :  egenskap ;      regel :  egenskap ;  } |
-|----|
-
-Vi kommer nu använda en ny css-regel,  @media . Denna kommer vi använda för att skapa nya egenskaper till regler beroende på skärmens upplösning.
-
-För att skapa regler för skärmar med en upplösning ≥768px skriver man
-
-@media olika css-regler för olika skärmar
-
-Dessa regler läses endast in om skärmen har en bredd på 768 px eller större.
-
-## Slide 7
-
-/\* Mobil \*/
-
-. col-1  { grid-column :   span  1 ;}
-
-. col-2  { grid-column :   span  2 ;}
-
-. col-3  { grid-column :   span  3 ;}
-
-. col-4  { grid-column :   span  4 ;}
-
-. col-5  { grid-column :   span  5 ;}
-
-. col-6  { grid-column :   span  6 ;}
-
-/\* row-span \*/
-
-. row-2 { grid-row :  span  2 ;}
-
-. row-3 { grid-row :  span  3 ;}
-
-. row-4 { grid-row :  span  4 ;}
-
-. row-5 { grid-row :  span  5 ;}
-
-@media  ( min-width :  768 px ){
-
-   \[ class \*= 'col-t-' \]{       /\* Reset av row-span\*/
-
-        grid-row :  span  1 ;
-
-   }
-
-   . col-t-1  { grid-column :  span  1 ;}
-
-   . col-t-2  { grid-column :  span  2 ;}
-
-   . col-t-3  { grid-column :  span  3 ;}
-
-   . col-t-4  { grid-column :  span  4 ;}
-
-   . col-t-5  { grid-column :  span  5 ;}
-
-   . col-t-6  { grid-column :  span  6 ;}
-
-   . row-t-2 { grid-row :  span  2 ;}
-
-   . row-t-3 { grid-row :  span  3 ;}
-
-   . row-t-4 { grid-row :  span  4 ;}
-
-   . row-t-5 { grid-row :  span  5 ;}
-
-}
-
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-8.png "Google Shape;103;p19")
-
-col-t-2
-
-col-t-2
-
-col-t-2
-
-col-t-5
-
-col-t-1
-
-col-t-2 row-t-2
-
-col-t-1
-
-col-t-1
-
-col-t-1
-
-col-t-3
-
-col-t-2
-
+```css
 main {
-
-    display :  grid ;
-
-    grid-template-columns :  repeat ( 6 , 1 fr );
-
-    grid-auto-rows :  minmax ( 10 rem , auto );
-
-    grid-gap :  1 rem ;
-
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(10rem, auto);
+  gap: 1rem;
 }
 
-![](../.img/04-responsiv-webbdesign/responsiv-design-bildspel-8.png "Google Shape;116;p19")
-
-col-6
-
-col-4
-
-col-2
-
-col-6
-
-col-6
-
-Mobil
-
-default
-
-main section  {
-
-   grid-column :  span  6 ;
-
-   padding :  0.5 rem ;
-
+main section {
+  grid-column: span 6; /* Grundläge för mobilen: hela bredden */
+  padding: 0.5rem;
 }
 
-Tablet
+/* Mobil */
+.col-1 { grid-column: span 1; }
+.col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; }
 
-Bredd \> 768px
+/* Radspann för alla skärmbredder */
+.row-2 { grid-row: span 2; }
+.row-3 { grid-row: span 3; }
+.row-4 { grid-row: span 4; }
+.row-5 { grid-row: span 5; }
+```
 
-## Slide 8
+En rad på mobilen kan till exempel bestå av `col-4` och `col-2`, medan en sektion utan klass tar upp alla 6 kolumner.
 
-@media  ( min-width :  768 px ){
+## Media queries
 
-   \[ class \*= 'col-t-' \]{       /\* Reset av row-span\*/
+Med `@media` skriver du regler som bara gäller för vissa skärmar. Reglerna nedan läses bara in när fönstret är minst 768 respektive 980 pixlar brett.[^1280] [MDN om media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using).
 
-        grid-row :  span  1 ;
-
-   }
-
-   . col-t-1  { grid-column :  span  1 ;}
-
-   . col-t-2  { grid-column :  span  2 ;}
-
-   . col-t-3  { grid-column :  span  3 ;}
-
-   . col-t-4  { grid-column :  span  4 ;}
-
-   . col-t-5  { grid-column :  span  5 ;}
-
-   . col-t-6  { grid-column :  span  6 ;}
-
-   . row-t-2 { grid-row :  span  2 ;}
-
-   . row-t-3 { grid-row :  span  3 ;}
-
-   . row-t-4 { grid-row :  span  4 ;}
-
-   . row-t-5 { grid-row :  span  5 ;}
-
+```css
+@media (min-width: 768px) {
+  /* Regler för surfplattor och större skärmar */
 }
 
-@media  ( min-width :  980 px ){
+@media (min-width: 980px) {
+  /* Regler för datorer */
+}
+```
 
-   \[ class \*= 'col-d-' \]{       /\* Reset av row-span\*/
+Klasserna för surfplattan har `t` för *tablet* i namnet och klasserna för datorn `d` för *desktop*:
 
-        grid-row :  span  1 ;
+```css
+@media (min-width: 768px) {
+  [class*="col-t-"] {
+    grid-row: span 1; /* Nollställ radspannet från mindre skärmar */
+  }
 
-   }
+  .col-t-1 { grid-column: span 1; }
+  .col-t-2 { grid-column: span 2; }
+  .col-t-3 { grid-column: span 3; }
+  .col-t-4 { grid-column: span 4; }
+  .col-t-5 { grid-column: span 5; }
+  .col-t-6 { grid-column: span 6; }
 
-   . col-d-1  { grid-column :  span  1 ;}
-
-   . col-d-2  { grid-column :  span  2 ;}
-
-   . col-d-3  { grid-column :  span  3 ;}
-
-   . col-d-4  { grid-column :  span  4 ;}
-
-   . col-d-5  { grid-column :  span  5 ;}
-
-   . col-d-6  { grid-column :  span  6 ;}
-
-   . row-d-2 { grid-row :  span  2 ;}
-
-   . row-d-3 { grid-row :  span  3 ;}
-
-   . row-d-4 { grid-row :  span  4 ;}
-
-   . row-d-5 { grid-row :  span  5 ;}
-
+  .row-t-2 { grid-row: span 2; }
+  .row-t-3 { grid-row: span 3; }
+  .row-t-4 { grid-row: span 4; }
+  .row-t-5 { grid-row: span 5; }
 }
 
-Varför flera regler som är identiska?
+@media (min-width: 980px) {
+  [class*="col-d-"] {
+    grid-row: span 1; /* Nollställ radspannet från mindre skärmar */
+  }
 
-\<section   class= "col-6 col-t-4 col-d-3" \>
+  .col-d-1 { grid-column: span 1; }
+  .col-d-2 { grid-column: span 2; }
+  .col-d-3 { grid-column: span 3; }
+  .col-d-4 { grid-column: span 4; }
+  .col-d-5 { grid-column: span 5; }
+  .col-d-6 { grid-column: span 6; }
 
-Om skärmstorleken överstiger 768px. kommer reglerna för  col-t-4  läsas in. Detta innebär att sektionen nu upptar 4 kolumner i stället för 6 (100%). Den andra regeln läses inte om skärmupplösningen understiger 980px.
+  .row-d-2 { grid-row: span 2; }
+  .row-d-3 { grid-row: span 3; }
+  .row-d-4 { grid-row: span 4; }
+  .row-d-5 { grid-row: span 5; }
+}
+```
 
-Om däremot skärmstorleken överstiger 980px kommer regeln  col-d-3  läsas in. Eftersom den regeln står efter regeln med 4 kolumner kommer denna regel läsa över värdet för antal kolumner ( width ).
+## Varför flera regler som gör samma sak?
 
-. col-1  { grid-column :   span  1 ;}
+```html
+<section class="col-6 col-t-4 col-d-3">
+```
 
-. col-2  { grid-column :   span  2 ;}
+- **Under 768 pixlar** gäller bara `col-6`. Sektionen tar upp alla 6 kolumner.
+- **Från 768 pixlar** läses regeln för `col-t-4` in. Sektionen tar upp 4 kolumner. Regeln för `col-d-3` läses inte in så länge skärmen är smalare än 980 pixlar.
+- **Från 980 pixlar** läses även `col-d-3` in. Regeln står efter `col-t-4` i CSS-filen och har samma specificitet, så den skriver över antalet kolumner. Sektionen tar upp 3 kolumner.
 
-. col-3  { grid-column :   span  3 ;}
+## Läs mer
 
-. col-4  { grid-column :   span  4 ;}
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-. col-5  { grid-column :   span  5 ;}
-
-. col-6  { grid-column :   span  6 ;}
-
-/\* row-span \*/
-
-. row-2 { grid-row :  span  2 ;}
-
-. row-3 { grid-row :  span  3 ;}
-
-. row-4 { grid-row :  span  4 ;}
-
-. row-5 { grid-row :  span  5 ;}
-
-## Slide 9
-
-Responsiva tekniker
-
-Mobile-first
-
-Böja utveckla webbplatsens disposition och design för mobiltelefonen.
-
-Tanken är att om du begränsar dig till mobila enheter med små skärmar, kommer du bli tvungen att fatta beslut om vad som verkligen är viktigt, och var fokus skall ligga. Genom att göra detta, kommer du tvingas fatta beslut som du inte skulle behöva göra som när man utformar för en desktopskärm. Resultatet blir oftast en renare och mer användbar design. Det är lättare att översätta en mobile-first design till en desktop, men oftast oerhört svårt att översätta en desktop-first design till mobilen.
-
-Desktop -first
-
-Böja utveckla webbplatsens disposition  och design  för “stora” skärmar.
-
-Enligt vad jag skrivit ovan ovan borde jag skippa detta avsnitt. Det är dock inte alla som anser att mobile-first är den ultimata designprocessen.
-
-Varför?
-
-För att skapa en mer kreativ design av webbplatsen.
-
-## Slide 10
-
-Viewport första steget
-
-| \<head\>     \<meta   name= "viewport"   content= "width=device-width, initial-scale=1" \> \</head\> |
-|----|
-
-Det finns ett par problem med framför allt mobiler som vi enkelt kan lösa med en rad kod. Bland annat är en mobils pixeltäthet annorlunda än en dator. Detta leder ofta till att sidan visas med extremt litet typsnitt på text och/eller behövs scrollas i sidled.
-
-Vi löser detta med meta-taggen  viewport  som skall ligga i  head-elementet .
-
-Läs mer här:  https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag
+[^1280]: Bildspelet använde 1280 pixlar som brytpunkt för datorn. Den är ändrad till 980 pixlar så att den stämmer med genomgången och exempelkoden.
