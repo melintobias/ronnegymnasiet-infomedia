@@ -1,746 +1,618 @@
-# Strukturer
+---
+titel: Java i komprimerat format
+kurs: programmering-1
+moment: 01-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, syntax, sammanfattning]
+---
 
-## Grundstrukturen för program
+# Java i komprimerat format
 
-I programmering, oavsett programmeringsspråk, finns ett antal strukturer som används vid konstruktion av program. Kan vi dessa kan vi programmera, enkelt!
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- **Inmatning\**
-  För att kunna utföra en uppgift behöver programmet information. Det kan vara från skärmen, sensorer eller en fil.
+En kort sammanfattning av grunderna i Java. Varje exempel är ett komplett program som går att köra.
 
-- **Utmatning\**
-  Resultatet av programmet! Kan vara ett tal, text, bild, en motor som startar.
+## Programmens grundstrukturer
 
-- **Sekventiell exekvering\**
-  Exekverar instruktioner, en efter en.
+Oavsett programmeringsspråk bygger program på ett fåtal strukturer:
 
-- **Villkorsstyrd exekvering\**
-  Utifrån ett villkor, hoppar över eller exekverar ett visst antal instruktioner.
-
-- **Repetition\**
-  Repeterar ett antal instruktioner, oftast med viss variation av den data som behandlas.
-
-- **Återanvändning\**
-  Ett antal instruktioner i en sekvens kan skrivas separat och namnges för att kunna anropas flera gånger från programmet.
+- **Inmatning:** programmet får information, till exempel från tangentbordet, en sensor eller en fil.
+- **Utmatning:** programmet visar ett resultat, till exempel ett tal, en text, en bild eller en motor som startar.
+- **Sekvens:** instruktionerna körs en i taget, i ordning.
+- **Selektion:** ett villkor avgör om vissa instruktioner körs eller hoppas över.
+- **Repetition:** instruktioner upprepas, ofta med olika data varje varv.
+- **Återanvändning:** instruktioner samlas i en namngiven metod som kan anropas flera gånger.
 
 ## Grundstommen till ett Javaprogram
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>/**<br />
-* Klassen skall ha samma namn som filen (ClassName.java)<br />
-* Klassnamn börjar ALLTID med stor bokstav<br />
-*/<br />
-public class ClassName {<br />
-<br />
-public static void main(String[] args) {<br />
-// Här börjar programmet köras<br />
-<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Klassen ska ha samma namn som filen. Klassen nedan sparas alltså i `ClassName.java`. Klassnamn börjar med stor bokstav.[^main]
 
-## Inmatning
+```java
+public class ClassName {
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>Scanner input = new Scanner(System.in);<br />
-<br />
-String name = input.nextLine(); // Läser in en string<br />
-int intNumber = input.nextInt(); // Läser in ett heltal<br />
-double number = input.nextDouble(); // Läser in ett flyttal</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public static void main(String[] args) {
+        // Här börjar programmet köras
+    }
+}
+```
 
-## Utmatning
+## Inmatning och utmatning
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>System.out.println("Utmatning av text till konsolen");<br />
-System.out.println("Hej " + name);<br />
-System.out.println("number = " + number);<br />
-System.out.println("" + intNumber); // Om bara ett tal skall skrivas ut</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+`Scanner` läser från tangentbordet och måste importeras. `System.out.println` skriver en rad till konsolen.
+
+```java
+import java.util.Scanner;
+
+public class InputOutput {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Vad heter du?");
+        String name = input.nextLine(); // Läser in en hel rad text
+        System.out.println("Ange ett heltal och ett decimaltal:");
+        int intNumber = input.nextInt(); // Läser in ett heltal
+        double number = input.nextDouble(); // Läser in ett decimaltal
+
+        System.out.println("Hej " + name);
+        System.out.println("number = " + number);
+        System.out.println(intNumber); // Ett ensamt tal kan skrivas ut direkt
+    }
+}
+```
+
+Om datorn använder svenska inställningar skriver du decimaltal med kommatecken vid inmatningen, till exempel `1,5`.[^locale]
 
 ## Kommentarer
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>// Kommentar börjar med två slash och avslutas vid radslut<br />
-// eller<br />
-/*<br />
-Här är kommentar över flera rader.<br />
-Börjar med slash stjärna och avslutas med stjärna slash.<br />
-*/</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```java
+// En kommentar börjar med två snedstreck och slutar vid radslutet.
 
-## Villkor och kodblock
+/*
+ * En kommentar över flera rader börjar med snedstreck och stjärna
+ * och slutar med stjärna och snedstreck.
+ */
 
-### if - else
+/**
+ * En dokumentationskommentar (Javadoc) beskriver klassen eller metoden under.
+ */
+public class Comments {
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args) {<br />
-Scanner input = new Scanner(System.in);<br />
-<br />
-System.out.println("Skatteberäkning");<br />
-<br />
-System.out.println("Ange din årsinkomst: ");<br />
-double salary = input.nextDouble();<br />
-<br />
-double tax = 0;<br />
-<br />
-if(salary &gt; 420000){<br />
-tax = 0.43*salary;<br />
-}else{<br />
-tax = 0.31*salary;<br />
-}<br />
-<br />
-System.out.println("Skatt = " + tax);<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public static void main(String[] args) {
+    }
+}
+```
+
+## Selektion
+
+### if-else
+
+Exemplet är en förenklad skatteberäkning med påhittade gränser.
+
+```java
+import java.util.Scanner;
+
+public class Tax {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Skatteberäkning");
+        System.out.println("Ange din årsinkomst:");
+        double salary = input.nextDouble();
+
+        double tax;
+        if (salary > 420000) {
+            tax = 0.43 * salary;
+        } else {
+            tax = 0.31 * salary;
+        }
+
+        System.out.println("Skatt = " + tax);
+    }
+}
+```
 
 ### if-else-if
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args) {<br />
-Scanner input = new Scanner(System.in);<br />
-<br />
-System.out.println("Ange resultatet: ");<br />
-int score = input.nextInt();<br />
-<br />
-char letter;<br />
-<br />
-if(score &gt;= 90){<br />
-letter = 'A';<br />
-}else if(score &gt;= 80){<br />
-letter = 'B';<br />
-}else if(score &gt;= 70){<br />
-letter = 'C';<br />
-}else if(score &gt;= 60){<br />
-letter = 'D';<br />
-}else if(score &gt;= 50){<br />
-letter = 'E';<br />
-}else{<br />
-letter = 'F';<br />
-}<br />
-<br />
-System.out.println("Betyg = " + letter);<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```java
+import java.util.Scanner;
 
-### switch-case
+public class Grade {
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args) {<br />
-int day = 3;<br />
-<br />
-String weekDayString;<br />
-<br />
-switch (day) {<br />
-case 1: weekDayString = "Måndag";<br />
-break;<br />
-case 2: weekDayString = "Tisdag";<br />
-break;<br />
-case 3: weekDayString = "Onsdag";<br />
-break;<br />
-case 4: weekDayString = "Torsdag";<br />
-break;<br />
-case 5: weekDayString = "Fredag";<br />
-break;<br />
-case 6: weekDayString = "Lördag";<br />
-break;<br />
-case 7: weekDayString = "Söndag";<br />
-break;<br />
-default: weekDayString = "Felaktig inmatning";<br />
-break;<br />
-}<br />
-System.out.println(weekDayString);<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
 
-## Felhantering
+        System.out.println("Ange resultatet:");
+        int score = input.nextInt();
 
-### try - catch
+        char letter;
+        if (score >= 90) {
+            letter = 'A';
+        } else if (score >= 80) {
+            letter = 'B';
+        } else if (score >= 70) {
+            letter = 'C';
+        } else if (score >= 60) {
+            letter = 'D';
+        } else if (score >= 50) {
+            letter = 'E';
+        } else {
+            letter = 'F';
+        }
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class TryCatch {</p>
-<p>public static void main(String[] args) {</p>
-<p>int taljare = 10;</p>
-<p>int namnare = 0;</p>
-<p>try {</p>
-<p>int kvot = taljare / namnare;</p>
-<p>System.<em>out</em>.println("Kvoten = " + kvot);</p>
-<p>} catch(Exception e) {</p>
-<p>System.<em>out</em>.println("Division med 0!");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+        System.out.println("Betyg = " + letter);
+    }
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class TryCatch {</p>
-<p>public static void main(String[] args) {</p>
-<p>Scanner input = new Scanner(System.in);</p>
-<p>try {</p>
-<p>int taljare = input.nextInt();</p>
-<p>int namnare = input.nextInt();</p>
-<p>int kvot = taljare / namnare;</p>
-<p>System.out.println("Kvoten = " + kvot);</p>
-<p>}catch(ArithmeticException ae) {</p>
-<p>System.out.println("Division med 0!");</p>
-<p>}catch(InputMismatchException ime) {</p>
-<p>System.out.println("Felaktigt format på det inmatade talet!");</p>
-<p>}catch (Exception e) { // Övriga fel!</p>
-<p>System.out.println("Något gick fel!");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+### switch
+
+En `switch` väljer ett av flera fall utifrån ett värde. Med pilsyntax körs bara det fall som matchar.[^switch]
+
+```java
+public class WeekDay {
+
+    public static void main(String[] args) {
+        int day = 3;
+
+        String weekDay = switch (day) {
+            case 1 -> "Måndag";
+            case 2 -> "Tisdag";
+            case 3 -> "Onsdag";
+            case 4 -> "Torsdag";
+            case 5 -> "Fredag";
+            case 6 -> "Lördag";
+            case 7 -> "Söndag";
+            default -> "Felaktig inmatning";
+        };
+
+        System.out.println(weekDay);
+    }
+}
+```
+
+## Felhantering med try-catch
+
+Kod som kan orsaka ett fel (ett undantag) läggs i `try`. Om ett undantag uppstår körs det `catch`-block som matchar undantagets typ. Fånga i första hand de specifika undantag du förväntar dig.
+
+```java
+public class DivideByZero {
+
+    public static void main(String[] args) {
+        int numerator = 10;
+        int denominator = 0;
+
+        try {
+            int quotient = numerator / denominator;
+            System.out.println("Kvoten = " + quotient);
+        } catch (ArithmeticException e) {
+            System.out.println("Division med 0!");
+        }
+    }
+}
+```
+
+Flera `catch`-block prövas uppifrån och ned. Det allmänna `Exception` ska därför stå sist.
+
+```java
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Divide {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        try {
+            System.out.println("Ange täljare och nämnare:");
+            int numerator = input.nextInt();
+            int denominator = input.nextInt();
+            int quotient = numerator / denominator;
+            System.out.println("Kvoten = " + quotient);
+        } catch (ArithmeticException e) {
+            System.out.println("Division med 0!");
+        } catch (InputMismatchException e) {
+            System.out.println("Felaktigt format på det inmatade talet!");
+        } catch (Exception e) { // Övriga fel
+            System.out.println("Något gick fel!");
+        }
+    }
+}
+```
 
 ## Repetition
 
 ### while
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args){<br />
-<br />
-int i = 1;<br />
-<br />
-while(i &lt; 4){<br />
-System.out.println("Sats 1 " + "repetition: " + i);<br />
-System.out.println("Sats 2 " + "repetition: " + i);<br />
-System.out.println("Sats 3 " + "repetition: " + i +"\n");<br />
-<br />
-i++;<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Villkoret prövas före varje varv. Om det är falskt från början körs loopen inte alls.
+
+```java
+public class WhileLoop {
+
+    public static void main(String[] args) {
+        int i = 1;
+
+        while (i < 4) {
+            System.out.println("Sats 1, repetition: " + i);
+            System.out.println("Sats 2, repetition: " + i);
+            System.out.println("Sats 3, repetition: " + i + "\n");
+            i++;
+        }
+    }
+}
+```
 
 ### do-while
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args){<br />
-<br />
-int i = 1;<br />
-<br />
-do{<br />
-System.out.println("Sats 1 " + "repetition: " + i);<br />
-System.out.println("Sats 2 " + "repetition: " + i);<br />
-System.out.println("Sats 3 " + "repetition: " + i +"\n");<br />
-<br />
-i++;<br />
-}while(i &lt; 4);<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+Villkoret prövas efter varje varv, så loopen körs minst en gång.
+
+```java
+public class DoWhileLoop {
+
+    public static void main(String[] args) {
+        int i = 1;
+
+        do {
+            System.out.println("Sats 1, repetition: " + i);
+            System.out.println("Sats 2, repetition: " + i);
+            System.out.println("Sats 3, repetition: " + i + "\n");
+            i++;
+        } while (i < 4);
+    }
+}
+```
 
 ### for
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args){<br />
-<br />
-int start = 0, stop = 10, steg = 2;<br />
-<br />
-for(int i = start; i &lt; stop; i += steg){ // stop ej med!!<br />
-System.out.println("i = " + i);<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```java
+public class ForLoop {
+
+    public static void main(String[] args) {
+        int start = 0, stop = 10, step = 2;
+
+        for (int i = start; i < stop; i += step) { // stop kommer inte med
+            System.out.println("i = " + i);
+        }
+    }
+}
+```
 
 ## Array
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public static void main(String[] args){<br />
-<br />
-int[] array = new int[5]; // Skapar tom array med plats för 5 int<br />
-<br />
-array[0] = 56; // Lägger till 56 på position 0<br />
-array[1] = 12; // Lägger till 12 på position 1<br />
-array[2] = 11; // Lägger till 11 på position 2<br />
-array[3] = 20; // Lägger till 20 på position 3<br />
-array[4] = 32; // Lägger till 32 på position 4<br />
-<br />
-// Alternativt int[] array = {56, 12, 11, 20, 32};<br />
-<br />
-System.out.println("" + array[2]); // Skriver ut 11<br />
-<br />
-// Gå igenom hela arrayen<br />
-for(int i = 0; i &lt; array.length; i++){<br />
-System.out.println("" + array[i]);<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+En array har en fast storlek. Positionerna (index) börjar på 0.
+
+```java
+public class ArrayExample {
+
+    public static void main(String[] args) {
+        int[] array = new int[5]; // Skapar en array med plats för 5 heltal
+
+        array[0] = 56; // Lägger 56 på position 0
+        array[1] = 12;
+        array[2] = 11;
+        array[3] = 20;
+        array[4] = 32;
+
+        // Kortare alternativ: int[] array = {56, 12, 11, 20, 32};
+
+        System.out.println(array[2]); // Skriver ut 11
+
+        // Gå igenom hela arrayen med index
+        for (int i = 0; i < array.length; i++) {
+            System.out.println(array[i]);
+        }
+
+        // Gå igenom hela arrayen utan index
+        for (int value : array) {
+            System.out.println(value);
+        }
+    }
+}
+```
 
 ## Metoder
 
-**En metod i Java har grundstrukturen enligt nedan**
+En metod har den här grundstrukturen (pseudokod):
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>static</strong> <strong>returtyp</strong> metodNamn(<strong>typ</strong> variabelnamn, <strong>typ</strong> variabelnamn, ...){</p>
-<p>// Kod</p>
-<p>return värde eller variabel;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```text
+public static returtyp metodNamn(typ parameter1, typ parameter2, ...) {
+    // Kod
+    return värde;
+}
+```
 
-### \
-Metod som returnerar
+En metod som inte returnerar något har returtypen `void` och saknar `return` med värde.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class TestClass {<br />
-// Metod<br />
-public static int square(int number){<br />
-int sqr = number * number;<br />
-return sqr;<br />
-}<br />
-<br />
-public static void main(String[] args){<br />
-int number = 10;</mark></p>
-<p><mark>// Anrop av metod, sqr tilldelas returvärdet<br />
-int sqr = square(number);</mark></p>
-<p><mark>}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Metod som returnerar ett värde
 
-### \
-Metod som inte returnerar
+```java
+public class SquareTest {
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class TestClass {<br />
-<br />
-public static void printStars(int nrOfStars){<br />
-for(int i = 0; i &lt; nrOfStars; i++){<br />
-System.out.print('*');<br />
-}<br />
-}<br />
-<br />
-public static void main(String[] args){<br />
-printStars(6);<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public static int square(int number) {
+        return number * number;
+    }
 
-### \
-Metod som anropar metod
+    public static void main(String[] args) {
+        int number = 10;
+        int sqr = square(number); // sqr tilldelas returvärdet
+        System.out.println(sqr);
+    }
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class RectangleTest {<br />
-/** Skriver ut en rad med stjärnor */<br />
-public static void printStars(int nrOfStars){<br />
-for(int i = 0; i &lt; nrOfStars; i++){<br />
-System.out.print('*');<br />
-}<br />
-}<br />
-<br />
-/** Skriver ut en rektangel med stjärnor */<br />
-public static void printRectangle(int width, int height){<br />
-for(int i = 0; i &lt; height; i++){<br />
-printStars(width);<br />
-System.out.println(); // Radbrytning för ny rad.<br />
-}<br />
-}<br />
-<br />
-public static void main(String[] args) {<br />
-Scanner input = new Scanner(System.in);<br />
-<br />
-System.out.println("Ange höjd och bredd på en rektangel du<br />
-vill rita: ");<br />
-int height = input.nextInt();<br />
-int width = input.nextInt();<br />
-<br />
-printRectangle(width, height);<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+### Metod som inte returnerar något
 
-## OOP
+```java
+public class StarsTest {
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class Person {<br />
-// Instansvariabler<br />
-private String name;<br />
-private int age;<br />
-<br />
-/** Konstruktor */<br />
-public Person(String name, int age){<br />
-this.name = name;<br />
-this.age = age;<br />
-}<br />
-<br />
-/** Åtkomstmetod, set-metod */<br />
-public void setAge(int age){<br />
-this.age = age;<br />
-}<br />
-<br />
-/** Åtkomstmetod, get-metod */<br />
-public int getAge(){<br />
-return this.age;<br />
-}<br />
-<br />
-public void printInfo(){<br />
-System.out.println("Namn: " + name);<br />
-System.out.println("Ålder: " + age);<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public static void printStars(int nrOfStars) {
+        for (int i = 0; i < nrOfStars; i++) {
+            System.out.print('*');
+        }
+    }
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class TestClass {<br />
-<br />
-public static void main(String[] args) {<br />
-Scanner input = new Scanner(System.in);<br />
-<br />
-Person person = new Person("Henrik", 53);<br />
-<br />
-person.setAge(22); // Ändrar age till 22<br />
-person.printInfo(); // Anropar metoden printInfo<br />
-<br />
-System.out.println(person.getAge()); // Skriver ut ålder<br />
-<br />
-Person[] personArray = new Person[3]; // Array med 3 personer<br />
-<br />
-// Läser in personer i arrayen<br />
-for(int i = 0; i &lt; personArray.length; i++){<br />
-System.out.println("Namn: ");<br />
-String name = input.next();<br />
-<br />
-System.out.println("Ålder: ");<br />
-int age = input.nextInt();<br />
-<br />
-personArray[i] = new Person(name, age);<br />
-}<br />
-<br />
-// Skriver ut alla personer i arrayen<br />
-for(int i = 0; i &lt; personArray.length; i++){<br />
-personArray[i].printInfo();<br />
-}<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public static void main(String[] args) {
+        printStars(6);
+    }
+}
+```
+
+### Metod som anropar en annan metod
+
+```java
+import java.util.Scanner;
+
+public class RectangleTest {
+
+    /** Skriver ut en rad med stjärnor. */
+    public static void printStars(int nrOfStars) {
+        for (int i = 0; i < nrOfStars; i++) {
+            System.out.print('*');
+        }
+    }
+
+    /** Skriver ut en rektangel av stjärnor. */
+    public static void printRectangle(int width, int height) {
+        for (int i = 0; i < height; i++) {
+            printStars(width);
+            System.out.println(); // Radbrytning
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Ange höjd och bredd på rektangeln:");
+        int height = input.nextInt();
+        int width = input.nextInt();
+
+        printRectangle(width, height);
+    }
+}
+```
+
+## Klasser och objekt
+
+En klass beskriver hur objekt ska se ut. Klassen `Person` sparas i `Person.java`.
+
+```java
+public class Person {
+    // Instansvariabler
+    private String name;
+    private int age;
+
+    /** Konstruktor */
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    /** Åtkomstmetod som ändrar åldern (set-metod) */
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    /** Åtkomstmetod som returnerar åldern (get-metod) */
+    public int getAge() {
+        return age;
+    }
+
+    public void printInfo() {
+        System.out.println("Namn: " + name);
+        System.out.println("Ålder: " + age);
+    }
+}
+```
+
+Programmet nedan sparas i `PersonTest.java` i samma mapp och skapar objekt av klassen.
+
+```java
+import java.util.Scanner;
+
+public class PersonTest {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        Person person = new Person("Henrik", 53);
+        person.setAge(22); // Ändrar åldern till 22
+        person.printInfo(); // Anropar metoden printInfo
+        System.out.println(person.getAge()); // Skriver ut åldern
+
+        Person[] persons = new Person[3]; // Array med plats för 3 personer
+
+        // Läser in personer till arrayen
+        for (int i = 0; i < persons.length; i++) {
+            System.out.println("Namn (ett ord):");
+            String name = input.next();
+            System.out.println("Ålder:");
+            int age = input.nextInt();
+            persons[i] = new Person(name, age);
+        }
+
+        // Skriver ut alla personer
+        for (Person p : persons) {
+            p.printInfo();
+        }
+    }
+}
+```
 
 ## Datastrukturer
 
 ### ArrayList
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class ArrayListTest {<br />
-private ArrayList&lt;String&gt; arrayList = new ArrayList&lt;&gt;();<br />
-private Scanner input = new Scanner(System.in);<br />
-<br />
-public ArrayListTest(){<br />
-readWords();<br />
-printWords();<br />
-}<br />
-<br />
-public void readWords(){<br />
-String choise;<br />
-<br />
-do{<br />
-System.out.println("Mata in ett ord: ");<br />
-String word = input.nextLine();<br />
-<br />
-arrayList.add(word);<br />
-<br />
-System.out.println("Avsluta med 'a' forsätt, tryck enter");<br />
-choise = input.nextLine();<br />
-<br />
-}while(!choise.equalsIgnoreCase("a"));<br />
-}<br />
-<br />
-public void printWords(){<br />
-for(int i = 0; i &lt; arrayList.size(); i++){<br />
-System.out.println(arrayList.get(i));<br />
-}<br />
-}<br />
-<br />
-public static void main(String[] args) {<br />
-new ArrayListTest();<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+En `ArrayList` är som en array som växer när du lägger till element.
 
-### \
-HashMap
+```java
+import java.util.ArrayList;
+import java.util.Scanner;
 
-När man skapar en HashMap anges nyckelns typ följt av vilken klass objekten som skall lagras tillhör.
+public class ArrayListTest {
+    private ArrayList<String> words = new ArrayList<>();
+    private Scanner input = new Scanner(System.in);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>HashMap&lt;nyckelns typ, klass som HashMap skall lagra&gt; namnPåReferensenTillHashMap<br />
-= <strong>new</strong> HashMap&lt;&gt;();</td>
-</tr>
-</tbody>
-</table>
+    public void readWords() {
+        String choice;
+        do {
+            System.out.println("Skriv ett ord:");
+            words.add(input.nextLine());
+            System.out.println("Avsluta med a, fortsätt med Enter.");
+            choice = input.nextLine();
+        } while (!choice.equalsIgnoreCase("a"));
+    }
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><mark>public class TestClass {<br />
-<br />
-public static void main(String[] args) {<br />
-HashMap&lt;String, String&gt; hashMap = new HashMap&lt;&gt;();<br />
-<br />
-hashMap.put("19880201-1212", "Henrik Bygren");<br />
-hashMap.put("19561123-2344", "Ewa Larsson");<br />
-hashMap.put("19941011-4684", "Pia Olsson");<br />
-<br />
-// Loopar igenom en hashmap<br />
-for (String key : hashMap.keySet()) {<br />
-System.out.println(key + ", " + hashMap.get(key));<br />
-}<br />
-}<br />
-}</mark></p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    public void printWords() {
+        for (int i = 0; i < words.size(); i++) {
+            System.out.println(words.get(i));
+        }
+    }
 
-# Datatyper
+    public static void main(String[] args) {
+        ArrayListTest test = new ArrayListTest();
+        test.readWords();
+        test.printWords();
+    }
+}
+```
 
-|  |  |  |  |
-|----|----|----|----|
-| **Typ** | **Benämns** | **Exempel** | **Anmärkning** |
-| Sträng | string | String name = **"Henrik";** | Text som skrivs mellan “ och “. |
-| Tecken | char | char letter = ‘A’; | skrivs mellan ‘ och ‘. |
-| Heltal | integer | int age = 53; |  |
-| Decimaltal | double | double length = 1.78; | Använd punkt som decimaltecken. |
+### HashMap
 
-# Operatorer
+En `HashMap` lagrar par av nycklar och värden. När du skapar den anger du först nyckelns typ och sedan värdenas typ (pseudokod):
+
+```text
+HashMap<NyckelTyp, VärdeTyp> namn = new HashMap<>();
+```
+
+```java
+import java.util.HashMap;
+
+public class HashMapTest {
+
+    public static void main(String[] args) {
+        HashMap<String, String> users = new HashMap<>();
+
+        users.put("henbyg", "Henrik Bygren");
+        users.put("ewalar", "Ewa Larsson");
+        users.put("piaols", "Pia Olsson");
+
+        System.out.println(users.get("ewalar")); // Skriver ut Ewa Larsson
+
+        // Går igenom alla nycklar
+        for (String key : users.keySet()) {
+            System.out.println(key + ", " + users.get(key));
+        }
+    }
+}
+```
+
+En `HashMap` garanterar ingen ordning, så paren kan skrivas ut i en annan ordning än de lades till. [HashMap, Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html).
+
+## Datatyper
+
+| Typ | Java | Exempel | Anmärkning |
+| --- | --- | --- | --- |
+| Sträng | `String` | `String name = "Henrik";` | Text inom dubbla citattecken. |
+| Tecken | `char` | `char letter = 'A';` | Ett tecken inom enkla citattecken. |
+| Heltal | `int` | `int age = 53;` | |
+| Decimaltal | `double` | `double length = 1.78;` | Punkt som decimaltecken i koden. |
+| Sanningsvärde | `boolean` | `boolean done = false;` | `true` eller `false`. |
+
+`String` är en klass och skrivs med stor bokstav. Övriga typer i tabellen är primitiva typer. [Primitive Data Types, The Java Tutorials](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
+
+## Operatorer
 
 ### Tilldelningsoperatorer
 
-|              |                             |             |                    |
-|--------------|-----------------------------|-------------|--------------------|
-| **Operator** | **Beskrivning**             | **Exempel** | **Ekvivalent med** |
-| =            | Tilldelning                 | x = 3;      |                    |
-| +=           | Ökar variabelns värde       | x += 4;     | x = x + 4;         |
-| -=           | Minskar variabelns värde    | x -= 4;     | x = x - 1;         |
-| \*=          | Multiplicerar med variabeln | x \*= 4:    | x = x \* 4;        |
-| /=           | Dividerar variabeln         | x /= 4;     | x = x / 4;         |
-| ++           | Ökar variabeln med 1        | x++;        | x = x + 1;         |
-| --           | Minskar variabeln med 1     | x--;        | x = x - 1;         |
+| Operator | Beskrivning | Exempel | Motsvarar |
+| --- | --- | --- | --- |
+| `=` | Tilldelning | `x = 3;` | |
+| `+=` | Ökar variabelns värde | `x += 4;` | `x = x + 4;` |
+| `-=` | Minskar variabelns värde | `x -= 4;` | `x = x - 4;` |
+| `*=` | Multiplicerar variabeln | `x *= 4;` | `x = x * 4;` |
+| `/=` | Dividerar variabeln | `x /= 4;` | `x = x / 4;` |
+| `++` | Ökar variabeln med 1 | `x++;` | `x = x + 1;` |
+| `--` | Minskar variabeln med 1 | `x--;` | `x = x - 1;` |
 
 ### Aritmetiska operatorer
 
-Förutom operatorerna +, - ,\* och / för de fyra räknesätten finns även.
+Utöver `+`, `-`, `*` och `/` för de fyra räknesätten finns:
 
-|              |                               |             |
-|--------------|-------------------------------|-------------|
-| **Operator** | **Beskrivning**               | **Exempel** |
-| /            | heltalsdivision om **int**    | 5 / 3 ⇒ 1   |
-| %            | Modulus, rest vid heltals div | 5 % 3 ⇒ 2   |
+| Operator | Beskrivning | Exempel |
+| --- | --- | --- |
+| `/` | Heltalsdivision när båda talen är heltal | `5 / 3` ⇒ `1` |
+| `%` | Modulus, resten vid heltalsdivision | `5 % 3` ⇒ `2` |
 
-### Jämförande operatorer
+### Jämförelseoperatorer
 
-|                          |                        |          |
-|--------------------------|:----------------------:|:--------:|
-| **Betydelse**            | **Matematiskt tecken** | **Java** |
-| Mindre än                |           \<           |    \<    |
-| Större än                |           \>           |    \>    |
-| Mindre än eller lika med |           ≤            |   \<=    |
-| Större än eller lika med |           ≥            |   \>=    |
-| Lika med                 |           =            |    ==    |
-| Skilt från               |           ≠            |    !=    |
+| Betydelse | Matematiskt tecken | Java |
+| --- | :-: | :-: |
+| Mindre än | < | `<` |
+| Större än | > | `>` |
+| Mindre än eller lika med | ≤ | `<=` |
+| Större än eller lika med | ≥ | `>=` |
+| Lika med | = | `==` |
+| Skilt från | ≠ | `!=` |
+
+Strängar jämförs med `equals`, till exempel `name.equals("Henrik")`, eftersom `==` jämför om det är samma objekt.
 
 ### Logiska operatorer
 
-|  |  |  |
-|:--:|:--:|:--:|
-| **Operator** | **Beskrivning** | **Exempel (a = True, b = False)** |
-| && | Båda villkoren skall skall vara sanna. | (a && b) ⇒ False |
-| \|\| | Om något av villkoren är sanna blir uttrycket sant. | (a \|\| b) ⇒ True |
-| ! | Icke, sant om villkoret är falskt. | !(a && b) ⇒True |
+I exemplen är `a = true` och `b = false`.
 
-# Bli en bättre programmerare
+| Operator | Beskrivning | Exempel |
+| :-: | --- | --- |
+| `&&` | Sant om båda villkoren är sanna. | `a && b` ⇒ `false` |
+| `\|\|` | Sant om minst ett av villkoren är sant. | `a \|\| b` ⇒ `true` |
+| `!` | Icke: sant om villkoret är falskt. | `!(a && b)` ⇒ `true` |
 
-För att bli en bra programmerare skall man kunna tillämpa programmeringen. Förmågan för detta kallas ***computational thinking.***
+## Bli en bättre programmerare
 
-## Vad är computational thinking (CT) 
+En bra programmerare kan använda programmering för att lösa problem. Förmågan kallas *computational thinking* eller *datalogiskt tänkande*, en strategi för problemlösning som kommer från datavetenskapen. Den brukar beskrivas med fyra delar: [BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1).
 
-Computational thinking eller “datalogiskt tänkande” som det brukar översättas till, är en problemlösningsstrategi anpassad till datavetenskapen.
+- **Nedbrytning:** dela upp ett komplext problem i mindre delar som går att hantera.
+- **Mönsterigenkänning:** leta efter likheter mellan och inom problem.
+- **Abstraktion:** fokusera på den viktiga informationen och bortse från oviktiga detaljer.
+- **Algoritmer:** ta fram en steg-för-steg-lösning eller regler att följa.
 
-**Datalogiskt tänkande kan beskrivas med**[^1]
+## Läs mer
 
-- *Nedbrytning* - bryta ner ett komplext problem i mindre, mer hanterbara delar.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-- *Mönsterigenkänning* - letar efter likheter mellan och inom problem.
+### Externa resurser
 
-- *Abstraktion* - att fokus på den viktiga informationen och ignorera irrelevanta detaljer.
+- [The Java Tutorials: Language Basics](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html): Oracles genomgång av variabler, operatorer och styrsatser i Java.
 
-- *Algoritmer* - utveckla steg-för-steg lösningar, eller regler att följa vid problemlösning.
+[^main]: Sedan Java 25 kan ett enkelt program skrivas utan klass, med `void main()` och `IO.println`. [JEP 512](https://openjdk.org/jeps/512). Kursen använder den klassiska formen, som krävs när programmet har flera klasser.
 
-[^1]: [<u>http://www.bbc.co.uk/education/guides/zp92mp3/revision</u>](http://www.bbc.co.uk/education/guides/zp92mp3/revision)
+[^locale]: `Scanner` tolkar tal enligt datorns språkinställning. Med `input.useLocale(java.util.Locale.ROOT)` gäller punkt som decimaltecken oavsett inställning. [Scanner, Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+
+[^switch]: Pilsyntaxen och `switch` som uttryck finns sedan Java 14. [JEP 361](https://openjdk.org/jeps/361). Tidigare skrevs varje fall som `case 1: weekDay = "Måndag"; break;`. Utan `break` fortsätter körningen in i nästa fall.
