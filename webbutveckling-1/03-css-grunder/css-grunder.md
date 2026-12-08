@@ -506,7 +506,7 @@ Med reglerna ovan blir styckets första bokstav dubbelt så stor som den övriga
 
 Egenskapen `float` får text och andra element att flyta runt exempelvis en bild.[^float] I exemplet nedan ligger bilden till höger och texten flyter runt den. Bilden har en ram och en marginal, så att texten inte hamnar ända intill. Texten är marginaljusterad. [MDN om float](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float).
 
-![En porträttbild ligger till höger i en artikel. Två stycken marginaljusterad text flyter runt bilden.](../.img/03-css-grunder/css-grunder-float.png)
+![En platshållarbild ligger till höger i en artikel. Två stycken marginaljusterad text flyter runt bilden.](../.img/03-css-grunder/css-grunder-float.png)
 
 ```css
 img.pic-right {
@@ -522,7 +522,7 @@ Lägg bilden före de element som ska flyta runt den.
 <main>
   <article>
     <h2>Bild som flyter till höger</h2>
-    <img src="img/portratt.png" alt="Henrik Bygren" class="pic-right" />
+    <img src="img/bild.png" alt="Platshållarbild" class="pic-right" />
     <p>In auctor quam lacus, sit amet aliquet felis dapibus sit amet. …</p>
     <p>Cum sociis natoque penatibus et magnis dis parturient montes. …</p>
   </article>
