@@ -19,7 +19,7 @@ _Extra · Java · Genomgång · [Henrik Bygren](https://github.com/ByHe), revide
 
 Line following är ett klassiskt robotproblem, och det är aktuellt med tanke på forskningen kring självkörande fordon. Målet är att få en Lego Mindstorms EV3-robot att följa en svart linje så mjukt som möjligt.
 
-Genomgången förutsätter att du kan programmera EV3 med leJOS i Eclipse; se [Robotik med Lego MindStorms](https://docs.google.com/document/d/1152JdrwcKbyQBgnITLdvxkyWwrIz7salt4gx9b5ba4A/edit?usp=sharing).[^lejos]
+Genomgången förutsätter att du kan programmera EV3 med leJOS i Eclipse.[^lejos] Det går kursen Programmering 2 igenom i momentet Robotik med Lego Mindstorms.
 
 ## Vad är PID?
 

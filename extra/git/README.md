@@ -10,7 +10,7 @@ Resurserna finns under [Läs mer](#läs-mer).
 
 ### Filmer
 
-- [Git 5, Git med SSH-nyckel](https://youtu.be/laFMotPftU4) visar hur du använder en SSH-nyckel med GitHub och tar även upp Gitea.
+- [Filmer om Git](../../webbutveckling-1/05-versionshantering/README.md#filmer) innehåller en genomgång om Git med SSH-nyckel som även tar upp Gitea.
 
 ### Dokument
 

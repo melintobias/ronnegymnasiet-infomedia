@@ -14,6 +14,5 @@ Resurserna finns under [Läs mer](#läs-mer).
 
 ### Kod och filer
 
-- [docker-lemp](https://github.com/ByHe/docker-lemp) innehåller webbservermiljön som används i webbkurserna.
-- [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) är en senare version av webbservermiljön. Repots README beskriver skillnaderna.
-- [docker-lemp-sveltekit](https://github.com/ByHe/docker-lemp-sveltekit) innehåller en Docker-miljö för SvelteKit med ett API i PHP.
+- [docker-lemp](../../webbserverprogrammering-1/00-introduktion/php-och-docker.md#hämta-docker-lemp) finns i genomgången om PHP och Docker i Webbserverprogrammering 1.
+- [Docker-mall för SvelteKit och PHP](../../webbutveckling-2/05-sveltekit-api/README.md#kod-och-filer) finns i momentet om SvelteKit och API i Webbutveckling 2.
