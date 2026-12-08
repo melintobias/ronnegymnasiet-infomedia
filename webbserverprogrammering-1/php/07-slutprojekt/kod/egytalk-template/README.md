@@ -38,4 +38,4 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 
 [^fixation]: Se [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change) från OWASP.
 
-[^escape]: Sanering vid inmatning förstör texten, till exempel blir `<` till `&lt;` i databasen, och skyddar ändå inte i alla sammanhang. Se [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) från OWASP.
+[^escape]: Sanering vid inmatning förstör texten. Till exempel blir `<` till `&lt;` i databasen. Saneringen skyddar ändå inte i alla sammanhang. Se [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) från OWASP.
