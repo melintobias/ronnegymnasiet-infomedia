@@ -137,7 +137,7 @@ Två metoder är särskilt användbara:
 
 När användaren klickar på ***Kör*** ska programmet hämta texten i textfältet och skriva ”Hej” följt av texten i den tomma etiketten.
 
-Komponenterna måste ha rätt namn (***Variable***): knappen heter `btnGo`, etiketten `lblOutput` och textfältet `txtName`. Namnen används som variabler i koden.
+Komponenterna måste ha rätt namn (***Variable***). Knappen heter `btnGo`. Etiketten heter `lblOutput` och textfältet heter `txtName`. Namnen används som variabler i koden.
 
 ```text
 btnGo.addActionListener(e -> {
@@ -312,7 +312,7 @@ Varje yta i `BorderLayout` kan bara innehålla en komponent. I mittenytan lägge
 
     Då får `ButtonPanel` publika get-metoder för knapparna, så att klassen `Calculator` kan lägga till händelselyssnare till dem.
 
-11. Gå till klassen `Calculator`. Välj ***Choose component*** i paletten, sök efter `ButtonPanel` i dialogrutan, markera den och klicka på ***OK***.
+11. Gå till klassen `Calculator`. Välj ***Choose component*** i paletten och sök efter `ButtonPanel` i dialogrutan. Markera den och klicka på ***OK***.
 
     ![Paletten med Choose component markerat.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-choose-component-1.png)
 
