@@ -8,6 +8,7 @@ _Webbutveckling 1 · Moment 3 · CSS-grunder_
 - [Uppgifter om grunderna i CSS](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för CSS-grunder](formagor-och-innehall.md) (bedömningsstöd)
 - [Mer om display och positionering](positionering-bildspel.md) (genomgång)
+- [Miniprojekt 1: Formge en webbplats med CSS](miniprojekt-1.md) (uppgift)
 
 ## Läs mer
 
@@ -24,6 +25,7 @@ _Webbutveckling 1 · Moment 3 · CSS-grunder_
 ### Kod och filer
 
 - [Exempelsidan](kod/css-exempel/index.html) är genomgångens praktiska exempel med sidhuvud, meny och färgade lådor.
+- [Kodmallen till miniprojekt 1](kod/miniprojekt-1-mall/index.html) innehåller HTML-sidorna och bilderna som miniprojektet utgår från.
 
 ### Externa resurser
 
