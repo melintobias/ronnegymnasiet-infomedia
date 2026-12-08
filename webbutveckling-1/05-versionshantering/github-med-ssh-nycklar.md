@@ -78,7 +78,7 @@ Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att
    | --- | --- |
    | Windows (Git Bash) | `clip < ~/.ssh/id_ed25519.pub` |
    | macOS | `pbcopy < ~/.ssh/id_ed25519.pub` |
-   | Linux | `cat ~/.ssh/id_ed25519.pub`, markera raden och kopiera med Ctrl+Shift+C. |
+   | Linux | Kör `cat ~/.ssh/id_ed25519.pub`. Markera raden och kopiera med Ctrl+Shift+C. |
 
    Nyckeln är en enda rad som börjar med `ssh-ed25519` och slutar med din e-postadress.
 
