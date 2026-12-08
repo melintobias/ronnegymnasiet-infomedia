@@ -35,7 +35,7 @@ En länkad lista består av noder. Varje nod har en referens till ett objekt och
 
 Listan håller reda på den första noden med `head` och den sista med `tail`.
 
-![Fyra noder i rad. head pekar på den första, tail på den sista och den sista nodens next pekar på null.](../.img/01-repetition-av-java/lankade-listor-lista.png)
+![Fyra noder i rad. head pekar på den första noden. tail pekar på den sista noden och den sista nodens next pekar på null.](../.img/01-repetition-av-java/lankade-listor-lista.png)
 
 Klassen `Node` ser ut så här:[^next]
 
