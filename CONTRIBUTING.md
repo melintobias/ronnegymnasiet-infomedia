@@ -204,6 +204,12 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `sveltekit-api` | `svapi` |
 | `versionshantering` | `git` |
 
+## Kontroller före push
+
+Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. Pusha inte när någon av dem misslyckas. Lägg till nya kontroller i listan.
+
+- Repot har ännu inga kontroller.
+
 ## Modernisering
 
 Granska befintligt material regelbundet med arbetsflödet [`modernisera`](.claude/skills/modernisera/SKILL.md). Öppna en pull request per moment från grenen `modernisera/<kurs>/<moment>`.
