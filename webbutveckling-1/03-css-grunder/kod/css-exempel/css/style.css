@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-size: 1.4rem;
+  font-family: Arial, Verdana, sans-serif;
+  margin: auto;
+  min-width: 50rem;
+  max-width: 100rem;
+}
+
+header {
+  background-color: black;
+  padding: 1rem;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: normal;
+  margin-bottom: 0.3rem;
+  color: white;
+}
+
+header p {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: gray;
+  margin-left: 1.4rem;
+}
+
+nav {
+  background-color: black;
+}
+
+nav ul li {
+  display: inline-block;
+  list-style-type: none;
+  border: 0.1rem solid gray;
+  margin-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+nav ul li a {
+  display: block;
+  color: white;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+nav ul li a:hover,
+nav ul li a:focus-visible {
+  background-color: gray;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
+
+section {
+  padding: 0.5rem;
+}
+
+section h2 {
+  font-size: 2rem;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+}
+
+section p {
+  margin-bottom: 0.5rem;
+}
+
+img.right {
+  float: right;
+  margin-right: 2rem;
+}
+
+section.main-box {
+  display: flow-root;
+  flex-basis: 100%;
+  background-color: green;
+  min-height: 10rem;
+}
+
+section.box {
+  flex: 1;
+  background-color: red;
+  min-height: 10rem;
+}
+
+section.box:nth-child(2) {
+  background-color: deepskyblue;
+}
+
+section.box:nth-child(4) {
+  background-color: yellow;
+}

@@ -1,1352 +1,959 @@
-**CSS (Cascading Style Sheets) definierar format och layout för olika html element. I och med version 3 av css finns stöd för animeringar. Mycket av animeringar och dynamiska menyer som tidigare skapades m.h.a. JavaScript, kan nu göras med de nya css-reglerna. Animeringar i css är att föredra då renderingen görs i enhetens GPU. CSS brukar benämnas stilmall på svenska.**
+---
+titel: Grunderna i CSS
+kurs: webbutveckling-1
+moment: 03-css-grunder
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [css, lådmodellen, selektorer, typografi, färg, layout]
+---
 
-# 1 Progressiv förbättring
+# Grunderna i CSS
 
-I Moment 1 skapade vi vår första webbplats utan större tanke på layout. Webbplatsen blev funktionsduglig men “ful”, kanske t.o.m. en känsla av besvikelse över resultatet. Men faktum är att börja utveckla en webbplats på detta sätt är inte fel. Man skapar en stabil grund för alla webbläsare, även textbaserade, oavsett hur moderna dessa är. Sidan fungerar även om man har en föråldrad webbläsare. Därefter kan man börja utveckla webbplatsen för mer moderna webbläsare och olika enheter för att förbättra upplevelsen för dessa.
+_Webbutveckling 1 · Moment 3 · CSS-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Vi kommer i detta avsnitt bygga upp layouten med css, men vi vet att sidan fungerar även utan css. Denna metod att utveckla kallas ***progressiv förbättring***. CSS bygger på progressiv förbättring. Om en äldre webbläsare inte stödjer en viss css-regel så skippas den automatiskt utan några felmeddelanden.
+CSS (*Cascading Style Sheets*) styr hur HTML-elementen presenteras, till exempel typsnitt, färger, mellanrum och layout.[^css3] På svenska kallas en fil med CSS för en **stilmall**. CSS kan också animera element. Många effekter och menyer som tidigare krävde JavaScript går i dag att göra med CSS. Animeringar av exempelvis `transform` kan ofta köras av grafikprocessorn, vilket ger jämnare rörelser; se [MDN om prestanda för animeringar](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance).
 
-## 1.1 favicon.ico
+## Progressiv förbättring
 
-Bilden ***favicon.ico*** är en bild som representerar webbplatsen i olika sammanhang. Bland annat ser man bilden i webbläsarens flik tillsammans med titeln på sidan.
+I förra momentet byggde du en webbplats med enbart HTML. Den fungerade men såg enkel ut. Det är ett bra sätt att börja. En sida med välstrukturerad HTML fungerar i alla webbläsare, även i äldre och textbaserade. Därefter kan du förbättra upplevelsen i moderna webbläsare och på olika enheter.
 
-Detta har inget med css att göra men är viktig för webbplatsens totala upplevelse.
+Arbetssättet kallas **progressiv förbättring** (*progressive enhancement*); se [MDN om progressiv förbättring](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement). CSS passar arbetssättet, eftersom webbläsaren hoppar över deklarationer som den inte förstår utan att visa något felmeddelande. Sidan fungerar då fortfarande, men utan just den effekten.
 
-Traditionellt sett är favicon.ico av typen (uppenbart) ico med storleken 16x16 px och skall placeras i web-rooten, d. v. s. samma plats som index.html. Det fungerar numera med andra storlekar, som 32x32 px. För att skapa eller konvertera en bild till favicon.ico kan man använda bildbehandlingsprogrammet **Gimp**.
+### Webbplatsens ikon
 
-Om du önskar lägga in andra bildformat, som png, behöver man ange det i html-siddans head-element.
+En **favicon** är en liten bild som representerar webbplatsen, bland annat i webbläsarens flik bredvid sidans titel. Den hör inte till CSS men påverkar helhetsintrycket.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;head&gt;</p>
-<p>&lt;link rel="icon" type="image/png" href="/path/to/favicon.png"&gt;</p>
-<p>&lt;/head&gt;</p></td>
-</tr>
-</tbody>
-</table>
+Ange ikonen med ett `link`-element i `head`. Formatet kan vara ICO, PNG eller SVG.[^favicon]
 
-För att tillfredsställa alla webbläsare kan man lägga till flera alternativa ikoner. Dock räcker det med en favicon.ico.
+```html
+<head>
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml" />
+</head>
+```
 
-På sidan [<u>https://realfavicongenerator.net/</u>](https://realfavicongenerator.net/) kan du läsa mer om hur du enkelt kan skapa en uppsättning av ikoner.
+Om sidan saknar en ikonlänk kan webbläsaren i stället hämta `/favicon.ico` från webbplatsens rot; se [HTML-standarden om ikoner](https://html.spec.whatwg.org/multipage/links.html#rel-icon). Du kan skapa en ICO-fil i exempelvis GIMP eller med [RealFaviconGenerator](https://realfavicongenerator.net/), som också tar fram ikoner i fler storlekar.
 
-# 2 CSS 3, grunderna
+## Regler och deklarationer
 
-Det finns mängder av css-regler. I detta avsnitt går jag igenom några viktiga regler. Efterhand får man tillgodogöra sig fler regler när behovet och nyfikenheten uppstår.
+En CSS-**regel** består av en **selektor** och ett **deklarationsblock** inom klammerparenteser. Selektorn väljer vilka element regeln gäller. Varje **deklaration** i blocket består av en **egenskap** och ett **värde**, åtskilda av kolon och avslutade med semikolon. [MDN om CSS-syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Introduction).
 
-CSS är det märkspråk som utvecklas mest inom webbprogrammering. Det är viktigt att säkerställa att reglerna är korrekt implementerade i webbläsaren.
+```css
+p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: blue;
+}
+```
 
-## 2.1 CSS deklaration
+Här väljer selektorn `p` alla stycken.
 
-<span class="mark">I css är en deklaration det samma som en regel. Vid en deklaration anger man selektor, egenskap och värde. Klamrarna, {}, omsluter egenskaper och värden.</span>
+| Egenskap | Värde | Betydelse |
+| --- | --- | --- |
+| `font-family` | `Arial, sans-serif` | Typsnittet Arial, annars ett typsnitt utan seriffer. |
+| `font-size` | `12px` | Teckenstorleken 12 pixlar. |
+| `color` | `blue` | Blå textfärg. |
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>p</strong> <strong>{</strong></p>
-<p><strong>font-family:</strong>arial<strong>;</strong></p>
-<p><strong>font-size:</strong> <strong>12px;</strong></p>
-<p><strong>color:</strong> blue<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+## Var CSS placeras
 
-<span class="mark">Här får selektorn p</span>
+CSS kan läggas till på tre sätt:
 
-|  |  |  |
-|:---|:---|:---|
-| **Egenskap** | **Värde** | **Betydelse** |
-| font-family | <span class="mark">arial</span> | <span class="mark">Typsnittet arial</span> |
-| font-size | <span class="mark">12px</span> | <span class="mark">12px teckenstorlek</span> |
-| color | <span class="mark">blue</span> | <span class="mark">blå textfärg</span> |
+- i en extern stilmall (rekommenderas)
+- i ett `style`-element i `head`
+- i ett `style`-attribut på ett enskilt element.
 
-## 2.2 Placering av CSS
+### Extern stilmall
 
-En stilmall kan infogas på en sida på tre olika sätt
+En extern stilmall är det bästa alternativet. En ändring på ett ställe slår igenom på alla sidor som använder stilmallen. Lägg in följande rad i `head` på varje sida.
 
-- Som extern fil (rekommenderat)
+```html
+<link rel="stylesheet" href="css/style.css" />
+```
 
-- Direkt på sidan i headern
+Här ligger stilmallen `style.css` i undermappen `css`. Ytterligare en fördel är att innehållet och presentationen hålls isär. HTML-filen beskriver innehållets betydelse och stilmallen dess utseende. Principen kallas **separation av ansvar** (*separation of concerns*).
 
-- inuti ett element som ett attribut
+### Stilmall i sidhuvudet
 
-### Infoga css som attribut
+Ett `style`-element i `head` gäller bara den sidan. Det kan fungera på en webbplats med en enda sida, men på större webbplatser måste du ändra på flera ställen.
 
-Denna metod bör undvikas då man får gå in på många ställen för att korrigera ändringar. Används endast vid enstaka tillfällen då det känns omotiverat att skapa en separat stilmall för elementet.
+```html
+<head>
+  <style>
+    h1 {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 26px;
+      color: blue;
+    }
 
-|  |
-|:---|
-| **\<p** style = "color: green; font-size:16px;"**\>**stycketext**\</p\>** |
+    p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      color: black;
+    }
+  </style>
+</head>
+```
 
-### Infoga css direkt på sidan
+I `font-family` anger du flera typsnitt, åtskilda av kommatecken. Webbläsaren använder det första som finns på enheten.
 
-Kan användas på en webbplats med få sidor. Även denna metod bör undvikas (se ovan). Stilmallen skall placeras i *head*. När jag anger font-family så skriver jag in olika typsnitt som separeras av kommatecken. Detta är vanligt då vissa datorer inte stödjer alla typsnitt.
+### Stil som attribut
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;style&gt;</strong></p>
-<p><strong>h1{</strong></p>
-<p><strong>font-family:</strong>"Courier New"<strong>,</strong> Courier<strong>,</strong> <strong>monospace;</strong></p>
-<p><strong>font-size:</strong> <strong>26px;</strong></p>
-<p><strong>color:</strong> blue<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>p{</strong></p>
-<p><strong>font-family:</strong>arial<strong>,</strong> Helvetica<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>12px;</strong></p>
-<p><strong>color:</strong> black<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>&lt;/style&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+Undvik `style`-attribut. Stilen blandas då med innehållet och du måste ändra på många ställen. Använd dem bara i undantagsfall.
 
-### Infoga css som extern fil
+```html
+<p style="color: green; font-size: 16px">Stycketext</p>
+```
 
-Denna metod är den optimala, en ändring på ett ställe slår igenom på alla sidor på webbplatsen. Skriv in följande rad i *head* på de sidor som skall använda stilmallen.
+## Lådmodellen
 
-|                                                             |
-|:------------------------------------------------------------|
-| **\<link** rel="stylesheet" href="css/styleSheet.css"**\>** |
+Webbläsaren ritar varje element som en rektangulär låda. Lådan består av innehållet (*content*), utfyllnaden (*padding*), kantlinjen (*border*) och marginalen (*margin*) utanför kantlinjen. [MDN om lådmodellen](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction).
 
-I detta fall ligger css-filen *styleSheet.css* i underkatalogen *css*.
+![Lådmodellen: innehållet omges av utfyllnad, kantlinje och marginal. Bredden och höjden mäts på innehållet.](../.img/03-css-grunder/css-grunder-ladmodellen.png)
 
-En annan fördel är ***separation av logik***. Här separeras den semantisk html från form och layout som placeras i css-filen.
+Marginal, utfyllnad och kantlinje kan anges per sida.
 
-## 2.3 Lådmodellen
+```css
+section {
+  width: 200px;
+  height: 30px;
+  margin-top: 5px;
+  margin-right: 8px;
+  margin-bottom: 10px;
+  margin-left: 12px;
+  padding-top: 5px;
+  padding-right: 8px;
+  padding-bottom: 10px;
+  padding-left: 12px;
+  border: thin solid #060000; /* tjocklek, stil och färg */
+}
+```
 
-Alla html element kan betraktas som en låda med följande egenskaper.
+De kan också anges i kortform. Värdena gäller då i ordningen överkant, höger, underkant och vänster, alltså medurs med början uppifrån. [MDN om margin](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin).
 
-![](../.img/03-css-grunder/css-grunder-1.png)
+```css
+section {
+  width: 200px;
+  height: 30px;
+  margin: 5px 8px 10px 12px;
+  padding: 5px 8px 10px 12px;
+  border: thin solid #060000;
+}
+```
 
-*Margin* och *padding*, liksom *border* kan anges på två olika sätt i css
+Med ett enda värde får alla sidor samma mått.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>section{</strong></p>
-<p>width: 200px;</p>
-<p>height: 30px;</p>
-<p><strong>margin-bottom:</strong> <strong>10px;</strong></p>
-<p><strong>margin-top:</strong> <strong>5px;</strong></p>
-<p><strong>margin-right:</strong> <strong>8px;</strong></p>
-<p><strong>margin-left:</strong> <strong>12px;</strong></p>
-<p><strong>padding-top:</strong> <strong>5px;</strong></p>
-<p><strong>padding-right:</strong> <strong>8px;</strong></p>
-<p><strong>padding-bottom:</strong> <strong>10px;</strong></p>
-<p><strong>padding-left:</strong> <strong>12px;</strong></p>
-<p><strong>border:</strong> <strong>thin</strong> <strong>solid</strong> <strong>#060000;</strong> <em>/* Storlek, typ och färg */</em></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+section {
+  margin: 5px;
+  padding: 3px;
+}
+```
 
-eller alternativt
+Marginalen ger avstånd till omgivande element eller till sidans kant. Rubriker (`h1`–`h6`) och stycken (`p`) har förinställda marginaler över och under. Ändra `margin-top` och `margin-bottom` om avstånden blir för stora.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>section{</strong></p>
-<p>width: 200px;</p>
-<p>height: 20px;</p>
-<p><strong>margin:</strong> <strong>5px</strong> <strong>8px</strong> <strong>10px</strong> <strong>12px;</strong></p>
-<p><strong>padding:</strong> <strong>5px</strong> <strong>8px</strong> <strong>10px</strong> <strong>12px;</strong></p>
-<p><strong>border:</strong> <strong>thin</strong> <strong>solid</strong> <strong>#060000;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+### box-sizing
 
-Både rubrik-elementen *\<h1\>, \<h2\>, ...,\<h6\>* och *\<p\>* har förinställda värden på margin, bottom och top. Om du tycker avståndet mellan olika stycken eller rubrik/stycke är för stort, så ändra *margin-bottom* och/eller *margin-top*.
+Som standard gäller `width` och `height` bara innehållet. Utfyllnad och kantlinje läggs till utanför. Två lådor med `width: 50%` och utfyllnad blir därför tillsammans bredare än föräldern. Den andra lådan hamnar då under den första, eller så måste besökaren rulla i sidled.
 
-Margin anger avstånd till sidans kanter eller andra element.
+Med `box-sizing: border-box` ingår utfyllnad och kantlinje i den angivna bredden och höjden. [MDN om box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing).
 
-Det är vanligt att man vill ha samma marginal och utfyllnad (padding) runt elementet.
+```css
+box-sizing: border-box;
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>margin</strong> <strong>5px;</strong><br />
-<strong>padding:</strong> <strong>3px;</strong></td>
-</tr>
-</tbody>
-</table>
+### Nollställ alla element
 
-### Box-Sizing
+Den universella selektorn `*` väljer alla element. Regeln nedan nollställer marginaler och utfyllnad och ger alla element `border-box`.
 
-När man anger bredden på ett element så är det inte den faktiska bredden. Här måste man lägga till padding och border för att få den riktiga bredden på behållaren. Detta ställer till problem om man vill att två boxar skall ligga bredvid varandra med bredderna 50%. här är det lätt att den faktiska bredden blir mer än 50%, var på den andra boxen “trillar ner” och inte längre ligger bredvid den andra. Detta då den inte får plats. Alternativt får man “scrolla” i sidled, vilket är irriterande.
+```css
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+```
 
-I och med CSS3 finn det en lösning för detta,
+Efter nollställningen måste du själv ge marginal och utfyllnad till de element som ska ha det, till exempel rubriker, stycken och listor.
 
-|                                         |
-|-----------------------------------------|
-| box**-**sizing**:** **border-**box**;** |
-
-Detta leder till att elementet inkluderar padding och border när man anger bredden.
-
-### Nollställa alla element
-
-För att ange alla html-element som *selektor* kan man använda ***\*-tecknet***. Nedan nollställs alla marginaler och utfyllnad samt tilldelas *border-box* för enklare breddberäkningar.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>*{</strong></p>
-<p>box<strong>-</strong>sizing<strong>:</strong> <strong>border-</strong>box<strong>;</strong></p>
-<p><strong>margin:0;</strong></p>
-<p><strong>padding:0;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Tänk på att nu måste alla element tilldelas värden på *margin* och *padding* om dessa inte skall vara 0.
-
-## 2.4 Typsnitt, justering och storlek
+## Text och typsnitt
 
 ### Textfärg
 
-Textfärg anges med egenskapens color.
+Egenskapen `color` anger textfärgen.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>h1</strong> <strong>{</strong></p>
-<p><strong>color:</strong> blue<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+h1 {
+  color: blue;
+}
+```
 
-### Storlek på text
+### Textstorlek
 
-Storleken på olika element kan anges på olika sätt. Jag har använt px, vilket ger kontroll över sidans layout. **Tyvärr så är inte 1 px alltid 1 px**. Med Mobiler med högupplösta skärmar skulle text med 12 px storlek knappt vara synlig. Dessa typer av enheter har behov av att skala om storlekar. Därför bör man i största möjliga mån använda relativa storlekar som rem, em och %.
+Storlekar kan anges med absoluta eller relativa enheter. I CSS är `px` en referenspixel: 1px är definierad som 1/96 tum och motsvarar inte nödvändigtvis en fysisk skärmpixel. En mobil med högupplöst skärm använder flera skärmpixlar för varje CSS-pixel; se [CSS Values om absoluta längder](https://drafts.csswg.org/css-values-4/#absolute-lengths). Använd ändå gärna relativa enheter för text. De följer besökarens inställda textstorlek och gör det lättare att skala hela sidan.
 
-Nedan anges de vanligaste metoderna för att påverka teckenstorlek.
+| Enhet | Betydelse |
+| --- | --- |
+| `px` | CSS-pixlar. Passar exempelvis för tunna linjer. |
+| `pt` | Punkter. 1pt är 1/72 tum. Används främst för utskrift. |
+| `em` | Relativ till elementets teckenstorlek. I `font-size` är den relativ till förälderns teckenstorlek. |
+| `rem` | Relativ till rotelementets (`html`) teckenstorlek. |
+| `%` | Procent. I `font-size` är den relativ till förälderns teckenstorlek. |
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>px</strong> - pixlar (pixels) - samma enhet som skärmens upplösning. Bra för t.ex. linjetjocklekar.</p>
-<p><strong>pt</strong> - Punkter (point) - 1 pt är lika med 1/72 inch</p>
-<p><strong>em</strong> - relativ till andra element</p>
-<p><strong>rem</strong> - relativ root, html</p>
-<p><strong>%</strong> - Procent - relativ till andra element</p></td>
-</tr>
-</tbody>
-</table>
+[MDN om längdenheter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length).
 
-Om du använder *rem* som storlek så utgår den från sidans default-storlek, vilket är 16 px. Om du vill ha ett element med storleken 12px så anger man 12/16 = 0.75rem.
+Webbläsarnas förinställda teckenstorlek är vanligen 16 px. Med `rem` blir 12 px då 12/16 = 0,75rem. För att räkna enklare kan du sätta teckenstorleken till 62,5 % på `html`. Då motsvarar 1rem 10 px, så länge besökaren inte har ändrat sin förinställda storlek.
 
-För att underlätta att ange storlekar brukar man sätta typsnittsstorleken till 62.5% för html-elementet, dokumentroten. Då motsvarar 1 rem 10px.
+```css
+html {
+  font-size: 62.5%;
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>html{</strong></p>
-<p><strong>font-size:</strong> <strong>62.5%;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>body{</strong></p>
-<p><strong>font-family:</strong>Arial<strong>,</strong> Helvetica<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>1.4</strong>rem<strong>;</strong> <em>/* 14px */</em></p>
-<p><strong>}</strong></p>
-<p><strong>h1{</strong></p>
-<p><strong>font-family:</strong>Arial<strong>,</strong> Helvetica<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>3</strong>rem<strong>;</strong> <em>/* 30px */</em></p>
-<p><strong>}</strong></p>
-<p><strong>h2{</strong></p>
-<p><strong>font-family:</strong>Arial, Helvetica<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>2.6</strong>rem<strong>;</strong> <em>/* 26px */</em></p>
-<p><strong>}</strong></p>
-<p><strong>p{</strong></p>
-<p><strong>font-family:</strong> Georgia<strong>,</strong> Times<strong>,</strong> "Times New Roman"<strong>,</strong> <strong>serif;</strong> <em>/* 14px se</em></p>
-<p><em>body */</em></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.4rem; /* 14px */
+}
 
-**Läs mer på: [<u>https://www.w3.org/Style/Examples/007/units.en.html</u>](https://www.w3.org/Style/Examples/007/units.en.html)**
+h1 {
+  font-size: 3rem; /* 30px */
+}
+
+h2 {
+  font-size: 2.6rem; /* 26px */
+}
+
+p {
+  font-family: Georgia, Times, "Times New Roman", serif; /* storleken ärvs från body */
+}
+```
+
+Observera att CSS skriver decimaltal med punkt, som i `1.4rem`.
 
 ### Typsnitt
 
-När man anger typsnittet för ett element bör man även ange alternativa typsnitt och avsluta med typsnittsfamiljen. Detta om en webbläsare inte stödjer ett visst typsnitt. Se exemplet ovan.
+Ange flera typsnitt i `font-family` och avsluta med en generisk typsnittsfamilj. Webbläsaren använder då familjens standardtypsnitt om inget av de namngivna typsnitten finns. [MDN om font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family).
 
-Det finns ett antal olika typsnittsfamiljer.
+| Generisk familj | Kännetecken | Exempel på typsnitt |
+| --- | --- | --- |
+| `serif` | Bokstäverna har seriffer, små klackar i ändarna av strecken. | Times New Roman, Georgia |
+| `sans-serif` | Bokstäverna saknar seriffer. | Arial, Helvetica, Verdana, Tahoma |
+| `monospace` | Alla tecken är lika breda. | Courier New, Consolas |
 
-|  |  |
-|:---|:---|
-| **Typsnittsfamilj** | **Exempel** |
-| serif | The quick brown fox jumps over the lazy dog. 0123456789 |
-| sans-serif | The quick brown fox jumps over the lazy dog. 0123456789 |
-| monospace | The quick brown fox jumps over the lazy dog. 0123456789 |
+![Bokstaven F i ett typsnitt utan seriffer och i ett typsnitt med seriffer. I det tredje exemplet är serifferna markerade med rött.](../.img/03-css-grunder/css-grunder-serif-och-sans-serif.png)
 
-#### Skillnaden mellan serif och sans-serif
+Typsnitt utan seriffer har länge ansetts lättast att läsa på skärm. På dagens högupplösta skärmar fungerar även typsnitt med seriffer bra. Prova hur lättlästa dina typsnitt är på olika skärmar.
 
-![](../.img/03-css-grunder/css-grunder-2.png)
+### Kursiv och fet text
 
-Det är viktigt att du undersöker hur lättlästa dina typsnitt är på olika skärmar. Typsnitt ur familjen sans-serif är lättläst på skärmar. Men idag med högupplösta skärmar fungerar det även bra med serif-typsnitt.
+`font-style` gör texten kursiv och `font-weight` gör den fet. [MDN om font-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-style) och [font-weight](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight).
 
-Exempel på typsnitt som tillhör familjerna serif och sans-serif är
+```css
+em {
+  font-style: italic;
+}
 
-|                     |                                           |
-|---------------------|-------------------------------------------|
-| **Typsnittsfamilj** | **Typsnitt**                              |
-| serif               | Times New Roman, georgia                  |
-| sans-serif          | arial, helvetica, verdana, geneva, tahoma |
-
-#### Kursiv text
-
-|                             |
-|-----------------------------|
-| font-style**:** italic**;** |
-
-#### Fet text
-
-|                           |
-|---------------------------|
-| font-style**:** bold**;** |
+strong {
+  font-weight: bold;
+}
+```
 
 ### Justering av text
 
-###
+```css
+p {
+  text-align: left; /* vänsterjusterad */
+  text-align: right; /* högerjusterad */
+  text-align: center; /* centrerad */
+  text-align: justify; /* marginaljusterad */
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>text-align: left; /* Vänster */</p>
-<p>text-align: right; /* Höger */</p>
-<p>text-align: center; /* Centrerad */</p>
-<p>text-align: justify; /* Utdragen */</p></td>
-</tr>
-</tbody>
-</table>
+Om samma egenskap anges flera gånger gäller den sista. Exemplet visar bara de möjliga värdena.
 
-## 2.5 Deklaration av flera element
+## Flera selektorer
 
-### Element med samma egenskaper
+### Gemensamma egenskaper
 
-Ofta har många element samma egenskaper, som typsnitt och färg. Dessa kan då deklareras samtidigt för att senare specificera varje enskilt element.
+Ofta har många element samma egenskaper, till exempel typsnitt och färg. Skriv då selektorerna åtskilda av kommatecken och ange sedan det som skiljer elementen åt i egna regler.
 
-Varje element (selektor) separeras med ett komma.
+```css
+h1,
+h2,
+h3,
+p {
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  color: black;
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>h1,</strong> <strong>h2,</strong> <strong>h3,</strong> <strong>p{</strong></p>
-<p><strong>font-family:</strong> Verdana<strong>,</strong> Geneva<strong>,</strong> Arial<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>color:</strong> black<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>h1</strong> <strong>{</strong></p>
-<p><strong>font-size:</strong> <strong>3</strong>rem<strong>;</strong></p>
-<p><strong>margin-bottom:</strong> <strong>0.5</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>p{</strong></p>
-<p><strong>font-size:</strong> <strong>1</strong>rem<strong>;</strong></p>
-<p><strong>margin-bottom:</strong> <strong>0.3</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+```
 
 ### Element i element
 
-Ett problem som kan uppstå är när man vill ge exempelvis rubriker i ett annat element med annat format än den som angetts för h1, h2 .. Exempel på detta är artiklar. Lösningen är följande
+Ibland ska ett element se annorlunda ut när det ligger i ett visst annat element, till exempel rubrikerna i en artikel. Skriv då det yttre elementet, ett mellanslag och det inre elementet. Selektorn kallas **ättlingskombinator** (*descendant combinator*). [MDN om ättlingskombinatorn](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator).
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>article</strong> <strong>h2{</strong></p>
-<p><strong>font-family:</strong>Verdana<strong>,</strong> Geneva<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>1em;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+article h2 {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 1em;
+}
+```
 
-Ange elementet följt av det element som skall ha en annan formatering inuti elementet. I detta fall får rubriken *h1* ett annat format i en *article*.
+Här får alla `h2` i en `article` ett annat utseende än övriga `h2`.
 
-### Exempel med tabeller och kantlinjer
+### Kantlinjer i tabeller
 
-För att skapa snygga kantlinjer i en tabell kan man använda följande formatmall.
+Med `border-collapse: collapse` slås cellernas kantlinjer ihop till en enkel linje. [MDN om border-collapse](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-collapse).
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>table{</strong></p>
-<p><strong>border-collapse:collapse;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>table,</strong> <strong>td,</strong> <strong>th{</strong></p>
-<p><strong>border:</strong> <strong>1px</strong> <strong>solid</strong> black<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+table {
+  border-collapse: collapse;
+}
 
-## 2.6 Bakgrunder
+table,
+td,
+th {
+  border: 1px solid black;
+}
+```
 
-### Färger
+## Bakgrunder
 
-Ett element kan tilldelas en bakgrundsfärg.
+### Bakgrundsfärg
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>body</strong> <strong>{</strong></p>
-<p><strong>background-color:#aeaeae;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+body {
+  background-color: #aeaeae;
+}
+```
 
-Här används ett alternativt sätt att ange en färg. Färgen anges med \# följt av ett 6-siffrigt hexadecimalt tal. Mer om detta senare!
+Färgen anges här med `#` följt av ett sexsiffrigt hexadecimalt tal; se [Färger](#färger).
 
 ### Bakgrundsbilder
 
-Vi antar att bilden heter *bg.jpg* och ligger i undermappen *img*. Bakgrundsbilden kommer att repeteras både horisontalt och vertikalt.
+Anta att bilden heter `bg.jpg` och ligger i undermappen `img`. Sökvägen i `url()` utgår från stilmallens placering. Som standard upprepas bilden både vågrätt och lodrätt.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>body</strong> <strong>{</strong></p>
-<p><strong>background-image:</strong>url(img/bg.jpg')<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+body {
+  background-image: url("img/bg.jpg");
+}
+```
 
-### ![](../.img/03-css-grunder/css-grunder-3.png)\
+![En bild på en dansande figur upprepas i rader och kolumner över hela bakgrunden.](../.img/03-css-grunder/css-grunder-bakgrund-upprepad.png)
 
-Följande gör att bilden endast repeteras i x-led. För y-led skriver man *repeat-y*.
+Med `background-repeat: repeat-x` upprepas bilden bara vågrätt. `repeat-y` upprepar den bara lodrätt.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>body</strong> <strong>{</strong></p>
-<p><strong>background-image:</strong>url('img/bg.jpg')<strong>;</strong></p>
-<p><strong>background-repeat:repeat-x;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+body {
+  background-image: url("img/bg.jpg");
+  background-repeat: repeat-x;
+}
+```
 
-För att ge bakgrundsbilden en fast position på sidan deklarerar man enligt nedan. I vårt fall kommer bilden ligga längst ner i högra hörnet.
+Med `no-repeat` visas bilden en gång. `background-position` anger var den hamnar, här i nedre högra hörnet.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>body</strong> <strong>{</strong></p>
-<p><strong>background-image:</strong>url('bilder/bg.jpg')<strong>;</strong></p>
-<p><strong>background-repeat:no-repeat;</strong></p>
-<p><strong>background-position:right</strong> <strong>bottom;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+body {
+  background-image: url("img/bg.jpg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+}
+```
 
-Följande alternativ på "*background-position"* ger placeringar av bakgrundsbilden som figuren visar.
+![Bakgrundsbilden placerad med värdena left top, right top, center center, left bottom och right bottom.](../.img/03-css-grunder/css-grunder-bakgrundsposition.png)
 
-![](../.img/03-css-grunder/css-grunder-4.png)
+Kortformen `background` samlar egenskaperna i en deklaration. [MDN om background](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background).
 
-Man kan även skriva allt med en deklaration
+```css
+body {
+  background: #aeaeae url("img/bg.jpg") no-repeat right bottom;
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>body</strong> <strong>{</strong></p>
-<p><strong>background:#aeaeae</strong> url('bilder/bg.jpg') <strong>no-repeat</strong> <strong>right</strong> <strong>bottom;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+## Klasser och id
 
-## 2.7 Class och Id
+### Klasser
 
-### Class
+En **klass** ger utvalda element ett eget utseende. Du väljer själv klassens namn. I stilmallen inleds klassens selektor med en punkt. [MDN om klasselektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors).
 
-En klass kan användas för att ge html-element ett annat format. Namnet på den klass man skapar är valfri, men skall alltid börja med en **punkt**.
+```css
+.warning {
+  font-weight: bold;
+  color: red;
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>.warning <strong>{</strong></p>
-<p><strong>font-weight:</strong> <strong>bold;</strong></p>
-<p><strong>color:</strong> red<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+I HTML anger du klassnamnet utan punkt i attributet `class`.
 
-På sidan kan denna klass användas som som koden nedan visar. Tänk på att punkten inte skall vara med.
+```html
+<body>
+  <h1>Välkommen</h1>
+  <p>Lite vanlig text.</p>
+  <p class="warning">Varning för …</p>
+</body>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;h1&gt;</strong>Welcome ..<strong>&lt;/h1&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Lite vanlig text<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p</strong> class="warning"<strong>&gt;</strong>Varning för ….<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+Klassen kan användas på alla element. Om regeln bara ska gälla stycken med klassen skriver du elementnamnet före punkten.
 
-Klassen går att använda på alla element. Om man vill att klassen endast skall gå att använda med *p* elementet skriver man.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>p</strong>.warning <strong>{</strong></p>
-<p><strong>font-weight:</strong> <strong>bold;</strong></p>
-<p><strong>color:</strong> red<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+p.warning {
+  font-weight: bold;
+  color: red;
+}
+```
 
 ### Id
 
-Id påminner om class, men går endast att använda på ***ett*** ***element*** per sida. Används ofta i javascript för att identifiera ett specifikt element. I css filen kan en deklaration se ut som nedan. Namnet skall alltid börja med tecknet "#".
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>#warning <strong>{</strong></p>
-<p><strong>font-weight:</strong> <strong>bold;</strong></p>
-<p><strong>color:</strong> red<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-På sidan kan det se ut som nedan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;h1&gt;</strong>Welcome ..<strong>&lt;/h1&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Lite vanlig text<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p</strong> id="warning"<strong>&gt;</strong>Varning 1 för ….<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p</strong> id="warning"<strong>&gt;</strong>Varning 2 för ….<strong>&lt;/p&gt;</strong> <em>&lt;!-- DETTA INTE TILLÅTET!!! --&gt;</em></p>
-<p><strong>&lt;/body&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 2.8 Pseudo-klasser/element
-
-### Pseudo-klasser
-
-Pseudoklasser används för effekter till ett elements olika tillstånd. Det vanligaste är länkens olika tillstånd. Först anges namnet på elementet sedan tecknet ":" följt av pseudo-klassen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>a</strong> <strong>{</strong></p>
-<p><strong>font-family:</strong>Verdana<strong>,</strong> Geneva<strong>,</strong> Arial<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>0.75rem;</strong></p>
-<p><strong>text-decoration:</strong> <strong>none;</strong> <em>/* länken blir INTE understruken */</em></p>
-<p><strong>}</strong></p>
-<p><strong>a:link</strong> <strong>{color:</strong>blue<strong>;}</strong></p>
-<p><strong>a:visited</strong> <strong>{color:</strong>grey<strong>;}</strong></p>
-<p><strong>a:hover</strong> <strong>{color:</strong>red<strong>;}</strong></p>
-<p><strong>a:active</strong> <strong>{color:</strong>yellow<strong>;}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Det är viktigt att pseudo-klasserna för en länk anges i rätt ordning.
-
-Länktexten kommer i detta fall ändra färg beroende på vad användaren gör. Om musen ligger över länken blir den röd och besökta länkar får färgen grå.
-
-Det första i formatmallen anger det gemensamma formatet för länkar och dess pseudo-klasser.
-
-pseudo-klaserna *hover* och *active* fungerar även till andra html-element. För att underlätta att läsa en tabell kan man byta bakgrundsfärgen till en tabellrad där musen ligger över; *hover*.
-
-Fler pseudo-klasser: [<u>https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors</u>](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)
-
-### Pseudo-element
-
-Pseudo-element används för att formge delar av ett element. Det kan vara första bokstaven eller första raden mm. Först anges namnet på elementet sedan tecknet "::" följt av pseudo-elementet. För att minska problemet med att utvecklare inte ser skillnaden mellan pseudo-klass och pseudo-element kan man använda ett ":" i bägge fallen
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>p</strong> <strong>{</strong></p>
-<p><strong>font-family:</strong>Verdana<strong>,</strong> Geneva<strong>,</strong> Arial<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>font-size:</strong> <strong>1.2</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>p::first-letter</strong> <strong>{font-size:</strong> <strong>2.4</strong>rem<strong>;}</strong></p>
-<p><strong>p::first-line</strong> <strong>{color:</strong>grey<strong>;}</strong> <em>/* Eller p:first-line */</em></p></td>
-</tr>
-</tbody>
-</table>
-
-Resultat
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">Första raden och<br />
-andra raden i ett stycke (p)</td>
-</tr>
-</tbody>
-</table>
-
-Fler pseudo-klasser: [<u>https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements</u>](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
-
-## 2.9 Flytande element (float)
-
-För att få en text eller andra element att flyta runt en bild kan man använda egenskapen *float*. I detta fall kommer bilden att ligga till höger och texten flyta runt den.
-
-Jag har även lagt till en ram samt skapat lite avstånd (*margin*) runt bilden, för att inte texten skall ligga ända inpå.
-
-Texten är marginaljusterad (justify).
-
-<table style="width:76%;">
-<colgroup>
-<col style="width: 76%" />
-</colgroup>
-<tbody>
-<tr>
-<td><h3 id="section-2"><img src="../.img/03-css-grunder/css-grunder-5.png" /></h3></td>
-</tr>
-</tbody>
-</table>
-
-Bildens css
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>img</strong>.picRight<strong>{</strong></p>
-<p><strong>float:right;</strong></p>
-<p><strong>border:</strong> <strong>0.1</strong>rem <strong>solid</strong> black<strong>;</strong></p>
-<p><strong>margin:</strong> <strong>1</strong>rem</p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Bilden placeras ovanför de element som skall flyta runt den.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;main&gt;</strong></p>
-<p><strong>&lt;article&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>Bild som flyter till höger<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;img</strong> src="img/hbSmall.png" alt="Henrik Bygren" class="picRight"<strong>&gt;<br />
-</strong></p>
-<p><strong>&lt;p&gt;</strong>In auctor quam lacus, sit amet aliquet felis dapibus sit amet. In luctus enim</p>
-<p>quis ante ornare consectetur ac quis lacus. Cras luctus …..</p>
-<p><strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong></p>
-<p>Cum sociis natoque penatibus et magnis dis parturient montes, nascetur</p>
-<p>ridiculus mus. Morbi non massa vel purus efficitur maximus. Proin quis porta</p>
-<p>nisl, at auctor sapien. ……</p>
-<p><strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/article&gt;</strong></p>
-<p><strong>&lt;/main&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Clear
-
-Om vi lägger in en sidfot. längst ner på sidan kan följande inträffa, bilden lägger sig över sidfoten.
-
-|                                               |
-|:----------------------------------------------|
-| ![](../.img/03-css-grunder/css-grunder-6.png) |
-
-För att fixa detta tilldelar vi sidfoten egenskapen *clear* med värdet *both*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>footer{</strong></p>
-<p><strong>border:</strong> <strong>0.1</strong>rem <strong>solid</strong> black<strong>;</strong></p>
-<p><strong>background-color:</strong> grey<strong>;</strong></p>
-<p><strong>clear: both;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-|                                               |
-|:----------------------------------------------|
-| ![](../.img/03-css-grunder/css-grunder-7.png) |
-
-# 3 Inline- och block-element
-
-De flesta html-elementen kan delas in i två grupper beroende på deras egenskaper, *inline* och *block*. För att kunna skapa en bra layout är det viktigt att känna till dessa och deras egenskaper.\
-resurs: [<u>https://www.w3schools.com/html/html_blocks.asp</u>](https://www.w3schools.com/html/html_blocks.asp)
-
-## 3.1 Block-element
-
-Alla blockelement föregås och avslutas med en radbrytning. Det innebär att om man lägger flera blockelement efter varandra så staplas dom på varandra. Om inget anges så upptar elementet 100% av tillgänglig yta. Det går dock att sätta en bredd och höjd på dessa element.
-
-### Exempel på block-element
-
-|  |
-|----|
-| h1-h6, p, header, main, footer, section, article, aside, nav, table, ol, ul, li, address, div mfl |
-
-## 3.2 Inline-element
-
-Inline-element upptar bara den yta som behövs för att visa innehållet i elementet. Dessa har inga inbyggda radbrytningar. Det går inte att påverka storleken med *width* och *height*.
-
-### Exempel på inline-element
-
-|                                              |
-|:---------------------------------------------|
-| a, img, sub, sup, code, br, label, span mfl. |
-
-## 3.3 Inline-block-elementet
-
-Webbsidan nedan visar block-element med blåa kantlinjer och inline-element med röda kantlinjer. Detta för att visa dess olika egenskaper.
-
-Nackdelen med inline-element är att man inte kan ange bredd och höjd för dessa. Blockelement har nackdelen att dessa inte kan placeras bredvid varandra.
-
-![](../.img/03-css-grunder/css-grunder-8.png)
-
-De tre blockelementen i blå, röd och gul färg skulle man vilja placera bredvid varandra. Detta skulle vara möjligt genom att använda *float: left* på blocken. Ett annat sätt är att utnyttja ett 3:e tillstånd, ***inline-block***. Inline-block har samma egenskaper som inline men med möjlighet att ange höjd och bredd.
-
-För att få de 3 boxarna att ligga bredvid varandra tilldelas dessa egenskapen *display* med värdet *inline-block*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>section.box<strong>{</strong></p>
-<p><strong>display:</strong> <strong>inline-block;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Nästa stilmall visar övriga regler för att boxarna skall få plats på en rad.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>*{</strong></p>
-<p>box<strong>-</strong>sizing<strong>:</strong> <strong>border-</strong>box<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p>section.box<strong>{</strong></p>
-<p><strong>display:</strong> <strong>inline-block;</strong></p>
-<p><strong>vertical-align:top; /** VIKTIGT! */</strong></p>
-<p><strong>width:</strong> <strong>32.5%;</strong></p>
-<p><strong>color:</strong> black<strong>;</strong></p>
-<p><strong>margin-left:</strong> <strong>1.25%;</strong></p>
-<p><strong>margin-right:</strong> <strong>0;</strong></p>
-<p><strong>background-color:</strong> red<strong>;</strong></p>
-<p><strong>height:</strong> <strong>10</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p>section.box<strong>:first-child{</strong></p>
-<p><strong>margin-left:0;</strong></p>
-<p><strong>background-color:</strong> DeepSkyBlue<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p>section.box<strong>:last-child{</strong></p>
-<p><strong>background-color:</strong> yellow<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Resultatet
-
-![](../.img/03-css-grunder/css-grunder-9.png)
-
-Tänk på att boxarna måste ligga kloss-i-kloss annars skapas ett mellanrum mellan boxarna. Detta gör det svårt att beräkna bredder för att klara totalbredden 100%.
-
-# 4 Färger
-
-När man skall ange färger i html kan man antingen ange [<u>W3C’s färgnamn</u>](https://www.w3.org/TR/css3-color/#svg-color) eller dess hexadecimala värde.
-
-De 16 grundfärgerna är i bokstavsordning
-
-aqua, black, blue, fuchsia, gray, green, lime, maroon, navy, olive, purple, red, silver, teal, white och yellow
-
-Totalt finns 140 färgnamn som alla moderna webbläsare kan tolka.
-
-För att ange gul bakgrundsfärg för en tabellrad skriver man
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>tr{</strong></p>
-<p><strong>background-color:</strong> yellow<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 4.1 RGB
-
-Färger kan anges med mängden rött (R), grönt (G) och blått (B) som skall ”blandas”, med tal mellan 0 och 255. Oftast anges dessa tal med det hexadecimala talsystemet (hex). Hex-tal består av siffror mellan 0 och 15. Eftersom vår största siffra är 9 blir tian i hex **a**.
-
-Hexadecimala siffror: 0, 1, 2, 3, …, 8, 9, a, b, c, d, e, f
-
-För att ange en färg behövs två siffror för varje grundfärg, totalt 6 siffror. Före varje färg skriver man tecknet ”**\#**”.
-
-<table style="width:42%;">
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 10%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><p>#</p></td>
-<td style="text-align: center;"><p>ff</p>
-<p><strong>RÖD</strong></p></td>
-<td style="text-align: center;"><p>1a<br />
-<strong>GRÖN</strong></p></td>
-<td style="text-align: center;"><p>b2<br />
-<strong>BLÅ</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Exempel på några olika färger
-
-|                            |              |             |
-|:---------------------------|:-------------|:------------|
-| **Färg**                   | **Färgnamn** | **Hex rgb** |
-| <span class="mark"></span> | black        | \#000000    |
-| <span class="mark"></span> | silver       | \#C0C0C0    |
-| <span class="mark"></span> | gray         | \#808080    |
-| <span class="mark"></span> | white        | \#FFFFFF    |
-|                            | maroon       | \#800000    |
-| <span class="mark"></span> | red          | \#FF0000    |
-|                            | purple       | \#800080    |
-| <span class="mark"></span> | fuchsia      | \#FF00FF    |
-|                            | green        | \#008000    |
-| <span class="mark"></span> | lime         | \#00FF00    |
-| <span class="mark"></span> | olive        | \#808000    |
-| <span class="mark"></span> | yellow       | \#FFFF00    |
-| <span class="mark"></span> | navy         | \#000080    |
-| <span class="mark"></span> | blue         | \#0000FF    |
-| <span class="mark"></span> | teal         | \#008080    |
-| <span class="mark"></span> | aqua         | \#00FFFF    |
-
-# 5 CSS-variabler
-
-När man arbetar i större projekt är många css-egenskaper gemensamma för en mängd olika element i projektet. Skall man ändra på en egenskap får man även göra detta på flera olika ställen i css-filerna. Detta gäller oftast färger och typsnitt.
-
-Deklaration av css-variabler globalt. Bör skrivas längst upp i css-filen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>:root {</strong></p>
-<p><strong>--main-font: Roboto, "Open Sans", Arial, Helvetica, sans-serif;</strong></p>
-<p><strong>--first-color: white;</strong></p>
-<p><strong>--second-color: #3a3a3a;</strong></p>
-<p><strong>--third-color: #d81e18;</strong></p>
-<p><strong>--font-color: black;</strong></p>
-<p><strong>--light-font-color: #cecece;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Användning av css-variabler
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>body {</p>
-<p>font-size: 1.4rem;</p>
-<p>font-family: var(--main-font);</p>
-<p>background: var(--main-bg-color);</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-|  |  |
-|----|----|
-| ![](../.img/03-css-grunder/css-grunder-10.png) | [<u>Testa ett färdigt exempel online</u>](https://codesandbox.io/p/sandbox/reverent-moon-7dv5rr?layout=%257B%2522sidebarPanel%2522%253A%2522EXPLORER%2522%252C%2522rootPanelGroup%2522%253A%257B%2522direction%2522%253A%2522horizontal%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522id%2522%253A%2522ROOT_LAYOUT%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522UNKNOWN%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522clvaon2hx00062v6g9fvfm9qe%2522%252C%2522sizes%2522%253A%255B100%252C0%255D%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522EDITOR%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522EDITOR%2522%252C%2522id%2522%253A%2522clvaon2hx00022v6gba3oolz5%2522%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522SHELLS%2522%252C%2522direction%2522%253A%2522horizontal%2522%252C%2522id%2522%253A%2522SHELLS%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522SHELLS%2522%252C%2522id%2522%253A%2522clvaon2hx00032v6gjkp08ayq%2522%257D%255D%252C%2522sizes%2522%253A%255B100%255D%257D%255D%257D%252C%257B%2522type%2522%253A%2522PANEL_GROUP%2522%252C%2522contentType%2522%253A%2522DEVTOOLS%2522%252C%2522direction%2522%253A%2522vertical%2522%252C%2522id%2522%253A%2522DEVTOOLS%2522%252C%2522panels%2522%253A%255B%257B%2522type%2522%253A%2522PANEL%2522%252C%2522contentType%2522%253A%2522DEVTOOLS%2522%252C%2522id%2522%253A%2522clvaon2hx00052v6gyjva3odh%2522%257D%255D%252C%2522sizes%2522%253A%255B100%255D%257D%255D%252C%2522sizes%2522%253A%255B50%252C50%255D%257D%252C%2522tabbedPanels%2522%253A%257B%2522clvaon2hx00022v6gba3oolz5%2522%253A%257B%2522tabs%2522%253A%255B%257B%2522id%2522%253A%2522clvaon2hx00012v6gphddarau%2522%252C%2522mode%2522%253A%2522permanent%2522%252C%2522type%2522%253A%2522FILE%2522%252C%2522filepath%2522%253A%2522%252Findex.html%2522%257D%255D%252C%2522id%2522%253A%2522clvaon2hx00022v6gba3oolz5%2522%252C%2522activeTabId%2522%253A%2522clvaon2hx00012v6gphddarau%2522%257D%252C%2522clvaon2hx00052v6gyjva3odh%2522%253A%257B%2522tabs%2522%253A%255B%257B%2522id%2522%253A%2522clvaon2hx00042v6g5v09rejv%2522%252C%2522mode%2522%253A%2522permanent%2522%252C%2522type%2522%253A%2522UNASSIGNED_PORT%2522%252C%2522port%2522%253A0%252C%2522path%2522%253A%2522%252F%2522%257D%255D%252C%2522id%2522%253A%2522clvaon2hx00052v6gyjva3odh%2522%252C%2522activeTabId%2522%253A%2522clvaon2hx00042v6g5v09rejv%2522%257D%252C%2522clvaon2hx00032v6gjkp08ayq%2522%253A%257B%2522tabs%2522%253A%255B%255D%252C%2522id%2522%253A%2522clvaon2hx00032v6gjkp08ayq%2522%257D%257D%252C%2522showDevtools%2522%253Atrue%252C%2522showShells%2522%253Afalse%252C%2522showSidebar%2522%253Atrue%252C%2522sidebarPanelSize%2522%253A15%257D) |
-
-# 6 Praktiskt tillämpning med html och css
-
-Här kopplar vi ihop html och css med en tillämpning.
-
-## 6.1 Webbplatsens tänkta layout
-
-![](../.img/03-css-grunder/css-grunder-11.png)
-
-## 6.2 Grundstommen
-
-### HTML
-
-HTML-koden utan textinnehåll.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em>&lt;!DOCTYPE html&gt;</em></p>
-<p><strong>&lt;html&gt;</strong></p>
-<p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;meta</strong> charset="utf-8"<strong>&gt;</strong></p>
-<p><strong>&lt;title&gt;</strong>Praktisk tillämpning med css<strong>&lt;/title&gt;</strong></p>
-<p><strong>&lt;link</strong> rel="stylesheet" href="css/styleSheet.css"<strong>&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;header&gt;</strong></p>
-<p><strong>&lt;/header&gt;</strong></p>
-<p><strong>&lt;nav&gt;</strong></p>
-<p><em>&lt;!-- Menyn --&gt;</em></p>
-<p><strong>&lt;/nav&gt;</strong></p>
-<p><strong>&lt;main&gt;</strong></p>
-<p><strong>&lt;section</strong> class="mainBox"<strong>&gt;</strong></p>
-<p><strong>&lt;section</strong> class="box"<strong>&gt;</strong></p>
-<p><strong>&lt;/section&gt;&lt;section</strong> class="box"<strong>&gt;</strong></p>
-<p><strong>&lt;/section&gt;&lt;section</strong> class="box"<strong>&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p>
-<p><strong>&lt;/main&gt;</strong></p>
-<p><strong>&lt;footer&gt;</strong></p>
-<p><strong>&lt;/footer&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-<p><strong>&lt;/html&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### CSS
-
-Alla element (**\***) skall tilldelas *border-box* för att underlätta beräkningar av verklig bredd. Dessutom nollställs marginaler och utfyllnad.
-
-För att underlätta beräkning av storlekar i den relativa enheten rem tilldelas ***html*** typsnittsstorleken 62.5%. Då kommer 1.0 rem motsvara 10 px.
-
-I **body** anger vi typsnitt och default-storlek på dessa. För att centrera sätts margin till auto. Minsta bredden sätts till 50 rem och största till 100 rem. Det innebär att sidan aldrig blir större än 100 rem. Om vi minskar bredden på webbläsarens fönster kommer vi få scrolla i sidled då bredden understiger 50 rem.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>*</strong> <strong>{</strong></p>
-<p>box<strong>-</strong>sizing<strong>:</strong> <strong>border-</strong>box<strong>;</strong></p>
-<p><strong>margin:</strong> <strong>0;</strong> <strong>padding:</strong> <strong>0;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>html</strong> <strong>{</strong></p>
-<p><strong>font-size:</strong> <strong>62.5%;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>body {</strong></p>
-<p><strong>font-size:</strong> <strong>1.4</strong>rem<strong>;</strong></p>
-<p><strong>font-family:</strong> Arial<strong>,</strong> Verdana<strong>,</strong> <strong>sans-serif;</strong></p>
-<p><strong>margin: auto;</strong></p>
-<p><strong>min-width:</strong> <strong>50</strong>rem<strong>;</strong></p>
-<p><strong>max-width:</strong> <strong>100</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 6.3 Rubriker i header
-
-### HTML
-
-I header kommer det finnas en huvudrubrik och en underrubrik.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;header&gt;</strong></p>
-<p><strong>&lt;h1&gt;</strong>Webbutveckling 1, css<strong>&lt;/h1&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>- Praktiskt exempel med CSS<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;/header&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### CSS
-
-Inte så mycket att säga om detta. Sidhuvudet, **header**, skall ha svart bakgrund samt lite margin och padding som jag provat mig fram till.
-
-Rubrikerna **h1** och **h2** i **header** skall ha vit respektive grå textfärg, samt lite annan formatering som testats fram.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>header</strong> <strong>{</strong></p>
-<p><strong>background-color:</strong> black<strong>;</strong></p>
-<p><strong>padding:</strong> <strong>1</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>header</strong> <strong>h1</strong> <strong>{</strong></p>
-<p><strong>font-size:</strong> <strong>3</strong>rem<strong>;</strong></p>
-<p><strong>font-weight:</strong> <strong>normal;</strong></p>
-<p><strong>margin-bottom:</strong> <strong>0.3</strong>rem<strong>;</strong></p>
-<p><strong>color:</strong> white<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>header</strong> <strong>h2</strong> <strong>{</strong></p>
-<p><strong>font-size:</strong> <strong>1.4</strong>rem<strong>;</strong></p>
-<p><strong>color:</strong> grey<strong>;</strong></p>
-<p><strong>margin-left:</strong> <strong>1.4</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 6.4 Menyn i nav
-
-### HTML
-
-Det är brukligt att skapa menyer med en onumrerad lista, \<*ul\>*. Eftersom elementet \<*nav\>* representerar navigering placeras vår lista, meny, där. I varje list-element, *\<li\>*, placeras en länk, *\<a\>* till respektive undersida. Nu kommer jag inte länka till någon sida och använder därför \# som länkadress.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;nav&gt;</strong></p>
-<p><strong>&lt;ul&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Hem<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>HTML<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>CSS<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Mobile First<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Kontakt<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;/ul&gt;</strong></p>
-<p><strong>&lt;/nav&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Anledningen till att jag skriver taggarna något annorlunda beror på att slut-tagg och start-tagg måste ligga intill varandra. Detta beror på att *li* senare kommer få värdet *inline-box* och då krävs detta för att undvika extra utrymmet som annars skapas.
-
-### CSS
-
-Menyn, **nav**, skall ha svart bakgrund.
-
-Ett listelement, **li**, i en lista, **ol**, som är placerad i **nav** skall vara inline-block eftersom menyn skall vara horisontell. Dessutom skall inte listtecknet visas.
-
-Länken **a** i listan ska vara block utan dekoration, understruken.
-
-När musen ligger över länken, **a:hover**, skall bakgrunden växla till grå.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>nav{</strong></p>
-<p><strong>background-color:</strong> black<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav</strong> <strong>ul</strong> <strong>li{</strong></p>
-<p><strong>display:</strong> <strong>inline-block;</strong></p>
-<p><strong>list-style-type:</strong> <strong>none;</strong></p>
-<p><strong>color:</strong> white<strong>;</strong></p>
-<p><strong>border:</strong> <strong>0.1</strong>rem <strong>solid</strong> grey<strong>;</strong></p>
-<p><strong>margin-left:</strong> <strong>1</strong>rem<strong>;</strong></p>
-<p><strong>margin-bottom:</strong> <strong>0.5</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav</strong> <strong>ul</strong> <strong>li</strong> <strong>a</strong> <strong>{</strong></p>
-<p><strong>display:</strong> <strong>block;</strong></p>
-<p><strong>color:</strong> white<strong>;</strong></p>
-<p><strong>padding:</strong> <strong>0.5</strong>rem<strong>;</strong></p>
-<p><strong>text-decoration:</strong> <strong>none;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav</strong> <strong>ul</strong> <strong>li</strong> <strong>a:hover</strong> <strong>{</strong></p>
-<p><strong>background-color:</strong> grey<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 6.5 Sidans huvudinnehåll i main
-
-Här används main-elementet enbart för att markera var sidans huvudinnehåll börjar och slutar.
-
-## 6.6 Första sektionen, *section class=”mainBox*”
-
-### HTML
-
-I denna sektion finns en rubrik, *h2*, och en förklarande text. Anledningen till att vi använder *h2* och inte *h1* är att *h1* endast bör förekomma 1 gång per sida. Detta är inget lag, utan diskuteras flitigt på nätet. Till höger “flyter” en bild. Den placeras över rubriken eftersom även rubriken flyter runt bilden.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;section</strong> class="mainBox"<strong>&gt;</strong></p>
-<p><strong>&lt;img src="img/htmlcss.png" alt="Logga" width="327" height="90"</strong></p>
-<p><strong>class="right"&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>Lär dig webbutveckling på ett enkelt sätt<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Denna webbplats är tänkt som en resurs till kursen Webbutveckling</p>
-<p>1.<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Tanken är att alla bidrar med sina kunskaper och erfarenheter.<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### CSS
-
-Först anges gemensamma egenskaper för alla sektioner, **section**.
-
-Runbrik, **h2**, i en sektion, **section**, tilldelas egenskaper. liksom för ett stycke, **p**.
-
-Däraefter skapas en klass för bilder, som gör att bilden flyter till höger.
-
-sist skapas klassen **mainBox** som endast en sektion kan tilldelas.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>section</strong> <strong>{</strong></p>
-<p><strong>margin-top:</strong> <strong>1.4</strong>rem<strong>;</strong></p>
-<p><strong>padding:</strong> <strong>0.5</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>section</strong> <strong>h2{</strong></p>
-<p><strong>font-size:</strong> <strong>2</strong>rem<strong>;</strong></p>
-<p><strong>font-weight:</strong> <strong>normal;</strong></p>
-<p><strong>margin-bottom:</strong> <strong>0.5</strong>rem</p>
-<p><strong>}</strong></p>
-<p><strong>section</strong> <strong>p{</strong></p>
-<p><strong>margin-bottom:</strong> <strong>0.5</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>img</strong>.right <strong>{</strong></p>
-<p><strong>float:right;</strong></p>
-<p><strong>margin-right:</strong> <strong>2</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>section.mainBox {</strong></p>
-<p><strong>background-color: green;</strong></p>
-<p><strong>min-height: 10rem;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 6.7 Andra, 3:e och 4:e sektionen, *section class=”box*”
-
-### HTML
-
-Dessa sektioner innehåller också en rubrik, *h2*, och tillhörande text. Sektioner måste dock ligga kloss-i-kloss för att dessa kommer tilldelas värdet *inline-box*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>&lt;section</strong> class="box"<strong>&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>HTML<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Lär dig grunderna i html på endast 55 minuter!<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p>
-<p><strong>&lt;section</strong> class="box"<strong>&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>CSS<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>CSS på 2 x 60 minuter!<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Vi går igenom de vanligaste css-reglerna för att sedan fördjupa</p>
-<p>oss i animation med css.<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p>
-<p><strong>&lt;section</strong> class="box"<strong>&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>Mobile First<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Gör din webbplats tillgänglig för alla med fokus på</p>
-<p>mobila enheter.<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### CSS
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>section</strong>.box<strong>{</strong></p>
-<p><strong>display:</strong> <strong>inline-block;</strong></p>
-<p><strong>vertical-align:top;</strong></p>
-<p><strong>width:</strong> <strong>32.5%;</strong></p>
-<p><strong>margin-left:</strong> <strong>1.25%;</strong></p>
-<p><strong>margin-right:</strong> <strong>0;</strong></p>
-<p><strong>background-color:</strong> red<strong>;</strong></p>
-<p><strong>min-height:</strong> <strong>10</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>section</strong>.box<strong>:nth-child(2){</strong></p>
-<p><strong>margin-left:0;</strong></p>
-<p><strong>background-color:</strong> DeepSkyBlue<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>section</strong>.box<strong>:nth-child(4){</strong></p>
-<p><strong>background-color:</strong> yellow<strong>;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-## 6.8 Sidfoten i footer
-
-Här hamnar endast ett kort stycketext.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;footer&gt;</p>
-<p>&lt;p&gt;Webbutveckling 1,CSS&lt;/p&gt;</p>
-<p>&lt;/footer&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-Försök fixa css för footer!
-
-\
-=
-
-# 7 CSS-position
-
-Med egenskapen "***position"*** anger man hur elementet positioneras, placeras ut på sidan. Ofta följer elementet flödet men kan placeras ut på olika sätt genom att ändra egenskapen. Defaultvärdet på ***position*** är ***static***.
-
-Olika värden position kan anta
-
-- **static**\
-  Elementet är placerat i enlighet med flödet. top, right, bottom, left, och z-index har ingen effekt. Detta är standardvärdet.
-
-- **relative**\
-  Som ovan men top, right, bottom, left, och z-index fungerar.
-
-- **absolute**\
-  Elementet är inte placerat i enlighet med flödet. Förhåller sig enligt **top**, **right**, **bottom** och **left** i det element den befinner sig i (om ej static)
-
-- **fixed**\
-  Fixerad på position enligt top, right, bottom och left.
-
-- **sticky**\
-  Följer med när man scrollar som övriga element, men kan fixeras vid viss position.
-
-För att förstå hur dessa värden påverkar positionen av element kan du titta på denna\
-[![](../.img/03-css-grunder/css-grunder-12.png)](https://www.youtube.com/watch?v=NSiqkNTT7S4&list=PLJV19S69MnZpcsEkxM1lSrFzPUWyznDT8&index=2) [<u>film</u>](https://youtu.be/kIDIATE3--w).
+Ett **id** identifierar ett enda element och får bara förekomma en gång på sidan. Id används ofta för att hitta ett visst element med JavaScript eller för att länka till en del av sidan. I stilmallen inleds selektorn med `#`. [MDN om id-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/ID_selectors).
+
+```css
+#warning {
+  font-weight: bold;
+  color: red;
+}
+```
+
+```html
+<body>
+  <h1>Välkommen</h1>
+  <p>Lite vanlig text.</p>
+  <p id="warning">Varning 1 för …</p>
+  <p id="warning">Varning 2 för …</p>
+  <!-- Fel: samma id får inte användas två gånger. -->
+</body>
+```
+
+Använd en klass om flera element ska se likadana ut.
+
+## Pseudoklasser och pseudoelement
+
+### Pseudoklasser
+
+En **pseudoklass** väljer ett element i ett visst tillstånd, till exempel en länk som besökaren har besökt eller pekar på. Skriv elementnamnet, ett kolon och pseudoklassen. [MDN om pseudoklasser](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes).
+
+```css
+a {
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 0.75rem;
+  text-decoration: none; /* länken blir inte understruken */
+}
+
+a:link {
+  color: blue;
+}
+
+a:visited {
+  color: gray;
+}
+
+a:hover {
+  color: red;
+}
+
+a:active {
+  color: yellow;
+}
+```
+
+Den första regeln anger det gemensamma utseendet för alla länkar. Länktexten byter sedan färg efter vad besökaren gör. Obesökta länkar är blå och besökta grå. Länken blir röd när muspekaren ligger över den och gul medan den klickas.
+
+Ange länkens pseudoklasser i ordningen `:link`, `:visited`, `:hover`, `:active`. Annars kan en senare regel ta över en tidigare; se [MDN om :link](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:link).
+
+Pseudoklasserna `:hover` och `:active` fungerar även på andra element. Till exempel blir en tabell lättare att läsa om raden under muspekaren får en annan bakgrundsfärg med `tr:hover`. Ge också länkar och knappar ett tydligt utseende när de har fokus från tangentbordet, till exempel med `:focus-visible`; se [MDN om :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible).
+
+```css
+a:hover,
+a:focus-visible {
+  color: red;
+}
+```
+
+### Pseudoelement
+
+Ett **pseudoelement** formger en del av ett element, till exempel den första bokstaven eller den första raden. Skriv elementnamnet, två kolon och pseudoelementet.[^kolon] [MDN om pseudoelement](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements).
+
+```css
+p {
+  font-family: Verdana, Geneva, Arial, sans-serif;
+  font-size: 1.2rem;
+}
+
+p::first-letter {
+  font-size: 2.4rem;
+}
+
+p::first-line {
+  color: gray;
+}
+```
+
+Med reglerna ovan blir styckets första bokstav dubbelt så stor som den övriga texten och styckets första rad grå.
+
+## Flytande element
+
+Egenskapen `float` får text och andra element att flyta runt exempelvis en bild.[^float] I exemplet nedan ligger bilden till höger och texten flyter runt den. Bilden har en ram och en marginal, så att texten inte hamnar ända intill. Texten är marginaljusterad. [MDN om float](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float).
+
+![En porträttbild ligger till höger i en artikel. Två stycken marginaljusterad text flyter runt bilden.](../.img/03-css-grunder/css-grunder-float.png)
+
+```css
+img.pic-right {
+  float: right;
+  border: 0.1rem solid black;
+  margin: 1rem;
+}
+```
+
+Lägg bilden före de element som ska flyta runt den.
+
+```html
+<main>
+  <article>
+    <h2>Bild som flyter till höger</h2>
+    <img src="img/portratt.png" alt="Henrik Bygren" class="pic-right" />
+    <p>In auctor quam lacus, sit amet aliquet felis dapibus sit amet. …</p>
+    <p>Cum sociis natoque penatibus et magnis dis parturient montes. …</p>
+  </article>
+</main>
+```
+
+### clear
+
+Ett flytande element tas delvis ur det vanliga flödet. Om texten är kortare än bilden kan därför efterföljande element, som sidfoten nedan, hamna bakom bilden.
+
+![Sidfoten börjar direkt efter texten och hamnar delvis bakom den flytande bilden.](../.img/03-css-grunder/css-grunder-float-utan-clear.png)
+
+Ge sidfoten `clear: both`. Den hamnar då under alla flytande element. [MDN om clear](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clear).
+
+```css
+footer {
+  border: 0.1rem solid black;
+  background-color: gray;
+  clear: both;
+}
+```
+
+![Sidfoten ligger nu under bilden.](../.img/03-css-grunder/css-grunder-float-med-clear.png)
+
+Om en behållare i stället ska omsluta sina flytande element kan du ge behållaren `display: flow-root`; se [MDN om display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display).
+
+## Block, inline och inline-block
+
+Egenskapen `display` avgör hur ett element placeras i förhållande till andra element. Webbläsarens standardstilmall ger de flesta HTML-element antingen `display: block` eller `display: inline`. Du behöver känna till skillnaden för att kunna bygga en bra layout. [MDN om blocknivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Block-level_content) och [inlinenivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Inline-level_content).
+
+### Blockelement
+
+Ett blockelement börjar på en ny rad och följs av en ny rad. Flera blockelement efter varandra staplas alltså lodrätt. Om inget annat anges tar elementet upp hela den tillgängliga bredden. Du kan ange bredd och höjd.
+
+Exempel på element som normalt visas som block är `h1`–`h6`, `p`, `header`, `main`, `footer`, `section`, `article`, `aside`, `nav`, `ol`, `ul`, `address` och `div`.[^display]
+
+### Inlineelement
+
+Ett inlineelement tar bara upp den plats som innehållet behöver och följer textraden utan egna radbrytningar. `width` och `height` påverkar inte vanliga inlineelement. Marginaler över och under påverkar inte heller radens placering.
+
+Exempel på inlineelement är `a`, `strong`, `em`, `sub`, `sup`, `code`, `label` och `span`. `img` följer också textraden, men en bild är ett ersatt element (*replaced element*) och kan därför ges bredd och höjd.
+
+Sidan nedan visar blockelement med blå kantlinjer och inlineelement med röda kantlinjer.
+
+![Rubriken, stycket och tre färgade lådor har blå kantlinjer och tar upp hela raden. Bilderna, den feta texten och länken har röda kantlinjer och ligger i textraden.](../.img/03-css-grunder/css-grunder-block-och-inline.png)
+
+### inline-block
+
+De tre färgade lådorna är blockelement och hamnar därför under varandra. Om de i stället ska ligga bredvid varandra kan du ge dem `display: inline-block`. Ett inline-block-element följer textraden som ett inlineelement men kan ges bredd, höjd och marginaler som ett blockelement.
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+section.box {
+  display: inline-block;
+  vertical-align: top;
+  width: 32.5%;
+  height: 10rem;
+  margin-left: 1.25%;
+  color: black;
+  background-color: red;
+}
+
+section.box:first-child {
+  margin-left: 0;
+  background-color: deepskyblue;
+}
+
+section.box:last-child {
+  background-color: yellow;
+}
+```
+
+`vertical-align: top` gör att lådorna linjeras i överkant även när innehållet är olika högt.
+
+![De tre färgade lådorna ligger bredvid varandra på samma rad.](../.img/03-css-grunder/css-grunder-inline-block.png)
+
+Mellanslag och radbrytningar mellan inline-block-elementen i HTML-koden visas som ett mellanrum, ungefär lika brett som ett mellanslag. Lådorna i exemplet är tillsammans exakt 100 % breda, så mellanrummen kan göra att den sista lådan hamnar på nästa rad. Flexbox, som används i [det praktiska exemplet](#praktiskt-exempel), saknar det problemet.[^inline-block]
+
+## Färger
+
+En färg kan anges med ett färgnamn, ett hexadecimalt värde eller en färgfunktion som `rgb()`. CSS har 16 grundfärger som kommer från VGA-paletten: `aqua`, `black`, `blue`, `fuchsia`, `gray`, `green`, `lime`, `maroon`, `navy`, `olive`, `purple`, `red`, `silver`, `teal`, `white` och `yellow`. Totalt finns 148 färgnamn. [CSS Color om färgnamn](https://drafts.csswg.org/css-color-4/#named-colors).
+
+```css
+tr {
+  background-color: yellow;
+}
+```
+
+### RGB och hexadecimala värden
+
+En färg på skärmen blandas av rött (R), grönt (G) och blått (B). Varje grundfärg anges med ett tal mellan 0 och 255. Talen skrivs ofta i det hexadecimala talsystemet, som har 16 siffror: 0–9 och a–f, där a motsvarar 10 och f motsvarar 15. Varje grundfärg behöver två hexadecimala siffror, så en färg skrivs med `#` följt av sex siffror.
+
+| `#` | `ff` | `1a` | `b2` |
+| --- | --- | --- | --- |
+|  | rött | grönt | blått |
+
+Samma färg kan skrivas `rgb(255 26 178)`; se [MDN om rgb()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/rgb).
+
+| Färgnamn | Hexadecimalt värde |
+| --- | --- |
+| `black` | `#000000` |
+| `silver` | `#c0c0c0` |
+| `gray` | `#808080` |
+| `white` | `#ffffff` |
+| `maroon` | `#800000` |
+| `red` | `#ff0000` |
+| `purple` | `#800080` |
+| `fuchsia` | `#ff00ff` |
+| `green` | `#008000` |
+| `lime` | `#00ff00` |
+| `olive` | `#808000` |
+| `yellow` | `#ffff00` |
+| `navy` | `#000080` |
+| `blue` | `#0000ff` |
+| `teal` | `#008080` |
+| `aqua` | `#00ffff` |
+
+## CSS-variabler
+
+I större projekt används samma värden, ofta färger och typsnitt, för många olika element. Om ett värde ska ändras måste du då ändra på många ställen. Med **CSS-variabler**, som formellt heter anpassade egenskaper (*custom properties*), anger du värdet på ett ställe. [MDN om anpassade egenskaper](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
+
+Deklarera variabler som ska gälla hela sidan i `:root`, gärna först i stilmallen. Variabelns namn inleds med två bindestreck.
+
+```css
+:root {
+  --main-font: Roboto, "Open Sans", Arial, Helvetica, sans-serif;
+  --first-color: white;
+  --second-color: #3a3a3a;
+  --third-color: #d81e18;
+  --font-color: black;
+  --light-font-color: #cecece;
+}
+```
+
+Använd variabeln med `var()`.
+
+```css
+body {
+  font-size: 1.4rem;
+  font-family: var(--main-font);
+  color: var(--font-color);
+  background-color: var(--first-color);
+}
+```
+
+Prova ett [färdigt exempel med CSS-variabler på CodeSandbox](https://codesandbox.io/p/sandbox/reverent-moon-7dv5rr).
+
+## Praktiskt exempel
+
+Exemplet kopplar ihop HTML och CSS på en hel sida. Öppna [exempelsidan](kod/css-exempel/index.html) i webbläsaren. Den färdiga sidan ser ut så här.
+
+![Exempelsidan har ett svart sidhuvud med rubrik och meny, en grön låda med en logotyp till höger och tre färgade lådor bredvid varandra: blå, röd och gul.](../.img/03-css-grunder/css-grunder-praktiskt-exempel.png)
+
+### Grundstommen
+
+HTML-koden utan textinnehåll ser ut så här.
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Praktisk tillämpning med CSS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header></header>
+    <nav aria-label="Huvudmeny">
+      <!-- Menyn -->
+    </nav>
+    <main>
+      <section class="main-box"></section>
+      <section class="box"></section>
+      <section class="box"></section>
+      <section class="box"></section>
+    </main>
+    <footer></footer>
+  </body>
+</html>
+```
+
+Stilmallen börjar med att ge alla element `border-box` och nollställa marginaler och utfyllnad. Teckenstorleken 62,5 % på `html` gör att 1rem motsvarar 10 px.
+
+`body` får typsnitt och standardstorlek. `margin: auto` centrerar sidan. Sidan blir högst 100rem bred och minst 50rem. Om webbläsarfönstret är smalare än 50rem får besökaren rulla i sidled. I nästa moment anpassar du layouten till smala skärmar.
+
+```css
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-size: 1.4rem;
+  font-family: Arial, Verdana, sans-serif;
+  margin: auto;
+  min-width: 50rem;
+  max-width: 100rem;
+}
+```
+
+### Sidhuvudet
+
+Sidhuvudet har en huvudrubrik och en underrubrik. Underrubriken skrivs som ett stycke, och `hgroup` grupperar den med rubriken; se [MDN om hgroup](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup).
+
+```html
+<header>
+  <hgroup>
+    <h1>Webbutveckling 1, CSS</h1>
+    <p>Praktiskt exempel med CSS</p>
+  </hgroup>
+</header>
+```
+
+Sidhuvudet får svart bakgrund samt lite utfyllnad. Rubriken blir vit och underrubriken grå. Övriga värden är framprovade.
+
+```css
+header {
+  background-color: black;
+  padding: 1rem;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: normal;
+  margin-bottom: 0.3rem;
+  color: white;
+}
+
+header p {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: gray;
+  margin-left: 1.4rem;
+}
+```
+
+### Menyn
+
+En meny byggs vanligen som en onumrerad lista (`ul`) i ett `nav`-element. Varje listpunkt innehåller en länk till en undersida. Exemplet har inga undersidor, så länkarna leder till `#`. `aria-current="page"` markerar sidan som besökaren är på.
+
+```html
+<nav aria-label="Huvudmeny">
+  <ul>
+    <li><a href="#" aria-current="page">Hem</a></li>
+    <li><a href="#">HTML</a></li>
+    <li><a href="#">CSS</a></li>
+    <li><a href="#">Mobile First</a></li>
+    <li><a href="#">Kontakt</a></li>
+  </ul>
+</nav>
+```
+
+Menyn får svart bakgrund. Listpunkterna blir `inline-block`, så att menyn blir vågrät, och listtecknen tas bort. Länkarna blir block utan understrykning, så att hela ytan går att klicka på. När muspekaren ligger över en länk eller länken har fokus blir bakgrunden grå.
+
+```css
+nav {
+  background-color: black;
+}
+
+nav ul li {
+  display: inline-block;
+  list-style-type: none;
+  border: 0.1rem solid gray;
+  margin-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+nav ul li a {
+  display: block;
+  color: white;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+nav ul li a:hover,
+nav ul li a:focus-visible {
+  background-color: gray;
+}
+```
+
+### Huvudinnehållet
+
+`main` markerar sidans huvudinnehåll. Med `display: flex` blir `main` en flexbehållare, och sektionerna i den läggs på rad. `flex-wrap: wrap` låter dem fortsätta på nästa rad och `gap` ger mellanrum mellan dem. [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts).
+
+```css
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
+```
+
+### Den första sektionen
+
+Den första sektionen har en rubrik, en förklarande text och en bild som flyter till höger. Rubriken är en `h2`, eftersom sidans huvudrubrik redan är en `h1`. Bilden står före rubriken så att även rubriken flyter runt bilden.
+
+```html
+<section class="main-box">
+  <img
+    src="img/html-css.svg"
+    alt="HTML och CSS"
+    width="327"
+    height="90"
+    class="right"
+  />
+  <h2>Lär dig webbutveckling på ett enkelt sätt</h2>
+  <p>Denna webbplats är tänkt som en resurs till kursen Webbutveckling 1.</p>
+  <p>Tanken är att alla bidrar med sina kunskaper och erfarenheter.</p>
+</section>
+```
+
+Först får alla sektioner gemensamma egenskaper. Därefter får rubriker och stycken i sektionerna egna regler. Klassen `right` får bilden att flyta till höger. Klassen `main-box` ger den första sektionen grön bakgrund. `flex-basis: 100%` gör att den tar upp en hel rad och `display: flow-root` gör att den omsluter den flytande bilden.
+
+```css
+section {
+  padding: 0.5rem;
+}
+
+section h2 {
+  font-size: 2rem;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+}
+
+section p {
+  margin-bottom: 0.5rem;
+}
+
+img.right {
+  float: right;
+  margin-right: 2rem;
+}
+
+section.main-box {
+  display: flow-root;
+  flex-basis: 100%;
+  background-color: green;
+  min-height: 10rem;
+}
+```
+
+### De tre lådorna
+
+De tre övriga sektionerna har också en rubrik och en text.
+
+```html
+<section class="box">
+  <h2>HTML</h2>
+  <p>Lär dig grunderna i HTML på 55 minuter!</p>
+</section>
+<section class="box">
+  <h2>CSS</h2>
+  <p>CSS på 2 × 60 minuter!</p>
+  <p>
+    Vi går igenom de vanligaste CSS-reglerna och fördjupar oss sedan i
+    animationer med CSS.
+  </p>
+</section>
+<section class="box">
+  <h2>Mobile First</h2>
+  <p>Gör din webbplats tillgänglig för alla med fokus på mobila enheter.</p>
+</section>
+```
+
+`flex: 1` gör att lådorna delar den återstående bredden lika. Pseudoklassen `:nth-child()` väljer ett element efter dess plats bland syskonen. Lådorna är `main`-elementets andra, tredje och fjärde barn. [MDN om :nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child).
+
+```css
+section.box {
+  flex: 1;
+  background-color: red;
+  min-height: 10rem;
+}
+
+section.box:nth-child(2) {
+  background-color: deepskyblue;
+}
+
+section.box:nth-child(4) {
+  background-color: yellow;
+}
+```
+
+### Sidfoten
+
+Sidfoten innehåller bara ett kort stycke.
+
+```html
+<footer>
+  <p>Webbutveckling 1, CSS</p>
+</footer>
+```
+
+Skriv själv CSS-regler för sidfoten.
+
+## Positionering
+
+Egenskapen `position` anger hur ett element placeras på sidan. Standardvärdet är `static`, och då följer elementet det vanliga flödet. [MDN om position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position).
+
+| Värde | Beskrivning |
+| --- | --- |
+| `static` | Elementet placeras i det vanliga flödet. `top`, `right`, `bottom`, `left` och `z-index` har ingen effekt. |
+| `relative` | Elementet placeras i flödet och flyttas sedan med `top`, `right`, `bottom` och `left`. Platsen det hade upptagit lämnas tom. |
+| `absolute` | Elementet tas ur flödet. Det placeras med `top`, `right`, `bottom` och `left` i förhållande till närmaste förfader som har ett annat `position`-värde än `static`, annars i förhållande till sidan. |
+| `fixed` | Elementet tas ur flödet och placeras i förhållande till webbläsarfönstret. Det står kvar när besökaren rullar sidan. |
+| `sticky` | Elementet följer flödet när sidan rullas tills det når en angiven position, till exempel `top: 0`, och stannar där. |
+
+[Bildspelet om display och position](positionering-bildspel.md) sammanfattar värdena. Filmen [CSS position](https://youtu.be/kIDIATE3--w) visar hur de påverkar elementens placering.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [W3C om enheter i CSS](https://www.w3.org/Style/Examples/007/units.en.html) jämför när olika längdenheter passar på skärm och vid utskrift.
+- [MDN om CSS-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors) beskriver alla typer av selektorer, kombinatorer och pseudoklasser.
+- [W3Schools om block- och inlineelement](https://www.w3schools.com/html/html_blocks.asp) visar exempel på elementens standardvisning.
+
+[^css3]: Materialet kallades tidigare CSS 3. CSS har inte längre numrerade versioner som HTML. Efter CSS 2.1 delades språket upp i moduler som utvecklas var för sig och har egna nivåer (*levels*), till exempel Selectors Level 4. W3C sammanfattar vilka moduler som ingår i [CSS Snapshot](https://www.w3.org/TR/css-2024/#css-levels).
+[^favicon]: Tidigare var favicon en ICO-fil på 16 × 16 pixlar som skulle ligga i webbplatsens rot, i samma mapp som `index.html`. Det fungerar fortfarande, men i dag används ofta även större PNG- eller SVG-ikoner som anges med `link`.
+[^kolon]: CSS 2 skrev pseudoelement med ett kolon, till exempel `p:first-line`. Webbläsare godtar fortfarande ett kolon för `::before`, `::after`, `::first-letter` och `::first-line`, men nyare pseudoelement fungerar bara med två kolon. Skriv därför alltid två kolon; se [CSS Pseudo-Elements om kompatibel syntax](https://drafts.csswg.org/css-pseudo-4/#compat).
+[^float]: Tidigare byggdes hela sidlayouter med `float`, till exempel spalter som flöt bredvid varandra. I dag används flexbox och grid för layout och `float` främst för att låta text flyta runt bilder.
+[^display]: Strängt taget har HTML-element ingen visningstyp i sig. Det är webbläsarens standardstilmall som ger dem ett `display`-värde, och du kan ändra det med CSS. Vissa element har andra standardvärden, till exempel `li` (`list-item`) och `table` (`table`).
+[^inline-block]: Tidigare byggdes sådana lådrader ofta med `inline-block` eller `float`. För att undvika mellanrummen skrevs sluttaggen och nästa starttagg direkt efter varandra, som i `</section><section class="box">`. Ett formateringsverktyg som Prettier kan bryta upp sådana rader och skapa mellanrummen igen.
