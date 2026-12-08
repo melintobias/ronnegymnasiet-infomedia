@@ -7,6 +7,7 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Introduktion till Programmering 1](introduktion-till-programmering.md) (genomgång)
 - [Uppgifter i introduktionen](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen](formagor-och-innehall.md) (bedömningsstöd)
+- [Introduktion till programmering i korthet](introduktion-bildspel.md) (genomgång)
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
 
 ## Läs mer
@@ -18,4 +19,4 @@ _Programmering 1 · Moment 1 · Introduktion_
 
 ### Presentationer
 
-- [Introduktion](https://docs.google.com/presentation/d/1xyyEMl0Up0gKEmUtX5ilnREF57SuBTm9U95KslNf8fw/edit): Presentation av kursen och momentet.
+- [Introduktion](https://docs.google.com/presentation/d/1xyyEMl0Up0gKEmUtX5ilnREF57SuBTm9U95KslNf8fw/edit): Originalpresentationen. Innehållet finns i [Introduktion till programmering i korthet](introduktion-bildspel.md).
