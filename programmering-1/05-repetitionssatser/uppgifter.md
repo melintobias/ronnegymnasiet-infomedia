@@ -1,139 +1,140 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om repetitionssatser
+kurs: programmering-1
+moment: 05-repetitionssatser
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, iteration, while, do-while, for, array]
+---
 
-1.  Ge exempel på när följande repetitionssatser är att rekommendera.
+# Uppgifter om repetitionssatser
 
-    1.  do-while-satsen
+_Programmering 1 · Moment 5 · Repetitionssatser · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-    2.  while-satsen
+Använd [genomgången](repetitionssatser.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-    3.  for-satsen
+## Teoriuppgifter
 
-2.  Ibland kan en repetitionssats “hänga sig”, d.v.s. den blir en evighetsslinga som aldrig går vidare i programmet. Vad kan orsaka detta fenomen?
+1. Ge exempel på när följande repetitionssatser passar bäst:
+   1. `do-while`-satsen
+   2. `while`-satsen
+   3. `for`-satsen
+2. Ibland hänger sig en repetitionssats. Den blir en oändlig slinga, och programmet går aldrig vidare. Vad kan orsaka det?
+3. `for`-satsens huvud består av tre delar. Beskriv vad delarna gör.
 
-3.  for-satsen består av tre satser i sitt huvud. Beskriv vilka funktioner dessa satser har.
+   ```text
+   for (del_1; del_2; del_3)
+   ```
 
-|                             |
-|-----------------------------|
-| for(sats_1; sats_2; sats_3) |
+4. Hur många gånger upprepas satserna nedan?
 
-4.  Hur många gånger kommer satserna nedan att repeteras?
+   ```text
+   for (int i = 2; i < 10; i += 2) {
+       sats_1;
+       sats_2;
+   }
+   ```
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>for(int i = 2; i &lt; 10; i += 2){</p>
-<blockquote>
-<p>sats_1;<br />
-sats_2;</p>
-</blockquote>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-# Praktiska uppgifter
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Skriv ett program som skriver ut talen 0 till och med 5 med hjälp av
+Skriv ett program som skriver ut talen 0 till och med 5 med
 
-a\) while-satsen
-
-b\) do-while-satsen
-
-c\) for-satsen
+1. `while`-satsen.
+2. `do-while`-satsen.
+3. `for`-satsen.
 
 ### Uppgift 2
 
-Gör klart bankprogrammet i exemplet 2.2 i [<u>teoridokumentet</u>](https://docs.google.com/document/d/1JNmi4MHs80auWvvpU96S_IOyPzrIvcfSkdPlIMBJ3g8/edit?tab=t.0#bookmark=id.5s9w54fu10l). Under switch-satsens, *case 4*, skapades kod för att skriva ut historiken med en while-slinga.
+Gör klart bankprogrammet i [exemplet med bankkonto](repetitionssatser.md#exempel-bankkonto) i genomgången. Under `case 4` skriver en `while`-slinga ut historiken.
 
-Din uppgift är nu att göra om while-slingan till en for-slinga.
+Gör om `while`-slingan till en `for`-slinga.
 
-TIPS!
-
-Skapa en klass med namnet BankAccount och kopiera in hela exemplet.
+**Tips:** Skapa en klass med namnet `BankAccount` och kopiera in hela exemplet.
 
 ### Uppgift 3
 
-Fullfölj programmet nedan så att det skriver ut innehållet i arrayen
+Gör klart programmet nedan så att det skriver ut innehållet i arrayen
 
-1)  i ordning efter positionerna, arra\[0\], array\[1\] o.s.v.
+1. i ordning, `array[0]`, `array[1]` och så vidare.
+2. i omvänd ordning, med det sista talet först.
 
-2)  i omvänd ordning, d.v.s. sista talet först.
+```text
+public class ReverseArray {
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> ReverseArray {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong>[] array = {1, 3, 7, 9, 11};</p>
-<p><strong>for</strong>(<strong>int</strong> i = ... ; ....; ...){</p>
-<p>System.<em><strong>out</strong></em>.print(array[i] + " ");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+    public static void main(String[] args) {
+        int[] array = {1, 3, 7, 9, 11};
 
-### Uppgift 4![](../.img/05-repetitionssatser/uppgifter-1.png)
+        for (int i = ...; ...; ...) {
+            System.out.print(array[i] + " ");
+        }
+    }
+}
+```
 
-**Denna uppgift kommer att byggas på i uppgift 5 - 7.**
+### Uppgift 4
 
-Skriv ett program som låter en användare mata in ett valfritt antal decimaltal. Talen skall sparas i en array. Efter varje inmatning skall användaren få en fråga om hen vill mata in fler tal.
+**Uppgifterna 5–7 bygger vidare på den här uppgiften.**
+
+Skriv ett program där användaren kan mata in valfritt antal decimaltal. Talen ska sparas i en array. Efter varje inmatning ska programmet fråga om användaren vill mata in fler tal.
 
 Tänk på att
 
-- deklarera arrayen väl tilltagen.
-
-- skapa en variabel som håller reda på antalet tal som matats in.
+- göra arrayen tillräckligt stor.
+- använda en variabel som håller reda på hur många tal som har matats in.
 
 ### Uppgift 5
 
-1)  Programmet skall skriva ut samtliga inlästa tal.
+Programmet ska skriva ut
 
-2)  Programmet skall skriva ut samtliga inlästa tal i omvänd ordning.
+1. alla inlästa tal.
+2. alla inlästa tal i omvänd ordning.
+3. de tal i arrayen som är positiva.
+4. vartannat tal, med början på talet med index 0.
 
-3)  Programmet skall skriva ut de tal som är positiva i arrayen.
+### Uppgift 6 ↗
 
-4)  Programmet skall skriva ut vartannat tal med början med talet på position 0.
+Programmet ska skriva ut
 
-### ↗Uppgift 6
+1. det minsta talet i arrayen.
+2. det största talet i arrayen.
 
-Skriv även ett aktivitetsdiagram eller pseudokod till en av lösningarna.
+Gör också ett aktivitetsdiagram eller skriv pseudokod för en av lösningarna.
 
-1)  Programmet skall skriva ut det minsta talet i arrayen.
+### Uppgift 7 ↗
 
-2)  Programmet skall skriva ut det störst talet i arrayen.
+När talen i uppgift 4 är inmatade ska programmet visa en meny med följande val:
 
-### ↗Uppgift 7
+```text
+[1] Mata in ett nytt tal
+[2] Beräkna medelvärdet av talen
+[3] Beräkna variationsbredden
+[4] Avsluta
+```
 
-Efter att man matat in talen i uppgift 4, skall nu en meny dyka upp i programmet, där följande val skall kunna göras
+Variationsbredden är skillnaden mellan det största och det minsta talet.
 
-\[1\] Mata in nytt tal\
-\[2\] Beräkna medelvärdet av talen\
-\[3\] Beräkna variationsbredden[^1]\
-\[4\] Avsluta
+### Uppgift 8 ↗
 
-### ↗Uppgift 8
+Skriv ett program som läser in höjden på en rätvinklig triangel och skriver ut triangeln med tecknet `*`. Basen ska vara lika lång som höjden.
 
-Skriv ett program som läser in en höjd på en rätvinklig triangel. Programmet skall skriva ut den rätvinkliga triangeln med en bas som är lika stor som höjden.
+Exempel på körning:
 
-Använd \* - tecknet!
-
-**Exempelkörning**
-
+```text
 Triangelns höjd: 4
+*
+**
+***
+****
+```
 
-\*\
-\*\*\
-\*\*\*\
-\*\*\*\*
+## Läs mer
 
-[^1]: Variationsbredden beräknas genom att ta det största talet minus det minsta talet.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
