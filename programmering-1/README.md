@@ -11,7 +11,7 @@ Veckorna och proven följer planeringen för läsåret 2025–2026. Momenten lä
 | Vecka | Moment | Prov |
 | --- | --- | --- |
 | 33–35 | [1 Introduktion](01-introduktion/README.md) | |
-| 36–39 | 2 Introduktion till Java | Begrepp, moment 1–2 |
+| 36–39 | [2 Introduktion till Java](02-introduktion-till-java/README.md) | Begrepp, moment 1–2 |
 | 40–42 | 3 Selektioner och felhantering | Praktisk programmeringsteknik, moment 1–3 |
 | 43–45 | 4 Arrayer | |
 | 46–49 | 5 Repetitionssatser | Begrepp, moment 3–5, samt praktisk programmeringsteknik |
