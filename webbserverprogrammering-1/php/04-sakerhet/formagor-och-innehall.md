@@ -40,7 +40,7 @@ Momentet behövs för att nå betyget C eller A på förmågan att identifiera h
 | Förmåga | Exempel från momentet |
 | --- | --- |
 | Förklara tekniken | Förklara skillnaden mellan en hash och kryptering och hur TLS hänger ihop med HTTPS. |
-| Planera och utvärdera | Gå igenom en tidigare uppgift, lista dess sårbarheter och utvärdera vilka skydd som fungerade. |
+| Planera och utvärdera | Gå igenom en tidigare uppgift och lista dess sårbarheter. Utvärdera vilka skydd som fungerade. |
 | Separera logik | Håll användaruppgifter och lösenordshashar i en egen fil utanför webbroten. |
 | Strukturera och skriva kod | Samla kontrollen av indata och token på ett ställe i stället för att upprepa den på varje sida. |
 | Lagra data mellan sidvisningar | Spara inloggningen och CSRF-token i sessionen och byt sessions-id när besökaren loggar in. |
