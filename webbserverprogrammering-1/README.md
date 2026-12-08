@@ -6,6 +6,8 @@ Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med PHP och MariaDB
 
 ## Moment
 
+Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md).
+
 | Vecka | Moment | Prov |
 | --- | --- | --- |
 | 34–35 | [0 Introduktion](php/00-introduktion/README.md) | |
