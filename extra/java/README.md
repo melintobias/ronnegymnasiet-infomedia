@@ -14,10 +14,10 @@ _Extra · Java_
 
 ### Dokument
 
-- [Java i komprimerat format](https://docs.google.com/document/d/1_ITADCddSMc0LThH0qe138KGb1W1NWsS1ITpjCiHedM/edit?usp=sharing): Sammanfattning av Javas grundstrukturer. Bearbetas i Programmering 1.
+- [Java i komprimerat format](../../programmering-1/01-introduktion/java-i-komprimerat-format.md) sammanfattar Javas grundstrukturer.
 - [Robotik med Lego MindStorms](https://docs.google.com/document/d/1152JdrwcKbyQBgnITLdvxkyWwrIz7salt4gx9b5ba4A/edit?usp=sharing): Introduktion till robotik och programmering av EV3 med leJOS. Bearbetas i Programmering 2.
-- [Länkade listor](https://docs.google.com/document/d/1SuYvqO6-BOj1JJt25S6Z93kb4FxgQKzSLzuuH8DWkwI/edit?usp=sharing): Hur en länkad lista fungerar och implementeras i Java. Bearbetas i Programmering 2.
-- [Grafteori](https://docs.google.com/document/d/1L9tKr5LfqfOGmAPrKjp8taQr4ZEAlNH3bv27tcFSt_8/edit?usp=sharing): Grundbegrepp i grafteori, som noder och viktade bågar. Bearbetas i Programmering 2.
+- [Länkade listor](../../programmering-2/01-repetition-av-java/lankade-listor.md) visar hur en länkad lista fungerar och hur du implementerar en i Java.
+- [Grafteori](../../programmering-2/01-repetition-av-java/grafteori.md) går igenom grundbegrepp som noder och viktade bågar.
 
 ### Kod och filer
 
