@@ -225,7 +225,7 @@ foreach ($sparadePoster as $post) {
 }
 ```
 
-Exemplet skriver över JSON-filen varje gång det körs. För en separat övning där du lägger till en person i en befintlig fil, läs först den sparade listan, lägg till en post och spara den uppdaterade listan. Övningen är avsedd att köras av en person i taget. Använd en databas om flera webbanrop behöver kunna uppdatera samma lista samtidigt. [PHP:s dokumentation om `file_put_contents()`](https://www.php.net/manual/en/function.file-put-contents.php).
+Exemplet skriver över JSON-filen varje gång det körs. För en separat övning där du lägger till en person i en befintlig fil läser du först den sparade listan. Lägg sedan till en post och spara den uppdaterade listan. Övningen är avsedd att köras av en person i taget. Använd en databas om flera webbanrop behöver kunna uppdatera samma lista samtidigt. [PHP:s dokumentation om `file_put_contents()`](https://www.php.net/manual/en/function.file-put-contents.php).
 
 ## Läs mer
 
