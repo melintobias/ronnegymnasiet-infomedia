@@ -14,7 +14,7 @@ Resurserna finns under [Läs mer](#läs-mer).
 
 ### Dokument
 
-- [Git med GitHub](../../webbutveckling-1/05-versionshantering/git-med-github.md) går igenom Gits grunder och hur du arbetar med ett fjärrrepo.
+- [Git med GitHub](../../webbutveckling-1/05-versionshantering/git-med-github.md) går igenom Gits grunder och hur du arbetar med ett fjärr-repo.
 - [GitHub med SSH-nycklar](../../webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md) visar hur du skapar en SSH-nyckel och kopplar den till GitHub.
 
 ### Externa resurser
