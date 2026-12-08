@@ -1,124 +1,105 @@
-## Slide 1
+---
+titel: Villkorssatser i korthet
+kurs: programmering-1
+moment: 03-selektioner-och-felhantering
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, selektion, villkor, operatorer, switch]
+---
 
-Programmering 1
+# Villkorssatser i korthet
 
-Henrik Bygren
+_Programmering 1 · Moment 3 · Selektioner och felhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Villkorssatser
+Det här är presentationens innehåll i kort form. Detaljer och fler exempel finns i [genomgången](selektioner-och-felhantering.md).
 
-## If - satsen
+## if-satsen
 
-if ( villkor == true/false ){
+Är villkoret sant körs det första blocket, annars blocket efter `else`. Se [Villkor och if-else-satsen](selektioner-och-felhantering.md#villkor-och-if-else-satsen).
 
-	// OM true
-
-	System. out .println( ”SANT" );
-
+```java
+if (age >= 65) {
+    System.out.println("Du kan gå i pension");
 } else {
-
-	// OM false
-
-	 int   yearsToRetire  = 65 -  age ;
-
-	System. out .println( ”FALSKT, inte sant );
-
+    int yearsToRetire = 65 - age;
+    System.out.println("Du har " + yearsToRetire + " år kvar till pensionen");
 }
+```
 
-## Slide 3
+## Jämförelseoperatorer
 
-| Relationsoperatorer      | Symbol | Exempel | Värde |
-|--------------------------|--------|---------|-------|
-| Lika med                 | ==     |  3 == 5 | false |
-| Skilt ifrån              | !=     | 3 != 5  | true  |
-| Större än                | \>     | 3 \> 5  | false |
-| Större än eller lika med | \>=    | 3 \>= 5 | false |
-| Mindre än                | \<     | 3 \< 5  | true  |
-| Mindre än ler lika med   | \<=    | 3 \<= 5 | true  |
+Se [Jämförelseoperatorer](selektioner-och-felhantering.md#jämförelseoperatorer).
 
-if ( myAge  ==  friendsAge ){
+| Operator | Betydelse | Exempel | Värde |
+| --- | --- | --- | --- |
+| `==` | lika med | `3 == 5` | `false` |
+| `!=` | skilt från | `3 != 5` | `true` |
+| `>` | större än | `3 > 5` | `false` |
+| `>=` | större än eller lika med | `3 >= 5` | `false` |
+| `<` | mindre än | `3 < 5` | `true` |
+| `<=` | mindre än eller lika med | `3 <= 5` | `true` |
 
-	System. out .println( "Ni är lika gamla" );
-
+```java
+if (myAge == friendsAge) {
+    System.out.println("Ni är lika gamla");
 }
+```
 
-## Slide 4
+## Logiska operatorer
 
-| Logisk operator | Symbol                | Exempel                | Värde |
-|-----------------|-----------------------|------------------------|-------|
-| OCH             | &&                    | (x ==7) && (y == 9)    | false |
-| ELLER           | \|\|       (alt  \< ) | (x ==7) \|\| (y == 9)  | true  |
-| ICKE            | !                     | !((x ==7) && (y == 9)) | true  |
+Exemplen gäller när `x = 7` och `y = 5`. Se [Logiska operatorer](selektioner-och-felhantering.md#logiska-operatorer).
 
-int   x  = 7,  y  = 5;
+| Operator | Betydelse | Exempel | Värde |
+| --- | --- | --- | --- |
+| `&&` | och | `x == 7 && y == 9` | `false` |
+| `\|\|` | eller | `x == 7 \|\| y == 9` | `true` |
+| `!` | icke | `!(x == 7 && y == 9)` | `true` |
 
-if ( myAge  \>= 65 &&  myAge  \<= 75){
-
-	System. out .println( "Du är mellan 65 OCH 75 år gammal" );
-
+```java
+if (myAge >= 65 && myAge <= 75) {
+    System.out.println("Du är mellan 65 och 75 år gammal");
 }
+```
 
-## Jämföra strängar  equals() eller equalsIgnoreCase()
+## Jämföra strängar
 
-String textEtt =  "Henrik" ;
+Strängar jämförs med `equals` eller, om skillnaden mellan stora och små bokstäver inte ska spela roll, `equalsIgnoreCase`. Se [Jämföra strängar](selektioner-och-felhantering.md#jämföra-strängar).
 
-String textTvå =  "Kalle" ;
+```java
+String name = "Henrik";
 
-		
-
-if (textEtt.equals( "henrik" )){
-
-	System.out.println( "Du heter Henrik" );
-
+if (name.equals("henrik")) {
+    System.out.println("Du heter Henrik");
 } else {
-
-	System.out.println( "Du heter INTE Henrik" );
-
+    System.out.println("Du heter inte Henrik"); // Skrivs ut, eftersom H och h skiljer sig
 }
+```
 
-if (textEtt.equals(textTvå)){
+## switch-satsen
 
-	System.out.println( "Samma namn" );
+`switch` väljer kod utifrån värdet på ett uttryck. `default` körs när inget annat fall passar och behöver inte vara med. Se [switch-satsen](selektioner-och-felhantering.md#switch-satsen).
 
-} else {
+```java
+int choice = input.nextInt();
 
-	System.out.println( "Olika namn" );
-
+switch (choice) {
+    case 1 -> System.out.println("Du valde 1");
+    case 2 -> System.out.println("Du valde 2");
+    case 3, 4 -> System.out.println("Du valde 3 eller 4");
+    default -> System.out.println("Ogiltigt val");
 }
+```
 
-## switch – case
+Presentationen visar den äldre formen av `switch`, där varje fall avslutas med `break`.[^switch]
 
-int   val  =  input .nextInt();
+## Läs mer
 
-		
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-switch ( val ){
-
-	 case  1:
-
-		// Kod om val == 1
-
-		 break ;
-
-	 case  2:
-
-		 // Kod om val == 2
-
-		 break ;
-
-	case  3:
-
-		 // Kod om val == 3
-
-		 break ;
-
-	 case  4:
-
-		 // Kod om val == 4
-
-		 break ;
-
-	 default : // Måste inte vara med!!
-
-		 // Kod om inget värde på val passar in
-
-}
+[^switch]: `switch` med pilar (`->`) finns sedan Java 14 ([JEP 361](https://openjdk.org/jeps/361)). I den äldre formen skrivs `case 1:` och fallet avslutas med `break;`. Utan `break` fortsätter körningen in i nästa fall.
