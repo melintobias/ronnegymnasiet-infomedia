@@ -1,55 +1,73 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i kommunikation över internet
+kurs: programmering-2
+moment: 10-kommunikation-over-internet
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, nätverk, socket, trådar, synkronisering, undantag, överlagring]
+---
 
-1.  Vad är en socket?
+# Uppgifter i kommunikation över internet
 
-2.  Vad är en ServerSocket i java och vad skiljer sig den i från en vanlig socket?
+_Programmering 2 · Moment 10 · Kommunikation över internet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Varför anger man en port när man skapar en socket?
+Läs [Kommunikation över internet](kommunikation-over-internet.md) innan du börjar.
 
-4.  Vad är skillnaden mellan en Socket och en DatagramSocket i Java?
+## Teoriuppgifter
 
-5.  Vad innebär att en metod eller exempelvis en HashMap är synkroniserad?
+1. Vad är en socket?
+2. Vad är en `ServerSocket` i Java, och hur skiljer den sig från en vanlig `Socket`?
+3. Varför anger man en port när man skapar en socket?
+4. Vad är skillnaden mellan en `Socket` och en `DatagramSocket` i Java?
+5. Vad innebär det att en metod eller till exempel en `HashMap` är synkroniserad?
+6. På vilka sätt kan man hantera undantag i Java?
+7. Vad menas med överlagrade metoder?
 
-6.  På vilka sätt kan man ta han om undantag i Java?
-
-7.  Vad menas med överlagrade metoder?
-
-# Praktiska uppgifter
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Gör klart exemplet med ett klient-server-spelet i teorin.
+Bygg klart spelet med klient och server från genomgången, från [spelservern](kommunikation-over-internet.md#multiplayerspelet-spelservern) till [klienten](kommunikation-over-internet.md#spelet-klienten). Kör det med några klasskamrater.
 
 ### Uppgift 2
 
-Se till att konstruktorn i PlayerThread inte kastar undantaget IOException.
+Se till att konstruktorn i `PlayerThread` inte kastar undantaget `IOException`.
 
 ### Uppgift 3
 
-Implementera så att om den egna spelaren åker utanför spelplanen skall den dö och spelet avslutas.
+Om den egna spelaren hamnar utanför spelplanen ska den dö och spelet avslutas.
 
-- Klienten skickar meddelande till server med lämpligt kommando.\
-  Tips! Undersök Command.java.
+- Klienten skickar ett meddelande till servern med ett lämpligt kommando. Tips: undersök `Command.java`.
+- Servern tar bort spelaren.
+- Servern meddelar alla klienter att spelaren ska tas bort. Kontrollera om det redan sker automatiskt.
+- Klienterna tar bort den döda spelaren ur sina spel. Kontrollera om det redan sker automatiskt.
 
-- Se till att servern plockar bort spelaren.
+### ↑ Uppgift 4
 
-- Notifierar alla klienter om att spelaren skall plockas bort. Kontrolleras om det redan görs per automatik.
+Välj en av uppgifterna nedan.
 
-- Klienterna skall plocka bort den döda spelaren från respektive spel. Kontrollera om detta redan görs per automatik.
+#### ↗ Chattprogram
 
-### ↑Uppgift 4
+Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i [`kod/chattklient`](kod/chattklient/ChatClient.java).[^stomme]
 
-Välj en av nedanstående uppgifter.
-
-#### ↗ Chatprogram
-
-Skapa ett egen chat som använder ett grafiskt gränssnitt till klienten.\
-En grundstomme som Eclipse-projekt kan laddas ner här: [<u>ChatClient.zip</u>](https://drive.google.com/file/d/1VxmV8s3xrLXGWn2AaedndXetW-sV3bB4/view?usp=sharing)
-
-![](../.img/10-kommunikation-over-internet/uppgifter-1.png)
+![Chattfönster med en meddelandelogg där fyra personer har skrivit, ett textfält med etiketten Meddelande och knappen Skicka.](../.img/10-kommunikation-over-internet/uppgifter-chattklient.png)
 
 #### ↑ Effektivisera spelet
 
-Gör om spelet men byt ut Socket mot DatagramSocket. Enklast och kanske bäst med en Socket för själva anslutningen till servern.
+Gör om spelet och byt ut `Socket` mot `DatagramSocket`. Det är enklast, och kanske bäst, att behålla en `Socket` för själva anslutningen till servern.
 
-[<u>Bra länk-\></u>](https://phoenix.goucher.edu/~kelliher/s2011/cs325/feb25.html)
+[Föreläsningsanteckningar om TCP- och UDP-socketar i Java](https://phoenix.goucher.edu/~kelliher/s2011/cs325/feb25.html) från Goucher College visar hur `DatagramSocket` och `DatagramPacket` används.[^udp]
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^stomme]: Originalets stomme var ett Eclipse-projekt. Här är den en enda Java-fil som du kan öppna i valfri utvecklingsmiljö. Knappen använder ett lambdauttryck i stället för en anonym klass.
+
+[^udp]: Se även [Oracles handledning om datagram](https://docs.oracle.com/javase/tutorial/networking/datagrams/index.html).
