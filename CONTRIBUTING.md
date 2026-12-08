@@ -120,7 +120,7 @@ Befintligt material granskas regelbundet med skillen [`modernisera`](.claude/ski
 docs(webutv1,html): modernisera introduktion till HTML
 ```
 
-Kursnivån (1) skrivs direkt efter förkortningen (webutv): `webutv1`
+Kursnivån (`1`) skrivs direkt efter förkortningen (`webutv`): `webutv1`
 
 Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens nummerprefix.
 
