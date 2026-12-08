@@ -1,95 +1,104 @@
-**I detta projekt har ni i uppgift att programmera logiken till delar av ett spel. Programmet bygger på att en grön kvadrat jagar en röd kvadrat. Vid träff avslutas spelet och statistik visas för hur snabbt den gröna kom ifatt den röda kvadraten. Uppgiften är att skapa AI:n för den jagande gröna kvadraten. Beslut måste fattas efter vad den röda kvadraten gör.\**
+---
+titel: Miniprojekt 2.2
+kurs: programmering-1
+moment: 03-selektioner-och-felhantering
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, selektion, ai]
+---
 
-![](../.img/03-selektioner-och-felhantering/miniprojekt-2-2-1.png)
+# Miniprojekt 2.2
+
+_Programmering 1 · Moment 3 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+**I projektet programmerar ni logiken i en del av ett spel. En grön kvadrat jagar en röd kvadrat. När den gröna kvadraten träffar den röda visar spelet hur många uppdateringar jakten tog. Er uppgift är att skapa den artificiella intelligensen (AI) för den gröna kvadraten. Den måste fatta beslut utifrån vad den röda kvadraten gör.**
+
+![Spelplanen, ett rutnät med 40 kolumner (0–39) och 30 rader (0–29). En grön och en röd kvadrat står på rad 10.](../.img/03-selektioner-och-felhantering/miniprojekt-2-2-spelplan.png)
 
 ## Importera projektet
 
-- Hämta filen [<u>Miniprojekt 2.2</u>](https://drive.google.com/file/d/0BwuO1EwfSGcNYTdlemJqY3pxRnM/view?usp=sharing&resourcekey=0-hDMdNcJtd8NXUXqEdjtISA)
+Projektet finns i mappen [kod/miniprojekt-2-2](kod/miniprojekt-2-2/).
 
-- Öppna Eclipse och välj *File/Import...*
+1. Hämta mappen `miniprojekt-2-2` till din dator.
+2. Välj ***File › Import*** i Eclipse.
+3. Välj ***General › Existing Projects into Workspace*** och klicka på ***Next***.
+4. Välj ***Select root directory***, klicka på ***Browse*** och välj mappen `miniprojekt-2-2`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
 
-- Markera *Existing Projekts into Workspace* och klicka *Next\*
-  ![](../.img/03-selektioner-och-felhantering/miniprojekt-2-2-2.png)
-
-- Välj *Select archive file* och klicka på *Browse*. Leta rätt på den hämtade zip-filen.![](../.img/03-selektioner-och-felhantering/miniprojekt-2-2-3.png)\
-  Klicka på *Finish*.
+Bilder på dialogrutorna finns i [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md#importera-projektet).
 
 ## Programmet
 
-Ni kommer programmera i klassen GameLogic och metoden *updateGame*. Nedan visas klassen utan kommentarer.
+Ni skriver koden i metoden `updateGame` i klassen `GameLogic`. Utan kommentarer ser klassen ut så här:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> GameLogic {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> updateGame(GameCanvas game){<img src="../.img/03-selektioner-och-felhantering/miniprojekt-2-2-4.png" /></p>
-<p>// Er kod skrivs här!</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class GameLogic {
+    public static void updateGame(GameCanvas game) {
+        // Er kod här!
+    }
+}
+```
 
-Varje gång spelet uppdateras körs koden som visas här ovan.
+Spelet anropar `updateGame` varje gång det uppdateras, fem gånger per sekund. Den röda kvadraten rör sig redan slumpmässigt.
 
-Den röda kvadratens rörelse är redan programmerad och rör sig slumpmässigt.
+### Metoder
 
-### Speciella metoder 
+Parametern `game` har metoder som styr och läser av kvadraterna:
 
-|                  |                                         |
-|:-----------------|:----------------------------------------|
-| **Metod**        | **Utför**                               |
-| game.incX()      | Ökar grön kvadrats x-koordinat med 1    |
-| game.decX()      | Minskar grön kvadrats x-koordinat med 1 |
-| game.incY()      | Ökar grön kvadrats y-koordinat med 1    |
-| game.decY()      | Minskar grön kvadrats y-koordinat med 1 |
-| game.getMeX()    | returnerar grön kvadrats x-koordinat    |
-| game.getMeY()    | returnerar grön kvadrats y-koordinat    |
-| game.getEnemyX() | returnerar röd kvadrats x-koordinat     |
-| game.getEnemyY() | returnerar röd kvadrats y-koordinat     |
+| Metod | Gör |
+| --- | --- |
+| `game.incX()` | Ökar den gröna kvadratens x-koordinat med 1 |
+| `game.decX()` | Minskar den gröna kvadratens x-koordinat med 1 |
+| `game.incY()` | Ökar den gröna kvadratens y-koordinat med 1 |
+| `game.decY()` | Minskar den gröna kvadratens y-koordinat med 1 |
+| `game.getMeX()` | Returnerar den gröna kvadratens x-koordinat |
+| `game.getMeY()` | Returnerar den gröna kvadratens y-koordinat |
+| `game.getEnemyX()` | Returnerar den röda kvadratens x-koordinat |
+| `game.getEnemyY()` | Returnerar den röda kvadratens y-koordinat |
 
 ## Uppgift
 
-Projektet ni importerat är en testmiljö till det färdiga programmet. Skillnaden är att den röda kvadratens rörelser är för-programmerad. I den verkliga versionen kommer kvadraten styras med piltangenterna.
+Projektet är en testmiljö för det färdiga spelet. I testmiljön rör sig den röda kvadraten av sig själv. I den färdiga versionen styrs den med piltangenterna.
 
-Genom att jämföra läget på den gröna och den röda kvadraten skall programmet fatta beslut om hur x och y koordinaten skall ändras för den gröna kvadraten. Målet är att träffa den röda kvadraten, då spelet är slut.
+Programmet ska jämföra lägena för den gröna och den röda kvadraten och utifrån dem bestämma hur den gröna kvadratens x- och y-koordinater ska ändras. Målet är att träffa den röda kvadraten. Då är spelet slut.
 
-x- och y-koordinaterna får endast ökas eller minskas med 1 för varje uppdatering, se metoderna ovan.
+Koordinaterna får bara ökas eller minskas med 1 per uppdatering, med metoderna i tabellen.
 
-***Börja med att prova de olika metoderna i tabellen***.
+**Börja med att prova metoderna i tabellen.**
 
-För att jämföra om de två kvadraterna är på samma position skriver man
+Så här kontrollerar man om kvadraterna står på samma ruta:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>if</strong>(game.getMeX() == game.getEnemyX() &amp;&amp; game.getMeY() == game.getEnemyY()){</p>
-<p>// Kod!</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+if (game.getMeX() == game.getEnemyX() && game.getMeY() == game.getEnemyY()) {
+    // Kod
+}
+```
 
-Detta test behövs inte, eftersom testet redan är inbyggt i programmet.
+Det testet behöver ni inte skriva, eftersom spelet redan gör det.
 
-För att göra förflyttningar i x-led skriver man
+Så här flyttar man den gröna kvadraten ett steg åt höger vid varje uppdatering:
 
-|              |
-|:-------------|
-| game.incX(); |
+```java
+game.incX();
+```
 
-Detta kommando gör att den gröna kvadraten förflyttar sig 1 steg åt höger vid varje uppdatering. När kvadraten kommer till högra kanten stannar den per automatik.
+När kvadraten når kanten stannar den automatiskt.
 
-När programmering är klar skall ni importera projektet [<u>Miniprojekt 2.2 Release</u>](https://drive.google.com/file/d/0BwuO1EwfSGcNcjlwR0E2eG02Nmc/view?usp=sharing). Kopiera er klass, GameLogic, till projektet och testa att allt fungerar.
+När ni är klara importerar ni projektet Miniprojekt 2.2 Release[^release], där ni styr den röda kvadraten själva. Kopiera er klass `GameLogic` till projektet och testa att allt fungerar.
 
 ## Redovisning
 
-Lämna in klassen GameLogic.java när den är färdig.
+Lämna in `GameLogic.java` när den är klar.
 
-När alla är klara tävlar vid genom att spela 20 spel och se vilken grupp som nyttjar minst antal steg för träff.
+När alla är klara tävlar ni genom att spela 20 spel. Den grupp vars gröna kvadrat i genomsnitt behöver minst antal uppdateringar för att träffa vinner.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^release]: [Miniprojekt 2.2 Release](https://drive.google.com/file/d/0BwuO1EwfSGcNcjlwR0E2eG02Nmc/view?usp=sharing) finns i originalmaterialet på Google Drive. Filen kräver inloggning och finns ännu inte i repot.
