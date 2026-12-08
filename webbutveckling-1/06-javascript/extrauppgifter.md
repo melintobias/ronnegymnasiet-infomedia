@@ -1,140 +1,116 @@
-**Webbutveckling 1** [![88x31.png](../.img/06-javascript/extrauppgifter-1.png)](http://creativecommons.org/licenses/by-sa/4.0/)**\
-JavaScript och DOM\**
+---
+titel: Extrauppgifter om DOM och JavaScript
+kurs: webbutveckling-1
+moment: 06-javascript
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom, händelser]
+---
 
-# Extrauppgifter
+# Extrauppgifter om DOM och JavaScript
 
-### Uppgift 1: Färgväljare för text
+_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Beskrivning:** Skapa en enkel webbsida där användaren kan ändra textfärgen på ett stycke genom att klicka på olika färgknappar.
+Uppgifterna ger extra träning på det som tas upp i [genomgången](dom-och-javascript.md). Skapa en HTML-fil, `index.html`, och en JavaScript-fil, `script.js`, för varje uppgift. Läs in skriptet med `<script src="script.js" defer></script>` i `head`.[^aldre]
 
-**Instruktioner:**
+## Uppgift 1: Färgväljare för text
 
-1.  Skapa en HTML-fil (index.html) med:
+**Beskrivning:** Skapa en webbsida där användaren kan ändra textfärgen i ett stycke genom att klicka på olika färgknappar.
 
-    - Ett \<p\>-element med lite text (t.ex. "Detta är en testtext").
+1. Skapa `index.html` med
+   - ett `p`-element med lite text, till exempel ”Det här är en testtext”,
+   - tre `button`-element med texten ”Röd”, ”Blå” och ”Grön”.
+2. Skriv i `script.js` en händelselyssnare för `click` till varje knapp. När användaren klickar på en knapp får texten i stycket motsvarande färg med `style.color`.
+3. Hämta elementen med `document.querySelector()`.
 
-    - Tre \<button\>-element med texten "Röd", "Blå" och "Grön".
+**Tips:** Ge stycket och knapparna unika `id`, så att du enkelt kan hämta dem med JavaScript.
 
-2.  Skapa en JavaScript-fil (script.js) där du:
+**Förväntat resultat:** När användaren klickar på ”Röd” blir texten röd, och på samma sätt för de andra färgerna.
 
-    - Lägger till en onclick-händelselyssnare för varje knapp.
+## Uppgift 2: Räknare med plus och minus
 
-    - När en knapp klickas ändras textfärgen på \<p\>-elementet till motsvarande färg (använd style.color).
+**Beskrivning:** Bygg en räknare där användaren kan öka eller minska ett tal genom att klicka på knappar.
 
-3.  Använd document.getElementById() för att hämta elementen.
+1. Skapa `index.html` med
+   - ett `p`-element som visar ett tal, från början 0,
+   - två `button`-element, ett med texten ”+” och ett med texten ”−”.
+2. I `script.js`
+   - deklarerar du en variabel för det aktuella talet, till exempel `let count = 0;`,
+   - lägger du till en händelselyssnare för `click` på båda knapparna,
+   - ökar du talet med 1 vid klick på ”+” och minskar det med 1 vid klick på ”−”,
+   - visar du det nya värdet i stycket med `textContent`.
+3. Se till att talet inte kan bli negativt.
 
-**Tips:** Ge \<p\>-elementet och knapparna unika id-attribut för att enkelt kunna referera till dem i JavaScript.
+**Tips:** Hämta stycket och knapparna med `document.querySelector()`.
 
-**Exempel på förväntat resultat:** När användaren klickar på "Röd" blir texten röd, och liknande för de andra färgerna.
+**Förväntat resultat:** Stycket visar 0 från början. Ett klick på ”+” ändrar talet till 1 och ett klick på ”−” ändrar det tillbaka till 0, men inte lägre.
 
-### Uppgift 2: Räknare med plus och minus
+## Uppgift 3: Dynamisk lista
 
-**Beskrivning:** Bygg en enkel räknare där användaren kan öka eller minska ett tal genom att klicka på knappar.
+**Beskrivning:** Skapa en webbsida där användaren kan skriva in en text och lägga till den som en ny punkt i en punktlista (`ul`).
 
-**Instruktioner:**
+1. Skapa `index.html` med
+   - ett textfält (`<input type="text">`) med en etikett (`label`),
+   - ett `button`-element med texten ”Lägg till”,
+   - ett tomt `ul`-element.
+2. I `script.js`
+   - lägger du till en händelselyssnare för `click` på knappen,
+   - hämtar du texten från textfältet med `value` när användaren klickar,
+   - skapar du ett nytt `li`-element med `document.createElement("li")`,
+   - sätter du texten från textfältet i `li`-elementet med `textContent`,
+   - lägger du till `li`-elementet i listan med `append()`,
+   - tömmer du textfältet.
 
-1.  Skapa en HTML-fil (index.html) med:
+**Tips:** Ge elementen unika `id`, så att du enkelt kan hämta dem.
 
-    - Ett \<p\>-element som visar ett tal (börja med 0).
+**Förväntat resultat:** Om användaren skriver ”Handla mat” och klickar på ”Lägg till” får listan en ny punkt med texten ”Handla mat”.
 
-    - Två \<button\>-element: en med texten "+" och en med texten "−".
+## Uppgift 4: Byt bild med en knapp
 
-2.  Skapa en JavaScript-fil (script.js) där du:
+**Beskrivning:** Skapa en enkel bildvisare där användaren kan växla mellan två bilder med en knapp.
 
-    - Deklarerar en variabel för att hålla koll på det aktuella talet (t.ex. let count = 0).
+1. Skapa `index.html` med
+   - ett `img`-element som visar en startbild, till exempel `bild1.png`, och har en alternativtext,
+   - ett `button`-element med texten ”Byt bild”.
+2. I `script.js`
+   - deklarerar du en variabel som håller reda på vilken bild som visas, till exempel `let isFirstImage = true;`,
+   - lägger du till en händelselyssnare för `click` på knappen,
+   - växlar du bildens `src` mellan två bildfiler, till exempel `bild1.png` och `bild2.png`, beroende på variabelns värde,
+   - uppdaterar du variabeln och bildens `alt` efter varje klick.
+3. Hämta `img`-elementet med `document.querySelector()`.
 
-    - Lägger till onclick-händelselyssnare för båda knapparna.
+## Uppgift 5: Visa och dölj text
 
-    - Vid klick på "+" ökar talet med 1, och vid klick på "−" minskar det med 1.
+**Beskrivning:** Skapa en webbsida där användaren kan visa eller dölja ett stycke genom att klicka på en knapp.
 
-    - Uppdaterar texten i \<p\>-elementet med det nya värdet (använd innerHTML).
+1. Skapa `index.html` med
+   - ett `p`-element med lite text, till exempel ”Det här är en hemlig text”,
+   - ett `button`-element med texten ”Visa/Dölj”.
+2. I `script.js`
+   - deklarerar du en variabel som håller reda på om texten visas, till exempel `let isVisible = false;`,
+   - lägger du till en händelselyssnare för `click` på knappen,
+   - växlar du styckets `style.display` mellan `"block"` (synlig) och `"none"` (dold) beroende på variabelns värde,
+   - uppdaterar du variabeln efter varje klick.
+3. Dölj stycket från början med `style="display: none;"` i HTML-koden.
 
-3.  Se till att talet inte kan bli negativt (lägg till en enkel kontroll).
+**Tips:** Hämta stycket och knappen med `document.querySelector()`.
 
-**Tips:** Använd document.getElementById() för att referera till \<p\>-elementet och knapparna.
+**Förväntat resultat:** Det första klicket visar texten, nästa klick döljer den och så vidare.
 
-**Exempel på förväntat resultat:** Texten visar "0" från början. Klick på "+" ändrar den till "1", och klick på "−" tar tillbaka den till "0" (men inte lägre).
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-### Uppgift 3: Dynamisk lista
+## Läs mer
 
-**Beskrivning:** Skapa en webbsida där användaren kan skriva in text i ett formulär och lägga till den som ett nytt listelement i en oordnad lista (\<ul\>).
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-**Instruktioner:**
+### Externa resurser
 
-1.  Skapa en HTML-fil (index.html) med:
+- [MDN om attributet hidden](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden) visar ett annat sätt att dölja och visa element med JavaScript.
 
-    - Ett \<input\>-element av typen text för att mata in text.
-
-    - En \<button\> med texten "Lägg till".
-
-    - Ett \<ul\>-element som börjar tomt.
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Lägger till en onclick-händelselyssnare på knappen.
-
-    - När knappen klickas hämtas texten från \<input\>-elementet (använd .value).
-
-    - Skapar ett nytt \<li\>-element med document.createElement('li').
-
-    - Sätter texten från input-fältet som innehåll i \<li\>-elementet (använd innerText).
-
-    - Lägger till det nya \<li\>-elementet i \<ul\>-elementet med appendChild().
-
-    - Rensa input-fältet efter att texten lagts till.
-
-**Tips:** Ge alla element unika id-attribut för att underlätta åtkomst.
-
-**Exempel på förväntat resultat:** Om användaren skriver "Handla mat" och klickar på "Lägg till", läggs "Handla mat" till som ett nytt \<li\> i listan.
-
-### Uppgift 4: Bildväxlare med klick
-
-**Beskrivning:** Skapa en enkel bildvisare där användaren kan klicka på en knapp för att växla mellan två bilder.
-
-**Instruktioner:**
-
-1.  Skapa en HTML-fil (index.html) med:
-
-    - Ett \<img\>-element som visar en startbild (t.ex. "bild1.png").
-
-    - En \<button\> med texten "Byt bild".
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Deklarerar en variabel för att hålla koll på vilken bild som visas (t.ex. let isFirstImage = true).
-
-    - Lägger till en onclick-händelselyssnare på knappen.
-
-    - När knappen klickas växlar du bildens src-attribut mellan två bildfiler (t.ex. "bild1.png" och "bild2.png") baserat på variabelns värde.
-
-    - Uppdaterar variabeln efter varje klick.
-
-3.  Använd document.getElementById() för att referera till \<img\>-elementet.
-
-### Uppgift 5: Gömd text med toggle
-
-**Beskrivning:** Skapa en webbsida där användaren kan visa eller dölja ett stycke text genom att klicka på en knapp.
-
-**Instruktioner:**
-
-1.  Skapa en HTML-fil (index.html) med:
-
-    - Ett \<p\>-element med lite text (t.ex. "Detta är en hemlig text").
-
-    - En \<button\> med texten "Visa/Dölj".
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Deklarerar en variabel för att hålla koll på om texten är synlig eller dold (t.ex. let isVisible = false).
-
-    - Lägger till en onclick-händelselyssnare på knappen.
-
-    - När knappen klickas ändrar du \<p\>-elementets style.display mellan "block" (synlig) och "none" (dold) baserat på variabelns värde.
-
-    - Uppdaterar variabeln efter varje klick.
-
-3.  Sätt \<p\>-elementets startvärde till style="display: none;" i HTML-koden så att det är dolt från början.
-
-**Tips:** Använd document.getElementById() för att referera till \<p\>-elementet och knappen.
-
-**Exempel på förväntat resultat:** Första klicket visar texten, nästa klick döljer den, och så vidare.
+[^aldre]: Originalet byggde uppgifterna på `getElementById()`, egenskaper som `onclick`, `innerHTML` och `innerText`. [Genomgången](dom-och-javascript.md) förklarar varför uppgifterna nu använder `querySelector()`, `addEventListener()` och `textContent`.
