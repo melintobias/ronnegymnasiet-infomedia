@@ -41,7 +41,7 @@ Klassen `Test` får du gärna använda för att testa olika saker. Gör det för
 
 ### Uppgift 1
 
-Hämta [startprojektet](kod/mvc-prov/) och öppna det i din utvecklingsmiljö. Källkoden ligger i `src` och bilderna i `resources`. Lägg till båda mapparna som källmappar och lägg till [grafik- och spelbiblioteket](https://data.egyweb.se/graphics/) (`se.egy.graphics.v7.6.4.jar`).[^stomme]
+Hämta [startprojektet](kod/mvc-prov/) och öppna det i din utvecklingsmiljö. Källkoden ligger i `src` och bilderna i `resources`. Lägg till båda mapparna som källmappar och lägg till spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar).[^stomme]
 
 Döp om projektet till `MVC-OOP-Prov-Namn`, där `Namn` är ditt namn.
 

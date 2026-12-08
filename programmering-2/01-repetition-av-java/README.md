@@ -34,4 +34,4 @@ Momentet repeterar grunderna i Java från Programmering 1 och avslutas med en di
 
 ### Kod och filer
 
-- [Grafik- och spelbibliotek](https://data.egyweb.se/graphics/) innehåller spelbiblioteket `se.egy.graphics`, som används i kursens spelmoment, med exempel och bilder.
+- [Spelbiblioteket och dess resurser](../02-spelprogrammering-del-1/README.md#kod-och-filer) används i kursens spelmoment.

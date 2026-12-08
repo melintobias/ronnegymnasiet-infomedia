@@ -30,7 +30,7 @@ Det här är presentationens innehåll i kort form. Detaljer och förklaringar f
 
 Spelbiblioteket `se.egy.graphics.v7.6.4.jar` innehåller bland annat klassen `GameScreen`.
 
-1. Ladda ner biblioteket från [data.egyweb.se/graphics](https://data.egyweb.se/graphics/).
+1. Ladda ner [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar).
 2. Spara biblioteket på ett lämpligt ställe.
 3. Högerklicka på projektet och välj **Build Path → Add External Archives…**
 4. Välj jar-filen som du laddade ner.

@@ -25,7 +25,7 @@ Du använder ett grafikbibliotek, `se.egy.graphics`, som är framtaget för kurs
 
 ### Skapa ett projekt med grafikbiblioteket
 
-1. Gå till [grafik- och spelbiblioteket](https://data.egyweb.se/graphics/) och ladda ner den senaste versionen av biblioteket, `se.egy.graphics.v7.6.4.jar`, och bilden `playerImg.png`.
+1. Ladda ner det kompilerade spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) och bilden [playerImg.png](kod/graphics/playerImg.png).
 2. Flytta jar-filen till en mapp där du inte raderar den av misstag. Mappen Hämtade filer är ett dåligt ställe.
 3. Skapa ett nytt Javaprojekt i Eclipse.[^modul]
 4. Högerklicka på projektet och välj **New → Source Folder**. Döp mappen till `resources`. Kopiera `playerImg.png` till mappen.

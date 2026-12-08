@@ -25,7 +25,7 @@ Lägg till ett privat fält `active` som börjar på `true`, med metoderna `isAc
 
 ## Lägg till en projektil
 
-Lägg bildresursen [missile.png](https://data.egyweb.se/graphics/missile.png) i samma resursmapp som skeppets bild. Läs in den en gång vid starten, på samma sätt som skeppets bild. Lägg till klassen nedan. Med `dy = -1` rör sig projektilen uppåt, eftersom y-koordinaten växer nedåt på skärmen.
+Lägg bildresursen [missile.png](../02-spelprogrammering-del-1/kod/graphics/missile.png) i samma resursmapp som skeppets bild. Läs in den en gång vid starten, på samma sätt som skeppets bild. Lägg till klassen nedan. Med `dy = -1` rör sig projektilen uppåt, eftersom y-koordinaten växer nedåt på skärmen.
 
 ```java
 import java.awt.Image;

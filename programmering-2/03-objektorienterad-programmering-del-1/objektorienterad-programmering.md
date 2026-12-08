@@ -261,7 +261,7 @@ Programmen i avsnittet utvecklas vidare senare i kursen. Gör därför alla exem
 
 Börja med klassen `Rectangle`, i en egen fil.
 
-Se till att du har lagt till [spelbiblioteket `se.egy.graphics`](https://data.egyweb.se/graphics/) i projektet. Högerklicka på projektet, välj **Build Path → Add External Archives…** och välj jar-filen.
+Se till att du har lagt till spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet. Högerklicka på projektet, välj **Build Path → Add External Archives…** och välj jar-filen.
 
 > [!WARNING]
 > Java har redan en klass som heter `Rectangle`, i paketet `java.awt`. Om du importerar hela paketet med `import java.awt.*;` kan den krocka med din klass och ge märkliga fel. Importera därför bara de klasser du behöver, till exempel `import java.awt.Color;`.

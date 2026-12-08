@@ -17,7 +17,7 @@ taggar: [java, objektorientering, gränssnitt, polymorfism]
 
 _Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](objektorienterad-programmering.md). Lägg till [grafik- och spelbiblioteket](https://data.egyweb.se/graphics/) i projektet för uppgift 2–6.
+Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet för uppgift 2–6.
 
 ## Teoriuppgifter
 

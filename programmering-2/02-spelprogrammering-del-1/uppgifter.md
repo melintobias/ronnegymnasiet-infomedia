@@ -49,7 +49,7 @@ Byt den svarta bakgrunden mot en bild som passar i ett rymdspel. Gör det i meto
 Skapa ett nytt projekt med namnet `SpaceInvader`. Det nya spelet ska uppfylla följande krav:
 
 - En spelfigur som heter `ship` i stället för `player` placeras längst ner på skärmen.
-- Spelfiguren använder bilden [`ship.png`](https://data.egyweb.se/graphics/ship.png).
+- Spelfiguren använder bilden [`ship.png`](kod/graphics/ship.png).
 - Spelfiguren kan bara förflyttas med vänster- och högerpilen.
 - Spelfiguren kan inte åka utanför skärmen.
 - Spelet avslutas när du trycker på Esc.

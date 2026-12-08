@@ -24,4 +24,5 @@ Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning. Par
 
 ### Kod och filer
 
-- [Grafik- och spelbibliotek](https://data.egyweb.se/graphics/) innehåller spelbiblioteket `se.egy.graphics` och bilderna till spelen.
+- [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) är det kompilerade spelbiblioteket.
+- [Spelbibliotekets resurser](kod/graphics/README.md) samlar dokumentation, bilder och körbara exempel.

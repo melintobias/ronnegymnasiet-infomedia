@@ -25,4 +25,4 @@ Du bygger klasshierarkier för geometriska figurer och spelfigurer. Du använder
 
 ### Kod och filer
 
-- [ship.png](https://data.egyweb.se/graphics/ship.png) är skeppets bild i uppgift 6.
+- [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) är skeppets bild i uppgift 6.

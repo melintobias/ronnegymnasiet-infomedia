@@ -35,7 +35,7 @@ Lägg till `getWidth` och `getHeight` i `Entity` och returnera bildens bredd res
 
 ### Uppgift 4. Lägg till en fallande figur
 
-Skapa `AlienEntity` som ärver från `Entity`. Sätt riktningen till 0 i x-led och 1 i y-led. Låt figuren röra sig nedåt med 20 pixlar per sekund och stanna strax innan dess bild når nedre kanten. Lägg [alien.png](https://data.egyweb.se/graphics/alien.png) i resursmappen och använd bilden för att visa ett objekt av klassen.
+Skapa `AlienEntity` som ärver från `Entity`. Sätt riktningen till 0 i x-led och 1 i y-led. Låt figuren röra sig nedåt med 20 pixlar per sekund och stanna strax innan dess bild når nedre kanten. Lägg [alien.png](../02-spelprogrammering-del-1/kod/graphics/alien.png) i resursmappen och använd bilden för att visa ett objekt av klassen.
 
 ### Uppgift 5. Samla figurerna
 

@@ -21,5 +21,5 @@ Du bygger en spelloop som uppdaterar figurer efter förfluten tid och begränsar
 ### Kod och filer
 
 - [Källkoden till rymdskeppet](kod/rymdskepp/) innehåller det körbara exemplet för momentet.
-- [ship.png](https://data.egyweb.se/graphics/ship.png) är bildresursen för skeppet.
-- [alien.png](https://data.egyweb.se/graphics/alien.png) används för figuren som faller i uppgift 4.
+- [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) är bildresursen för skeppet.
+- [alien.png](../02-spelprogrammering-del-1/kod/graphics/alien.png) används för figuren som faller i uppgift 4.

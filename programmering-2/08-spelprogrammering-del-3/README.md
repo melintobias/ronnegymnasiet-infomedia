@@ -18,5 +18,5 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 
 ### Kod och filer
 
-- [missile.png](https://data.egyweb.se/graphics/missile.png) är bildresursen för projektilen.
+- [missile.png](../02-spelprogrammering-del-1/kod/graphics/missile.png) är bildresursen för projektilen.
 - [Atkinson Hyperlegible Regular](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf) är typsnittet i textexemplet.

@@ -23,4 +23,4 @@ Du skapar objekt med konstruktorer och använder gränssnitt för att rita olika
 
 ### Kod och filer
 
-- [Grafik- och spelbiblioteket](https://data.egyweb.se/graphics/) innehåller `GameScreen`, `Drawable` och bildresurserna till exemplen.
+- [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) innehåller bland annat `GameScreen` och `Drawable`.
