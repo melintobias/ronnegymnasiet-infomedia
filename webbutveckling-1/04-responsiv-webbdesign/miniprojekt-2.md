@@ -1,91 +1,78 @@
-# Projektbeskrivning MiniProjekt 2
+---
+titel: "Miniprojekt 2: Responsiv webbplats"
+kurs: webbutveckling-1
+moment: 04-responsiv-webbdesign
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [css, responsiv-design, miniprojekt, bedömning]
+---
 
-Du skall bygga upp en webbplats kring ett valfritt ämne.
+# Miniprojekt 2: Responsiv webbplats
 
-Följande skall du förhålla dig till
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Sidan skall vara responsiv för minst 3 olika skärmtyper (mobiltelefon, padda och desktop). Gärna för fler skärmtyper.
+Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
 
-bestå av minst 4:a undersidor var av ena skall vara “om”.
+## Krav
 
-Sidan Om (about) skall ha en porträttbild på dig + annan person eller djur. Kort beskrivning av personerna med e-postadress och mobilnummer.
+- Webbplatsen ska vara responsiv för minst tre skärmtyper: mobil, surfplatta och dator. Fler skärmtyper är en fördel.
+- Webbplatsen ska ha minst fyra undersidor. En av dem ska vara en sida om dig (*Om*).
+- Sidan Om ska ha en porträttbild på dig och på en annan person eller ett djur. Beskriv personerna kort och ange e-postadress och mobilnummer. Du får använda en avatar och påhittade uppgifter i stället för riktiga.
+- Visa vilka tekniker du behärskar. En webbplats med enkla HTML-element kan inte bedömas likadant som en med mer avancerade lösningar, till exempel tabeller och pseudoklasser.
+- Designa menyerna själv. Det påverkar också bedömningen.
+- Designa webbplatsen själv. Den får inte vara för lik exemplet i [genomgången](responsiv-webbdesign.md).
 
-Visa på sidan vilka tekniker du behärskar. **En webbplats med enkla html-element kan inte bedömas lika som ett med avancerade lösningar som tabeller och pseudoklasser mm.** Kommer även ta hänsyn till om du kan designa dina menyer självständigt. Se nedan!
+## Tänk särskilt på
 
-## Titta extra på följande
-
-Struktur i kod med kommentarer och tydlig namngivning.
-
-Använd inte mellanslag vid namngivning och åäö. Var även ***konsekvent*** med hur du namnger dina bilder, kataloger, filer och css-regler. Ex. **minFil.html** eller **min_fil.html** eller **men-fil.html**.
-
-Minimera storlek på bilder.
-
-Logisk katalogstruktur.
-
-Använd endast html-element som är befogade. Undvik nödlösningar.
-
-CSS, se till att minimera kod. Ofta sätter man samma egenskaper på flera olika ställen när det räcker att tilldela egenskapen på ett ställe för flera element, klasser eller id:n. Undvik även här nödlösningar.
-
-Dela upp css-filen i 2 eller flera filer.
-
-Designen på sidan skall vara "symmetrisk". Du skall t. ex. inte ha en massa bilder i olika storlekar som stör symmetrin på sidorna.
-
-Webbplatsen skall designas av dig och inte vara alltför lik den från teorin.
+- **Struktur.** Strukturera koden, skriv kommentarer och använd tydliga namn.
+- **Namngivning.** Använd inte mellanslag eller Å, Ä och Ö i namn. Var *konsekvent* när du namnger bilder, mappar, filer och CSS-regler, till exempel `minFil.html`, `min_fil.html` eller `min-fil.html`.
+- **Bilder.** Gör bildfilerna så små som möjligt utan att kvaliteten blir märkbart sämre.
+- **Mappar.** Ordna filerna i en logisk mappstruktur.
+- **HTML.** Använd bara element som passar innehållet. Undvik nödlösningar.
+- **CSS.** Håll koden kort. Samma egenskap behöver ofta bara anges på ett ställe, även när den gäller flera element, klasser eller id. Undvik nödlösningar även här.
+- **Flera CSS-filer.** Dela upp CSS-koden i två eller fler filer, till exempel en för rutnätet och en för övrig formgivning.
+- **Symmetri.** Designen ska vara symmetrisk. Undvik till exempel många bilder i olika storlekar som stör symmetrin.
 
 ## Bedömning
 
-<table style="width:99%;">
-<colgroup>
-<col style="width: 17%" />
-<col style="width: 25%" />
-<col style="width: 28%" />
-<col style="width: 29%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Förmåga</strong></p></td>
-<td style="text-align: center;"><p><strong>E</strong></p></td>
-<td style="text-align: center;"><p><strong>C</strong></p></td>
-<td style="text-align: center;"><p><strong>A</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Historia , betydelse, terminologi och funktionalitet.</strong></p></td>
-<td style="text-align: center;"><p><del>Eleven beskriver <strong>översiktligt</strong> webbens historia och påverkan på samhället</del> samt grundläggande tekniker som webben bygger på.</p>
-<p>Eleven använder <strong>med</strong> <strong>viss säkerhet enkel </strong>terminologi inom området.</p></td>
-<td style="text-align: center;"><p><del>Eleven beskriver <strong>utförligt</strong> webbens historia och påverkan på samhället samt</del> grundläggande tekniker som webben bygger på.</p>
-<p>Eleven använder <strong>med</strong> <strong>viss säkerhet </strong>terminologi inom området.</p></td>
-<td style="text-align: center;"><p><del>Eleven beskriver <strong>utförligt och nyanserat</strong> webbens historia och påverkan på samhället samt</del> grundläggande tekniker som webben bygger på.</p>
-<p>Eleven använder <strong>med</strong> <strong>säkerhet </strong>terminologi inom området.</p></td>
-</tr>
-<tr>
-<td><p><strong>Planering, dokumentation och utvärdering</strong></p></td>
-<td style="text-align: center;"><p>När eleven samråder med handledare bedömer hon eller han <strong>med viss säkerhet </strong>den egna förmågan och situationens krav.</p></td>
-<td style="text-align: center;"><p>När eleven samråder med handledare bedömer hon eller han <strong>med viss säkerhet </strong>den egna förmågan och situationens krav.</p></td>
-<td style="text-align: center;"><p>När eleven samråder med handledare bedömer hon eller han <strong>med säkerhet </strong>den egna förmågan och situationens krav.</p></td>
-</tr>
-<tr>
-<td><p><strong>Tekniker som används för att bygga webbplatser</strong></p></td>
-<td style="text-align: center;"><p>Projektet omfattar <strong>några</strong> av de grundläggande teknikerna för märkspråk och stilmallar.</p></td>
-<td style="text-align: center;"><p>Projektet omfattar <strong>några</strong> av de grundläggande teknikerna för märkspråk och stilmallar.</p></td>
-<td style="text-align: center;"><p>Projektet omfattar <strong>flera</strong> av de grundläggande teknikerna för märkspråk och stilmallar.  </p></td>
-</tr>
-<tr>
-<td><p><strong>Bygga webbplatser enligt standarder och praxis</strong></p></td>
-<td style="text-align: center;"><p>I arbetet utvecklar eleven kod som med <strong>tillfredsställande </strong>resultat följer standarder.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p>
-<p>Eleven testar produkten <strong>i några webbläsare</strong> samt <strong>vidtar</strong> <strong>några enkla</strong> <strong>åtgärder</strong> för att åstadkomma snabb överföring av bilder och andra mediafiler. Dessutom bygger eleven en webbplats som med <strong>tillfredsställande </strong>resultat följer grundläggande principer för tillgänglighet.</p></td>
-<td style="text-align: center;"><p>I arbetet utvecklar eleven kod som med <strong>tillfredsställande </strong>resultat följer standarder.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p>
-<p><strong>Detta kontrollerar eleven med några tester</strong>. Eleven testar produkten <strong>på</strong> <strong>flera</strong> <strong>plattformar, inklusive traditionella datorer och mobila enheter</strong>, samt <strong>vidtar några åtgärder</strong> för att åstadkomma snabb överföring av bilder och andra mediafiler. Dessutom bygger eleven en webbplats som med <strong>tillfredsställande </strong>resultat följer grundläggande principer för tillgänglighet <strong>och</strong> <strong>kontrollerar detta med några automatiserade tester</strong>.</p></td>
-<td style="text-align: center;"><p>I arbetet utvecklar eleven kod som med <strong>gott </strong>resultat följer standarder.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p>
-<p><strong>Detta kontrollerar eleven både manuellt och med flera tester</strong>. Eleven testar produkten <strong>på</strong> <strong>flera</strong> <strong>plattformar, inklusive traditionella datorer och mobila enheter</strong>, samt <strong>optimerar </strong>bilder och andra mediafiler för att åstadkomma snabb överföring <strong>och vidtar åtgärder för att reducera antalet överföringar per sida</strong>. Dessutom bygger eleven en webbplats som med <strong>gott</strong> resultat följer grundläggande principer för tillgänglighet <strong>och</strong> <strong>kontrollerar detta med automatiserade tester och simuleringar</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Applikationsarkitektur</strong></p></td>
-<td style="text-align: center;"><p>(Eleven bygger en webbplats där design och layout huvudsakligen styrs med stilmallar. Täcks av skrivningen för förmåga 3.)</p></td>
-<td style="text-align: center;"><p>(Eleven bygger en webbplats där design och layout huvudsakligen styrs med stilmallar. Täcks av skrivningen för förmåga 3.)</p></td>
-<td style="text-align: center;"><p>(Eleven bygger en webbplats där design och layout huvudsakligen styrs med stilmallar. Täcks av skrivningen för förmåga 3.)</p></td>
-</tr>
-</tbody>
-</table>
+Bedömningen utgår från kunskapskraven för Webbutveckling 1 i den äldre ämnesplanen (Gy11).[^gy11] Skillnaderna mellan nivåerna står i fetstil.
+
+### Historia, betydelse, terminologi och funktion
+
+- **E:** Eleven beskriver **översiktligt** grundläggande tekniker som webben bygger på och använder **med viss säkerhet enkel** terminologi inom området.
+- **C:** Eleven beskriver **utförligt** grundläggande tekniker som webben bygger på och använder **med viss säkerhet** terminologi inom området.
+- **A:** Eleven beskriver **utförligt och nyanserat** grundläggande tekniker som webben bygger på och använder **med säkerhet** terminologi inom området.
+
+### Planering, dokumentation och utvärdering
+
+- **E och C:** När eleven samråder med handledare bedömer hon eller han **med viss säkerhet** den egna förmågan och situationens krav.
+- **A:** När eleven samråder med handledare bedömer hon eller han **med säkerhet** den egna förmågan och situationens krav.
+
+### Tekniker för att bygga webbplatser
+
+- **E och C:** Projektet omfattar **några** av de grundläggande teknikerna för märkspråk och stilmallar.
+- **A:** Projektet omfattar **flera** av de grundläggande teknikerna för märkspråk och stilmallar.
+
+### Standarder och praxis
+
+- **E:** Eleven utvecklar kod som med **tillfredsställande** resultat följer standarder. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. Eleven testar produkten **i några webbläsare** och vidtar **några enkla åtgärder** för att åstadkomma snabb överföring av bilder och andra mediefiler. Webbplatsen följer med **tillfredsställande** resultat grundläggande principer för tillgänglighet.
+- **C:** Eleven utvecklar kod som med **tillfredsställande** resultat följer standarder. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. **Eleven kontrollerar detta med några tester.** Eleven testar produkten **på flera plattformar, inklusive traditionella datorer och mobila enheter**, och vidtar **några åtgärder** för att åstadkomma snabb överföring av bilder och andra mediefiler. Webbplatsen följer med **tillfredsställande** resultat grundläggande principer för tillgänglighet, **och eleven kontrollerar detta med några automatiserade tester**.
+- **A:** Eleven utvecklar kod som med **gott** resultat följer standarder. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. **Eleven kontrollerar detta både manuellt och med flera tester.** Eleven testar produkten **på flera plattformar, inklusive traditionella datorer och mobila enheter**, **optimerar** bilder och andra mediefiler för snabb överföring **och vidtar åtgärder för att minska antalet överföringar per sida**. Webbplatsen följer med **gott** resultat grundläggande principer för tillgänglighet, **och eleven kontrollerar detta med automatiserade tester och simuleringar**.
+
+### Applikationsarkitektur
+
+Eleven bygger en webbplats där design och layout huvudsakligen styrs med stilmallar. Kravet är detsamma för E, C och A och ingår i bedömningen av tekniker för att bygga webbplatser.
+
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^gy11]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 1 (WEUWEB01). Matrisen följer den äldre ämnesplanen. Delarna om webbens historia och påverkan på samhället bedöms inte i miniprojektet. Ämnesplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället nivån Webbutveckling 1 (WEBB1000X) och bedöms mot betygskriterierna i [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).

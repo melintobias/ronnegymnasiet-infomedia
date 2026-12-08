@@ -8,6 +8,7 @@ _Webbutveckling 1 · Moment 4 · Responsiv webbdesign_
 - [Uppgifter om responsiv webbdesign](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för responsiv webbdesign](formagor-och-innehall.md) (bedömningsstöd)
 - [Responsiv design med rutnät och media queries](responsiv-design-bildspel.md) (genomgång)
+- [Miniprojekt 2: Responsiv webbplats](miniprojekt-2.md) (uppgift)
 
 ## Läs mer
 
