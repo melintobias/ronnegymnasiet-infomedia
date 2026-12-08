@@ -1,91 +1,95 @@
-## Slide 1
+---
+titel: Datastrukturer i korthet
+kurs: programmering-1
+moment: 09-datastrukturer
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, datastrukturer, arraylist, hashmap, stack, kö]
+---
 
-Programmering 1      
+# Datastrukturer i korthet
 
-Datastrukturer, Samlingsklasser
+_Programmering 1 · Moment 9 · Datastrukturer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-| I Java finns ett antal samlingsklasser, datastrukturer,  för att organisera data. En effektiv och enkel datastruktur är array som vi redan hanterat i kursen. Man kan betrakta de nya datastrukturerna som ett komplement till den traditionella arrayen. ArrayList HashMap Stack Queue |
-|----|
+Det här är presentationens innehåll i kort form. Detaljer och fler exempel finns i [genomgången](datastrukturer.md).
 
-## ArrayList ArrayList\< String \>  arrayList  =  new  ArrayList\<\>();
+## Samlingsklasser
 
-| 0    | 1    | 2   |
-|------|------|-----|
-| Lisa | Jan  | Eva |
+Java har ett antal samlingsklasser, datastrukturer, för att organisera data. Arrayen är en effektiv och enkel datastruktur. De nya datastrukturerna kan ses som ett komplement till den:
 
-| 0    | 1     | 2   | 3   |
-|------|-------|-----|-----|
-| Lisa | Ulf   | Jan | Eva |
+- `ArrayList`
+- `HashMap`
+- `Stack`
+- `Queue`
 
-| 0   | 1   | 2   |
-|-----|-----|-----|
-|     |     |     |
+Se [Vad är en datastruktur?](datastrukturer.md#vad-är-en-datastruktur).
 
-## ArrayList ArrayList\<String\>  arrayList  =  new  ArrayList\<\>();
+## ArrayList
 
-| Metod          | Beskrivning                                   |
-|----------------|-----------------------------------------------|
-| add(e)         | Lägger till ett element sist i listan.        |
-| add(pos, e)    | Lägger till ett element på på position  pos . |
-| clear()        | Tömmer listan.                                |
-| get(pos)       | Returnerar elementet på position  pos .       |
-| isEmpty()      | Returnerar  true  om listan är tom.           |
-| remove(pos)    | Tar bort elementet på position  pos .         |
-| remove(object) | Tar bort objektet i listan                    |
-| size()         | Returnerar antal element i listan.            |
+En `ArrayList` växer automatiskt. Med `add(index, e)` kan du lägga in ett element mitt i listan, och elementen efter flyttas då ett steg. Se [ArrayList](datastrukturer.md#arraylist).
 
-##  ArrayList
+```java
+ArrayList<String> arrayList = new ArrayList<>();
+arrayList.add("Lisa");
+arrayList.add("Jan");
+arrayList.add("Eva");
+arrayList.add(1, "Ulf"); // Lisa, Ulf, Jan, Eva
 
-ArrayList\<String\>  arrayList  =  new  ArrayList\<String\>();
-
-arrayList .add( "Text");
-
-for ( int   i  = 0;  i  \<  arrayList .size();  i ++){
-
-   System. out .println( arrayList .get( i ));
-
+for (int i = 0; i < arrayList.size(); i++) {
+    System.out.println(arrayList.get(i));
 }
+```
 
-HELTAL
-
-ArrayList\<Integer\>  arrayList  =  new  ArrayList\<Integer\>();  
+| Metod | Beskrivning |
+| --- | --- |
+| `add(e)` | Lägger till ett element sist i listan. |
+| `add(index, e)` | Lägger till ett element på index `index`. |
+| `clear()` | Tömmer listan. |
+| `get(index)` | Returnerar elementet på index `index`. |
+| `isEmpty()` | Returnerar `true` om listan är tom. |
+| `remove(index)` | Tar bort elementet på index `index`. |
+| `remove(object)` | Tar bort objektet ur listan. |
+| `size()` | Returnerar antalet element i listan. |
 
 ## HashMap
 
-HashMap\<String, String\>  hashMap  =  new  HashMap\<String, String\>();
+En `HashMap` sparar element med nycklar. Se [HashMap](datastrukturer.md#hashmap).
 
-| Metod            | Beskrivning                                |
-|------------------|--------------------------------------------|
-| get(key)         | Returnerar elementet på position  key .    |
-| put(key, e)      | Lägger till ett element med nyckeln  key . |
-| clear()          | Tömmer på alla objekt.                     |
-| containsKey(key) | Returnerar  true  om nyckeln finns.        |
-| isEmpty()        | Returnerar  true  om listan är tom.        |
-| remove(key)      | Tar bort objektet med nyckeln  key .       |
-| size()           | Returnerar antal element.                  |
+```java
+HashMap<String, String> personMap = new HashMap<>();
+personMap.put("19880201-XXXX", "Henrik Bygren");
 
-## HashMap
-
-HashMap\<String, String\>  personMap  =  new  HashMap\<\>();
-
-person Map .put( "19880201-1212" ,  "Henrik Bygren");
-
-for  (String  key  :  person Map .keySet()) {
-
-	System. out .println( key  +  ", "  +  person Map .get( key ));
-
+for (String key : personMap.keySet()) {
+    System.out.println(key + ", " + personMap.get(key));
 }
+```
 
-## Stack	 (LIFO)						Kö  (FIFO)
+| Metod | Beskrivning |
+| --- | --- |
+| `clear()` | Tar bort alla element. |
+| `containsKey(key)` | Returnerar `true` om nyckeln finns. |
+| `get(key)` | Returnerar elementet med nyckeln `key`. |
+| `isEmpty()` | Returnerar `true` om samlingen är tom. |
+| `put(key, e)` | Lägger till ett element med nyckeln `key`. |
+| `remove(key)` | Tar bort elementet med nyckeln `key`. |
+| `size()` | Returnerar antalet element. |
 
-![](../.img/09-datastrukturer/datastrukturer-bildspel-1.png "Google Shape;97;p19")
+## Stack och kö
 
-![](../.img/09-datastrukturer/datastrukturer-bildspel-2.png "Google Shape;98;p19")
+En stack följer principen LIFO, sist in först ut. `push` lägger ett element överst, `pop` tar bort det översta och `peek` hämtar det utan att ta bort det. Se [Stack](datastrukturer.md#stack).
 
-(add)
+![Push lägger ett element överst i en stapel, och pop tar bort det översta elementet. Bild: Data stack.svg, Wikimedia Commons, allmän egendom.](../.img/09-datastrukturer/datastrukturer-stack.png)
 
-(poll)
+En kö följer principen FIFO, först in först ut. `add` lägger ett element sist, `poll` tar bort det första och `peek` hämtar det utan att ta bort det. Se [Queue, kö](datastrukturer.md#queue-kö).
 
-(peek)
+![Add lägger ett element bakerst i kön, och poll tar bort elementet längst fram. Bild: efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.](../.img/09-datastrukturer/datastrukturer-ko.png)
 
-(peek)
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
