@@ -25,7 +25,7 @@ Skriv ett program som läser in två flyttal och skriver ut summan av talen.
 
 ## Uppgift 2
 
-Skriv ett program som läser in en persons längd i meter. Om längden överstiger 2 m ska ”Basketspelare” skrivas ut, annars ”Handbollsspelare”.
+Skriv ett program som läser in en persons längd i meter. Om längden överstiger 2 m ska ”Basketspelare” skrivas ut. Annars ska ”Handbollsspelare” skrivas ut.
 
 Hantera fel som kan uppstå vid inmatningen med en `try`-`catch`-sats.
 
@@ -37,7 +37,7 @@ Programmet ska hantera division med noll och tala om det för användaren. Anvä
 
 ## Uppgift 4
 
-Skriv ett program som läser in en ålder. Om åldern ligger mellan 35 och 50 år ska ”Medelålder” skrivas ut, annars ”Du är inte i medelåldern”.
+Skriv ett program som läser in en ålder. Om åldern ligger mellan 35 och 50 år ska ”Medelålder” skrivas ut. Annars ska ”Du är inte i medelåldern” skrivas ut.
 
 ## Uppgift 5
 
