@@ -29,7 +29,7 @@ Du kommer att
 
 PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar med flera olika databashanterare, så du behöver inte skriva om koden om du byter databashanterare. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
 
-Exemplen utgår från mappstrukturen i [docker-lemp](https://github.com/ByHe/docker-lemp). Bara filerna i `public` kan nås från webbläsaren.
+Exemplen utgår från mappstrukturen i [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
 
 ```text
 www/
@@ -52,7 +52,7 @@ Skapa först en fil som ansluter till databasen `world`. Du inkluderar den i de 
 // Uppgifter för att logga in i databasen
 const DB_USER = 'world';
 const DB_PASSWORD = '12345';
-const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp
+const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp-v-2.x
 const DB_NAME = 'world';
 
 // Ansluter till MariaDB och databasen world
@@ -60,7 +60,7 @@ $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
 $db = new PDO($dsn, DB_USER, DB_PASSWORD);
 ```
 
-Använd samma användarnamn och lösenord som när du skapade användaren `world` i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter). I docker-lemp heter databasservern `mariadb`.[^localhost]
+Använd samma användarnamn och lösenord som när du skapade användaren `world` i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter). I docker-lemp-v-2.x heter databasservern `mariadb`.[^localhost]
 
 Anslut aldrig som `root` från PHP. Användarnamnet och lösenordet står i klartext i filen. Om någon kommer åt dem blir skadan mindre när användaren bara har rättigheter till en databas.
 
@@ -770,7 +770,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^natural-join]: Tidigare användes `NATURAL JOIN`, som kopplar ihop tabellerna på alla fält med samma namn. Om du senare lägger till ett fält med samma namn i båda tabellerna ändras frågan utan att det syns. `JOIN ... ON` visar tydligt vilka fält som kopplas ihop. Se [JOIN Syntax](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax) i MariaDB:s dokumentation.
 
-[^addcomment]: Tidigare låg `addComment.php` i mappen `inc`. I docker-lemp ligger `inc` utanför webbroten, så formuläret kan inte skicka data dit. Datumet skapades med `date("Y-m-d h:i:s")`, där `h` ger timmar från 1 till 12, så eftermiddagar sparades fel. `H` ger 0–23. Filen kontrollerade inte heller att besökaren var inloggad. Se [DateTimeInterface::format](https://www.php.net/manual/en/datetime.format.php).
+[^addcomment]: Tidigare låg `addComment.php` i mappen `inc`. I docker-lemp-v-2.x ligger `inc` utanför webbroten, så formuläret kan inte skicka data dit. Datumet skapades med `date("Y-m-d h:i:s")`, där `h` ger timmar från 1 till 12, så eftermiddagar sparades fel. `H` ger 0–23. Filen kontrollerade inte heller att besökaren var inloggad. Se [DateTimeInterface::format](https://www.php.net/manual/en/datetime.format.php).
 
 [^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
 
