@@ -6,7 +6,7 @@ Startkod för [moment 7 i Webbutveckling 2](../../projektbeskrivning.md). Mallen
 
 1. Installera Docker med Compose.
 2. Kör `docker compose up -d` i katalogen där `docker-compose.yml` ligger. Node-tjänsten installerar de låsta beroendena i en egen volym. Öppna <http://localhost> när tjänsterna är igång.
-3. Be läraren om kursens SQL-export. Öppna phpMyAdmin på <http://localhost:8080>, logga in med utvecklingsanvändaren `egytalk` och välj databasen `egytalk` innan du importerar exporten. Lösenordet är `MYSQL_PASSWORD` i Compose-filen och matchar `www/model/DbEgyTalk.php`.
+3. Be läraren om kursens SQL-export. Öppna phpMyAdmin på <http://localhost:8080> och logga in med utvecklingsanvändaren `egytalk`. Välj databasen `egytalk` innan du importerar exporten. Lösenordet är `MYSQL_PASSWORD` i Compose-filen och matchar `www/model/DbEgyTalk.php`.
 
 MariaDB skapar databasen och användaren första gången den startar med en tom `db`-katalog. Har du redan startat en äldre version av mallen, behåll dina data. Logga in som lokal databasadministratör i phpMyAdmin och skapa vid behov databasen och användaren `egytalk` med samma inställningar som i mallen. Ge användaren behörighet till den databasen. Portarna och de förinställda lösenorden är avsedda för lokal utveckling. [MariaDB:s dokumentation om initiering](https://mariadb.com/docs/server/server-management/automated-mariadb-deployment-and-administration/docker-and-mariadb/mariadb-server-docker-official-image-environment-variables).
 
