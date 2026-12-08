@@ -28,7 +28,7 @@ Projektet finns i mappen [kod/miniprojekt-2-2](kod/miniprojekt-2-2/).
 1. Hämta mappen `miniprojekt-2-2` till din dator.
 2. Välj ***File › Import*** i Eclipse.
 3. Välj ***General › Existing Projects into Workspace*** och klicka på ***Next***.
-4. Välj ***Select root directory***, klicka på ***Browse*** och välj mappen `miniprojekt-2-2`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
+4. Välj ***Select root directory***. Klicka på ***Browse*** och välj mappen `miniprojekt-2-2`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
 
 Bilder på dialogrutorna finns i [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md#importera-projektet).
 
