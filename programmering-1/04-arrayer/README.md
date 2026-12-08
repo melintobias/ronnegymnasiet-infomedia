@@ -7,6 +7,7 @@ _Programmering 1 · Moment 4 · Arrayer_
 - [Arrayer](arrayer.md) (genomgång)
 - [Uppgifter om arrayer](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för arrayer](formagor-och-innehall.md) (bedömningsstöd)
+- [Arrayer i korthet](arrayer-bildspel.md) (genomgång)
 
 ## Läs mer
 
