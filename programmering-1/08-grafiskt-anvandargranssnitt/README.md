@@ -5,6 +5,7 @@ _Programmering 1 · Moment 8 · Grafiskt användargränssnitt_
 ## Innehåll
 
 - [Grafiskt användargränssnitt](grafiskt-anvandargranssnitt.md) (genomgång)
+- [Uppgifter om grafiskt användargränssnitt](uppgifter.md) (uppgift)
 
 ## Läs mer
 
