@@ -117,7 +117,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
    - varför resultatet blir fel (tips: tänk på datatyper),
    - hur du kan rätta felet.
 4. Ändra koden så att additionen fungerar. Sök på nätet om du behöver, till exempel på ”JavaScript convert string to number”.
-5. Lägg till en knapp med texten ”Rensa” som tömmer båda inmatningsfälten och resultatet. Skriv `<button type="button">`, annars skickas formuläret och sidan laddas om.
+5. Lägg till en knapp med texten ”Rensa” som tömmer båda inmatningsfälten och resultatet. Skriv `<button type="button">`. Annars skickas formuläret och sidan laddas om.
 
 **Krav:** Testa kalkylatorn med olika tal, till exempel 5 + 7 och 10 + 2.
 
