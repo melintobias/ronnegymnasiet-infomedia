@@ -149,7 +149,7 @@ export async function POST({ request }) {
 
 ## 3.5 Egna API:er med PHP och Docker
 
-I [kursens Docker-mall](https://github.com/ByHe/docker-lemp-sveltekit) förmedlar Nginx anrop till SvelteKit och leder `/api/` till PHP. Lägg SvelteKit-projektet i `sveltekit/`, PHP-filerna i `www/public/api/` och importera databasen i MariaDB. Följ mallens README och kontrollera att Node-versionen uppfyller kraven för projektets SvelteKit-beroenden.[^docker]
+I [kursens Docker-mall](https://github.com/ByHe/docker-lemp-sveltekit) förmedlar Nginx anrop till SvelteKit och leder `/api/` till PHP. Lägg SvelteKit-projektet i `sveltekit/` och PHP-filerna i `www/public/api/`. Importera databasen i MariaDB. Följ mallens README och kontrollera att Node-versionen uppfyller kraven för projektets SvelteKit-beroenden.[^docker]
 
 Starta tjänsterna från mappen med Compose-filen. Använd loggen för tjänsten `node` om SvelteKit inte startar, och kör `docker compose down` när du vill stoppa tjänsterna.
 
