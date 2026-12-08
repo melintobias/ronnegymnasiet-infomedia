@@ -136,6 +136,7 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `klasser-och-objekt` | `klass` |
 | `kommunikation-over-internet` | `natverk` |
 | `lagar-och-bestammelser` | `lag` |
+| `manjaro-linux` | `manjaro` |
 | `mallar-och-sessioner` | `sess` |
 | `mer-om-php` | `php` |
 | `metoder` | `metod` |
