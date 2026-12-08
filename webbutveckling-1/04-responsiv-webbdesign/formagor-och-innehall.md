@@ -37,6 +37,8 @@ Momentet fokuserar på introduktionen till responsiv design.
 - Standarder och test i olika webbläsare och på olika enheter.
 - Ett mindre webbprojekt med mål, planering, skiss av struktur och design, kodning, kontroll och dokumentation.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

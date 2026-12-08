@@ -941,6 +941,8 @@ Egenskapen `position` anger hur ett element placeras på sidan. Standardvärdet 
 
 [Bildspelet om display och position](positionering-bildspel.md) sammanfattar värdena. Filmen [CSS position](https://youtu.be/kIDIATE3--w) visar hur de påverkar elementens placering.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

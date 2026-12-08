@@ -27,6 +27,8 @@ I momentet tränar du på att beskriva webben som plattform och förklara hur en
 - Protokoll, adresser och samspelet mellan klient och server.
 - Grundläggande begrepp inom webbutveckling.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

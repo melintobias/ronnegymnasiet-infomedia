@@ -34,6 +34,8 @@ I momentet tränar du på att formge webbsidor med CSS, skilja innehåll från p
 - Validering av koden och test av webbplatsens funktion i olika webbläsare och miljöer.
 - Planering, specifikation av struktur och design, kodning, kontroll av funktionen och dokumentation i ett mindre webbprojekt.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

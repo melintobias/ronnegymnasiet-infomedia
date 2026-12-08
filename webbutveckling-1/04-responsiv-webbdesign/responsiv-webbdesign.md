@@ -491,6 +491,8 @@ Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att we
 
 Fundera på vad som är viktigast att få med på varje enhet. Besökare har ofta olika syften beroende på vilken enhet de använder.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

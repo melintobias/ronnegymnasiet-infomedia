@@ -142,6 +142,8 @@ En `section` grupperar innehåll under ett tema och har normalt en rubrik. En `a
 3. Prova sidan i olika webbläsare och i olika fönsterbredder. Utvecklarverktygens enhetsläge hjälper dig att prova olika bredder. Komplettera med prov på en riktig enhet när det går.
 4. Använd automatiska kontroller för sådant som går att testa upprepade gånger. Läs felmeddelandena och kontrollera manuellt att sidan fungerar för besökaren.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

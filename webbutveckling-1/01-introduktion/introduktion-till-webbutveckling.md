@@ -113,6 +113,8 @@ Ditt lokala repo finns på din dator. Ett fjärrrepo kan finnas på exempelvis G
 
 En licens för öppen källkod ger rätt att använda, granska, ändra och dela koden enligt licensens villkor. MIT, Apache 2.0 och GPL är exempel på sådana licenser. Proprietär programvara har en licens som kan begränsa åtkomst till källkoden eller rätten att ändra och dela den. [Open Source Initiative](https://opensource.org/osd).
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

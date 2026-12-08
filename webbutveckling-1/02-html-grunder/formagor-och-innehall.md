@@ -30,6 +30,8 @@ I momentet tränar du på att strukturera webbinnehåll med HTML och använda st
 - Validering av HTML-kod och test av webbplatsens funktion i olika webbläsare och miljöer.
 - Planering, skiss, kodning, kontroll och dokumentation i ett mindre webbprojekt.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

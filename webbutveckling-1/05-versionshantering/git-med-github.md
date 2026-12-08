@@ -497,6 +497,8 @@ flowchart LR
   D -. "FTP, scp eller push" .-> W
 ```
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

@@ -26,6 +26,8 @@ I momentet tränar du på att förklara och tillämpa regler för webbpublicerin
 - Regler för hantering av digital information, till exempel upphovsrätt och bestämmelser om personuppgifter.
 - Etiska överväganden, till exempel vilka uppgifter en webbplats behöver samla in och hur de bör hanteras.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

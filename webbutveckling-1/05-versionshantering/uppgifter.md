@@ -42,6 +42,8 @@ Använd Git och GitHub i ett av dina projekt.
 
 När du redovisar visar du hur arbetet går till under utvecklingen. Visa att du kan använda kommandona i teorifråga 4 i praktiken.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

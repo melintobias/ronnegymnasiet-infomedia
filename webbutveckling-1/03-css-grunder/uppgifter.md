@@ -52,6 +52,8 @@ Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett elle
 2. Öppna mappen i VS Code.
 3. Arbeta bara i stilmallen `css/style.css`. Gör sidan så lik [data.egyweb.se](https://data.egyweb.se/) som möjligt.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

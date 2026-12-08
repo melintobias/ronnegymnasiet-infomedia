@@ -37,6 +37,8 @@ Bygg en webbplats om ett ämne du väljer. Börja med en skiss som visar varje s
 - Kontrollera alla sidor med [Nu Html Checker](https://validator.w3.org/nu/) och rätta de fel som verktyget hittar.
 - Prova att öppna sidorna i mer än en webbläsare. Kontrollera att navigeringen fungerar och att innehållet går att läsa. Prova också med mobil eller surfplatta, eller genomför ett eller flera automatiserade tester.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

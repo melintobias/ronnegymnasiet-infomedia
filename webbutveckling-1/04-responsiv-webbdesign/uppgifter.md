@@ -41,6 +41,8 @@ Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-ge
 
 Skapa en CSS-fil med ett flytande rutnät med 12 kolumner. Visa att reglerna fungerar med en HTML-sida som använder CSS-filen och har många olika rutor.
 
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
