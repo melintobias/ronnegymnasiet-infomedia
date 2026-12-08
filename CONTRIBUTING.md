@@ -125,8 +125,11 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `databashantering` | `db` |
 | `datastrukturer` | `ds` |
 | `diagramteknik-och-generiska-klasser` | `diagram` |
+| `docker` | `docker` |
 | `egytalk` | `egytalk` |
 | `formular-och-php` | `form` |
+| `frontend` | `front` |
+| `git` | `git` |
 | `grafiskt-anvandargranssnitt` | `gui` |
 | `html-grunder` | `html` |
 | `interaktiv-grafik` | `grafik` |
@@ -145,6 +148,7 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `mvc-och-separation-av-logik` | `mvc` |
 | `objektorienterad-programmering-del-1` | `oop1` |
 | `objektorienterad-programmering-del-2` | `oop2` |
+| `ovrigt` | `ovrigt` |
 | `php-och-mysql` | `phpdb` |
 | `repetition-av-java` | `rep` |
 | `repetitionssatser` | `loop` |
