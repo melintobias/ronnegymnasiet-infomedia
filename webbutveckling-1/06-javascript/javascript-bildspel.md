@@ -29,7 +29,7 @@ Momentet behandlar orienteringen om JavaScript och DOM i ämnesplanen för Webbu
 - DOM är oberoende av programspråk och plattform.
 - Med DOM kan ett skript ändra, ta bort och lägga till HTML-element.
 
-`window` representerar webbläsarfönstret och ger tillgång till `document`, som är roten i dokumentets träd. Dokumentet nedan ger trädet i bilden. [DOM-standarden](https://dom.spec.whatwg.org/).
+`window` representerar webbläsarfönstret och ger tillgång till `document`, som är roten i dokumentets träd. Dokumentet nedan ger trädet i diagrammet. [DOM-standarden](https://dom.spec.whatwg.org/).
 
 ```html
 <!doctype html>
@@ -53,7 +53,21 @@ Momentet behandlar orienteringen om JavaScript och DOM i ämnesplanen för Webbu
 </html>
 ```
 
-![DOM-träd där document är roten. Under html finns head med title och body med h1 och table. Tabellen har två tr med två td vardera.](../.img/06-javascript/javascript-bildspel-dom-trad.png)
+```mermaid
+flowchart TD
+    document --- html
+    html --- head
+    html --- body
+    head --- title
+    body --- h1
+    body --- table
+    table --- tr1[tr]
+    table --- tr2[tr]
+    tr1 --- td1[td]
+    tr1 --- td2[td]
+    tr2 --- td3[td]
+    tr2 --- td4[td]
+```
 
 Webbläsaren lägger automatiskt till ett `tbody`-element mellan `table` och `tr` i DOM, även om det inte står i HTML-koden. [HTML-standarden om tbody](https://html.spec.whatwg.org/multipage/tables.html#the-tbody-element).
 

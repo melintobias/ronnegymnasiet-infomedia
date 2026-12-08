@@ -40,20 +40,20 @@ Momentet ger en orientering om hur JavaScript fungerar och kan användas på en 
 
 Sidan ovan ger följande träd. Mellanrum mellan taggarna blir också textnoder, men de är utelämnade här.
 
-```text
-document
-└── html
-    ├── head
-    │   ├── meta
-    │   └── title
-    │       └── "JavaScript och DOM"
-    └── body
-        ├── h1
-        │   └── "Rubrik 1"
-        ├── p
-        │   └── "Lite text i ett stycke"
-        └── p
-            └── "Lite mer text"
+```mermaid
+flowchart TD
+    document --- html
+    html --- head
+    html --- body
+    head --- meta
+    head --- title
+    title --- t1(["#quot;JavaScript och DOM#quot;"])
+    body --- h1
+    body --- p1[p]
+    body --- p2[p]
+    h1 --- t2(["#quot;Rubrik 1#quot;"])
+    p1 --- t3(["#quot;Lite text i ett stycke#quot;"])
+    p2 --- t4(["#quot;Lite mer text#quot;"])
 ```
 
 ## JavaScript
