@@ -633,15 +633,17 @@ Du behöver:
 
 Express-servern ligger i `www/server` och lyssnar på port 5000. Porten anges i `config/nginx/nginx.conf`. En front-end i vanlig HTML lägger du i `www/html`. En front-end i SvelteKit eller React lägger du i `www/client` och ändrar i `nginx.conf`.
 
-```text
-config/          inställningar för nginx och MariaDB
-db/              MariaDB:s datafiler
-mongodb/         MongoDB:s datafiler
-www/
-├── client/      front-end i SvelteKit eller React
-├── html/        webbroten för nginx
-└── server/      Express-servern
-docker-compose.yml
+```mermaid
+flowchart LR
+    rot["Projektrot"]
+    rot --- n0["config/<br/>inställningar för nginx och MariaDB"]
+    rot --- n1["db/<br/>MariaDB:s datafiler"]
+    rot --- n2["mongodb/<br/>MongoDB:s datafiler"]
+    rot --- n3["www/"]
+    n3 --- n4["client/<br/>front-end i SvelteKit eller React"]
+    n3 --- n5["html/<br/>webbroten för nginx"]
+    n3 --- n6["server/<br/>Express-servern"]
+    rot --- n7["docker-compose.yml"]
 ```
 
 Installera paketen i `www/server`:
@@ -756,19 +758,20 @@ Alla adresser börjar med `http://localhost/api`, eftersom nginx skickar alla an
 
 När allt är klart har `www/server` följande filer:
 
-```text
-server/
-├── mariadb/
-│   ├── connect.mjs
-│   └── router.mjs
-├── mongodb/
-│   ├── connect.mjs
-│   └── router.mjs
-├── node_modules/
-├── .env
-├── package-lock.json
-├── package.json
-└── server.mjs
+```mermaid
+flowchart LR
+    n0["server/"]
+    n0 --- n1["mariadb/"]
+    n1 --- n2["connect.mjs"]
+    n1 --- n3["router.mjs"]
+    n0 --- n4["mongodb/"]
+    n4 --- n5["connect.mjs"]
+    n4 --- n6["router.mjs"]
+    n0 --- n7["node_modules/"]
+    n0 --- n8[".env"]
+    n0 --- n9["package-lock.json"]
+    n0 --- n10["package.json"]
+    n0 --- n11["server.mjs"]
 ```
 
 #### Paketet dotenv
