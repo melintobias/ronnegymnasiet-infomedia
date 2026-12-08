@@ -107,43 +107,77 @@ Du behöver inte förstå Docker i detalj. Vi använder färdiga Compose-mallar 
 
 ![Docker kör en container. Docker Compose kör flera containrar som kommunicerar med varandra i ett gemensamt nät.](../../.img/00-introduktion/php-och-docker-docker-och-compose.png)
 
-### Webbservermiljön docker-lemp
+### Webbservermiljön docker-lemp-v-2.x
 
-Filen `docker-compose.yml` styr vilka containrar som startas och hur. Vår miljö, [docker-lemp](https://github.com/ByHe/docker-lemp), innehåller:
+Filen `docker-compose.yml` styr vilka containrar som startas och hur. Vår miljö, [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x), innehåller:
 
 - **nginx:** webbservern.
 - **php:** kör PHP-koden (PHP 8.5 med PHP-FPM).
 - **mariadb:** databashanteraren.
-- **phpmyadmin:** webbgränssnitt för att administrera MariaDB.[^composer]
+- **pma:** phpMyAdmin, ett webbgränssnitt för att administrera MariaDB.[^composer]
 
 I början av kursen använder vi bara webbservern och PHP.
 
-![Inne i Docker Compose: nginx, MariaDB och phpMyAdmin. Utanför: VS Code arbetar i www/public, som är kopplad till /var/www/public i nginx. Webbläsaren når nginx via localhost eller 127.0.0.1 och phpMyAdmin via localhost:8080.](../../.img/00-introduktion/php-och-docker-compose-miljo.png)
+```mermaid
+flowchart LR
+    subgraph dator[Din dator]
+        V[VS Code] -->|redigerar| M[www/public]
+        W[Webbläsare]
+    end
+    subgraph compose[Docker Compose]
+        N[nginx]
+        P[php]
+        D[(mariadb)]
+        A[pma]
+    end
+    M -.->|kopplad till /var/www/public| N
+    W -->|localhost och localhost/pma/| N
+    N -->|PHP-filer| P
+    N -->|/pma/| A
+    P --> D
+    A --> D
+```
 
-Du når webbservern genom att skriva `localhost` eller `127.0.0.1` i webbläsarens adressfält. Webbservern hämtar sidorna från mappen `www/public` i projektet.
+Webbläsaren når bara nginx. nginx skickar PHP-filer vidare till `php` och adresser som börjar med `/pma/` till phpMyAdmin.[^pma-port] Du når webbservern genom att skriva `localhost` eller `127.0.0.1` i webbläsarens adressfält. Webbservern hämtar sidorna från mappen `www/public` i projektet.
 
-### Hämta docker-lemp
+### Hämta docker-lemp-v-2.x
 
-Hämta [docker-lemp](https://github.com/ByHe/docker-lemp) från GitHub, till exempel med **Code → Download ZIP**, och packa upp den där du vill ha din webbserver. Öppna mappen i VS Code. Den innehåller en komplett webbservermiljö:
+Hämta [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) från GitHub, till exempel med **Code → Download ZIP**, och packa upp den där du vill ha din webbserver. Öppna mappen i VS Code. Den innehåller en komplett webbservermiljö:
 
 ```text
-docker-lemp/
+docker-lemp-v-2.x/
 ├── config/
 ├── db/
 ├── docker/
 ├── www/
 │   └── public/
 │       └── index.php
+├── .env-rename
 ├── docker-compose.yml
 └── README.md
 ```
 
 - **`www/public`:** Här lägger du dina webbsidor. Mappen är kopplad till webbserverns webbrot inne i containern. Filen `index.php` finns redan där, så att du kan testa att webbservern fungerar.
+- **`.env-rename`:** Mall för filen `.env` med miljöns port och lösenord.
 - **`docker-compose.yml`:** Instruktioner och inställningar för att bygga, köra och koppla ihop containrarna.
 
-### Starta webbservern
+### Ställ in port och lösenord
 
-Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. För lokal utveckling ska publicerade portar bindas till `127.0.0.1`, exempelvis `"127.0.0.1:80:80"` för webbservern. Om du kör flera kopior samtidigt, ta bort mallens fasta `container_name` så att Compose namnger containrarna per projekt. Använd olika värdportar för de tjänster som publiceras. [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/) och [Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
+Byt namn på mappen `docker-lemp-v-2.x`, till exempel till `webbserver-1`. Byt sedan namn på filen `.env-rename` till `.env` och ändra den så här:
+
+```dotenv
+# Port som nginx lyssnar på
+PORT=127.0.0.1:80
+
+# MariaDBs root-lösenord
+PASSWORD=12345
+```
+
+Compose läser `.env` automatiskt och sätter in värdena i `docker-compose.yml`. `127.0.0.1` gör att bara din egen dator når webbservern och phpMyAdmin. Med bara `PORT=80` kan även andra datorer i nätet nå dem.[^env] Utan filen `.env` får webbservern en slumpmässig port. Mallens `.gitignore` utesluter `.env`, så lösenordet hamnar inte i Git. [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+
+Lösenordet gäller användaren `root` i MariaDB och sätts när databasen skapas första gången. Ändrar du det senare måste du byta lösenordet i MariaDB också, eller tömma mappen `db`.[^mariadb-losenord]
+
+### Starta webbservern
 
 1. Öppna `webbserver-1` i VS Code.[^atom]
 2. Öppna terminalen och kontrollera att du står i mappen `webbserver-1`.
@@ -153,7 +187,7 @@ Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. För lokal 
    docker compose up -d
    ```
 
-   Första gången laddas och byggs containrarna, vilket tar en stund. Därefter startar webbservern snabbt.
+   Första gången laddas och byggs containrarna, vilket tar en stund. Därefter startar webbservern snabbt.[^docker-compose]
 
 4. Skriv `localhost` eller `127.0.0.1` i webbläsarens adressfält. Nu ska du se sidan `index.php`.
 5. Ändra i `index.php` och ladda om sidan i webbläsaren.
@@ -162,6 +196,12 @@ Byt namn på mappen `docker-lemp`, till exempel till `webbserver-1`. För lokal 
    ```sh
    docker compose down
    ```
+
+Saknar en mapp i `www/public` en indexfil visar webbservern en lista över mappens filer.
+
+### Kör flera miljöer samtidigt
+
+Mallen ger containrarna fasta namn med `container_name`. Om du kör flera kopior samtidigt, ta bort de raderna så att Compose namnger containrarna per projekt. Ge också varje kopia en egen port i `.env`, till exempel `PORT=127.0.0.1:8000`. Webbservern nås då på `localhost:8000` och phpMyAdmin på `localhost:8000/pma/`. [Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
 
 ### När Docker krånglar
 
@@ -179,7 +219,7 @@ docker compose down
 docker compose up -d
 ```
 
-Vid en portkonflikt kan du välja en ledig värdport i din egen Compose-fil. I kursmallen ligger `www` och `db` i monterade kataloger på värddatorn. Data som bara finns i en containers skrivbara lager försvinner när containern tas bort. [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) och [Docker-lagring](https://docs.docker.com/engine/storage/).
+Vid en portkonflikt kan du välja en ledig port i `.env`. I kursmallen ligger `www` och `db` i monterade kataloger på värddatorn. Data som bara finns i en containers skrivbara lager försvinner när containern tas bort. [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) och [Docker-lagring](https://docs.docker.com/engine/storage/).
 
 ### Testa egna PHP-sidor
 
@@ -431,7 +471,7 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 ### Filmer
 
 - [Docker som webbserver](https://youtu.be/7GRTxStiF5I): Hur du installerar och startar en lokal webbserver med Docker.
-- [Docker som webbserver med VS Code](https://youtu.be/Etiz-qA7RzY): Hur du arbetar med webbservern i docker-lemp från VS Code.
+- [Docker som webbserver med VS Code](https://youtu.be/Etiz-qA7RzY): Hur du arbetar med webbservern i Docker från VS Code.
 - [Lokal utveckling och publicering, arbetsflödet](https://youtu.be/v9CC3suz5C4): Arbetsflödet från utveckling på den egna datorn till publicering i produktion.
 - [Klient/Server-skript](https://youtu.be/vkPcGQOxCKM): Skillnaden mellan skript som körs i klienten och på servern.
 - [CopyPaste med PHP](https://youtu.be/fVVjUuBy9RA): Hur du återanvänder kod i flera sidor med `include`.
@@ -451,7 +491,7 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 
 ### Kod och filer
 
-- [docker-lemp](https://github.com/ByHe/docker-lemp): Webbservermiljön med nginx, PHP, MariaDB och phpMyAdmin som används i kursen.
+- [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x): Webbservermiljön med nginx, PHP, MariaDB och phpMyAdmin som används i kursen.
 
 [^akronym]: Akronymen är rekursiv: den innehåller sig själv. Ursprungligen stod PHP för _Personal Home Page_. Se [History of PHP](https://www.php.net/manual/en/history.php.php).
 
@@ -462,6 +502,14 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 [^atom]: Tidigare användes textredigeraren Atom, som lades ned i december 2022. Se [Sunsetting Atom](https://github.blog/news-insights/product-news/sunsetting-atom/).
 
 [^composer]: Tidigare ingick även pakethanteraren Composer i miljön.
+
+[^pma-port]: I den tidigare miljön [docker-lemp](https://github.com/ByHe/docker-lemp) publicerades phpMyAdmin på en egen port och nåddes via `localhost:8080`. Porten för webbservern stod direkt i `docker-compose.yml`.
+
+[^env]: `PORT` sätts in i raden `"${PORT}:80"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:80"`.
+
+[^mariadb-losenord]: MariaDB läser `MYSQL_ROOT_PASSWORD` bara när datakatalogen är tom. Se [MariaDB:s Docker-avbildning](https://hub.docker.com/_/mariadb). Tömmer du `db` försvinner alla databaser.
+
+[^docker-compose]: Mallens README skriver `docker-compose`, som är kommandot i den äldre Compose v1. Docker Desktop och nyare installationer använder `docker compose`. Se [Migrate to Compose v2](https://docs.docker.com/compose/releases/migrate/).
 
 [^sluttagg]: Innehåller filen bara PHP-kod bör du utelämna `?>` i slutet. Då kan inga oavsiktliga blanksteg efter taggen skickas till webbläsaren. Se [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
 
