@@ -9,6 +9,7 @@ _Programmering 1 · Moment 2 · Introduktion till Java_
 - [Extrauppgifter i introduktionen till Java](extrauppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen till Java](formagor-och-innehall.md) (bedömningsstöd)
 - [Programmering i Java i korthet](introduktion-till-java-bildspel.md) (genomgång)
+- [Miniprojekt 1.1](miniprojekt-1-1.md) (uppgift)
 
 ## Läs mer
 

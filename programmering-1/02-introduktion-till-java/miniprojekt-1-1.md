@@ -1,84 +1,101 @@
-**Detta projekt utgår från ett delvis färdigt spelprogram i 2D-miljö. I större programmeringsprojekt ingår ofta flera programmerare med olika uppgifter. Er uppgift är att skapa rörelserna i spelet.**
+---
+titel: Miniprojekt 1.1
+kurs: programmering-1
+moment: 02-introduktion-till-java
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, variabler, eclipse]
+---
+
+# Miniprojekt 1.1
+
+_Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+**Projektet utgår från ett delvis färdigt 2D-spel. I större programmeringsprojekt arbetar ofta flera programmerare med olika delar. Din uppgift är att skapa rörelserna i spelet.**
 
 ## Importera projektet
 
-- Hämta filen [<u>Miniprojekt 1</u>](https://drive.google.com/file/d/0BwuO1EwfSGcNWVlwX0lMRDlrU2M/view?usp=sharing&resourcekey=0-9nJi8MIm5gaychW78clDew)
+Projektet finns i mappen [kod/miniprojekt-1](kod/miniprojekt-1/).
 
-- Öppna Eclipse och välj *File/Import...*
+1. Hämta mappen `miniprojekt-1` till din dator.
+2. Välj ***File › Import*** i Eclipse.
+3. Välj ***General › Existing Projects into Workspace*** och klicka på ***Next***.
 
-- Markera *Existing Projects into Workspace* och klicka *Next\*
-  ![](../.img/02-introduktion-till-java/miniprojekt-1-1-1.png)
+   ![Importdialogen i Eclipse med Existing Projects into Workspace markerat.](../.img/02-introduktion-till-java/miniprojekt-1-1-importera-projekt.png)
 
-- Välj *Select archive file* och klicka på *Browse*. Leta rätt på den hämtade zip-filen.![](../.img/02-introduktion-till-java/miniprojekt-1-1-2.png)\
-  Klicka på *Finish*.
+4. Välj ***Select root directory***, klicka på ***Browse*** och välj mappen `miniprojekt-1`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
 
 ## Programmet
 
-Spelprogram som arbetar med interaktiv grafik bygger på samma princip, en s.k. spelloop. Spelloopen kör samma kod om och om igen. Här lyssnar programmet efter vad spelaren trycker på för tangent, uppdaterar läget på spelfigurer och grafik.
+Spel med interaktiv grafik bygger på en *spelloop* som kör samma kod om och om igen. I varje varv läser programmet av vilka tangenter som är nedtryckta, uppdaterar spelfigurernas läge och ritar om grafiken.
 
-### Flödeschema över ett spelprogram
+```mermaid
+flowchart TD
+    start([Start]) --> vinst{Vinst}
+    vinst -- false --> input[/Läs av tangenter/]
+    input --> uppdatera[Uppdatera: metoderna i GameUpdate]
+    uppdatera --> rendera[Rita om grafiken]
+    rendera --> vinst
+    vinst -- true --> slut([Slut])
+```
 
-![](../.img/02-introduktion-till-java/miniprojekt-1-1-3.png)
+Du skriver bara kod i `GameUpdate.java`. Klassen `GameCanvas` är spelets motor, och den behöver du inte ändra. I `GameUpdate` finns fyra variabler:
 
-I projektet kommer ni endast skriva kod i *GameUpdate.java*. I Klassen finns 4 variabler deklarerade.
+```java
+int greenX = 900, greenY = 200;
+int greyX = 10, greyY = 200;
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>int</strong> greenX = 900, greenY = 200;<img src="../.img/02-introduktion-till-java/miniprojekt-1-1-4.png" alt="shipGrey.png" /></p>
-<p><strong>int</strong> greyX = 10, greyY = 200;</p></td>
-</tr>
-</tbody>
-</table>
+Variablerna är koordinaterna för de två flygplanen, ett grönt och ett grått. När en tangent är nedtryckt körs metoden som hör till tangenten, till exempel:
 
-Detta är koordinaterna för de två olika flygplanen, ett grått och ett grönt.
+```java
+/**
+ * Anropas då vänster piltangent trycks ner
+ */
+public void leftKey() {
+    greenX = 10;
+}
+```
 
-När en viss knapp trycks ner kommer den kod som är kopplad till knappen att köras.
+När du trycker på vänster piltangent får `greenX` värdet 10. Det gröna planet flyttas då till koordinaten (10, 200).
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>/**</p>
-<p>* Anropas då vänster piltangent trycks ner</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>void</strong> leftKey(){<img src="../.img/02-introduktion-till-java/miniprojekt-1-1-5.png" /></p>
-<p>greenX = 10;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Skärmens koordinatsystem skiljer sig från det vanliga i matematiken. Origo ligger i det övre vänstra hörnet, och y-koordinaten ökar nedåt. I spelet har det nedre högra hörnet koordinaten (1024, 720).
 
-Här är koden som körs då vänster piltangent trycks ner. Variabeln *greenX* får värdet 10. Detta innebär att det gröna planet flyttas till koordinaten (10; 200).
+![Skärmens koordinatsystem med origo (0, 0) uppe till vänster, x-axeln till 1024 åt höger och y-axeln till 720 nedåt.](../.img/02-introduktion-till-java/miniprojekt-1-1-koordinatsystem.png)
 
-Koordinatsystemet för en skärm är annorlunda mot ett vanligt koordinatsystem, då origo ligger i övre vänstra hörnet. Y-koordinaterna ökar positivt i vertikal riktning.
-
-![](../.img/02-introduktion-till-java/miniprojekt-1-1-5.png)
-
-I vårt spel har nedre högra hörn koordinaten (1024; 720).
+Det gröna planet styrs med piltangenterna och det grå med W, A, S och D. Esc avslutar spelet.
 
 ## Uppgift
 
-Om man kör programmet och trycker på knapparna för att styra planen, upptäcker man att dessa hoppar mellan olika fasta positioner. Detta beror på att variablerna för flygplanens koordinater ändras till olika fasta värden.
+När du kör programmet och styr planen hoppar de mellan några fasta positioner. Det beror på att koordinaterna får fasta värden.
 
-Uppgiften är att få planen att röra sig mjukt över skärmen när man styr dessa med tangenterna.
+1. Ändra metoderna i `GameUpdate` så att planen rör sig mjukt över skärmen när du håller ned tangenterna.
+2. Testa programmet på datorer med olika operativsystem. Följ instruktionerna nedan.
 
-Testa programmet på olika datorer med olika operativsystem. Följ guiden nedan.
+## Exportera till en körbar jar-fil
 
-## Exportera till körbar jar-fil
+För att testa programmet i andra miljöer kan du exportera det till en körbar jar-fil. Den kan sedan startas på datorer som har Java installerat, ofta med ett dubbelklick eller med kommandot `java -jar <fil>.jar`.
 
-När ett program skall testas i andra miljöer är det lämpligt att exportera det till en självexekverande jar-fil. Programmet kan då distribueras till olika miljöer och startas med ett “dubbelklick”.
+1. Välj ***File › Export***. Markera ***Java › Runnable JAR file*** och klicka på ***Next***.
 
-- Välj *File/Export…*\
-  Markera *Java/Runable JAR file* som bilden visar. Klicka därefter på *Next*.\
-  ![](../.img/02-introduktion-till-java/miniprojekt-1-1-6.png)
+   ![Exportdialogen i Eclipse med Runnable JAR file markerat.](../.img/02-introduktion-till-java/miniprojekt-1-1-exportera-jar.png)
 
-- I *Launch configuration* skall projektet och klassen med programmets main-metoden väljas.\
-  ![](../.img/02-introduktion-till-java/miniprojekt-1-1-7.png)
+2. Välj projektet och klassen med `main`-metoden, `GameCanvas`, under ***Launch configuration***.
 
-- Kontrollera var det sparas innan du trycker på *Finish*.
+   ![Inställningarna för Runnable JAR File Export med startkonfiguration och sökväg för filen.](../.img/02-introduktion-till-java/miniprojekt-1-1-startkonfiguration.png)
+
+3. Kontrollera var filen sparas och klicka på ***Finish***.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Kod och filer
+
+- [Originalprojektet som zip-fil](https://drive.google.com/file/d/0BwuO1EwfSGcNWVlwX0lMRDlrU2M/view?usp=sharing&resourcekey=0-9nJi8MIm5gaychW78clDew): Det ursprungliga Eclipseprojektet från 2016, för Java 8.
