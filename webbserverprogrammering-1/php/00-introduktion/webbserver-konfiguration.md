@@ -190,9 +190,9 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ### Anpassa docker-compose.yml
 
-Använd ett eget Compose-projektnamn per applikation, till exempel `docker compose -p calc up -d`. Ta bort fasta `container_name` så att Compose ger containrarna projektspecifika namn. Behåll tjänstenamnen som adresser inom projektnätet. Om du behöver publicera phpMyAdmin ska även det få en egen värdport bunden till `127.0.0.1`.
+Använd ett eget Compose-projektnamn per applikation, till exempel `docker compose -p calc up -d`. Ta bort fasta `container_name` så att Compose ger containrarna projektspecifika namn. Behåll tjänstenamnen som adresser inom projektnätet.
 
-För ett PHP-projekt baserat på [docker-lemp](https://github.com/ByHe/docker-lemp) kan tjänsten `nginx` se ut så här. Hämta den senaste utgåvan av avbildningen i den stabila serien med `docker compose pull nginx` innan du startar en uppdaterad miljö. Kontrollera även avbildningarna för de övriga tjänsterna.[^https-port] [nginx säkerhetsmeddelanden](https://nginx.org/en/security_advisories.html).
+I ett PHP-projekt baserat på [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) anger du projektets port i `.env`, till exempel `PORT=127.0.0.1:3000`. Tjänsten `nginx` kan se ut så här. Hämta den senaste utgåvan av avbildningen i den stabila serien med `docker compose pull nginx` innan du startar en uppdaterad miljö. Kontrollera även avbildningarna för de övriga tjänsterna.[^https-port] [nginx säkerhetsmeddelanden](https://nginx.org/en/security_advisories.html).
 
 ```yaml
 services:
@@ -202,7 +202,7 @@ services:
     environment:
       TZ: Europe/Stockholm
     ports:
-      - "127.0.0.1:3000:80"
+      - "${PORT}:80"
     volumes:
       - ./www/public:/var/www/public:ro,z
       - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro,z
@@ -211,6 +211,8 @@ services:
     networks:
       - app-network
 ```
+
+phpMyAdmin nås via projektets nginx på `/pma/` och behöver ingen egen port. Serverns nginx skickar då även `/pma/` vidare, så phpMyAdmin blir nåbart via domänen. Ta bort tjänsten `pma` och dess `location` i `config/nginx/nginx.conf` i produktion, eller blockera `/pma/` i serverns nginx.
 
 Ett Node.js-projekt med MariaDB kan se ut så här. Appen behöver ett `dev`-skript som lyssnar på `0.0.0.0:3000` inne i containern. Compose väntar tills databasen är redo innan Node-tjänsten startar. [Docker om startordning](https://docs.docker.com/compose/how-tos/startup-order/).
 
