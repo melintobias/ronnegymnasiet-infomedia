@@ -1,145 +1,159 @@
-Uppgifterna ska skrivas i Java med Eclipse eller liknande IDE. Använd korrekta namnkonventioner (camelCase för variabler, PascalCase för klasser), importera nödvändiga bibliotek, och kommentera din kod enligt avsnitt 7. Testa programmen med olika indata för att verifiera.
+---
+titel: Extrauppgifter i introduktionen till Java
+kurs: programmering-1
+moment: 02-introduktion-till-java
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, inmatning, typomvandling, operatorer, strängar]
+---
 
-#### **Uppgift 1: Hello World med utskrift (Baseras på avsnitt 3.1)**
+# Extrauppgifter i introduktionen till Java
 
-Skapa en klass som heter HelloWorld. Programmet ska skriva ut texten "Hej Världen!" på skärmen med System.out.println(). Lägg till en kommentar högst upp i klassen som beskriver programmet (enligt avsnitt 7.1).
+_Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Exempel på utskrift:**
+Skriv uppgifterna i Java i Eclipse eller en liknande utvecklingsmiljö. Följ namnkonventionerna (camelCase för variabler, PascalCase för klasser), importera de klasser du behöver och kommentera koden enligt [Läsbar kod](introduktion-till-java.md#läsbar-kod). Testa programmen med olika indata.
 
-Hej Världen!
+## Uppgift 1: Hej världen
 
-**Tips:** Kom ihåg att avsluta instruktioner med semikolon och använd klamrar för main-metoden.
+Underlag: [Klasser och utskrifter](introduktion-till-java.md#klasser-och-utskrifter).
 
-#### **Uppgift 2: Inmatning av namn och ålder med Scanner (Baseras på avsnitt 3.2 och 4)**
+Skapa klassen `HelloWorld`. Programmet ska skriva ut `Hej världen!` med `System.out.println()`. Skriv en kommentar överst i klassen som beskriver programmet.
 
-Skapa en klass som heter Personuppgifter. Använd Scanner för att läsa in användarens namn (som en String) och ålder (som en int). Skriv ut resultatet i formatet: "Namn: \[namn\], Ålder: \[ålder\] år". Importera java.util.Scanner och hantera inmatning med nextLine() och nextInt().
+```text
+Hej världen!
+```
 
-**Exempel på körning:**
+Tips: avsluta satserna med semikolon och omge `main`-metoden med klammerparenteser.
 
+## Uppgift 2: Namn och ålder
+
+Underlag: [Inmatning i terminalen](introduktion-till-java.md#inmatning-i-terminalen) och [Variabler och datatyper](introduktion-till-java.md#variabler-och-datatyper).
+
+Skapa klassen `Personuppgifter`. Läs in användarens namn som `String` med `nextLine()` och ålder som `int` med `nextInt()`. Skriv ut resultatet i formatet `Namn: [namn], Ålder: [ålder] år`.
+
+```text
 Skriv in ditt namn:
-
 Anna
-
 Ange din ålder:
-
 25
-
 Namn: Anna, Ålder: 25 år
+```
 
-**Tips:** Följ exempel 3.2.1. Lägg till "luft" i koden för läsbarhet (avsnitt 7).
+## Uppgift 3: År kvar till pension
 
-#### **Uppgift 3: Beräkna år till pension med dialogrutor (Baseras på avsnitt 3, 4.1 och 5)**
+Underlag: [Dialogrutor och typomvandling](introduktion-till-java.md#dialogrutor-och-typomvandling).
 
-Skapa en klass som heter Pensionskalkyl. Använd JOptionPane för att läsa in användarens ålder som en sträng. Omvandla strängen till en int med Integer.parseInt(). Beräkna antal år kvar till pension (antag 65 år) och visa resultatet i en dialogruta. Importera javax.swing.JOptionPane.
+Skapa klassen `Pensionskalkyl`. Läs in användarens ålder med `JOptionPane` och omvandla strängen till `int` med `Integer.parseInt()`. Beräkna hur många år det är kvar till 65 år och visa resultatet i en dialogruta.
 
-**Exempel på körning:**
+- Inmatningsruta: *Ange din ålder*. Användaren skriver `32`.
+- Meddelanderuta: *Du har 33 år kvar till pension*
 
-(Inmatningsruta: "Ange din ålder")
+Tips: inmatning från en dialogruta är alltid en sträng.
 
-32
+## Uppgift 4: Heltalsdivision och rest
 
-(Meddelanderuta: "Du har 33 år kvar till pension")
+Underlag: [Aritmetik](introduktion-till-java.md#aritmetik).
 
-**Tips:** Se exempel 5.1.1 för typomvandling. Hantera att inmatning från dialogrutor alltid är strängar.
+Skapa klassen `HeltalsDivision`. Läs in två heltal med `Scanner`. Beräkna kvoten med heltalsdivision och resten med `%`. Skriv ut `Kvot: [kvot], Rest: [rest]`. Prova med olika tal.
 
-#### **Uppgift 4: Heltalsdivision och modulus (Baseras på avsnitt 6.1)**
-
-Skapa en klass som heter HeltalsDivision. Läs in två heltal med Scanner. Beräkna kvoten (heltalsdivision) och resten (med modulus %). Skriv ut resultatet som "Kvot: \[kvot\], Rest: \[rest\]". Prova med olika tal för att förstå modulus, som i exempel 6.1.1.
-
-**Exempel på körning:**
-
+```text
 Mata in två heltal:
-
 10 3
-
 Kvot: 3, Rest: 1
+```
 
-**Tips:** Kom ihåg att heltalsdivision kapar decimaler. Använd variabler av typ int.
+## Uppgift 5: Sekunder till timmar, minuter och sekunder
 
-#### **Uppgift 5: Tidsomvandling med modulus (Baseras på avsnitt 6.1 och exempel 6.2.2)**
+Underlag: exemplet med 3 725 sekunder i [Aritmetik](introduktion-till-java.md#aritmetik).
 
-Skapa en klass som heter SekunderTillTid. Läs in ett antal sekunder (som int) med Scanner. Omvandla det till timmar, minuter och sekunder med hjälp av division och modulus (som i PDF:ens steg-för-steg-exempel). Skriv ut resultatet som "\[timmar\] timmar, \[minuter\] minuter, \[sekunder\] sekunder".
+Skapa klassen `SekunderTillTid`. Läs in ett antal sekunder som `int` och dela upp det i timmar, minuter och sekunder med division och `%`.
 
-**Exempel på körning:**
-
+```text
 Ange sekunder:
-
 3661
+1 h 1 min 1 s
+```
 
-1 timmar, 1 minuter, 1 sekunder
+Tips: en timme är 3 600 sekunder och en minut 60 sekunder. Kommentera varje steg.
 
-**Tips:** Använd 3600 sekunder per timme och 60 per minut. Kommentera varje steg i koden.
+## Uppgift 6: Jämförpris
 
-#### **Uppgift 6: Jämförpris med typomvandling (Baseras på avsnitt 5 och 6)**
+Underlag: [Dialogrutor och typomvandling](introduktion-till-java.md#dialogrutor-och-typomvandling).
 
-Skapa en klass som heter JamforPris. Använd JOptionPane för att läsa in vikt (kg som sträng) och pris (kr som sträng). Omvandla till double med Double.parseDouble(). Beräkna pris per kg och visa i en dialogruta med två decimaler (tips: använd Math.round() om du vill, men det är valfritt). Hantera decimaler korrekt.
+Skapa klassen `JamforPris`. Läs in vikt i kg och pris i kronor med `JOptionPane` och omvandla dem till `double` med `Double.parseDouble()`. Beräkna priset per kg och visa det i en dialogruta. Skriv decimaltal med punkt i rutorna, eftersom `parseDouble` kräver det.
 
-**Exempel på körning:**
+- Vikt: `1.5`
+- Pris: `45`
+- Meddelanderuta: *Jämförpris: 30.0 kr/kg*
 
-Ange vikt (kg): 1.5
+Vill du visa två decimaler kan du använda `String.format("%.2f", prisPerKg)`.[^format]
 
-Ange pris (kr): 45
+## Uppgift 7: Tecken och Unicode
 
-Jämförpris: 30.0 kr/kg
+Underlag: [Variabler och datatyper](introduktion-till-java.md#variabler-och-datatyper).
 
-**Tips:** Se exempel 5.1.1. Använd double för att undvika heltalsdivision.
+Skapa klassen `TeckenTest`. Deklarera en `char`-variabel och ge den talet 65, som är koden för `A`. Skriv ut tecknet. Ge sedan variabeln talet 66 och skriv ut igen. Förklara i en kommentar att en `char` lagras som ett heltal.
 
-#### **Uppgift 7: Tecken och Unicode (Baseras på avsnitt 4.3 och 8)**
-
-Skapa en klass som heter TeckenTest. Deklarera en char-variabel och tilldela den ett värde från Unicode-tabellen (t.ex. kod 65 för 'A'). Skriv ut tecknet. Ändra sedan till ett numeriskt värde (t.ex. 66 för 'B') och skriv ut igen. Lägg till en kommentar som förklarar att char lagrar heltal internt.
-
-**Exempel på utskrift:**
-
+```text
 Tecken: A
-
 Tecken: B
+```
 
-**Tips:** Se exempel i avsnitt 4.3. Experimentera med specialtecken som '\n' eller Unicode-koder.
+Experimentera också med specialtecken som `'\n'` och Unicode-notation som `'\u0042'`.
 
-#### **Uppgift 8: Stränghantering och charAt (Baseras på avsnitt 4.4)**
+## Uppgift 8: Namnanalys
 
-Skapa en klass som heter NamnAnalys. Läs in ett fullständigt namn (t.ex. "Henrik Bygren") med Scanner. Slå ihop för- och efternamn till en ny sträng med formatet "Efternamn, Förnamn". Hämta det tredje tecknet med charAt(2) och skriv ut det. Använd + för att slå ihop strängar.
+Underlag: [Strängar](introduktion-till-java.md#strängar).
 
-**Exempel på körning:**
+Skapa klassen `NamnAnalys`. Läs in ett fullständigt namn, till exempel `Henrik Bygren`, med `nextLine()`. Skriv ut namnet i formatet `Efternamn, Förnamn` och skriv ut namnets tredje tecken med `charAt(2)`.
 
+```text
 Skriv in namn: Henrik Bygren
-
 Bygren, Henrik
-
 Tredje tecknet: n
+```
 
-**Tips:** Se exempel 4.4.1. Kom ihåg att positioner börjar på 0.
+Tips: `indexOf(' ')` ger positionen för mellanslaget, och `substring` plockar ut en del av strängen. Positionerna börjar på 0. [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
 
-#### **Uppgift 9: Aritmetiska operationer med inkrement (Baseras på avsnitt 6.2)**
+## Uppgift 9: Tilldelningsoperatorer
 
-Skapa en klass som heter AritmetikTest. Deklarera en int-variabel med värdet 10. Använd operationer som +=, -=, \*=, /= och ++ för att förändra värdet stegvis. Skriv ut värdet efter varje operation. Kommentera vad varje operation gör.
+Underlag: tabellen i [Aritmetik](introduktion-till-java.md#aritmetik).
 
-**Exempel på utskrift:**
+Skapa klassen `AritmetikTest`. Deklarera en `int`-variabel med värdet 10. Ändra värdet stegvis med `+=`, `-=`, `*=`, `/=` och `++`, och skriv ut värdet efter varje steg. Kommentera vad varje operation gör.
 
+```text
 Startvärde: 10
+Efter += 5: 15
+Efter *= 2: 30
+…
+```
 
-Efter +=5: 15
+## Uppgift 10: Butikskalkyl
 
-Efter \*=2: 30
+Underlag: hela [genomgången](introduktion-till-java.md).
 
-... (fortsätt tills alla operationer är testade)
+Skapa klassen `ButiksKalkyl` med en klasskommentar överst. Läs in produktnamn som `String` samt vikt och pris som `double`. Beräkna priset per kg. Beräkna också hur många hela kg vikten innehåller och hur många gram som blir över. Skriv ut allt strukturerat, och använd indrag och tomrader i koden.
 
-**Tips:** Se tabellen i avsnitt 6.2. Använd System.out.println() för varje steg.
-
-#### **Uppgift 10: Kombinerad uppgift – Prisberäkning med struktur (Baseras på alla avsnitt)**
-
-Skapa en klass som heter ButiksKalkyl. Läs in produktnamn (String), vikt (double via Scanner) och pris (double). Beräkna pris per kg med division. Använd modulus för att beräkna hur många hela kg som går i vikten och resten. Visa allt i en strukturerad utskrift med kommentarer, indentering och luft i koden. Lägg till en klasskommentar högst upp.
-
-**Exempel på körning:**
-
+```text
 Produktnamn: Äpplen
-
-Vikt (kg): 2.3
-
+Vikt (kg): 2,3
 Pris (kr): 25
-
-Pris per kg: 10.87 kr/kg
-
+Pris per kg: 10,87 kr/kg
 Hela kg: 2, Rest gram: 300
+```
 
-**Tips:** Kombinera typomvandling om behövs. Multiplicera resten med 1000 för gram.
+Tips: `(int) vikt` ger antalet hela kg. Multiplicera resten med 1 000 för att få gram och avrunda med `Math.round`, eftersom flyttal inte lagras exakt: `(2.3 - 2) * 1000` blir `299.99999999999983`.[^scanner-decimal]
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^format]: `String.format` använder datorns språkinställning, så med svenska inställningar blir resultatet `30,00`. [API-dokumentationen för String.format](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)).
+
+[^scanner-decimal]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du därför `2,3` vid inmatningen. [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
