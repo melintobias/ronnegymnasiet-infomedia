@@ -27,6 +27,10 @@ Bygg den banddrivna basen enligt steg 1 i [LEGO:s bygginstruktioner för TRACK3R
 
 Koppla vänster drivmotor till **B** och höger drivmotor till **C**. Exemplen använder **S1** för antingen IR-sensorn eller trycksensorn. Det sista exemplet använder dessutom färgsensor på **S3** och ultraljudssensor på **S4**. Om du använder andra portar måste du ändra portarna i koden.
 
+| Motorportar | Sensorportar |
+| :--- | :--- |
+| ![EV3-enhetens motorportar A–D](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-motorportar.png) | ![EV3-enhetens sensorportar 1–4](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-sensorportar.png) |
+
 ## Förbered Eclipse för leJOS
 
 1. Hämta [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) för din dator. Packa upp arkivet på macOS eller Linux. Om roboten behöver ett leJOS-kort följer du [projektets installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) för att förbereda ett microSD-kort med leJOS och en Java-miljö för EV3.
@@ -36,7 +40,13 @@ Koppla vänster drivmotor till **B** och höger drivmotor till **C**. Exemplen a
 
 ## Kör ett program på EV3
 
-Skapa ett **leJOS EV3 Project** i Eclipse. Lägg Java-filen för exemplet i projektets källkodsmapp. Om din fil ligger i ett namngivet paket, lägg till motsvarande `package`-rad överst. Högerklicka på klassen och välj **Run As → leJOS EV3 Program**. Tillägget bygger programmet, överför det till roboten och startar det. Följ statusen i Eclipse-konsolen. [leJOS guide för att skapa och köra projekt](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/).
+Skapa ett **leJOS EV3 Project** i Eclipse. Lägg Java-filen för exemplet i projektets källkodsmapp. Om din fil ligger i ett namngivet paket, lägg till motsvarande `package`-rad överst. Högerklicka på klassen och välj **Run As → leJOS EV3 Program**. Tillägget bygger programmet, överför det till roboten och startar det. Följ statusen i Eclipse-konsolen.
+
+Under överföringen visar EV3-enhetens display bilden nedan. När överföringen är klar försvinner bilden. Dra då ut USB-kabeln ur EV3-enheten.
+
+![EV3-enhetens display under överföringen](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-overforing.png)
+
+Se även [leJOS guide för att skapa och köra projekt](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/).
 
 Placera roboten med gott om utrymme för rörelse. De två sensorexemplen kan avslutas med EV3-enhetens mittknapp.
 
