@@ -1,45 +1,59 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i spelprogrammering del 1
+kurs: programmering-2
+moment: 02-spelprogrammering-del-1
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, keylistener, gränssnitt]
+---
 
-1.  Varför implementeras gränssnittet *KeyListener*.
+# Uppgifter i spelprogrammering del 1
 
-2.  När anropas metoden *keyPressed*?
+_Programmering 2 · Moment 2 · Spelprogrammering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Förklara hur gränssnitt, interface, fungerar.
+Läs [Grunderna i spelprogrammering del 1](spelprogrammering.md) innan du börjar.
 
-# Praktiska uppgifter
+## Teoriuppgifter
+
+1. Varför implementerar klassen `Game` gränssnittet `KeyListener`?
+2. När anropas metoden `keyPressed`?
+3. Förklara hur ett gränssnitt (interface) fungerar.
+
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Se till att första delen av vårt spelprojekt fungerar och kan köras. Du skall alltså skriva in nödvändig kod som fattas.
+Se till att spelet från genomgången fungerar och går att köra. Skriv in den kod som saknas.
 
 ### Uppgift 2
 
 Se till att
 
-- player även kan förflytta sig i y-led.
-
-- player inte kan åka utanför skärmen. Detta åtgärdas i update-metoden.
-
-- När man trycker på “esc”-knappen ska spelet avslutas (System.exit(0)).
-
-- ↗ Se till att utnyttja GameScreen’s egenskaper för bredd och höjd när beräkningar sker av ytterkanter m.m. i programmet. Om spelskärmens storlek ändras skall punkten ovan fungera utan ändringar i koden. Spelet blir m.a.o. skalbart.
+- `player` även kan förflytta sig i y-led,
+- `player` inte kan åka utanför skärmen (gör det i metoden `update`),
+- spelet avslutas med `System.exit(0)` när du trycker på Esc,
+- ↗ beräkningarna av skärmens kanter använder bredden och höjden från `GameScreen` (`getWidth()` och `getHeight()`). Om spelfönstrets storlek ändras ska punkten ovan fungera utan att du ändrar koden. Spelet blir med andra ord skalbart.
 
 ### Uppgift 3
 
-Ersätt den svarta rektangeln som används som bakgrund med en bild som passar till ett space-invader-spel. Detta bör göras i metoden ***loadImages***. GameScreen har en metod för att lagra en bakgrundsbild.
+Byt den svarta bakgrunden mot en bild som passar i ett rymdspel. Gör det i metoden `loadImages`. `GameScreen` har en metod, `setBackground`, som ställer in en bakgrundsbild.
 
 ### Uppgift 4
 
-Skapa ett helt nytt projekt med namnet SpaceInvader.
+Skapa ett nytt projekt med namnet `SpaceInvader`. Det nya spelet ska uppfylla följande krav:
 
-Följande gäller för det nya spelet.
+- En spelfigur som heter `ship` i stället för `player` placeras längst ner på skärmen.
+- Spelfiguren använder bilden [`ship.png`](https://data.egyweb.se/graphics/ship.png).
+- Spelfiguren kan bara förflyttas med vänster- och högerpilen.
+- Spelfiguren kan inte åka utanför skärmen.
+- Spelet avslutas när du trycker på Esc.
 
-- En spelfiguren som du döper till ***ship*** istället för player skall placeras längst ner på skärmen.
+## Läs mer
 
-- Bilden till *ship* skall vara [<u>https://data.egyweb.se/graphics/ship.png</u>](https://data.egyweb.se/graphics/ship.png)
-
-- Spelfiguren skall endast kunna förflyttas med höger och vänster piltangent.
-
-- Spelfiguren ska inte kunna åka utanför skärmen.
-
-- När man trycker på esc-knappen ska spelet avslutas.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
