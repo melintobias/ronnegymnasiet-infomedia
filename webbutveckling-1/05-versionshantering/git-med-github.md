@@ -161,7 +161,7 @@ Exemplet utgår från ett påbörjat projekt med filer på datorn. Om du i stäl
 
 ### Starta Git i projektet
 
-Öppna projektmappen i VS Code, öppna terminalen och skriv:
+Öppna projektmappen i VS Code. Öppna sedan terminalen och skriv:
 
 ```bash
 git init
@@ -254,7 +254,7 @@ git push -u origin main
 
 Om du vill fortsätta arbeta på en annan dator klonar du projektet dit. Installera Git och [koppla datorn till GitHub med en SSH-nyckel](github-med-ssh-nycklar.md) först.
 
-Skapa en tom katalog för projektet, öppna den i VS Code och skriv i terminalen:
+Skapa en tom katalog för projektet och öppna den i VS Code. Skriv sedan i terminalen:
 
 ```bash
 git clone git@github.com:användarnamn/miniprojekt-2.git .
