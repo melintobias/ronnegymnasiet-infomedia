@@ -1,131 +1,182 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om klasser och objekt
+kurs: programmering-1
+moment: 07-klasser-och-objekt
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, lejos]
+---
 
-1.  Vad är en **klass**?
+# Uppgifter om klasser och objekt
 
-2.  Vad är ett **objekt**?
+_Programmering 1 · Moment 7 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vad menas med att man skapar en **instans av en klass**?
+Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller ↑ är svårare. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med leJOS, se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
 
-4.  Visa med **kod** hur man skapar en instans av klassen JFrame.
+## Teoriuppgifter
 
-5.  Vilket **namn** valde du att döpa referensen till i uppgift 4?
+1. Vad är en **klass**?
+2. Vad är ett **objekt**?
+3. Vad menas med att skapa en **instans av en klass**?
+4. Visa med **kod** hur du skapar en instans av klassen `JFrame`.
+5. Vilket **namn** gav du referensen i uppgift 4?
+6. Vad kallas en variabel som tillhör en klass?
+7. Vad är skillnaden mellan **`public`** och **`private`**?
+8. Vad är en **konstruktor**, och vad gör den?
+9. Vilken regel gäller för konstruktorns namn?
+10. Vad innebär det att något deklareras med **`static`**?
+11. Varför använder man **set- och get-metoder** (åtkomstmetoder)?
 
-6.  Vad kallas en variabel som tillhör en klass?
-
-7.  Vad är skillnaden mellan **public** och **private**?
-
-8.  Vad är och gör en **konstruktor**?
-
-9.  Vilken regel gäller för konstruktorns namn?
-
-10. Vad innebär det att man deklarerar något med **static**?
-
-11. Varför använder man **set-** och **getmetoder** (åtkomstmetoder)?
-
-# Praktiska uppgifter
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Uppgiften bygger på Lego Mindstorms. Gå igenom avsnittet om sensorer i [<u>dokumentet om leJOS</u>](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit?usp=sharing).
+Läs avsnittet [Sensorer](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#sensorer) i guiden om leJOS.
 
-Roboten ska gå rakt fram till en vägg, på väggen finns en markör. Under färden kommer ett hinder dyka upp (ca 40 cm brett). Då skall roboten väja för detta hinder för att sedan återgå till sin tänkta rutt.
+Roboten ska köra rakt fram mot en vägg med en markering. På vägen står ett ungefär 40 cm brett hinder. Roboten ska väja för hindret och sedan återvända till sin rutt.
 
-![](../.img/07-klasser-och-objekt/uppgifter-1.png)
+![Roboten kör längs en streckad linje mot en vägg, svänger runt ett hinder och återvänder till linjen.](../.img/07-klasser-och-objekt/uppgifter-hinder.png)
 
 ### Uppgift 2
 
-Utgå från programmet i exempel 5.1. Rita ut en fylld röd cirkel med radien = 30px på positionen (50,30).
+Utgå från programmet i [exemplet med ett eget fönster](klasser-och-objekt.md#exempel-ett-eget-fönster). Rita en fylld röd cirkel med radien 30 bildpunkter på positionen (50, 30).
 
 ### Uppgift 3
 
-Utgå ifrån klassen Person i exemplet 3.2.1. Gör om klassen så att den följer klassdiagrammet nedan.
+Utgå från klassen `Person` i [exemplet med klassen Person](klasser-och-objekt.md#exempel-klassen-person). Gör om klassen så att den följer klassdiagrammet nedan.
 
-![](../.img/07-klasser-och-objekt/uppgifter-2.png)
+```mermaid
+classDiagram
+    class Person {
+        +String name
+        +String ssn
+        +String phone
+        +printInfo() void
+    }
+```
 
-printInfo() skall skriva ut namn, personnummer(ssn) och telefonnummer.
+`printInfo()` ska skriva ut namn, personnummer (`ssn`) och telefonnummer.
 
-Skriv även en testklass, personTest som testar klassen Person.
+Skriv också en testklass, `PersonTest`, som testar klassen `Person`.
 
-### ↗Uppgift 4
+### Uppgift 4 ↗
 
-Utgå ifrån klassen Person i exemplet 3.3.1 och 3.4.1.. Gör om klassen så att den följer klassdiagrammet nedan.
+Utgå från klassen `Person` i exemplen [konstruktor med parametrar](klasser-och-objekt.md#exempel-konstruktor-med-parametrar) och [privata instansvariabler](klasser-och-objekt.md#exempel-privata-instansvariabler). Gör om klassen så att den följer klassdiagrammet nedan.
 
-![](../.img/07-klasser-och-objekt/uppgifter-3.png)
+```mermaid
+classDiagram
+    class Person {
+        -String name
+        -String ssn
+        -String phone
+        +Person(String name, String ssn, String phone)
+        +getName() String
+        +getSsn() String
+        +getPhone() String
+        +setPhone(String phone) void
+    }
+```
 
-Konstruktorn tar emot parametrarna name, ssn och phone.
+Konstruktorn tar emot parametrarna `name`, `ssn` och `phone`.
 
-Skriv även en testklass, personTest som testar klassen Person. Alla metoder skall testas!
+Skriv också en testklass, `PersonTest`, som testar klassen `Person`. Alla metoder ska testas.
 
-### ↗Uppgift 5
+### Uppgift 5 ↗
 
-Utgå ifrån programmet i exempel 5.1. Skapa en klass enligt klassdiagrammet nedan.
+Utgå från programmet i [exemplet med ett eget fönster](klasser-och-objekt.md#exempel-ett-eget-fönster). Skapa klassen `Square` enligt klassdiagrammet nedan. Metoden `draw` ritar en fylld kvadrat med sin färg, sin position och sin sida.
 
-OBS! När du kör programmet kan du få upp 4:a kvadrater.
+```mermaid
+classDiagram
+    class Square {
+        -int xPos
+        -int yPos
+        -int side
+        -Color color
+        +Square(int xPos, int yPos, int side, Color color)
+        +setColor(Color color) void
+        +setPos(int xPos, int yPos) void
+        +setSide(int side) void
+        +draw(Graphics g) void
+    }
+```
 
-![](../.img/07-klasser-och-objekt/uppgifter-4.png)
+Testa klassen med programmet nedan.[^square]
 
-Testa med programmet nedan
+```java
+import java.awt.Color;
+import java.awt.Graphics;
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>import</strong> java.awt.*;</p>
-<p><strong>import</strong> javax.swing.JFrame;</p>
-<p><strong>public</strong> <strong>class</strong> SquareTest <strong>extends</strong> JFrame {</p>
-<p><strong>private</strong> Square s1, s2;</p>
-<p><strong>public</strong> SquareTest() {</p>
-<p>s1 = <strong>new</strong> Square(20, 30, 40, Color.<em><strong>red</strong></em>);</p>
-<p>s2 = <strong>new</strong> Square(120, 130, 120, Color.<em><strong>blue</strong></em>);</p>
-<p>setSize(400, 300);</p>
-<p>setVisible(<strong>true</strong>);</p>
-<p>setDefaultCloseOperation(<em><strong>EXIT_ON_CLOSE</strong></em>);</p>
-<p>test();</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> test(){</p>
-<p>s1.setPos(200, 50);</p>
-<p>s2.setColor(Color.<em><strong>black</strong></em>);</p>
-<p>s2.setSide(80);</p>
-<p>repaint();</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> paint(Graphics g){</p>
-<p>s1.draw(g);</p>
-<p>s2.draw(g);</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>new</strong> SquareTest();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+import javax.swing.JFrame;
 
-### ↗Uppgift 6
+@SuppressWarnings("serial") // Fönstret sparas aldrig till fil
+public class SquareTest extends JFrame {
+    private final Square s1 = new Square(20, 30, 40, Color.RED);
+    private final Square s2 = new Square(120, 130, 120, Color.BLUE);
 
-Framför väggen finns en svart linje. När ljussensorn (color sensor) känner av det svarta strecket skall roboten stanna.
+    public void showWindow() {
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(400, 300);
+        setVisible(true);
+    }
 
-Testa ljussensorn för olika underlag och se vad den ger för värde. Använd ambient-mode som exemplet i avsnitt 5.4 (Övriga Sensorer)
+    public void test() {
+        s1.setPos(200, 50);
+        s2.setColor(Color.BLACK);
+        s2.setSide(80);
+        repaint();
+    }
 
-**Kortfattat**
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+        s1.draw(g);
+        s2.draw(g);
+    }
 
-float\[\] colorSample = new float\[3\];
-
-EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
-
-colorSensor.getAmbientMode();
-
-I while-loopen
-
-colorSensor.fetchSample(colorSample, 0);
-
-if(colorSample\[0\] \>= ...){
-
+    public static void main(String[] args) {
+        SquareTest window = new SquareTest();
+        window.showWindow();
+        window.test();
+    }
 }
+```
 
-### ↗Uppgift 7
+### Uppgift 6 ↗
 
-Gör Line “Following medPID”: [<u>https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit?usp=sharing</u>](https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit?usp=sharing)
+Framför väggen finns en svart linje. När färgsensorn upptäcker linjen ska roboten stanna.
 
-Visa upp och förklara PID.
+Mät först vad sensorn ger för olika underlag. Använd rödljusläget, som i avsnittet [Sensorer](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#sensorer) i guiden om leJOS.[^ambient]
+
+**I korthet**
+
+```text
+EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
+SampleProvider red = colorSensor.getRedMode();
+float[] colorSample = new float[red.sampleSize()];
+
+// I while-slingan
+red.fetchSample(colorSample, 0);
+if (colorSample[0] <= ...) {
+    // Stanna
+}
+```
+
+### Uppgift 7 ↗
+
+Programmera roboten att följa en linje med en PID-regulator. Använd guiden [Line Following med PID](https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit?usp=sharing).
+
+Visa upp roboten och förklara hur PID-regleringen fungerar.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^square]: Originalet ställde in fönstret och anropade `test()` i konstruktorn och saknade `super.paint(g)`. Utan `super.paint(g)` raderas inte de gamla kvadraterna, och då kunde fyra kvadrater synas samtidigt.
+
+[^ambient]: Originalet använde `getAmbientMode()`, som mäter omgivande ljus. Rödljusläget mäter i stället hur mycket rött ljus underlaget reflekterar och skiljer därför bättre mellan svart tejp och ett ljust underlag.
