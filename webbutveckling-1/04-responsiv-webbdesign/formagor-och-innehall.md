@@ -1,37 +1,46 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll för responsiv webbdesign
+kurs: webbutveckling-1
+moment: 04-responsiv-webbdesign
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [css, responsiv-design, tillgänglighet, validering]
+---
 
-*Webbens betydelse och funktion*
+# Förmågor och innehåll för responsiv webbdesign
 
-- Grundläggande terminologi inom området webbutveckling.
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-*Webbsidor*
+## Förmågor
 
-- Märkspråk och deras inbördes roller, syntax och semantik med fokus på standarderna för HTML (hypertext markup language) och CSS (cascading style sheets).
+I momentet tränar du på att bygga webbsidor med HTML och CSS som fungerar på mobil, surfplatta och dator, och på att planera, koda och kontrollera en responsiv webbplats.
 
-- Skapande av webbsidor med HTML och CSS.
+## Centralt innehåll
 
-- **Introduktion till responsiv design.**
+Momentet fokuserar på introduktionen till responsiv design.
 
-- Översikt av alternativa metoder för att skapa och redigera webbsidor.
+- Grundläggande begrepp inom webbutveckling, till exempel flytande rutnät, brytpunkt och mobile first.
+- HTML och CSS: deras roller, syntax och semantik och hur de används för att skapa webbsidor.
+- **Introduktion till responsiv design** med rutnät, media queries och anpassade menyer.
+- Översikt över andra sätt att skapa webbsidor, till exempel ramverk som Bootstrap.
+- Bilder och media i lämpliga format för webben.
+- Kontroll av webbplatsens funktion och validering av koden.
+- Teckenkodning.
+- Grundläggande val av typsnitt, färger och layout för gränssnittet.
+- God praxis och tillgänglighet, även för kod, bilder och media.
+- Standarder och test i olika webbläsare och på olika enheter.
+- Ett mindre webbprojekt med mål, planering, skiss av struktur och design, kodning, kontroll och dokumentation.
 
-- Användning av bilder och media i lämpliga format för webben.
+## Läs mer
 
-- Kvalitetssäkring av webblösningars funktion och validering av koders kvalitet.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-- Teckenkodning, begrepp, standarder och handhavande.
+### Dokument
 
-- Introduktion till typsnitt, färgscheman och principer för layout av gränssnitt.
-
-- ~~Orientering om javascript och DOM (dokumentobjektsmodellen).~~
-
-*Tillgänglighet*
-
-- Riktlinjer för god praxis och tillgänglighet inom webbutveckling.
-
-- Introduktion till hantering och anpassning av kod, bilder och media för att uppnå tillgänglighet.
-
-- Interoperabilitet genom standarder och testning på olika användaragenter.
-
-*Webbutvecklingsprocessen*
-
-- Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design. Kodning och verifiering av funktion och dokumentation.
+- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
