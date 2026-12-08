@@ -5,6 +5,7 @@ _Programmering 1 · Moment 4 · Arrayer_
 ## Innehåll
 
 - [Arrayer](arrayer.md) (genomgång)
+- [Uppgifter om arrayer](uppgifter.md) (uppgift)
 
 ## Läs mer
 
