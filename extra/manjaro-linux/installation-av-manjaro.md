@@ -1,368 +1,336 @@
+---
+titel: Installation av Manjaro
+kurs: extra
+moment: manjaro-linux
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [manjaro, linux, installation, dual-boot, uefi, eduroam]
+---
+
+# Installation av Manjaro
+
+_Extra · Manjaro Linux · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Guiden visar hur du installerar Manjaro Linux bredvid Windows på skoldatorn, så att du kan välja operativsystem när datorn startar (dual boot). Stegen för BIOS gäller skolans Acer-datorer.
+
 ## Att tänka på
 
-Eller mer konkret, att inte tänka på.
+**Aktivera inte BitLocker i Windows!** När du ändrar inställningarna i BIOS kan Windows annars kräva BitLockers återställningsnyckel för att starta.[^bitlocker]
 
-**Installera inte BitLocker i Windows!**
-
-Syftet med denna installation är i första hand att få igång en dator med den mjukvara ni behöver i kurserna. Syftet är **inte** att ni skall förstå alla moment som vi går igenom under installationen. Mycket kommer vara "hokus pokus".
-
-Det är dock nyttig att vara delaktig i installationen och få en första inblick i processen. Delar av det "hokus pokus" betonade kommer vi att allt som utbildningen fortskrider att förstå.
-
-Men inte idag.
+Syftet är i första hand att få igång en dator med de program du behöver i kurserna. Du behöver inte förstå alla steg i installationen. Det är ändå nyttigt att vara delaktig och få en första inblick i processen. Mycket av det som verkar obegripligt nu kommer du att förstå längre fram i utbildningen.
 
 ## Installera och konfigurera Windows
 
-Här är inte alla stegen med av platsskäl.
+### Installera Windows
 
-### Installation av Windows **(hoppa över om Windows redan är installerat)**
+Hoppa över avsnittet om Windows redan är installerat.
 
-När du startar datorn börjar installationen av Windows.
+När du startar datorn första gången börjar installationen av Windows. Alla steg beskrivs inte här.
 
-- ***Undvik att koppla upp mot wifi under installationen***
+- Anslut inte till wifi under installationen.
+- Välj personligt och privat bruk.
+- Välj ett lokalt konto (offlinekonto) och begränsad upplevelse. Nyare versioner av Windows kräver ett Microsoft-konto, men det går att skapa ett lokalt konto när datorn saknar internetanslutning. Fråga läraren om du är osäker.[^lokalt-konto]
+- Välj det nedersta alternativet vid samtliga val.
+- När du ska skapa ett Acer-konto klickar du bara på **Nästa** utan att fylla i något.
 
-- Välj för personligt och privat bruk.
+### Förbered disken för Manjaro
 
-- Välj offline-konto och därefter begränsad upplevelse. I nyare Windows installationer fungerar det inte att skapa ett anonymt offline-konto. Men om WiFi är avstängt går detta med lite trixande.
+1. Högerklicka på Start-knappen och välj **Diskhantering**.
+2. Högerklicka på (C:) och välj **Krymp volym…**
 
-- Välj därefter det nedersta alternativet vid samtliga val.
+   ![Diskhantering med snabbmenyn för enhet C: öppen och alternativet Krymp volym markerat.](../.img/manjaro-linux/installation-av-manjaro-krymp-volym.png)
 
-- När du skall skapa Acer konto eller ID klickar du enbart på **Nästa** utan att fylla i något.\
-  Om du är osäker, fråga.
+3. Ange hur mycket utrymme Linux ska få. Det ska vara minst 60 GB, men 80 GB rekommenderas eftersom du också behöver utrymme i Windows för andra ämnen. Fältet **Diskutrymme som ska krympas** anges i MB, så räkna antal GB × 1024. 80 GB blir 80 × 1024 = 81920 MB.
 
-### Förbered SDD i Windows för Manjaro-Linux
+   ![Dialogrutan Krymp C: med fältet Diskutrymme som ska krympas.](../.img/manjaro-linux/installation-av-manjaro-krymp-dialog.png)
 
-- Högerklicka på knappen med flaggan (nederst till vänster) och välj **Diskhantering**.
+   Efteråt finns ett område som är markerat **Inte allokerat**. På bilden har 128 GB krympts.
 
-- Högerklicka på (C:) och välj **Krymp volym...**\
-  ![](../.img/manjaro-linux/installation-av-manjaro-1.png)
+   ![Diskhantering där disken har ett oallokerat område på 128 GB mellan C: och återställningspartitionen.](../.img/manjaro-linux/installation-av-manjaro-oallokerat.png)
 
-- Skriv in hur många GB du vill allokera till Linux-systemet, dock minst 60 GB (61440). Jag valde 128 GB (131072) då jag kommer arbeta i Linux till största delen på denna dator. Helst ännu mer. Nu skall ni använda datorn i andra ämnen och kommer behöva utrymme för program och filer. Jag rekommenderar dock 80 GB (81920). Skriv in i rutan **Diskutrymme som ska krympas** = **antal GB x 1024**.\
-  **Exempel** för 128 GB. 128 x 1024 = 131072\
-  ![](../.img/manjaro-linux/installation-av-manjaro-2.png)
+4. Tryck **Windows + R**, skriv `msconfig` och klicka på **OK**.
+5. Öppna fliken **Systemstart** och markera **Felsäker start**. Klicka på **OK**. Windows ska starta i felsäkert läge efter ändringarna i BIOS.[^felsaker]
 
-- För 128 GB kommer det se ut som nedan efteråt.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-3.png)
+   ![Systemkonfiguration med fliken Systemstart öppen och Felsäker start markerad.](../.img/manjaro-linux/installation-av-manjaro-felsaker-start.png)
 
-- Tryck **Windows + R** och skriv in **msconfig** i textrutan och tryck därefter på OK-knappen.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-4.png)
+6. Starta om datorn och håll ned **F2** för att öppna BIOS. I BIOS fungerar bara tangentbordet.
+7. Gå till menyn **Security** med piltangenterna. Välj **Set Supervisor Password** och ange lösenordet `1234`. Det behövs för att fler inställningar ska gå att ändra.
 
-- Öppna fliken "Systemstart" och markera "Felsäker start" som bilden nedan visar.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-5.png)
+   Går inställningarna nedan inte att ändra sparar du med **F10**. Datorn startar då om. Tryck **F2** upprepade gånger för att öppna BIOS igen.
 
-- Öppna BIOS när datorn startar om genom att hålla nere tangenten **F2**.\
-  OBS! I BIOS kan endast tangentbordet användas.
+8. Gå till menyn **Main** och ändra:
+   - **F12 Boot Menu** till **Enabled**.
+   - **Fast Boot** till **Disabled**.
+   - **SATA Mode** till **AHCI**. Tryck **Ctrl + S** för att visa inställningen. Den finns bara på vissa datorer.
+9. Gå till menyn **Boot** och ändra **Secure Boot** till **Disabled**.[^secure-boot]
+10. Tryck **F10** för att spara och avsluta. Windows startar nu i felsäkert läge.
+11. Tryck **Windows + R**, skriv `msconfig` och klicka på **OK**. Öppna fliken **Systemstart** och avmarkera **Felsäker start**.
 
-- Gå till menyalternativet **Security** med piltangenterna. Välj
+## Installera Manjaro
 
-  - **Set Supervisor Password**, välj lösenordet "**1234**". Vi gör detta för att få tillgång till fler alternativ.
+Du behöver ett USB-minne med Manjaro. Hur du skapar ett finns under [Läs mer](README.md#läs-mer).
 
-  - Om Menyerna i punkterna nedan inte fungerar att ändra. Spara i så fall med **F10**. Nu startar datorn om. Tryck F2 regelbundet för att logga in i BIOS igen.
+1. Sätt i USB-minnet.
+2. Starta om datorn och håll ned **F12** för att öppna startmenyn.
+3. Välj USB-minnet, **USB HDD: …**
+4. Anslut till wifi.
+5. Starta installationen. De första stegen är självklara fram till **Partitioner**.
+6. Välj **Manuell partitionering**.
 
-- Gå till menyalternativet **Main** med piltangenterna. Välj
+   ![Installationsprogrammets steg Partitioner med Manuell partitionering vald.](../.img/manjaro-linux/installation-av-manjaro-manuell-partitionering.png)
 
-  - **F12 Boot Menu**, sätt till **Enabled**.
+### EFI-partitionen
 
-  - **Fast Boot** till **Disabled**
+1. Markera EFI-partitionen. Den har filsystemet FAT32 och är 100 MiB.
 
-  - tryck tangenterna **Ctrl + s** och sätt **SATA Mode** till **AHCI**. **Endast vissa datorer!**
+   ![Partitionslistan där EFI-partitionen /dev/nvme0n1p1 med FAT32 är markerad.](../.img/manjaro-linux/installation-av-manjaro-efi-partition.png)
 
-- Gå till menyalternativet **Boot** med piltangenterna. Och välj
+2. Klicka på **Ändra** och ange:
+   - **Monteringspunkt:** `/boot/efi`
+   - **Flaggor:** `boot`
 
-  - **Secure Boot** till **Disabled**.
+   ![Dialogrutan för att ändra EFI-partitionen med monteringspunkten /boot/efi och flaggan boot.](../.img/manjaro-linux/installation-av-manjaro-efi-andra.png)
 
-- Tryck **F10** för att avsluta och spara.
+3. Klicka på **OK**.
 
-- Nu startar Windows om i felsäkert läge.
+Formatera inte EFI-partitionen. Den innehåller Windows startprogram.
 
-- Tryck **Windows + R** och skriv in **msconfig** i textrutan och tryck därefter på OK-knappen.
+### Swappartitionen
 
-- Öppna fliken "Systemstart" och **avmarkera** "Felsäker start"..
+1. Markera **Ledigt utrymme** och klicka på **Skapa**.
 
-## Installation av Manjaro
+   ![Partitionslistan med Ledigt utrymme markerat.](../.img/manjaro-linux/installation-av-manjaro-ledigt-utrymme.png)
 
-- Sätt in USB-stickan med Manjaro.
+2. Ange:
+   - **Storlek:** `4096 MiB`
+   - **Filsystem:** `linuxswap`
+   - **Flaggor:** `swap` (syns inte på bilden)
 
-- Starta om datorn och håll inne **F12** under uppstarten för att få upp boot-menyn.
+   ![Dialogrutan Skapa en partition med storleken 4096 MiB och filsystemet linuxswap.](../.img/manjaro-linux/installation-av-manjaro-swap.png)
 
-- Välj alternativ **2. USB HDD: xxxxx**
+3. Klicka på **OK**.
 
-- **Anslut till WiFi**
+### Rotpartitionen
 
-- **Starta installationen!** Första delen är uppenbar fram till **Partitioner**.
+Rotpartitionen är den del av disken där Linux filsystem finns.
 
-- Vid **Partitioner** välj **Manuell partitionering**.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-6.png)
+1. Markera **Ledigt utrymme** igen och klicka på **Skapa**.
 
-- Välj EFI partitionen. Den har Fat32 och består av 100,0 MiB.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-7.png)
+   ![Partitionslistan med det återstående lediga utrymmet markerat.](../.img/manjaro-linux/installation-av-manjaro-ledigt-utrymme-root.png)
 
-- Välj (knappen Ändra)
+2. Ange:
+   - **Storlek:** det förvalda värdet
+   - **Filsystem:** `ext4`
+   - **Monteringspunkt:** `/`
+   - **Flaggor:** `root` (syns inte på bilden)
 
-  - Monteringspunkt: /boot/efi
+   ![Dialogrutan Skapa en partition med filsystemet ext4 och monteringspunkten /.](../.img/manjaro-linux/installation-av-manjaro-root.png)
 
-  - Flaggor: boot\
-    ![](../.img/manjaro-linux/installation-av-manjaro-8.png)
+3. Klicka på **OK**.
 
-  - Klicka på OK
+### Användare
 
-- Markera partitionen **Ledigt utrymme**. Klicka på **Skapa**.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-9.png)
+1. Klicka på **Nästa** och fyll i dina inloggningsuppgifter. Markera **Använd samma lösenord för administratörskontot**.
 
-- Nu skapar vi **swap-partitionen**.
+   ![Steget Användare med namn, inloggningsnamn, datornamn och lösenord ifyllda.](../.img/manjaro-linux/installation-av-manjaro-anvandare.png)
 
-  - Storlek: **4096 MiB**
+2. Slutför installationen. Starta om datorn, ta ut USB-minnet och håll ned **F12** för att öppna startmenyn.
+3. Starta Manjaro och kontrollera att allt fungerar.
 
-  - Filsystem: **linuxswap**
+Nu kan du välja mellan Windows och Linux när datorn startar.
 
-  - Flaggor: **swap** (syns inte på bilden)
+## Inställningar direkt efter installationen
 
-![](../.img/manjaro-linux/installation-av-manjaro-10.png)
-
-***Tryck OK!\***
-
-- Välj åter partitionen med namnet **Ledigt utrymme** och klicka på knappen "Skapa".\
-  ![](../.img/manjaro-linux/installation-av-manjaro-11.png)
-
-![](../.img/manjaro-linux/installation-av-manjaro-12.png)
-
-- Nu skapar vi r**oot-partitionen**, den del av "disken" där vårt filsystem finns.
-
-  - Storlek: Det förvalda värdet
-
-  - Filsystem: **ext4**
-
-  - Monteringspunkt: **/**
-
-  - Flaggor: **root** (syns inte på bilden)
-
-***Tryck OK!***
-
-- Klicka på nästa och fyll i dina inloggningsuppgifter. Välj **samma lösenord för administratörskontot**.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-13.png)
-
-- Fortsätt och avsluta installationen. När det är klart tar startar du om datorn, tar ut USB-stickan och håller inne **F12** (boot-menyn).
-
-- Boota/starta Manjaro för att testa att allt fungerar som det skall.
-
-**Nu har du tillgång till både Windows och Linux på din dator.**
-
-## Inställningar att göra direkt efter installation
-
-**Alternativ:** [<u>https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm</u>](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm)
-
-Öppna ***Systeminställningar*** och välj **Landsinställningar/Datum och tid**.
-
-Välj ***Ställ in datum och tid automatiskt***.
+Öppna **Systeminställningar**, välj **Landsinställningar → Datum och tid** och markera **Ställ in datum och tid automatiskt**.
 
 ## När du kommer hem
 
 ### Uppdatera datorn
 
-**OBS! Detta kan ta tid.**
+Uppdateringen kan ta tid. Öppna **Terminal** och välj först de speglar (servrar) som är uppdaterade och snabbast:[^speglar]
 
-Öppna **Terminal** och skriv in
+```sh
+sudo pacman-mirrors --fasttrack 5
+```
 
-|                            |
-|----------------------------|
-| **sudo pacman-mirrors -f** |
+Skriv ditt lösenord. Markören rör sig inte medan du skriver.
 
-Du måste nu skriva in ditt lösenord till datorn. Tänk på att markören inte rör på sig under tiden du skriver in lösenordet.
+Uppdatera sedan alla program:
 
-Därefter skall datorns tillgängliga program uppdateras. Gör på samma sätt som ovan men med
+```sh
+sudo pacman -Syyu
+```
 
-|                       |
-|-----------------------|
-| **sudo pacman -Syyu** |
+Du kan också uppdatera med **Lägg till/Ta bort programvara**, eller via uppdateringsikonen i panelen.
 
-Därefter klickar du på ikonen på panelen som består av en cirkel med pil inuti. När programmet öppnas kan du uppdatera datorn.
+### Stäng av inklistring med mittenklick
 
-### Ta bort mittenklick från musplattan
+Ett mittenklick, till exempel med tre fingrar på styrplattan, klistrar in den markerade texten. Det kan vara störande. I KDE Plasma stänger du av det i **Systeminställningar → Allmänt beteende**: avmarkera alternativet att mittenklick klistrar in markerad text. Logga sedan ut och in igen.[^mittenklick]
 
-Enerverande när mittenklick på musplattan klistrar in.
+### Anslut till eduroam
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>cd /etc/X11/xorg.conf.d</strong></p>
-<p><strong>sudo nano 30-touchpad.conf</strong></p>
-<p><strong>Section "InputClass"</strong></p>
-<p><strong>Identifier "touchpad"</strong></p>
-<p><strong>Driver "libinput"</strong></p>
-<p><strong>MatchIsTouchpad "on"</strong></p>
-<p><strong>Option "Tapping" "on"</strong></p>
-<p><strong>Option "ButtonMapping" "1 1 3 4 5 6 7 0 0 0 0 0 0"</strong></p>
-<p><strong>EndSection</strong></p></td>
-</tr>
-</tbody>
-</table>
+1. Gå till [eps.skola.engelholm.se](https://eps.skola.engelholm.se/) och hämta användarnamn och lösenord för eduroam. Spara uppgifterna.
 
-Ändra raden med "ButtonMapping" till de värden som anges ovan.
+   ![Sidan där användaridentitet och lösenord för eduroam visas.](../.img/manjaro-linux/installation-av-manjaro-eduroam-uppgifter.png)
 
-### Installera eduroam (WiFi)
+2. Gå till [cat.eduroam.org](https://cat.eduroam.org/) och klicka på **Click here to download your eduroam® installer**.
+3. Sök efter Ängelholms kommun och klicka på den stora knappen för att ladda ned installationsprogrammet.
 
-1.  Gå till [<u>https://eps.skola.engelholm.se/</u>](https://eps.skola.engelholm.se/) och hämta användarnamn och lösen för eduroam. Spara uppgifterna!\
-    ![](../.img/manjaro-linux/installation-av-manjaro-14.png)
+   ![eduroam CAT med Ängelholms kommun vald och knappen för att ladda ned installationsprogrammet.](../.img/manjaro-linux/installation-av-manjaro-eduroam-cat.png)
 
-2.  Gå till [<u>https://cat.eduroam.org/</u>](https://cat.eduroam.org/) för att hämta installatiomsprogrammet för Ängelholms kommun. Välj "Click here to download your eduroam® installer"
+4. Öppna terminalen, gå till mappen där filen sparades och kör den:
 
-3.  I fönstret som öppnas söker du efter Ängelholms Kommun. Klicka på den stora knappen så laddas programmet ner,\
-    ![](../.img/manjaro-linux/installation-av-manjaro-15.png)
+   ```sh
+   cd ~/Hämtningar
+   python eduroam-linux-Angelholms_kommun-Personal_och_elever.py
+   ```
 
-4.  Öppna terminalen och gå till katalogen där programmet sparades. Skriv
+   Filnamnet och mappen kan skilja sig åt. Kontrollera dem med `ls`.
 
-|                                                                   |
-|-------------------------------------------------------------------|
-| **python eduroam-linux-Angelholms_kommun-Personal_och_elever.py** |
+5. Ange användaridentiteten från steg 1 när installationsprogrammet frågar efter den.
+6. Öppna **Systeminställningar → Nätverk → Anslutningar** och markera **eduroam**. Skriv `sp@skola.engelholm.se` i fältet **Anonym identitet** på fliken **WIFI-säkerhet**.
 
-5.  Under installationen anger du användaridentiteten du fick under punkt 1.
+   ![Anslutningsinställningarna för eduroam med fältet Anonym identitet markerat.](../.img/manjaro-linux/installation-av-manjaro-eduroam-identitet.png)
 
-6.  Gå in i programmet ***Systeminställningar***. Välj ***Nätverk/Anslutningar*** och markera **eduroam**. I rutan "Anonym Identitet" skriver du in "sp@skola.engelholm.se".
+### Installera Java och Eclipse
 
-![](../.img/manjaro-linux/installation-av-manjaro-16.png)
+Java-utvecklingsmiljön (JDK) och Eclipse installeras enligt [Introduktion till Programmering 1](../../programmering-1/01-introduktion/introduktion-till-programmering.md#installera-java-development-kit-jdk).[^openjdk]
 
-### Installera OpenJava
+Eclipse finns i AUR, som du först aktiverar i **Lägg till/Ta bort programvara**:
 
-Öppna **Terminal** och skriv in
+1. Öppna **Inställningar** från menyn (☰) uppe till höger.
+2. Välj **Tredje part** och aktivera **AUR**.
 
-|  |
-|----|
-| sudo pacman -S jre-openjdk-headless jre-openjdk jdk-openjdk openjdk-doc openjdk-src |
+   ![Inställningarna för tredjepartsprogram med stöd för AUR, Flatpak och Snap aktiverat.](../.img/manjaro-linux/installation-av-manjaro-aur.png)
 
-### Installera Eclipse
+3. Stäng programmet och öppna det igen. Sök efter och installera `eclipse-java-bin`.[^aur]
 
-Öppna programmet **Lägg till/Ta bort program** och öppna **Inställningar** från menyn (☰) uppe till höger. Välj Tredje part och aktiver **AUR**, **Flatpack** och **Snap** som bilden visar.
+## Installera om Linux
 
-![](../.img/manjaro-linux/installation-av-manjaro-17.png)
+Om du vill installera om Linux tar du först bort Linux startpost från EFI-partitionen. Starta sedan från USB-minnet och följ [Installera Manjaro](#installera-manjaro) igen.
 
-Stäng ner programmet och öppna igen. Sök och installera **eclipse-java-bin.**
+### Ta bort startposten från EFI-partitionen
 
-## Ominstallation av Linux
+1. Tryck **Windows + X**, välj **Terminal (administratör)** och kör:
 
-Om du vill installera Linux på nytt på din dator behöver du först ta bort boot-filerna från EFI partitionen innan du installerar på nytt (se nedan). Därefter är det bara att boota från USB-stickan med Linux och följa guiden "Installation av Manjaro" ovan
+   ```powershell
+   bcdedit /enum firmware
+   ```
 
-#### Ta bort boot-filer från EFI-partitionen
+2. Leta upp posten för Manjaro. Den har sökvägen `\EFI\Manjaro\grubx64.efi`.
 
-- Tryck **Windows + x**. Välj **Terminal (administratör)** och skriv in
+   ![Utdata från bcdedit där posten för Manjaro och dess identifierare är markerade.](../.img/manjaro-linux/installation-av-manjaro-bcdedit.png)
 
-  - ***bcdedit /enum firmware***
+3. Kopiera värdet för `identifier` och ta bort posten. Med identifieraren på bilden blir kommandot:
 
-och tryck därefter på Enter-knappen.
+   ```powershell
+   bcdedit /delete "{9dad17fa-fc0d-11eb-84f4-806e6f6e6963}"
+   ```
 
-- Leta reda på rätt boot-filen. I mitt fall den gulmarkerade.\
-  ![](../.img/manjaro-linux/installation-av-manjaro-18.png)
+## Problem och lösningar
 
-- Kopier "identifier" och skriv (i mitt fall)
+### Klockan visar fel i Windows eller Linux
 
-  - bcdedit /delete "{9dad17fa-fc0d-11eb-84f4-806e6f6e6963}"
+Windows utgår från att datorns hårdvaruklocka går efter lokal tid, medan Linux utgår från UTC. Därför visar ofta det ena systemet fel tid efter att du har använt det andra. [Fix Time Differences in Ubuntu & Windows Dual Boot](https://itsfoss.com/wrong-time-dual-boot/) visar hur du får båda systemen att räkna likadant, till exempel med:[^rtc]
 
-Tryck på enter så är den borta.
+```sh
+timedatectl set-local-rtc 1 --adjust-system-clock
+```
 
-## Problem med lösningar
+### BIOS fryser när du trycker F2
 
-### Tiden i Windows och/eller Linux visar fel
+Filmen [Windows 10 - Repair EFI Partition](https://www.youtube.com/watch?v=l_I4K2-Rr_Y) visar hur du återställer EFI-partitionen, vilket kan lösa problemet.
 
-Vanligt fel och beror på att Windows förutsätter att hårdvaruklocka är satt till lokal tid medans Linux antar att den är satt till UTF tid.
+### Manjaro startar inte
 
-Lösning: [<u>https://itsfoss.com/wrong-time-dual-boot/</u>](https://itsfoss.com/wrong-time-dual-boot/)
+Det händer ibland efter en Windows-uppdatering.
 
-### Bios fryser vid boot, F2
+#### Lösning 1: Återställ BIOS-inställningarna
 
-[<u>https://www.youtube.com/watch?v=l_I4K2-Rr_Y</u>](https://www.youtube.com/watch?v=l_I4K2-Rr_Y)
+Windows-uppdateringar kan ändra BIOS-inställningarna.
 
-### Fixa problem med boot av Manjaro
+1. Tryck **Windows + X**, välj **Terminal (administratör)** och kör:
 
-Uppstår ibland efter att Windows uppdateras.
+   ```powershell
+   bcdedit /set safeboot minimal
+   ```
 
-#### Lösning 1 Vanligaste problemet
+2. Starta om och gör om stegen i BIOS från [Förbered disken för Manjaro](#förbered-disken-för-manjaro), steg 6–10.
+3. När Windows har startat i felsäkert läge öppnar du **Terminal (administratör)** och kör:
 
-- Tryck **Windows + x**. Välj **Windows PowerShell (administratör)** och skriv in
+   ```powershell
+   bcdedit /deletevalue safeboot
+   ```
 
-  - ***bcdedit /set safeboot minimal***
+4. Starta om och kontrollera att allt fungerar.
 
-och tryck därefter på Enter-knappen.
+#### Lösning 2: Installera om startprogrammet GRUB
 
-- Öppna BIOS genom att starta om datorn och håll nere tangenten **F2**. OBS! I BIOS kan endast tangentbordet användas.
+Använd lösningen när Manjaro inte längre finns som alternativ i BIOS. Kontrollera först BIOS-inställningarna enligt lösning 1.
 
-- Gå till menyalternativet **Security** med piltangenterna. Välj
+1. Starta datorn från ett USB-minne med Manjaro.
+2. Anslut till internet.
+3. Lägg till svensk tangentbordslayout i **Systeminställningar → Tangentbord** och flytta den överst.
+4. Öppna terminalen. Visa diskens partitioner, så att du kan kontrollera att rätt partitioner monteras i nästa steg:
 
-  - **Set Supervisor Password**, välj lösenordet "**1234**". Vi gör detta för att få tillgång till fler alternativ.
+   ```sh
+   lsblk -o PATH,PTTYPE,PARTTYPE,FSTYPE,PARTTYPENAME
+   ```
 
-  - Om Menyerna i punkterna nedan inte fungerar att ändra. Spara i så fall med **F10**. Nu startar datorn om. Tryck F2 regelbundet för att logga in i BIOS igen.
+5. Gå in i den installerade Manjaro-miljön:
 
-- Gå till menyalternativet **Main** med piltangenterna. Välj
+   ```sh
+   sudo manjaro-chroot -a
+   ```
 
-  - **F12 Boot Menu**, sätt till **Enabled**.
+6. Installera om GRUB och uppdatera startmenyn:[^grub]
 
-  - **Fast Boot** till **Disabled**
+   ```sh
+   grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=manjaro --recheck
+   update-grub
+   ```
 
-  - tryck tangenterna **Ctrl + s** och sätt **SATA Mode** till **AHCI**. // Om alt. finns
+7. Skriv `exit`, starta om datorn och ta ut USB-minnet.
 
-- Gå till menyalternativet **Boot** med piltangenterna. Och välj
+### Windows startar långsamt efter ny Linux-installation
 
-  - **Secure Boot** till **Disabled**.
+Om du installerar en annan Linuxdistribution ska du först ta bort den gamla startposten från EFI-partitionen; se [Ta bort startposten från EFI-partitionen](#ta-bort-startposten-från-efi-partitionen). Det går också att återställa EFI-partitionen enligt filmen under [BIOS fryser när du trycker F2](#bios-fryser-när-du-trycker-f2).
 
-- Tryck **F10** för att avsluta och spara.
+## Läs mer
 
-- Nu startar Windows om i felsäkert läge.
+Fler filmer och länkar om Manjaro finns i [gruppens README](README.md#läs-mer).
 
-- Tryck **Windows + x**. Välj **Windows PowerShell (administratör)** och skriv in
+### Filmer
 
-  - **bcdedit /deletevalue safeboot**
+- [Manjaro: dual boot with Windows 10](https://www.youtube.com/watch?v=bpmYrZHNfx0): Installation av Manjaro bredvid Windows, som guiden delvis bygger på. Filmen skapar ingen swappartition.
 
-och tryck därefter på Enter-knappen.
+### Externa resurser
 
-- Starta om och kontrollera att allt fungerar.
+- [Things to do after installing Manjaro](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm): Fler inställningar och program att lägga till efter installationen.
+- [Restore the GRUB Bootloader](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader): Manjaro-wikins instruktioner för att reparera startprogrammet.
 
-#### Lösning 2 Då boot-alternativet för Manjaro försvunnit i bios
+[^lokalt-konto]: Microsoft har tagit bort flera genvägar för att skapa lokala konton under installationen av Windows 11, så tillvägagångssättet ändras mellan versioner.
 
-Börja med att kontrollera om bios-inställningarna har ändrats. **Se ovan!**
+[^bitlocker]: Windows kontrollerar startmiljön och ber om återställningsnyckeln om den ändras, till exempel när Secure Boot stängs av. [Microsoft om BitLockers återställning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview).
 
-**ALTERNATIVT med <span class="mark">manjaro-chroot</span>**
+[^felsaker]: Windows behöver starta i felsäkert läge en gång efter att **SATA Mode** har ändrats till AHCI. Annars kan Windows sakna rätt drivrutin och inte starta.
 
-1.  Starta datorn med usb-version av Manjaro (KDE Plasma)\
-    För att skapa bootbar usb :\
-    1\) Hämta KDE Plasma från [<u>https://manjaro.org/download/</u>](https://manjaro.org/download/)\
-    2\) Följ anvisningarna från filmen: [<u>https://youtu.be/cGERbZ7sqg4</u>](https://youtu.be/cGERbZ7sqg4)
+[^secure-boot]: Manjaro stöder inte Secure Boot utan extra konfiguration. [Manjaro-wikin om UEFI](https://wiki.manjaro.org/index.php?title=UEFI_-_Install_Guide).
 
-2.  Anslut till internet
+[^speglar]: Siffran anger hur många speglar som väljs. Den ursprungliga guiden använde kortformen `pacman-mirrors -f` utan siffra, som inte garanterar att speglarna är uppdaterade. [Manjaro-wikin om pacman-mirrors](https://wiki.manjaro.org/index.php?title=Pacman-mirrors).
 
-3.  Öppna Systeminställningar
+[^mittenklick]: Tidigare guider ändrade knappmappningen för styrplattan i en Xorg-konfigurationsfil, `/etc/X11/xorg.conf.d/30-touchpad.conf`. Det fungerar bara i en X11-session, och Plasma använder numera Wayland som standard. Vissa program, till exempel X11-program som körs via XWayland, kan fortfarande klistra in. [KDE-forumet om inställningen](https://discuss.kde.org/t/middle-click-paste-setting-where-is-it/40721).
 
-    1.  Inmatningsenheter/Tangentbord
+[^openjdk]: Den ursprungliga guiden installerade flera OpenJDK-paket på en gång med `pacman`. I dag räcker ett JDK-paket, som även innehåller körmiljön.
 
-    2.  Välj Layouter och Anpassa layouter
+[^aur]: AUR innehåller paket som användare har bidragit med och som inte granskas av Manjaro. [Manjaro-wikin om AUR](https://wiki.manjaro.org/index.php?title=Arch_User_Repository).
 
-    3.  Välj lägg till och alternativet Svensk
+[^rtc]: Kommandot får Linux att använda lokal tid i hårdvaruklockan, precis som Windows. Det är enklast, men Linux varnar för det eftersom sommartidsomställningar då kan bli fel. Alternativet är att få Windows att använda UTC, vilket kräver en ändring i registret.
 
-    4.  Se till att svenska hamnar överst.
-
-4.  Öppna Terminalen/Konsol.
-
-5.  <span class="mark">**\$ lsblk -o PATH,PTTYPE,PARTTYPE,FSTYPE,PARTTYPENAME**\
-    För eventuell kontroll att rätt saker mountas senare.</span>
-
-6.  <span class="mark">**\$ manjaro-chroot -a**\
-    Ev. kontrollera att rätta enheter mountades</span>
-
-7.  **<span class="mark">\# grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=manjaro --recheck --no-rs-codes --verbose</span>**
-
-8.  **<span class="mark">\# update-grub</span>**
-
-9.  <span class="mark">starta om datorn och allt bör fungera</span>
-
-[<u>https://wiki.manjaro.org/index.php/GRUB/Restore_the_GRUB_Bootloader</u>](https://wiki.manjaro.org/index.php/GRUB/Restore_the_GRUB_Bootloader)
-
-### Windows laddar långsamt/ Installation av ny Linux-distribution
-
-Om du installerar ett nytt linuxsystem måste man se till att ta bort startprogrammet (boot-loader) för operativsystemet (Linux) från EFI partitionen. Se länk nedan. Alternativt kan man återställa EFI. Detta visas i filmen ovan (Bios fryser vid boot)\
-[<u>https://www.makeuseof.com/tag/delete-boot-menu-options-windows/</u>](https://www.makeuseof.com/tag/delete-boot-menu-options-windows/)
-
-### **Det jag skriver bygger delvis på**\
-[<u>https://www.youtube.com/watch?v=bpmYrZHNfx0</u>](https://www.youtube.com/watch?v=bpmYrZHNfx0)
-
-Installationen av manjaro (utan swap).
-
-[<u>https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm</u>](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm)
+[^grub]: Den ursprungliga guiden hade även alternativen `--no-rs-codes` och `--verbose`. `--no-rs-codes` gäller bara BIOS-installationer och påverkar inte UEFI. [Manjaro-wikin om GRUB](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader).
