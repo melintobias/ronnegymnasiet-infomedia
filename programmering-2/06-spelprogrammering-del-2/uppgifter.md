@@ -1,59 +1,56 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i spelprogrammering del 2
+kurs: programmering-2
+moment: 06-spelprogrammering-del-2
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, arv, bildfrekvens]
+---
 
-Redovisas muntligt i samband med det praktiska.
+# Uppgifter i spelprogrammering del 2
 
-1.  Varför skapar vi den abstrakta klassen ***Entity*** till spelet?
+_Programmering 2 · Moment 6 · Spelprogrammering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-# Praktiska uppgifter
+Utgå från spelexemplet i [genomgången](spelprogrammering.md). Redovisa teorifrågan muntligt tillsammans med uppgifterna. Förklara vad den abstrakta klassen `Entity` bidrar med och varför olika spelfigurer kan förflytta sig på olika sätt.
 
-### Uppgift 1
+## Praktiska uppgifter
 
-Se till att första delen av vårt spelprojekt fungerar och kan köras. Du skall alltså skriva in nödvändig kod ( i teorihäftet).
+### Uppgift 1. Kör spelexemplet
 
-### Uppgift 2
+Starta spelet och kontrollera att skeppet visas och kan styras åt båda hållen.
 
-Se till att skeppet hamnar längst ner i bilden när programmet startar. Ca 10 px från nederkant och i mitten av spelplanen i x-led. Detta skall fungera även om spelskärmens bredd och höjd ändras.
+### Uppgift 2. Placera skeppet vid start
 
-Tips för att lösa detta\
-gameScreen.getWidth()\
-gameScreen.getHeight()\
-shipImg.getWidth(**null**)\
-shipImg.getHeight(**null**)
+Placera skeppet mitt i sidled och 10 pixlar ovanför nedre kanten. Använd `gameScreen.getWidth()`, `gameScreen.getHeight()` och bildens bredd och höjd. Prova två olika fönsterstorlekar.
 
-### Uppgift 3
+### Uppgift 3. Håll skeppet på spelplanen
 
-Skeppet kan tyvärr åka utanför skärmen. Åtgärda detta genom att göra “lämpliga” förändringar i klasserna.
+Lägg till `getWidth` och `getHeight` i `Entity` och returnera bildens bredd respektive höjd i pixlar. Begränsa skeppets x-position så att hela bilden stannar i fönstret även när ett uppdateringssteg är ovanligt stort.
 
-Lägg till metoderna ***getWidth*** och ***getHeight*** i klassen ***Entity***. Dessa ska returnera bildens höjd och bredd.
+### Uppgift 4. Lägg till en fallande figur
 
-### Uppgift 4
+Skapa `AlienEntity` som ärver från `Entity`. Sätt riktningen till 0 i x-led och 1 i y-led. Låt figuren röra sig nedåt med 20 pixlar per sekund och stanna strax innan dess bild når nedre kanten. Lägg [alien.png](https://data.egyweb.se/graphics/alien.png) i resursmappen och använd bilden för att visa ett objekt av klassen.
 
-Skapa en klass *AlienEntity* som ärver från *Entity*. En *AlienEntity* skall alltid röra sig nedåt med hastigheten 20 px/s. När vår alien är nära nedre kant skall rörelsen upphöra.
+### Uppgift 5. Samla figurerna
 
-I konstruktorn skall du sätta värden för *dx* och *dy* för att rörelseriktningen skall bli korrekt och starta när aliensobjekt läggs in.
+Skapa fem fallande figurer på olika positioner. Lägg dem och skeppet i en `ArrayList<Entity>` med namnet `spriteList`. Lägg skeppet först och anropa `move` för varje figur i listan. Skicka hela listan till `GameScreen.render`.
 
-Skapa ett alien-objekt till ditt spel (*GameMain*). Bilden skall ligga i katalogen ***resources***
+### Uppgift 6. Prova olika bildfrekvenser
 
-### Uppgift 5
+Använd begränsningen från genomgången och prova 30 respektive 60 FPS. Mät den faktiska bildfrekvensen genom att räkna renderade bilder under ett tidsintervall. Jämför hur långt en figur hinner röra sig på en sekund i båda fallen.
 
-Lägg upp 5 st alien-objekt i ditt spel på olika positioner. Alla Entity, även ship, skall läggas i en och samma ***ArrayList*** som du döper till ***spriteList***.
+### Uppgift 7. Undersök positionens typ
 
-Nu måste alla spelfigurers move-metod anropas i update-metoden. I nuläget anropas enbart ship.move.
+↗ Förklara varför positionerna lagras som `double`. Prova i en kopia av projektet att använda `int` och jämför vad som händer med små förflyttningar per uppdatering.
 
-I metoden ***render*** skall nu anropas med ***spriteList*** som parameter. Placera ship på 1:a position i arraylist'en.
+Visa spelet för läraren och förklara hur arv och dynamisk bindning används när figurerna uppdateras och ritas.
 
-### Uppgift 6
+## Läs mer
 
-Implementera så att spelet arbetar med FPS.
-
-### Uppgift 7 (↗)
-
-I klassen Entity finns koordinaterna (xPos och yPos) för var spelfiguren skall ligga på skärmen. Man kan tycka att dessa borde deklareras som heltal (int). Men jag har valt att deklarera dessa som flyttal (double). Varför?
-
-Prova gärna att ändra deklarationen av x- och yPos till int. Du kommer att få ändra deklarationer på några fler ställen för att få programmet att fungera.
-
-Gå igenom spelet så att du kan förklara hur det fungerar och koppla det till avsnittet om objektorientering.
-
-Redovisa för din lärare!
-
-###
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
