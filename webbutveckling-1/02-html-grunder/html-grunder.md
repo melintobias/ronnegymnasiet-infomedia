@@ -27,7 +27,7 @@ Attribut anges i starttaggen. I `<a href="https://www.dn.se/">Dagens Nyheter</a>
 
 ## Dokumentets grundstruktur
 
-Börja dokumentet med `<!doctype html>`. Deklarationen får webbläsaren att använda standardläget.[^doctype] Ange sidans språk i `html`, lägg titel och andra uppgifter om dokumentet i `head` och lägg sidans innehåll i `body`.
+Börja dokumentet med `<!doctype html>`. Deklarationen får webbläsaren att använda standardläget.[^doctype] Ange sidans språk i `html`. Lägg titel och andra uppgifter om dokumentet i `head` och sidans innehåll i `body`.
 
 Ange `<meta charset="utf-8">` tidigt i `head` och spara filen som UTF-8. UTF-8 använder en till fyra byte per Unicode-kodpunkt. Fel teckenkodning kan göra att exempelvis Å, Ä eller Ö visas som flera felaktiga tecken.[^kodning] [HTML-standarden om kodning](https://html.spec.whatwg.org/multipage/semantics.html#charset) och [Encoding Standard](https://encoding.spec.whatwg.org/).
 
@@ -92,7 +92,7 @@ Spara HTML-filer med ändelsen `.html`. Det är vanligt att döpa startsidan til
 - **Rubriker.** Använd `h1` för sidans huvudrubrik och `h2` till `h6` för undernivåer. Välj nivå efter innehållets struktur.
 - **Text.** Använd `p` för stycken, `em` för betoning och `strong` för viktiga uppgifter. `sup` och `sub` används exempelvis i uttrycken x² och H₂O.
 - **Listor.** Använd `ul` när ordningen saknar betydelse och `ol` när ordningen hör till innehållet. Varje punkt är ett `li`. CSS kan styra hur listtecknen visas.
-- **Tabeller.** Använd `table` för data i rader och kolumner. `caption` namnger tabellen, `tr` skapar en rad, `th` markerar en rubrikcell och `td` innehåller data. `scope="col"` eller `scope="row"` anger vilka celler en rubrik gäller. `colspan` och `rowspan` låter en cell täcka flera kolumner eller rader. [W3C:s tabellguide](https://www.w3.org/WAI/tutorials/tables/).
+- **Tabeller.** Använd `table` för data i rader och kolumner. `caption` namnger tabellen. `tr` skapar en rad. `th` markerar en rubrikcell och `td` innehåller data. `scope="col"` eller `scope="row"` anger vilka celler en rubrik gäller. `colspan` och `rowspan` låter en cell täcka flera kolumner eller rader. [W3C:s tabellguide](https://www.w3.org/WAI/tutorials/tables/).
 - **Gruppering.** Använd `div` för att gruppera delar av sidan eller `span` för att gruppera en del av en text när det saknas ett mer beskrivande element.
 
 ### Länkar
