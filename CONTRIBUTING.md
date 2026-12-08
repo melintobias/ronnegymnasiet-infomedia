@@ -12,6 +12,7 @@ Samtliga dokument följer dessa källor i följande företrädesordning:
 
 1. [IT-ord](https://it-ord.computersweden.se/): för svenska IT-termer och översättning från engelska.
 2. [Myndigheternas skrivregler](https://www.isof.se/utforska/publikationer/publikationer/2014-01-01-myndigheternas-skrivregler): för övriga skrivfrågor.
+3. [Google Style Guides](https://google.github.io/styleguide/).
 
 ## Struktur
 
