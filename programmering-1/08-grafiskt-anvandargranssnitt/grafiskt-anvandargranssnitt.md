@@ -263,14 +263,12 @@ Miniräknaren använder två *layouthanterare* (layout managers). Hittills har v
 
 Varje yta i `BorderLayout` kan bara innehålla en komponent. I mittenytan lägger vi därför en `JPanel` med `GridBagLayout`, och i den placerar vi knapparna.
 
-```text
-+-----------------------------+
-|            NORTH            |
-+------+--------------+-------+
-| WEST |    CENTER    | EAST  |
-+------+--------------+-------+
-|            SOUTH            |
-+-----------------------------+
+```mermaid
+block-beta
+    columns 3
+    north["NORTH"]:3
+    west["WEST"] center["CENTER"] east["EAST"]
+    south["SOUTH"]:3
 ```
 
 1. Skapa ett nytt Javaprojekt. Högerklicka och välj ***New › Other***.
