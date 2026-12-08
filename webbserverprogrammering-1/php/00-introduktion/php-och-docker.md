@@ -293,7 +293,7 @@ sequenceDiagram
 ```
 
 1. Webbläsaren (klienten) begär `index.php` från servern.
-2. Webbservern läser sidan. PHP-koden körs, övrig HTML lämnas orörd.
+2. Webbservern läser sidan. PHP-koden körs. Övrig HTML lämnas orörd.
 3. Resultatet blir en ny sida som skickas till webbläsaren. Exemplet ovan blir:
 
    ```html
