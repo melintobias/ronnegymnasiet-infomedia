@@ -6,6 +6,7 @@ _Programmering 1 · Moment 10 · Algoritmer_
 
 - [Algoritmer](algoritmer.md) (genomgång)
 - [Övningar på sökning och sortering](ovningar.md) (övning)
+- [Uppgifter om algoritmer](uppgifter.md) (uppgift)
 
 ## Läs mer
 
