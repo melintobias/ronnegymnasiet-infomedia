@@ -82,11 +82,11 @@ for (String key : personMap.keySet()) {
 
 ## Stack och kö
 
-En stack följer principen LIFO, sist in först ut. `push` lägger ett element överst, `pop` tar bort det översta och `peek` hämtar det utan att ta bort det. Se [Stack](datastrukturer.md#stack).
+En stack följer principen LIFO, sist in först ut. `push` lägger ett element överst. `pop` tar bort det översta. `peek` hämtar det översta elementet utan att ta bort det. Se [Stack](datastrukturer.md#stack).
 
 ![Push lägger ett element överst i en stapel, och pop tar bort det översta elementet. Bild: Data stack.svg, Wikimedia Commons, allmän egendom.](../.img/09-datastrukturer/datastrukturer-stack.png)
 
-En kö följer principen FIFO, först in först ut. `add` lägger ett element sist, `poll` tar bort det första och `peek` hämtar det utan att ta bort det. Se [Queue, kö](datastrukturer.md#queue-kö).
+En kö följer principen FIFO, först in först ut. `add` lägger ett element sist. `poll` tar bort det första. `peek` hämtar det första elementet utan att ta bort det. Se [Queue, kö](datastrukturer.md#queue-kö).
 
 ![Add lägger ett element bakerst i kön, och poll tar bort elementet längst fram. Bild: efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.](../.img/09-datastrukturer/datastrukturer-ko.png)
 
