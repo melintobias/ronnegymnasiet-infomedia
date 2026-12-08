@@ -30,7 +30,7 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 | HTTP och samspel mellan klient och server | Förklara hur webbläsaren och servern utbyter data med GET, POST, cookies och sessioner. |
 | Datalagring i relationsdatabas | Lagra webbplatsens innehåll i en databas med minst två tabeller som hör ihop. |
 | Teckenkodning | Använd UTF-8 i sidorna och `utf8mb4` i databasen, så att Å, Ä, Ö och andra tecken visas rätt. |
-| Kodpraxis och separation av logik | Följ en kodstandard, kommentera koden och lägg databaskoden i en modell skild från sidorna. |
+| Kodpraxis och separation av logik | Följ en kodstandard och kommentera koden. Lägg databaskoden i en modell skild från sidorna. |
 | Kvalitetssäkring | Testa webbplatsens funktioner, säkerhet och kodkvalitet, både med tester och för hand. |
 | Grundläggande säkerhet | Hitta hot som SQL-injektion, XSS och sessionskapning och skydda webbplatsen mot dem. |
 
@@ -39,7 +39,7 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 | Förmåga | Exempel från momentet |
 | --- | --- |
 | Förklara tekniken | Förklara vid redovisningen hur din webbplats fungerar och hur den samspelar med webbläsaren och databasen. |
-| Planera och utvärdera | Gör en projektplan, revidera den vid behov och utvärdera arbetet och resultatet med förslag på förbättringar. |
+| Planera och utvärdera | Gör en projektplan och revidera den vid behov. Utvärdera arbetet och resultatet med förslag på förbättringar. |
 | Separera logik | Håll presentationen skild från övrig logik, som med `dbFunctions.php` eller `DbEgyTalk.php` i mallen. |
 | Strukturera och skriva kod | Skriv läsbar kod som följer en kodstandard och kommentera den utförligt. |
 | Lagra data mellan sidvisningar | Spara inloggningen i en session och användare, inlägg och kommentarer permanent i databasen. |
@@ -50,13 +50,13 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 
 Betyget på kursens praktiska delar grundar sig på slutprojektet. Skolverkets kriterier skiljer mellan nivåerna så här:
 
-- **Förklara tekniken:** E beskriver översiktligt, C utförligt och A utförligt och nyanserat.
-- **Planera och utvärdera:** E gör en enkel projektplan, en enkel dokumentation och en enkel utvärdering. C gör en genomarbetad plan som beskriver även arkitekturen, en noggrann dokumentation och en nyanserad utvärdering. A reviderar dessutom planen vid behov, beskriver mjukvarugränssnitten, dokumenterar utförligt och föreslår förbättringar.
+- **Förklara tekniken:** E beskriver översiktligt. C beskriver utförligt. A beskriver utförligt och nyanserat.
+- **Planera och utvärdera:** E gör en enkel projektplan, en enkel dokumentation och en enkel utvärdering. C gör en genomarbetad plan som beskriver även arkitekturen, en noggrann dokumentation och en nyanserad utvärdering. A reviderar dessutom planen vid behov och beskriver mjukvarugränssnitten. A dokumenterar även utförligt och föreslår förbättringar.
 - **Separera logik:** E skiljer presentationslogiken från övrig logik i begränsad utsträckning och utvecklar i samråd med handledaren. C och A skiljer logiken åt och utvecklar efter samråd.
-- **Strukturera och skriva kod:** E skriver delvis läsbar, översiktligt kommenterad kod. C följer en given kodstandard och kontrollerar kvaliteten med några tester. A kommenterar utförligt, håller god kvalitet och kontrollerar den med flera tester, även manuella.
+- **Strukturera och skriva kod:** E skriver delvis läsbar, översiktligt kommenterad kod. C följer en given kodstandard och kontrollerar kvaliteten med några tester. A kommenterar utförligt och håller god kvalitet. Kvaliteten kontrolleras med flera tester, även manuella.
 - **Lagra data:** E lagrar data mellan sidvisningar på ett enkelt sätt. C lagrar data permanent på ett enkelt sätt. A driver en helt databaserad webbplats eller en jämförbart avancerad produkt med en datalagring av viss komplexitet.
-- **Identifiera hot:** E identifierar ett fåtal hot och vidtar enkla åtgärder, C identifierar hot och vidtar åtgärder och A identifierar flera hot och vidtar avancerade åtgärder.
-- **Använda fackspråk:** E använder enkel terminologi med viss säkerhet, C terminologi med viss säkerhet och A terminologi med säkerhet.
+- **Identifiera hot:** E identifierar ett fåtal hot och vidtar enkla åtgärder. C identifierar hot och vidtar åtgärder. A identifierar flera hot och vidtar avancerade åtgärder.
+- **Använda fackspråk:** E använder enkel terminologi med viss säkerhet. C använder terminologi med viss säkerhet. A använder terminologi med säkerhet.
 
 ## Läs mer
 
