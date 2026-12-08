@@ -254,7 +254,16 @@ Person person2 = new Person();
 
 skapas två objekt i minnet, och `person1` och `person2` är **referenser** till dem. Instansvariablerna har samma namn i båda objekten, men de är olika variabler med olika innehåll.
 
-![Klassen Person som ritning med instansvariablerna name och age och metoden printInfo. Referensen person1 pekar på ett objekt med Henrik Bygren och 52, och person2 på ett objekt med Ewa Larsson och 32.](../.img/07-klasser-och-objekt/klasser-och-objekt-personer.png)
+```mermaid
+flowchart LR
+    klass["Klass: Person<br/>Instansvariabler: name och age<br/>Metod: printInfo()"]
+    subgraph minne[Objekt i minnet]
+        ett["name: Henrik Bygren<br/>age: 52<br/>printInfo()"]
+        tva["name: Ewa Larsson<br/>age: 32<br/>printInfo()"]
+    end
+    klass -->|person1| ett
+    klass -->|person2| tva
+```
 
 ### Konstruktorn
 

@@ -56,7 +56,16 @@ person1.age = 52;
 person1.printInfo();
 ```
 
-![Klassen Person som ritning. Referensen person1 pekar på ett objekt med Henrik Bygren och 52, och person2 på ett objekt med Ewa Larsson och 32.](../.img/07-klasser-och-objekt/klasser-och-objekt-personer.png)
+```mermaid
+flowchart LR
+    klass["Klass: Person<br/>Instansvariabler: name och age<br/>Metod: printInfo()"]
+    subgraph minne[Objekt i minnet]
+        ett["name: Henrik Bygren<br/>age: 52<br/>printInfo()"]
+        tva["name: Ewa Larsson<br/>age: 32<br/>printInfo()"]
+    end
+    klass -->|person1| ett
+    klass -->|person2| tva
+```
 
 ## Konstruktorn
 
