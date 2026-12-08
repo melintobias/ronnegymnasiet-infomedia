@@ -5,6 +5,7 @@ _Programmering 1 · Moment 9 · Datastrukturer_
 ## Innehåll
 
 - [Datastrukturer](datastrukturer.md) (genomgång)
+- [Uppgifter om datastrukturer](uppgifter.md) (uppgift)
 
 ## Läs mer
 
