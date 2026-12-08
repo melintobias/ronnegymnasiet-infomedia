@@ -1,0 +1,62 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Doto (SIL Open Font License 1.1), se font/OFL.txt */
+@font-face {
+  font-family: lcd;
+  src: url(../font/Doto.ttf) format("truetype");
+  font-weight: 100 900;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+}
+
+main {
+}
+
+/* Displayen */
+#lcd {
+  display: block;
+  min-height: 6rem;
+  margin-bottom: 10px;
+  padding: 10px 4px;
+  font-family: lcd, monospace;
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-align: right;
+  color: green;
+  background-color: black;
+  border: 1px solid yellow;
+  border-radius: 4px;
+}
+
+main section#keyBoard {
+  /* Grid eller liknande */
+}
+
+#clear {
+  grid-column: span 4;
+}
+
+@media (max-width: 767px) {
+  body {
+  }
+
+  main {
+  }
+
+  #lcd {
+  }
+}
+
+@media (max-width: 339px) {
+  main {
+  }
+}

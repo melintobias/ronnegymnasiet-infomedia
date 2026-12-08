@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kalkylator</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+
+    <!-- PWA-inställningar -->
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="icons/icon-192x192.png" sizes="192x192" />
+
+    <!-- iOS -->
+    <link rel="apple-touch-icon" href="icons/icon-180x180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Kalkylator" />
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js");
+      }
+    </script>
+  </head>
+
+  <body>
+    <main>
+      <output id="lcd"></output>
+      <section id="keyBoard" aria-label="Tangentbord">
+        <button type="button" id="b7">7</button>
+        <button type="button" id="b8">8</button>
+        <button type="button" id="b9">9</button>
+        <button type="button" id="add">+</button>
+
+        <button type="button" id="b4">4</button>
+        <button type="button" id="b5">5</button>
+        <button type="button" id="b6">6</button>
+        <button type="button" id="sub">-</button>
+
+        <button type="button" id="b1">1</button>
+        <button type="button" id="b2">2</button>
+        <button type="button" id="b3">3</button>
+        <button type="button" id="mul">x</button>
+
+        <button type="button" id="comma">,</button>
+        <button type="button" id="b0">0</button>
+        <button type="button" id="enter">=</button>
+        <button type="button" id="div">/</button>
+
+        <button type="button" id="clear">CLEAR</button>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,63 +1,101 @@
-## Om Projekten
+---
+titel: "Miniprojekt 3: Kalkylator"
+kurs: webbutveckling-1
+moment: 06-javascript
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, css, responsiv-design, pwa, git, miniprojekt]
+---
 
-Välj ett av projekten.
+# Miniprojekt 3: Kalkylator
 
-Det 2:a projektet, kontaktkort, är av mer grundläggande karaktär.
+_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-### Projekt Kalkylator, en Mobilapp
+## Välj projekt
 
-Tanken är att ni skall göra en miniräknare som främst är anpassad för mobiler. Den skall naturligtvis även fungera på en "vanlig" desktop.
+Välj ett av projekten nedan. Det andra projektet, kontaktkortet, är mer grundläggande.
 
-***Kodmallen som du laddar ner kommer innehålla ett antal filer och kataloger som du inte kommer använda i början på projektet. Dessa är till för att kunna skapa en mobilapp (pwa) på din webbsida. Hur vi gör detta kommer vi titta på när projektet är färdigt.***
+Det viktigaste är inte att projektet fungerar perfekt, utan att du får in en del funktionalitet och löser problemen självständigt. Om du använder kod från nätet ska du ange källan. Sådan kod värderas lägre än en egen lösning, även om den egna lösningen är sämre.
 
-Ni kommer endast jobba med filerna **js/script.js** och **css/style.css**.
+Du redovisar all kod och visar att du förstår den. Fokus ligger på den kod du själv har skrivit.
 
-- Arbetet kan ske enskilt eller i grupp om två.
+## Projekt 1: Kalkylator som mobilapp
 
-- Projektet skall ligga på GitHub och Git skall användas.
+Bygg en miniräknare som i första hand är anpassad för mobilen. Den ska även fungera på en vanlig dator.
 
-- **Om grupp om 2 personer.** För att dela upp arbetet bör en person arbeta med CSS och den andra med JavaScript.
+![Kalkylatorn i mobilläge. Överst finns en svart display med gröna siffror. Under den finns knapparna 0–9, decimalkomma, de fyra räknesätten, likhetstecken och en bred CLEAR-knapp längst ned.](../.img/06-javascript/miniprojekt-3-kalkylator.png)
 
-- Grunden till koden ligger på: [<u>https://github.com/ByHe/wu-1-calculator-app</u>](https://github.com/ByHe/wu-1-calculator-app)
+- Arbeta enskilt eller i grupp om två. I en grupp om två bör den ena arbeta med CSS och den andra med JavaScript.
+- Utgå från startmallen [wu-1-calculator-app](kod/wu-1-calculator-app/README.md), som bygger på Henrik Bygrens [original på GitHub](https://github.com/ByHe/wu-1-calculator-app).[^typsnitt] Mallen innehåller också filer för att göra kalkylatorn till en installerbar webbapp (PWA). Dem behöver du först när kalkylatorn är klar.
+- Arbeta bara i filerna `js/script.js` och `css/style.css`. Ändra ingenting i `index.html`.
+- Kalkylatorn ska likna den på bilden, som visar mobilläget.
+- Lägg projektet på GitHub och använd Git.
 
-- Inget får ändras i filen index.html.![](../.img/06-javascript/miniprojekt-3-1.png)
+### Kom igång
 
-- Kalkylatorn skall likna den som visas på bilden. Bilden visar i mobilläge.
+**Person 1**
 
-- Start-upp, ***Person 1*** (Följ anvisningarna i teorin)
+1. Hämta startmallen och öppna mappen i VS Code.
+2. Skapa ett nytt, tomt repo för projektet på GitHub. [Skapa ett repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
+3. I en grupp om två bjuder du in person 2 som medarbetare under **Settings → Collaborators**. [Bjud in medarbetare](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository).
+4. Skapa ett lokalt repo, gör en första commit och pusha projektet till GitHub.
 
-  - Ladda ner projektet.
+**Person 2**
 
-  - Skapa ett projekt i VS Code
+1. Acceptera inbjudan från person 1 på GitHub.
+2. Klona projektet. [Klona ett repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
 
-  - Skapa ett nytt tomt repository för projektet på GitHub.
+### Tips
 
-  - **Om grupp om 2 personer.** Se till att välja in Person 2 som medarbetare (Inställningar/Medarbetare).
+- Displayens värde är en sträng. Gör om den till ett tal med `Number()` innan du räknar. Byt först decimalkommat mot en punkt, eftersom JavaScript skriver decimaltal med punkt.
+- Spara det första talet och räknesättet i variabler när användaren trycker på en räknesättsknapp. Räkna ut resultatet när användaren trycker på `=`.
+- Använd inte `eval()` för att räkna ut resultatet.[^eval]
+- Tangentbordet kan byggas med CSS Grid. [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout).
 
-  - Ladda upp (push) projektet till GitHub.
+### Gör kalkylatorn till en app
 
-- Start-upp, ***Person2*** (Följ anvisningarna i teorin)
+När kalkylatorn är klar publicerar du den med GitHub Pages och installerar den som en app i mobilen. Filmen [Kalkylator som app](https://youtu.be/5euEH5anvP8) visar hur. Startmallens [README](kod/wu-1-calculator-app/README.md#publicera-som-pwa) beskriver stegen.[^android]
 
-  - Se till att bli projektmedarbetare på GitHub. Detta görs av ***Person 1***.
+## Projekt 2: Kontaktkort
 
-  - Clona projektet.
+Bygg ett digitalt kontaktkort för mobilen.
 
-Det viktigaste är inte att miniräknaren skall fungera perfekt utan att ni lyckas få in viss funktionalitet och löser problemen självständigt. Om ni tar kod från "nätet" skall detta naturligtvis anges och rankas inte lika högt som egna "sämre" lösningar.
+- Arbeta självständigt.
+- Lägg projektet på GitHub och använd Git.
+- Anpassa kortet till olika skärmstorlekar på mobiler. Ta också hänsyn till surfplattor.
+- Kortet ska innehålla
+  - ett sidhuvud med en logotyp och rubriken ”Kontakt”,
+  - en bild, ett namn och en kort beskrivning, till exempel yrke eller skola,
+  - e-postadress och telefonnummer med ikoner,
+  - två rutor med adresser, till exempel ”Arbete” och ”Hem”, med en knapp som visar vägen i en kartapp,
+  - en sidfot med knappar för att ringa, skicka sms och skicka e-post.
+- Byt logotyp och övrigt innehåll så att kortet passar dig. Webbplatsen är offentlig, så använd påhittade uppgifter i stället för din riktiga adress och ditt riktiga telefonnummer.[^gdpr]
 
-All kod skall redovisas där ni visar att ni förstår all kod. Fokus ligger på den kod man själv skrivit.
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-**När ni är klara skall ni öppna ett konto på github.com och skapa en mobilapp (pwa). [<u>Se filmen till miniprojektet</u>](https://youtu.be/5euEH5anvP8).**
+## Läs mer
 
-**Om du har en Androidtelefon så ställ in utväcklarläge:** [<u>https://livetstrad.com/sa-har-aktiverar-du-utvecklarlage-pa-android/</u>](https://livetstrad.com/sa-har-aktiverar-du-utvecklarlage-pa-android/)
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-### Projekt Kontaktkort
+### Filmer
 
-- I detta projekt arbetar du självständigt.
+- [Kalkylator som app](https://youtu.be/5euEH5anvP8) beskriver hur kalkylatorn blir en installerbar webbapp (PWA).
 
-- Projektet skall ligga på GitHub och Git skall användas.
+### Externa resurser
 
-- Kontantkortet skall likna den som visas på bilden. Bilden visar i mobilläge. Självklart byter du logotyp m.m. så att kortet passar dig.
+- [MDN om progressiva webbappar](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps) förklarar vad en PWA är och vad manifest och service worker gör.
+- [MDN om att göra en PWA installerbar](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) listar vad som krävs för att webbläsaren ska erbjuda installation.
 
-- Viktigt att anpassa för olika skärmstorlekar för olika mobiler. Ta även hänsyn till surfplattor.
+[^typsnitt]: Originalet använder typsnittet Subway Ticker, som bara är fritt för personligt bruk. Startmallen använder i stället [Doto](https://fonts.google.com/specimen/Doto), som har den öppna licensen [SIL Open Font License](https://openfontlicense.org/) och får delas vidare.
 
-![](../.img/06-javascript/miniprojekt-3-2.png)
+[^eval]: `eval()` kör en sträng som JavaScript-kod. Det är svårt att kontrollera vad som körs, och om strängen kan påverkas av någon annan kan det leda till att skadlig kod körs. `eval()` gör också koden långsammare och svårare att felsöka; se [MDN om eval](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_direct_eval!).
+
+[^android]: Originalet länkade till en guide om att aktivera utvecklarläget på Android. Utvecklaralternativ och USB-felsökning behövs bara om du vill felsöka appen i mobilen från datorns webbläsare; se [Androids utvecklaralternativ](https://developer.android.com/studio/debug/dev-options) och [fjärrfelsökning med Chrome](https://developer.chrome.com/docs/devtools/remote-debugging).
+
+[^gdpr]: Adress och telefonnummer är personuppgifter. [Lagar, bestämmelser och etik](../07-lagar-och-bestammelser/lagar-och-bestammelser.md) tar upp vad som gäller när personuppgifter publiceras.
