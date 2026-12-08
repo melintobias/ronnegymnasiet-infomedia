@@ -27,7 +27,10 @@ _Programmering 1 · Moment 4 · Arrayer · Genomgång · [Henrik Bygren](https:/
 
 För att förklara skillnaden mellan vanliga variabler och arrayer kan vi likna en variabel vid en låda. Lådan har ett namn och ett innehåll.
 
-![En låda med namnet tal som innehåller värdet 56.](../.img/04-arrayer/arrayer-variabel.png)
+```mermaid
+flowchart RL
+    varde[56] --> variabel[tal]
+```
 
 Det motsvarar:
 
@@ -41,7 +44,17 @@ tal = 56;
 
 En array kan liknas vid en byrå med ett bestämt antal lådor. Varje låda har ett index, så att man kan skilja lådorna åt.
 
-![En byrå med namnet talArray och fem lådor med index 0 till 4. Lådorna innehåller 56, 12, 11, 20 och 32.](../.img/04-arrayer/arrayer-byra.png)
+```mermaid
+block-beta
+    columns 2
+    array["talArray"]:2
+    index["Index"] varde["Värde"]
+    i0["0"] v0["56"]
+    i1["1"] v1["12"]
+    i2["2"] v2["11"]
+    i3["3"] v3["20"]
+    i4["4"] v4["32"]
+```
 
 En array med namnet `talArray` och plats för fem heltal deklareras och fylls så här:
 
@@ -197,7 +210,13 @@ array[0] = array[length - 1]
 array[length - 1] = temp
 ```
 
-![Arrayen 6, 3, 7, 1 med index 0 till 3. Pil 1 kopierar 6 till temp. Pil 2 kopierar 1 till index 0. Pil 3 kopierar temp till index 3.](../.img/04-arrayer/arrayer-swap.png)
+```mermaid
+flowchart TB
+    fore["Index: 0, 1, 2, 3<br/>Värden: 6, 3, 7, 1"]
+    fore -->|"1. Kopiera 6 från index 0 till temp"| steg1["Array: 6, 3, 7, 1<br/>temp = 6"]
+    steg1 -->|"2. Kopiera 1 från index 3 till index 0"| steg2["Array: 1, 3, 7, 1<br/>temp = 6"]
+    steg2 -->|"3. Kopiera 6 från temp till index 3"| efter["Array: 1, 3, 7, 6"]
+```
 
 Värdet i `array[0]` sparas i `temp`, eftersom det skrivs över när det sista elementets värde kopieras till `array[0]`.
 
