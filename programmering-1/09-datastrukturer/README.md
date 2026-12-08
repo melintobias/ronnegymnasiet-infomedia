@@ -7,6 +7,7 @@ _Programmering 1 · Moment 9 · Datastrukturer_
 - [Datastrukturer](datastrukturer.md) (genomgång)
 - [Uppgifter om datastrukturer](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för datastrukturer](formagor-och-innehall.md) (bedömningsstöd)
+- [Datastrukturer i korthet](datastrukturer-bildspel.md) (genomgång)
 
 ## Läs mer
 
