@@ -1,69 +1,61 @@
-## Slide 1
+---
+titel: Gränssnitt i spelet
+kurs: programmering-2
+moment: 03-objektorienterad-programmering-del-1
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, gränssnitt, polymorfism]
+---
 
-Gränsnittet  Drawable
+# Gränssnitt i spelet
 
-public Interface  Drawable {
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-	 public void  draw (Graphics2D  g );
+## Från objekt till bild
 
+Spelbibliotekets `GameScreen` öppnar ett fönster med en rityta. Gränssnittet `Drawable` anger att ett objekt kan rita sig med metoden `draw(Graphics2D g)`. När du skickar objektet till `render` ger biblioteket objektet tillgång till ritytans grafikkontext. För en `ImgContainer` ritar `draw` ut den lagrade bilden på objektets koordinater.
+
+Använd samma projekt och bildresurs som i [moment 2](../02-spelprogrammering-del-1/spelprogrammering.md). Spara programmet i `DrawableExample.java`.
+
+```java
+import se.egy.graphics.Drawable;
+import se.egy.graphics.GameScreen;
+import se.egy.graphics.ImgContainer;
+
+public class DrawableExample {
+    public static void main(String[] args) {
+        GameScreen screen = new GameScreen("Spelfigur", 800, 600, false);
+        Drawable player = new ImgContainer(20, 30, "playerImg.png");
+        screen.render(player);
+    }
 }
+```
 
-Klassen   ImgContainer
+Variabeln `player` har typen `Drawable`. Vid körning använder objektet sin egen implementation av `draw`. En rektangel som också implementerar `Drawable` kan skickas till samma metod och ritas på sitt eget sätt. Det är ett exempel på polymorfism.
 
-public class  ImgContainer   implements   Drawable {
+## Överlagring av render
 
-    . . .
+`GameScreen` har flera metoder med namnet `render`. Kompilatorn väljer överlagring utifrån vilka argument du anger.[^overlagring]
 
-     public void  draw (Graphics2D  g ){
+| Anrop | Vad ritas? |
+| --- | --- |
+| `render(Drawable)` | Ett objekt som kan rita sig. |
+| `render(Drawable[])` | Objekten i en array. |
+| `render(Collection<? extends Drawable>)` | Objekten i en samling, exempelvis i en `ArrayList<ImgContainer>`. |
+| `render(Image, int, int)` | En bild på de angivna x- och y-koordinaterna. |
 
-          g.drawImage(image, (int)x, (int)y, null);
+## Läs mer
 
-     }
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-}
+### Dokument
 
-I Vårt spel
+- [Exemplet med rektanglar](objektorienterad-programmering.md#praktiskt-exempel-med-gränssnitt) visar hur en egen klass implementerar `Drawable` och hur flera objekt kan ritas tillsammans.
 
-ImgContainer  player  = new ImgContainer(20, 30, "playerImg.png");
-
-## Slide 2
-
-![](../.img/03-objektorienterad-programmering-del-1/granssnitt-i-spelet-1.png "Google Shape;64;p14")
-
-GameScreen
-
-Skapar ett grafiskt fönster som innehåller en "Canvas" som grafik kan renderas på.
-
-För att rendera på Canvas:en så gör man detta genom canvasens  Graphics2D  objekt. Den brukar vi benämna i kod med namnet  g .
-
-I  GameScreen  finns metoden:
-
-Canvas
-
-public void  render (Drawable  drawable ){
-
-	Graphics2D  g  = (Graphics2D)canvas.getDrawGraphics();
-
-	drawable.draw( g );
-
-}
-
-När vi vill rendera något på GameScreen så anropar vi metoden render och skickar med objektet som skall renderas
-
-gameScreen.render(player);
-
-## Slide 3
-
-GameScreen  har flera "varianter" av metoden  render.
-
-Enda skillnaden är inparametrarna till metoderna.
-
-Detta kallas för  överlagring .
-
-public   void  render(Drawable  drawable )  					 // Renderar ett objekt
-
-public   void  render(Drawable\[\]   drawableArray )				 // Renderar en primitiv-array med objekt
-
-public   void  render(Collection\<?  extends  Drawable\>  drawableList )	 // Renderar exempelvis en ArrayList med objekt
-
-public   void  render(Image  img ,  int   x ,  int   y )					 // Renderar en bild på en viss position
+[^overlagring]: Reglerna för överlagring finns i [Java Language Specification, §8.4.9](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9).
