@@ -1,220 +1,181 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om DOM och JavaScript
+kurs: webbutveckling-1
+moment: 06-javascript
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom, händelser, formulär]
+---
 
-1.  Hur läser man in en JavaScript-fil till en html-sida?
+# Uppgifter om DOM och JavaScript
 
-2.  Förklara begreppet DOM.
+_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vad är Ecma-skript?
+## Teori
 
-4.  Förklara vad följande rader gör\
-    a\) window**.**onload **=** init**;\**
-    b) document**.**getElementsByTagName**(**'p'**)\[0\].**innerHTML **=**"Hej”;\
-    c\) document**.**getElementById**(**'text_1'**).**innerHTML **=**"Hej"**;\**
-    d) document**.**getElementById**(**‘text_1’**).**style**.**color **=** "green"**;\**
-    e) document**.**getElementById**(**‘text_1’**).**onclick **=** click**;\**
-    f) **let showMenue = true;**
+Använd [genomgången](dom-och-javascript.md) och svara med egna ord.
 
-5.  Hur deklarera en variabel i JavaScript? Sök på nätet!
+1. Hur läser du in en JavaScript-fil på en HTML-sida?
+2. Förklara begreppet DOM.
+3. Vad är ECMAScript?
+4. Förklara vad raderna gör.
+   1. `<script src="script.js" defer></script>`
+   2. `document.querySelectorAll("p")[0].textContent = "Hej";`
+   3. `document.querySelector("#text_1").textContent = "Hej";`
+   4. `document.querySelector("#text_1").style.color = "green";`
+   5. `document.querySelector("#text_1").addEventListener("click", click);`
+   6. `let showMenu = true;`
+5. Hur deklarerar du en variabel i JavaScript? När använder du `const` och när använder du `let`? Sök på nätet.
+6. Vad är ett dynamiskt typat språk? Sök på nätet.
 
-6.  Vad är ett dynamiskt typat språk? Sök på nätet!
+## Praktiska uppgifter
 
-# Praktisk uppgift
+I momentet ska du inte bara skriva av kod. Du ska förstå koden och kunna ändra den. Lär dig programmera JavaScript genom att
 
-Du skall i detta moment inte bara "skriva av" utan även förstå koden och även kunna modifiera den.
+- skriva av och prova kod,
+- ändra koden,
+- skriva ny kod själv.
 
-Lär dig programmera JavaScript genom att
-
-- skriva av och implementera kod.
-
-- ändra och modifiera koden.
-
-- skriva ny egen kod.
+Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script src="script.js" defer></script>` i `head`. Testa varje uppgift i webbläsaren och håll utvecklarverktygens konsol öppen, så att du ser eventuella felmeddelanden.[^aldre]
 
 ### Uppgift 1: Ändra innehåll i alla p-element
 
-**Från teorin:** Gör exempel 2.1 i teorihäftet, dock inte det sista med id=”p1”.
+**Från genomgången:** Gör exemplet i [Ändra ett elements innehåll](dom-och-javascript.md#ändra-ett-elements-innehåll), men inte den sista delen med `id="p1"`.
 
-**Beskrivning:** Skapa en webbsida där alla \<p\>-element får sitt innehåll ändrat till en valfri text när sidan laddas.
+**Beskrivning:** Skapa en webbsida där alla `p`-element får sin text ändrad när sidan laddas.
 
-**Instruktioner:**
+1. Skapa en HTML-fil, `index.html`, med minst tre `p`-element med olika text.
+2. Skapa en JavaScript-fil, `script.js`, där du
+   - hämtar alla `p`-element med `document.querySelectorAll("p")`,
+   - använder en loop för att ändra texten i varje `p`-element med `textContent`, till exempel till ”Alla stycken har nu samma text!”.
 
-1.  Skapa en HTML-fil (index.html) med minst tre \<p\>-element som innehåller olika starttexter.
+### Uppgift 2: Ändra stil för alla p-element
 
-2.  Skapa en JavaScript-fil (script.js) där du:
+**Från genomgången:** Gör exemplet i [Ändra ett elements stil](dom-och-javascript.md#ändra-ett-elements-stil), men låt alla `p`-element få samma stil.
 
-    - Använder document.getElementsByTagName('p') för att hämta alla \<p\>-element.
+**Beskrivning:** Skapa en webbsida där alla `p`-element får samma stiländringar när användaren klickar på en knapp.
 
-    - Med en loop ändrar innehållet i varje \<p\>-element till en valfri text (t.ex. "Alla stycken har nu samma text!") med innerHTML.
+1. Skapa en HTML-fil, `index.html`, med
+   - minst tre `p`-element med valfritt innehåll,
+   - ett `button`-element med texten ”Ändra stil”.
+2. Skapa en JavaScript-fil, `script.js`, där du
+   - hämtar alla `p`-element med `document.querySelectorAll("p")`,
+   - lägger till en händelselyssnare för `click` på knappen,
+   - vid klick använder en loop för att ge alla `p`-element blå text (`style.color = "blue"`), gul bakgrund (`style.backgroundColor = "yellow"`) och typsnittet Arial (`style.fontFamily = "Arial, sans-serif"`).
 
-    - Kör koden när sidan laddas med window.onload.
+### Uppgift 3: Bakgrundsfärg när muspekaren är över ett stycke
 
-### Uppgift 2: Ändra stilmall för alla p-element
+**Från genomgången:** Gör exemplet i [Reagera på ett klick](dom-och-javascript.md#reagera-på-ett-klick), men låt `p1` få grå bakgrund när muspekaren är över stycket.
 
-**Från teorin:** Gör exempel 2.2 i teorihäftet. Gör så att alla p-element byter stilmall (samma stilmall).
+**Beskrivning:** Skapa en webbsida där ett visst `p`-element får grå bakgrund när muspekaren är över det.
 
-**Beskrivning:** Skapa en webbsida där alla \<p\>-element får samma stiländringar när användaren klickar på en knapp.
-
-**Instruktioner:**
-
-1.  Skapa en HTML-fil (index.html) med:
-
-    - Minst tre \<p\>-element med valfritt innehåll.
-
-    - En \<button\> med texten "Ändra stil".
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Hämtar alla \<p\>-element med document.getElementsByTagName('p').
-
-    - Lägger till en onclick-händelselyssnare på knappen.
-
-    - Vid klick ändrar du stilen för alla \<p\>-element till: textfärg blå (style.color = "blue"), bakgrund gul (style.backgroundColor = "yellow") och typsnitt Arial (style.fontFamily = "Arial") med en loop.
-
-### Uppgift 3: Hover-effekt på ett stycke
-
-**Från teorin:** Gör exempel 3.2.1 i teorihäftet. Gör så att p1 taggen får grå bakgrund då man 'hovrar' musen över dess innehåll."**Förbättrad version:**
-
-**Beskrivning:** Skapa en webbsida där ett specifikt \<p\>-element får en grå bakgrund när muspekaren hålls över det.
-
-**Instruktioner:**
-
-1.  Skapa en HTML-fil (index.html) med ett \<p\>-element som har id="p1" och valfri text.
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Hämtar \<p\>-elementet med document.getElementById('p1').
-
-    - Lägger till en onmouseover-händelselyssnare som ändrar style.backgroundColor till "gray".
-
-    - Lägger till en onmouseleave-händelselyssnare som återställer bakgrunden till vit ("white") när musen lämnar elementet.
+1. Skapa en HTML-fil, `index.html`, med ett `p`-element som har `id="p1"` och valfri text.
+2. Skapa en JavaScript-fil, `script.js`, där du
+   - hämtar elementet med `document.querySelector("#p1")`,
+   - lägger till en händelselyssnare för `mouseover` som ändrar `style.backgroundColor` till `"gray"`,
+   - lägger till en händelselyssnare för `mouseleave` som återställer bakgrunden till vit (`"white"`) när muspekaren lämnar elementet.
 
 ### Uppgift 4: Dynamisk meny med förklaring
 
-**Från teorin:** Gör exempel 3.2.2 i teorihäftet.**\**
+**Från genomgången:** Gör exemplet i [Dynamisk meny](dom-och-javascript.md#dynamisk-meny).
 
-**Beskrivning:** Bygg en dynamisk meny som visas eller döljs vid klick på en knapp, och förklara hur koden fungerar.
+**Beskrivning:** Bygg en meny som visas eller döljs när användaren klickar på en knapp, och förklara hur koden fungerar.
 
-**Instruktioner:**
+1. Utgå från HTML, CSS och JavaScript i exemplet.
+2. Ändra koden så att knappens text växlar mellan ”Visa meny” och ”Dölj meny” beroende på om menyn visas.
+3. Skriv en kort kommentar vid varje viktig rad i `script.js` som förklarar vad raden gör.
+4. Förklara koden muntligt för en klasskamrat och svara på frågan: ”Vad händer om du tar bort `showMenu = !showMenu;`?”
 
-1.  Använd koden från exempel 3.2.2 i teorihäftet som grund (HTML, CSS och JavaScript för en meny).
-
-2.  Modifiera koden så att knappen byter text mellan "Visa meny" och "Dölj meny" beroende på menyns tillstånd.
-
-3.  Skriv en kort kommentar i script.js vid varje viktig rad för att förklara vad den gör.
-
-4.  Förklara koden muntligt för en klasskamrat och svara på frågan: "Vad händer om du tar bort showMenue = !showMenue;?"\
-    **Krav:** Testa din kod i webbläsaren och se till att den fungerar innan du förklarar.
+**Krav:** Testa koden i webbläsaren och se till att den fungerar innan du förklarar den.
 
 ### Uppgift 5: Utökad bildvisare
 
-**Från teorin:** Gör exempel 3.2.3 i teorihäftet.**\**
+**Från genomgången:** Gör exemplet i [Bildvisare](dom-och-javascript.md#bildvisare).
 
-**Beskrivning:** Skapa en bildvisare där små bilder (thumbnails) visar motsvarande stora bilder vid hover, och lägg till en extra bild.
+**Beskrivning:** Bygg ut bildvisaren med en tredje bild och en ram som visar vilken liten bild muspekaren är över.
 
-**Instruktioner:**
+1. Utgå från exemplet. Bilderna finns i [bildvisare](kod/bildvisare/index.html).
+2. Lägg till en tredje liten bild i `<ul id="thumbs">`, till exempel `images/hav_thumb.png`, och se till att den stora bilden `images/hav.png` finns i mappen.
+3. Ge den lilla bilden en blå ram (`2px solid blue`) när muspekaren är över den och återställ ramen när muspekaren lämnar den. Gör det med JavaScript, inte med `:hover` i CSS.
+4. Testa att alla tre bilderna fungerar i bildvisaren.
 
-1.  Använd koden från exempel 3.2.3 i teorihäftet som grund.
-
-2.  Lägg till en tredje liten bild i \<ul id="thumbs"\> (t.ex. bild3_thumb.png) och se till att den stora versionen (bild3.png) finns i mappen.
-
-3.  Modifiera CSS i styleSheet.css så att alla små bilder får en blå ram (border: 2px solid blue) när musen hålls över dem (använd JavaScript, inte CSS :hover).
-
-4.  Testa att alla tre bilder fungerar i bildvisaren.
-
-## Uppgifter av svårare karaktär
+## Svårare uppgifter
 
 ### Uppgift 6: Kalkylator med felsökning
 
-**Beskrivning:** Slutför och felsök kalkylatorn från kapitel 4 så att den korrekt adderar två tal.\
-**Instruktioner:**
+**Beskrivning:** Gör klart och felsök kalkylatorn i [Formulär och JavaScript](dom-och-javascript.md#formulär-och-javascript) så att den adderar två tal korrekt.
 
-1.  Använd koden från avsnitt 4.1 i teorihäftet (HTML för formuläret och JavaScript för beräkningen).
+1. Utgå från HTML och JavaScript i exemplet. Koden finns i [kalkylator-formular](kod/kalkylator-formular/index.html).
+2. Testa koden och se att summan blir fel. Till exempel blir 2 + 3 lika med ”23” i stället för 5.
+3. Förklara i en kommentar i `script.js`
+   - varför resultatet blir fel (tips: tänk på datatyper),
+   - hur du kan rätta felet.
+4. Ändra koden så att additionen fungerar. Sök på nätet om du behöver, till exempel på ”JavaScript convert string to number”.
+5. Lägg till en knapp med texten ”Rensa” som tömmer båda inmatningsfälten och resultatet. Skriv `<button type="button">`, annars skickas formuläret och sidan laddas om.
 
-2.  Testa koden och notera att summan blir fel (t.ex. "2 + 3" blir "23" istället för "5").
+**Krav:** Testa kalkylatorn med olika tal, till exempel 5 + 7 och 10 + 2.
 
-3.  Förklara skriftligt i en kommentar i script.js:
+### Uppgift 7: Klickeffekt på alla p-element
 
-    - Varför blir resultatet fel? (Tips: Tänk på datatyper!)
+**Beskrivning:** Skapa en webbsida där alla `p`-element får grå bakgrund när användaren klickar på dem. Effekten ska också gälla nya stycken som läggs till senare.
 
-    - Hur kan du fixa det?
+1. Skapa en HTML-fil, `index.html`, med minst två `p`-element med valfri text och en knapp med texten ”Lägg till stycke”.
+2. Skapa en JavaScript-fil, `script.js`, där du
+   - hämtar alla `p`-element med `document.querySelectorAll("p")`,
+   - använder en loop för att ge varje `p`-element en händelselyssnare för `click` som ändrar `style.backgroundColor` till `"gray"`,
+   - låter knappen skapa ett nytt `p`-element med texten ”Nytt stycke” (`document.createElement("p")` och `textContent`), lägga till det på sidan med `append()` och ge det samma klickeffekt.
+3. Klicka på både gamla och nya stycken och kontrollera att effekten fungerar.
 
-4.  Ändra koden så att additionen fungerar korrekt (sök på nätet om du behöver, t.ex. "JavaScript convert string to number").
+### Uppgift 8: Välj textstorlek
 
-5.  Lägg till en \<button\> med texten "Rensa" som nollställer båda input-fälten och output-fältet.\
-    **Krav:** Testa att kalkylatorn fungerar med olika tal (t.ex. 5 + 7, 10 + 2).
+**Beskrivning:** Skapa en webbsida där användaren kan ändra textstorleken i ett stycke med en rullgardinslista.
 
-### Uppgift 7: Dynamisk klick-effekt på alla p-element
+1. Skapa en HTML-fil, `index.html`, med
+   - ett `p`-element med valfri text och `id="text"`,
+   - ett `select`-element med en etikett (`label`) och tre alternativ (`option`): ”Liten” (`12px`), ”Normal” (`16px`) och ”Stor” (`24px`).
+2. Skapa en JavaScript-fil, `script.js`, där du
+   - hämtar `select`-elementet med `document.querySelector()`,
+   - lägger till en händelselyssnare för `change` som sätter styckets `style.fontSize` till det valda värdet.
 
-**Beskrivning:** Skapa en webbsida där alla \<p\>-element får en grå bakgrund när man klickar på dem, och effekten gäller även nya element som läggs till senare.
+### Uppgift 9: Markera vald länk
 
-**Instruktioner:**
+**Beskrivning:** Skapa en enkel meny där punkten som användaren klickar på får gul bakgrund och tidigare markerade punkter återställs. I praktiken är det bättre att växla en CSS-klass, men här ändrar du stilen med JavaScript.
 
-1.  Skapa en HTML-fil (index.html) med minst två \<p\>-element med valfri text.
+1. Skapa en HTML-fil, `index.html`, med en `ul` med tre `li`-element med kort text, till exempel ”Hem”, ”Om” och ”Kontakt”.
+2. Skapa en JavaScript-fil, `script.js`, där du
+   - hämtar alla `li`-element med `document.querySelectorAll("li")`,
+   - ger varje `li` en händelselyssnare för `click` som
+     - återställer bakgrunden på alla `li` till vit (`style.backgroundColor = "white"`),
+     - ger det klickade `li`-elementet gul bakgrund (`style.backgroundColor = "yellow"`).
 
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Hämtar alla \<p\>-element med document.getElementsByTagName('p').
-
-    - Använder en loop för att lägga till en onclick-händelselyssnare på varje \<p\>-element som ändrar style.backgroundColor till "gray".
-
-    - Lägger till en \<button\> i HTML med texten "Lägg till stycke" som skapar ett nytt \<p\>-element med texten "Nytt stycke" och lägger till samma onclick-effekt.
-
-3.  Testa att klicka på befintliga och nya \<p\>-element för att verifiera effekten.
-
-### Uppgift 8: Textstorleksväljare
-
-**Beskrivning:** Skapa en webbsida där användaren kan ändra textstorleken på ett stycke genom att välja från en rullgardinsmeny.
-
-**Instruktioner:**
-
-1.  Skapa en HTML-fil (index.html) med:
-
-    - Ett \<p\>-element med valfri text och id="text".
-
-    - Ett \<select\>-element med tre \<option\>-val: "Liten" (12px), "Normal" (16px), "Stor" (24px).
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Hämtar \<select\>-elementet med document.getElementById().
-
-    - Lägger till en onchange-händelselyssnare som ändrar \<p\>-elementets style.fontSize till det valda värdet (t.ex. "12px", "16px", "24px").
-
-### Uppgift 9: Markera aktiv länk
-
-**Beskrivning:** Skapa en enkel navigationsmeny där den länk användaren klickar på får en gul bakgrund, och tidigare markerade länkar återställs. Är naturligtvis bäst med css men nu gör vi det med JavaScript.
-
-**Instruktioner:**
-
-1.  Skapa en HTML-fil (index.html) med en \<ul\> med tre \<li\>-element, var och en med en kort text (t.ex. "Hem", "Om", "Kontakt").
-
-2.  Skapa en JavaScript-fil (script.js) där du:
-
-    - Hämtar alla \<li\>-element med document.getElementsByTagName('li').
-
-    - Lägger till en onclick-händelselyssnare på varje "\<li\>" som:
-
-      - Återställer bakgrunden på alla "\<li\>" till vit (style.backgroundColor = "white").
-
-      - Sätter den klickade "\<li\>" bakgrund till gul (style.backgroundColor = "yellow").
-
-### Uppgift 10: Enkel todo-lista
+### Uppgift 10: Enkel att göra-lista
 
 **Beskrivning:** Skapa en webbsida där användaren kan lägga till och ta bort uppgifter i en lista.
 
-**Instruktioner:**
+1. Skapa en HTML-fil, `index.html`, med
+   - ett textfält (`<input type="text">`) med en etikett och en knapp med texten ”Lägg till”,
+   - ett `ul`-element med `id="todoList"`.
+2. Skapa en JavaScript-fil, `script.js`, där du lägger till en händelselyssnare för `click` på knappen som
+   - hämtar texten från textfältet med `value`,
+   - skapar ett nytt `li`-element med texten (`document.createElement("li")` och `textContent`) och lägger till det i listan med `append()`,
+   - tömmer textfältet.
+3. Gör så att en uppgift tas bort när användaren klickar på den. Använd metoden `remove()`.
 
-1.  Skapa en HTML-fil (index.html) med:
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-    - Ett \<input\>-element av typen text och en \<button\> med texten "Lägg till".
+## Läs mer
 
-    - Ett \<ul\>-element med id="todoList".
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-2.  Skapa en JavaScript-fil (script.js) där du:
+### Externa resurser
 
-    - Lägger till en onclick-händelselyssnare på knappen som:
+- [MDN om createElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) visar hur du skapar nya element med JavaScript.
+- [MDN om Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) beskriver hur du gör om en sträng till ett tal.
 
-      - Hämtar texten från input-fältet (value).
-
-      - Skapar ett nytt \<li\>-element med texten (använd createElement och appendChild).
-
-    - Rensar input-fältet efter tillägg.
+[^aldre]: Originalet byggde uppgifterna på `getElementsByTagName()`, `getElementById()`, egenskaper som `onclick`, `innerHTML` och `window.onload`. Genomgångens fotnoter förklarar varför uppgifterna nu använder `querySelector()`, `addEventListener()`, `textContent` och `defer`.

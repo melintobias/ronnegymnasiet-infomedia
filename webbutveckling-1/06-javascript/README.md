@@ -5,6 +5,7 @@ _Webbutveckling 1 · Moment 6 · DOM och JavaScript_
 ## Innehåll
 
 - [DOM och JavaScript](dom-och-javascript.md) (genomgång)
+- [Uppgifter om DOM och JavaScript](uppgifter.md) (uppgift)
 
 ## Läs mer
 
