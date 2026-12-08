@@ -21,22 +21,23 @@ _Webbutveckling 1 · Moment 5 · Versionshantering · Genomgång · [Henrik Bygr
 
 I Linux och macOS utgår alla sökvägar från rotkatalogen `/`. Din hemkatalog, `~`, ligger under `/home` i Linux. I Windows motsvaras terminalen av Git Bash, som följer med Git.
 
-```text
-/                       Datorns rot
-├── etc
-├── home
-│   └── elev            Hemkatalog (~)
-│       ├── Desktop
-│       ├── Documents
-│       └── Projects
-│           ├── Programmering
-│           └── Web
-│               ├── m1
-│               ├── m2
-│               └── m5
-│                   └── git_test
-├── root                Administratörens hemkatalog
-└── var
+```mermaid
+flowchart LR
+    n0["/<br/>Datorns rot"]
+    n0 --- n1["etc"]
+    n0 --- n2["home"]
+    n2 --- n3["elev<br/>Hemkatalog (~)"]
+    n3 --- n4["Desktop"]
+    n3 --- n5["Documents"]
+    n3 --- n6["Projects"]
+    n6 --- n7["Programmering"]
+    n6 --- n8["Web"]
+    n8 --- n9["m1"]
+    n8 --- n10["m2"]
+    n8 --- n11["m5"]
+    n11 --- n12["git_test"]
+    n0 --- n13["root<br/>Administratörens hemkatalog"]
+    n0 --- n14["var"]
 ```
 
 | Kommando | Vad det gör |
