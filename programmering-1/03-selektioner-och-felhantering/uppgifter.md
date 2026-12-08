@@ -1,166 +1,159 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om selektioner och felhantering
+kurs: programmering-1
+moment: 03-selektioner-och-felhantering
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, selektion, villkor, switch, undantag]
+---
 
-1.  Avgör om uttrycken är sanna eller falska. Ange i resultatet med nyckelorden *true* eller *false*.\
-    Variabel **tal = 20**.
+# Uppgifter om selektioner och felhantering
 
-|             |              |     |                           |              |
-|:------------|:-------------|-----|---------------------------|--------------|
-| **Uttryck** | **Resultat** |     | **Uttryck**               | **Resultat** |
-| tal \> 11   |              |     | tal \> 11 \|\| tal \< 20  |              |
-| tal != 20   |              |     | tal \> 11 && tal \< 20    |              |
-| tal == 20   |              |     | tal \> 11 && tal \<=20    |              |
-| tal \<= 20  |              |     | !(tal \> 11 && tal \<=20) |              |
+_Programmering 1 · Moment 3 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Vad är skillnaden mellan if-else-satsen och switch-case-satsen?
+Använd [genomgången](selektioner-och-felhantering.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-3.  Varför fungerar inte följande kodrader som det är tänkt?
+## Teoriuppgifter
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>if</strong>(age = 10){</p>
-<p>System.<em><strong>out</strong></em>.println("Grattis du fyller 10 år");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+1. Avgör om uttrycken är sanna eller falska när `tal = 20`. Svara med `true` eller `false`.
 
-4.  Ge ett exempel på hur man jämför två textsträngar om dessa är lika.
+   | Uttryck | Resultat | Uttryck | Resultat |
+   | --- | --- | --- | --- |
+   | `tal > 11` | | `tal > 11 \|\| tal < 20` | |
+   | `tal != 20` | | `tal > 11 && tal < 20` | |
+   | `tal == 20` | | `tal > 11 && tal <= 20` | |
+   | `tal <= 20` | | `!(tal > 11 && tal <= 20)` | |
 
-5.  Vad är det för speciellt med variabler av datatypen *boolean*?
+2. Vad är skillnaden mellan `if-else`-satsen och `switch`-satsen?
+3. Varför fungerar inte koden nedan som det är tänkt?
 
-6.  Vad är det för fel på koden nedan?\
-    Ge förslag på ändringar så att koden fungerar som tänkt.
+   ```java
+   if (age = 10) {
+       System.out.println("Grattis, du fyller 10 år!");
+   }
+   ```
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>double</strong> amount = 1000;</p>
-<p><strong>if</strong>(amount &gt;= 1000){</p>
-<p><strong>double</strong> rate = 0.05;</p>
-<p>}<strong>else</strong>{</p>
-<p>rate = 0.20;</p>
-<p>}</p>
-<p>amount += amount*rate;</p></td>
-</tr>
-</tbody>
-</table>
+4. Ge ett exempel på hur du kontrollerar om två strängar är lika.
+5. Vad är speciellt med variabler av typen `boolean`?
+6. Vad är fel i koden nedan? Föreslå ändringar så att koden fungerar som det är tänkt.
 
-# Praktiska uppgifter
+   ```java
+   double amount = 1000;
+   if (amount >= 1000) {
+       double rate = 0.05;
+   } else {
+       rate = 0.20;
+   }
+   amount += amount * rate;
+   ```
+
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Skriv ett program som läser in längden i meter på en person. Om längden på personen överstiger 2 m skall “Basketspelare” skrivas ut, annars “Handbollsspelare”.
+Skriv ett program som läser in en persons längd i meter. Om längden är mer än 2 m ska programmet skriva ut ”Basketspelare”, annars ”Handbollsspelare”.
 
 ### Uppgift 2
 
-Deklarera de två variablerna i exempel 7.2.1 som *int*. Se till att programmet tar hand om en nolldivision och talar om detta för användaren. Använd *try-catch*!
-
-En nolldivision sker vid exempelvis 12/0, då kraschar programmet.
+Utgå från [exemplet med division](selektioner-och-felhantering.md#exempel-division) i genomgången, men deklarera de två variablerna som `int`. Heltalsdivision med noll, till exempel `12 / 0`, får programmet att krascha. Se till att programmet fångar felet med `try-catch` och berättar det för användaren.
 
 ### Uppgift 3
 
-Skapa ett program som läser in en ålder. Om åldern ligger mellan 35 och 50 år skall "Medelåldern" skrivas ut, annars skall “Du är inte i medelåldern” skrivas ut.
+Skriv ett program som läser in en ålder. Om åldern är mellan 35 och 50 år ska programmet skriva ut ”Medelålders”, annars ”Du är inte medelålders”.
 
 ### Uppgift 4
 
-Skriv ett program som läser in två heltal och skriver ut något av alternativen, det första är störst, de är lika stora eller det sista talet är störst.
+Skriv ett program som läser in två heltal och skriver ut om det första talet är störst, om talen är lika stora eller om det andra talet är störst.
 
 ### Uppgift 5
 
-Skriv ett program som läser in 3 heltal. Programmet skall sedan skriva ut det minsta av talen.
+Skriv ett program som läser in tre heltal och skriver ut det minsta av dem.
 
 ### Uppgift 6
 
-Vi ska göra en enkel översättare från svenska till engelska. Programmet ska kunna översätta fem svenska ord. Vilka ord, bestämmer du själv.
+Gör en enkel översättare från svenska till engelska som kan översätta fem ord. Du väljer själv vilka. Använd en `switch`-sats.
 
-Programmet skall använda switch-case-satsen.
+Exempel på körningar:
 
-**Exempel på programkörningar**
+```text
+Skriv ett ord som ska översättas: Hund
+Hund blir Dog på engelska
+```
 
-\>Skriv ett ord som skall översättas: **Hund**
+```text
+Skriv ett ord som ska översättas: Apa
+Apa finns inte i lexikonet
+```
 
-\>Hund blir **Dog** på engelska
+### Uppgift 7 ↗
 
------------------------------------------------------
+Skriv ett program som läser in en ålder och skriver ut texten som hör till åldern:
 
-\>Skriv ett ord som skall översättas: **Apa**
+| Ålder | Utskrift |
+| --- | --- |
+| *age* < 30 | Ung |
+| 30 ≤ *age* < 40 | Medelålders |
+| 40 ≤ *age* < 65 | Övre medelåldern |
+| *age* ≥ 65 | Gammal |
 
-\>**APA** finns inte i lexikonet
+### Uppgift 8 ↗
 
-### ↗Uppgift 7
+Skriv ett program som läser in en insats och kastar två tärningar. Visa tärningarnas värden. Programmet ska sedan skriva ut:
 
-Programmet skall skriva ut följande beroende på åldern
+1. ”Dubbelvinst” och vinsten, tre gånger insatsen, om den ena tärningen visar 1 och den andra 6.
+2. ”Vinst” och vinsten, två gånger insatsen, om tärningarnas summa är 7.
+3. ”Par” och vinsten, lika med insatsen, om tärningarna visar samma värde.
+4. ”Förlust” i övriga fall.
 
-|                     |                 |
-|---------------------|-----------------|
-| **Åldersintervall** | **Utskrift**    |
-| age \< 30           | Ung             |
-| 30 ≤ age \< 40      | Medelålder      |
-| 40 ≤ age \< 65      | Övre medelådern |
-| age ≥ 65            | gammal          |
+Tänk på att 1 + 6 också är 7. I vilken ordning behöver villkoren prövas?
 
-### ↗Uppgift 8
+Exempel på körningar:
 
-Gör ett program som läser in ett belopp och kastar två tärningar. Tärningarnas värden skall visas upp på skärmen.
+```text
+Hur mycket satsar du?
+100
+Tärning 1: 6
+Tärning 2: 1
+Dubbelvinst, 300 kr
+```
 
-Programmet skall nu skriva ut följande.
+```text
+Hur mycket satsar du?
+25
+Tärning 1: 4
+Tärning 2: 3
+Vinst, 50 kr
+```
 
-1)  “Dubbelvinst” om ena tärningen visar en 1:a och andra en 6:a och skriva ut vinsten som blir 3 ggr beloppet.
+```text
+Hur mycket satsar du?
+20
+Tärning 1: 2
+Tärning 2: 2
+Par, 20 kr
+```
 
-2)  “Vinst” om summan av tärningarna blir 7 och skriva ut vinsten som blir 2 ggr beloppet.
+```text
+Hur mycket satsar du?
+25
+Tärning 1: 6
+Tärning 2: 3
+Förlust
+```
 
-3)  “Par” om bägge tärningarna visar samma resultat och skriva ut vinsten som blir samma som beloppet.
+### Uppgift 9 ↑
 
-4)  I övriga fall visas “Förlust”
+I den gregorianska kalendern är ett år ett skottår om det är jämnt delbart med 4. Undantaget är sekelskiftesår, som bara är skottår om de är jämnt delbara med 400. År 1700, 1800, 1900 och 2100 är alltså inte skottår, men 1600, 2000 och 2400 är det. [Skottår, Wikipedia](https://sv.wikipedia.org/wiki/Skott%C3%A5r).
 
-**Exempel på exekvering av programmet. Tecknet \> visar att en användare gör en inmatning, i detta fall beloppet.**
+1. Planera ett program som avgör om ett inmatat årtal är ett skottår. Använd pseudokod, ett aktivitetsdiagram eller liknande.
+2. Skriv programmet. Programmet ska hantera alla typer av felaktig inmatning.
 
-<table>
-<tbody>
-<tr>
-<td><p><strong>Exekvering 1</strong></p>
-<p>Hur mycket satsar du?<br />
-&gt;100<br />
-Tärning 1: 6<br />
-Tärning 2: 1<br />
-Dubbelvinst, 300 kr</p></td>
-<td><p><strong>Exekvering 2</strong></p>
-<p>Hur mycket satsar du?<br />
-&gt;25<br />
-Tärning 1: 4<br />
-Tärning 2: 3<br />
-Vinst, 50 kr</p></td>
-</tr>
-<tr>
-<td><p><strong>Exekvering 3</strong></p>
-<p>Hur mycket satsar du?<br />
-&gt;20<br />
-Tärning 1: 2<br />
-Tärning 2: 2<br />
-Par, 20 kr</p></td>
-<td><p><strong>Exekvering 4</strong></p>
-<p>Hur mycket satsar du?<br />
-&gt;25<br />
-Tärning 1: 6<br />
-Tärning 2: 3<br />
-Förlust</p></td>
-</tr>
-</tbody>
-</table>
+## Läs mer
 
-### ↑Uppgift 9
-
-”Ett år i den allmänna västerländska tideräkningen (gregorianska kalendern) är skottår om det är jämnt delbart med 4, utom vid sekelskiften (jämna 100 år); då är året endast skottår om det är jämnt delbart med 400. År 1700, 1800, 1900, 2100, 2200 och 2300 är alltså inte skottår (vilket de dock är i julianska kalendern), medan år 1600, 2000 och 2400 är det.”[^1]
-
-Planera hur du skall skapa ett program som kan avgöra om ett inmatat årtal är ett skottår. Använd pseudokod, aktivitetsdiagram eller liknande.
-
-Skriv därefter programmet. Alla typer av fel skall hanteras av programmet.
-
-[^1]: Wikipedia, *Skottår*, 2016, hämtad 2016-04-22, hämtat från [<u>https://sv.wikipedia.org/wiki/Skottår</u>](https://sv.wikipedia.org/wiki/Skott%C3%A5r)
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
