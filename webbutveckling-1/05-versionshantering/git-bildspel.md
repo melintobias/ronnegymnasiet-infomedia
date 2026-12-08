@@ -1,173 +1,157 @@
-## Versionshantering med Git
-
-## Slide 2
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;59;p14")
-
-/
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;61;p14")
-
-etc
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;63;p14")
-
-home
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;65;p14")
-
-var
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;68;p14")
-
-bygren
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;70;p14")
-
-Documents
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;72;p14")
-
-Desktop
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;74;p14")
-
-Projects
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;82;p14")
-
-Web
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;84;p14")
-
-Programmering
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;86;p14")
-
-m1
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;88;p14")
-
-m2
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;90;p14")
-
-m5
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;95;p14")
-
-git_test
-
-Datorns rot
-
-![folder.png](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;100;p14")
-
-root
-
-Några bash-kommandon
-
-cd, byter katalog
-
-\$cd /home/bygren/Projects/Web/m5/git_test	Absolut sökväg, anges från rot "/"
-
-\$ cd Projects/ Web/m5/git_test			Relativ sökväg, du ligger i "bygren"
-
-\$cd ..		 				 Backar 1 steg upp, hamnar i m5
-
-ls, listar innehåll i katalog
-
-\$ls		Enkel visning av katalogens innehåll
-
-\$ls -a		Listar även dolda filer
-
-\$ls -al		Visar mer data om innehållet
-
-Övriga bra att ha kommandon
-
-\$pwd		Visar i vilken katalog du är i
-
-\$mkdir css	Skapar katalogen css där du befinner din
-
-\$sudo -i	Byter till administratör, root. Hamnar i katalogen root.
-
-\$sudo + cmd	Kör ett kommando som admin, kan ibland behövas.
-
-Enkel textredigerare
-
-\$nano index.html	Öppnar filen index.htm eller skapar den.
-
-## Slide 3
-
-Varför ska man använda Git?
-
-En sammanställning av de absolut viktigaste fördelarna:
-
-1. Branschstandard för utvecklare
-
-I stort sett alla professionella utvecklare använder Git. Det är det absolut mest dominerande systemet i branschen.
-
-2. Säkrare utvecklingsmiljö
-
-Utveckla i sidospår utan att riskera din fungerande huvudkod. Versionshistoriken fungerar dessutom som en automatisk backup.
-
-3. Effektivt samarbete
-
-Genom att använda ett gemensamt "remote repository" på nätet kan hela utvecklingsteamet sömlöst samarbeta i samma kodbas.
-
-4. Open source & helt gratis
-
-Källkoden är öppen för alla att granska och förbättra, vilket ökar säkerheten. Dessutom kostar det ingenting att använda.
-
-## Slide 4
-
-GitHub
-
-GitHub, på  github.com , förväxlas ofta med själva versionshanteringssystemet Git. Men vad är det egentligen?
-
-Molnbaserad lagring
-
-Den mest kända lagringstjänsten för dina projekt som stöds av Git. Det är viktigt att lagra dina projekt säkert i molnet – inte bara lokalt på din egen dator.
-
-Gemensam samarbetsyta
-
-När man arbetar i grupp kring ett projekt är det kritiskt att ha en gemensam lagringsplats där alla sömlöst kan dela och synka sin kod.
-
-Andra populära alternativ till GitHub är  bitbucket.org  och  gitlab .
-
-## Slide 5
-
-DATORN (LOKAL MILJÖ)
-
-GITHUB  (SERVER / MOLNET)
-
-![](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;136;p17")
-
-![](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;137;p17")
-
-![](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;138;p17")
-
-![](../.img/05-versionshantering/git-bildspel-1.png "Google Shape;139;p17")
-
-Project
-
-index.html
-
-Staging Area
-
-index.html
-
-Local Repository
-
-index.html
-
-Remote Repository
-
-index.html
-
-## Slide 6
-
-## Slide 7
-
-Branch, gren eller sidospår
-
-![](../.img/05-versionshantering/git-bildspel-2.png "Google Shape;192;p19")
+---
+titel: Versionshantering med Git
+kurs: webbutveckling-1
+moment: 05-versionshantering
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [git, github, versionshantering, terminal]
+---
+
+# Versionshantering med Git
+
+_Webbutveckling 1 · Moment 5 · Versionshantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+## Terminalen
+
+I Linux och macOS utgår alla sökvägar från rotkatalogen `/`. Din hemkatalog, `~`, ligger under `/home` i Linux. I Windows motsvaras terminalen av Git Bash, som följer med Git.
+
+```text
+/                       Datorns rot
+├── etc
+├── home
+│   └── elev            Hemkatalog (~)
+│       ├── Desktop
+│       ├── Documents
+│       └── Projects
+│           ├── Programmering
+│           └── Web
+│               ├── m1
+│               ├── m2
+│               └── m5
+│                   └── git_test
+├── root                Administratörens hemkatalog
+└── var
+```
+
+| Kommando | Vad det gör |
+| --- | --- |
+| `cd /home/elev/Projects/Web/m5/git_test` | Byter katalog med en absolut sökväg från `/`. |
+| `cd Projects/Web/m5/git_test` | Byter katalog med en relativ sökväg, här från hemkatalogen. |
+| `cd ..` | Går upp en nivå. |
+| `ls`, `ls -a`, `ls -al` | Listar innehållet, även dolda filer, och med mer information. |
+| `pwd` | Visar vilken katalog du står i. |
+| `mkdir css` | Skapar katalogen `css`. |
+| `nano index.html` | Öppnar eller skapar filen i textredigeraren nano. |
+| `sudo kommando` | Kör ett kommando som administratör i Linux och macOS. |
+
+## Vad är Git?
+
+Git är ett versionshanteringssystem. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds, som skapade Linux, i spetsen. Git sparar ögonblicksbilder av koden vid olika tidpunkter. Du kan därför gå tillbaka till en äldre version som fungerade och arbeta parallellt i sidospår, så kallade grenar. [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
+
+## Varför Git?
+
+1. **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
+2. **Säkrare utveckling.** Du kan utveckla i ett sidospår utan att riskera den fungerande koden. Ett fjärrepo fungerar dessutom som säkerhetskopia.
+3. **Samarbete.** Med ett gemensamt fjärrepo kan hela gruppen arbeta i samma kodbas.
+4. **Öppen källkod.** Vem som helst kan granska och förbättra Git, och programmet är gratis.
+
+## GitHub
+
+GitHub förväxlas ofta med Git. Git är programmet som håller reda på versionerna. [GitHub](https://github.com/) är en webbtjänst som lagrar Git-repon på en server, så att du inte bara har projektet på din egen dator. När ni arbetar i grupp blir fjärrepot den gemensamma platsen där alla delar och synkar sin kod. Liknande tjänster är [GitLab](https://about.gitlab.com/), [Bitbucket](https://bitbucket.org/) och [Gitea](https://about.gitea.com/), som går att köra på en egen server. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
+
+## Spara och ladda upp
+
+```mermaid
+flowchart LR
+  subgraph Datorn
+    A[Arbetskatalog] -- add --> S[Staging area] -- commit --> L[Lokalt repo]
+  end
+  subgraph GitHub
+    R[Fjärrepo]
+  end
+  L -- push --> R
+```
+
+`git add` lägger ändringar i staging area. `git commit` sparar dem som en ny version i det lokala repot. `git push` skickar de nya versionerna till fjärrepot på GitHub.
+
+## Hämta ändringar
+
+```mermaid
+flowchart LR
+  subgraph GitHub
+    R[Fjärrepo]
+  end
+  subgraph Datorn
+    L[Lokalt repo] -- merge --> A[Arbetskatalog]
+  end
+  R -- fetch --> L
+  R -. "pull = fetch + merge" .-> A
+```
+
+`git fetch` hämtar nya versioner från fjärrepot till det lokala repot. `git merge` för in dem i den gren du arbetar i. `git pull` gör båda stegen och uppdaterar projektet från GitHub. [git pull](https://git-scm.com/docs/git-pull).
+
+## Grenar
+
+En gren är ett sidospår där du kan arbeta utan att påverka huvudgrenen `main`.[^master] När arbetet i grenen är klart slår du ihop den med `main`.
+
+```mermaid
+gitGraph
+  commit id: "Version 0"
+  branch dev
+  commit
+  commit
+  commit
+  checkout main
+  merge dev id: "Version 1"
+  checkout dev
+  commit
+  commit
+  checkout main
+  merge dev id: "Version 2"
+```
+
+1. `git switch -c dev` skapar grenen `dev` och växlar till den.
+2. Du gör commits i `dev`.
+3. `git switch main` och `git merge dev` för in ändringarna i `main`.
+4. `git switch dev` tar dig tillbaka till `dev` för fortsatt arbete.
+
+Från `dev` kan du skapa en gren för varje ny funktion. `funktion-1` slås ihop med `dev`, medan `funktion-2` blir en återvändsgränd som tas bort med `git branch -D funktion-2`.
+
+```mermaid
+gitGraph
+  commit
+  branch dev
+  commit
+  commit
+  branch funktion-1
+  commit
+  commit
+  checkout dev
+  merge funktion-1
+  commit
+  branch funktion-2
+  commit
+  commit
+  checkout dev
+  commit
+  checkout main
+  merge dev
+```
+
+[Pro Git om grenar](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [Learn Git Branching](https://learngitbranching.js.org/) låter dig öva på grenar och sammanslagningar interaktivt i webbläsaren.
+
+[^master]: Äldre material, och Git självt om inget annat är inställt, kallar huvudgrenen `master`. GitHub använder `main` för nya repon sedan oktober 2020. Se [git init](https://git-scm.com/docs/git-init) och [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/).

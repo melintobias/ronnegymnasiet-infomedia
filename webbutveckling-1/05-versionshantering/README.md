@@ -6,6 +6,7 @@ _Webbutveckling 1 · Moment 5 · Versionshantering_
 
 - [Git med GitHub](git-med-github.md) (genomgång)
 - [Uppgifter om versionshantering](uppgifter.md) (uppgift)
+- [Versionshantering med Git](git-bildspel.md) (genomgång)
 
 ## Läs mer
 
