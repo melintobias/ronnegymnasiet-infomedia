@@ -7,7 +7,7 @@ class DbEgyTalk
 {
     private const DB_USER = 'egytalk';
     private const DB_PASSWORD = '12345';
-    private const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp
+    private const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp-v-2.x
     private const DB_NAME = 'egytalk';
 
     /** Anslutningen, som metoderna når med $this->db */
