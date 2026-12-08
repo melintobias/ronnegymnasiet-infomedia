@@ -28,7 +28,7 @@ Ett API är ett gränssnitt som program använder för att kommunicera. Ett HTTP
 
 ## Läs data med fetch
 
-Öppna en publik `GET`-endpoint direkt i webbläsaren om du vill titta på JSON-svaret. Ett program kan göra samma anrop med `fetch()`. Vänta först på HTTP-svaret, kontrollera `response.ok` och vänta sedan på `response.json()` för att få datan.
+Öppna en publik `GET`-endpoint direkt i webbläsaren om du vill titta på JSON-svaret. Ett program kan göra samma anrop med `fetch()`. Vänta först på HTTP-svaret och kontrollera `response.ok`. Vänta sedan på `response.json()` för att få datan.
 
 ```js
 async function showCustomers() {
