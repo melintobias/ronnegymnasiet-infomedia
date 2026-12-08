@@ -101,13 +101,35 @@ HTML, CSS och JavaScript som körs i webbläsaren ingår i webbplatsens **fronte
 
 Med Git sparar du versioner av projektets filer i ett **repo**. En **commit** sparar en ögonblicksbild av de ändringar du valt att ta med. En **gren** gör det möjligt att arbeta vidare med en ändring separat och senare sammanfoga arbetet med huvudgrenen.
 
-![Grenen cssextra börjar vid en commit på huvudgrenen och sammanfogas med den efter tre nya commits.](../.img/01-introduktion/introduktion-till-webbutveckling-git-grenar.png)
+```mermaid
+%%{init: {"gitGraph": {"mainBranchName": "master", "showCommitLabel": false}}}%%
+gitGraph
+  commit
+  commit
+  branch cssextra
+  commit
+  commit
+  commit
+  checkout master
+  commit
+  commit
+  merge cssextra
+  commit
+  commit
+```
 
-I bilden heter huvudgrenen `master`. Numera heter den oftast `main`, som är standard för nya repon på GitHub.[^main]
+I diagrammet heter huvudgrenen `master`. Numera heter den oftast `main`, som är standard för nya repon på GitHub.[^main]
 
 Ditt lokala repo finns på din dator. Ett fjärr-repo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärr-repon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. [Pro Git](https://git-scm.com/book/en/v2).
 
-![Två datorer kan skicka ändringar till samma fjärr-repo med push och hämta ändringar med pull.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
+```mermaid
+flowchart TB
+  R[(Fjärr-repo)]
+  D1[Dator] -- push --> R
+  R -- pull --> D1
+  D2[Dator] -- push --> R
+  R -- pull --> D2
+```
 
 ## Öppen källkod
 

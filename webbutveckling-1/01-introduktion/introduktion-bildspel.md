@@ -47,11 +47,33 @@ Ett portnummer hjälper operativsystemet att leverera trafiken till rätt tjäns
 
 Ett lokalt Git-repo sparar projektets historik. Du kan prova en ändring på en gren, skapa commits och sammanfoga grenen med huvudgrenen när ändringen är klar. [Pro Git](https://git-scm.com/book/en/v2).
 
-![En gren utgår från en commit på huvudgrenen och sammanfogas med den efter tre nya commits.](../.img/01-introduktion/introduktion-till-webbutveckling-git-grenar.png)
+```mermaid
+%%{init: {"gitGraph": {"mainBranchName": "master", "showCommitLabel": false}}}%%
+gitGraph
+  commit
+  commit
+  branch cssextra
+  commit
+  commit
+  commit
+  checkout master
+  commit
+  commit
+  merge cssextra
+  commit
+  commit
+```
 
 Ett fjärr-repo kan delas av flera personer. Med `git push` överför du commits och med `git pull` hämtar och integrerar du ändringar i din lokala gren. GitHub, GitLab och Bitbucket är exempel på tjänster som kan lagra ett fjärr-repo.
 
-![Två datorer kan skicka ändringar till samma fjärr-repo och hämta ändringar från det.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
+```mermaid
+flowchart TB
+  R[(Fjärr-repo)]
+  D1[Dator] -- push --> R
+  R -- pull --> D1
+  D2[Dator] -- push --> R
+  R -- pull --> D2
+```
 
 ## Läs mer
 
