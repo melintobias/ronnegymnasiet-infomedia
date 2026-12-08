@@ -1,119 +1,105 @@
-## Slide 1
+---
+titel: Repetitionssatser i korthet
+kurs: programmering-1
+moment: 05-repetitionssatser
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, iteration, while, do-while, for, array]
+---
 
-Programmering 1
+# Repetitionssatser i korthet
 
-Repetitionssatser
+_Programmering 1 · Moment 5 · Repetitionssatser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Henrik Bygren
+Det här är presentationens innehåll i kort form. Detaljer och fler exempel finns i [genomgången](repetitionssatser.md).
 
-![loop.png](../.img/05-repetitionssatser/repetitionssatser-bildspel-1.png "Google Shape;58;p13")
+## Kod som körs flera gånger
 
-## Repetitionssatser
+En repetitionssats, eller slinga, kör koden i sitt kodblock om och om igen så länge villkoret är sant.
 
-|     |     |
-|-----|-----|
-
-![](../.img/05-repetitionssatser/repetitionssatser-bildspel-2.png "Google Shape;64;p14")
-
-Kod som skall köras flera gånger
-
-![](../.img/05-repetitionssatser/repetitionssatser-bildspel-3.png "Google Shape;67;p14")
-
-## Repetitionssatser
-
-WHILE
-
-| int i = 0; while(i \< 10){    	System.out.print(i + ", ");        i++; } |
-|-------------------------------------------------------------------------|
-
-Hur länge?
-
-## Repetitionssatser
-
-| for(int i = 0; i \< 10; i++){    	System.out.print(i + ", "); // i är lokal i detta scope {} } |
-|----|
-
-FOR
-
-Startvärde
-
-Hur länge?
-
-Sist i loopen
-
-## NU, NYTTAN MED ARRAY!
-
-![](../.img/05-repetitionssatser/repetitionssatser-bildspel-4.png "Google Shape;94;p17")
-
-## Slide 6
-
-public   class  Statistik {
-
- 
-
-       	 public   static   void  main(String\[\]  args ) {
-
-                  	Scanner  input  =  new  Scanner(System. in );
-
-                  	
-
-                  	System. out .println( "Detta program skapar statistik av ett antal heltal" );
-
-                  	System. out .println( "På hur många heltal skall  beräkningen  ske på: " );
-
-                  	 int   antal  =  input .nextInt();
-
-                  	
-
-                  	 int \[\]  talArray  =  new   int \[ antal \];
-
-                  	
-
-                  	 /\*\*
-
-                  	 \* Läser in heltalen till arrayen talArray
-
-                  	 \*/
-
-                  	 for ( int   i  = 0;  i  \<  antal ;  i ++){
-
-                             	System. out .print( "Mata in tal nr "  + ( i +1) +  ": " );
-
-                             	 talArray \[ i \] =  input .nextInt();
-
-                  	}
-
-                  	
-
-                  	 /\*\*
-
-                  	 \* Beräknar summan av alla heltal
-
-                  	 \*/
-
-                  	 int   summa  = 0;
-
-                  	
-
-                  	 for ( int   i  = 0;  i  \<  antal ;  i ++){
-
-                             	 summa  +=  talArray \[ i \];
-
-                  	}
-
-                  	
-
-                  	System. out .println( "Summan = "  +  summa );
-
-       	}
-
+```text
+while (villkor) {
+    sats 1;
+    sats 2;
+    sats 3;
 }
+```
 
-## Repetitionssatser
+## while
 
-DO-WHILE
+Villkoret anger hur länge slingan ska fortsätta. Se [while-satsen](repetitionssatser.md#while-satsen).
 
-| int i = 0; do{    	System.out.print(i + ", ");        i++; }while(i \< 10);  // OBS! semikolon “;” |
-|----|
+```java
+int i = 0;
+while (i < 10) {
+    System.out.print(i + ", ");
+    i++;
+}
+```
 
-Hur länge?
+## for
+
+Huvudet har tre delar: startvärdet, villkoret som anger hur länge slingan ska fortsätta och det som görs sist i varje varv. Se [for-satsen](repetitionssatser.md#for-satsen).
+
+```java
+for (int i = 0; i < 10; i++) {
+    System.out.print(i + ", "); // i finns bara i det här kodblocket
+}
+```
+
+## do-while
+
+Villkoret prövas sist, så kodblocket körs minst en gång. Lägg märke till semikolonet efter villkoret. Se [do-while-satsen](repetitionssatser.md#do-while-satsen).
+
+```java
+int i = 0;
+do {
+    System.out.print(i + ", ");
+    i++;
+} while (i < 10);
+```
+
+## Nyttan med arrayer
+
+Med en slinga kan programmet läsa in och bearbeta hur många värden som helst i en array. Programmet nedan frågar först hur många heltal som ska matas in och skapar en array med rätt storlek.
+
+```java
+import java.util.Scanner;
+
+public class Statistik {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Programmet beräknar summan av ett antal heltal");
+        System.out.print("Hur många heltal vill du mata in? ");
+        int antal = input.nextInt();
+
+        int[] talArray = new int[antal];
+
+        // Läser in heltalen till arrayen talArray
+        for (int i = 0; i < antal; i++) {
+            System.out.print("Mata in tal nr " + (i + 1) + ": ");
+            talArray[i] = input.nextInt();
+        }
+
+        // Beräknar summan av alla heltal
+        int summa = 0;
+        for (int i = 0; i < antal; i++) {
+            summa += talArray[i];
+        }
+
+        System.out.println("Summan = " + summa);
+    }
+}
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
