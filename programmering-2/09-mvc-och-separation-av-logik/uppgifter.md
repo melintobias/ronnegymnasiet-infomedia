@@ -1,89 +1,46 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i MVC och separation av logik
+kurs: programmering-2
+moment: 09-mvc-och-separation-av-logik
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, mvc, inkapsling, dubbelbuffring]
+---
 
-Dessa redovisas muntligt med det praktiska.
+# Uppgifter i MVC och separation av logik
 
-1.  Förklara begreppet inkapsling. Varför kan detta vara att föredra före arv?
+_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Förklara begreppet överskuggning och överlagring i OOP.
+Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågorna muntligt tillsammans med det praktiska arbetet.
 
-3.  Vad är dubbelbuffring och vilka problem kan detta förbättra i ett spel.
+## Teoriuppgifter
 
-# Praktiska uppgifter
+1. Förklara hur inkapslingen av `Canvas` och `JFrame` påverkar vad andra klasser kan göra med vyn.
+2. Förklara skillnaden mellan att åsidosätta och att överlagra en metod. Ge exempel från spelet.
+3. Beskriv dubbelbuffring och varför det kan minska flimmer.
 
-## DEL E - D
+## Praktiska uppgifter
 
-### Uppgift 1
+### Grunduppgifter
 
-Gör klart i teorin kap 2, "MVC i praktiken". Du skall få ett av dina spel att fungera. Det kommer inte fungera att enbart "klippa och klistra" kod från teorin. Du måste lösa vissa problem på egen hand.
+1. Dela upp spelfigurer, styrenhet och startkod enligt avsnittet [Dela upp det befintliga spelet](mvc-och-separation-av-logik.md#dela-upp-det-befintliga-spelet). Behåll `GameScreen` som vy och kontrollera att spelet fungerar efter ändringen.
+2. Repetera klasser, objekt, konstruktorer och gränssnitt. Visa exempel på varje begrepp i din egen kod.
 
-### Uppgift 2
+### Fördjupning
 
-Repetera tidigare delar av kursen så att du behärskar grundläggande OOP.
+1. Kör exemplet med `GameView`. Kontrollera tangentstyrningen och att `BufferStrategy` visar färdiga bilder.
+2. Extrahera fönsterinställningarna till en privat metod `createWindow` som används från konstruktorn. Låt konstruktorn tilldela de färdiga komponenterna till vyns fält.
+3. Följ anropen till de överlagrade `render`-metoderna. Samla upprepade delar i en gemensam metod i din egen lösning. Hämta grafikobjektet en gång per ritförsök och frigör det efteråt.
+4. Byt ut `GameScreen` i ett spel du redan har gjort mot `GameView` från genomgången. Gör först anpassningarna i styrenheten och startklassen. Stäm av med läraren om vyn behöver ytterligare funktioner.
+5. Utöka vyn så att den kan rita en valfri bakgrundsbild innan den ritar spelfigurerna.
+6. ↗ Implementera egna funktioner motsvarande `beginRender`, `openRender` och `show`. Testa genom att rita figurer och text i samma bild.
 
-## DEL C - A
+## Läs mer
 
-### Uppgift 1
-
-Se till att spelet som teorin mynnar ut i (3.7 Ett enkelt spel 🛠️) fungerar.
-
-Implementera även dubbelbuffring med ***BufferStrategy***.
-
-### Uppgift 2
-
-Skapa metoden ***private void createWindow()***.
-
-Flytta nu all kod som har med skapandet av fönster, canvas och bufferStrategy i ***konstruktorn*** till metoden ***createWindow***.
-
-Anropa i stället den nya metoden från konstruktorn.
-
-### Uppgift 3
-
-Metoderna ***render*** har mycket gemensam kod. Se till att bryta ut de gemensamma kodsegmenten och skapa metoder som anropas i stället.
-
-Tänk på att du inte skall köra raden nedan mer än en gång under en och samma rendering.
-
-|                                                          |
-|----------------------------------------------------------|
-| Graphics2D g = (Graphics2D)backBuffer.getDrawGraphics(); |
-
-### Uppgift 4
-
-Ta ett av era spel och byt ut GameScreen mot er egna GameView.
-
-Se nu till att göra nödvändiga förändringar så att spelet fungerar igen. Ni får i nuläget **inte** ändra i ***GameView***.
-
-Om problem uppstår där förändringar är absolut nödvändiga, så kontakta läraren.
-
-### Uppgift 5
-
-Gör så att GameView kan renderas med en valfri bakgrundsbild.
-
-### ↑Uppgift 6
-
-I förra momentet blev det problem med rendering av flera objekt. GameScreen löste detta genom att använda metoderna
-
-***beginRender()***
-
-***openRender()***
-
-***show()***
-
-Render-metoden kunde se ut som nedan i eran class, controller (Game eller GameMain).
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public void</strong> render(){</p>
-<p>gameScreen.beginRender();</p>
-<p>gameScreen.openRender(msg);</p>
-<p>gameScreen.openRender(spriteList);</p>
-<p>gameScreen.show();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Skapa egna metoder som klarar av detta i GameView
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
