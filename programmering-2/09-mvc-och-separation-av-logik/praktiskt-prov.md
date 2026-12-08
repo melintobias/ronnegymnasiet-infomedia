@@ -1,109 +1,114 @@
-# Objektorienterad-spelprogrammering med MVC
+---
+titel: Praktiskt prov i objektorienterad spelprogrammering med MVC
+kurs: programmering-2
+moment: 09-mvc-och-separation-av-logik
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, mvc, arv, abstrakt-klass, javadoc, prov]
+---
+
+# Praktiskt prov i objektorienterad spelprogrammering med MVC
+
+_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Praktiskt prov
 
-Gör klart "[<u>Uppgifter på distans/lektionstid</u>](#aly2c3vsxxe)" och lämna in projektet i ITs Learning.
+Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet. Läraren meddelar datum för provet.[^original]
 
-Provet sker onsdag (29/4).
+För betyg B–A arbetar du även i en egen `GameView`-klass. Se [MVC och separation av logik](mvc-och-separation-av-logik.md).
 
-För betyg B-A kommer arbetet även ske i den egna GameView-klass. Se Moment 9.
+Under provet ska du
 
-Du kommer under provet att
-
-- förändra i klasserna och lägga till funktionalitet.
-
+- ändra i klasserna och lägga till funktioner
 - skapa nya klasser
+- kommentera koden.
 
-- kommentera koden
+Du har inte tillgång till internet under provet.
 
-- inte ha tillgång till internet
+Exportera projektet som en zip-fil när allt är klart och lämna in det.
 
-**Exportera projektet efter allt är klart som "Archive File" och lämna in på ITs Learning.**
+## Uppgifter inför provet
 
-## Uppgifter på distans/lektionstid
+Du arbetar med klasserna `Entity` och `GameController`. Övriga klasser ska inte ändras. Kontakta läraren om det skulle behövas.
 
-De klasser ni skall arbeta med är ***Entity*** och ***GameController***. Övriga klasser ska inte förändras. Om så skulle krävas skall ni ***kontakta läraren***.
+Klassen `Test` får du gärna använda för att testa olika saker. Gör det först när du har löst uppgift 2.
 
-Klassen ***Test.java*** får ni gärna använda för att testa olika saker i. Gör detta först efter det att ni löst **uppgift 2**.
+### Uppgift 1
 
-**Exportera projektet efter allt är klart som "Archive File" och lämna in på ITs Learning.**
+Hämta [startprojektet](kod/mvc-prov/) och öppna det i din utvecklingsmiljö. Källkoden ligger i `src` och bilderna i `resources`. Lägg till båda mapparna som källmappar och lägg till [grafik- och spelbiblioteket](https://data.egyweb.se/graphics/) (`se.egy.graphics.v7.6.4.jar`).[^stomme]
 
-### UPPGIFT 1
+Döp om projektet till `MVC-OOP-Prov-Namn`, där `Namn` är ditt namn.
 
-Importera projektet till Eclipse.
+### Uppgift 2
 
-Byt namn på projektet med "Refractor" till MVC-OOP-Prov-Namn.
+`Sprite` är en abstrakt klass och `Entity` den konkreta klassen.
 
-**Exportera projektet efter allt är klart som "Archive File" och lämna in på ITs Learning.**
+Skriv kod i klassen `Sprite` så att bilden (`image`) kan ritas. Du får alltså ändra i den klassen. Bilden ska fortfarande vara privat, så du får inte ändra den till `protected` eller `public`.
 
-### UPPGIFT 2
+Gör klart klassen `Entity`, som ärver från `Sprite`. Testa genom att köra klassen `Test`.
 
-Tänk på att ***Sprite*** är den abstrakta klass och ***Entity*** den "konkreta" klassen.
+### Uppgift 3
 
-Skapa en lösning i klassen Sprite så att bilden (image) kan renderas senare (du får med andra ord ändra i den klassen). Bilden ska fortsatt vara privat så att ändra till protected eller public är inte tillåtet.
+Kommentera klassen `Entity` enligt Javadoc-standarden.[^javadoc]
 
-Gör klart Klassen ***Entity*** som ärver från klassen ***Sprite***.
+### Uppgift 4
 
-Du kan testa genom att köra klassen **Test.java**.
+Gör klart spelet i klassen `GameController`.
 
-### UPPGIFT 3
+#### Rörelse
 
-Kommentera klassen *Entity* enligt JavaDoc-standard.
+Spelaren rör sig på skärmen men kan inte lämna den. Spelaren stannar när den kommer till en kant.
 
-### UPPGIFT 4
+Rörelsen ska fungera som i spelet Snake. När du trycker på högerpilen rör sig spelaren åt höger. Det enda sättet att ändra rörelsen är att trycka på en annan piltangent, så att spelaren byter riktning. Spelaren kan inte röra sig diagonalt.
 
-Slutför spelet genom att arbeta i klassen *GameController*.
+Rörelsen fungerar som i momenten om spelprogrammering. `deltaTime` anges i nanosekunder, och `dx` och `dy` styr rörelseriktningen.
 
-#### Specifikation
+#### Spöken
 
-**Rörelse**
+Lägg ut fem spöken var du vill. De kan stå helt stilla.
 
-*Player* rör sig på skärmen och går ej utanför. *Player* stannar då den kommer till en kant.
+#### Kollision
 
-Rörelsen skall vara som på spelet “Snake”. När du trycker ner höger piltangen rör sig *player* åt höger. Enda sättet att avbryta rörelsen är att trycka på en ny piltangenten då den byter riktning. *Player* kan inte röra sig i diagonala riktningar.
+När spelaren krockar med ett spöke ska spöket tas bort. Kollisionshanteringen finns redan i den publika metoden `collisionWith` i klassen `Sprite`.
 
-Vi använder samma typ av rörelse som i momenten om spelprogrammering. Här är ***deltaTime*** är i nanosekunder och ***dx*** (dy) styr rörelseriktningen.
+#### Avslutning
 
-**Spöken, Ghost**
-
-Lägg in 5 spöken på valfri plats, dessa kan stå helt stilla.
-
-**Kollision**
-
-Vid kollision ska spöket tas bort. Kollisionshanteringen är färdig i klassen Sprite som en publik metod.
-
-**Avslutning**
-
-När alla spöken är borta skall spelet/programmet avslutas.
+När alla spöken är borta ska programmet avslutas.
 
 ## Bedömning
 
-### Inlämnad uppgift samt praktiskt prov
+### Inlämnad uppgift och praktiskt prov
 
-Detta för att visa vilka begrepp ni behärskar.
+Du visar vilka begrepp du behärskar och att du förstår koden. Det görs automatiskt under det praktiska provet.
 
-Här skall ni oxå visa att ni förstår koden, detta görs per automatiskt i det praktiska provet.
+Det gäller klasserna
 
-Detta gäller klasserna
+- `Sprite`
+- `Entity`
+- `GameController`
+- `GameMain`
+- `GameScreen` eller `GameView`.
 
-- Sprite
+Du ska förstå vilken funktion `GameScreen` eller `GameView` har i MVC. För högre betyg skapar du en egen `GameView`-klass och kan ändra i den.
 
-- Entity
+### Dina lösningar
 
-- GameController
+Visa att du kan dela upp olika funktioner, bland annat med hjälp av nya metoder. Skriv kod enligt vedertagen praxis.
 
-- GameMain
+Läraren bedömer hur lösningarna är gjorda. Två fungerande spel kan bedömas helt olika beroende på hur du har löst uppgifterna och med vilken teknik.
 
-- GameScreen/GameView
+## Läs mer
 
-Vad gäller ***GameScreen/GameView*** skall ni förstå vilken funktion den har kopplat till MVC.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-För högre betyg gäller att man skapar egen ***GameView*** klass och kunna förändra i den.
+[^original]: Originalet angav provdatum och inlämning i lärplattformen itslearning och utgick från ett Eclipse-projekt som skulle importeras, döpas om med Refactor och exporteras som Archive File.
 
-### Era kod-lösningar för att få programmet att fungera
+[^stomme]: Startprojektet kompilerar inte förrän du har gjort uppgift 2 och 4, eftersom `Entity` och fälten i `GameController` är ofullständiga. Paketen heter `game`, `game.model` och `game.controller` i stället för originalets `se.egy.game`. Spelloopen sover en millisekund mellan bilderna i stället för att belasta processorn till 100 procent. Originalets oanvända typsnitt och bild ingår inte.
 
-Visa här att ni behärskar att separera olika funktioner med hjälp av bl. a. nya metoder.
-
-Skriver kod enligt vedertagen praxis.
-
-Jag kommer bedöma hur era lösningar är gjorda. Ett fungerande spel kan bedömas helt olika beroende på hur ni löser uppgifterna och med vilken teknik,
+[^javadoc]: [Oracles guide till Javadoc-kommentarer](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html).

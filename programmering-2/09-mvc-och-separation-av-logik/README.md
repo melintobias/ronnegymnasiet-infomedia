@@ -10,6 +10,7 @@ Du delar upp ett spel i modell, vy och styrenhet och bygger en egen vy med dubbe
 - [Uppgifter i MVC och separation av logik](uppgifter.md) (uppgift)
 - [MVC i korthet](mvc-bildspel.md) (genomgång)
 - [Förmågor och innehåll i MVC och separation av logik](formagor-och-innehall.md) (bedömningsstöd)
+- [Praktiskt prov i objektorienterad spelprogrammering med MVC](praktiskt-prov.md) (uppgift)
 
 ## Läs mer
 
@@ -19,10 +20,7 @@ Du delar upp ett spel i modell, vy och styrenhet och bygger en egen vy med dubbe
 - [MVC i praktiken](https://youtu.be/VIxuq4G4OM0) visar hur uppdelningen används i spelprojektet.
 - [Förtydligande kring spelet och projektet](https://youtu.be/IqScdt5L1wQ) går igenom provförberedelsens speluppgift.
 
-### Dokument
-
-- [Uppgifter och bedömning inför det praktiska provet](https://docs.google.com/document/d/1mIbocuRPr4N_ZVhN-c3AGMo3nPTdYpuzLOwyOySW7vg/edit) innehåller originalinstruktionerna för provförberedelsen.
-
 ### Kod och filer
 
 - [Källkoden till MVC-exemplet](kod/mvc-spel/) innehåller startklassen, styrenheten och vyn.
+- [Startprojektet till det praktiska provet](kod/mvc-prov/) innehåller klasserna och bilderna för provförberedelsen.
