@@ -24,7 +24,7 @@ Gör om ditt sista projekt från Webbutveckling 1 till ett SvelteKit-projekt, el
 - Dela upp koden i lämpliga **komponenter**, till exempel med tangentbordet separerat från displayen.
 - Använd **SvelteKit-specifik JavaScript**, till exempel reaktiva variabler, props och händelser. Om du bara kopierar in den gamla JavaScript-koden blir lösningen mindre effektiv och utnyttjar inte det SvelteKit kan.
 - Skriv CSS-koden som **SCSS**.
-- Använd **Git** med ett fjärrepo på **Gitea** eller **GitHub**. Se till att läraren kan se koden.
+- Använd **Git** med ett fjärr-repo på **Gitea** eller **GitHub**. Se till att läraren kan se koden.
 
 Tangentbordet i [teorin om SvelteKit](sveltekit.md#händelser), avsnitt 2.7, visar hur en komponent skickar knapptryckningar vidare till föräldern.
 
