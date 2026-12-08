@@ -1,47 +1,68 @@
-**Eftersom vi endast har en Alpha 1s robot, får ni turas om att programmera den i\
-grupper om två. När ni inte programmerar roboten arbetar ni med teoriuppgifterna.**![info-803717_960_720.png](../.img/01-introduktion/uppgifter-1.png)
+---
+titel: Uppgifter i introduktionen
+kurs: programmering-1
+moment: 01-introduktion
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [programmering, flödesschema, eclipse, begrepp]
+---
 
-# Praktisk uppgift
+# Uppgifter i introduktionen
 
-1.  Installera Eclipse
+_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Skapa ett enkelt program som skriver ut ditt namn i konsolen.
+> [!NOTE]
+> Vi har bara en Alpha 1S-robot, så ni turas om att programmera den i grupper om två. När ni inte programmerar roboten arbetar ni med teoriuppgifterna.
 
-# Teoriuppgifter
+## Praktisk uppgift
 
-1.  Vad kallas de instruktioner som datorns processor kan tolka?
+1. Installera JDK och Eclipse enligt [genomgången](introduktion-till-programmering.md#installera-java-development-kit-jdk).
+2. Skapa ett enkelt program som skriver ut ditt namn i konsolen.
 
-2.  Vad är assembler?
+## Teoriuppgifter
 
-3.  Vilka är fördelarna med högnivåspråk jämfört med lågnivåspråk?
+Använd [genomgången](introduktion-till-programmering.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-4.  Varför kan datorn tolka ett högnivåspråk?
+1. Vad kallas de instruktioner som datorns processor kan tolka?
+2. Vad är assembler?
+3. Vilka är fördelarna med högnivåspråk jämfört med lågnivåspråk?
+4. Hur kan datorn köra ett program som är skrivet i ett högnivåspråk?
+5. Vad är byteskod, och vad gör Java Virtual Machine (JVM)?
+6. Ta reda på fem programmeringsspråk och vad de används till.
+7. Vad är en
+   1. sekvens?
+   2. selektion?
+   3. iteration?
+8. Vad är en variabel?
+9. Förklara begreppet exekveringsmiljö (runtime environment). Ge exempel på olika exekveringsmiljöer.
+10. Rita ett flödesschema för ett program som
+    - läser in två tal,
+    - beräknar summan av talen och
+    - skriver ut summan.
+11. ↗ Rita ett flödesschema för ett program som
+    - läser in en täljare och en nämnare,
+    - skriver ut ”Nolldivision” och avslutas om nämnaren är 0,
+    - annars beräknar kvoten och skriver ut den.
+12. ↑ Vilken matematisk beräkning gör flödesschemat nedan?
 
-5.  Vad är ett interpreterande programspråk?
+    ```mermaid
+    flowchart TD
+        start([Start]) --> las_a[/Läs in ett heltal a/]
+        las_a --> las_n[/Läs in ett heltal n/]
+        las_n --> i[i = 0]
+        i --> p[p = 1]
+        p --> villkor{i < n}
+        villkor -- true --> mult[p = p * a]
+        mult --> oka[Öka i med 1]
+        oka --> villkor
+        villkor -- false --> skriv[/Skriv: p/]
+        skriv --> stopp([Stopp])
+    ```
 
-6.  Ta reda på 5 olika programmeringsspråk och i vilka tillämpningar dessa används.
-
-7.  Vad är en\
-    a\) sekvens?\
-    b\) selektion?\
-    c\) iteration?
-
-8.  Vad är en variabel?
-
-9.  Förklara begreppet runtime environment, exekveringsmiljö. Ge även exempel på olika exekveringsmiljöer.
-
-10. Skriv ett flödesschema till ett program som\
-    \- Läser in två tal\
-    \- Beräknar summan av de två inlästa talen\
-    \- Skriver ut summan
-
-11. **↗**Skriv ett flödesschema till ett program som\
-    \- Läser in en täljare och en nämnare (två tal)\
-    \- Om nämnaren = 0 så skrivs “Nolldivision” ut och programmet avslutas.\
-    \- Beräknar kvoten\
-    \- Skriver ut kvoten
-
-12. **↑**Vilken matematisk beräkning löser flödesschemat?\
-    ![](../.img/01-introduktion/uppgifter-2.png)
-
-13. **↑** För att få programmet ovan att fungera som tänkt för ett negativt värde på variabeln ***n*** krävs vissa förändringar av flödesschemat. Implementera dessa förändringar.
+13. ↑ Flödesschemat i uppgift 12 fungerar inte som tänkt om *n* är negativt. Ändra flödesschemat så att det fungerar även då.
