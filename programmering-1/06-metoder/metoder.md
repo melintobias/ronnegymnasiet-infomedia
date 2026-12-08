@@ -33,15 +33,24 @@ Du kan tänka på en metod som en svart låda. Huvudprogrammet anropar lådan oc
 
 Lådan tar emot ett tal och lämnar tillbaka talets kvadrat.
 
-![En svart låda med namnet kvadrera. Talet 5 går in och 25 kommer ut.](../.img/06-metoder/metoder-kvadrera.png)
+```mermaid
+flowchart LR
+    argument[5] --> metod[kvadrera] --> resultat[25]
+```
 
 Lådan tar emot två tal och lämnar tillbaka det minsta.
 
-![En svart låda med namnet min. Talen 12 och 3 går in och 3 kommer ut.](../.img/06-metoder/metoder-minsta-talet.png)
+```mermaid
+flowchart LR
+    argument["(12, 3)"] --> metod[min] --> resultat[3]
+```
 
 Lådan anropas och skriver ut en meny på skärmen. Den tar inte emot något och lämnar inte tillbaka något.
 
-![En svart låda med namnet skrivMeny. En pil går in men inget kommer ut.](../.img/06-metoder/metoder-meny.png)
+```mermaid
+flowchart LR
+    anrop[Anrop utan argument] --> metod[skrivMeny]
+```
 
 ## Skapa en metod
 
@@ -94,7 +103,16 @@ int number = 5;
 int sqr = square(number);
 ```
 
-![Anropet square(number) skickar värdet 5 till metoden. Metoden räknar ut 5 · 5 = 25 och returnerar 25, som sparas i sqr.](../.img/06-metoder/metoder-anrop.png)
+```mermaid
+sequenceDiagram
+    participant H as Anropande kod
+    participant M as square(int number)
+    Note over H: int number = 5
+    H->>M: square(number) skickar 5
+    Note over M: number * number = 5 · 5 = 25
+    M-->>H: returnerar 25
+    Note over H: int sqr = 25
+```
 
 Efter anropet innehåller `sqr` talet 25, eftersom 5² = 25.
 

@@ -29,7 +29,10 @@ En metod
 
 I vissa programspråk kallas metoder *funktioner*. En metod kan liknas vid en svart låda. Se [Vad är en metod?](metoder.md#vad-är-en-metod)
 
-![En svart låda med namnet kvadrera. Talet 5 går in och 25 kommer ut.](../.img/06-metoder/metoder-kvadrera.png)
+```mermaid
+flowchart LR
+    argument[5] --> metod[kvadrera] --> resultat[25]
+```
 
 ## Skapa en metod
 
