@@ -1,33 +1,34 @@
-# Praktiska uppgifter
+---
+titel: Uppgifter i spelprogrammering del 3
+kurs: programmering-2
+moment: 08-spelprogrammering-del-3
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, kollisioner]
+---
 
-### Uppgift 1
+# Uppgifter i spelprogrammering del 3
 
-Se till att första delen av vårt spelprojekt fungerar och kan köras. Du skall alltså skriva in nödvändig kod ( i teorihäftet).
+_Programmering 2 · Moment 8 · Spelprogrammering del 3 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-### Uppgift 2
+Utgå från spelet i [moment 6](../06-spelprogrammering-del-2/README.md) och följ [genomgången](spelprogrammering.md) när du lägger till projektiler. Om du redan gjort uppgift 2–6 i moment 6 kan du återanvända och kontrollera den koden.
 
-Se till att skeppet hamnar längst ner i bilden när programmet startar. Ca 10 px från den nedre kanten och i mitten av spelplanen i x-led.
+## Praktiska uppgifter
 
-### Uppgift 3
+1. **Starta spelet.** Kontrollera att skeppet kan röra sig och att bildresurserna laddas.
+2. **Placera skeppet.** Låt det starta centrerat i sidled och 10 pixlar ovanför nedre kanten.
+3. **Gör spelplanens storlek lätt att ändra.** Samla startvärdena för bredd och höjd där du skapar `GameScreen`. Läs sedan av den aktuella storleken när du räknar ut positioner.
+4. **Begränsa rörelsen.** Håll hela skeppets bild innanför spelplanen. Kontrollera båda kanterna.
+5. **Lägg till en fallande figur.** Skapa `AlienEntity` med riktning 0 i x-led och 1 i y-led. Låt figuren röra sig nedåt med 90 pixlar per sekund, vilket motsvarar tre pixlar per bild vid 30 FPS. Stoppa figuren strax före nedre kanten. Använd bilden från moment 6.
+6. **Uppdatera alla figurer.** Skapa fem fallande figurer på olika positioner. Lägg dem och skeppet i `ArrayList<Entity> spriteList`. Anropa `move` för varje figur i listan.
+7. **Hantera träffar.** ↗ Följ kollisionsavsnittet i genomgången. Kontrollera att en aktiv projektil som träffar en figur tas ur spel, att den träffade figuren försvinner och att det går att avfyra en ny projektil.
 
-Se till att gamescreen har egna instansvariabler för bredd och höjd, så att storleken på spelplanen lätt kan ändras.
+## Läs mer
 
-### Uppgift 4
-
-Skeppet kan tyvärr åka utanför skärmen. Åtgärda detta genom att göra “lämpliga” förändringar i klasserna.
-
-### Uppgift 5
-
-Skapa en klass *AlienEntity* som ärver från *Entity*. En *AlienEntity* skall alltid röra sig nedåt med 3 px i y-led. När vår alien är nära nedre kant skall rörelsen upphöra.
-
-I konstruktorn skall du sätta värden för *dx* och *dy* för att rörelseriktningen skall bli korrekt och starta när aliensobjekt läggs in.
-
-Skapa ett alien-objekt till ditt spel (*GameMain*). Bilden skall ligga i katalogen "resources".
-
-### Uppgift 6
-
-Lägg upp 5 st alien-objekt i ditt spel på olika positioner. Alla Entity skall läggas i en och samma ***ArrayList*** som du döper till ***spriteList***. I metoden ***update*** skall nu en for-loop användas för att förflytta dina entities.
-
-### Uppgift 7 (↗)
-
-Implementera förbättringarna som beskrivs i avsnitt 3 i teorin.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
