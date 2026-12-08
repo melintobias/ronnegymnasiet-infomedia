@@ -57,7 +57,7 @@ Använd [genomgången](selektioner-och-felhantering.md). Uppgifter markerade med
 
 ### Uppgift 1
 
-Skriv ett program som läser in en persons längd i meter. Om längden är mer än 2 m ska programmet skriva ut ”Basketspelare”, annars ”Handbollsspelare”.
+Skriv ett program som läser in en persons längd i meter. Om längden är mer än 2 m ska programmet skriva ut ”Basketspelare”. Annars ska det skriva ut ”Handbollsspelare”.
 
 ### Uppgift 2
 
@@ -65,7 +65,7 @@ Utgå från [exemplet med division](selektioner-och-felhantering.md#exempel-divi
 
 ### Uppgift 3
 
-Skriv ett program som läser in en ålder. Om åldern är mellan 35 och 50 år ska programmet skriva ut ”Medelålders”, annars ”Du är inte medelålders”.
+Skriv ett program som läser in en ålder. Om åldern är mellan 35 och 50 år ska programmet skriva ut ”Medelålders”. Annars ska det skriva ut ”Du är inte medelålders”.
 
 ### Uppgift 4
 
