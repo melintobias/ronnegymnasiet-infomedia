@@ -204,7 +204,7 @@ Ett körbart Javaprogram har en klass med metoden `public static void main(Strin
 
 Dina tidigare program har fungerat tack vare `main` och att alla egna metoder har varit deklarerade med `static`.
 
-Om du vill arbeta mer objektorienterat kan du skapa en instans av klassen i `main` och lägga resten av koden i konstruktorn. Metoderna behöver då inte vara `static`.
+Om du vill använda instansmetoder kan du skapa en instans av klassen i `main` och sedan anropa metoderna via den instansen.
 
 #### Exempel
 
@@ -229,22 +229,19 @@ public class SquareCalc {
 
 ```java
 public class SquareCalc {
-    public SquareCalc() {
-        int x = 5;
-        System.out.println("Kvadraten på " + x + " = " + square(x));
-    }
-
     public int square(int a) {
         return a * a;
     }
 
     public static void main(String[] args) {
-        new SquareCalc();
+        SquareCalc calculator = new SquareCalc();
+        int x = 5;
+        System.out.println("Kvadraten på " + x + " = " + calculator.square(x));
     }
 }
 ```
 
-`main` skapar bara en instans av klassen, utan någon referens till den. Objektet skapas och koden i konstruktorn körs. Metoden `square` behöver inte vara `static`.
+`main` skapar en instans av klassen och sparar referensen i `calculator`. Eftersom `square` är en instansmetod anropas den via `calculator`.
 
 ### Synlighet
 
