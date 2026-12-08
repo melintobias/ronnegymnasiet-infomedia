@@ -1,0 +1,17 @@
+/* Rutnätet. Mobilen är grundläget och media queries lägger till större skärmar. */
+main {
+}
+
+/* Mobil */
+
+/** Surfplatta */
+@media (min-width: 768px) {
+}
+
+/** Dator */
+@media (min-width: 980px) {
+}
+
+/** Stor skärm */
+@media (min-width: 1200px) {
+}

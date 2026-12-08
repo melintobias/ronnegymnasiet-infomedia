@@ -1,852 +1,506 @@
-**Responsiv webbdesign handlar om att en webbplats skall visas på ett så tydligt och bra sätt som möjligt oberoende vilken bildskärm eller webbläsare besökaren använder. Framför allt så behöver vi kunna visa sidan på en surfplatta, mobil eller en ny dator med högupplöst skärm. Detta <span class="mark">utan att funktionaliteten och användarvänligheten av sidan nämnvärt försämras.</span>**
-
-# 1 Responsiva tekniker
-
-Tekniken bygger ofta på begreppet *fluid grid*. Detta så att webbplatsen enkel kan förändras beroende på användarens skärmbredd. Beroende på skärmbredden tillåter man olika antal kolumner som innehållet presenteras på.
-
-Centralt begrepp i responsiv webbdesign är *mobile first* och *content first*. Dessa för att först skapa en sida som fungerar på en mobiltelefon och där innehållet är prioriterat.
-
-## 1.1 Fluid-grid![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-1.png)
-
-Denna teknik bygger på att man delar in “sidan” i ett antal lika stora kolumner Nedan visas hur sidan delas upp i 12 kolumner. Sektionerna tar upp olika många kolumner beroende på skärmens upplösning.
-
-Skärmupplösning \< 768 px. DEFAULT typ Mobil
-
-<table style="width:75%;">
-<colgroup>
-<col style="width: 4%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><p>1</p></td>
-<td style="text-align: center;"><p>2</p></td>
-<td style="text-align: center;"><p>3</p></td>
-<td style="text-align: center;"><p>4</p></td>
-<td style="text-align: center;"><p>5</p></td>
-<td style="text-align: center;"><p>6</p></td>
-<td style="text-align: center;"><p>7</p></td>
-<td style="text-align: center;"><p>8</p></td>
-<td style="text-align: center;"><p>9</p></td>
-<td style="text-align: center;"><p>10</p></td>
-<td style="text-align: center;"><p>11</p></td>
-<td style="text-align: center;"><p>12</p></td>
-</tr>
-<tr>
-<td colspan="12" style="text-align: center;"><p><strong>Sektion 1</strong></p>
-<p>Upptar 12 kolumner</p></td>
-</tr>
-<tr>
-<td colspan="12" style="text-align: center;"></td>
-</tr>
-<tr>
-<td colspan="12" style="text-align: center;"><p><strong>Sektion 2</strong></p>
-<p>Upptar 12 kolumner</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>1</p></td>
-<td style="text-align: center;"><p>2</p></td>
-<td style="text-align: center;"><p>3</p></td>
-<td style="text-align: center;"><p>4</p></td>
-<td style="text-align: center;"><p>5</p></td>
-<td style="text-align: center;"><p>6</p></td>
-<td style="text-align: center;"><p>7</p></td>
-<td style="text-align: center;"><p>8</p></td>
-<td style="text-align: center;"><p>9</p></td>
-<td style="text-align: center;"><p>10</p></td>
-<td style="text-align: center;"><p>11</p></td>
-<td style="text-align: center;"><p>12</p></td>
-</tr>
-</tbody>
-</table>
-
-Skärmupplösning ≥ 768 px. Typ läsplatta eller större
-
-<table style="width:83%;">
-<colgroup>
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-<col style="width: 6%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><p>1</p></td>
-<td style="text-align: center;"><p>2</p></td>
-<td style="text-align: center;"><p>3</p></td>
-<td style="text-align: center;"><p>4</p></td>
-<td style="text-align: center;"><p>5</p></td>
-<td style="text-align: center;"><p>6</p></td>
-<td style="text-align: center;"><p>7</p></td>
-<td style="text-align: center;"><p>8</p></td>
-<td style="text-align: center;"><p>9</p></td>
-<td style="text-align: center;"><p>10</p></td>
-<td style="text-align: center;"><p>11</p></td>
-<td style="text-align: center;"><p>12</p></td>
-</tr>
-<tr>
-<td colspan="4" style="text-align: center;"><p><strong>Sektion 1</strong></p>
-<p>Upptar 4 kolumner</p></td>
-<td colspan="8" style="text-align: center;"><p><strong>Sektion 2</strong></p>
-<p>Upptar 8 kolumner</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>1</p></td>
-<td style="text-align: center;"><p>2</p></td>
-<td style="text-align: center;"><p>3</p></td>
-<td style="text-align: center;"><p>4</p></td>
-<td style="text-align: center;"><p>5</p></td>
-<td style="text-align: center;"><p>6</p></td>
-<td style="text-align: center;"><p>7</p></td>
-<td style="text-align: center;"><p>8</p></td>
-<td style="text-align: center;"><p>9</p></td>
-<td style="text-align: center;"><p>10</p></td>
-<td style="text-align: center;"><p>11</p></td>
-<td style="text-align: center;"><p>12</p></td>
-</tr>
-</tbody>
-</table>
-
-Skärmupplösning ≥ 980 px. Typ lågupplöst datorskärm eller större.
-
-<table style="width:99%;">
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
-<col style="width: 6%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><p>1</p></td>
-<td style="text-align: center;"><p>2</p></td>
-<td style="text-align: center;"><p>3</p></td>
-<td style="text-align: center;"><p>4</p></td>
-<td style="text-align: center;"><p>5</p></td>
-<td style="text-align: center;"><p>6</p></td>
-<td style="text-align: center;"><p>7</p></td>
-<td style="text-align: center;"><p>8</p></td>
-<td style="text-align: center;"><p>9</p></td>
-<td style="text-align: center;"><p>10</p></td>
-<td style="text-align: center;"><p>11</p></td>
-<td style="text-align: center;"><p>12</p></td>
-</tr>
-<tr>
-<td colspan="3" style="text-align: center;"><p><strong>Sektion 1</strong></p>
-<p>Upptar 3 kolumner</p></td>
-<td colspan="9" style="text-align: center;"><p><strong>Sektion 2</strong></p>
-<p>Upptar 9 kolumner</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>1</p></td>
-<td style="text-align: center;"><p>2</p></td>
-<td style="text-align: center;"><p>3</p></td>
-<td style="text-align: center;"><p>4</p></td>
-<td style="text-align: center;"><p>5</p></td>
-<td style="text-align: center;"><p>6</p></td>
-<td style="text-align: center;"><p>7</p></td>
-<td style="text-align: center;"><p>8</p></td>
-<td style="text-align: center;"><p>9</p></td>
-<td style="text-align: center;"><p>10</p></td>
-<td style="text-align: center;"><p>11</p></td>
-<td style="text-align: center;"><p>12</p></td>
-</tr>
-</tbody>
-</table>
-
-När sidan planeras formger man olika objekt så att dessa upptar olika antal kolumner beroende på skärmupplösning. Grid betyder rutnät. När man designar sin sida kan det vara bra att utgå från ett rutnät där man placerar in sina olika objekt. Detta kan med fördel göras för hand med papper och penna eller i ett enkelt ritprogram. Rutnätet skulle kunna se ut som nedan
-
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:------:|:------:|:------:|
-| **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-|       |       |       |       |       |       |       |       |       |        |        |        |
-| **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** | **11** | **12** |
-
-Bilden bör naturligtvis ha betydligt fler rader. Men jag har skalat bort dessa p.g.a. platsbrist. Det kan dessutom vara lämpligt att lägga in marginaler mellan rutorna.
-
-Det är sedan i css-filen som kolumner skapas för olika skärmar.
-
-## 1.2 Mobile-first[^1]
-
-<span class="mark">Mobile first innebär att du startar designprocessen genom att designa för mobilen. När detta är gjort, är det enkelt ändra designen för enheter met högre skärmupplösning och prestanda.\
-\
-Tanken är att om du begränsar dig till mobila enheter med små skärmar, kommer du bli tvungen att fatta beslut om vad som verkligen är viktigt, och var fokus skall ligga. Genom att göra detta, kommer du tvingas fatta beslut som du inte skulle behöva göra som när man utformar för en desktopskärm. Resultatet blir oftast en renare och mer användbar design.\
-\
-Det är lättare att översätta en mobile-first design till en desktop, men oftast oerhört svårt att översätta en desktop-first design till mobilen.</span>
-
-## 1.3 Desktop first
-
-Vid Desktop-first utgår man från en desktopskärm i designprocessen.
-
-Enligt vad jag skrivit ovan ovan borde jag skippa detta avsnitt. Det är dock inte alla som anser att mobile-first är den ultimata designprocessen.
-
-### När och varför bör man använda denna designmetod
-
-- För att skapa en mer kreativ design av webbplatsen.
-
-- Vissa sidor besöks oftast eller används mestadels av desktop-datorer. Till exempel så är det vanligt att användare kollar intressanta produkter på mobilen men handlar från sin desktop-dator.
-
-## 1.4 Designa för olika enheter
-
-När man planerar sin design av en ny webbplats brukar man utgå från 12, 16 eller 24 kolumner. Enklast är att arbeta med papper och penna eller ett enkelt ritprogram (fungerar naturligtvis även med avancerade ritprogram). Se till att ha ett rutnät med de antal kolumner som skall användas för webbplatsens design.
-
-Det finns mängder med mallar på Internet i olika format. Jag har skapat några enkla varianter med 12 kolumner.
-
-![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-2.png) [<u>Desktop, 12 kolumner</u>](https://docs.google.com/document/d/1j06KxkfDFmIPpYYdo8oVZsz8WRcTpIHZAYa4pCeCK9I/edit?usp=sharing)
-
-![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-2.png) [<u>Padda och Mobil, 12 kolumner (2 sidor)</u>](https://docs.google.com/document/d/1iIolSeJPnyAjaD0-msO6VfyJRXnr4r_y_CC5k-XHn1I/edit?usp=sharing)
-
-![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-3.png) ![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-4.png)\
-Desktop Läsplatta/Padda
-
-## 1.5 CSS-grid
-
-**CSS-grid** är en relativt ny teknik för att dela in en sida eller delar av sidan i ett rutmönster. Tekniken är mycket kraftfull och kan användas till mycket vad gäller utformning av sidor. Jag kommer utnyttja CSS-grid för att visa hur ***fluid-grid-tekniken*** fungerar vid responsiv webbdesign.
-
-Sist i momentet kan du hitta länkar om du vill fördjupa dig ytterligare i denna eller andra alternativa tekniker.
-
-# 2 Responsiv design, genom ett exempel
-
-Jag går här igenom teknikerna mobile-first och fluid-grid. Grundkoden till exemplet finns att hämta via länken nedan.
-
-All CSS som berör rutnätet kommer jag skriva i en separat fil som heter ***gridCSS.css***. Detta för att få bättre struktur på koden.
-
-![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-5.png) [<u>Exempelkod</u>](https://drive.google.com/file/d/1fTokCSxJpuisn2OsoI5vok7XZ8P4NcRH/view?usp=sharing)
-
-## 2.1 Designen i olika enheter
-
-Jag kommer designa för tre olika typer av skärmar.
-
-Efter varje förändring vi gör är det viktigt att testa resultatet i webbläsaren.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 39%" />
-<col style="width: 57%" />
-</colgroup>
-<tbody>
-<tr>
-<td><h3 id="mobil-768px">Mobil (&lt;768px)</h3></td>
-<td><h3 id="tablet-768px">Tablet (&gt;768px)</h3></td>
-</tr>
-<tr>
-<td><p><img src="../.img/04-responsiv-webbdesign/responsiv-webbdesign-6.png" /></p></td>
-<td><p><img src="../.img/04-responsiv-webbdesign/responsiv-webbdesign-7.png" /></p></td>
-</tr>
-<tr>
-<td colspan="2"><h3 id="desktop-980px">Desktop (&gt;980px)</h3></td>
-</tr>
-<tr>
-<td colspan="2"><p><img src="../.img/04-responsiv-webbdesign/responsiv-webbdesign-8.png" /></p></td>
-</tr>
-</tbody>
-</table>
-
-## 2.1 Viewport första steget
-
-Det finns ett par problem med framför allt mobiler som vi enkelt kan lösa med en rad kod. Bland annat är en mobils pixeltäthet annorlunda än en dator. Detta leder ofta till att sidan visas med extremt litet typsnitt på text eller behövs scrollas i sidled.
-
-Vi löser detta med meta-taggen *viewport* som skall ligga i *head-elementet*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;meta</strong> name="viewport" content="width=device-width, initial-scale=1"<strong>&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Testa utseendet med och utan viewport.
-
-Läs mer här : [<u>https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag</u>](https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag)
-
-## 2.2 Grunden för mobilen, kolumner
-
-Jag kommer visa hur man bygger upp ett kolumnsystem med 6 kolumner och för enheter med skärmupplösning \>768px och \>980px. Självfallet skall detta även göras för \<768px och \>1200px samt med 12, 16 eller 24 kolumner. Principen är dock densamma och gör att det blir lättare att följa och förstå tekniken.
-
-### Main som rutnät
-
-För att dela in main-elementet i ett rutnät med följande egenskaper
-
-- 12 rutor som är inbördes lika breda
-
-- Minsta radhöjd är 10 rem eller anpassas efter innehållet
-
-- Avstånd mellan kolumnerna skall vara 1 rem.
-
-skriver man i ***gridCSS.css***
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>main{</strong></p>
-<p><strong>display: grid;</strong></p>
-<p><strong>grid-template-columns: repeat(6,1fr);</strong></p>
-<p><strong>grid-auto-rows: minmax(10rem,auto);</strong></p>
-<p><strong>grid-gap: 1rem;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Klasser för olika kolumnbredder
-
-Här skapar jag helt enkelt 6 olika bredder. Bredden anger hur många kolumner ett element skall uppta. Detta anges med egenskapen ***span***.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em><strong>/* MOBILE */</strong></em></p>
-<p><strong>.col-1 {grid-column: span 1;}</strong></p>
-<p><strong>.col-2 {grid-column: span 2;}</strong></p>
-<p><strong>.col-3 {grid-column: span 3;}</strong></p>
-<p><strong>.col-4 {grid-column: span 4;}</strong></p>
-<p><strong>.col-5 {grid-column: span 5;}</strong></p>
-<p><strong>.col-6 {grid-column: span 6;}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-För att olika sektioner skall få olika bakgrundsfärger har jag skapat följande klasser i ***styleSheet.css.*** Detta ligger **inte** i gridCSS.css filen eftersom detta inte är specifikt för rutnätet.
-
-|                                                     |
-|-----------------------------------------------------|
-| **section.green, .red, .blue, .yellow och .silver** |
-
-För att tilldela två olika css-klasser skriver jag för första sektionen
-
-|                                       |
-|---------------------------------------|
-| **\<section** class="col-3 red"**\>** |
-
-Detta innebär att sektionen kommer uppta 3 kolumner, 50%, och få röd bakgrundsfärg.
-
-Jag lägger även till klasser i samma css-fil så att en sektion kan sträcka sig över mer än en rad.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em><strong>/* row-span gemensam för alla upplösningar. */</strong></em></p>
-<p><strong>.row-2{grid-row: span 2;}</strong></p>
-<p><strong>.row-3{grid-row: span 3;}</strong></p>
-<p><strong>.row-4{grid-row: span 4;}</strong></p>
-<p><strong>.row-5{grid-row: span 5;}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Om vi vill att den andra sektionen (med silver som bakgrundsfärg) skall uppta 3 kolumner och 2 rader skriver man i html-koden
-
-|                                            |
-|--------------------------------------------|
-| **\<section class="col-3 row-2 silver"\>** |
-
-Det är viktigt att anpassa de två nästkommande sektionerna så att de passar in
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;section class="col-3 blue"&gt;</strong></p>
-<p><strong>&lt;section class="col-3 yellow"&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Se bilden nedan.
-
-![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-9.png)
-
-### Default för section
-
-Eftersom 100% bredd bör vara grundinställningen för mobiler skriver jag in detta i reglerna för section-elementet i main.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>main section {</strong></p>
-<p><strong>grid-column: span 6; <em>/* Default för mobil. Upptar hela bredden. */</em></strong></p>
-<p><strong>padding: 0.5rem;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Nu behöver man inte ange någon kolumnbredd för sektioner som skall uppta hela skärmbredden, d.v.s. 6 kolumner. Detta gäller enbart för "mobiler".
-
-## 2.3 Menyn
-
-För att göra webbplatsens meny tydlig på mobila enheter skapar vi en klassisk mobilmeny som expanderar när man klickar på menysymbolen ☰. Att tillverka en sådan meny med ren css är lite småklurigt.
-
-I vår html-kod ser menyn ut som den brukar göra
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;nav id="topNav"&gt;</strong></p>
-<p><strong>&lt;a id="topMenuButton" href="#"&gt;☰&lt;/a&gt;</strong></p>
-<p><strong>&lt;ul&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;Hem&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;HTML&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;CSS&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;Responsiv Webbdesign&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;Mobile First&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;Desktop First&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a href="#"&gt;Kontakt&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;/ul&gt;</strong></p>
-<p><strong>&lt;/nav&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Tillägg till css-filen, styleSheet.css
+---
+titel: Responsiv webbdesign
+kurs: webbutveckling-1
+moment: 04-responsiv-webbdesign
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [css, responsiv-design, css-grid, media-queries, mobile-first]
+---
+
+# Responsiv webbdesign
+
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+**Responsiv webbdesign** innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. Begreppet myntades av Ethan Marcotte 2010 och bygger på flexibla rutnät, flexibla bilder och media queries. [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
+
+## Responsiva tekniker
+
+Ett **flytande rutnät** (*fluid grid*) låter sidan ändras efter skärmens bredd. Beroende på bredden placeras innehållet i olika många kolumner. Två centrala arbetssätt är ***mobile first*** och ***content first***: du gör först en sida som fungerar på en mobiltelefon och prioriterar innehållet.
+
+### Flytande rutnät
+
+Dela in sidan i ett antal lika breda kolumner, ofta 12. Varje del av sidan tar upp olika många kolumner beroende på skärmens bredd.
+
+| Skärmbredd | Typ av skärm | Sektion 1 | Sektion 2 |
+| --- | --- | --- | --- |
+| under 768 px | mobil (grundläge) | 12 kolumner | 12 kolumner, under sektion 1 |
+| minst 768 px | surfplatta eller större | 4 kolumner | 8 kolumner |
+| minst 980 px | dator | 3 kolumner | 9 kolumner |
+
+*Grid* betyder rutnät. Utgå gärna från ett rutnät när du planerar sidan och placera ut sidans delar i det. Det går bra att skissa med papper och penna eller i ett enkelt ritprogram. Lämna mellanrum mellan kolumnerna. Kolumnerna för olika skärmar skapar du sedan i CSS.
+
+![Ett tomt rutnät med tolv numrerade kolumner och smala mellanrum mellan kolumnerna.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-rutnat-12-kolumner.png)
+
+### Mobile first
+
+Med mobile first börjar du designarbetet med mobilen. Därefter anpassar du designen till större skärmar.
+
+En liten skärm tvingar dig att bestämma vad som är viktigast och var fokus ska ligga. Det leder ofta till en renare och mer användbar design. Det är också lättare att bygga ut en mobil design till en större skärm än att krympa en design för datorn till en mobil. I CSS betyder mobile first att reglerna för mobilen är grundläget och att media queries med `min-width` lägger till regler för bredare skärmar. [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
+
+### Desktop first
+
+Med desktop first utgår du från datorskärmen. Alla anser inte att mobile first alltid är bäst. Desktop first kan passa när
+
+- du vill pröva en mer kreativ design för stora skärmar
+- webbplatsen främst används på datorer. Många tittar till exempel på produkter i mobilen men handlar på datorn.
+
+### Designa för olika enheter
+
+När du planerar en ny webbplats kan du utgå från 12, 16 eller 24 kolumner. Arbeta med papper och penna eller ett ritprogram med ett rutnät som har lika många kolumner som webbplatsens design. Det finns många mallar på nätet. Momentet har två enkla mallar med 12 kolumner som går att skriva ut: [dator](kod/rutnatsmallar/dator-12-kolumner.pdf) och [surfplatta och mobil](kod/rutnatsmallar/surfplatta-och-mobil-12-kolumner.pdf).
+
+### CSS Grid
+
+**CSS Grid** delar in en sida eller en del av en sida i rader och kolumner. Tekniken räcker till mycket mer än det här momentet visar. Här används den för att bygga ett flytande rutnät.[^float] [CSS Grid Layout Module](https://www.w3.org/TR/css-grid-1/) och [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout).
+
+## Responsiv design genom ett exempel
+
+Exemplet visar mobile first och ett flytande rutnät. Utgå från [startkoden](kod/responsiv-exempel/startkod/index.html) och jämför med det [färdiga exemplet](kod/responsiv-exempel/fardig/index.html).
+
+All CSS som gäller rutnätet skrivs i en separat fil, `gridCSS.css`. Övrig formgivning ligger i `styleSheet.css`. Uppdelningen gör koden lättare att överblicka.
+
+### Designen på olika enheter
+
+Exemplet har en design för tre skärmtyper. Prova resultatet i webbläsaren efter varje ändring. Utvecklarverktygens enhetsläge gör det enkelt att växla mellan olika bredder.
+
+![Mobilvyn under 768 pixlar. Sidhuvudet har en menyknapp och alla sektioner tar upp hela bredden, under varandra.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-mobil.png)
+
+![Surfplattevyn från 768 pixlar. Menyn ligger vågrätt under rubriken. Den röda sektionen tar upp en tredjedel av bredden och den grå två tredjedelar. Övriga sektioner ligger två och två.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-surfplatta.png)
+
+![Datorvyn från 980 pixlar. Den röda och den blå sektionen tar upp två tredjedelar av bredden och den grå sektionen sträcker sig över två rader till höger. Tre sektioner ligger bredvid varandra längst ned.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-dator.png)
+
+### Första steget: viewport
+
+Utan särskild instruktion visar många mobiler sidan i ett virtuellt fönster som är bredare än skärmen, ofta 980 pixlar, och förminskar sedan resultatet. Texten blir mycket liten och media queries för smala skärmar slår aldrig till. Lägg därför till en `meta`-tagg för *viewport* i `head`.
+
+```html
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+```
+
+`width=device-width` gör fönstret lika brett som enheten och `initial-scale=1` visar sidan i 100 procents storlek. Prova sidan i mobilläget med och utan taggen. Hindra inte besökaren från att zooma med `user-scalable=no`, eftersom det försämrar tillgängligheten. [MDN om viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
+
+### Kolumner för mobilen
+
+Exemplet bygger ett kolumnsystem med 6 kolumner för mobilen och för skärmar som är minst 768 och 980 pixlar breda. En riktig webbplats behöver ofta fler brytpunkter, till exempel för skärmar bredare än 1200 pixlar, och 12, 16 eller 24 kolumner. Principen är densamma, men exemplet blir lättare att följa.
+
+#### main som rutnät
+
+Elementet `main` ska bli ett rutnät där
+
+- de 6 kolumnerna är lika breda
+- varje rad är minst 10 rem hög och växer med innehållet
+- avståndet mellan raderna och kolumnerna är 1 rem.
+
+Skriv i `gridCSS.css`:
+
+```css
+main {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(10rem, auto);
+  gap: 1rem;
+}
+```
+
+Enheten `fr` delar upp det lediga utrymmet, så `repeat(6, 1fr)` ger sex lika breda kolumner. `gap` anger mellanrummet.[^gap] [MDN om grundläggande grid-layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids).
+
+#### Klasser för kolumnbredder
+
+Skapa en klass för varje bredd. `grid-column: span 3` betyder att elementet tar upp tre kolumner.
+
+```css
+/* Mobil */
+.col-1 { grid-column: span 1; }
+.col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; }
+```
+
+Sektionernas bakgrundsfärger finns i `styleSheet.css` som klasserna `red`, `silver`, `blue`, `yellow`, `green` och `orange`. De hör inte till rutnätet och ligger därför inte i `gridCSS.css`. Ett element kan ha flera klasser, åtskilda med mellanslag:
+
+```html
+<section class="col-3 red">
+```
+
+Sektionen tar upp 3 av 6 kolumner, alltså halva bredden, och får röd bakgrund.
+
+Lägg också till klasser i `gridCSS.css` så att en sektion kan sträcka sig över flera rader:
+
+```css
+/* Radspann för alla skärmbredder */
+.row-2 { grid-row: span 2; }
+.row-3 { grid-row: span 3; }
+.row-4 { grid-row: span 4; }
+.row-5 { grid-row: span 5; }
+```
+
+Om den andra sektionen ska ta upp 3 kolumner och 2 rader skriver du:
+
+```html
+<section class="col-3 row-2 silver">
+```
+
+Anpassa de två följande sektionerna så att de passar in bredvid den:
+
+```html
+<section class="col-3 blue">
+<section class="col-3 yellow">
+```
+
+Den grå sektionen hamnar då till vänster över två rader, med den blå och den gula sektionen under varandra till höger.
+
+#### Grundläge för sektionerna
+
+På mobilen ska en sektion normalt ta upp hela bredden. Skriv det i regeln för `section` i `main`:
+
+```css
+main section {
+  grid-column: span 6; /* Grundläge för mobilen: hela bredden */
+  padding: 0.5rem;
+}
+```
+
+Nu behöver sektioner som ska ta upp alla 6 kolumner på mobilen ingen kolumnklass. En klass som `.col-3` vinner ändå över `main section`, eftersom en klass väger tyngre än två elementnamn. [MDN om specificitet](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity).
+
+### Menyn
+
+På mobilen visas menyn som en knapp med symbolen ☰. När besökaren trycker på knappen fälls listan med länkar ut. Det går att bygga utan JavaScript med HTML-attributet `popover`.[^hover]
+
+```html
+<nav aria-label="Huvudmeny">
+  <button type="button" class="menyknapp" popovertarget="huvudmeny" aria-label="Meny">☰</button>
+  <ul id="huvudmeny" popover>
+    <li><a href="#">Hem</a></li>
+    <li><a href="#">HTML</a></li>
+    <li><a href="#">CSS</a></li>
+    <li><a href="#">Responsiv webbdesign</a></li>
+    <li><a href="#">Mobile first</a></li>
+    <li><a href="#">Desktop first</a></li>
+    <li><a href="#">Kontakt</a></li>
+  </ul>
+</nav>
+```
+
+Ett element med `popover` är dolt tills en knapp med `popovertarget` visar det. Listan döljs igen när besökaren trycker på knappen, trycker utanför menyn eller trycker på Esc. Knappen fungerar med mus, pekskärm och tangentbord. `aria-label="Meny"` ger knappen ett namn som skärmläsare kan läsa upp. [MDN om popover](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover).
+
+Lägg till reglerna nedan i `styleSheet.css`, eftersom de inte hör till rutnätet.
 
 #### Placering
 
-Vi börjar med att placera navigeringen i övre högra hörnet. Detta görs genom att sätta positioneringen till *absolut*. Därefter anger vi hur långt från hörnet den skall placeras.
+Placera menyn i det övre högra hörnet. `position: absolute` placerar `nav` i förhållande till `header`, som har `position: relative`.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>nav{</strong></p>
-<p><strong>background-color: black;</strong></p>
-<p><strong>position: absolute;</strong></p>
-<p><strong>top: 1rem;</strong></p>
-<p><strong>right: 1rem;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+nav {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+```
 
 #### Knappen
 
-Nästa steg blir att snygga till knappen (☰) med kantlinjer och rundade hörn. även en tydlig effekt med att bakgrunden blir grå då man håller musen över knappen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>#topMenuButton{</strong></p>
-<p><strong>float: right;</strong></p>
-<p><strong>padding: 0.5rem 0.8rem 0.5rem 0.8rem;</strong></p>
-<p><strong>text-decoration: none;</strong></p>
-<p><strong>color: white;</strong></p>
-<p><strong>border: 0.1rem solid grey;</strong></p>
-<p><strong>border-radius: 0.4rem;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>a:hover#topMenuButton{</strong></p>
-<p><strong>background-color: grey;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-#### Dölj menyn
-
-I utgångsläget skall inte listan med menyvalen synas. Därför sätter vi *display* till *none* för *ul*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>nav ul, nav:active ul {</strong></p>
-<p><strong>display: none;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-#### Visa menyn när musen ligger över knappen
-
-Nu kommer css-tricket som skapar vår dynamiska meny.
-
-Det är vårt *ul-element* som skall bli synligt. Detta åstadkommer vi med *nav*’s *pseudoklass* *hover*. När musen ligger över den synliga knappen som ligger i *nav* låter vi en *ul* som tillhör *nav:hover* bli synlig.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>nav:hover ul {</strong></p>
-<p><strong>display: inline-block;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-#### Snygga till menyn
-
-Här låter jag koden tala sitt egna språk.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>nav ul li{</strong></p>
-<p><strong>display: block;</strong></p>
-<p><strong>list-style-type: none;</strong></p>
-<p><strong>color: white;</strong></p>
-<p><strong>padding: 1rem;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav ul li a {</strong></p>
-<p><strong>display: block;</strong></p>
-<p><strong>color: white;</strong></p>
-<p><strong>padding: 0.5rem;</strong></p>
-<p><strong>text-decoration: none;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav ul li a:hover {</strong></p>
-<p><strong>background-color: grey;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-TESTA!
-
-## 2.4 Designa för "paddan"
-
-### @media
-
-Vi kommer nu använda en ny css-regel, *@media*. Denna kommer vi använda för att skapa nya egenskaper till regler beroende på skärmens upplösning.
-
-För att skapa regler för skärmar med en upplösning \>768px skriver man i ***styleSheet.css***
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>@media (min-width: 768px){</strong></p>
-<p><strong>regel: egenskap;</strong></p>
-<p><strong>regel: egenskap;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Det är viktigt att placera våra ny css-regler innanför *@media-blocket*. Det är också viktigt att placera de nya reglerna i slutet av css-filen. Detta för att vi kommer “skriva över regler” för mobilen.
-
-### Menyn
-
-I detta läget kommer jag plocka fram menyn och placera den horisontellt under sidans rubrik i headern. Detta gör jag genom att skriva om menyns css-regler. Det nya reglerna som bygger upp menyn har vi gjort i moment 3 därför kommenterar jag inte dessa i någon större utsträckning.
-
-Först måste vi återställa *nav’s* positionering till sitt “defaultvärde” samt plocka bort knappen(☰).
-
-Vi gör detta i ***styleSheet.css*** eftersom detta inte är relaterat till rutsystemet.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>@media (min-width: 768px){</strong></p>
-<p><strong>#topMenuButton{</strong></p>
-<p><strong>display: none;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav{</strong></p>
-<p><strong>position: static;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Därefter kan vi bygga upp vår meny.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>nav ul, nav:active ul {</strong></p>
-<p><strong>display:block;</strong></p>
-<p><strong>padding-left: 1rem;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav ul li{</strong></p>
-<p><strong>display: inline-block;</strong></p>
-<p><strong>padding-left: 0;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav ul li a {</strong></p>
-<p><strong>border: 0.1rem solid grey;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>nav ul li a:hover {</strong></p>
-<p><strong>background-color: grey;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Nu kan du lägga till css-regler så att menyn får en design som passar din sida.
-
-### Sektioner, kolumner och rader
-
-Eftersom detta är kopplat till rutsystemet skall nedanstående css-regler skrivas i ***gridCSS.css***.
-
-Då besökaren/klienten är en "padda" eller "tablet" bör vi designa om sidan. Nu behöver inte varje sektion uppta hela bredden, 6 kolumner.
-
-I princip skriver vi in samma som för mobilen med tillägget "t" på egenskapernas namn för kolumnbredd. Vi måste dock först nollställa eventuella "row-span".
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>@media (min-width: 768px){</strong></p>
-<p><strong>[class*='col-t-']{ <em>/* Reset av row-span*/</em></strong></p>
-<p><strong>grid-row: span 1;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>.col-t-1 {grid-column: span 1;}</strong></p>
-<p><strong>.col-t-2 {grid-column: span 2;}</strong></p>
-<p><strong>.col-t-3 {grid-column: span 3;}</strong></p>
-<p><strong>.col-t-4 {grid-column: span 4;}</strong></p>
-<p><strong>.col-t-5 {grid-column: span 5;}</strong></p>
-<p><strong>.col-t-6 {grid-column: span 6;}</strong></p>
-<p><strong>.row-t-2{grid-row: span 2;}</strong></p>
-<p><strong>.row-t-3{grid-row: span 3;}</strong></p>
-<p><strong>.row-t-4{grid-row: span 4;}</strong></p>
-<p><strong>.row-t-5{grid-row: span 5;}</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Om vi ändrar i index.html för de 2 första sektionerna till
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;section class="col-6 col-t-2 red"&gt;</strong></p>
-<p><strong>&lt;section class="col-6 col-t-4 silver"&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Egentligen behöver vi inte skriva ut "col-6" eftersom det är default för mobiler. Gör detta för att tydligöra tekniken.
-
-Får vi följande utseende för olika skärmtyper
-
-|  |  |
-|----|----|
-| Mobil | Padda/Tablet |
-| ![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-10.png) | ![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-11.png) |
-
-## 2.5 Designa för desktop
-
-### @media
-
-Vi kommer nu skriva regler för skärmar med en upplösning \>980px.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>@media (min-width: 980px){</strong></p>
-<p><strong>regel: egenskap;</strong></p>
-<p><strong>regel: egenskap;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Menyn
-
-Reglerna för menyn redan är redan inlästa. Detta beror på att egenskaperna för tablet-storlekar även läses in för desktop-storlekar.
-
-Detta innebär att vi nu inte behöver tänka på menyn för resterande skärmstorlekar. Detta förutsatt att den inte skall få ett nytt utseende.
-
-### Sektioner, kolumner och rader
-
-Eftersom detta är kopplat till rutsystemet skall nedanstående css-regler skrivas i ***gridCSS.css***.
-
-Enda skillnad i kod mot föregående är att vi byter ut "t" mot "d"
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em><strong>/** desktop */</strong></em></p>
-<p><strong>@media (min-width: 980px){</strong></p>
-<p><strong>[class*='col-d-']{ <em>/* Reset av row-span*/</em></strong></p>
-<p><strong>grid-row: span 1;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>.col-d-1 {grid-column: span 1;}</strong></p>
-<p><strong>.col-d-2 {grid-column: span 2;}</strong></p>
-<p><strong>.col-d-3 {grid-column: span 3;}</strong></p>
-<p><strong>.col-d-4 {grid-column: span 4;}</strong></p>
-<p><strong>.col-d-5 {grid-column: span 5;}</strong></p>
-<p><strong>.col-d-6 {grid-column: span 6;}</strong></p>
-<p><strong>.row-d-2{grid-row: span 2;}</strong></p>
-<p><strong>.row-d-3{grid-row: span 3;}</strong></p>
-<p><strong>.row-d-4{grid-row: span 4;}</strong></p>
-<p><strong>.row-d-5{grid-row: span 5;}</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Om vi ändrar i index.html för första sektionerna till
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;section class="col-6 col-t-2 col-d-4 red"&gt;</strong></p>
-<p><strong>&lt;section class="col-6 col-t-4 col-d-2 row-d-2 silver"&gt;</strong></p>
-<p><strong>&lt;section class="col-6 col-t-3 col-d-4 blue"&gt;</strong></p>
-<p><strong>&lt;section class="col-6 col-t-3 col-d-2 yellow"&gt;</strong></p>
-<p><strong>&lt;section class="col-6 col-t-3 col-d-2 green"&gt;</strong></p>
-<p><strong>&lt;section class="col-6 col-t-3 col-d-2 orange"&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Egentligen behöver vi inte skriva ut "col-6" eftersom det är default för mobiler. Gör detta för att tydliggöra tekniken.
-
-Får vi följande utseende för olika skärmtyper
-
-|  |  |  |
-|:---|:---|:---|
-| Mobil | Padda/Tablet | Desktop |
-| ![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-12.png) | ![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-13.png) | ![](../.img/04-responsiv-webbdesign/responsiv-webbdesign-14.png) |
-
-## 2.6 Till slut
-
-Detta var ett enkelt exempel på hur man kan arbeta med responsiv webbdesign. När vi går vidare kommer inte svårighetsgraden öka. Däremot kommer vi behöva arbeta mer med css-filen för att få fler möjligheter att jobba med olika antal kolumner ett objekt skall uppta och på vilken skärm.
-
-# 3 Mer om progressiv webbutveckling
-
-## 3.1 Brytpunkter skärmar
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>@media (max-width: 320px) {</p>
-<p>/* CSS-regler för extra små enheter. Små mobiler mm. */</p>
-<p>}</p>
-<p>@media (max-width: 575px) {</p>
-<p>/* CSS-regler för små enheter. Mobiler mm. */</p>
-<p>}</p>
-<p>@media (max-width: 768px) {</p>
-<p>/* CSS-regler för små surfplattor */</p>
-<p>}</p>
-<p>@media (max-width: 992px) {</p>
-<p>/* CSS-regler för stora surfplattor */</p>
-<p>}</p>
-<p>@media (max-width: 1200px) {</p>
-<p>/* CSS-regler för stora enheter */</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-## 3.2 Nya CSS Grid layout
-
-Det är denna metod jag använder för att designa med "fluid grid" tekniken i detta moment. Jag utnyttjar långt ifrån hela CSS-grid teknikens fulla potential. Det finns massor att lära för att skapa bra design på sidor. Läs mer om tekniken nedan.
-
-[<u>https://css-tricks.com/snippets/css/complete-guide-grid/</u>](https://css-tricks.com/snippets/css/complete-guide-grid/)
-
-[<u>https://www.w3.org/TR/css-grid-1/#intro</u>](https://www.w3.org/TR/css-grid-1/#intro)
-
-## 3.3 Flex-box
-
-Är en alternativ metod som på senare tid har börjats användas mer och mer. Mycket beroende på förbättrat stöd i olika webbläsare. Detta är definitivt värt att titta på då det förenklar arbetet med responsiv webbdesign.
-
-## 3.4 Bootstrap
-
-Bootstrap är ett ramverk för utveckling av responsiva sidor med fluid-grid-teknik. Här finns väldig genomarbetade css-filer som gör livet enklare för webbutvecklare. Ramverket utvecklades av <span class="mark">Mark Otto och Jacob Thornton på Twitter.</span>
-
-<span class="mark">Det viktiga i vår utbildning är att lära sig koda korrekt och inte använda färdig kod. En snickare lär sig snickra och förstå hur man bygger ett hus, inte sätta ihop färdiga modulhus. Självklart kommer en snickare i sitt arbete sätta ihop modulhus eftersom det ofta är mer ekonomisk. Men med sina kunskaper kommer snickaren kunna lösa problem och fixa lösningar som kunden önskar.</span>
-
-<span class="mark">I denna kurs kommer vi inte arbeta med Bootstrap, men i nästkommande kurser ser jag det som en fördel.</span>
-
-## 3.5 Bilder
-
-<span class="mark">Jag har inte berört bilder i detta moment. Självklart är det viktigt att skala dessa beroende på skärmupplösning. Detta tror jag ni klarar själv med de kunskaper ni har.</span>
-
-## 3.6 Tänk på hur din webbplats kommer användas
-
-Ha fokus på vad som är viktigt att få med när du designar för olika enheter. Användare besöker ofta sidor med olika agendor beroende på vilken enhet de använder.
-
-[^1]: [<u>http://ux.stackexchange.com/questions/35316/what-does-mobile-first-mean</u>](http://ux.stackexchange.com/questions/35316/what-does-mobile-first-mean)
+Ge knappen en kantlinje och rundade hörn. Bakgrunden blir grå när muspekaren är över knappen eller när knappen har fokus från tangentbordet.
+
+```css
+.menyknapp {
+  font: inherit;
+  font-size: 2rem;
+  padding: 0.5rem 0.8rem;
+  color: white;
+  background-color: black;
+  border: 0.1rem solid grey;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.menyknapp:hover,
+.menyknapp:focus-visible {
+  background-color: grey;
+}
+```
+
+#### Den utfällda listan
+
+En öppen popover visas överst på sidan. Webbläsaren centrerar den med egna standardregler, så skriv över dem för att placera listan under knappen.
+
+```css
+#huvudmeny {
+  inset: auto;
+  top: 6rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: black;
+  list-style: none;
+}
+
+#huvudmeny li {
+  padding: 1rem;
+}
+
+#huvudmeny a {
+  display: block;
+  color: white;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+#huvudmeny a:hover,
+#huvudmeny a:focus-visible {
+  background-color: grey;
+}
+```
+
+Prova menyn med både mus och tangentbord.
+
+![Mobilvyn med den utfällda menyn. En svart lista med sju länkar ligger under menyknappen.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-mobil-meny.png)
+
+### Designa för surfplattan
+
+#### Media queries
+
+Regeln `@media` låter dig skriva regler som bara gäller för vissa skärmar. Följande regler gäller när fönstret är minst 768 pixlar brett:
+
+```css
+@media (min-width: 768px) {
+  /* Regler för surfplattor och större skärmar */
+}
+```
+
+Skriv de nya reglerna inuti `@media`-blocket och placera blocket sist i CSS-filen. När två regler har samma specificitet vinner den som står sist, så reglerna för större skärmar skriver över reglerna för mobilen. [MDN om media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using).
+
+#### Menyn på surfplattan
+
+På surfplattan visas menyn vågrätt under sidans rubrik. Dölj knappen, återställ placeringen av `nav` och visa listan som en vanlig lista. Reglerna skrivs i `styleSheet.css`, eftersom de inte hör till rutnätet.
+
+```css
+@media (min-width: 768px) {
+  .menyknapp {
+    display: none;
+  }
+
+  nav {
+    position: static;
+  }
+
+  /* Visa listan som en vanlig vågrät meny i stället för en popover. */
+  #huvudmeny {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: static;
+    padding: 1rem 0 0;
+    background-color: transparent;
+    overflow: visible;
+  }
+
+  #huvudmeny li {
+    padding: 0;
+  }
+
+  #huvudmeny a {
+    border: 0.1rem solid grey;
+  }
+}
+```
+
+`display: flex` lägger menyvalen på en rad och `flex-wrap: wrap` låter dem fortsätta på nästa rad när utrymmet tar slut. [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox). Anpassa sedan menyn så att den passar din sida.
+
+#### Sektioner, kolumner och rader
+
+Reglerna nedan hör till rutnätet och skrivs i `gridCSS.css`. På surfplattan behöver inte varje sektion ta upp hela bredden. Skriv samma klasser som för mobilen, men med `t` för *tablet* i namnet. Nollställ först radspannet från mobilen för element som har en klass för surfplattan.
+
+```css
+@media (min-width: 768px) {
+  [class*="col-t-"] {
+    grid-row: span 1; /* Nollställ radspannet från mindre skärmar */
+  }
+
+  .col-t-1 { grid-column: span 1; }
+  .col-t-2 { grid-column: span 2; }
+  .col-t-3 { grid-column: span 3; }
+  .col-t-4 { grid-column: span 4; }
+  .col-t-5 { grid-column: span 5; }
+  .col-t-6 { grid-column: span 6; }
+
+  .row-t-2 { grid-row: span 2; }
+  .row-t-3 { grid-row: span 3; }
+  .row-t-4 { grid-row: span 4; }
+  .row-t-5 { grid-row: span 5; }
+}
+```
+
+Selektorn `[class*="col-t-"]` väljer alla element vars `class`-attribut innehåller texten `col-t-`. Ändra de två första sektionerna i `index.html`:
+
+```html
+<section class="col-6 col-t-2 red">
+<section class="col-6 col-t-4 silver">
+```
+
+`col-6` behövs egentligen inte, eftersom hela bredden är grundläget på mobilen. Klassen står med för att visa tekniken. På mobilen ligger sektionerna fortfarande under varandra. På surfplattan tar den röda sektionen upp en tredjedel och den grå två tredjedelar av bredden.
+
+### Designa för datorn
+
+Skriv regler för skärmar som är minst 980 pixlar breda:
+
+```css
+@media (min-width: 980px) {
+  /* Regler för datorer */
+}
+```
+
+Menyn behöver inga nya regler. Reglerna för surfplattan gäller även för bredare skärmar, eftersom villkoret `min-width: 768px` fortfarande är uppfyllt. Bara det som ska ändras behöver skrivas om.
+
+Kolumnklasserna för datorn skrivs i `gridCSS.css`. Den enda skillnaden mot surfplattan är att `t` byts mot `d` för *desktop*.
+
+```css
+@media (min-width: 980px) {
+  [class*="col-d-"] {
+    grid-row: span 1; /* Nollställ radspannet från mindre skärmar */
+  }
+
+  .col-d-1 { grid-column: span 1; }
+  .col-d-2 { grid-column: span 2; }
+  .col-d-3 { grid-column: span 3; }
+  .col-d-4 { grid-column: span 4; }
+  .col-d-5 { grid-column: span 5; }
+  .col-d-6 { grid-column: span 6; }
+
+  .row-d-2 { grid-row: span 2; }
+  .row-d-3 { grid-row: span 3; }
+  .row-d-4 { grid-row: span 4; }
+  .row-d-5 { grid-row: span 5; }
+}
+```
+
+Ändra sektionerna i `index.html`:
+
+```html
+<section class="col-6 col-t-2 col-d-4 red">
+<section class="col-6 col-t-4 col-d-2 row-d-2 silver">
+<section class="col-6 col-t-3 col-d-4 blue">
+<section class="col-6 col-t-3 col-d-2 yellow">
+<section class="col-6 col-t-3 col-d-2 green">
+<section class="col-6 col-t-3 col-d-2 orange">
+```
+
+Varför behövs flera regler som gör samma sak? Ta `class="col-6 col-t-4 col-d-3"` som exempel. På en skärm som är minst 768 pixlar bred gäller `col-t-4`, och sektionen tar upp 4 kolumner i stället för 6. Regeln för `col-d-3` gäller bara när skärmen är minst 980 pixlar bred. Då står den efter `col-t-4` och skriver över antalet kolumner. Jämför resultatet med bilderna i [Designen på olika enheter](#designen-på-olika-enheter).
+
+### Till slut
+
+Det här var ett enkelt exempel på responsiv webbdesign. Svårigheten ökar inte när du går vidare, men du behöver fler klasser för att styra hur många kolumner varje del tar upp på olika skärmar.
+
+## Mer om responsiv webbdesign
+
+### Brytpunkter
+
+En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter efter var innehållet behöver en ny layout, inte efter en viss enhet. Med mobile first skrivs brytpunkterna med `min-width`, från den minsta till den största. Värdena nedan är samma som i ramverket Bootstrap 5.3.[^brytpunkter] [Bootstraps brytpunkter](https://getbootstrap.com/docs/5.3/layout/breakpoints/).
+
+```css
+/* Grundläge utan media query: mobiler under 576 px */
+
+@media (min-width: 576px) {
+  /* Stora mobiler */
+}
+
+@media (min-width: 768px) {
+  /* Surfplattor */
+}
+
+@media (min-width: 992px) {
+  /* Stora surfplattor och små datorer */
+}
+
+@media (min-width: 1200px) {
+  /* Datorer */
+}
+
+@media (min-width: 1400px) {
+  /* Stora skärmar */
+}
+```
+
+### CSS Grid
+
+Exemplet använder CSS Grid för ett flytande rutnät, men tekniken kan mycket mer. Med `grid-template-areas` kan du namnge sidans delar och flytta dem i en media query. Med `repeat(auto-fit, minmax(15rem, 1fr))` får du ett rutnät som själv väljer antalet kolumner efter tillgänglig bredd, utan media queries. [MDN om grid-template-areas](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-areas) och [MDN om repeat()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat).
+
+### Flexbox
+
+Flexbox ordnar element längs en rad eller en kolumn och stöds av alla moderna webbläsare. Använd flexbox när innehållet ska fördelas i en riktning, som menyn i exemplet. Använd grid när du styr både rader och kolumner. [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox).
+
+### Container queries
+
+En media query utgår från fönstrets bredd. En **container query** utgår i stället från bredden på det element som innehåller komponenten. Samma kort kan då ha en layout i en smal sidospalt och en annan i huvudinnehållet. Container queries stöds av alla moderna webbläsare sedan februari 2023. [MDN om container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries).
+
+```css
+.kort-yta {
+  container-type: inline-size;
+}
+
+@container (min-width: 30rem) {
+  .kort {
+    display: flex;
+    gap: 1rem;
+  }
+}
+```
+
+### Bootstrap
+
+Bootstrap är ett ramverk för responsiva sidor med färdiga klasser för bland annat rutnät och komponenter. Mark Otto och Jacob Thornton skapade Bootstrap på Twitter, och ramverket publicerades som öppen källkod i augusti 2011. [Om Bootstrap](https://getbootstrap.com/docs/5.3/about/overview/).
+
+I den här kursen arbetar vi inte med Bootstrap. Målet är att du lär dig skriva korrekt kod själv i stället för att sätta ihop färdig kod. En snickare lär sig först att bygga ett hus från grunden. I arbetet kan snickaren sedan sätta ihop färdiga moduler när det är mer ekonomiskt, men kan ändå lösa problem och göra anpassningar som kunden vill ha. I senare kurser kan ett ramverk vara en fördel.
+
+### Bilder
+
+Bilder behöver också anpassas efter skärmen. Med `max-width: 100%` och `height: auto` blir en bild aldrig bredare än sin behållare och behåller sina proportioner. Ange ändå `width` och `height` i HTML, så att webbläsaren kan reservera rätt utrymme innan bilden laddas.
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att webbläsaren hämtar en mindre fil till en liten skärm. Med `picture` kan du visa olika beskärningar av en bild beroende på skärmens bredd. [MDN om responsiva bilder](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images).
+
+```html
+<img
+  src="bilder/skog-800.jpg"
+  srcset="bilder/skog-400.jpg 400w, bilder/skog-800.jpg 800w, bilder/skog-1600.jpg 1600w"
+  sizes="(min-width: 980px) 50vw, 100vw"
+  width="800"
+  height="533"
+  alt="Granskog i dimma."
+/>
+```
+
+`sizes` säger att bilden tar halva fönsterbredden på skärmar som är minst 980 pixlar breda och hela bredden annars. Webbläsaren väljer sedan den minsta fil i `srcset` som räcker.
+
+### Tänk på hur webbplatsen används
+
+Fundera på vad som är viktigast att få med på varje enhet. Besökare har ofta olika syften beroende på vilken enhet de använder.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [CSS-Tricks guide till CSS Grid](https://css-tricks.com/complete-guide-css-grid-layout/) sammanfattar egenskaperna för rutnätet och elementen i det med illustrationer.
+- [MDN om media queries för responsiv design](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) visar syntaxen för `@media`, inklusive det kortare skrivsättet `(width >= 768px)`.
+
+[^float]: Före CSS Grid och flexbox byggdes kolumner ofta med `float` och procentbredder, bland annat i äldre versioner av Bootstrap. `float` är i dag avsett för att låta text flyta runt exempelvis en bild.
+[^gap]: Tidiga versioner av specifikationen kallade egenskapen `grid-gap`. Webbläsarna godtar fortfarande `grid-gap` som alias för `gap`. [MDN om gap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap).
+[^hover]: Originalet visade listan med `nav:hover ul` när muspekaren var över menyn och använde en länk med `href="#"` som knapp. En pekskärm har ingen muspekare och tangentbordet kan inte styra `:hover`, så menyn var svår att använda för många besökare. `popover` stöds av alla moderna webbläsare sedan april 2024. En webbläsare utan stöd visar listan hela tiden.
+[^brytpunkter]: Originalet listade brytpunkter med `max-width` (320, 575, 768, 992 och 1200 pixlar), vilket passar desktop first. Med `max-width` skrivs reglerna för små skärmar i stället över reglerna för större skärmar.

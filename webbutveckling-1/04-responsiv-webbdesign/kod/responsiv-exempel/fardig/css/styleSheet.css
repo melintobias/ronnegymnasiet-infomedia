@@ -1,0 +1,190 @@
+/* Grundstil för mobilen. Rutnätet ligger i gridCSS.css. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px med webbläsarens standardstorlek */
+}
+
+body {
+  font-size: 1.4rem;
+  font-family: Arial, Verdana, sans-serif;
+  margin: auto;
+  max-width: 100rem;
+}
+
+header {
+  background-color: black;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.7rem;
+  position: relative;
+}
+
+header h1 {
+  font-size: 2.6rem;
+  font-weight: normal;
+  margin-bottom: 0.3rem;
+  color: white;
+}
+
+header .undertitel {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: grey;
+  margin-left: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+section h2 {
+  font-size: 2rem;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+}
+
+section p {
+  margin-bottom: 0.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.right {
+  display: block;
+  width: 23rem;
+  margin-left: auto;
+  margin-right: 2rem;
+}
+
+section.green {
+  background-color: #5cb85c;
+  border: 0.1rem solid green;
+}
+
+section.red {
+  background-color: #d9534f;
+  border: 0.1rem solid red;
+}
+
+section.blue {
+  background-color: #428bca;
+  border: 0.1rem solid blue;
+}
+
+section.yellow {
+  background-color: #f6ec50;
+  border: 0.1rem solid olive;
+}
+
+section.silver {
+  background-color: silver;
+  border: 0.1rem solid grey;
+}
+
+section.orange {
+  background-color: #f0ad4e;
+  border: 0.1rem solid orange;
+}
+
+footer {
+  background-color: black;
+  padding: 1rem;
+  margin-top: 0.7rem;
+  color: white;
+  min-height: 5rem;
+}
+
+/* Menyn på mobilen */
+nav {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.menyknapp {
+  font: inherit;
+  font-size: 2rem;
+  padding: 0.5rem 0.8rem;
+  color: white;
+  background-color: black;
+  border: 0.1rem solid grey;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.menyknapp:hover,
+.menyknapp:focus-visible {
+  background-color: grey;
+}
+
+/* Listan är en popover. Den visas när knappen trycks och döljs vid nytt tryck,
+   ett tryck utanför menyn eller Esc. */
+#huvudmeny {
+  inset: auto;
+  top: 6rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: black;
+  list-style: none;
+}
+
+#huvudmeny li {
+  padding: 1rem;
+}
+
+#huvudmeny a {
+  display: block;
+  color: white;
+  padding: 0.5rem;
+  text-decoration: none;
+}
+
+#huvudmeny a:hover,
+#huvudmeny a:focus-visible {
+  background-color: grey;
+}
+
+/** Surfplatta */
+@media (min-width: 768px) {
+  .menyknapp {
+    display: none;
+  }
+
+  nav {
+    position: static;
+  }
+
+  /* Visa listan som en vanlig vågrät meny i stället för en popover. */
+  #huvudmeny {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: static;
+    padding: 1rem 0 0;
+    background-color: transparent;
+    overflow: visible;
+  }
+
+  #huvudmeny li {
+    padding: 0;
+  }
+
+  #huvudmeny a {
+    border: 0.1rem solid grey;
+  }
+}
+
+/** Dator */
+@media (min-width: 980px) {
+}
+
+/** Stor skärm */
+@media (min-width: 1200px) {
+}
