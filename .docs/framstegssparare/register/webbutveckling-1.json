@@ -2508,8 +2508,9 @@
       "id": "webbutveckling-1/datum-for-javascript-provet",
       "titel": "Datum för JavaScript-provet",
       "typ": "Prov",
-      "läge": "okontrollerat",
-      "anteckning": "Förkortningen ”ök” har tolkats som ”överenskommelse”. Tolkningen behöver bekräftas.",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/planering.md",
+      "anteckning": "Tobias Melin har bekräftat att ”ök” står för ”överenskommelse”. Kursplaneringen anger datum enligt överenskommelse.",
       "källor": [
         {
           "titel": "Ärende #6",
