@@ -18,11 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicera:
+  bygg:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publicering.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -31,5 +28,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .docs/framstegssparare
+
+  publicera:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicering.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v5
         id: publicering
