@@ -6,6 +6,7 @@ _Programmering 1 · Moment 6 · Metoder_
 
 - [Metoder](metoder.md) (genomgång)
 - [Uppgifter om metoder](uppgifter.md) (uppgift)
+- [Förmågor och innehåll för metoder](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 
