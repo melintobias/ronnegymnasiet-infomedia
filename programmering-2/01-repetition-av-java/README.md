@@ -28,7 +28,7 @@ Momentet repeterar grunderna i Java från Programmering 1 och avslutas med en di
 
 ### Dokument
 
-- [Programmering 1, kurssida](https://docs.google.com/document/d/1hUUmarEd0E5ZQ-XyxXs2G9X-rc6PS3GICCkOH-ep3R4/pub) är planeringen för Programmering 1, med material att repetera.
+- [Kursplanering för Programmering 1](../../programmering-1/planering.md) samlar material att repetera.
 - [Java i komprimerat format](../../programmering-1/01-introduktion/java-i-komprimerat-format.md) sammanfattar grunderna i Java.
 - [Git med Eclipse](../../programmering-1/01-introduktion/git-med-eclipse.md) beskriver hur du versionshanterar ett Eclipseprojekt med Git.
 
