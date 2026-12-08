@@ -19,7 +19,7 @@ Veckorna och proven följer planeringen för läsåret 2025–2026. Momenten lä
 | 02–04 | [6 Metoder](06-metoder/README.md) | |
 | 05–09 | [7 Klasser och objekt](07-klasser-och-objekt/README.md) | Begrepp, moment 6–7, samt praktisk programmeringsteknik |
 | 10–13 | [8 Grafiskt användargränssnitt](08-grafiskt-anvandargranssnitt/README.md) | |
-| 15–16 | 9 Datastrukturer | |
+| 15–16 | [9 Datastrukturer](09-datastrukturer/README.md) | |
 | 17–18 | 10 Algoritmer | |
 | 19–22 | Fördjupning och repetition | Praktiskt slutprov den 15 maj (vecka 20) |
 

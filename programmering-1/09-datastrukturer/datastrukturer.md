@@ -1,518 +1,459 @@
-# 1 Vad är en Datastruktur
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>I Java finns ett antal samlingsklasser, <strong>datastrukturer</strong>, för att organisera data. En effektiv och enkel datastruktur är <strong>array</strong> som vi redan hanterat i kursen. Man kan betrakta de nya datastrukturerna som ett komplement till den traditionella arrayen.</p>
-<p>Jag kommer använda ordet <strong>element</strong> istället för data eller objekt. Skillnaden är liten men finns. Exempelvis kan man lägga till <em>null</em> i vissa datastrukturer; null är inget objekt.</p></td>
-</tr>
-</tbody>
-</table>
-
-Nackdelen med den “vanliga” arrayen, är att den har en fix storlek. Detta innebär att arrayer ofta överdimensionerade för att med säkerhet få plats med all data. Det är även krångligt att plocka bort och lägga till data i en array.
-
-Nu finns det ett antal andra strukturer/klasser för att organisera data. Valet av struktur beror på vilket sätt programmet kommer hantera datan. Valet av datastruktur är avgörande för hur effektivt programmet blir. Olika datastrukturer har olika styrkor/svagheter.
-
-#### Några av Java’s datastrukturer
-
-- **ArrayList**\
-  \+ Används när det finns behov att iterera igenom innehållet i arrayen.\
-  \- Långsam när element skall lägga till eller tas bort från arrayen.
-
-- **HashMap**\
-  \+ Snabb att lägga till/ta bort element och hitta ett specifikt element.\
-  \- Elementen hamnar inte i ordning.
-
-- **Stack**\
-  Används när man endast är intresserad av att plocka ut det senast inlagda elementet. En webbläsares historik är ett exempel. När du backar i webbläsaren hämtas senast besökta sidan.
-
-- **Queue**\
-  Används när man endast är intresserad att plocka ut det sista elementet som lagts till i listan. Fungerar som en kö till ett uteställe. Personer som vill in ställer sig sist i kön. Den som stått längst i kön är den som är i tur att komma in.\
-  Nu hävdar vissa, att personer med hög prioritet går före i köer till inneställen. Detta kallas **prioritetskö** och finns även som en datastruktur.
-
-# 2 ArrayList
-
-ArrayList kan ses som ett alternativ till en “vanlig” array. Den stora fördelen med ArrayList är att dess storlek kan förändras dynamiskt under exekvering.
-
-För att skapa en instans av klassen ArrayList skriver man
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">ArrayList&lt;klass som ArrayList skall lagra&gt; namnPåReferensenTillArrayen<br />
-= <strong>new</strong> ArrayList&lt;klass som ArrayList skall lagra&gt;();</td>
-</tr>
-</tbody>
-</table>
-
-För att skapa en instans av ArrayList som skall lagra text, String. Kan man skriva
-
-|                                                                |
-|:---------------------------------------------------------------|
-| ArrayList\<String\> arrayList = **new** ArrayList\<String\>(); |
-
-vilket skapar en tom array med en referens med namnet arrayList. Om man vet att arrayen skall lagra minst ett antal element skriver man antalet i parentesen,\
-**new** ArrayList\<String\>(10). Här förbereds plats för 10 element. Fördelen är att prestandan ökar.
-
-Tabellen beskriver några av klassens metoder.
-
-|                |                                            |
-|:---------------|:-------------------------------------------|
-| **Metod**      | **Beskrivning**                            |
-| add(e)         | Lägger till ett element sist i listan.     |
-| add(pos, e)    | Lägger till ett element på position *pos*. |
-| clear()        | Tömmer listan.                             |
-| get(pos)       | Returnerar elementet på position *pos*.    |
-| isEmpty()      | Returnerar *true* om listan är tom.        |
-| remove(pos)    | Tar bort elementet på position *pos*.      |
-| remove(object) | Tar bort objektet i listan                 |
-| size()         | Returnerar antal element i listan.         |
-
-Fler metoder hittar du på [<u>https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html</u>](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html).
-
-För att läsa in en sträng i en ArrayList som deklarerats som ovan skriver man
-
-|                        |
-|:-----------------------|
-| arrayList.add("Text"); |
-
-och en utskrift av samtliga element i en lista skulle kunna se ut som nedan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>for</strong>(<strong>int</strong> i = 0; i &lt; arrayList.size(); i++){</p>
-<p>System.<em><strong>out</strong></em>.println(arrayList.get(i));</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Om det är primitiva datatyper som skall lagras. Måste datatypernas motsvarande klasser användas. För att lagra heltal skriver man
-
-|                                                                  |
-|:-----------------------------------------------------------------|
-| ArrayList\<Integer\> arrayList = **new** ArrayList\<Integer\>(); |
-
-#### Exempel 2.1
-
-Programmet kommer att läsa in ett antal ord som en användare matar in. Därefter skrivs alla ord ut på skärmen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> ArrayListTest {</p>
-<p><strong>private</strong> ArrayList&lt;String&gt; arrayList = <strong>new</strong> ArrayList&lt;String&gt;();</p>
-<p><strong>private</strong> Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p><strong>public</strong> ArrayListTest(){</p>
-<p>readWords();</p>
-<p>printWords();</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> readWords(){</p>
-<p>String choise;</p>
-<p><strong>do</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Mata in ett ord: ");</p>
-<p>String word = input.nextLine();</p>
-<p>arrayList.add(word);</p>
-<p>System.<em><strong>out</strong></em>.println("Avsluta med 'a' forsätt, tryck enter");</p>
-<p>choise = input.nextLine();</p>
-<p>}<strong>while</strong>(!choise.equalsIgnoreCase("a"));</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> printWords(){</p>
-<p><strong>for</strong>(<strong>int</strong> i = 0; i &lt; arrayList.size(); i++){</p>
-<p>System.<em><strong>out</strong></em>.println(arrayList.get(i));</p>
-<p>}</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>new</strong> ArrayListTest();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-# 3 Stack
-
-I en stack lagras och hämtas data enligt **LIFO** (**Last In First Out**). Elementen lagras efter varandra i en stapel och endast det sista elementet som sparats i stacken kan hämtas, och plockas bort från stacken.
-
-I en webbläsare kan dina besökta webbadresser lagras i en stack. När man skall backa hämtas senast inlagda adressen och plockas bort.
-
-En stack har två viktiga operationer, **push** och **pop**. **Push** lägger till ett nytt element överst i stacken och **Pop** hämtar översta elementet i stacken. I Java finns även **peek** som hämtar översta elementet utan att blocka bort det från stacken.
-
-[![](../.img/09-datastrukturer/datastrukturer-1.png)](https://commons.wikimedia.org/wiki/File:Data_stack.svg)
-
-Tabellen beskriver klasens metoder.
-
-|                |                                                           |
-|----------------|-----------------------------------------------------------|
-| **Metod**      | **Beskrivning**                                           |
-| empty()        | Undersöker om stacken är tom.                             |
-| peek()         | Hämtar översta elementet **utan att plocka bort det**.    |
-| pop()          | Hämtar översta elementet **och plockar bort det**.        |
-| push(e)        | Lägger till ett element överst i stacken.                 |
-| search(objekt) | Returnerar som heltal, var i stacken ett objektet ligger. |
+---
+titel: Datastrukturer
+kurs: programmering-1
+moment: 09-datastrukturer
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, datastrukturer, arraylist, stack, kö, hashmap, filer, serialisering]
+---
 
-# 4 Queue, kö
+# Datastrukturer
 
-I en kö, **queue**, hämtas och lagras data enligt **FIFO** (**First In First Out**), Elementen lagras efter varandra i en kö och endast det element som placerats först in i kön kan hämtas. Det hela fungerar som när du köar till kassan i en affär.
+_Programmering 1 · Moment 9 · Datastrukturer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-I ett program som lyssnar efter olika knapptryckningar kan man lagra de knappar som tryckts ner i en kö. När programmet skall hantera vad som skall hända, bearbetas den knapptryckning som legat längst i kön först.
+## Vad är en datastruktur?
 
-En kö, queue, har två viktiga operationer, **enqueue** och **dequeue**. **Enqueue** placerar ett element sist i kön och **dequeue** tar bort ett element först i kön. I Java används i stället **add** och **poll**.
+Java har ett antal samlingsklasser, datastrukturer, för att organisera data. Arrayen, som du redan har använt, är en effektiv och enkel datastruktur. De nya datastrukturerna kan ses som ett komplement till den.
 
-[![](../.img/09-datastrukturer/datastrukturer-2.png)](https://commons.wikimedia.org/wiki/File:Data_Queue.svg)
+Här används ordet *element* i stället för data eller objekt. Skillnaden är liten men finns. I vissa datastrukturer kan man till exempel lägga in `null`, och `null` är inget objekt.
 
-Tabellen beskriver några av klasens metoder.
-
-|           |                                                         |
-|-----------|---------------------------------------------------------|
-| **Metod** | **Beskrivning**                                         |
-| add(e)    | Lägger till ett element sist i kön.                     |
-| peek()    | Hämtar översta elementet **utan att plockar bort det**. |
-| poll()    | Hämtar översta elementet **och plockar bort det**.      |
-
-# 5 HashMap
-
-Till skillnad från en array som sparar sin data på fasta positioner, så sparar HashMap sin data med så kallade nycklar (key). En nyckel kan vara av olika typer eller klasser.
-
-När man skapar en HashMap anges nyckelns typ följt av vilken klass objekten som skall lagras tillhör.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>HashMap&lt;nyckelns typ, klass som ArrayList skall lagra&gt; namnPåReferensenTillHashMap<br />
-= <strong>new</strong> HashMap&lt;nyckelns typ, klass som HashMap skall lagra&gt;();</td>
-</tr>
-</tbody>
-</table>
-
-För att skapa en instans av HashMap som skall lagra text, String, med en nyckel som också är i textformat. Skriver man
-
-|  |
-|----|
-| HashMap\<String, String\> customerMap = **new** HashMap\<String, String\>(); |
-
-Tabellen beskriver några metoder till HashMap.
-
-|                  |                                            |
-|------------------|--------------------------------------------|
-| **Metod**        | **Beskrivning**                            |
-| clear()          | Tömmer på alla objekt.                     |
-| containsKey(key) | Returnerar *true* om nyckeln finns.        |
-| get(key)         | Returnerar elementet på position *key*.    |
-| isEmpty()        | Returnerar *true* om listan är tom.        |
-| put(key, e)      | Lägger till ett element med nyckeln *key*. |
-| remove(key)      | Tar bort objektet med nyckeln *key*.       |
-| size()           | Returnerar antal element.                  |
-
-Fler metoder hittar du på [<u>https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html</u>](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html).
-
-För att läsa in en sträng i en HashMap med en sträng som nyckel och som deklarerats som ovan skriver man
-
-|                                                    |
-|----------------------------------------------------|
-| customerMap.put("19880201-1212", "Henrik Bygren"); |
-
-och en utskrift av samtliga element i en hashmap skulle kunna se ut som nedan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>for</strong> (String key : customerMap.keySet()) {</p>
-<p>System.<em><strong>out</strong></em>.println(key + ", " + customerMap.get(key));</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Denna typ av for-loop har vi inte hanterat tidigare. Loopar av denna typ kallas ofta för *for-each-loop*. Loopen börjar med att tilldela variabeln *key* 1:a nyckeln i *cutomerMap*. Därefter körs koden mellan klamrarna ({}). Andra gången loopen körs tilldelas *key* 2:a nyckeln. Detta fortgår tills alla nycklar är slut.
-
-#### Exempel 5.1
-
-I detta exempel skall vi skapa ett program som hanterar kunder. Den information vi skall spara är namn och personnummer.
-
-Programmet skall kunna
-
-- Lägga till nya kunder
-
-- Ta bort kunder
-
-- Visa ett uppdaterat kundregistret
-
-Programmet kommer ha ett grafiskt gränssnitt.
-
-Följ instruktionen nedan
-
-- Skapa ett nytt Javaprojekt och en ny WindowBuilder-klass, **JFrame**. Döp klassen till **CutomerRegister**.
-
-- Designa som bilden. Var noga med att namnge de markerade komponenterna som bilden visar.\
-  \
-  ![](../.img/09-datastrukturer/datastrukturer-3.png)
-
-- Klicka på fliken “*Source*“och skapa en *HasMap* längst upp i klassen.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> CustomerRegister <strong>extends</strong> JFrame {</p>
-<p><strong>private</strong> HashMap&lt;String, String&gt; customerMap =<br />
-<strong>new</strong> HashMap&lt;String, String&gt;();</p>
-<p><strong>. . .</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-- Skapa en händelselyssnare för knappen “Lägg till”.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>btnAdd.addActionListener(<strong>new</strong> ActionListener() {</p>
-<p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>String key = tfSsn.getText();</p>
-<p>String value = tfName.getText();</p>
-<p>customerMap.put(key, value);</p>
-<p>txtCustomer.append(tfSsn.getText() + ", " +</p>
-<p>tfName.getText() + "\n");</p>
-<p>tfSsn.setText("");</p>
-<p>tfName.setText("");</p>
-<p>}</p>
-<p>})</p></td>
-</tr>
-</tbody>
-</table>
-
-- Vi skall nu skapa en metod för att rensa och skriva ut allt i ***customerMap*** till vår textyta, ***txtCutomer***. Metoden placeras lämpligen **ovanför main-metoden**.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>private</strong> <strong>void</strong> printCustomerList(){</p>
-<p>txtCustomer.setText("");</p>
-<p><strong>for</strong> (String key : customerMap.keySet()) {</p>
-<p>String name = customerMap.get(key);</p>
-<p>txtCustomer.append(key+ ", " + name + "\n");</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- Skapa en händelselyssnare för knappen “Ta bort”.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>JButton btnDelete = <strong>new</strong> JButton("Ta bort");</p>
-<p>btnDelete.addActionListener(<strong>new</strong> ActionListener() {</p>
-<p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>String key = JOptionPane.<em>showInputDialog</em>(<strong>null</strong>, "Ange</p>
-<p>Personnummret på den som skall plockas bort.");</p>
-<p>customerMap.remove(key);</p>
-<p>printCustomerList();</p>
-<p>}</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-Nu bör programmet fungera efter de specifikationer vi hade. Tyvärr så försvinner alla data då programmet stängs av. Detta åtgärdas i nästa avsnitt.
-
-# 6 Spara en datastruktur till en fil
-
-I förra exemplet så kunde vi inte behålla informationen i vår hashmap när programmet stängs ner. För att åtgärda detta kommer vi titta på hur man kan spara en datastruktur med dess innehåll till en fil.
-
-När programmet sedan startar, börjar den med att läsa in datan till vår hashmap.
-
-För att spara en hashmap med namnet **customerMap** och filnamnet **customer.dat**, skriver man.
-
-**Kod 1.5.1**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>try</strong>{</p>
-<p>ObjectOutputStream oos = <strong>new</strong> ObjectOutputStream(<strong>new</strong></p>
-<p>FileOutputStream("customer.dat"));</p>
-<p>oos.writeObject(customerMap);</p>
-<p>oos.flush();</p>
-<p>oos.close();</p>
-<p>}<strong>catch</strong>(Exception exception){</p>
-<p>exception.printStackTrace();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Filen kommer att hamna där programmet ligger. Vi måste innesluta koden i ett try-catch-block eftersom fel kan kastas vid hantering av filer.
-
-För att läsa in samma fil till vår hashmap skriver man
-
-**Kod 1.5.2**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>try</strong>{</p>
-<p>ObjectInputStream ois = <strong>new</strong> ObjectInputStream(<strong>new</strong></p>
-<p>FileInputStream("customer.dat"));</p>
-<p>customerMap = (HashMap)ois.readObject();</p>
-<p>ois.close();</p>
-<p>}<strong>catch</strong>(Exception exception){</p>
-<p>exception.printStackTrace();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-#### Exempel 6.1
-
-Vi fortsätter med exempel 5.1.
-
-- Marker JFrame och högerklicka. Välj **Add event handler \> window \> windowClosing**.\
-  ![](../.img/09-datastrukturer/datastrukturer-4.png)
-
-- Skriv in “Kod 1.5.1” ovan i metoden som skapas.
-
-- Gör om samma procedur men välj **Add event handler \> window \> windowOpened** och skriv in “Kod 1.5.2” följt av ett anrop av metoden ***printCustomerList()***.
-
-#### Exempel 1.5.2
-
-I detta exempel skall vi lägga till objekt av en egen klass i vår hashmap. Vi utgår från förra exemplet och använder oss av klassen ***Person*** i momentet “Klasser och Objekt”. Den skapades som **uppgift 4**.
-
-![](../.img/09-datastrukturer/datastrukturer-5.png)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Om ett objekt skall kunna sparas till fil och återskapas från fil, måste dess klass implementera <strong>Serializable</strong>.</p>
-<p><strong>public</strong> <strong>class</strong> KlassNamn <strong>implements</strong> Serializable</p></td>
-</tr>
-</tbody>
-</table>
-
-- Lägg till klassen ***Person*** till projektet. Lägg till “implements Serializable” efter klassdeklarationen.
-
-|                                                           |
-|:----------------------------------------------------------|
-| **public** **class** Person **implements** Serializable { |
-
-- Modifiera designen från förra exemplet som bilden visar.\
-  ![](../.img/09-datastrukturer/datastrukturer-6.png)
-
-- Klicka på fliken “*Source*“och ändra din *HasMap* längst upp i klassen.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> <u>CustomerRegister</u> <strong>extends</strong> JFrame {</p>
-<p><strong>private</strong> HashMap&lt;String, <strong>Person</strong>&gt; customerMap =<br />
-<strong>new</strong> HashMap&lt;String, <strong>Person</strong>&gt;();</p>
-<p><strong>. . .</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-- Ändra händelselyssnaren för knappen “Lägg till”.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>String key = tfSsn.getText();</p>
-<p>Person customer = <strong>new</strong> Person(tfName.getText(), tfSsn.getText(), tfPhone.getText());</p>
-<p>customerMap.put(key, customer);</p>
-<p>txtCustomer.append(tfSsn.getText() + ", " + tfName.getText()</p>
-<p>+ ", " + tfPhone.getText() + "\n");</p>
-<p>tfSsn.setText("");</p>
-<p>tfName.setText("");</p>
-<p>tfPhone.setText("");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- För knappen “Ta bort” skall händelselyssnaren se ut som nedan.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>String key = JOptionPane.<em>showInputDialog</em>(<strong>null</strong>, "Ange</p>
-<p>Personnummret … bort.");</p>
-<p>customerMap.remove(key);</p>
-<p>printCustomerList();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- Metoden ***printCustomerList*** måste också ändras.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>private</strong> <strong>void</strong> printCustomerList(){</p>
-<p>txtCustomer.setText("");</p>
-<blockquote>
-<p><strong>for</strong> (String key : customerMap.keySet()) {</p>
-<p>Person customer = customerMap.get(key);</p>
-</blockquote>
-<p>txtCustomer.append(customer.getSsn()+ ", " +</p>
-<p>customer.getName() + ", " + customer.getPhone() + "\n");</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Nackdelen med en vanlig array är att den har en fast storlek. Därför görs arrayer ofta onödigt stora för att allt säkert ska få plats. Det är också krångligt att lägga till och ta bort element mitt i en array.
+
+Java har flera andra datastrukturer. Vilken du väljer beror på hur programmet ska hantera data, och valet påverkar hur effektivt programmet blir. Olika datastrukturer har olika styrkor och svagheter.
+
+#### Några av Javas datastrukturer
+
+- **ArrayList**
+  - \+ Snabb att gå igenom och att hämta ett element med ett visst index. Växer automatiskt.
+  - − Långsam att lägga till eller ta bort element i början eller mitten av listan.
+- **HashMap**
+  - \+ Snabb att lägga till, ta bort och hitta ett element med en nyckel.
+  - − Elementen ligger inte i någon bestämd ordning.
+- **Stack**
+  Används när bara det senast inlagda elementet ska hämtas. Webbläsarens historik är ett exempel. När du backar hämtas den senast besökta sidan.
+- **Queue (kö)**
+  Används när det element som lades in först ska hämtas först. Det fungerar som kön till en konsert. Den som vill in ställer sig sist, och den som har stått längst i kön kommer in först.
+  En del hävdar att personer med hög prioritet går före i kön till populära ställen. Det kallas en **prioritetskö** och finns också som datastruktur.
+
+## ArrayList
+
+`ArrayList` är ett alternativ till en vanlig array. Den stora fördelen är att storleken ändras automatiskt medan programmet körs.
+
+En `ArrayList` skapas så här:
+
+```text
+ArrayList<klass som ska lagras> namn = new ArrayList<>();
+```
+
+En `ArrayList` för text, `String`, skapas så här:[^diamant]
+
+```java
+ArrayList<String> arrayList = new ArrayList<>();
+```
+
+Det skapar en tom lista med referensen `arrayList`. Vet du att listan ska rymma minst ett visst antal element kan du ange antalet inom parentesen, till exempel `new ArrayList<>(10)`. Då reserveras plats för tio element från början, vilket kan ge bättre prestanda.
+
+Några av klassens metoder:
+
+| Metod | Beskrivning |
+| --- | --- |
+| `add(e)` | Lägger till ett element sist i listan. |
+| `add(index, e)` | Lägger till ett element på index `index`. |
+| `clear()` | Tömmer listan. |
+| `get(index)` | Returnerar elementet på index `index`. |
+| `isEmpty()` | Returnerar `true` om listan är tom. |
+| `remove(index)` | Tar bort elementet på index `index`. |
+| `remove(object)` | Tar bort objektet ur listan. |
+| `size()` | Returnerar antalet element i listan. |
+
+Fler metoder finns i [API-dokumentationen för ArrayList](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html).
+
+Så lägger du till en sträng i listan:
+
+```java
+arrayList.add("Text");
+```
+
+Så kan du skriva ut alla element i listan:
+
+```java
+for (int i = 0; i < arrayList.size(); i++) {
+    System.out.println(arrayList.get(i));
+}
+```
+
+Primitiva datatyper kan inte lagras direkt. Då används typens motsvarande klass, till exempel `Integer` för `int` och `Double` för `double`. En lista med heltal skapas så här:
+
+```java
+ArrayList<Integer> numbers = new ArrayList<>();
+```
+
+#### Exempel: ord
+
+Programmet läser in ord som användaren matar in och skriver sedan ut alla ord.
+
+```java
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class ArrayListTest {
+    private final ArrayList<String> arrayList = new ArrayList<>();
+    private final Scanner input = new Scanner(System.in);
+
+    public void readWords() {
+        String choice;
+        do {
+            System.out.println("Mata in ett ord:");
+            String word = input.nextLine();
+            arrayList.add(word);
+            System.out.println("Skriv 'a' för att avsluta eller tryck Enter för att fortsätta.");
+            choice = input.nextLine();
+        } while (!choice.equalsIgnoreCase("a"));
+    }
+
+    public void printWords() {
+        for (int i = 0; i < arrayList.size(); i++) {
+            System.out.println(arrayList.get(i));
+        }
+    }
+
+    public static void main(String[] args) {
+        ArrayListTest test = new ArrayListTest();
+        test.readWords();
+        test.printWords();
+    }
+}
+```
+
+## Stack
+
+I en stack lagras och hämtas data enligt principen **LIFO** (last in, first out), sist in först ut. Elementen läggs på varandra i en hög, och bara det översta, alltså det senast inlagda, kan hämtas och tas bort.
+
+En webbläsare kan spara besökta adresser i en stack. När du backar hämtas och tas den senast inlagda adressen bort.
+
+En stack har två viktiga operationer, **push** och **pop**. Push lägger ett nytt element överst i stacken, och pop hämtar och tar bort det översta elementet. I Java finns också **peek**, som hämtar det översta elementet utan att ta bort det.
+
+![Push lägger ett element överst i en stapel, och pop tar bort det översta elementet. Bild: Data stack.svg, Wikimedia Commons, allmän egendom.](../.img/09-datastrukturer/datastrukturer-stack.png)
+
+Några av metoderna i klassen `Stack`:[^stack]
+
+| Metod | Beskrivning |
+| --- | --- |
+| `empty()` | Returnerar `true` om stacken är tom. |
+| `peek()` | Hämtar det översta elementet **utan att ta bort det**. |
+| `pop()` | Hämtar det översta elementet **och tar bort det**. |
+| `push(e)` | Lägger ett element överst i stacken. |
+| `search(object)` | Returnerar objektets position räknat från toppen, där det översta har position 1, eller −1 om objektet saknas. |
+
+#### Exempel: webbhistorik
+
+```java
+import java.util.Stack;
+
+public class StackTest {
+
+    public static void main(String[] args) {
+        Stack<String> history = new Stack<>();
+        history.push("skolverket.se");
+        history.push("wikipedia.org");
+        history.push("oracle.com");
+
+        System.out.println("Nuvarande sida: " + history.peek()); // oracle.com
+        history.pop();                                          // Backa en sida
+        System.out.println("Efter bakåt: " + history.peek());    // wikipedia.org
+    }
+}
+```
+
+## Queue, kö
+
+I en kö, **queue**, lagras och hämtas data enligt principen **FIFO** (first in, first out), först in först ut. Elementen ställer sig efter varandra, och bara det element som kom in först kan hämtas. Det fungerar som kön till kassan i en affär.
+
+Ett program som lyssnar efter knapptryckningar kan lagra dem i en kö. Den knapptryckning som har legat längst i kön hanteras först.
+
+En kö har två viktiga operationer, **enqueue** och **dequeue**. Enqueue lägger ett element sist i kön, och dequeue tar bort det första elementet. I Java heter de i stället **add** och **poll**.
+
+![Add lägger ett element bakerst i kön, och poll tar bort elementet längst fram. Bild: efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.](../.img/09-datastrukturer/datastrukturer-ko.png)
+
+`Queue` är ett gränssnitt. En kö skapas därför med en klass som implementerar det, till exempel `ArrayDeque` eller `LinkedList`:
+
+```java
+Queue<String> queue = new ArrayDeque<>();
+```
+
+Några av metoderna i `Queue`:
+
+| Metod | Beskrivning |
+| --- | --- |
+| `add(e)` | Lägger ett element sist i kön. |
+| `peek()` | Hämtar det första elementet **utan att ta bort det**. |
+| `poll()` | Hämtar det första elementet **och tar bort det**. |
+
+#### Exempel: kassakö
+
+```java
+import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class QueueTest {
+
+    public static void main(String[] args) {
+        Queue<String> queue = new ArrayDeque<>();
+        queue.add("Anna");
+        queue.add("Bo");
+        queue.add("Cecilia");
+
+        System.out.println("Först i kön: " + queue.peek()); // Anna
+        System.out.println("Betjänas: " + queue.poll());    // Anna
+        System.out.println("Först i kön: " + queue.peek()); // Bo
+    }
+}
+```
+
+## HashMap
+
+En array sparar data på fasta index. En `HashMap` sparar i stället data med **nycklar** (keys). Nyckeln kan vara av olika typer, till exempel en sträng.
+
+När du skapar en `HashMap` anger du först nyckelns typ och sedan klassen för värdena som ska lagras:
+
+```text
+HashMap<nyckelns typ, klass som ska lagras> namn = new HashMap<>();
+```
+
+En `HashMap` med text, `String`, som både nyckel och värde skapas så här:
+
+```java
+HashMap<String, String> customerMap = new HashMap<>();
+```
+
+Några av metoderna i `HashMap`:
+
+| Metod | Beskrivning |
+| --- | --- |
+| `clear()` | Tar bort alla element. |
+| `containsKey(key)` | Returnerar `true` om nyckeln finns. |
+| `get(key)` | Returnerar elementet med nyckeln `key`. |
+| `isEmpty()` | Returnerar `true` om samlingen är tom. |
+| `put(key, e)` | Lägger till ett element med nyckeln `key`. Finns nyckeln redan ersätts det gamla elementet. |
+| `remove(key)` | Tar bort elementet med nyckeln `key`. |
+| `size()` | Returnerar antalet element. |
+
+Fler metoder finns i [API-dokumentationen för HashMap](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html).
+
+Så lägger du till en sträng med en sträng som nyckel:
+
+```java
+customerMap.put("19880201-XXXX", "Henrik Bygren");
+```
+
+Så kan du skriva ut alla element:
+
+```java
+for (String key : customerMap.keySet()) {
+    System.out.println(key + ", " + customerMap.get(key));
+}
+```
+
+Den här sortens `for`-slinga kallas ofta *for-each-slinga*. Första varvet får variabeln `key` den första nyckeln i `customerMap`, och koden i kodblocket körs. Andra varvet får `key` den andra nyckeln, och så vidare tills alla nycklar är genomgångna. En for-each-slinga fungerar också för arrayer och för `ArrayList`.[^foreach]
+
+#### Exempel: kundregister
+
+Programmet hanterar kunder och sparar namn och personnummer. Det ska kunna
+
+- lägga till nya kunder,
+- ta bort kunder och
+- visa ett uppdaterat kundregister.
+
+Programmet har ett grafiskt användargränssnitt. Se [Grafiskt användargränssnitt](../08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md).
+
+1. Skapa ett nytt Javaprojekt och en ny WindowBuilder-klass, ***JFrame***. Kalla klassen `CustomerRegister`.
+2. Designa fönstret som på bilden. Var noga med att namnge komponenterna som bilden visar.
+
+   ![Fönstret Kundregister med textfälten tfSsn (personnummer) och tfName (namn), knapparna btnAdd (Lägg till) och btnDelete (Ta bort) och textytan txtCustomer.](../.img/09-datastrukturer/datastrukturer-kundregister.png)
+
+3. Klicka på fliken ***Source*** och skapa en `HashMap` överst i klassen:
+
+   ```text
+   public class CustomerRegister extends JFrame {
+       private HashMap<String, String> customerMap = new HashMap<>();
+       ...
+   ```
+
+4. Skapa en händelselyssnare för knappen ***Lägg till***:
+
+   ```text
+   btnAdd.addActionListener(e -> {
+       String key = tfSsn.getText();
+       String value = tfName.getText();
+       customerMap.put(key, value);
+       txtCustomer.append(key + ", " + value + "\n");
+       tfSsn.setText("");
+       tfName.setText("");
+   });
+   ```
+
+5. Skapa en metod som tömmer textytan `txtCustomer` och skriver ut allt i `customerMap`. Placera den ovanför `main`.
+
+   ```text
+   private void printCustomerList() {
+       txtCustomer.setText("");
+       for (String key : customerMap.keySet()) {
+           String name = customerMap.get(key);
+           txtCustomer.append(key + ", " + name + "\n");
+       }
+   }
+   ```
+
+6. Skapa en händelselyssnare för knappen ***Ta bort***:
+
+   ```text
+   btnDelete.addActionListener(e -> {
+       String key = JOptionPane.showInputDialog(null,
+               "Ange personnumret för kunden som ska tas bort.");
+       customerMap.remove(key);
+       printCustomerList();
+   });
+   ```
+
+Nu bör programmet fungera enligt specifikationen. Tyvärr försvinner alla uppgifter när programmet stängs. Det åtgärdas i nästa avsnitt.
+
+## Spara en datastruktur i en fil
+
+I förra exemplet försvann innehållet i `customerMap` när programmet stängdes. Nu ska vi spara datastrukturen med dess innehåll i en fil och läsa in den igen när programmet startar.
+
+Så sparar du `customerMap` i filen `customer.dat`:[^resurser]
+
+**Spara**
+
+```text
+try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("customer.dat"))) {
+    oos.writeObject(customerMap);
+} catch (IOException ex) {
+    ex.printStackTrace();
+}
+```
+
+Filen hamnar i programmets arbetskatalog, i Eclipse projektmappen. Koden måste ligga i ett `try-catch`-block eftersom det kan uppstå fel när man hanterar filer.
+
+Så läser du in filen till `customerMap`:[^unchecked]
+
+**Läsa in**
+
+```text
+try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("customer.dat"))) {
+    @SuppressWarnings("unchecked")
+    HashMap<String, String> saved = (HashMap<String, String>) ois.readObject();
+    customerMap = saved;
+} catch (IOException | ClassNotFoundException ex) {
+    ex.printStackTrace();
+}
+```
+
+Första gången programmet startar finns ingen fil. Då skrivs ett felmeddelande ut, men programmet fortsätter med en tom `customerMap`.
+
+#### Exempel: spara kundregistret
+
+Vi fortsätter med [exemplet med kundregister](#exempel-kundregister).
+
+1. Markera JFrame-fönstret och högerklicka. Välj ***Add event handler › window › windowClosing***.
+
+   ![Högerklicksmenyn med Add event handler, window och windowClosing.](../.img/09-datastrukturer/datastrukturer-windowclosing.png)
+
+2. Skriv in koden för att spara i metoden som skapas.
+3. Gör likadant med ***Add event handler › window › windowOpened***. Skriv in koden för att läsa in, följd av ett anrop av `printCustomerList()`.
+
+#### Exempel: egna objekt i en HashMap
+
+Nu ska objekt av en egen klass läggas i `customerMap`. Vi utgår från förra exemplet och klassen `Person` från [uppgift 4](../07-klasser-och-objekt/uppgifter.md#uppgift-4-) i momentet om klasser och objekt.
+
+```mermaid
+classDiagram
+    class Person {
+        -String name
+        -String ssn
+        -String phone
+        +Person(String name, String ssn, String phone)
+        +getName() String
+        +getSsn() String
+        +getPhone() String
+        +setPhone(String phone) void
+    }
+```
+
+> För att ett objekt ska kunna sparas i en fil och återskapas från den måste klassen implementera gränssnittet `Serializable`.
+
+1. Lägg till klassen `Person` i projektet och skriv `implements Serializable` efter klassnamnet:
+
+   ```text
+   public class Person implements Serializable {
+       private static final long serialVersionUID = 1L;
+   ```
+
+   Konstanten `serialVersionUID` är klassens versionsnummer vid serialisering. Utan den varnar Eclipse.
+
+2. Ändra designen som på bilden. Det nya textfältet heter `tfPhone`.
+
+   ![Fönstret Kundregister med textfälten Personnummer, Namn och Telefon (tfPhone) under varandra, knapparna Lägg till och Ta bort och textytan till höger.](../.img/09-datastrukturer/datastrukturer-kundregister-telefon.png)
+
+3. Klicka på fliken ***Source*** och ändra `HashMap` överst i klassen:
+
+   ```text
+   public class CustomerRegister extends JFrame {
+       private HashMap<String, Person> customerMap = new HashMap<>();
+       ...
+   ```
+
+   Ändra också typen till `HashMap<String, Person>` i koden som läser in filen.
+
+4. Ändra händelselyssnaren för ***Lägg till***:
+
+   ```text
+   btnAdd.addActionListener(e -> {
+       String key = tfSsn.getText();
+       Person customer = new Person(tfName.getText(), tfSsn.getText(), tfPhone.getText());
+       customerMap.put(key, customer);
+       txtCustomer.append(customer.getSsn() + ", " + customer.getName() + ", "
+               + customer.getPhone() + "\n");
+       tfSsn.setText("");
+       tfName.setText("");
+       tfPhone.setText("");
+   });
+   ```
+
+5. Händelselyssnaren för ***Ta bort*** är densamma som förut.
+6. Ändra metoden `printCustomerList`:
+
+   ```text
+   private void printCustomerList() {
+       txtCustomer.setText("");
+       for (String key : customerMap.keySet()) {
+           Person customer = customerMap.get(key);
+           txtCustomer.append(customer.getSsn() + ", " + customer.getName() + ", "
+                   + customer.getPhone() + "\n");
+       }
+   }
+   ```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [The Java Tutorials: Collections](https://docs.oracle.com/javase/tutorial/collections/index.html): Oracles genomgång av Javas samlingsklasser.
+
+[^diamant]: Sedan Java 7 kan typen utelämnas efter `new`, så kallad diamantoperator (`<>`). Originalet skrev typen två gånger, till exempel `new ArrayList<String>()`.
+
+[^stack]: Javas API-dokumentation rekommenderar gränssnittet `Deque`, till exempel `ArrayDeque`, framför den äldre klassen `Stack`. `ArrayDeque` har metoderna `push`, `pop` och `peek`. [API-dokumentationen för Stack](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Stack.html).
+
+[^foreach]: [The Java Tutorials: The for Statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html) beskriver for-each-slingan, som där kallas enhanced for.
+
+[^resurser]: `try` med resurser inom parentes stänger filen automatiskt, även om ett fel uppstår. Det finns sedan Java 7. Originalet stängde strömmen med `close()` i `try`-blocket och fångade `Exception`. [The Java Tutorials: The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
+
+[^unchecked]: `readObject` returnerar `Object`, så resultatet måste typomvandlas. Kompilatorn kan inte kontrollera typen inuti `HashMap` och varnar för det. `@SuppressWarnings("unchecked")` tar bort varningen. Originalet typomvandlade till `HashMap` utan typparametrar.
