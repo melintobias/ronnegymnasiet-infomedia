@@ -1001,7 +1001,15 @@ Användarens `uid` skapas av MariaDB med `UUID()`. `db.commit()` sparar ändring
 
 ### Logga in
 
-![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../../.img/06-api-med-flask/api-med-flask-jwt-cookie.png)
+```mermaid
+sequenceDiagram
+    participant W as Webbläsare
+    participant S as Server
+    W->>S: userName=byhe, password=12345
+    Note over S: JWT cookie
+    S->>W: JWT cookie
+    W->>S: JWT cookie
+```
 
 När en användare loggar in händer följande:
 
