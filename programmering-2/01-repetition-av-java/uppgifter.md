@@ -1,120 +1,136 @@
-### Uppgift 1
+---
+titel: Uppgifter i repetitionen av Java
+kurs: programmering-2
+moment: 01-repetition-av-java
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, inmatning, undantag, loopar, arrayer, arraylist, metoder, hashmap]
+---
+
+# Uppgifter i repetitionen av Java
+
+_Programmering 2 · Moment 1 · Repetition av Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Uppgifterna repeterar grunderna från Programmering 1. Läs in värden från tangentbordet med `Scanner` om inget annat anges.
+
+## Uppgift 1
 
 Skriv ett program som läser in två flyttal och skriver ut summan av talen.
 
-### Uppgift 2
+## Uppgift 2
 
-Skriv ett program som läser in längden i meter på en person. Om längden på personen överstiger 2 m skall “Basketspelare” skrivas ut, annars “Handbollsspelare”.
+Skriv ett program som läser in en persons längd i meter. Om längden överstiger 2 m ska ”Basketspelare” skrivas ut, annars ”Handbollsspelare”.
 
-Se till att ta hand om fel som kan uppstå vid inmatning med try-catch-satsen.
+Hantera fel som kan uppstå vid inmatningen med en `try`-`catch`-sats.
 
-### Uppgift 3
+## Uppgift 3
 
-Deklarera två variablerna som int. De två inlästa talen skall sedan divideras med varandra.
+Läs in två heltal och lagra dem i variabler av typen `int`. Dividera sedan det första talet med det andra.
 
-Se till att programmet tar hand om en nolldivision och talar om detta för användaren. Använd try-catch-satsen!
+Programmet ska hantera division med noll och tala om det för användaren. Använd en `try`-`catch`-sats.[^nolldivision]
 
-### Uppgift 4
+## Uppgift 4
 
-Skapa ett program som läser in en ålder. Om åldern ligger mellan 35 och 50 år skall “Medelålder” skrivas ut, annars skall “Du är inte i medelåldern” skrivas ut.
+Skriv ett program som läser in en ålder. Om åldern ligger mellan 35 och 50 år ska ”Medelålder” skrivas ut, annars ”Du är inte i medelåldern”.
 
-### Uppgift 5
+## Uppgift 5
 
 Skriv ett program som skriver ut talen 0 till och med 5 med hjälp av
 
-a\) while-satsen
+1. en `while`-sats,
+2. en `do`-`while`-sats,
+3. en `for`-sats,
+4. en `for`-sats i steg om 0,5.[^flyttal]
 
-b\) do-while-satsen
+## Uppgift 6
 
-c\) for-satsen
+Skriv ett program som skriver ut talen 0, 3, 6, 9, 12, …, 30 med hjälp av en `for`-sats.
 
-d\) for-satsen i steg om 0.5
+## Uppgift 7
 
-### Uppgift 6
+Gör klart programmet nedan så att det skriver ut innehållet i arrayen
 
-Skriv ett program som skriver ut talen 0, 3, 6, 9, 12, … , 30 med hjälp av en for-sats.
+1. i ordning efter positionerna, `array[0]`, `array[1]` och så vidare,
+2. i omvänd ordning, det vill säga sista talet först.
 
-### Uppgift 7
+Byt ut `...` mot egen kod. Programmet går inte att köra förrän du har gjort det.
 
-Fullfölj programmet nedan så att det skriver ut innehållet i arrayen
+```java
+public class ReverseArray {
+    public static void main(String[] args) {
+        int[] array = {1, 3, 7, 9, 11};
 
-1)  i ordning efter positionerna, arra\[0\], array\[1\] o.s.v.
+        for (int i = ...; ...; ...) {
+            System.out.print(array[i] + " ");
+        }
+    }
+}
+```
 
-2)  i omvänd ordning, d.v.s. sista talet först.
+## Uppgift 8
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> ReverseArray {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong>[] array = {1, 3, 7, 9, 11};</p>
-<p><strong>for</strong>(<strong>int</strong> i = ... ; ....; ...){</p>
-<p>System.<em><strong>out</strong></em>.print(array[i] + " ");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Gör om programmet i uppgift 7 så att det använder en `ArrayList` i stället för en vanlig array.
 
-### Uppgift 8
+## Uppgift 9
 
-Gör om programmet i uppgift 7 och använd ArrayList istället för den primitiva arrayen.
+Skriv en metod som summerar två tal och returnerar summan. Metodhuvudet ska se ut så här:
 
-### Uppgift 9
+```java
+public static double sum(double nr1, double nr2)
+```
 
-Skapa en metod som summerar två tal och returnerar summan. Metodhuvudet skall se ut som nedan.
+## Uppgift 10
 
-|                                                                      |
-|----------------------------------------------------------------------|
-| **public** **static** **double** sum(**double** nr1, **double** nr2) |
+Skriv en metod som heter `fahrenheitToCelsius`. Metoden ska ta emot en temperatur i grader Fahrenheit och returnera temperaturen i grader Celsius.
 
-### Uppgift 10
+Använd formeln
 
-Skapa en metod som heter ***fahrenheitToCelsius***. Metoden skall ta emot temperaturen i fahrenheit och returnera temperaturen i °C.
+$$C = \frac{F - 32}{1{,}8}$$
 
-För att omvandla kan du använda formeln
+## Uppgift 11
 
-$`c = \frac{(F - 32)}{1.8}`$
+Skriv en metod med parametrarna `name`, `ssn` (personnummer) och `phone`, alla av typen `String`. Metoden ska skriva ut information om personen så här:
 
-### Uppgift 11
+```text
+Namn: Jenny Bylund
+Personnummer: 19921102-1212
+Telefon: 0451 34 43 34
+```
 
-Skriv en metod med parametrarna name, ssn (personnummer) och phone. Alla är av typen String. Metoden skall skriva ut information om personen som i rutan nedan.
+## Uppgift 12
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Namn: Jenny Bylund</p>
-<p>Personnummer: 19921102-1212</p>
-<p>Telefon: 0451 34 43 34</p></td>
-</tr>
-</tbody>
-</table>
+Skriv en metod som heter `min`. Den ska ta emot två heltal som parametrar och returnera det minsta av dem.
 
-### Uppgift 12
+## Uppgift 13
 
-Skriv en metod som tar emot två heltal som parametrar. Metoden skall returnera det minsta av talen. Döp metoden till ***min***.
+Skriv en metod som returnerar medelvärdet av talen i en `ArrayList`. Metodhuvudet ska se ut så här:[^list]
 
-### Uppgift 13
+```java
+public static double average(ArrayList<Double> arrayList)
+```
 
-Skapa en metod som returnerar medelvärdet av talen i en ArrayList. Metodhuvudet skall se ut som nedan.
+Testa metoden.
 
-|                                                                     |
-|---------------------------------------------------------------------|
-| **public static** **double** average(ArrayList\<Double\> arrayList) |
+## Uppgift 14 (om du hinner)
 
-Se även till att testa metoden.
+Skriv ett program som lagrar ISBN och titlar på böcker i en `HashMap`. Använd ISBN som nyckel av typen `String`.
 
-### Uppgift 14\* (gör om tid finns)
+Du väljer själv hur böckerna läggs in. Enklast är att lägga in dem direkt i koden.
 
-Gör ett program som läser in ISBN och titlar till böcker i en hashmap. Använd ISBN som nyckel (String).
+Programmet ska sedan fråga efter ett ISBN och skriva ut titeln på boken med det ISBN:et.
 
-Inläsningen sker på valfritt sätt, kan ske direkt i koden om så önskas vilket är enklast.
+## Läs mer
 
-Därefter skall programmet fråga efter ett ISBN. Bokens titel skall då skrivas ut med det inmatade ISBN.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^nolldivision]: Heltalsdivision med noll kastar `ArithmeticException`. Med `double` kastas inget undantag. Resultatet blir i stället `Infinity`, `-Infinity` eller `NaN` enligt [Java Language Specification, avsnitt 15.17.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2).
+
+[^flyttal]: Det fungerar att räkna upp en `double` med 0,5, eftersom 0,5 kan lagras exakt i binär form. Med steg som 0,1 blir det avrundningsfel som gör att loopen kan köras en gång för mycket eller för lite. I sådana fall är det säkrare att loopa med ett heltal och räkna ut värdet, till exempel `i / 10.0`.
+
+[^list]: I professionell Java brukar parametern ha gränssnittstypen `List<Double>`, så att metoden fungerar med alla listtyper. Läs mer i [Javas handledning om gränssnittet List](https://docs.oracle.com/javase/tutorial/collections/interfaces/list.html). Här används `ArrayList` eftersom det är den typ du har arbetat med.
