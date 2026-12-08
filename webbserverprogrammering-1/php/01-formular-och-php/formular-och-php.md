@@ -19,7 +19,7 @@ _Webbserverprogrammering 1 · Moment 1 · Formulär och PHP · Genomgång · [He
 
 PHP är ett serverskriptspråk: koden körs på webbservern. PHP kan ta emot och behandla data från formulär, filer och databaser. I det här momentet använder vi PHP för att ta emot och behandla formulärdata.
 
-Du kör PHP-koden i webbservermiljön [docker-lemp](https://github.com/ByHe/docker-lemp); se [Introduktion till PHP och Docker](../00-introduktion/php-och-docker.md).[^xampp]
+Du kör PHP-koden i webbservermiljön [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../00-introduktion/php-och-docker.md).[^xampp]
 
 ## Formulär
 
