@@ -6,6 +6,7 @@ _Programmering 1 · Moment 3 · Selektioner och felhantering_
 
 - [Selektioner och felhantering](selektioner-och-felhantering.md) (genomgång)
 - [Uppgifter om selektioner och felhantering](uppgifter.md) (uppgift)
+- [Förmågor och innehåll för selektioner och felhantering](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 
