@@ -577,15 +577,17 @@ Du behöver:
 
 Flask-servern ligger i `www/server` och lyssnar på port 8000. Porten anges i `config/nginx/nginx.conf`. En front-end i vanlig HTML lägger du i `www/html`. En front-end i SvelteKit eller React lägger du i `www/client` och ändrar i `nginx.conf`.
 
-```text
-config/          inställningar för nginx och MariaDB
-docker/python/   Dockerfile för Python-containern
-mongodb/         MongoDB:s datafiler
-www/
-├── client/      front-end i SvelteKit eller React
-├── html/        webbroten för nginx
-└── server/      Flask-servern
-docker-compose.yml
+```mermaid
+flowchart LR
+    rot["Projektrot"]
+    rot --- n0["config/<br/>inställningar för nginx och MariaDB"]
+    rot --- n1["docker/python/<br/>Dockerfile för Python-containern"]
+    rot --- n2["mongodb/<br/>MongoDB:s datafiler"]
+    rot --- n3["www/"]
+    n3 --- n4["client/<br/>front-end i SvelteKit eller React"]
+    n3 --- n5["html/<br/>webbroten för nginx"]
+    n3 --- n6["server/<br/>Flask-servern"]
+    rot --- n7["docker-compose.yml"]
 ```
 
 ### Installera paket i containern
@@ -701,17 +703,18 @@ Alla adresser börjar med `http://localhost/api`, eftersom nginx skickar alla an
 
 När allt är klart har `www/server` följande filer:
 
-```text
-server/
-├── mariadb/
-│   ├── connect.py
-│   └── router.py
-├── mongodb/
-│   ├── connect.py
-│   └── router.py
-├── .env
-├── requirements.txt
-└── server.py
+```mermaid
+flowchart LR
+    n0["server/"]
+    n0 --- n1["mariadb/"]
+    n1 --- n2["connect.py"]
+    n1 --- n3["router.py"]
+    n0 --- n4["mongodb/"]
+    n4 --- n5["connect.py"]
+    n4 --- n6["router.py"]
+    n0 --- n7[".env"]
+    n0 --- n8["requirements.txt"]
+    n0 --- n9["server.py"]
 ```
 
 #### Paketet python-dotenv
