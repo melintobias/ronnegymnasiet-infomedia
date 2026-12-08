@@ -1,556 +1,435 @@
-**I dag använder de flesta applikationer ett grafiskt användargränssnitt eller GUI, *graphical user interface*. Detta moment ger en introduktion till GUI med WindowBuilder i Eclipse. Ett verktyg som underlättar utvecklingen av program med ett grafiskt användargränssnitt.**
+---
+titel: Grafiskt användargränssnitt
+kurs: programmering-1
+moment: 08-grafiskt-anvandargranssnitt
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering, eclipse]
+---
 
-Ett GUI syftar till att representera information från programmet, och ta emot information från användaren.
+# Grafiskt användargränssnitt
 
-När vi börjar med GUI går vi från sekventiell programmering till händelsestyrd programmering. Koden som körs beror på vilken händelse som utlösts. Vi kommer skriva kod som skall exekveras när man trycker på en viss knapp.
+_Programmering 1 · Moment 8 · Grafiskt användargränssnitt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-# 1 Installera WindowBuilder
+**I dag har de flesta program ett grafiskt användargränssnitt, GUI (graphical user interface). Momentet introducerar GUI med WindowBuilder i Eclipse, ett verktyg som gör det enklare att bygga program med grafiskt användargränssnitt.**
 
-**Instruktioner för att installera WindowBuilder på Eclips**
+Ett grafiskt användargränssnitt visar information från programmet och tar emot information från användaren.
 
-1.  Välj "Help/Eclipse Marketplace…"
+Med GUI går vi från sekventiell till *händelsestyrd* programmering. Vilken kod som körs beror på vilken händelse som inträffar, till exempel att användaren klickar på en viss knapp.
 
-2.  I Find: skriv "windowbuilder"
+## Installera WindowBuilder
 
-3.  Välj att installera alternativet nedan, WindowBuilder Current**\**
-    ![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-1.png)
+1. Välj ***Help › Eclipse Marketplace***.
+2. Skriv `WindowBuilder` i sökrutan ***Find***.
+3. Installera WindowBuilder.
 
-**Om du får problem**
+   ![Eclipse Marketplace med sökresultatet WindowBuilder och knappen Install.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-marketplace.png)
 
-1.  Välj Window/Preferences
+4. Om Eclipse frågar om du litar på innehållet eller certifikatet, kontrollera att det gäller WindowBuilder från Eclipse och godkänn det. Starta sedan om Eclipse.[^trust]
 
-2.  Välj till vänster "Install/Update" och "Trust".
+## GUI med Swing
 
-3.  Markera "Trust all content" längst ner på bägge flikarna (Artifacts och Authorities)\
-    Se bilden nedan.
+> Swing är ett bibliotek med grafiska komponenter och behållare. Varje komponent och behållare är en klass. Ett fönster, en behållare, skapas som en instans av klassen `JFrame`. En knapp är en instans av klassen `JButton` och kan placeras i en behållare.
 
-4.  Installera åter enligt ovan
+### Behållaren JFrame
 
-![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-2.png)
+Swing har flera behållare. Den viktigaste är `JFrame`, som är ett fönster.
 
-# 2 GUI med Swing
+![Ett tomt fönster med titeln Mitt fönster.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-jframe.png)
 
-|  |
-|----|
-| Swing är ett bibliotek med grafiska komponenter och behållare. En komponent/behållare är en klass. För att skapa ett fönster (behållare) skapar man en instans av klassen *JFrame*. En knapp i Swing är en instans av klassen *JButton* som kan placeras i en behållare. |
+Ett fönster skapas så här:
 
-## 2.1 Behållaren JFrame
+```java
+JFrame myFrame = new JFrame("Mitt fönster");
+```
 
-Det finns flera olika behållare i Swing. Den viktigaste är klassen JFrame som representerar ett fönster.
+`myFrame` är referensen till fönstret.
 
-![Skärmavbild 2016-03-25 kl. 06.40.09.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-3.png)
+En annan behållare är `JPanel`. Den används främst för mer avancerad layout.
 
-För att skapa en instans av klassen JFrame skriver man
+### Komponenter
 
-|                                                  |
-|:-------------------------------------------------|
-| JFrame myFrame = **new** JFrame("Mitt fönster"); |
+Här tittar vi bara på några komponenter. Har du lärt dig dem är det lätt att gå vidare med andra, eftersom de bygger på samma princip.
 
-Här är myFrame referensen till behållaren av klassen JFrame.
+| Komponent | Klass | Funktion |
+| --- | --- | --- |
+| Knapp | `JButton` | Startar en händelse. |
+| Etikett | `JLabel` | Visar text. |
+| Textfält | `JTextField` | Läser in text från användaren. |
 
-Det finns andra behållare som **JPanel**. Dessa används främst vi mer komplicerad layouthantering.
+Komponenternas egenskaper nås i koden med set- och get-metoder.
 
-## 2.2 Komponenter
+## Layout med WindowBuilder
 
-Vi tittar endast på ett fåtal komponenter i Swing. Har man lärt sig använda dessa är det enkelt att gå vidare med övriga komponenter. De bygger på samma princip men med olika funktioner.
+WindowBuilder är ett visuellt layoutverktyg. När du skapar ett fönster med WindowBuilder får du två flikar, ***Source*** för koden och ***Design*** för utseendet.
 
-|               |            |                             |
-|:--------------|:-----------|:----------------------------|
-| **Komponent** | **Klass**  | **Funktion**                |
-| Knapp         | JButton    | Aktivera händelser          |
-| Etikett       | JLabel     | Presenterar text            |
-| Textruta      | JTextField | Läsa in text från användare |
+![Flikarna Source och Design längst ned i redigeraren.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-flikar.png)
 
-Alla komponenter har olika egenskaper som i kod kan nås med dess set- och getmetoder.
+### Skapa ett fönster med WindowBuilder
 
-# 3 Layout med WindowBuilder
+1. Skapa ett nytt Javaprojekt. Högerklicka på det och välj ***New › Other***.
+2. Välj ***WindowBuilder › Swing Designer › JFrame***.
 
-WindowBuilder är ett visuellt layoutverktyg som gör det enkelt att skapa grafiska gränssnitt. När ett fönster skapas i WindowBuilder visas två flikar, ett för koden och ett för designen.
+   ![Guiden New med WindowBuilder, Swing Designer och JFrame markerat.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-ny-jframe.png)
 
-![Skärmavbild 2016-03-27 kl. 17.15.57.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-4.png)
+3. Ge klassen ett lämpligt namn och klicka på ***Finish***.
 
-## 3.1 Skapa ett projekt med WindowBuilder
+### Arbetsytorna i WindowBuilder
 
-- Skapa ett först ett nytt Javaprojekt, högerklicka och välj sedan **New \> Other …**
+![Designläget i WindowBuilder. Till vänster finns fönstrets komponenter (Components) och den markerade komponentens egenskaper (Properties). I mitten finns paletten med komponenter som kan placeras i fönstret, och till höger fönstrets layout.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-arbetsytor.png)
 
-- Välj **WindowBuilder \> Swing Designer \> JFrame** som bilden visar\
-  \
-  ![Skärmavbild 2016-03-26 kl. 06.39.35.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-5.png)
+### Lägg till komponenter
 
-- Döp klassen till lämpligt namn och klicka på Finish.
+![Ett fönster i designläget med etiketten Namn, ett textfält, knappen Kör och en tom etikett under varandra.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-komponenter.png)
 
-## 3.2 Arbetsytorna i WindowBuilder
+1. Markera ***contentPane*** under ***Components*** uppe till vänster.
+2. Välj ***Layout*** under ***Properties*** och byt till ***Absolute layout***.
+3. Klicka på ***JLabel*** i paletten och placera etiketten i fönstret. Skriv `Namn` när du har placerat den.
+4. Placera ett ***JTextField*** under etiketten, utan text. Ge egenskapen ***Variable*** värdet `txtName`.
+5. Placera en ***JButton*** under textfältet och skriv `Kör`. Ge ***Variable*** värdet `btnGo`.
+6. Placera en ***JLabel*** under knappen. Etiketten ska vara tom, eftersom resultatet ska visas där. Ge ***Variable*** värdet `lblOutput`.
 
-![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-6.png)
+Har du missat en text kan du ändra den efteråt med egenskapen ***text*** under ***Properties***.
 
-## 3.3 Lägg till komponenter![Skärmavbild 2016-03-26 kl. 07.18.59.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-7.png)
+### Skapa en händelselyssnare
 
-- Markera **contentPane** i fönstret för komponenter, uppe till vänster.
+Högerklicka på knappen och välj ***Add event handler › action › actionPerformed***.
 
-- Välj **Layout** i **Properties** och byt till **Absolute Layout**.
+![Högerklicksmenyn för knappen med Add event handler, action och actionPerformed.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-handelselyssnare.png)
 
-- Klicka på **JLabel** i komponentfönstret och placera den i fönstret till Höger. Skriv i “Namn” när du placerat ut etiketten.
+Eclipse byter till fliken ***Source***. Koden för händelsen skriver du i metoden `actionPerformed`:
 
-- Placera en **JTextField** under etiketten. Ingen text i textrutan! I properties-fönstret skall *Variable* ha värdet *txtName*.
+```text
+JButton btnGo = new JButton("Kör");
+btnGo.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        // Din kod här
+    }
+});
+```
 
-- Placera en **JButton** under textrutan. Skriv in “Kör”. I properties-fönstret skall *Variable* ha värdet *btnGo*.
+WindowBuilder skriver händelselyssnaren som en anonym klass. Samma sak kan skrivas kortare med ett lambdauttryck:[^lambda]
 
-- Placera en **JLabel** under knappen. Etiketten skall vara tom; här skall resultatet visas. I properties-fönstret skall *Variable* ha värdet *lblOutPut*.
+```text
+btnGo.addActionListener(e -> {
+    // Din kod här
+});
+```
 
-Om du missat någon text i komponenterna kan du ändra det efteråt i properties-fönstret. Välj egenskapen **text**.
+### Använd komponenterna i koden
 
-## 3.4 Skapa en händelselyssnare
-
-Högerklicka på komponenten, knappen, och välj\
-**Add event handler \> action \> actionPerformed**
-
-![Skärmavbild 2016-03-27 kl. 07.01.20.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-8.png)
-
-Eclipse byter nu till kodläge, *Source*. Koden för din händelse skrivs i komponentens *actionPerformed*-metod.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>JButton btnNewButton = <strong>new</strong> JButton("Kör");</p>
-<p>btnNewButton.addActionListener(<strong>new</strong> ActionListener() {</p>
-<p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>// KOD HÄR</p>
-<p>}</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-## 3.5 Använda grafiska objekt i kod
-
-För att kunna nå ett grafiskt objekt, komponent, i kod måste vi veta namnet på referensen till den. Enklast är att i designläget markera komponenten. I fönstret för egenskaper, ***Properties***, ligger egenskapen ***Variable***. Här hittar man namnet på referensen till objektet, komponenten. Det går naturligtvis att ändra namnet.
-
-Vi tittar på två metoder som är användbara vid programmering med GUI.
-
-|                 |                                                      |
-|:----------------|:-----------------------------------------------------|
-| **Metod**       | **Funktion**                                         |
-| getText()       | Returnerar komponentens synliga text eller innehåll. |
-| setText(“text”) | Ändrar komponentens synliga text eller innehåll      |
-
-### Exempel 3.5.1
-
-När knappen “Kör” aktiveras skall det som skrivits in i textfältet hämtas. I den tomma etikett en skall sedan “Hej “ skrivas ut följt av innehållet i textfältet.
-
-Det är viktigt att komponenterna har rätt namn (Variable). Knappen heter *btnGo,* etiketten för utskrift *lblOutPut* och textfältet heter *txtName*. Dessa namn används i koden som variabler.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>JButton btnGo = <strong>new</strong> JButton("Kör");</p>
-<p>btnNewButton.addActionListener(<strong>new</strong> ActionListener() {</p>
-<p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p><strong>String</strong> name = txtName.getText();</p>
-<p>lblOutPut.setText("Hej " + name);</p>
-<p>}</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-Metoderna set- och getText används för att hämta och ändra synlig text i komponenterna. Fler metoder hittar du javadokumentationen för de olika klasserna. Många av komponenternas metoder är dock lika.
-
-### Exempel 3.5.1
-
-Detta program skall läsa in en temperatur i °C. När knappen”Kör” trycks ner, skall temperaturen i Fahrenheit beräknas och skrivas ut. Vi kommer skapa en egen metod för omvandlingen. Layouten är identisk med exempel 2.5.1. Endast texten i etiketten behövs ändras samt namnet på vårt textfält, *txtCelsius*.
-
-![Skärmavbild 2016-03-29 kl. 19.10.50.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-9.png)
-
-En av poängerna med detta exempel är att repetera hur text kan typomvandlas till tal. Allt som läses in från olika komponenter är i textformat (String). Metoden **Double.paseDouble()** kan omvandla “text” till den primitiva typen double.
-
-- Börjar med att skapa metoden celsiousToFahrenheit(). Detta har vi gjort tidigare i kursen. Nu skall den bara placera den rätt i klassen.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> SwingTest <strong>extends</strong> JFrame {</p>
-<p><strong>private</strong> JPanel contentPane;</p>
-<p><strong>private</strong> JTextField txtName;</p>
-<p><strong>private</strong> JLabel lblOutPut;</p>
-<p><strong>public</strong> <strong>double</strong> celsiusToFahrenheit(<strong>double</strong> celsius){</p>
-<p><strong>double</strong> fahrenheit = 1.8*celsius + 32;</p>
-<p><strong>return</strong> fahrenheit;</p>
-<p>}</p>
-<p>. . .</p></td>
-</tr>
-</tbody>
-</table>
-
-- Markera textfältet. I **Properties** fönstret ändrar du namnet, **Variable**, till **txtCesius**.\
-  ![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-10.png)\
-  ![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-11.png)
-
-- Ändra knappens händelselyssnare. Högerklicka på knappen och välj **actionPerformed**.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>String celsiusTxt = txtCelsius.getText();</p>
-<p><strong>double</strong> celsius = Double.<em>parseDouble</em>(celsiusTxt);</p>
-<p>lblOutPut.setText("Fahreinheit: " +</p>
-<p>celsiusToFahrenheit(celsius));</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-# 4\* Avancerad layouthantering
-
-För att visa detta kommer vi göra en enkel miniräknare.
-
-![Skärmavbild 2016-03-29 kl. 10.13.30.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-12.png)
-
-### Exempel 4.1
-
-#### Layouten
-
-Vi kommer använda två olika så kallade **layoutmanagers**. Tidigare har vi använt **AbsoluteLayout**, vilket faktiskt bör undvikas.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 21%" />
-<col style="width: 74%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Layoutmanager</strong></p></td>
-<td><p><strong>Layout</strong></p></td>
-</tr>
-<tr>
-<td><p>BorderLayout</p></td>
-<td><p>Fem ytor där fem komponenter kan läggas in.</p>
-<p><img src="../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-13.png" /></p>
-<p>I mittenytan kommer vi lägga in en behållare, <em>JPanel</em>, som i sin tur har en <em>GridBagLayout</em> med 16 knappar. Detta för att varje yta endast kan lagra en behållare/komponent.</p>
-<p>De ytor som inte används i en <em>BorderLayout</em> trängs undan av de andra.</p></td>
-</tr>
-<tr>
-<td><p>GridBagLayout</p></td>
-<td><p>Ett flexibelt rutnät.</p></td>
-</tr>
-</tbody>
-</table>
-
-- Skapa ett nytt Javaprojekt, högerklicka och välj sedan **New \> Other …**
-
-- Välj **WindowBuilder \> Swing Designer \> JFrame**
-
-- Döp klassen till **Calculator** och klicka på Finish.
-
-- Markera **contentPane** i designläget och se till att **Layout** är valt till **BorderLayout** i **properties** fönstret.\
-  ![Skärmavbild 2016-03-28 kl. 18.26.59.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-14.png)
-
-- Högerklicka och välj sedan **New \> Other …** följt av **WindowBuilder \> Swing Designer \> JPanel**
-
-- Döp panelen till **ButtonPanel**.
-
-- Byt till **GridBagLayot** i **Properties**. Välj som bilden visar.![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-15.png)
-
-- Placera knapparna och byt namn samt innehåll efter bilden och tabellen
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 24%" />
-<col style="width: 49%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><p><strong>Knapp</strong></p></td>
-<td><p><strong>Namn, Variable</strong></p></td>
-<td rowspan="9" style="text-align: center;"><p><strong>Bild</strong></p>
-<p><img src="../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-16.png" alt="Skärmavbild 2016-03-29 kl. 09.57.20.png" /></p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>0 - 9</p></td>
-<td><p>b_0 till b_9</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>+</p></td>
-<td style="text-align: left;"><p>b_add</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>-</p></td>
-<td style="text-align: left;"><p>b_sub</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>x</p></td>
-<td style="text-align: left;"><p>b_mult</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>/</p></td>
-<td style="text-align: left;"><p>b_div</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>=</p></td>
-<td style="text-align: left;"><p>b_equal</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>,</p></td>
-<td style="text-align: left;"><p>b_dot</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>+/-</p></td>
-<td style="text-align: left;"><p>b_sign</p></td>
-</tr>
-<tr>
-<td style="text-align: center;"><p>AC</p></td>
-<td style="text-align: left;"><p>b_AC</p></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table>
-
-- Om en knapp inte upptar hela rutan, väljer du i **Properties-fönstret\
-  Constraints \> fill \> BOTH** för knappen**.\**
-  ![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-17.png)
-
-- Högerklicka på första knappen och välj **Expose component…**. Godkänn metodnamnet och välj public som bilden visar. Upprepa detta för samtliga knappar\
-  ![Skärmavbild 2016-03-28 kl. 21.47.45.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-18.png)\
-  Vi gör detta för att knapparna skall bli synliga i klassen **Calculator**. Detta är nödvändigt då vi skall lägga till händelselyssnare.
-
-- Gå till klassen **Calculator**. I **Palette** fönstret väljer du **Chose com…**.\
-  Sök nu efter **ButtonPanel** i fönstret som öppnas. Markera och klicka “OK”.\
-  ![Skärmavbild 2016-03-28 kl. 20.43.28.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-19.png)![Skärmavbild 2016-03-28 kl. 20.44.36.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-20.png)
-
-- Placera nu **ButtonPanel** i den stora mittenytan.
-
-- Om knapparna inte syns, högerklicka på fönstret och välj **Refresh**.
-
-- Öppna fliken “Source” och skriv in\
-  **pack();**\
-  på sista raden i konstruktorn
-
-- Placera en **JTextField** i den övre ytan. Döp Variable till **jtfDisplay**. I **Properties** skall värdena vara som bilden visar.\
-  ![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-21.png)
-
-#### Händelselyssnare
-
-Vi skall nu lägga till händelselyssnare till våra knappar.
-
-När man klickar på en siffra finns det ett par saker att tänka på. Om displayen innehåller “0” skall nollan bytas ut mot siffran. Annars skall vi ta displayens innehåll och lägga till siffran i slutet. Tänk på att “0,0“ har samma värde som “0“.
-
-**Exempel**
-
-<table>
-<tbody>
-<tr>
-<td><p>Displayen visar</p>
-<table style="width:20%;">
-<colgroup>
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>23,3</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Om vi trycker på 7 skall</p>
-<table style="width:20%;">
-<colgroup>
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>23,37</strong></td>
-</tr>
-</tbody>
-</table>
-<p>visas</p></td>
-<td><p>Displayen visar</p>
-<table style="width:20%;">
-<colgroup>
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>0,0</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Om vi trycker på 7 skall</p>
-<table style="width:20%;">
-<colgroup>
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>0,07</strong></td>
-</tr>
-</tbody>
-</table>
-<p>visas</p></td>
-<td><p>Displayen visar</p>
-<table style="width:20%;">
-<colgroup>
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>0</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Om vi trycker på 7 skall</p>
-<table style="width:20%;">
-<colgroup>
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>7</strong></td>
-</tr>
-</tbody>
-</table>
-<p>visas</p></td>
-</tr>
-</tbody>
-</table>
-
-- Skapa händelselyssnare till knapparna b_0 till b_9. Nedan visas för knappen b_8.\
-  ![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-22.png)\
-  Om detta inte fungerar, högerklicka på knappen i designfönstret.
-
-- Skriv in följande kod för varje siffer-tangent. Byt till rätt siffra!
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>buttonPanel.getB_8().addActionListener(<strong>new</strong> ActionListener() {</p>
-<p><strong>public</strong> <strong>void</strong> actionPerformed(ActionEvent e) {</p>
-<p>String displayTxt = jtfDisplay.getText();</p>
-<p><strong>double</strong> displayDouble = Double.<em>valueOf</em>(displayTxt);</p>
-<p><strong>if</strong>(displayTxt.length() == 1 &amp;&amp; displayDouble == 0){</p>
-<p>jtfDisplay.setText("8");</p>
-<p>}<strong>else</strong>{</p>
-<p>jtfDisplay.setText(displayTxt +"8");</p>
-<p>}</p>
-<p>}</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-Detta är ingen snygg lösning! Här borde man skapat en metod som tar emot en\
-siffra.
-
-- Decimalavskiljaren, **punkt**, skall bara läggas till efter displayens sista tecken.Tänk på att använda punkt. I händelselyssnaren för decimaltecknet skriver man.
-
-|                                                |
-|:-----------------------------------------------|
-| jtfDisplay.setText(jtfDisplay.getText() +"."); |
-
-- **AC** knappen skall bara skriva en nolla i displayen.
-
-|                          |
-|--------------------------|
-| jtfDisplay.setText(“0”); |
-
-- Teckenknappen, **+/-**. Om första tecknet är minus, -, skall det tas bort. Annars skall ett minustecken placeras först.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>String displayTxt = jtfDisplay.getText();</p>
-<p><strong>if</strong>(displayTxt.charAt(0) == '-'){</p>
-<p>jtfDisplay.setText(displayTxt.substring(1));</p>
-<p>}<strong>else</strong>{</p>
-<p>jtfDisplay.setText("-" + displayTxt);</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- För de fyra räknesätten **+, -, x och /** är koden nästan identiska. Jag visar därför enbart för multiplikation. Först skapar vi två globala variabler, ***mem*** och ***operator***. I *mem* lagrar vi värdet som displayen visar och i *operator* vilket räknesätt som skall användas (‘+’, ‘-’, ‘x’, ‘/’). Dessa placeras längst upp i klassen.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Calculator <strong>extends</strong> JFrame {</p>
-<p><strong>private</strong> <strong>double</strong> mem = 0.0;</p>
-<p><strong>private</strong> <strong>char</strong> operator = '+' ;</p></td>
-</tr>
-</tbody>
-</table>
-
-- I händelselyssnaren för addera,+, skriver vi
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>// Samma för alla räknesätt</p>
-<p>String displayTxt = jtfDisplay.getText();</p>
-<p>mem = Double.<em>valueOf</em>(displayTxt); // Samma för alla räknesätt</p>
-<p>// Ändras beroende på räknesätt</p>
-<p>operator = '+';</p>
-<p>jtfDisplay.setText("0"); // Samma för alla räknesätt</p></td>
-</tr>
-</tbody>
-</table>
-
-- Gör nu samma sak för **-, x** och **/**. Ändra endast raden för **operator**.
-
-- Händelselyssnaren för **AC** skall nollställa ***mem***.
-
-|          |
-|----------|
-| mem = 0; |
-
-- Likamedknappen, **=**, skall utföra beräkningar beroende på variabeln ***operator***.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>String displayTxt = jtfDisplay.getText();</p>
-<p><strong>double</strong> displayValue = Double.<em>valueOf</em>(displayTxt);</p>
-<p><strong>switch</strong>(operator) {</p>
-<blockquote>
-<p><strong>case</strong> '+': mem += displayValue;</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> '-': mem -= displayValue;</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> 'x': mem *= displayValue;</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> '/': mem /= displayValue;</p>
-<p><strong>break</strong>;</p>
-</blockquote>
-<p>}</p>
-<p>jtfDisplay.setText("" + mem);</p></td>
-</tr>
-</tbody>
-</table>
-
-Nu borde programmet fungera. Om inte, är det bara att felsöka.
+För att nå en komponent i koden behöver du veta namnet på referensen till den. Markera komponenten i designläget. Under ***Properties*** står namnet i egenskapen ***Variable***, och där kan du också ändra det.
+
+Två metoder är särskilt användbara:
+
+| Metod | Funktion |
+| --- | --- |
+| `getText()` | Returnerar komponentens text. |
+| `setText("text")` | Ändrar komponentens text. |
+
+#### Exempel: hälsning
+
+När användaren klickar på ***Kör*** ska programmet hämta texten i textfältet och skriva ”Hej” följt av texten i den tomma etiketten.
+
+Komponenterna måste ha rätt namn (***Variable***): knappen heter `btnGo`, etiketten `lblOutput` och textfältet `txtName`. Namnen används som variabler i koden.
+
+```text
+btnGo.addActionListener(e -> {
+    String name = txtName.getText();
+    lblOutput.setText("Hej " + name);
+});
+```
+
+Fler metoder finns i API-dokumentationen för respektive klass, till exempel [JTextField](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JTextField.html). Många komponenter har likadana metoder.
+
+#### Exempel: temperatur
+
+Programmet läser in en temperatur i grader Celsius. När användaren klickar på ***Kör*** ska temperaturen i grader Fahrenheit beräknas och visas. Omvandlingen görs i en egen metod. Layouten är densamma som i [exemplet med hälsning](#exempel-hälsning). Bara etikettens text och textfältets namn, `txtCelsius`, ändras.
+
+![Fönstret med etiketten Temperatur (°C), ett textfält, knappen Kör och en tom etikett.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-temperatur.png)
+
+Exemplet repeterar också typomvandling från text till tal. Allt som läses från en komponent är text (`String`). Metoden `Double.parseDouble` omvandlar texten till typen `double`.
+
+1. Skapa metoden `celsiusToFahrenheit` i klassen:
+
+   ```text
+   public double celsiusToFahrenheit(double celsius) {
+       return 1.8 * celsius + 32;
+   }
+   ```
+
+2. Markera textfältet och ändra ***Variable*** till `txtCelsius` under ***Properties***.
+
+   ![Egenskapen Variable markerad under Properties.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-variable-1.png)
+
+   ![Egenskapen Variable ändrad till txtCelsius.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-variable-2.png)
+
+3. Ändra knappens händelselyssnare:
+
+   ```text
+   btnGo.addActionListener(e -> {
+       String celsiusTxt = txtCelsius.getText();
+       double celsius = Double.parseDouble(celsiusTxt);
+       lblOutput.setText("Fahrenheit: " + celsiusToFahrenheit(celsius));
+   });
+   ```
+
+`Double.parseDouble` kräver decimalpunkt, till exempel `21.5`. Skriver användaren något som inte är ett tal kastas `NumberFormatException`. Fånga det gärna med `try-catch`.
+
+Så här kan hela klassen se ut. WindowBuilder skapar en liknande kod åt dig.
+
+```java
+import java.awt.EventQueue;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
+
+@SuppressWarnings("serial") // Fönstret sparas aldrig till fil
+public class SwingTest extends JFrame {
+    private JTextField txtCelsius;
+    private JLabel lblOutput;
+
+    public static void main(String[] args) {
+        EventQueue.invokeLater(() -> new SwingTest().createWindow());
+    }
+
+    public double celsiusToFahrenheit(double celsius) {
+        return 1.8 * celsius + 32;
+    }
+
+    private void createWindow() {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 340, 220);
+        JPanel contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        contentPane.setLayout(null);
+        setContentPane(contentPane);
+
+        JLabel lblCelsius = new JLabel("Temperatur (°C)");
+        lblCelsius.setBounds(10, 10, 200, 20);
+        contentPane.add(lblCelsius);
+
+        txtCelsius = new JTextField();
+        txtCelsius.setBounds(10, 35, 200, 25);
+        contentPane.add(txtCelsius);
+
+        JButton btnGo = new JButton("Kör");
+        btnGo.addActionListener(e -> {
+            try {
+                double celsius = Double.parseDouble(txtCelsius.getText());
+                lblOutput.setText("Fahrenheit: " + celsiusToFahrenheit(celsius));
+            } catch (NumberFormatException ex) {
+                lblOutput.setText("Skriv ett tal, till exempel 21.5");
+            }
+        });
+        btnGo.setBounds(10, 70, 100, 25);
+        contentPane.add(btnGo);
+
+        lblOutput = new JLabel("");
+        lblOutput.setBounds(10, 110, 300, 25);
+        contentPane.add(lblOutput);
+
+        setVisible(true);
+    }
+}
+```
+
+## Avancerad layout
+
+Avsnittet är en fördjupning. Som exempel bygger vi en enkel miniräknare.
+
+![En miniräknare med en display som visar 0 och knappar för siffrorna, de fyra räknesätten, decimaltecken, AC, +/− och likhetstecken.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-kalkylator.png)
+
+#### Exempel: miniräknare
+
+##### Layouten
+
+Miniräknaren använder två *layouthanterare* (layout managers). Hittills har vi använt Absolute layout, som du helst bör undvika, eftersom komponenterna då inte anpassar sig när fönstret ändrar storlek.
+
+| Layouthanterare | Layout |
+| --- | --- |
+| `BorderLayout` | Fem ytor, `NORTH`, `SOUTH`, `WEST`, `EAST` och `CENTER`, med plats för en komponent var. Ytor som inte används trängs undan av de andra. |
+| `GridBagLayout` | Ett flexibelt rutnät. |
+
+Varje yta i `BorderLayout` kan bara innehålla en komponent. I mittenytan lägger vi därför en `JPanel` med `GridBagLayout`, och i den placerar vi knapparna.
+
+```text
++-----------------------------+
+|            NORTH            |
++------+--------------+-------+
+| WEST |    CENTER    | EAST  |
++------+--------------+-------+
+|            SOUTH            |
++-----------------------------+
+```
+
+1. Skapa ett nytt Javaprojekt. Högerklicka och välj ***New › Other***.
+2. Välj ***WindowBuilder › Swing Designer › JFrame***.
+3. Kalla klassen `Calculator` och klicka på ***Finish***.
+4. Markera ***contentPane*** i designläget och kontrollera att ***Layout*** är ***BorderLayout*** under ***Properties***.
+
+   ![Egenskaperna för contentPane med Layout satt till BorderLayout.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-borderlayout.png)
+
+5. Högerklicka och välj ***New › Other*** och sedan ***WindowBuilder › Swing Designer › JPanel***.
+6. Kalla panelen `ButtonPanel`.
+7. Byt till ***GridBagLayout*** under ***Properties***, som på bilden.
+
+   ![Egenskaperna för ButtonPanel med Layout satt till GridBagLayout.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-gridbaglayout.png)
+
+8. Placera knapparna enligt bilden och ge dem namn och text enligt tabellen.
+
+   ![Knappsatsen i fyra kolumner: 7 8 9 +, 4 5 6 −, 1 2 3 x, en bred 0 följt av decimaltecken och /, och sist AC, +/− och =.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-knappar.png)
+
+   | Knapp | Namn (Variable) |
+   | --- | --- |
+   | 0–9 | `b_0`–`b_9` |
+   | + | `b_add` |
+   | − | `b_sub` |
+   | x | `b_mult` |
+   | / | `b_div` |
+   | = | `b_equal` |
+   | . | `b_dot` |
+   | +/− | `b_sign` |
+   | AC | `b_AC` |
+
+9. Om en knapp inte fyller hela rutan väljer du ***Constraints › fill › BOTH*** under ***Properties***.
+
+   ![Egenskapen fill under Constraints satt till BOTH.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-fill.png)
+
+10. Högerklicka på den första knappen och välj ***Expose component***. Godkänn metodnamnet och välj `public`, som på bilden. Gör likadant för alla knappar.
+
+    ![Dialogrutan Expose component med metodnamnet getB_7 och synligheten public.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-expose.png)
+
+    Då får `ButtonPanel` publika get-metoder för knapparna, så att klassen `Calculator` kan lägga till händelselyssnare till dem.
+
+11. Gå till klassen `Calculator`. Välj ***Choose component*** i paletten, sök efter `ButtonPanel` i dialogrutan, markera den och klicka på ***OK***.
+
+    ![Paletten med Choose component markerat.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-choose-component-1.png)
+
+    ![Dialogrutan där ButtonPanel söks fram och markeras.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-choose-component-2.png)
+
+12. Placera `ButtonPanel` i den stora mittenytan.
+13. Syns inte knapparna, högerklicka i fönstret och välj ***Refresh***.
+14. Öppna fliken ***Source*** och skriv `pack();` sist i konstruktorn. Då får fönstret en storlek som passar komponenterna.
+15. Placera ett ***JTextField*** i den övre ytan och ge ***Variable*** värdet `jtfDisplay`. Ställ in egenskaperna som på bilden: ett stort typsnitt, ***horizontalAlignment*** `RIGHT` och ***text*** `0`.
+
+    ![Egenskaperna för jtfDisplay med Constraints North, ett typsnitt i storlek 32, horizontalAlignment RIGHT och text 0.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-display.png)
+
+##### Händelselyssnare
+
+Nu ska knapparna få händelselyssnare.
+
+När användaren klickar på en siffra finns det två fall. Visar displayen `0` ska nollan bytas mot siffran. Annars ska siffran läggas till sist i displayens text.
+
+| Displayen visar | Användaren trycker på | Displayen visar sedan |
+| --- | --- | --- |
+| `23.3` | 7 | `23.37` |
+| `0.0` | 7 | `0.07` |
+| `0` | 7 | `7` |
+
+Skriv en metod som lägger till en siffra, så slipper du upprepa samma kod för tio knappar:[^siffra]
+
+```text
+private void addDigit(String digit) {
+    String displayTxt = jtfDisplay.getText();
+    if (displayTxt.equals("0")) {
+        jtfDisplay.setText(digit);
+    } else {
+        jtfDisplay.setText(displayTxt + digit);
+    }
+}
+```
+
+1. Skapa händelselyssnare till knapparna `b_0`–`b_9`. Bilden visar knappen `b_8`. Fungerar det inte, högerklicka på knappen i designläget i stället.
+
+   ![Strukturen med buttonPanel och getB_8 markerad och menyn Add event handler, action, actionPerformed.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-knapp-8.png)
+
+2. Anropa `addDigit` med rätt siffra för varje knapp:
+
+   ```text
+   buttonPanel.getB_8().addActionListener(e -> addDigit("8"));
+   ```
+
+3. Decimaltecknet läggs till sist i displayens text. Använd punkt, eftersom `Double.parseDouble` kräver det:[^punkt]
+
+   ```text
+   jtfDisplay.setText(jtfDisplay.getText() + ".");
+   ```
+
+4. Teckenknappen, **+/−**, tar bort minustecknet om texten börjar med ett. Annars sätter den ett minustecken först.
+
+   ```text
+   String displayTxt = jtfDisplay.getText();
+   if (displayTxt.startsWith("-")) {
+       jtfDisplay.setText(displayTxt.substring(1));
+   } else {
+       jtfDisplay.setText("-" + displayTxt);
+   }
+   ```
+
+5. För de fyra räknesätten är koden nästan likadan. Skapa först två instansvariabler överst i klassen. `mem` sparar värdet i displayen, och `operator` vilket räknesätt som ska användas (`'+'`, `'-'`, `'x'` eller `'/'`).
+
+   ```text
+   public class Calculator extends JFrame {
+       private double mem = 0.0;
+       private char operator = '+';
+   ```
+
+6. Händelselyssnaren för addition:
+
+   ```text
+   mem = Double.parseDouble(jtfDisplay.getText()); // Samma för alla räknesätt
+   operator = '+';                                 // Ändras för varje räknesätt
+   jtfDisplay.setText("0");                        // Samma för alla räknesätt
+   ```
+
+7. Gör likadant för −, x och /. Ändra bara raden med `operator`.
+8. Knappen **AC** skriver en nolla i displayen och nollställer `mem`:
+
+   ```text
+   jtfDisplay.setText("0");
+   mem = 0;
+   ```
+
+9. Likhetstecknet, **=**, räknar ut resultatet beroende på `operator`:
+
+   ```text
+   double displayValue = Double.parseDouble(jtfDisplay.getText());
+   switch (operator) {
+       case '+' -> mem += displayValue;
+       case '-' -> mem -= displayValue;
+       case 'x' -> mem *= displayValue;
+       case '/' -> mem /= displayValue;
+   }
+   jtfDisplay.setText(String.valueOf(mem));
+   ```
+
+Nu bör programmet fungera. Annars är det dags att felsöka. Pröva till exempel vad som händer vid division med noll.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [Eclipse WindowBuilder](https://eclipse.dev/windowbuilder/): projektets webbplats.
+- [The Java Tutorials: Creating a GUI With Swing](https://docs.oracle.com/javase/tutorial/uiswing/index.html): Oracles genomgång av Swing.
+- [The Java Tutorials: A Visual Guide to Layout Managers](https://docs.oracle.com/javase/tutorial/uiswing/layout/visual.html): Oracles översikt över layouthanterarna.
+
+[^trust]: Originalet rådde att markera ***Trust all content*** under ***Window › Preferences › Install/Update › Trust***. Det gör att Eclipse litar på allt osignerat innehåll och bör undvikas.
+
+[^lambda]: Lambdauttryck finns sedan Java 8. `ActionListener` har bara en metod, och då kan ett lambdauttryck ersätta den anonyma klassen. [The Java Tutorials: Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
+
+[^siffra]: Originalet skrev samma kod i alla tio händelselyssnare och påpekade själv att en metod vore bättre. Originalet kontrollerade också om displayen visade värdet 0 med en enda siffra, vilket ger samma resultat som `equals("0")`.
+
+[^punkt]: Bilden visar ett kommatecken på knappen, men koden lägger till en punkt. Ge knappen texten `.` så att knappen och displayen stämmer överens.
