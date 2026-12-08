@@ -105,9 +105,9 @@ Med Git sparar du versioner av projektets filer i ett **repo**. En **commit** sp
 
 I bilden heter huvudgrenen `master`. Numera heter den oftast `main`, som är standard för nya repon på GitHub.[^main]
 
-Ditt lokala repo finns på din dator. Ett fjärrrepo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärrrepon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. [Pro Git](https://git-scm.com/book/en/v2).
+Ditt lokala repo finns på din dator. Ett fjärr-repo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärr-repon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. [Pro Git](https://git-scm.com/book/en/v2).
 
-![Två datorer kan skicka ändringar till samma fjärrrepo med push och hämta ändringar med pull.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
+![Två datorer kan skicka ändringar till samma fjärr-repo med push och hämta ändringar med pull.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
 
 ## Öppen källkod
 

@@ -27,7 +27,7 @@ Använd [genomgången](introduktion-till-webbutveckling.md). Förklara begreppen
 4. Vad är en integrerad utvecklingsmiljö (IDE)? Vad används HTML och CSS till?
 5. Vad är DOM? Ge exempel på ett element som är förälder till ett annat element.
 6. Vad skiljer kod som körs på klienten från kod som körs på servern? Ge exempel på vad JavaScript, ett ramverk, ett webb-API och JSON kan användas till.
-7. Vad använder du Git och GitHub till? Förklara lokalt repo, fjärrrepo samt vad kommandona `git push` och `git pull` gör.
+7. Vad använder du Git och GitHub till? Förklara lokalt repo, fjärr-repo samt vad kommandona `git push` och `git pull` gör.
 8. Vad skiljer öppen källkod (open source) från proprietär programvara?
 
 ## Praktisk uppgift

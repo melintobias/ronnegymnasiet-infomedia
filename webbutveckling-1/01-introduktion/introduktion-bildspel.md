@@ -49,9 +49,9 @@ Ett lokalt Git-repo sparar projektets historik. Du kan prova en ändring på en 
 
 ![En gren utgår från en commit på huvudgrenen och sammanfogas med den efter tre nya commits.](../.img/01-introduktion/introduktion-till-webbutveckling-git-grenar.png)
 
-Ett fjärrrepo kan delas av flera personer. Med `git push` överför du commits och med `git pull` hämtar och integrerar du ändringar i din lokala gren. GitHub, GitLab och Bitbucket är exempel på tjänster som kan lagra ett fjärrrepo.
+Ett fjärr-repo kan delas av flera personer. Med `git push` överför du commits och med `git pull` hämtar och integrerar du ändringar i din lokala gren. GitHub, GitLab och Bitbucket är exempel på tjänster som kan lagra ett fjärr-repo.
 
-![Två datorer kan skicka ändringar till samma fjärrrepo och hämta ändringar från det.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
+![Två datorer kan skicka ändringar till samma fjärr-repo och hämta ändringar från det.](../.img/01-introduktion/introduktion-till-webbutveckling-git-fjarrrepo.png)
 
 ## Läs mer
 
