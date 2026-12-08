@@ -139,7 +139,20 @@ En webbläsare kan spara besökta adresser i en stack. När du backar hämtas oc
 
 En stack har två viktiga operationer, **push** och **pop**. Push lägger ett nytt element överst i stacken, och pop hämtar och tar bort det översta elementet. I Java finns också **peek**, som hämtar det översta elementet utan att ta bort det.
 
-![Push lägger ett element överst i en stapel, och pop tar bort det översta elementet. Bild: Data stack.svg, Wikimedia Commons, allmän egendom.](../.img/09-datastrukturer/datastrukturer-stack.png)
+Diagram efter Data stack.svg, Wikimedia Commons, allmän egendom.
+
+```mermaid
+block-beta
+    columns 3
+    ny["Element läggs till<br/>push"] space ut["Element tas bort<br/>pop"]
+    space topp["Översta elementet"] space
+    space e2["Element"] space
+    space e3["Element"] space
+    space e4["Element"] space
+    space e5["Element"] space
+    ny --> topp
+    topp --> ut
+```
 
 Några av metoderna i klassen `Stack`:[^stack]
 
@@ -179,7 +192,16 @@ Ett program som lyssnar efter knapptryckningar kan lagra dem i en kö. Den knapp
 
 En kö har två viktiga operationer, **enqueue** och **dequeue**. Enqueue lägger ett element sist i kön, och dequeue tar bort det första elementet. I Java heter de i stället **add** och **poll**.
 
-![Add lägger ett element bakerst i kön, och poll tar bort elementet längst fram. Bild: efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.](../.img/09-datastrukturer/datastrukturer-ko.png)
+Diagram efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.
+
+```mermaid
+flowchart LR
+    in[Element] -->|add| bak
+    subgraph ko[Kö]
+        bak[Element längst bak] ~~~ e2[Element] ~~~ e3[Element] ~~~ e4[Element] ~~~ fram[Element längst fram]
+    end
+    fram -->|poll| ut[Element]
+```
 
 `Queue` är ett gränssnitt. En kö skapas därför med en klass som implementerar det, till exempel `ArrayDeque` eller `LinkedList`:
 

@@ -84,11 +84,33 @@ for (String key : personMap.keySet()) {
 
 En stack följer principen LIFO, sist in först ut. `push` lägger ett element överst. `pop` tar bort det översta. `peek` hämtar det översta elementet utan att ta bort det. Se [Stack](datastrukturer.md#stack).
 
-![Push lägger ett element överst i en stapel, och pop tar bort det översta elementet. Bild: Data stack.svg, Wikimedia Commons, allmän egendom.](../.img/09-datastrukturer/datastrukturer-stack.png)
+Diagram efter Data stack.svg, Wikimedia Commons, allmän egendom.
+
+```mermaid
+block-beta
+    columns 3
+    ny["Element läggs till<br/>push"] space ut["Element tas bort<br/>pop"]
+    space topp["Översta elementet"] space
+    space e2["Element"] space
+    space e3["Element"] space
+    space e4["Element"] space
+    space e5["Element"] space
+    ny --> topp
+    topp --> ut
+```
 
 En kö följer principen FIFO, först in först ut. `add` lägger ett element sist. `poll` tar bort det första. `peek` hämtar det första elementet utan att ta bort det. Se [Queue, kö](datastrukturer.md#queue-kö).
 
-![Add lägger ett element bakerst i kön, och poll tar bort elementet längst fram. Bild: efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.](../.img/09-datastrukturer/datastrukturer-ko.png)
+Diagram efter Data Queue.svg, Wikimedia Commons, CC BY-SA 3.0.
+
+```mermaid
+flowchart LR
+    in[Element] -->|add| bak
+    subgraph ko[Kö]
+        bak[Element längst bak] ~~~ e2[Element] ~~~ e3[Element] ~~~ e4[Element] ~~~ fram[Element längst fram]
+    end
+    fram -->|poll| ut[Element]
+```
 
 ## Läs mer
 
