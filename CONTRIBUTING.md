@@ -119,6 +119,7 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 |--------|-------------|
 | `api-med-express` | `express` |
 | `api-med-flask` | `flask` |
+| `css-grunder` | `css` |
 | `databashantering` | `db` |
 | `egytalk` | `egytalk` |
 | `formular-och-php` | `form` |
@@ -130,8 +131,10 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `mallar-och-sessioner` | `sess` |
 | `mer-om-php` | `php` |
 | `php-och-mysql` | `phpdb` |
+| `responsiv-webbdesign` | `resweb` |
 | `sakerhet` | `sak` |
 | `sass` | `sass` |
 | `slutprojekt` | `slut` |
 | `sveltekit` | `svkit` |
 | `sveltekit-api` | `svapi` |
+| `versionshantering` | `git` |
