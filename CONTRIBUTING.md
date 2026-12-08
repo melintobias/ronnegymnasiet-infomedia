@@ -124,13 +124,17 @@ Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migre
 
 | `läge` | Betydelse |
 |---------|-----------|
-| `i-repot` | Angiven fil eller kodmapp finns i repot. |
-| `kvar` | Ett känt arbete återstår. |
-| `okontrollerat` | Källan eller dess motsvarighet i repot behöver kontrolleras. |
-| `länkad` | Materialet hänvisar till en extern resurs. |
-| `externt` | Resursen hämtas avsiktligt från ett separat repo. |
+| `i-repot` | Den kanoniska filen eller koden finns på `main`. Ange sökvägen och verifiera att innehållet motsvarar posten. En uppföljning kan fortfarande behövas. |
+| `länkad` | Kursmaterialet använder en extern länk för resursen, till exempel en kursfilm eller fördjupning. Instruktioner, bildspel och kod som behövs i kursen ska finnas i repot. |
+| `okontrollerat` | Det återstår att kontrollera källans innehåll, dess roll i kursen eller om motsvarande material redan finns i repot. Ange vad som behöver jämföras. |
+| `kvar` | Nästa åtgärd är känd, till exempel att lägga till en saknad bilaga, hämta ett original med behörighet eller slutföra en migrering som ännu ligger på en separat gren. |
+| `externt` | Kursen använder avsiktligt ett separat repo som källa för ett beroende. Dokumentera beslutet i ett ärende, en wiki eller motsvarande och ange källrepot i registret. |
 
-Beskriv uppföljning och konsekvens i `anteckning`. För en belagd avvikelse, ange bedömningen `Allvarlig`, `Övrig` eller `Bedömning återstår` i `avvikelse.bedömning`. Bedöm varje fall för sig. Stöd `avvikelse.tidpunkt` med en daterad källa när det går. Skriv annars `Tidpunkt ej belagd`. För jämförelsen används [repots skapandetid på GitHub](https://api.github.com/repos/melintobias/ronnegymnasiet-infomedia), 7 december 2026 kl. 13.40 svensk tid.
+För `kvar` och `okontrollerat`, länka till ett GitHub-ärende i `källor`. Återanvänd ärendet när flera poster gäller samma arbete. Beskriv uppföljning och konsekvens i `anteckning`. Ett sakfel i ett externt beroende kan ha ett eget ärende.
+
+Ange en avvikelse när en källa belägger en konkret brist eller skillnad som behöver följas upp. Bedöm den oberoende av postens läge. Använd `Allvarlig` när bristen hindrar ett obligatoriskt moment, till exempel när en saknad SQL-export hindrar eleven från att starta kursens projekt. Använd `Övrig` när skillnaden går att hantera och momentet fortfarande kan genomföras. Använd `Bedömning återstår` när skillnaden är belagd och konsekvensen ännu behöver bedömas.
+
+Stöd `avvikelse.tidpunkt` med en daterad källa när det går. Ange när avvikelsen uppstod och använd `Tidpunkt ej belagd` när bara upptäckten kan dateras. För jämförelsen används [repots skapandetid på GitHub](https://api.github.com/repos/melintobias/ronnegymnasiet-infomedia), 7 december 2026 kl. 13.40 svensk tid.
 
 GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) när en ändring där når `main`. Registret ska bara innehålla uppgifter och källhänvisningar som kan visas offentligt.
 

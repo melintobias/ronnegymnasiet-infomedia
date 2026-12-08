@@ -16,11 +16,11 @@ const labels = {
   externt: 'Externt',
 };
 const descriptions = {
-  'i-repot': 'Angiven repofil eller kodmapp finns i repot. Innehållet kan fortfarande ha uppföljning.',
-  länkad: 'Materialet hänvisar till en extern resurs.',
-  okontrollerat: 'Källan eller dess motsvarighet i repot behöver undersökas.',
-  kvar: 'Ett känt arbete återstår, till exempel en saknad bilaga eller en migrering på en separat gren.',
-  externt: 'Ett separat repo som avsiktligt hämtas från sin egen källa.',
+  'i-repot': 'Den kanoniska filen eller koden finns på main. Uppföljning kan fortfarande behövas.',
+  länkad: 'Resursen används via en extern länk, till exempel en kursfilm eller fördjupning.',
+  okontrollerat: 'Källan, dess roll i kursen eller dess motsvarighet i repot behöver kontrolleras.',
+  kvar: 'Nästa åtgärd är känd, till exempel att lägga till en saknad bilaga.',
+  externt: 'Kursen använder avsiktligt ett separat repo som källa för ett beroende.',
 };
 const repository = 'https://github.com/melintobias/ronnegymnasiet-infomedia';
 const form = document.getElementById('filter');
@@ -142,9 +142,15 @@ function actions(item) {
   if (item.hänvisning) group.append(recordLink('visa posten', item.hänvisning));
   const file = repoFile(item);
   if (file) group.append(externalLink('repo', projectLink(file), 'Öppna i repot'));
+  const issuePrefix = repository + '/issues/';
   // Flera källor av samma slag numreras efter den första: källa ↗ 2 3.
   const kinds = new Map();
   for (const source of item.källor ?? []) {
+    if (source.url?.startsWith(issuePrefix)) {
+      const number = source.url.slice(issuePrefix.length);
+      group.append(externalLink('#' + number, source.url, source.titel));
+      continue;
+    }
     const kind = /original/i.test(source.titel) ? 'original' : 'källa';
     const number = (kinds.get(kind) ?? 0) + 1;
     const link = externalLink(number === 1 ? kind : String(number),
