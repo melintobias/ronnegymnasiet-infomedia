@@ -1,105 +1,134 @@
-# Länkad lista
+---
+titel: Länkade listor
+kurs: programmering-2
+moment: 01-repetition-av-java
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, datastrukturer, länkad lista, generiska klasser, javadoc]
+---
 
-**Förkunskap**: [<u>Generiska klasser i Java</u>](https://docs.google.com/document/d/1m-YiVdhYvwC0E2B7PzFNFANHDM025EAjD3j8HP4QhTM/edit#bookmark=id.6wttmr1evxq6) ( även [<u>https://dev.java/learn/generics/intro</u>](https://dev.java/learn/generics/intro)/)
+# Länkade listor
 
-![](../.img/01-repetition-av-java/lankade-listor-1.png) [<u>Filmer som förklarar teorin i praktiken</u>](https://youtu.be/3eLnr1nusss?si=ydeqfy-BIqYcbj5y)
+_Programmering 2 · Moment 1 · Repetition av Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-När man skapar en instans av en klass lagras adressen till objektet i en ***referensvariabel***.
+**Förkunskaper:** [Generiska klasser i Java](https://docs.google.com/document/d/1m-YiVdhYvwC0E2B7PzFNFANHDM025EAjD3j8HP4QhTM/edit) och [Oracles introduktion till generiska typer](https://dev.java/learn/generics/intro/).
 
-|                                            |
-|--------------------------------------------|
-| AlienEntity **alien** = new AlienEntity(); |
+## Referenser och noder
 
-Här lagras adressen (i minnet) till det skapade objektet i variabeln **alien**.
+När du skapar en instans av en klass lagras adressen till objektet i en _referensvariabel_.
 
-En länkad lista består av noder. Varje nod har en referens till ett objekt samt en referens (next) till nästa nod. Sista noden skall inte peka på något, ***null***.
+```java
+AlienEntity alien = new AlienEntity();
+```
 
-**Nod**
+Variabeln `alien` innehåller adressen i minnet till det nya objektet.
 
-![](../.img/01-repetition-av-java/lankade-listor-2.png)
+En länkad lista består av noder. Varje nod har en referens till ett objekt och en referens, `next`, till nästa nod. Den sista nodens `next` pekar inte på något, utan är `null`.
 
-**Länkad lista**
+![En nod med ett fält för objektet och ett fält för next.](../.img/01-repetition-av-java/lankade-listor-nod.png)
 
-![](../.img/01-repetition-av-java/lankade-listor-3.png)
+Listan håller reda på den första noden med `head` och den sista med `tail`.
 
-**Klassen *Nod* ser ut som nedan.**
+![Fyra noder i rad. head pekar på den första, tail på den sista och den sista nodens next pekar på null.](../.img/01-repetition-av-java/lankade-listor-lista.png)
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Node&lt;T&gt; {</p>
-<p><strong>public</strong> Node&lt;T&gt; next;</p>
-<p><strong>private</strong> T element;</p>
-<p><strong>public</strong> Node(T element) {</p>
-<p><strong>this</strong>.element = element;</p>
-<p>next = <strong>null</strong>;</p>
-<p>}</p>
-<p><strong>public</strong> T getElement(){</p>
-<p><strong>return</strong> element;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Klassen `Node` ser ut så här:[^next]
 
-### Uppgift 
+```java
+public class Node<T> {
+    public Node<T> next;
+    private T element;
 
-Skapa en klass LinkedList som kan hantera objekt likt klassen ArrayList. Alla metoder skall vara väldokumenterade enligt Javadoc standarden.
+    public Node(T element) {
+        this.element = element;
+        next = null;
+    }
 
-Utgå från koden ovan och nedan.
+    public T getElement() {
+        return element;
+    }
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> linkedList&lt;T&gt; {</p>
-<p><strong>private</strong> Node&lt;T&gt; head;</p>
-<p><strong>private</strong> Node&lt;T&gt; tail;</p>
-<p><strong>private</strong> <strong>int</strong> size;</p>
-<p><strong>public</strong> linkedList() {</p>
-<p>head = tail = <strong>null</strong>;</p>
-<p>size = 0;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> add(T element){</p>
-<p>Node&lt;T&gt; node = <strong>new</strong> Node&lt;T&gt;(element);</p>
-<p><strong>// Egen kod!</strong></p>
-<p>size ++;</p>
-<p>}</p>
-<p><strong>public</strong> T get(<strong>int</strong> pos){</p>
-<p>Node&lt;T&gt; temp = head;</p>
-<p><strong>// Egen kod!</strong></p>
-<p><strong>return</strong> (T)temp.getElement();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+## Uppgift
 
-Följande metoder skall vara med för betyg C
+Skriv en klass `LinkedList` som kan hantera objekt på liknande sätt som `ArrayList`.[^namn] Dokumentera alla metoder med [Javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
 
-|  |  |
-|:---|:---|
-| **Metod** | **Beskrivning** |
-| add(T element) | Lägger till ett element sist i listan |
-| get(int pos) | Hämtar elementet på position ***pos***. |
-| getSize() | Returnerar antalet element i listan. |
-| isEmpty() | Returnerar ***true*** om listan är tom. Annars ***false***. |
-| clear() | Tömmer listan. |
+Utgå från klassen `Node` ovan och koden nedan. Ersätt kommentarerna `// Egen kod` med din egen kod.
 
-Följande metoder skall även ingå för betyg B-A
+```java
+public class LinkedList<T> {
+    private Node<T> head;
+    private Node<T> tail;
+    private int size;
 
-|                          |                                                |
-|--------------------------|------------------------------------------------|
-| **Metod**                | **Beskrivning**                                |
-| removeLast()             | Tar bort sista elementet i listan.             |
-| addFirst(element)        | Lägger till ett element först i Listan         |
-| removeFirst()            | Tar bort första elementet listan.              |
-| remove(int pos)          | Tar bort elementet på position ***pos***. (A)  |
-| insert(element, int pos) | Infogar ett element på position ***pos***. (A) |
+    public LinkedList() {
+        head = tail = null;
+        size = 0;
+    }
 
-**Uppgiften redovisas muntligt samt ev. i ett praktiskt test där klassen skall modifieras.**
+    /**
+     * Lägger till ett element sist i listan.
+     *
+     * @param element elementet som ska läggas till
+     */
+    public void add(T element) {
+        Node<T> node = new Node<>(element);
+        // Egen kod
+        size++;
+    }
+
+    /**
+     * Hämtar elementet på en viss position.
+     *
+     * @param pos positionen, där 0 är det första elementet
+     * @return elementet på positionen
+     */
+    public T get(int pos) {
+        Node<T> temp = head;
+        // Egen kod
+        return temp.getElement();
+    }
+}
+```
+
+För betyget C ska listan ha följande metoder:
+
+| Metod | Beskrivning |
+| --- | --- |
+| `add(T element)` | Lägger till ett element sist i listan. |
+| `get(int pos)` | Hämtar elementet på position `pos`. |
+| `getSize()` | Returnerar antalet element i listan.[^size] |
+| `isEmpty()` | Returnerar `true` om listan är tom, annars `false`. |
+| `clear()` | Tömmer listan. |
+
+För betygen B och A ska listan även ha följande metoder. Metoderna markerade med (A) krävs för A.
+
+| Metod | Beskrivning |
+| --- | --- |
+| `removeLast()` | Tar bort det sista elementet i listan. |
+| `addFirst(T element)` | Lägger till ett element först i listan. |
+| `removeFirst()` | Tar bort det första elementet i listan. |
+| `remove(int pos)` | Tar bort elementet på position `pos`. (A) |
+| `insert(T element, int pos)` | Infogar ett element på position `pos`. (A) |
+
+Du redovisar uppgiften muntligt. Det kan också ingå ett praktiskt test där du ska ändra i klassen.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Filmer
+
+- [Länkade listor i praktiken](https://youtu.be/3eLnr1nusss) visar hur teorin om länkade listor blir kod.
+
+[^next]: Fältet `next` är `public` för att koden ska bli kort. I ett riktigt bibliotek är det `private` och klassen `Node` en privat nästlad klass i listan, så att ingen utanför listan kan ändra länkarna. Se till exempel hur [`java.util.LinkedList`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) döljer sina noder.
+
+[^namn]: Javas standardbibliotek har redan en klass med namnet `LinkedList` i paketet `java.util`. Din klass fungerar så länge du inte importerar `java.util.LinkedList` i samma fil.
+
+[^size]: Javas samlingsklasser kallar motsvarande metod `size()`. Uppgiften behåller namnet `getSize()`, men du kan gärna använda `size()`.
