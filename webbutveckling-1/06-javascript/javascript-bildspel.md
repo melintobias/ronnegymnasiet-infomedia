@@ -1,329 +1,352 @@
-## Slide 1
+---
+titel: JavaScript från DOM till händelser
+kurs: webbutveckling-1
+moment: 06-javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom, händelser]
+---
 
-Webbutveckling  1
+# JavaScript från DOM till händelser
 
-DOM och JavaScript
+_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-![](../.img/06-javascript/javascript-bildspel-1.png "Google Shape;86;p13")
+## Koppling till ämnesplanen
 
-## Slide 2
+Momentet behandlar orienteringen om JavaScript och DOM i ämnesplanen för Webbutveckling nivå 1. Det tar också delvis upp grundläggande terminologi, samspelet mellan klient och server samt riktlinjer för god praxis.[^gy11] [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
 
-M 5  DOM och JavaScript
+## Vad är DOM?
 
-Momentet behandlar följande centrala innehåll
+- DOM står för *Document Object Model*, dokumentobjektmodellen.
+- DOM beskriver alla HTML-element som objekt med egenskaper och metoder.
+- DOM standardiseras av WHATWG.[^w3c]
+- DOM är oberoende av programspråk och plattform.
+- Med DOM kan ett skript ändra, ta bort och lägga till HTML-element.
 
-Behandlas i sin helhet
+`window` representerar webbläsarfönstret och ger tillgång till `document`, som är roten i dokumentets träd. Dokumentet nedan ger trädet i bilden. [DOM-standarden](https://dom.spec.whatwg.org/).
 
-- Märkspråk och deras inbördes roller, syntax och semantik – där det huvudsakliga innehållet är standarderna för HTML och CSS samt orientering om Ecmaskript och dokumentobjektsmodellen (DOM).
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <title>Tabell</title>
+  </head>
+  <body>
+    <h1>Rubrik</h1>
+    <table>
+      <tr>
+        <td>A</td>
+        <td>B</td>
+      </tr>
+      <tr>
+        <td>C</td>
+        <td>D</td>
+      </tr>
+    </table>
+  </body>
+</html>
+```
 
-Behandlas även delvis
+![DOM-träd där document är roten. Under html finns head med title och body med h1 och table. Tabellen har två tr med två td vardera.](../.img/06-javascript/javascript-bildspel-dom-trad.png)
 
-- Terminologi inom området webbutveckling.
-- Teknisk orientering om webbens protokoll, adresser, säkerhet och samspelet mellan klient och server.
-- Riktlinjer för god praxis inom webbutveckling
+Webbläsaren lägger automatiskt till ett `tbody`-element mellan `table` och `tr` i DOM, även om det inte står i HTML-koden. [HTML-standarden om tbody](https://html.spec.whatwg.org/multipage/tables.html#the-tbody-element).
 
-## Slide 3
+## Vad är JavaScript?
 
-Vad är DOM?
+- JavaScript är ett programspråk som webbläsaren kör.[^klient]
+- Med JavaScript kan du ändra egenskaperna hos objekten i DOM medan sidan visas.
+- JavaScript följer standarden ECMAScript. [ECMAScript-specifikationen](https://tc39.es/ecma262/).
 
-- DOM är en förkortning av  D okument O bjekt M odellen.
-- Definierar objekt och egenskaper för alla html element.
-- Är standardiserad av W3C.
-- Är språk- och plattforms-oberoende.
-- Kan användas till att ändra, ta bort eller lägga till html element.
+| Språk | Roll |
+| --- | --- |
+| HTML | Beskriver sidans innehåll. |
+| CSS | Bestämmer utseendet. |
+| JavaScript | Ger sidan beteende med hjälp av programmering. |
 
-![](../.img/06-javascript/javascript-bildspel-2.png "Google Shape;98;p15")
+Webbläsaren tolkar HTML och CSS och kör JavaScript-koden.
 
-![](../.img/06-javascript/javascript-bildspel-3.png "Google Shape;99;p15")
+## Var placeras JavaScript?
 
-window
+Precis som CSS kan JavaScript skrivas
 
-## Slide 4
+- i ett `script`-element i `body`,
+- i ett `script`-element i `head`,
+- i en separat fil som läses in med `src`.
 
-Vad är JavaScript?
+En separat fil är oftast bäst. Lägg `<script src="script.js" defer></script>` i `head`. `defer` gör att skriptet körs när hela HTML-dokumentet är inläst och alla element finns i DOM.[^placering] Attributet `type="text/javascript"` behövs inte.[^type] [MDN om script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script).
 
-- JavaScript är ett klientskript språk, d v s klienten exekverar programmet.
-- Med JavaScript kan man påverka dokumentobjekts olika egenskaper dynamiskt.
-- Är en dialekt av det standardiserade språket  ECMAScript.
+### I head
 
-JavaScript ,  placering
+Ett skript i `head` körs innan `body` har lästs in. Lyssna då efter händelsen `DOMContentLoaded` innan skriptet hämtar element från sidan.
 
-För att komma igång med JavaScript gör vi det genom att studera ett antal exempel. JavaScript kan liksom CSS skrivas
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <title>JavaScript</title>
+    <script>
+      function init() {
+        const element = document.querySelector("#headOne");
+        element.addEventListener("click", changeText);
+      }
 
-- Direkt  i  html  (body)
-- På sidan i head eller mellan \</body\> och \</html\>
-- I en separat fil
+      function changeText() {
+        document.querySelector("#headOne").textContent = "Ny text";
+      }
 
-## Slide 5
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </head>
+  <body>
+    <h2 id="headOne">Klicka på den här rubriken</h2>
+    <p>Bla bla ...</p>
+  </body>
+</html>
+```
 
-html, css och JavaScript
+### Direkt i body
 
-![](../.img/06-javascript/javascript-bildspel-4.png "Google Shape;113;p17")
+Ett skript i `body` kan bara hämta element som står före skriptet. Skriptet nedan skriver en text i ett element som redan finns.
 
-![](../.img/06-javascript/javascript-bildspel-5.png "Google Shape;114;p17")
+```html
+<body>
+  <h1>JavaScript direkt i koden</h1>
+  <p id="output"></p>
+  <script>
+    document.querySelector("#output").textContent = "Hej JavaScript";
+  </script>
+</body>
+```
 
-HTML
+### I en separat fil
 
-Beskriver sidans innehåll
+**index.html**
 
-CSS
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <h2 id="headOne">För muspekaren över den här rubriken</h2>
+    <p>Bla bla ...</p>
+  </body>
+</html>
+```
 
-Utseende/Design
+**script/script.js**
 
-JavaScript
-
-Skapar dynamik, Programmering
-
-Webbläsaren tolkar html och css.
-
-JavaScript-koden körs av webbläsaren
-
-## Slide 6
-
-Händelselyssnare och JavaScript
-
-Webbsida, html
-
-……
-
-……
-
-\<p id='p1'\> Lorem ipsum dolor sit amet, consectetur adipiscing elit.\</p\>
-
-……
-
-……
-
-…...
-
-I javascript kan man styra så att en "händelse" triggar ett funktionsanrop.
-
-En händelse kan vara att man "klickar" på ett html-element.
-
-JavaScript
-
-function  init (){
-
-    let  pElement  =  document . getElementById ( 'p1' );
-
-    pElement . onclick  =  p1Click ;
-
-   ……
-
-   ……
-
+```js
+function over(e) {
+  e.target.style.backgroundColor = "red";
 }
 
-……
-
-……
-
-function  p1Click (){
-
-    let  pElement  =  document . getElementById ( 'p1' );
-
-
-
-    pElement . style . color  =  "red" ;
-
+function out(e) {
+  e.target.style.backgroundColor = "white";
 }
 
-……
+const element = document.querySelector("#headOne");
+element.addEventListener("mouseover", over);
+element.addEventListener("mouseout", out);
+```
 
-……
+## Visa resultat
 
-window . onload  =  init ;
+| Sätt | Kod | Användning |
+| --- | --- | --- |
+| Konsolen | `console.log("Summan = " + sum);` | Tester och felsökning. Sidan påverkas inte. |
+| Dialogruta | `alert("Meddelandefönster");` | Ett kort meddelande som användaren måste stänga. |
+| Ett element på sidan | `element.textContent = "JavaScript skriver ut!";` | Text som ska visas på sidan. |
 
-Elementet med id = 'p1'  triggar funktionen  p1Click()  när man "klickar "på den.
+Öppna konsolen genom att högerklicka på sidan, välja *Inspektera* och sedan fliken *Console* (*Konsol*). I Chromium-baserade webbläsare och Firefox fungerar också F12.[^write] [MDN om console.log](https://developer.mozilla.org/en-US/docs/Web/API/console/log_static).
 
-Funktionen  läser in elementet med id='p1' och ändrar färgen, på texten, till  röd .
+```html
+<body>
+  <h1>textContent</h1>
+  <p id="txtOne">Lite text ...</p>
 
-## Slide 7
+  <script>
+    const sum = 4 + 3;
+    console.log("Summan = " + sum); // Visar Summan = 7 i konsolen
+    document.querySelector("#txtOne").textContent = "JavaScript skriver ut!";
+  </script>
+</body>
+```
 
-I head
+## Ändra stil
 
-För att göra detta krävs att man skapar en eller flera funktioner. Dessa anropas sedan av en händelse  som utlöses av ett objekt.
+```html
+<body>
+  <h1>style</h1>
+  <p id="textOne">Lite text 1</p>
 
-![](../.img/06-javascript/javascript-bildspel-6.png "Google Shape;138;p19")
+  <script>
+    const textOne = document.querySelector("#textOne");
+    textOne.style.color = "red";
+    textOne.style.backgroundColor = "green";
+    textOne.style.fontFamily = "Arial, sans-serif";
+    document.querySelector("h1").style.fontSize = "small";
+  </script>
+</body>
+```
 
-![](../.img/06-javascript/javascript-bildspel-7.png "Google Shape;139;p19")
+## Variabler, villkor och loopar
 
-Direkt i koden
+Deklarera variabler med `let` eller `const`. Använd `const` när variabeln inte ska få ett nytt värde. En variabel som tilldelas utan deklaration blir global eller ger ett fel, och det bör undvikas.[^var] [MDN om let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) och [const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const).
 
-## Slide 8
+Jämför med `===`. Operatorn kontrollerar även att båda sidorna har samma datatyp. `0 === "0"` är falskt, medan `0 == "0"` är sant eftersom `==` först gör om strängen till ett tal. [MDN om strikt likhet](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality).
 
-JavaScript-filen
+```js
+let x = 5;
+const z = 15;
 
-![](../.img/06-javascript/javascript-bildspel-8.png "Google Shape;146;p20")
-
-I en  separat  fil
-
-HTML-filen
-
-![](../.img/06-javascript/javascript-bildspel-9.png "Google Shape;149;p20")
-
-## Slide 9
-
-Utskrifter med JavaScript
-
-Direkt i koden
-
-![](../.img/06-javascript/javascript-bildspel-10.png "Google Shape;156;p21")
-
-![](../.img/06-javascript/javascript-bildspel-11.png "Google Shape;157;p21")
-
-![](../.img/06-javascript/javascript-bildspel-12.png "Google Shape;158;p21")
-
-Meddelandefönster
-
-Direkt i koden
-
-I konsolen
-
-Används ofta för att testa utan att webbsidan påverkas. För att se resultatet måste man i Chromium och Firefox högerklicka och välja Inspektera. Därefter välj Console
-
-| \<script\>    let  sum  = 4 + 3; 	console . log ( "Summan = "  +  sum ); \</script\> |
-|----|
-
-![](../.img/06-javascript/javascript-bildspel-13.png "Google Shape;163;p21")
-
-## Slide 10
-
-Förändra stilmallen för ett element
-
-![](../.img/06-javascript/javascript-bildspel-14.png "Google Shape;169;p22")
-
-## Slide 11
-
-Variabler
-
-Variabler i JavaScript deklareras med nyckelordet  let . Det går att deklarera variabler utan nyckelordet  var , men då blir dessa variabler globala. Detta bör undvikas!
-
-Villkor, operatorer och loopar
-
-Jämförelse operatorerna == eller ===
-
-Om du använder === testar du även att båda sidor är av samma datatyp. 0 === ”0” är inte sant, men 0 == ”0” är sant.
-
-let   x  =  5 ;
-
-const   z  = 1 5 ;
-
-y  =  12 ;  // Bör undvikas
-
-if ( x  ==  5 ) {
-
-   alert ( "x == 5" );
-
-} else  {
-
-   alert ( "x != 5" );
-
+if (x === 5) {
+  console.log("x är 5");
+} else {
+  console.log("x är inte 5");
 }
 
-for ( let   i  =  0 ;  i  \<  5 ;  i ++) {
+for (let i = 0; i < 5; i++) {
+  console.log("i är " + i);
+}
+```
 
-   alert ( "i == "  +  i )
+## Arrayer
 
+```js
+const arrayOne = []; // Skapar en tom array
+const arrayTwo = [1, 2, 3, 4, 5]; // Skapar en array med värden
+
+arrayOne.push(1); // Lägger till värden sist
+arrayOne.push(2);
+arrayOne.push(3);
+arrayOne[0] = 5; // Nytt värde på position 0
+
+const words = ["Hello", " ", "World", "!"];
+
+for (let i = 0; i < words.length; i++) {
+  console.log(words[i]);
 }
 
-## Slide 12
+for (const word of words) {
+  console.log(word);
+}
+```
 
-Arrayer
+Både loopen med räknare och `for...of` går igenom alla värden i arrayen. `const` hindrar inte att innehållet i arrayen ändras, bara att variabeln får en ny array.[^array] [MDN om Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
-Deklaration
+## Funktioner
 
-Tilldelning av värde n
+En funktion är ett kodblock som körs när funktionen anropas. Om funktionen ska lämna tillbaka ett värde skriver du `return` följt av värdet. Funktioner behövs för händelsehantering.
 
-Utskrift
-
-let   arrayOne  =  new   Array ();    // Skapar tom array
-
-let   arrayTwo  = \[\];             // Skapar tom array
-
-let   arrayThree  = \[ 1 , 2 , 3 , 4 , 5 \];  // Skapar och initierar en array
-
-arrayOne . push ( 1 );
-
-arrayOne . push ( 2 );
-
-arrayOne . push ( 3 );
-
-arrayOne \[ 0 \] =  5 ;   // Nytt värde på position 0
-
-\<script\>
-
-   let   words  = \[ 'Hello' ,  ' ' ,  'World' ,  '!' \];
-
-   for  ( let   i  =  0 ;  i  \<  words . length ;  i ++) {
-
-      document . write ( words \[ i \]);
-
-  }
-
-  for  ( const   word   of   words ) {
-
-     document . write ( word );
-
-  }
-
-\</script\>
-
-## Slide 13
-
-Funktioner
-
-Anrop av funktion
-
-Deklaration
-
-Vi tittar på funktioner i JavaScript för att kunna dra nytta av detta när vi går in på händelsehantering.
-
-En funktion består av kodavsnitt som exekveras när ett anrop av funktionen sker. Om man vill att funktionen  ska  returnera ett värde så använder man nyckel ordet ”return”  följt av  värdet som skall returneras.
-
-function   functionName () {
-
-   kod  ...;
-
-   return  ...;
-
+```js
+function functionName() {
+  // Kod ...
+  return 42;
 }
 
-functionName ();
+functionName(); // Anropar funktionen
 
-// Om funktionen returnerar värde
+const x = functionName(); // Sparar värdet som funktionen returnerar
+```
 
-let  x =  functionName ();
+## Händelser
 
-## Slide 14
+Alla element på sidan kan utlösa händelser som anropar en funktion. Här är några vanliga händelser:
 
-Händelsehantering och inläsning av data
+| Händelse | Inträffar när |
+| --- | --- |
+| `click` | någon klickar på elementet |
+| `dblclick` | någon dubbelklickar på elementet |
+| `keydown` | en tangent trycks ned |
+| `keyup` | en tangent släpps upp |
+| `submit` | ett formulär skickas |
+| `mouseover` | muspekaren förs in över elementet |
+| `mouseout` | muspekaren lämnar elementet |
+| `load` | sidan eller objektet har laddats klart |
 
-Alla dokumentobjekt (html-element) kan utlösa händelser som sedan startar ett JavaScript i form av ett funktionsanrop. Nedan beskrivs några vanliga händelser som kan utlösas.
+`mouseout` inträffar även när muspekaren går från elementet till ett element inuti det. Använd `mouseleave` när det bara ska räknas när muspekaren lämnar hela elementet. [MDN om mouseleave](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseleave_event).
 
-![](../.img/06-javascript/javascript-bildspel-15.png "Google Shape;206;p26")
+### Skapa en händelselyssnare
 
-## Slide 15
+1. Skapa den funktion som ska anropas när händelsen inträffar.
+2. Registrera funktionen på rätt element med `addEventListener()`.
 
-För att skapa en händelse lyssnare skall man utföra följande steg.
+```js
+function functionName() {
+  // Det som ska hända
+}
 
-- Skapa den funktion som skall anropas då händelsen utlöses.
-- Registrera så att rätt element känner av en viss händelse och anropar  funktionen som skapades ovan.
+element.addEventListener("click", functionName);
+```
 
-![](../.img/06-javascript/javascript-bildspel-16.png "Google Shape;212;p27")
+Ange funktionens namn utan parenteser. Webbläsaren anropar funktionen när händelsen inträffar och skickar med ett händelseobjekt.[^capture] [MDN om addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener).
 
-![](../.img/06-javascript/javascript-bildspel-17.png "Google Shape;213;p27")
+### Exempel
 
-## Slide 16
+Elementet med `id="headOne"` får en händelselyssnare som anropar `changeText` när någon klickar på det. Skriptet ligger i undermappen `script`.
 
-Praktiska exempel med händelsehantering
+**index.html**
 
-![](../.img/06-javascript/javascript-bildspel-18.png "Google Shape;219;p28")
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <title>JavaScript</title>
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <h2 id="headOne">Klicka på rubriken</h2>
+    <p>Bla bla ...</p>
+  </body>
+</html>
+```
 
-index.html
+**script/script.js**
 
-script.js
+```js
+/**
+ * Anropas när någon klickar på elementet med id="headOne".
+ */
+function changeText(e) {
+  document.querySelector("#headOne").textContent = "Nytt innehåll";
 
-Ligger i underkatalogen script
+  // Det här fungerar också och är bra om flera element delar funktionen:
+  // e.target.textContent = "Nytt innehåll";
+}
 
-![](../.img/06-javascript/javascript-bildspel-19.png "Google Shape;224;p28")
+// Registrerar händelselyssnaren. Skriptet körs när sidan är inläst, tack vare defer.
+const element = document.querySelector("#headOne");
+element.addEventListener("click", changeText);
+```
+
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [MDN:s introduktion till händelser](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events) förklarar händelser och händelselyssnare med fler exempel.
+
+[^gy11]: Bildspelet hänvisade till den tidigare kursplanen för Webbutveckling 1 (WEUWEB01), där det centrala innehållet bland annat var ”orientering om Ecmaskript och dokumentobjektsmodellen (DOM)”.
+[^w3c]: DOM standardiserades tidigare av W3C. Sedan 2019 utvecklas DOM och HTML av WHATWG enligt ett avtal med W3C; se [avtalet mellan W3C och WHATWG](https://www.w3.org/2019/04/WHATWG-W3C-MOU.html).
+[^klient]: Bildspelet kallade JavaScript ett klientskriptspråk, alltså ett språk som körs hos klienten. I dag körs JavaScript även på servrar, till exempel med Node.js.
+[^placering]: Bildspelet nämnde även placering mellan `</body>` och `</html>`. Där får inget innehåll stå enligt HTML-standarden, och webbläsaren flyttar i så fall in elementet i `body`. Bildspelet registrerade också funktionen `init` med `window.addEventListener("load", init, false)`, som väntar tills även bilder och stilmallar har laddats.
+[^type]: Utan `type` tolkas skriptet som JavaScript. MDN rekommenderar att utelämna attributet för vanliga skript.
+[^write]: Bildspelet visade även `document.write()`. MDN avråder från metoden eftersom den kan skriva över hela sidan; se [MDN om document.write](https://developer.mozilla.org/en-US/docs/Web/API/Document/write). Bildspelet använde dessutom `innerHTML`, som tolkar texten som HTML. Använd `textContent` för vanlig text.
+[^var]: Bildspelet använde `var` i flera exempel. `var` gäller i hela funktionen i stället för i blocket och används inte i ny kod; se [MDN om var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var). I strikt läge, som gäller i moduler, ger en tilldelning utan deklaration ett `ReferenceError`.
+[^array]: Bildspelet skapade även en tom array med `new Array()`. Det fungerar, men `[]` är kortare och vanligare.
+[^capture]: Bildspelet skrev `addEventListener("click", changeTxt, false)`. Det tredje argumentet anger om lyssnaren ska anropas i fångstfasen. `false` är standardvärdet och kan utelämnas.
