@@ -26,7 +26,7 @@ Docker-miljö med en Flask-server som loggar in användare i databasen `egytalk`
    ```
 
    Första gången byggs en avbildning med paketen i `www/server/requirements.txt`. Bygg om med `--build` om du ändrar filen. Servern startar om när du sparar en Python-fil.
-3. Öppna `http://localhost:8080`, logga in som `root` och importera databasen `egytalk`. Skapa en användare enligt `.env` med rättigheterna `SELECT`, `INSERT`, `UPDATE` och `DELETE` till `egytalk`.
+3. Öppna `http://localhost:8080` och logga in som `root`. Importera databasen `egytalk`. Skapa en användare enligt `.env` med rättigheterna `SELECT`, `INSERT`, `UPDATE` och `DELETE` till `egytalk`.
 4. Öppna `http://localhost`.
 
 Stoppa miljön med:
