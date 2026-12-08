@@ -398,11 +398,19 @@ I SvelteKit, liksom i React, arbetar man med komponenter. En komponent är en av
 
 Utan ramverk är det vanligt att dela upp koden så att HTML, CSS och JavaScript ligger i olika filer som länkas in i `index.html`.
 
-![HTML, CSS och JavaScript i separata filer som länkas in i index.html](../.img/02-sveltekit/sveltekit-separata-filer.png)
+```mermaid
+flowchart RL
+    css[style.css] --> html[index.html]
+    js[script.js] --> html
+```
 
 Med komponenter bryter du i stället ner sidan i mindre, logiska delar. Varje komponent är fristående, och dess HTML, CSS och JavaScript ligger i samma fil.
 
-![Header, Nav och Footer som komponenter som länkas in i sidan](../.img/02-sveltekit/sveltekit-komponenter.png)
+```mermaid
+flowchart RL
+    nav[Nav] --> header[Header] --> html[index.html]
+    footer[Footer] --> html
+```
 
 Komponenter har filändelsen `.svelte` och namn som börjar med versal, så att de skiljer sig från HTML-taggar. Så här länkar komponenten `Header.svelte` in komponenten `Nav.svelte`:
 
