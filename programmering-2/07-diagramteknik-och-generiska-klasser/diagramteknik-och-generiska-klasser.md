@@ -1,321 +1,100 @@
-# 1 Relationer mellan klasser och UML
+---
+titel: Diagramteknik och generiska klasser
+kurs: programmering-2
+moment: 07-diagramteknik-och-generiska-klasser
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, uml, klassdiagram, generiska klasser]
+---
 
-I OOP talar man om att olika klasser/objekt har relationer (kopplingar) till varandra. Vi kommer att titta på 4 olika typer av relationer.
+# Diagramteknik och generiska klasser
 
-Relationer kan beskrivas med hjälp av diagram, uml.
+_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## 1.1 UML, **U**nified **M**odeling **L**anguage
+## Läs ett klassdiagram
 
-UML är en diagramteknik som bl.a. kan användas för att beskriva klasser och relationer mellan klasser. Vi har redan tidigare tittat på klassdiagram, som beskriver en klass detaljerat.
+UML står för *Unified Modeling Language*. Ett klassdiagram visar klasser och deras relationer. En klassruta kan ha tre delar med klassnamn, fält och metoder. Minustecknet betyder privat och plustecknet betyder publik. Fältets typ står efter fältnamnet. En metod kan också visa parametrar och returtyp.[^uml]
 
-###  Klassdiagram
+![Klassdiagram för Account med privata fält och publika metoder för insättning, uttag och läsning av kontouppgifter.](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-account.png)
 
-|  |
-|----|
-| Ett klassdiagram är en grafisk beskrivning av en klass med dess instansvariabler och metoder. |
+## Skilj på relationerna
 
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-1.png)
+| Relation | UML-symbol | Exempel |
+| --- | --- | --- |
+| Generalisering | Heldragen linje med ofylld triangel mot superklassen. | `ShipEntity` ärver från `Entity`. |
+| Association | Heldragen linje, ibland med en pil för navigeringsriktningen. | En kurs har registrerade elever. Eleverna kan gå flera kurser. |
+| Delad aggregation | Ofylld diamant vid helheten. | Flera spelfigurer kan använda samma bild och bilden kan finnas kvar när en figur tas bort. En vanlig association räcker också när modellen bara behöver visa att figuren använder bilden. |
+| Komposition | Fylld diamant vid helheten. | En meny består av menyalternativ som i modellen hör till högst en meny och tas bort tillsammans med den medan de ingår i den. |
+| Beroende | Streckad pil mot klassen som används. | `Entity.draw` tar emot `Graphics2D` som parameter och använder det under anropet. |
 
-Nedan beskrivs klassen Account i exempel 4.4.2 i ett klassdiagram.
+```mermaid
+classDiagram
+    Entity <|-- ShipEntity
+    Course -- Student : registrering
+    Entity o-- Image : delad bild
+    Menu *-- MenuItem : menyalternativ
+    Entity ..> Graphics2D : ritar med
+```
 
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-2.png)
+Välj relation utifrån vad objekten betyder i modellen.[^relation] I [spelexemplet](../06-spelprogrammering-del-2/spelprogrammering.md) tar `Entity` emot en bild i konstruktorn och sparar den. Bilden kan då delas mellan figurer. `Graphics2D` används däremot bara medan `draw` körs, vilket här visas som ett beroende.
 
-Här är **+** = public och **-** = private
+## Generiska klasser
 
-## 1.2 Arv, generalisering
+En generisk klass anger en eller flera typparametrar. I `ArrayList<Entity>` talar typargumentet `Entity` om vad listan får innehålla. Kompilatorn kan därmed kontrollera typerna när du lägger in eller hämtar en figur.
 
-Denna form av relation har vi redan berört i moment 2. Med hjälp av diagram (UML) kan ett arv beskrivas enligt bilden nedan.
+I `Car<T>` anger `T` typen på ägaren. Registreringsnumret är alltid en `String`. Spara klasserna i var sin fil.
 
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-3.png)
+```java
+public class Car<T> {
+    private final T owner;
+    private final String registration;
 
-Det är viktigt att använda den öppna pilen ◁ och en heldragen linje mellan klasserna när man beskriver arv mellan två klasser.
+    public Car(T owner, String registration) {
+        this.owner = owner;
+        this.registration = registration;
+    }
 
-Relationen arv brukar även benämnas med generalisering.
+    public T getOwner() {
+        return owner;
+    }
 
-## 1.3 Har-koppling mellan objekt
+    public String getRegistration() {
+        return registration;
+    }
+}
+```
 
-Kopplingar (relationer) mellan objekt kan delas in i 3 olika kategorier beroende på hur stark kopplingen är.
+```java
+public class CarTest {
+    public static void main(String[] args) {
+        Car<String> car = new Car<>("Lisa Exempel", "REG 123");
+        String owner = car.getOwner();
+        System.out.println(car.getRegistration() + ": " + owner);
+    }
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Association</strong></p>
-<p>En koppling mellan två objekt. Objekten skapas oberoende av varandra. Objekten känner till varandra.</p>
-<p><strong>Aggregat</strong></p>
-<p>Mer specificerad form av association, man kan tänka sig att ett objekt har ett annat objekt men inte ensamrätt till detta. Är oftast en referens till objektet.</p>
-<p><strong>Komposition</strong></p>
-<p>Mer specificerad form av aggregat. Objektet består av ett annat objekt. Om objektet förstörs så förstörs även det objekt som man har koppling till.</p></td>
-</tr>
-</tbody>
-</table>
+Med `Car<String>` kan du tilldela resultatet från `getOwner` direkt till en `String`. Med `Car<Person>` får du en `Person`. I båda fallen använder du samma klassdeklaration och kompilatorn kontrollerar typen vid anropet.[^generiska]
 
-### Association
+## Läs mer
 
-Två objekt som samarbetar men lever sina egna liv. Ofta kan man se detta när en klass används som inparameter till en metod i en annan klass.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-Vi kan se detta i vårt spel. Vår Entity-klass tar emot ett Graphics2D-objekt i draw-metoden. Bägge klasserna känner till varandra utan att direkt vara beroende av varandra.
+### Dokument
 
-Med uml kan relationen beskrivas med diagrammet nedan.
+- [Länkade listor](../01-repetition-av-java/lankade-listor.md) använder typparametrar i en egen datastruktur.
 
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-3.png)
+### Externa resurser
 
-**I GameScreen**
+- [UML 2.5.1](https://www.omg.org/spec/UML/2.5.1) är Object Management Groups specifikation för notation och relationer.
+- [Mermaids klassdiagram](https://mermaid.js.org/syntax/classDiagram.html) visar syntaxen för diagrammen i Markdown.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>void</strong> render(Drawable drawable) {</p>
-<p>Graphics2D g = (Graphics2D)backBuffer.getDrawGraphics();</p>
-<p>drawable.draw(g);</p>
-<p>show();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-**I Entity**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public void draw(Graphics2D g) {</strong></p>
-<p><strong>g.drawImage(img, (int)x, (int)y, null);</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Aggregat
-
-Här är kopplingen starkare! Man kan tänka sig att ett objekt **har tillgång** till ett annat objekt. Däremot kan objektet leva vidare om ägar-objektet förstörs. Det kan även tillhöra andra objekt.
-
-I vårt spel kan man se denna koppling i våra aliensobjekt. Varje objekt äger en bild, om en aliens förstörs kommer bilden leva vidare. Annars hade alla våra aliens försvunnit på skärmen.
-
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-3.png)
-
-I Klassen Entity.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public abstract class Entity {<br />
-private Image image;</p>
-<p><strong>. . .</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-### Komposition
-
-Här är kopplingen ännu starkare! Man tänka sig att ett objekt består av ett annat objekt, som att en bil består av en motor, utan motor ingen bil. Om bilen förstörs så förstörs även motorn. Det samma gäller vi komposition, om ägarobjektet förstörs så förstörs även det objekt den äger.
-
-Exemel på detta är vår canvas i klassen GameMain. När en instans av klassen GameMain försvinner så försvinner även vår canvas.
-
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-3.png)
-
-Lägg märke till att diamanten nu är fylld.
-
-### Hitta olika samband i kod
-
-#### Association
-
-När en klass kommer som parameter till en metod så har vi ***Association***.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>void</strong> draw(Graphics2D g) {</p>
-<p>g.drawImage(img, (<strong>int</strong>)xPos, (<strong>int</strong>)yPos, <strong>null</strong>);</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-#### Aggregat och komposition
-
-I båda fallen är en klass deklarerad inuti en annan klass som ***Image*** och ***Canvas*** nedan.
-
-**Aggregat**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public abstract class Entity {<br />
-private Image image;</p>
-<p><strong>. . .</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Eftersom bilden till klassen kommer via konstruktorn är detta ***Aggregat***
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public Entity (Image image, double xPos, double yPos, int speed){<br />
-this.image = image;</p>
-<p>. . .</p></td>
-</tr>
-</tbody>
-</table>
-
-**Komposition**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class GameMain implements KeyListener{<br />
-<strong>private</strong> GameScreen gameScreen;</p>
-<p>public GameMain(){<br />
-gameScreen = <strong>new</strong> GameScreen("Game", 800, 600, <strong>false</strong>);</p>
-<p>. . .</p></td>
-</tr>
-</tbody>
-</table>
-
-Eftersom insatansen av klassen *GameScreen* skapas i klassen *GameMain* är detta ***komposition***.
-
-## 1.4 Beroende\*
-
-Association är en form av beroende. Beroende används vid kortlivade beroende till objekt. Ofta finner man dessa lokalt i metoder, där de har en kort livslängd. Exempelvis används instanser av klassen string ofta som kortlivade objekt. Klassen Entity använder i metoden draw objekt av klassen Graphics2D.
-
-![](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-3.png)
-
-## 1.5 Verktyg
-
-För att skapa olika typer av diagram kan man använda olika modelleringsverktyg. Ett enkelt verktyg är [<u>draw.io</u>](http://draw.io) som man även kan skapa layouter med.
-
-**Några vanliga modelleringsverktyg:**
-
-- [<u>Draw.io</u>](http://draw.io)
-
-- [<u>Lucidchart</u>](https://www.lucidchart.com)
-
-- [<u>StarUML</u>](https://staruml.io/)
-
-- [<u>Umbrello UML (KDE)</u>](https://apps.kde.org/umbrello/)
-
-# 2 Generiska klasser
-
-***ArrayList*** är ett exempel på en generisk klass. En generisk klass kan utföra operationer på olika klasser. Mellan \< och \> anger man vilken klass den generiska klassen skall arbeta med.
-
-Nedan visar koden för en enkel generisk klass.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class Car&lt;T&gt; {</p>
-<p>private T owner;</p>
-<p>private String reg;</p>
-<p>public Car(T owner, String reg){</p>
-<p>this.owner = owner;</p>
-<p>this.reg = reg;</p>
-<p>}</p>
-<p>public T getOwner(){</p>
-<p>return owner;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-**Testklass**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class CarTest {</p>
-<p>public static void main(String[] args){</p>
-<p>Car&lt;String&gt; car = new Car&lt;&gt;("Lisa", "REG 123");</p>
-<p>System.<em>out</em>.println(car.getOwner());</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Här kan man tänka sig att **T**:et står för en valfri klass. I klassen kan du sedan i "tanken" byta ut T:et mot den klass du skriver mellan **\<** och **\>**.
-
-Exempel på om vi skriver ***Car\<String\>***
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class Car&lt;<strong>String</strong>&gt; {</p>
-<p>private <strong>String</strong> owner;</p>
-<p>private String reg;</p>
-<p>public Car(<strong>String</strong> owner, String reg){</p>
-<p>this.owner = owner;</p>
-<p>this.reg = reg;</p>
-<p>}</p>
-<p>public <strong>String</strong> getOwner(){</p>
-<p>return owner;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Om vi skriver ***Car\<Person\>***
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public class Car&lt;<strong>Person</strong>&gt; {</p>
-<p>private <strong>Person</strong> owner;</p>
-<p>private String reg;</p>
-<p>public Car(<strong>Person</strong> owner, String reg){</p>
-<p>this.owner = owner;</p>
-<p>this.reg = reg;</p>
-<p>}</p>
-<p>public <strong>Person</strong> getOwner(){</p>
-<p>return owner;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-# 3 Fördjupning
-
-För er som vill djupdyka i oop, datastrukturer och generiska klasser, rekommenderar jag följande.
-
-[<u>Länkadelistor, teori</u>](https://docs.google.com/document/d/1SuYvqO6-BOj1JJt25S6Z93kb4FxgQKzSLzuuH8DWkwI/edit)
-
-[<u>Länkadelistor, film</u>](https://www.youtube.com/watch?v=3eLnr1nusss&feature=youtu.be&list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u)
+[^uml]: Se UML-specifikationens avsnitt om klassificerare, associationer och beroenden. I UML kan klassrutor utelämna fält och metoder när diagrammet fokuserar på relationerna.
+[^relation]: Originalet använde en metodparameter som exempel på association och hur ett objekt skapades för att skilja aggregation från komposition. I UML beskriver relationen modellens struktur och ägarskap. En enskild kodrad avgör inte vilken UML-relation som passar.
+[^generiska]: I originalet visades hur koden kunde se ut om man för hand ersatte `T` med `String` eller `Person`. Java skapar inte en separat källkodsklass för varje typargument. Se [Java Language Specification, §4.5–4.6](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.5).
