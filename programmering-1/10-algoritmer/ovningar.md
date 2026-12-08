@@ -1,89 +1,76 @@
-**Denna uppgift har till syfte att träna på datalogiskt tänkande genom algoritm-\
-konstruktion.**
+---
+titel: Övningar på sökning och sortering
+kurs: programmering-1
+moment: 10-algoritmer
+typ: övning
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [algoritmer, sökning, sortering, datalogiskt tänkande, parövning]
+---
 
-**Övningarna kräver att vi arbetar i grupper om två personer.**
+# Övningar på sökning och sortering
 
-## Övning 1, sortering
+_Programmering 1 · Moment 10 · Algoritmer · Övning · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Skapa en box med numrerade lådor som bilden nedan visar. Skapa 9 stycken lappar med siffrorna 1 till 9. Placera ut lapparna slumpvis i lådorna så att de inte ligger i ordning.
+Övningarna tränar datalogiskt tänkande genom att du konstruerar algoritmer utan dator. Ni arbetar två och två. Mer om algoritmer finns i [genomgången](algoritmer.md).
 
-|  |  |  |  |  |  |  |  |  |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| **0** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** |
-| ![](../.img/10-algoritmer/ovningar-1.png) | ![](../.img/10-algoritmer/ovningar-2.png) | ![](../.img/10-algoritmer/ovningar-3.png) | ![](../.img/10-algoritmer/ovningar-4.png) | ![](../.img/10-algoritmer/ovningar-5.png) | ![](../.img/10-algoritmer/ovningar-6.png) | ![](../.img/10-algoritmer/ovningar-7.png) | ![](../.img/10-algoritmer/ovningar-8.png) | ![](../.img/10-algoritmer/ovningar-9.png) |
+## Övning 1: sortering
 
-1.  **Skriv en stegvis instruktion till din kamrat där du beskriver hur man skall göra för att sortera lapparna i storleksordning.**\
-    Numrera varje steg.\
-    Vill du flytta en lapp utanför boxen kan du skapa en egen låda utanför boxen. (Om du får svårt att komma igång, be då din lärare om tips)
+Rita en rad med nio numrerade lådor, 0–8. Skriv siffrorna 1–9 på var sin lapp och lägg lapparna i lådorna i slumpvis ordning, till exempel så här:
 
-|                                           |
-|:-----------------------------------------:|
-|                 **temp**                  |
-| ![](../.img/10-algoritmer/ovningar-5.png) |
+| Låda | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Lapp | 3 | 7 | 1 | 5 | 9 | 2 | 4 | 6 | 8 |
 
-2.  **Byt instruktion med din kamrat och följ stegen noggrant.**\
-    Blanda lapparna och prova instruktionen 2 till 3 ggr.\
-    Anteckna om du hittar brister i instruktionen.
+Vill du flytta en lapp åt sidan kan du rita en extra låda, **temp**, utanför raden.
 
-3.  **Revidera dina instruktioner och gå till punkt 2**.\
-    Fortsätt tills instruktionen fungerar.
+1. **Skriv en instruktion steg för steg som beskriver hur din kamrat ska sortera lapparna i storleksordning.**
+   Numrera varje steg. Be läraren om tips om du har svårt att komma igång.
+2. **Byt instruktion med din kamrat och följ stegen noggrant.**
+   Blanda lapparna och prova instruktionen två eller tre gånger. Anteckna brister som du hittar.
+3. **Förbättra din instruktion och gå tillbaka till punkt 2.**
+   Fortsätt tills instruktionen fungerar.
+4. **Låt läraren gå igenom din instruktion, din algoritm.**
+   Förbättra den om du får synpunkter.
+5. **Minska om möjligt antalet steg med hjälp av upprepning.**
+   Se exemplet nedan.
 
-4.  **Låt din lärare gå igenom din instruktion/algoritm.**\
-    Revidera om du får anmärkningar
+Algoritmer går ofta att effektivisera. Troligen kan några av stegen upprepas, så att instruktionen blir kortare.
 
-5.  **Förbättra , om möjligt, din algoritm så att antal steg minskas m.h.a upprepning.\**
-    Se exemplet nedan.
+Så här kan en algoritm som summerar talen 1–100 se ut:
 
-Algoritmer går ofta att effektivisera. Vissa av instruktionens steg kan troligen upprepas, så att antalet steg minskas.
+1. Sätt **summa** = 0.
+2. Sätt **tal** = 1.
+3. Öka **summa** med **tal**.
+4. Öka **tal** med 1.
+5. Gå till punkt 3 om **tal** ≤ 100.
+6. Skriv ut **summa**.
 
-Om vi till exempel skall summera talen 1 till 100 kan vi skriva på följande sätt.
+## Övning 2: sökning
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 35%" />
-<col style="width: 61%" />
-</colgroup>
-<tbody>
-<tr>
-<td><ol type="1">
-<li><p>Sätt <strong>summa</strong> = 0</p></li>
-<li><p>Sätt <strong>tal</strong> = 1</p></li>
-<li><p>öka <strong>summa</strong> med <strong>tal</strong></p></li>
-</ol></td>
-<td><ol start="4" type="1">
-<li><p>öka <strong>tal</strong> med 1</p></li>
-<li><p>gå till punkt 3 om <strong>tal</strong> &lt;= 100</p></li>
-<li><p>Skriv ut <strong>summa</strong></p></li>
-</ol></td>
-</tr>
-</tbody>
-</table>
+Gör tolv lappar med olika tal mellan 1 och 999. Lägg lapparna i storleksordning med det minsta talet längst till vänster, på platserna 0–11. Lapparna ska ligga med texten nedåt, så att talen inte syns.
 
-## Övning 2, sökning
+| Plats | 0 | 1 | 2 | 3 | 4 | 5 | 6 | … | 11 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Lapp | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
-**Hur bra din algoritm bedöms efter hur många lappar man måste vända innan man hittar rätt.**
+En algoritm är bättre ju färre lappar som behöver vändas innan det sökta talet hittas.
 
-Gör 12 st lappar med talen 1 - 999. Sortera lapparna i storleksordning med minsta talet först, längst till vänster. Lapparna skall ligga upp och ner, så att man inte kan se talen på lapparna.
+1. **Skriv en instruktion steg för steg som beskriver hur din kamrat ska hitta ett tal som finns på en av lapparna.**
+   Numrera varje steg. Be läraren om tips om du har svårt att komma igång.
+2. **Byt instruktion med din kamrat och följ stegen noggrant.**
+   Prova instruktionen fyra eller fem gånger med olika tal. Anteckna brister som du hittar.
+3. **Förbättra din instruktion och gå tillbaka till punkt 2.**
+   Fortsätt tills instruktionen fungerar.
+4. **Låt läraren gå igenom din instruktion, din algoritm.**
+   Förbättra den om du får synpunkter.
+5. **Minska om möjligt antalet steg med hjälp av upprepning.**
 
-|  |  |  |  |  |  |  |  |  |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| **0** | **1** | **2** | **3** | **4** | **5** | **6** | **. . .** | **11** |
-| ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) | ![](../.img/10-algoritmer/ovningar-10.png) |
+## Läs mer
 
-Om du får svårt att komma igång, be då din lärare om tips
-
-1.  **Skriv en stegvis instruktion till din kamrat där du beskriver hur man skall göra för att hitta ett tal som finns på en av lapparna.**\
-    Numrera varje steg.\
-    Om du får svårt att komma igång, be då din lärare om tips.
-
-2.  **Byt instruktion med din kamrat och följ stegen noggrant.**\
-    Prova instruktionen 4 till 5 ggr med olika tal.\
-    Anteckna om du hittar brister i instruktionen.
-
-3.  **Revidera dina instruktioner och gå till punkt 2**.\
-    Fortsätt tills instruktionen fungerar.
-
-4.  **Låt din lärare gå igenom din instruktion/algoritm.**\
-    Revidera om du får anmärkningar
-
-5.  **Förbättra , om möjligt, din algoritm så att antal steg minskas m.h.a upprepning.**
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
