@@ -1,132 +1,112 @@
-## Slide 1
+---
+titel: Från klass till objekt
+kurs: programmering-2
+moment: 03-objektorienterad-programmering-del-1
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, klasser, objekt, polymorfism]
+---
 
-Från klass till Objekt
+# Från klass till objekt
 
-![](../.img/03-objektorienterad-programmering-del-1/fran-klass-till-objekt-1.png "Google Shape;55;p13")
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## Slide 2
+## En klass, flera objekt
 
-Skillnad mellan klass och objekt
+En klass beskriver vilka fält och metoder en typ har. Tänk på en ritning som kan användas för att bygga flera modeller. Varje objekt har egna värden för sina instansfält, även om objekten skapades från samma klass.
 
-| En  klass  är en beskrivning eller som en ritning. Ett  objekt  är det verkliga som skapats efter beskrivningen/ritningen. |
-|----|
+| Referens | Klass | Namn | Ålder |
+| --- | --- | --- | --- |
+| `person1` | `Person` | Anna Exempel | 24 |
+| `person2` | `Person` | Robin Exempel | 30 |
 
-![](../.img/03-objektorienterad-programmering-del-1/fran-klass-till-objekt-2.png "Google Shape;62;p14")
+## Konstruktor och åtkomstmetoder
 
-![](../.img/03-objektorienterad-programmering-del-1/fran-klass-till-objekt-3.png "Google Shape;63;p14")
+`new Person(...)` skapar ett objekt och anropar konstruktorn. I konstruktorn syftar `this.age` på objektets fält, medan `age` är värdet som skickades in. Fälten är privata. Andra klasser kan läsa och ändra åldern med `getAge` och `setAge`.
 
-Ritning/Klass					       Objekt (instanser) av ritningen/klassen
+```java
+public class Person {
+    private final String name;
+    private int age;
 
-## Slide 3
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
 
-![Skärmavbild 2016-03-21 kl. 13.18.47.png](../.img/03-objektorienterad-programmering-del-1/fran-klass-till-objekt-4.png "Google Shape;69;p15")
+    public int getAge() {
+        return age;
+    }
 
-| import  javax.swing.JFrame;   public   class  KlassTillObjekt1 {      public   static   void  main(String\[\]  args ){         JFrame  window  =  new  JFrame();                	          window .setSize(400, 300);          window .setVisible( true );     } } |
-|----|
+    public void setAge(int age) {
+        this.age = age;
+    }
 
-![](../.img/03-objektorienterad-programmering-del-1/fran-klass-till-objekt-5.png "Google Shape;71;p15")
+    public void printInfo() {
+        System.out.println(name + ", " + age + " år");
+    }
+}
+```
 
-Klassen JFrame -\> Objekt
+Spara klassen i `Person.java` och följande testprogram i `PersonTest.java`. Ändringen av `person1` påverkar bara det objektet.
 
-## Slide 4
+```java
+public class PersonTest {
+    public static void main(String[] args) {
+        Person person1 = new Person("Anna Exempel", 24);
+        Person person2 = new Person("Robin Exempel", 30);
+        person1.setAge(person1.getAge() + 1);
+        person1.printInfo();
+        person2.printInfo();
+    }
+}
+```
 
-| public   class  Person {     public  String  name ;     public   int   age ;        public   void  printInfo(){   	System. out .println( "Namn: " + name );   	System. out .println( "Ålder: "  +  age );    } } |
-|----|
+## Klassmetoder och instansmetoder
 
-| public   class  PersonTest { 	 public   static   void  main(String\[\]  args ){    	     /\* Skapar en  instanser av klassen  Person med referensen                 person1 och person2 till de olika  objekten  \*/    	    Person  person1  =  new  Person();    	    Person  person2  =  new  Person();    	    	     person1 . name  =  "Henrik Bygren" ;    	     person1 . age  = 52;    	            person2 . name  =  "Ewa Larsson" ;            person2 . age  = 32;    	    	     person1 .printInfo();    	     person2 .printInfo(); 	} } |
-|----|
+`Math.sqrt(9)` är ett anrop till en statisk metod. Anropet använder klassens namn. Den statiska metoden `main` kan också köras direkt. En instansmetod som `person1.printInfo()` använder värden från objektet den anropas på. Jämför [de två varianterna av SquareCalc](objektorienterad-programmering.md#varför-kan-ett-program-starta-från-en-klass).
 
-## Slide 5
+## Ett fönster som objekt
 
-![](../.img/03-objektorienterad-programmering-del-1/fran-klass-till-objekt-1.png "Google Shape;83;p17")
+Här skapar `new JFrame` ett fönster. Metoderna på objektet bestämmer fönstrets storlek, vad som händer när du stänger det och om det visas.[^swing]
 
-## Slide 6
+```java
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
-Konstruktorn
+public class WindowExample {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame window = new JFrame("Mitt fönster");
+            window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            window.setSize(400, 300);
+            window.setVisible(true);
+        });
+    }
+}
+```
 
-| Konstruktorn är en metod som anropas då en instans av klassen skapas. |
-|-----------------------------------------------------------------------|
+## Gränssnitt och polymorfism
 
-| RegulatedMotor  LeftMotor  =  new  EV3LargeRegulatedMotor(MotorPort. B ); |
-|----|
+Ett gränssnitt anger vilka metoder anropande kod kan använda. `AddXY` kan exempelvis användas där ett `CalculatorXY` förväntas. På samma sätt kan `GameScreen` ta emot både en bildbehållare och en rektangel som `Drawable`. När biblioteket anropar `draw` väljer Java implementationen för objektet som faktiskt skickades in.
 
-| public   class  Person { 	 public  String  name ; 	 public   int   age ; 	        /\*\* Konstruktor \*/ 	 public  Person(String  name ,  int   age ){     	    this . name  =  name ;     	    this . age  =  age ; 	} 	 	 public   void  printInfo(){     	   System. out .println( "Namn: "  +  name );     	   System. out .println( "Ålder: "  +  age ); 	} } |
-|----|
+## Läs mer
 
-Person  person1  =  new  Person( "Henrik Bygren" , 52);
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-## Slide 7
+### Dokument
 
-| public   class  Person { 	 private  String  name ; 	 private   int   age ; 	 	 /\*\* Konstruktor \*/ 	 public  Person(String  name ,  int   age ){      	     this . name  =  name ;      	     this . age  =  age ; 	} 	 	 /\*\* Åtkomstmetod, set - metod \*/ 	 public   void  setAge( int   age ){      	     this . age  =  age ; 	} 	 	 /\*\* Åtkomstmetod, get - metod \*/ 	 public   int  getAge(){      	     return   this . age ; 	} 	 	 public   void  printInfo(){      	    System. out .println( "Namn: "  +  name );      	    System. out .println( "Ålder: "  +  age ); 	} } |
-|----|
+- [Exemplet CalculatorXY och AddXY](objektorienterad-programmering.md#skapa-egna-gränssnitt) visar hur en klass uppfyller ett gränssnitts kontrakt.
+- [Rita en rektangel med Drawable](objektorienterad-programmering.md#praktiskt-exempel-med-gränssnitt) visar hur gränssnittet används i spelbiblioteket.
 
-Åtkomstmetoder, set- och getmetoder
+### Externa resurser
 
-Person
+- [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) beskriver klasser, fält, metoder och konstruktorer.
 
--  name : String
-
-- age : int
-
-+ Person(String, int)
-
-+ setAge(int)
-
-+ getAge():int
-
-+ printInfo()
-
-## Slide 8
-
-| Alla medlemmar som deklareras med  static  kan nås genom anrop med klassens namn. Det behövs ingen instans av klassen. Medlemmarna är gemensamma för alla instanser av klassen. Dessa kallas klassmetoder eller  klassmedlemmar |
-|----|
-
-Varför kan man anropa metoder utan att skapa ett objekt?
-
-| int root = Math . sqrt ( 9 ); |
-|-------------------------------|
-
-Varför kan vi starta ett program från en klass?
-
-| Ett körbart program i java har  en klass  med metoden  public static void main(String\[\] args) . Eftersom metoden är deklarerad static behövs inte en instans av klassen skapas för att anropa main-metoden. När JVM startar en klass letar den efter main-metoden och kör den. |
-|----|
-
-## Slide 9
-
-| public   class  SquareCalc { 	 	 public  SquareCalc() {    	     int   x  = 5;    	    System. out .println( "Kvadraten på "  +  x  +  " = "  + square( x )); 	}   	 public   int  square( int   a ) {    	     return   a \* a ; 	}   	 public   static   void  main(String\[\]  args ) {    	     new  SquareCalc(); 	} }   |
-|----|
-
-| public   class  SquareCalc { 	 	 public   static   int  square( int   a ) {    	     return   a \* a ; 	}   	 public   static   void  main(String\[\]  args ) {    	     int   x  = 5;    	    System. out .println( "Kvadraten på "  +  x  +  " = "  +  square ( x )); 	} } |
-|----|
-
-## Slide 10
-
-Gränssnitt, interface
-
-Ett gränssnitt i java påminner om en klass. I ett gränssnitt anger man ett antal metoder. Dessa metoder måste sedan skapas i de klasser som implementerar gränssnittet.
-
-| public   interface  CalculatorXY {      public   double  calc();      public   double  getX();      public   double  getY(); } |
-|----|
-
-| public   class  AddXY  implements  CalculatorXY{ 	 private   double  x,y; 	 	 public  AddXY( double  x,  double  y) { 		 this .x = x; 		 this .y = y; 	}        // Nedanstående 3 metoder MÅSTE implementeras 	 public   double  calc() { 		 double  sum = x + y; 		 return  sum; 	} 	 public   double  getX() { 		 return  x; 	} 	 public   double  getY() { 		 return  y; 	} } |
-|----|
-
-## Slide 11
-
-Gränssnitt, interface och polymorfism
-
-En av fördelarna med gränssnitt är att de kan användas som inparameter till metoder. Detta innebär att alla klasser som implementerar ett visst gränssnitt kan också skickas till metoder som tar emot detta gränssnitt. Detta brukar kalla  polymorfism , olika klasser kan skickas till samma metod. Detta tack vare att de implementerar samma gränssnitt.
-
-## Slide 12
-
-Gränssnitt, interface och polymorfism
-
-| public   interface  Drawable {      /\*\*       \*  Renderar figuren / bilden       \*   @param  g grafikobjekt som figuren skall renderas av.      \*/      public   void  draw(Graphics2D g); } |
-|----|
-
-| /\*\*   \*  Renderar en enskild Drawable.   \*  Kan exempelvis vara en bild som lagrats i en { @ link ImgContainer}.   \*     \*   @param  drawable Bildbehållaren  \*/ public  void render(Drawable drawable) {     beginRender();     drawable.draw(g);     show(); } |
-|----|
-
-I spelbiblioteket ni importerat följer gränssnittet  Drawable  med.
-
-Detta gör att alla klasser som implementerar  Drawable   måste  implementera metoden  draw . Om vi tittar på Klassen  GameScreen  och specifikt hur en av metoderna  render  är skriven.
+[^swing]: Originalet skapade fönstret direkt i `main`. Med [SwingUtilities.invokeLater](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) körs fönsterkoden på Swings händelsetråd.
