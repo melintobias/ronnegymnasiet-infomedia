@@ -1,84 +1,117 @@
-## Slide 1
+---
+titel: Klasser och objekt i korthet
+kurs: programmering-1
+moment: 07-klasser-och-objekt
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, klasser, objekt, konstruktor, inkapsling, static]
+---
 
-Från klass till Objekt
+# Klasser och objekt i korthet
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-bildspel-1.png "Google Shape;55;p13")
+_Programmering 1 · Moment 7 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## Slide 2
+Det här är presentationens innehåll i kort form. Detaljer och fler exempel finns i [genomgången](klasser-och-objekt.md).
 
-Skillnad mellan klass och objekt
+## Klass och objekt
 
-| En  klass  är en beskrivning eller som en ritning. Ett  objekt  är det verkliga som skapats efter beskrivningen/ritningen. |
-|----|
+En **klass** är en beskrivning, som en ritning. Ett **objekt** är det verkliga som har skapats efter ritningen. Se [Skillnad mellan klass och objekt](klasser-och-objekt.md#skillnad-mellan-klass-och-objekt).
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-bildspel-2.png "Google Shape;62;p14")
+![Två likadana LEGO-robotar av modellen TRACK3R, byggda efter samma instruktion.](../.img/07-klasser-och-objekt/klasser-och-objekt-robotar.png)
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-bildspel-3.png "Google Shape;63;p14")
+## Från klass till objekt
 
-Ritning/Klass					       Objekt (instanser) av ritningen/klassen
+`new JFrame()` skapar ett objekt av klassen `JFrame`, och referensen `window` pekar på det. Se [Från klass till objekt](klasser-och-objekt.md#från-klass-till-objekt).
 
-## Slide 3
+```java
+import javax.swing.JFrame;
 
-![Skärmavbild 2016-03-21 kl. 13.18.47.png](../.img/07-klasser-och-objekt/klasser-och-objekt-bildspel-4.png "Google Shape;69;p15")
+public class KlassTillObjekt1 {
 
-| import  javax.swing.JFrame;   public   class  KlassTillObjekt1 {      public   static   void  main(String\[\]  args ){         JFrame  window  =  new  JFrame();                	          window .setSize(400, 300);          window .setVisible( true );     } } |
-|----|
+    public static void main(String[] args) {
+        JFrame window = new JFrame();
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        window.setSize(400, 300);
+        window.setVisible(true);
+    }
+}
+```
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-bildspel-5.png "Google Shape;71;p15")
+![Ett tomt fönster, 400 gånger 300 bildpunkter.](../.img/07-klasser-och-objekt/klasser-och-objekt-fonster.png)
 
-## Slide 4
+## En egen klass
 
-| public   class  Person {     public  String  name ;     public   int   age ;        public   void  printInfo(){   	System. out .println( "Namn: " + name );   	System. out .println( "Ålder: "  +  age );    } } |
-|----|
+Klassen `Person` har två instansvariabler och en metod. Varje objekt har sina egna värden. Se [En enkel klass](klasser-och-objekt.md#en-enkel-klass).
 
-| public   class  PersonTest { 	 public   static   void  main(String\[\]  args ){    	     /\* Skapar en  instanser av klassen  Person med referensen                 person1 och person2 till de olika  objekten  \*/    	    Person  person1  =  new  Person();    	    Person  person2  =  new  Person();    	    	     person1 . name  =  "Henrik Bygren" ;    	     person1 . age  = 52;    	            person2 . name  =  "Ewa Larsson" ;            person2 . age  = 32;    	    	     person1 .printInfo();    	     person2 .printInfo(); 	} } |
-|----|
+```java
+Person person1 = new Person();
+person1.name = "Henrik Bygren";
+person1.age = 52;
+person1.printInfo();
+```
 
-## Slide 5
+![Klassen Person som ritning. Referensen person1 pekar på ett objekt med Henrik Bygren och 52, och person2 på ett objekt med Ewa Larsson och 32.](../.img/07-klasser-och-objekt/klasser-och-objekt-personer.png)
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-bildspel-1.png "Google Shape;82;p17")
+## Konstruktorn
 
-## Slide 6
+Konstruktorn körs när en instans av klassen skapas. Den har samma namn som klassen och ingen returtyp. Se [Konstruktorn](klasser-och-objekt.md#konstruktorn).
 
-Konstruktorn
+```java
+public Person(String name, int age) {
+    this.name = name;
+    this.age = age;
+}
+```
 
-| Konstruktorn är en metod som anropas då en instans av klassen skapas. |
-|-----------------------------------------------------------------------|
+```java
+Person person1 = new Person("Henrik Bygren", 52);
+```
 
-| RegulatedMotor  LeftMotor  =  new  EV3LargeRegulatedMotor(MotorPort. B ); |
-|----|
+## Åtkomstmetoder
 
-| public   class  Person { 	 public  String  name ; 	 public   int   age ; 	        /\*\* Konstruktor \*/ 	 public  Person(String  name ,  int   age ){     	    this . name  =  name ;     	    this . age  =  age ; 	} 	 	 public   void  printInfo(){     	   System. out .println( "Namn: "  +  name );     	   System. out .println( "Ålder: "  +  age ); 	} } |
-|----|
+Instansvariabler skyddas med `private`. Set- och get-metoder ger kontrollerad åtkomst. Se [Åtkomstmetoder](klasser-och-objekt.md#åtkomstmetoder-set--och-get-metoder).
 
-Person  person1  =  new  Person( "Henrik Bygren" , 52);
+```java
+public void setAge(int age) {
+    this.age = age;
+}
 
-## Slide 7
+public int getAge() {
+    return age;
+}
+```
 
-| public   class  Person { 	 private  String  name ; 	 private   int   age ; 	 	 /\*\* Konstruktor \*/ 	 public  Person(String  name ,  int   age ){      	     this . name  =  name ;      	     this . age  =  age ; 	} 	 	 /\*\* Åtkomstmetod, set - metod \*/ 	 public   void  setAge( int   age ){      	     this . age  =  age ; 	} 	 	 /\*\* Åtkomstmetod, get - metod \*/ 	 public   int  getAge(){      	     return   this . age ; 	} 	 	 public   void  printInfo(){      	    System. out .println( "Namn: "  +  name );      	    System. out .println( "Ålder: "  +  age ); 	} } |
-|----|
+## static
 
-Åtkomstmetoder, set- och getmetoder
+Medlemmar som deklareras med `static` nås via klassens namn utan att något objekt skapas. De delas av alla instanser. Därför kan JVM anropa `main` direkt när programmet startar. Se [Klassmetoder och klassvariabler](klasser-och-objekt.md#klassmetoder-och-klassvariabler).
 
-## Slide 8
+```java
+double root = Math.sqrt(9); // 3.0
+```
 
-| Alla medlemmar som deklareras med  static  kan nås genom anrop med klassens namn. Det behövs ingen instans av klassen. Medlemmarna är gemensamma för alla instanser av klassen. Dessa kallas klassmetoder eller klassmedlemmar |
-|----|
+Utan `static` måste metoden anropas på ett objekt:
 
-Varför kan man anropa metoder utan att skapa ett objekt?
+```java
+public class SquareCalc {
 
-| int root = Math . sqrt ( 9 ); |
-|-------------------------------|
+    public int square(int a) {
+        return a * a;
+    }
 
-Varför kan vi starta ett program från en klass?
+    public static void main(String[] args) {
+        SquareCalc calc = new SquareCalc();
+        int x = 5;
+        System.out.println("Kvadraten av " + x + " = " + calc.square(x));
+    }
+}
+```
 
-| Ett körbart program i java har en klass med metoden  public static void main(String\[\] args) . Eftersom metoden är deklarerad static behövs inte en instans av klassen skapas för att nå mainmetoden. När JVM startar en klass letar den efter main-metoden och kör den. |
-|----|
+## Läs mer
 
-## Slide 9
-
-| public   class  SquareCalc { 	 	 public  SquareCalc() {    	     int   x  = 5;    	    System. out .println( "Kvadraten på "  +  x  +  " = "  + square( x )); 	}   	 public   int  square( int   a ) {    	     return   a \* a ; 	}   	 public   static   void  main(String\[\]  args ) {    	     new  SquareCalc(); 	} }   |
-|----|
-
-| public   class  SquareCalc { 	 	 public   static   int  square( int   a ) {    	     return   a \* a ; 	}   	 public   static   void  main(String\[\]  args ) {    	     int   x  = 5;    	    System. out .println( "Kvadraten på "  +  x  +  " = "  +  square ( x )); 	} } |
-|----|
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
