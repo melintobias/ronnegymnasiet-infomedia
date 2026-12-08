@@ -197,7 +197,7 @@ array[0] = array[length - 1]
 array[length - 1] = temp
 ```
 
-![Arrayen 6, 3, 7, 1 med index 0 till 3. Pil 1 kopierar 6 till temp, pil 2 kopierar 1 till index 0 och pil 3 kopierar temp till index 3.](../.img/04-arrayer/arrayer-swap.png)
+![Arrayen 6, 3, 7, 1 med index 0 till 3. Pil 1 kopierar 6 till temp. Pil 2 kopierar 1 till index 0. Pil 3 kopierar temp till index 3.](../.img/04-arrayer/arrayer-swap.png)
 
 Värdet i `array[0]` sparas i `temp`, eftersom det skrivs över när det sista elementets värde kopieras till `array[0]`.
 
