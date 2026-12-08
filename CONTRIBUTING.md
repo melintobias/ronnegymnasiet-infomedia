@@ -21,6 +21,8 @@ Varje kurs har en `README.md` utan frontmatter, som momentens. Den innehåller k
 
 Kursens README länkar till `planering.md` i kursroten. Planeringsdokumentet återger originalets ordning, veckor, prov och resurser och anger vilken version det bygger på. Länka migrerade resurser relativt och behåll originallänkarna till övrigt material.
 
+Skriv avbrott och andra notiser som inte hör till momenten i kursiv stil i kursöversikter och planeringar, till exempel `*Påsklov*`.
+
 ## Moment
 Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
 

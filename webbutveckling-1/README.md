@@ -20,9 +20,9 @@ Veckorna och proven följer [kursplaneringen för HT 2026–VT 2027](planering.m
 | 09–13 | [6 DOM och JavaScript](06-javascript/README.md) | |
 | 15–21 | [6 DOM och JavaScript: miniprojekt 3](06-javascript/miniprojekt-3.md) | JavaScript (datum enligt överenskommelse) |
 | 21–22 | [7 Lagar och bestämmelser](07-lagar-och-bestammelser/README.md) | Terminologi och begrepp, moment 1–7 |
-| 21–22 | Redovisningar och betyg | |
+| 21–22 | *Redovisningar och betyg* | |
 
-Höstlovet är vecka 44, jullovet vecka 52–01, sportlovet vecka 8 och påsklovet vecka 12.
+*Höstlovet är vecka 44, jullovet vecka 52–01, sportlovet vecka 8 och påsklovet vecka 12.*
 
 ## Läs mer
 

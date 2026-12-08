@@ -18,9 +18,9 @@ Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md).
 | 47–49 | [5 Databashantering](php/05-databashantering/README.md) | Grundläggande SQL |
 | 50–03 | [6 PHP och MySQL](php/06-php-och-mysql/README.md)[^m6] | |
 | 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | |
-| 09–22 | Betyg och bedömning | |
+| 09–22 | *Betyg och bedömning* | |
 
-Höstlovet är vecka 44, jullovet infaller under moment 6 och sportlovet är vecka 8.
+*Höstlovet är vecka 44, jullovet infaller under moment 6 och sportlovet är vecka 8.*
 
 ## Läs mer
 
