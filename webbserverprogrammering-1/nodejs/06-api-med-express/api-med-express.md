@@ -146,7 +146,21 @@ Middleware-funktionerna är hjärtat i en Express-applikation. Namnet kommer av 
 | `res` (_response_) | Ett objekt som skickar svaret till klienten, till exempel med `res.send('...')` eller `res.json({...})`. |
 | `next` | En funktion som går vidare till nästa middleware-funktion. Om funktionen varken skickar ett svar eller anropar `next()` stannar anropet. |
 
-![Ett anrop med req och res går genom tre middleware-funktioner. Var och en skickar svaret med res.send eller går vidare med next.](../../.img/06-api-med-express/api-med-express-middleware.png)
+```mermaid
+flowchart LR
+    subgraph request[Request]
+        req([req])
+        res([res])
+    end
+    subgraph middleware[Middleware]
+        m1["Middleware 1<br>. . .<br>res.send/next"]
+        m2["Middleware 2<br>. . .<br>res.send/next"]
+        m3["Middleware 3<br>. . .<br>res.send"]
+        m1 -- next --> m2 -- next --> m3
+    end
+    request ==> m1
+    m1 & m2 & m3 -- res.send --> response([response])
+```
 
 ### Registrera middleware-funktioner
 
@@ -1039,7 +1053,15 @@ Användarens `uid` skapas av MariaDB med `UUID()`. `finally` stänger anslutning
 
 ### Logga in
 
-![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../../.img/06-api-med-express/api-med-express-jwt-cookie.png)
+```mermaid
+sequenceDiagram
+    participant W as Webbläsare
+    participant S as Server
+    W->>S: userName=byhe, password=12345
+    Note over S: JWT cookie
+    S->>W: JWT cookie
+    W->>S: JWT cookie
+```
 
 När en användare loggar in händer följande:
 
