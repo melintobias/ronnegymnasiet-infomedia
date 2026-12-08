@@ -1,106 +1,121 @@
-## Film
+---
+titel: Git med Eclipse
+kurs: programmering-1
+moment: 01-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [git, github, eclipse, versionshantering]
+---
 
-|  |  |
-|----|----|
-| ![](../.img/01-introduktion/git-med-eclipse-1.png) | [<u>Git med Eclipse</u>](https://youtu.be/tuiWBU0BNUs) |
+# Git med Eclipse
 
-## EGIT
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Eclipse har inbyggd funktionalitet för att hantera git och github. Verktyget är bra men fungerar enbart i Eclipse. Jag kommer därför enbart visa hur man kan arbeta med git och github med i terminalen/konsolen. Detta då samma teknik kan användas i oberoende IDE. I vårt fall på samma sätt som i webbutvecklingskurserna.
+Guiden visar hur du laddar upp ett Eclipseprojekt till GitHub och hur du klonar ett projekt från GitHub till Eclipse. Filmen [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar samma sak.
 
-Om du vill använd den inbyggda git-funktionaliteten i Eclipse: [<u>https://www.vogella.com/tutorials/EclipseGit/article.html</u>](https://www.vogella.com/tutorials/EclipseGit/article.html)
+Eclipse har inbyggt stöd för Git (EGit), men det fungerar bara i Eclipse. Här använder vi i stället Git i terminalen, eftersom det fungerar likadant oavsett utvecklingsmiljö och på samma sätt som i webbutvecklingskurserna. Vill du använda EGit finns en guide i [Läs mer](#läs-mer).
 
 ## Förberedelser
 
-Innan vi börjar bör du gå igenom "[<u>Git med GitHub</u>](https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit?usp=sharing)" från Webbutveckling 1. Se till att skapa SSH nyckel till github från din dator. Detta står i dokumentet ovan men även beskrivet i "[<u>GIT med ssh-nyckel för GitHub</u>](https://docs.google.com/document/d/1ZmG_fXETq_7SO5wK_1lHttNHxvAcqCV1cKNaamHZsdE/edit?usp=sharing)"
+Gå igenom [Git med GitHub](../../webbutveckling-1/05-versionshantering/git-med-github.md) från Webbutveckling 1. Skapa en SSH-nyckel för GitHub på din dator enligt [GitHub med SSH-nycklar](../../webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md). Har du läst momentet om versionshantering i Webbutveckling 1 är det redan gjort.
 
-Allt detta bör vara gjort om du gjort Moment 6 i kursen Webbutveckling 1.
+## Ladda upp ett projekt till GitHub
 
-## Ladda upp ett projekt till github
+Öppna det projekt i Eclipse som du vill ladda upp. I exemplet heter repot `git-eclipse`. Byt `<användarnamn>` mot ditt användarnamn på GitHub.
 
-Öppna/välj ett valfritt projekt i Eclipse som skall laddas upp till GitHub.
+1. Skapa ett tomt repo på GitHub.
+2. Högerklicka på projektet i Eclipse och välj ***New › File***. Döp filen till `.gitignore` och klistra in innehållet från [.gitignore för Javaprojekt](#gitignore-för-javaprojekt).
+3. Välj ***Window › Preferences › Terminal › Local Terminal***. Välj ***Eclipse workspace*** vid ***Initial Working Directory*** och klicka på ***Apply and Close***.
+4. Välj ***Window › Show View › Terminal***. Terminalen visas längst ned.
+5. Klicka på ***Open a Terminal***, ikonen till höger om fliken.
+6. Gå till projektets mapp i terminalen:
 
-1.  Skapa först ett tomt repository på GitHub.\
-    I detta exempel heter repositoriet **git-eclipse** och mitt användarnamn är **bygren**.
+   ```sh
+   cd <projektmapp>
+   ```
 
-2.  Högerklicka på projektet och välj ***New/File***. Döp filen till **.gitignore** . Kopiera in innehållet från bilaga 1.
+7. Skapa repot, spara en första version och ladda upp den:
 
-3.  I Eclipse, välj ***Windows/Preferences/Terminal/Local Terminal***. Vid ***Initial Working Directory***, välj ***Eclipse workspace***. Klicka på ***Apply and Close***.
+   ```sh
+   git init -b main
+   git add .
+   git commit -m "Första versionen"
+   git remote add origin git@github.com:<användarnamn>/git-eclipse.git
+   git push -u origin main
+   ```
 
-4.  Välj ***Window/Show View/Terminal***.\
-    Terminalen bör nu hamna längst ner.
+   Flaggan `-b main` gör att huvudgrenen heter `main`, som på GitHub.[^init]
 
-5.  Välj ***Open a Terminal***, ikon till höger om fliken.
+Var noga med att stå i projektets mapp i terminalen när du arbetar med Git.
 
-6.  Navigera till projekt-katalogen i terminalen. **Exempel\**
-    *cd \<projekt-katalog\>*
+## Klona ett projekt från GitHub
 
-7.  Skriv i terminalen\
-    *git init\
-    git add .\
-    git commit -m "first commit"\
-    git remote add origin <git@github.com>:**bygren/git-eclipse.git\**
-    git push -u origin main*
+1. Välj ***File › Import › Git › Projects from Git (with smart import)***. Det är viktigt att du väljer alternativet med *smart import*.
+2. Klicka på ***Next*** och välj ***Clone URI***.
+3. Skriv in repots adress i fältet ***URI***, till exempel `git@github.com:<användarnamn>/git-eclipse.git`.
+4. Klicka på ***Next*** och behåll de förvalda inställningarna. Klicka på ***Finish*** i sista steget.
+5. Om projektet har en mapp med filer och bilder (en resursmapp) högerklickar du på den och väljer ***Build Path › Use as Source Folder***.
 
-8.  Klart
+## .gitignore för Javaprojekt
 
-## Klona ett projekt från github
+Filen `.gitignore` anger vilka filer Git inte ska spara, till exempel kompilerade filer och inställningar för olika utvecklingsmiljöer. Eclipse skapar `.project` och `.classpath` på nytt när du klonar med *smart import*.
 
-1.  Välj ***File/Import/Git/Projects from Git (with smart import)***. Viktigt att du väljer med "smart import".
+```gitignore
+# Eclipse
+.metadata
+bin/
+tmp/*
+.tmp
+.classpath
+.project
+.settings/
 
-2.  Klicka på ***Next*** och välj ***Clone URI***
+# Byggresultat
+*.class
+target/
+build/
+dist/
+*.jar
+*.war
+*.ear
 
-3.  I rutan längst upp, ***URI***, skriver du in sökvägen till projektet på GitHub. I mitt fall blir det, *<git@github.com>:**bygren/git-eclipse.git***
+# Arkiv
+*.zip
+*.tar.gz
+*.7z
 
-4.  Klicka på ***Next*** och låt de förvalda värdena vara oförändrade. Vid sista rutan välj ***Finish***.
+# IntelliJ IDEA och NetBeans
+.idea/
+*.iml
+*.ipr
+*.iws
+nbproject/
 
-5.  Om du har en katalog med filer och bilder, en s.k. resurskatalog, ska du högerklicka på dessa och välja ***Build Path/Use as Source Folder***.
+# Operativsystem och redigerare
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.bak
+*.log
 
-Var noga med att navigera i terminalen till projektkatalogen när du arbetar med git.
+# Inställningsfiler
+*.properties
+!application.properties
+```
 
-\
--
+## Läs mer
 
-## Bilaga 1 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-**Filen: .gitignore**
+### Externa resurser
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>.metadata</p>
-<p>bin/</p>
-<p>tmp/*</p>
-<p>.tmp</p>
-<p>*.bak</p>
-<p>*.log</p>
-<p>*.class</p>
-<p>.classpath</p>
-<p>.project</p>
-<p>.settings/</p>
-<p>target/</p>
-<p>build/</p>
-<p>dist/</p>
-<p>*.jar</p>
-<p>*.war</p>
-<p>*.ear</p>
-<p>*.zip</p>
-<p>*.tar.gz</p>
-<p>*.7z</p>
-<p>.idea/</p>
-<p>*.iml</p>
-<p>*.ipr</p>
-<p>*.iws</p>
-<p>nbproject/</p>
-<p>.DS_Store</p>
-<p>Thumbs.db</p>
-<p>*.swp</p>
-<p>*~</p>
-<p>*.properties</p>
-<p>!application.properties</p></td>
-</tr>
-</tbody>
-</table>
+- [Git version control with Eclipse (EGit)](https://www.vogella.com/tutorials/EclipseGit/article.html): Vogellas guide till Eclipses inbyggda Gitstöd.
+
+[^init]: Flaggan `-b` finns sedan Git 2.28. Utan den heter huvudgrenen `master` om inget annat är inställt, och då misslyckas `git push -u origin main`. [git init](https://git-scm.com/docs/git-init).
