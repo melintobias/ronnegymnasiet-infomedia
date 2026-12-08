@@ -1,101 +1,117 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om datastrukturer
+kurs: programmering-1
+moment: 09-datastrukturer
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, datastrukturer, arraylist, stack, kö, hashmap, filer]
+---
 
-1.  Vad är en **Datastruktur**?
+# Uppgifter om datastrukturer
 
-2.  Beskriv kortfattat följande datastrukturer\
-    a\) ArrayList\
-    b\) Stack\
-    c\) Queue\
-    d\) HashMap
+_Programmering 1 · Moment 9 · Datastrukturer · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vilken datastruktur bör man välja om man prioriterar hastighet för att hitta ett specifikt element?
+Använd [genomgången](datastrukturer.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-4.  Vilken datastruktur bör man välja om man ofta itererar genom sin datastruktur?
+## Teoriuppgifter
 
-5.  Vad måste en klass implementera för att en instans av klassen skall kunna sparas i en fil?
+1. Vad är en **datastruktur**?
+2. Beskriv kort följande datastrukturer:
+   1. `ArrayList`
+   2. `Stack`
+   3. `Queue`
+   4. `HashMap`
+3. Vilken datastruktur bör du välja om det viktigaste är att snabbt hitta ett visst element?
+4. Vilken datastruktur bör du välja om du ofta går igenom alla element i tur och ordning?
+5. Vad måste en klass implementera för att en instans av klassen ska kunna sparas i en fil?
 
-# Praktiska uppgifter
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Skapa en metod som returnerar medelvärdet av talen i en ArrayList. Metodhuvudet skall se ut som nedan.
+Skriv en metod som returnerar medelvärdet av talen i en `ArrayList`. Metodhuvudet ska se ut så här:
 
-|                                                              |
-|:-------------------------------------------------------------|
-| **public** **double** average(ArrayList\<Double\> arrayList) |
+```java
+public double average(ArrayList<Double> arrayList)
+```
 
-Se även till att testa metoden.
+Testa också metoden.
 
 ### Uppgift 2
 
-Skriv ett program som läser in ett antal heltal. Heltalen skall placeras dels i en stack och dels i en kö.
+Skriv ett program som läser in ett antal heltal och lägger dem både i en stack och i en kö.
 
-Därefter skall allt i stacken och kön tömmas och skrivas ut på skärmen.
+Töm sedan stacken och kön och skriv ut talen. Vad är skillnaden mellan utskrifterna?
 
-För att skapa en kö i Java, som lagrar heltal, får man skriva
+En kö för heltal skapas till exempel så här:
 
-|                                                           |
-|-----------------------------------------------------------|
-| Queue\<Integer\> queue = **new** LinkedList\<Integer\>(); |
+```java
+Queue<Integer> queue = new ArrayDeque<>();
+```
 
-### ↗Uppgift 3
+### Uppgift 3 ↗
 
-Gör ett program som läser in ISBN och titlar till böcker i en hashmap.
+Skriv ett program som läser in ISBN och titlar på böcker i en `HashMap`.
 
-Följande krav gäller för programmet.
+Programmet ska uppfylla följande krav:
 
-- Programmet skall ha en design enligt bilden nedan.\
-  ![](../.img/09-datastrukturer/uppgifter-1.png)
+- Gränssnittet ska se ut som på bilden.
 
-- När man klickar på knappen “Lägg till” skall boken läggas in i hashmap:en med ISBN som nyckel. Dessutom skall ISBN och boktitel skrivas ut i den stora textytan.
+  ![Ett fönster med textfälten ISBN och Titel, en stor textyta, knapparna Lägg till, Sök på ISBN och Sök på titel och en etikett för sökresultatet.](../.img/09-datastrukturer/uppgifter-bocker.png)
 
-- När man klickar på knappen “Sök på ISBN” skall en dialogruta med ett inmatningsfält visas där man kan mata in ett ISBN-nummer.\
-  Resultatet av sökningen skall visas i den stora etiketten under knapparna. Boktiteln skall skrivas ut tillsammans med ISBN-nummret.\
-  För att skapa och ta emot ISBN kan man skriv
+- När användaren klickar på ***Lägg till*** ska boken läggas in i samlingen med ISBN som nyckel. ISBN och titel ska också skrivas ut i den stora textytan.
+- När användaren klickar på ***Sök på ISBN*** ska en dialogruta visas där användaren kan mata in ett ISBN. Titeln och ISBN för boken som hittas ska visas i etiketten under knapparna.
 
-|                                                                         |
-|:------------------------------------------------------------------------|
-| String isbn = JOptionPane.*showInputDialog*(**null**, "Ange ISBN -nr"); |
+En dialogruta för att mata in ISBN kan skapas så här:
 
-### ↑Uppgift 4
+```java
+String isbn = JOptionPane.showInputDialog(null, "Ange ISBN");
+```
+
+### Uppgift 4 ↑
 
 Uppgiften bygger vidare på uppgift 3.
 
-Lägg till en knapp “Sök på titel”. När man klickar på knappen skall en dialogruta med ett inmatningsfält visas, där man kan mata in en boktitel.
+Lägg till knappen ***Sök på titel***. När användaren klickar på knappen ska en dialogruta visas där hen kan mata in en boktitel. Titeln och ISBN för boken som hittas ska visas i etiketten under knapparna.
 
-Resultatet av sökningen skall visas i den stora etiketten under knapparna. Boktiteln skall skrivas ut tillsammans med ISBN-nummret.
+**Tips:** Gå igenom samlingen med en for-each-slinga och jämför varje titel med titeln som användaren matade in.
 
-**Tips!**\
-Gör en for-loop som går igenom din hashmap. Jämför varje titel med den titel användaren matade in.
+### Uppgift 5 ↑↑ (om du får tid över)
 
-### \*Uppgift 5
+Fortsätt med uppgift 3 eller 4 och skapa klassen `Book` enligt klassdiagrammet nedan.
 
-Gör endast denna uppgift om du har tid över.
+```mermaid
+classDiagram
+    class Book {
+        -String isbn
+        -String bookTitle
+        -String author
+        +Book(String isbn, String bookTitle, String author)
+        +getIsbn() String
+        +getAuthor() String
+        +getBookTitle() String
+    }
+```
 
-Fortsätt på uppgift 3 eller 4. Skapa en klass enligt klassdiagrammet nedan.
+Gör följande ändringar i programmet:
 
-![](../.img/09-datastrukturer/uppgifter-2.png)
+- Deklarera samlingen så här (namnet får du välja själv):
 
-Följande förändringar av programmet skall göras.
+  ```java
+  private HashMap<String, Book> bookMap = new HashMap<>();
+  ```
 
-- Vår hashmap skall nu deklareras som nedan, med reservation för namnet.
+- Lägg till ett textfält för författare.
+- När användaren lägger till en bok ska den sparas i en instans av klassen `Book`, som läggs in i `bookMap`.
+- När programmet avslutas ska `bookMap` sparas i en fil.
+- När programmet startar ska `bookMap` läsas in från filen.
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>private</strong> HashMap&lt;String, <strong>Book</strong>&gt; bookMap =</p>
-<p><strong>new</strong> HashMap&lt;String, <strong>Book</strong>&gt;();</p></td>
-</tr>
-</tbody>
-</table>
+## Läs mer
 
-- Skapa ett nytt textfält för författare.
-
-- När man lägger till en bok skall den sparas i en instans av klassen Book. Den skall även placeras i vår hashmap.
-
-- När programmet avslutas skall vår hashmap sparas till en fil.
-
-- När programmet startar skall vår hashmap läsa in från filen vi skapade i punkten ovan.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
