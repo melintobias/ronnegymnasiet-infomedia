@@ -169,7 +169,7 @@ if (colorSample[0] <= ...) {
 
 ### Uppgift 7 ↗
 
-Programmera roboten att följa en linje med en PID-regulator. Använd guiden [Line Following med PID](https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit?usp=sharing).
+Programmera roboten att följa en linje med en PID-regulator. Använd [Miniprojekt 3.1](miniprojekt-3-1.md).
 
 Visa upp roboten och förklara hur PID-regleringen fungerar.
 

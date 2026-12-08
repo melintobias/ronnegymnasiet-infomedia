@@ -1,371 +1,345 @@
-**Line following är ett klassiskt robotproblem som ligger i tiden med tanke på all forskning kring autonoma fordon. Vi kommer försöka få vår robot att röra sig så mjukt som möjligt längs en svart linje.**
+---
+titel: Miniprojekt 3.1
+kurs: programmering-1
+moment: 07-klasser-och-objekt
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, lejos, ev3, robotprogrammering, pid, linjeföljning]
+---
+
+# Miniprojekt 3.1
+
+_Programmering 1 · Moment 7 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+**Linjeföljning (line following) är ett klassiskt robotproblem och aktuellt med tanke på all forskning om självkörande fordon. Målet är att roboten ska följa en svart linje så mjukt som möjligt.**
+
+Projektet kräver en LEGO Mindstorms EV3 med leJOS och en färgsensor. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md). Projektet har en koppling till derivator och integraler i Matematik 3.
 
 ## Vad är PID?
 
-Robotens två motorer regleras med en s.k. PID-regulator. Detta för att roboten ska följa linjen så mjukt som möjligt utan störande svängningar.
+Robotens två motorer styrs av en så kallad PID-regulator, så att roboten följer linjen mjukt utan störande svängningar.
 
-PID-regulatorn kommer ta emot värden från en ljussensor. Ju större avvikelse desto mer vitt/svart ljus kommer att detekteras av ljussensorn. Avvikelsen skall kompenseras genom att öka eller minska motorernas hastighet. En dålig reglering kan leda till självsvängning av systemet. Ett exempel på detta kan vi se på filmen när ett JAS [<u>plan kraschar</u>](https://www.youtube.com/watch?v=k6yVU_yYtEc).
+PID-regulatorn får värden från färgsensorn. Ju längre från linjens kant sensorn är, desto mer vitt eller svart ser den. Avvikelsen kompenseras genom att den ena motorn får mer kraft och den andra mindre. En dålig reglering kan få systemet att självsvänga, alltså svänga fram och tillbaka allt kraftigare. Ett exempel är när ett [JAS 39 Gripen kraschade 1989](https://www.youtube.com/watch?v=k6yVU_yYtEc).
 
-PID-regulatorer kompenserar för 3 olika typer av avvikelser (PID).
+En PID-regulator kompenserar för tre sorters avvikelse:
 
-- **Proportionell**\
-  Den momentana avvikelsen (just nu)
+- **Proportionell (P):** avvikelsen just nu.
+- **Integrerande (I):** summan av alla avvikelser sedan start.
+- **Deriverande (D):** hur snabbt avvikelsen ändras.
 
-- **Integrerande**\
-  Den totala avvikelsen sedan start.
+## Programmera EV3:an
 
-- **Deriverande**\
-  Hastigeten på avvikelsen
+Först går vi igenom programmets delar och hur de fungerar. [Hela programmet](#hela-programmet) finns sist.
 
-## Programmeringen av vår EV3
+Skapa en klass med namnet `LineFollowingEV3`.
 
-Vi börjar med att titta på de olika delarna och hur de fungerar. I slutet kommer en kodmall till projektet.
+### Instansvariabler
 
-Börja med att skapa en klass med namnet LineFollowigEV3.
+Klassen har två motorer, en färgsensor och en `SampleProvider`, som läser mätvärden från sensorn.
 
-### **Medlemmar**
+`offset` ska lagra sensorns idealvärde, alltså värdet när sensorn står precis på linjens kant och ser hälften vitt och hälften svart.
 
-Först skapas två motorer, en ljussensor och en "sampleprovider" (läser in data från ljussensorn) som medlemmar till klassen.
-
-*Offset* kommer lagra idealvärdet för sensorn. D. v. s. när sensorn ligger rätt placerad på linjen. Det sker när underlaget reflekterar hälften vitt, hälften svart.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>private EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);</p>
-<p>private SampleProvider light = lightSensor.getRedMode();</p>
-<p>UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);</p>
-<p>UnregulatedMotor motorRight = new UnregulatedMotor(MotorPort.C);</p>
-<p>private float offset;</p></td>
-</tr>
-</tbody>
-</table>
+```text
+private final EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);
+private final SampleProvider light = lightSensor.getRedMode();
+private final UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);
+private final UnregulatedMotor motorRight = new UnregulatedMotor(MotorPort.C);
+private float offset;
+```
 
 ### Metoder
 
-**LineFollowigEV3() - Konstruktor**
+**run()**
 
-Först tänder vi ljuset på sensorn. Det reflekterade ljuset kommer detekteras av sensorn.
+Först tänds sensorns röda lampa. Sensorn mäter sedan hur mycket av ljuset som reflekteras. Metoden `calibrate()` mäter svart och vitt underlag, och sist startar `drive()` roboten.[^konstruktor]
 
-Medoden calibrate() ser till att kalibrera för svart respektive vitt underlag. Sist anropas metoden drive() som startar roboten.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public LineFollowigEV3() {</p>
-<p>lightSensor.setFloodlight(Color.RED); // Tänder lampan!</p>
-<p>calibrate();</p>
-<p>drive();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```text
+public void run() {
+    lightSensor.setFloodlight(Color.RED); // Tänder lampan
+    calibrate();
+    drive();
+}
+```
 
 **calibrate()**
 
-Läser in underlagets reflekterade värden när sensorn är placerad över svart och sedan vitt underlag. *Offset* , idealvärdet, beräknas som medelvärdet av vitt och svart.
+Mäter underlagets reflektion när sensorn står över vitt och sedan över svart underlag. Idealvärdet `offset` beräknas som medelvärdet av vitt och svart. Metoden använder `getAvgLightValue()` och `waitForUser()`.
 
-Använder metoderna getAvgLightValue() och waitForUser().
+```text
+private void calibrate() {
+    waitForUser("Calibrate WHITE!");
+    float white = getAvgLightValue();
+    LCD.drawString("White: " + white, 0, 2);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>private void calibrate(){</p>
-<p>waitForUser("Calibrate WHITE!");</p>
-<p>float white = getAvgLightValue();</p>
-<p>LCD.drawString("White: " + white, 0, 2);</p>
-<p>waitForUser("Calibrate BLACK!");</p>
-<p>float black = getAvgLightValue();</p>
-<p>LCD.drawString("Black: " + black, 0, 3);</p>
-<p>offset = (white + black) / 2; // Används för att beräkna felet.Idealvärdet!</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+    waitForUser("Calibrate BLACK!");
+    float black = getAvgLightValue();
+    LCD.drawString("Black: " + black, 0, 3);
 
-**getAvgLightValue()**\
-Läser in ett antal värden (5) från ljussensorn. Beräknar sedan medelvärdet och returnerar det. Detta för att minska påverkan av eventuella felavläsningar.
+    offset = (white + black) / 2; // Idealvärdet, används för att beräkna felet
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public float getAvgLightValue() {</p>
-<p>float[] sample = new float[1];</p>
-<p>final int NUMBER_OF_SAMPLES = 5;</p>
-<p>float sum = 0.0f;</p>
-<p>for (int i = 0; i &lt; NUMBER_OF_SAMPLES; i++) {</p>
-<p>light.fetchSample(sample, 0);</p>
-<p>sum += sample[0];</p>
-<p>}</p>
-<p>float avg = sum / (float)NUMBER_OF_SAMPLES;</p>
-<p>return avg;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+**getAvgLightValue()**
 
-**waitForUser(String message)**\
-tar emot en texträng som skrivs ut och väntar därefter på att användaren trycker på esc-knappen.
+Läser fem värden från sensorn och returnerar medelvärdet. Det minskar påverkan av enstaka felavläsningar.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>private synchronized void waitForUser(String message){</p>
-<p>if (message != null) {</p>
-<p>LCD.clear(1);</p>
-<p>LCD.drawString(message, 0, 1);</p>
-<p>}</p>
-<p>Sound.twoBeeps();</p>
-<p>Button.ENTER.waitForPressAndRelease();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```text
+private float getAvgLightValue() {
+    final int NUMBER_OF_SAMPLES = 5;
+    float[] sample = new float[light.sampleSize()];
+    float sum = 0;
 
-**drive()**\
-Denna metod kör igång roboten. Först deklareras och initieras ett antal variabler.
+    for (int i = 0; i < NUMBER_OF_SAMPLES; i++) {
+        light.fetchSample(sample, 0);
+        sum += sample[0];
+    }
+    return sum / NUMBER_OF_SAMPLES;
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 75%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Varialbelnamn</p></td>
-<td><p>Lagrar</p></td>
-</tr>
-<tr>
-<td><p>kp, ki, kp</p></td>
-<td><p>Faktor som anger hur mycket de olika delarna i pid skall påverka.</p>
-<p>OBS! Dessa variabler skall trimmas in.</p></td>
-</tr>
-<tr>
-<td><p>motorPower</p></td>
-<td><p>Motorns grundhastighet (0 - 100)</p></td>
-</tr>
-<tr>
-<td><p>error</p></td>
-<td><p>Senaste avvikelsen från idealvärdet.</p></td>
-</tr>
-<tr>
-<td><p>integral</p></td>
-<td><p>Summan av alla avvikelser. integral += error;</p></td>
-</tr>
-<tr>
-<td><p>derivate</p></td>
-<td><p>Skillnad mellan nuvarande fel och föregående fel.</p></td>
-</tr>
-<tr>
-<td><p>lastError</p></td>
-<td><p>Föregående fel.</p></td>
-</tr>
-</tbody>
-</table>
+**waitForUser(String message)**
 
-Därefter startar loopen som avbryts då man trycker på esc-knappen. Jag kommenterar inte koden i övrigt.
+Skriver ut meddelandet på skärmen, piper och väntar tills användaren trycker på Enter-knappen.
 
-Tänk på att kp, ki och kd skall trimmas in! Läs mer om detta i nästa avsnitt.
+```text
+private void waitForUser(String message) {
+    if (message != null) {
+        LCD.clear(1);
+        LCD.drawString(message, 0, 1);
+    }
+    Sound.twoBeeps();
+    Button.ENTER.waitForPressAndRelease();
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>private void drive(){</p>
-<p>// Trimma dessa värden!<br />
-float kp = 1f;<br />
-float ki = 0f;<br />
-float kd = 0f;</p>
-<p>float motorPower = 25.0f;</p>
-<p>float error = 0;<br />
-float integral = 0;<br />
-float derivate = 0;</p>
-<p>float lastError = 0;</p>
-<p>waitForUser("START/STOP ESC");</p>
-<p>while (!Button.ESCAPE.isDown()) {</p>
-<p>float lightValue = getAvgLightValue();</p>
-<p>error = 100f*(offset- lightValue);<br />
-integral += error;<br />
-derivate = error - lastError;</p>
-<p>float correction = kp*error + ki*integral + kd*derivate;</p>
-<p>motorLeft.setPower((int)(motorPower + correction));<br />
-motorLeft.forward();</p>
-<p>motorRight.setPower((int)(motorPower - correction));<br />
-motorRight.forward();</p>
-<p>lastError = error;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+**drive()**
 
-**Main()**
+Metoden kör roboten. Först deklareras några variabler:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>public static void main(String[] args) {</p>
-<p>new LineFollowigEV3();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+| Variabel | Lagrar |
+| --- | --- |
+| `kp`, `ki`, `kd` | Hur mycket P-, I- och D-delen ska påverka. Värdena måste trimmas in. |
+| `motorPower` | Motorernas grundeffekt i procent (0–100). |
+| `error` | Den senaste avvikelsen från idealvärdet. |
+| `integral` | Summan av alla avvikelser, `integral += error`. |
+| `derivative` | Skillnaden mellan den senaste och den föregående avvikelsen. |
+| `lastError` | Den föregående avvikelsen. |
 
-## Bestäm värden för kp, kd och kp
+Sedan startar slingan, som avbryts när du håller in Escape-knappen. Effekten begränsas till 0–100 procent, som motorerna kräver.[^effekt]
 
-1.  <span class="mark">Sätt alla värden till 0.</span>
+Tänk på att `kp`, `ki` och `kd` måste trimmas in. Hur det går till står i nästa avsnitt.
 
-2.  <span class="mark">Öka kp tills roboten börjar svänga när den kör rakt fram.</span>
+```text
+private void drive() {
+    // Trimma de här värdena!
+    float kp = 1f;
+    float ki = 0f;
+    float kd = 0f;
 
-3.  <span class="mark">Öka kd tills svängningarna upphör.</span>
+    float motorPower = 25f;
+    float integral = 0;
+    float lastError = 0;
 
-4.  <span class="mark">Repetera steg 2 och 3 tills en ökning av kd inte häver svängningarn.</span>
+    waitForUser("START, STOP ESC");
+    while (!Button.ESCAPE.isDown()) {
+        float lightValue = getAvgLightValue();
 
-5.  <span class="mark">Sätt kp och kd till de sista stabila värdena</span>
+        float error = 100f * (offset - lightValue);
+        integral += error;
+        float derivative = error - lastError;
 
-6.  <span class="mark">Öka ki tills roboten kör helt utan svängningar.</span>
+        float correction = kp * error + ki * integral + kd * derivative;
 
-## Programmet i sin helhet
+        motorLeft.setPower(limit(motorPower + correction));
+        motorLeft.forward();
+        motorRight.setPower(limit(motorPower - correction));
+        motorRight.forward();
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>import lejos.hardware.Button;</p>
-<p>import lejos.hardware.Sound;</p>
-<p>import lejos.hardware.lcd.LCD;</p>
-<p>import lejos.hardware.motor.UnregulatedMotor;</p>
-<p>import lejos.hardware.port.MotorPort;</p>
-<p>import lejos.hardware.port.SensorPort;</p>
-<p>import lejos.hardware.sensor.EV3ColorSensor;</p>
-<p>import lejos.robotics.Color;</p>
-<p>import lejos.robotics.SampleProvider;</p>
-<p>/**</p>
-<p>* Line Following med PID</p>
-<p>* Fakta och kod från:</p>
-<p>* http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html</p>
-<p>* http://legomindstormsnxtprograms.blogspot.se/2012/11/line-follower.html</p>
-<p>*</p>
-<p>* @author Henrik Bygren</p>
-<p>*</p>
-<p>*/</p>
-<p>public class LineFollowigEV3 {</p>
-<p>private EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);</p>
-<p>private SampleProvider light = lightSensor.getRedMode();</p>
-<p>UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);</p>
-<p>UnregulatedMotor motorRight = new UnregulatedMotor(MotorPort.C);</p>
-<p>private float offset;</p>
-<p>public LineFollowigEV3() {</p>
-<p>lightSensor.setFloodlight(Color.RED); // Tänder lampan!</p>
-<p>calibrate();</p>
-<p>drive();</p>
-<p>}</p>
-<p>/**</p>
-<p>* Beräknar medelvärdet av reflekterat ljus från sensorn</p>
-<p>*</p>
-<p>* @return reflekterat ljus mellan 0 och 1</p>
-<p>*/</p>
-<p>public float getAvgLightValue() {</p>
-<p>float[] sample = new float[1];</p>
-<p>final int NUMBER_OF_SAMPLES = 5;</p>
-<p>float sum = 0.0f;</p>
-<p>for (int i = 0; i &lt; NUMBER_OF_SAMPLES; i++) {</p>
-<p>light.fetchSample(sample, 0);</p>
-<p>sum += sample[0];</p>
-<p>}</p>
-<p>float avg = sum / (float)NUMBER_OF_SAMPLES;</p>
-<p>return avg;</p>
-<p>}</p>
-<p>/**</p>
-<p>* Kalibrera! Läser in värdet för det vita och svarta underlaget.</p>
-<p>*/</p>
-<p>private void calibrate(){</p>
-<p>waitForUser("Calibrate WHITE!");</p>
-<p>float white = getAvgLightValue();</p>
-<p>LCD.drawString("White: " + white, 0, 2);</p>
-<p>waitForUser("Calibrate BLACK!");</p>
-<p>float black = getAvgLightValue();</p>
-<p>LCD.drawString("Black: " + black, 0, 3);</p>
-<p>offset = (white + black) / 2; // Används för att beräkna felet.Idealvärdet!</p>
-<p>}</p>
-<p>/**</p>
-<p>* Skapar meddelande och väntar på att escape trycks in.</p>
-<p>*</p>
-<p>* @param message Meddelandet som skall visas</p>
-<p>*/</p>
-<p>private synchronized void waitForUser(String message){</p>
-<p>if (message != null) {</p>
-<p>LCD.clear(1);</p>
-<p>LCD.drawString(message, 0, 1);</p>
-<p>}</p>
-<p>Sound.twoBeeps();</p>
-<p>Button.ENTER.waitForPressAndRelease();</p>
-<p>}</p>
-<p>/**</p>
-<p>* Loopen!</p>
-<p>* Roboten startar och kör längst svart linje.</p>
-<p>* Avslutas då Escape trycks ner.</p>
-<p>*/</p>
-<p>private void drive(){</p>
-<p>// Trimma dessa värden 2.2, 0.07, 5</p>
-<p>float kp = 1f;</p>
-<p>float ki = 0f;</p>
-<p>float kd = 0f;</p>
-<p>float motorPower = 25.0f;</p>
-<p>float error = 0;</p>
-<p>float integral = 0;</p>
-<p>float derivate = 0;</p>
-<p>float lastError = 0;</p>
-<p>waitForUser("START/STOP ESC");</p>
-<p>while (!Button.ESCAPE.isDown()) {</p>
-<p>float lightValue = getAvgLightValue();</p>
-<p>error = 100f*(offset- lightValue);</p>
-<p>integral += error;</p>
-<p>derivate = error - lastError;</p>
-<p>float correction = kp*error + ki*integral + kd*derivate;</p>
-<p>motorLeft.setPower((int)(motorPower + correction));</p>
-<p>motorLeft.forward();</p>
-<p>motorRight.setPower((int)(motorPower - correction));</p>
-<p>motorRight.forward();</p>
-<p>lastError = error;</p>
-<p>}</p>
-<p>}</p>
-<p>public static void main(String[] args) {</p>
-<p>new LineFollowigEV3();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+        lastError = error;
+    }
+    motorLeft.stop();
+    motorRight.stop();
+}
 
-## Länkar jag använt mig av
+/** Begränsar effekten till 0–100 procent. */
+private static int limit(float power) {
+    return (int) Math.max(0, Math.min(100, power));
+}
+```
 
-<u>http://thetechnicgear.com/2014/03/howto-create-line-following-robot-using-mindstorms/</u>
+**main()**
 
-<u>http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html</u>
+```text
+public static void main(String[] args) {
+    new LineFollowingEV3().run();
+}
+```
 
-<u>\
-\
-</u>
+## Trimma kp, ki och kd
+
+1. Sätt alla värden till 0.
+2. Öka `kp` tills roboten börjar svänga fram och tillbaka när den kör rakt fram.
+3. Öka `kd` tills svängningarna upphör.
+4. Upprepa steg 2 och 3 tills en ökning av `kd` inte längre stoppar svängningarna.
+5. Sätt `kp` och `kd` till de senaste stabila värdena.
+6. Öka `ki` tills roboten kör helt utan svängningar.
+
+Originalets kommentar föreslår att börja kring `kp = 2.2`, `ki = 0.07` och `kd = 5`, men värdena beror på robot, sensor och underlag.
+
+## Hela programmet
+
+Programmet kräver leJOS-biblioteket och kan bara köras på en EV3.[^lejos]
+
+```text
+import lejos.hardware.Button;
+import lejos.hardware.Sound;
+import lejos.hardware.lcd.LCD;
+import lejos.hardware.motor.UnregulatedMotor;
+import lejos.hardware.port.MotorPort;
+import lejos.hardware.port.SensorPort;
+import lejos.hardware.sensor.EV3ColorSensor;
+import lejos.robotics.Color;
+import lejos.robotics.SampleProvider;
+
+/**
+ * Linjeföljning med PID.
+ *
+ * Fakta och kod från:
+ * http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html
+ * http://legomindstormsnxtprograms.blogspot.se/2012/11/line-follower.html
+ *
+ * @author Henrik Bygren
+ */
+public class LineFollowingEV3 {
+    private final EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);
+    private final SampleProvider light = lightSensor.getRedMode();
+    private final UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);
+    private final UnregulatedMotor motorRight = new UnregulatedMotor(MotorPort.C);
+    private float offset;
+
+    /**
+     * Kalibrerar sensorn och kör roboten.
+     */
+    public void run() {
+        lightSensor.setFloodlight(Color.RED); // Tänder lampan
+        calibrate();
+        drive();
+    }
+
+    /**
+     * Beräknar medelvärdet av det reflekterade ljuset.
+     *
+     * @return reflekterat ljus mellan 0 och 1
+     */
+    private float getAvgLightValue() {
+        final int NUMBER_OF_SAMPLES = 5;
+        float[] sample = new float[light.sampleSize()];
+        float sum = 0;
+
+        for (int i = 0; i < NUMBER_OF_SAMPLES; i++) {
+            light.fetchSample(sample, 0);
+            sum += sample[0];
+        }
+        return sum / NUMBER_OF_SAMPLES;
+    }
+
+    /**
+     * Kalibrerar. Mäter värdet för vitt och svart underlag.
+     */
+    private void calibrate() {
+        waitForUser("Calibrate WHITE!");
+        float white = getAvgLightValue();
+        LCD.drawString("White: " + white, 0, 2);
+
+        waitForUser("Calibrate BLACK!");
+        float black = getAvgLightValue();
+        LCD.drawString("Black: " + black, 0, 3);
+
+        offset = (white + black) / 2; // Idealvärdet, används för att beräkna felet
+    }
+
+    /**
+     * Visar ett meddelande och väntar på att Enter trycks ned.
+     *
+     * @param message meddelandet som ska visas
+     */
+    private void waitForUser(String message) {
+        if (message != null) {
+            LCD.clear(1);
+            LCD.drawString(message, 0, 1);
+        }
+        Sound.twoBeeps();
+        Button.ENTER.waitForPressAndRelease();
+    }
+
+    /**
+     * Slingan. Roboten kör längs den svarta linjen
+     * tills Escape trycks ned.
+     */
+    private void drive() {
+        // Trimma de här värdena, till exempel 2.2, 0.07 och 5
+        float kp = 1f;
+        float ki = 0f;
+        float kd = 0f;
+
+        float motorPower = 25f;
+        float integral = 0;
+        float lastError = 0;
+
+        waitForUser("START, STOP ESC");
+        while (!Button.ESCAPE.isDown()) {
+            float lightValue = getAvgLightValue();
+
+            float error = 100f * (offset - lightValue);
+            integral += error;
+            float derivative = error - lastError;
+
+            float correction = kp * error + ki * integral + kd * derivative;
+
+            motorLeft.setPower(limit(motorPower + correction));
+            motorLeft.forward();
+            motorRight.setPower(limit(motorPower - correction));
+            motorRight.forward();
+
+            lastError = error;
+        }
+        motorLeft.stop();
+        motorRight.stop();
+    }
+
+    /**
+     * Begränsar effekten till 0–100 procent.
+     *
+     * @param power önskad effekt
+     * @return effekten mellan 0 och 100
+     */
+    private static int limit(float power) {
+        return (int) Math.max(0, Math.min(100, power));
+    }
+
+    public static void main(String[] args) {
+        new LineFollowingEV3().run();
+    }
+}
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [A PID Controller For Lego Mindstorms Robots](http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html): J. Slukas förklaring av PID-reglering för LEGO-robotar, som programmet bygger på.
+- [How to create a line following robot using Mindstorms](http://thetechnicgear.com/2014/03/howto-create-line-following-robot-using-mindstorms/): en guide till linjeföljning med LEGO Mindstorms.
+
+[^konstruktor]: Originalet gjorde detta i konstruktorn. Det fungerar, men en konstruktor bör bara göra objektet klart att använda. Se [Klasser och objekt](klasser-och-objekt.md#varför-kan-ett-program-startas-från-en-klass).
+
+[^effekt]: `setPower` tar en effekt mellan 0 och 100 procent. Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet. [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html).
+
+[^lejos]: Programmet har kompilerats mot leJOS EV3 0.9.1-beta men inte provkörts på en EV3 i samband med revisionen. Originalet hette `LineFollowigEV3` och stannade inte motorerna när slingan avbröts.
