@@ -22,7 +22,7 @@ Veckorna och proven följer [kursplaneringen för HT 2026–VT 2027](planering.m
 | 21–22 | [7 Lagar och bestämmelser](07-lagar-och-bestammelser/README.md) | Terminologi och begrepp, moment 1–7 |
 | 21–22 | *Redovisningar och betyg* | |
 
-*Höstlovet är vecka 44, jullovet vecka 52–01, sportlovet vecka 8 och påsklovet vecka 12.*
+*Höstlovet är vecka 44 och jullovet vecka 52–01. Sportlovet är vecka 8 och påsklovet vecka 12.*
 
 ## Läs mer
 
