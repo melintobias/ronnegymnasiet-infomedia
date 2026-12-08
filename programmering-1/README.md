@@ -23,7 +23,7 @@ Veckorna och proven följer [kursplaneringen för 2025–2026](planering.md), so
 | 17–18 | [10 Algoritmer](10-algoritmer/README.md) | |
 | 19–22 | Fördjupning och repetition | Praktiskt slutprov den 15 maj (vecka 20) |
 
-*Höstlovet är vecka 44, jullovet vecka 52–01, sportlovet vecka 8 och påsklovet vecka 14. Planeringen anger betygssättning vecka 21.*
+*Höstlovet är vecka 44. Jullovet är vecka 52–01. Sportlovet är vecka 8 och påsklovet är vecka 14. Planeringen anger betygssättning vecka 21.*
 
 ## Läs mer
 
