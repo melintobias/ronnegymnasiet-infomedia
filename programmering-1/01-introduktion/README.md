@@ -14,6 +14,7 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Bedömningsmall för praktisk programmering](bedomningsmall.md) (bedömningsstöd)
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
 - [Git med Eclipse](git-med-eclipse.md) (genomgång)
+- [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md) (genomgång, äldre material)
 
 ## Läs mer
 

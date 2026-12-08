@@ -311,7 +311,7 @@ Filmen [Installation av Eclipse och JDK](https://youtu.be/Ahp1yKm42RU) visar ins
 
 #### Lego Mindstorms
 
-I kursen programmerar vi Lego Mindstorms. Det kräver ett tillägg till Eclipse och ett extra Javabibliotek. Följ [instruktionerna](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit) under rubriken ”Förbered Eclipse för leJOS”.
+I [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md#förbered-eclipse-för-lejos) finns kursens äldre guide för robotprogrammering med Eclipse. Exemplen kräver en fysisk LEGO Mindstorms EV3 med leJOS.
 
 ### Kom igång med Eclipse
 
