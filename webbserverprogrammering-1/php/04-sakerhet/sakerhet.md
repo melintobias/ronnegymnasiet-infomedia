@@ -30,7 +30,7 @@ Att säkra en webbplats handlar inte bara om att skydda sig mot attacker. Applik
 
 ### Placera filer utanför webbroten
 
-Filer som besökare inte ska kunna öppna direkt bör ligga utanför webbroten. I docker-lemp är webbroten `www/public`, så sådana filer kan ligga i `www`. Det gäller till exempel filerna du länkar in i PHP-mallen och filer med data eller lösenord. De kan då bara nås via PHP-koden.
+Filer som besökare inte ska kunna öppna direkt bör ligga utanför webbroten. I docker-lemp-v-2.x är webbroten `www/public`, så sådana filer kan ligga i `www`. Det gäller till exempel filerna du länkar in i PHP-mallen och filer med data eller lösenord. De kan då bara nås via PHP-koden.
 
 ```php
 // Från www/public/index.php till www/inc/header.php

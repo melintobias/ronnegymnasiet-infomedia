@@ -38,7 +38,7 @@ Läs [Mer säkerhet](sakerhet.md) innan du börjar. Lämna in teorisvaren och re
 
 Skapa en enkel inloggning med ett hashat lösenord. Lägg hashen i en PHP-fil utanför webbroten. Utgå gärna från en webbplats från ett tidigare moment.
 
-I docker-lemp kan filen ligga i `www/inc/losenord.php`, medan sidorna ligger i `www/public`. Från `www/public/index.php` läser du in filen med:
+I docker-lemp-v-2.x kan filen ligga i `www/inc/losenord.php`, medan sidorna ligger i `www/public`. Från `www/public/index.php` läser du in filen med:
 
 ```php
 require __DIR__ . '/../inc/losenord.php';
