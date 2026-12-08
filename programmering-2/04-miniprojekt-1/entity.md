@@ -1,107 +1,86 @@
-**Detta projekt utgår från kunskaperna i spelprogrammering i moment 2 och OOP i moment 3.**
+---
+titel: Entity – en klass för spelfigurer
+kurs: programmering-2
+moment: 04-miniprojekt-1
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, spelprogrammering, objektorientering, gränssnitt]
+---
 
-## Entity - en behållare för spelfigurer
+# Entity – en klass för spelfigurer
 
-### Uppgiften
+_Programmering 2 · Moment 4 · Miniprojekt 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Att skapa en klass ***Entity***. Denna klass skall ersätta klassen ***ImgContainer*** i det spel ni gjorde under moment 2 (Spelprogrammering 1). Med vissa små förändringar skall spelet därefter fungera som tidigare.
+Bygg vidare på spelet från [Spelprogrammering del 1](../02-spelprogrammering-del-1/README.md) och använd det du lärde dig om gränssnitt i [moment 3](../03-objektorienterad-programmering-del-1/README.md). Du ska ersätta spelbibliotekets `ImgContainer` med en egen klass och behålla spelets beteende.
 
-### Förberedelse
+## Förbered projektet
 
-Börja med att kopiera projektet i moment 2 där spelet finns. Klistra in det med nytt namn. På så sätt får ni ett nytt projekt med det viktigaste innehållet. Ta bort onödiga filer som inte hör till spelet.
+Kopiera spelprojektet från moment 2 och ge kopian ett nytt namn. Behåll spelbiblioteket och bildresurserna. Kör kopian innan du börjar så att du kan jämföra beteendet efter ändringen.
 
-### Entity klassen
+## Skapa klassen Entity
 
-Klassen skall implementera gränssnittet ***Drawable*** eftersom den skall kunna renderas med en instans av ***GameScreen***.
+Låt `Entity` implementera `se.egy.graphics.Drawable` och lagra följande i privata instansfält.
 
-#### Instansvariabler
+| Typ | Fält | Innehåll |
+| --- | --- | --- |
+| `Image` | `img` | Bilden som ska visas. |
+| `double` | `x` | Figurens x-position. |
+| `double` | `y` | Figurens y-position. |
 
-|         |          |                         |
-|:--------|:---------|:------------------------|
-| **Typ** | **Namn** | **Funktion**            |
-| Image   | img      | Bild på spelfigur       |
-| double  | x        | Spelfigurens x-position |
-| double  | y        | Spelfigurens y-position |
+Skriv en konstruktor som tar emot `Image img, int x, int y` och sparar värdena i fälten. Skriv också `getX`, `setX`, `getY` och `setY`. Använd `double` i åtkomstmetoderna så att positionerna kan innehålla bråkdelar av en pixel.
 
-#### Konstruktor
+Implementera `draw(Graphics2D g)` och märk metoden med `@Override`. Anropa `g.drawImage(img, (int) x, (int) y, null)` för att rita figuren. Omvandlingen till `int` sker vid ritningen, så de lagrade koordinaterna kan fortfarande innehålla decimaler.
 
-Koden skall ni implementera själva.
+## Använd Entity i spelet
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> Entity(Image img, int x, int y) {</p>
-<p>// Egen kod</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `miniprojekt` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt `loadImages` med följande metod. Lägg till importerna bland klassens andra importer.[^bild]
 
-#### Metoder
+```java
+import java.awt.Image;
+import java.io.IOException;
+import java.net.URL;
 
-- Åtkomstmetoder för x- och y-positionen.
+import javax.imageio.ImageIO;
+```
 
-- ***Nödvändig*** metod för att göra renderingen möjlig. Rendering av en bild sker med nedanstående kodrad.
+```java
+public void loadImages() {
+    URL resource = Game.class.getResource("/miniprojekt/playerImg.png");
+    if (resource == null) {
+        throw new IllegalStateException("Bildresursen miniprojekt/playerImg.png saknas.");
+    }
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><blockquote>
-<p>g.drawImage(img, (<strong>int</strong>)x, (<strong>int</strong>)y, <strong>null</strong>);</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+    try {
+        Image image = ImageIO.read(resource);
+        if (image == null) {
+            throw new IllegalStateException("Bildformatet för playerImg.png kunde inte läsas.");
+        }
+        player = new Entity(image, 384, 284);
+    } catch (IOException e) {
+        throw new IllegalStateException("Kunde inte läsa playerImg.png.", e);
+    }
+}
+```
 
-### Spelet Game.java
+Behåll renderingen via `GameScreen`. Anpassa de anrop som använder funktioner från `ImgContainer`. Om spelet använder bildens bredd och höjd för att stoppa figuren vid fönstrets kanter behöver `Entity` också ge tillgång till måtten. Kör spelet och kontrollera att bilden visas, att tangentstyrningen fungerar och att figuren beter sig som före bytet.
 
-Med ***Game.java*** syftar jag på spelet ni gjorde i moment 2.
+## Muntlig redovisning
 
-Följande förändringar skall göras
+Visa var i din kod du använder instansfält, konstruktor, `this` och åtkomstmetoder. Förklara skillnaden mellan klassen `Entity` och objektet som `player` refererar till. Beskriv hur `Drawable` gör att `GameScreen` kan rita både en `Entity` och andra objekt som implementerar samma gränssnitt. Följ ett exempel från tangenttryckning till uppdaterad position och ny rendering.
 
-- Ändra <span class="mark">**private** ImgContainer player; till **private** Entity player;</span>
+## Läs mer
 
-- <span class="mark">loadImages-metoden</span>
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-<table style="width:92%;">
-<colgroup>
-<col style="width: 92%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public void</strong> loadImages(){</p>
-<p>// Laddar in bild som ligger i katalogen resources</p>
-<p>Image img = <strong>new</strong> ImageIcon(getClass().getResource(<strong>"/playerImg.png"</strong>)).getImage();</p>
-<p>player = <strong>new</strong> Entity(img, 384, 284);</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+### Externa resurser
 
-### Vad skall jag kunna vid den muntliga redovisningen
+- [Class.getResource](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)) beskriver hur Java hittar en resurs och vad ett inledande snedstreck betyder.
+- [ImageIO.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/imageio/ImageIO.html#read(java.net.URL)) beskriver hur du läser in en bild och hanterar läsfel.
 
-Förklara med hjälp av koden ni skrivit
-
-- Instansvariabler
-
-- Konstruktor
-
-- Nyckelordet ***this***
-
-- Metoder
-
-- Åtkomstmetoder och varför dessa är nödvändiga
-
-- Vad innebär det att implementera ett gränssnitt
-
-- Skillnad mellan klass och instans av en klass.
-
-- Polymorfism
-
-Samt naturligtvis hur koden samspelar i programmet.
+[^bild]: Originalet läste in bilden med `ImageIcon`. Exemplet använder `ImageIO` för att kunna ge ett tydligt felmeddelande om bildfilen saknas, har okänt format eller inte kan läsas.
