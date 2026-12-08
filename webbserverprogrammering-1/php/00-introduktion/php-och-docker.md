@@ -105,7 +105,18 @@ Du behöver inte förstå Docker i detalj. Vi använder färdiga Compose-mallar 
 - **Docker** kör program i _containrar_. En container är avskild från resten av datorn och fungerar likadant oavsett operativsystem. Containrar påminner om virtuella maskiner men är betydligt lättare.
 - **Docker Compose** startar flera containrar som körs samtidigt och kommunicerar med varandra i ett internt nät. Du kan nå containrarna utifrån via öppnade portar. En hel Compose-miljö startas och stoppas med ett kommando, och du kan köra flera kopior av samma miljö.
 
-![Docker kör en container. Docker Compose kör flera containrar som kommunicerar med varandra i ett gemensamt nät.](../../.img/00-introduktion/php-och-docker-docker-och-compose.png)
+```mermaid
+flowchart LR
+    subgraph docker[Docker]
+        ensam[Container]
+    end
+    subgraph compose[Docker Compose]
+        nat((Gemensamt nät))
+        nat --- ett[Container 1]
+        nat --- tva[Container 2]
+        nat --- tre[Container 3]
+    end
+```
 
 ### Webbservermiljön docker-lemp-v-2.x
 
@@ -144,17 +155,18 @@ Webbläsaren når bara nginx. nginx skickar PHP-filer vidare till `php` och adre
 
 Hämta [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) från GitHub, till exempel med **Code → Download ZIP**, och packa upp den där du vill ha din webbserver. Öppna mappen i VS Code. Den innehåller en komplett webbservermiljö:
 
-```text
-docker-lemp-v-2.x/
-├── config/
-├── db/
-├── docker/
-├── www/
-│   └── public/
-│       └── index.php
-├── .env-rename
-├── docker-compose.yml
-└── README.md
+```mermaid
+flowchart LR
+    n0["docker-lemp-v-2.x/"]
+    n0 --- n1["config/"]
+    n0 --- n2["db/"]
+    n0 --- n3["docker/"]
+    n0 --- n4["www/"]
+    n4 --- n5["public/"]
+    n5 --- n6["index.php"]
+    n0 --- n7[".env-rename"]
+    n0 --- n8["docker-compose.yml"]
+    n0 --- n9["README.md"]
 ```
 
 - **`www/public`:** Här lägger du dina webbsidor. Mappen är kopplad till webbserverns webbrot inne i containern. Filen `index.php` finns redan där, så att du kan testa att webbservern fungerar.
