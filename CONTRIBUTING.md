@@ -10,12 +10,8 @@
 
 Samtliga dokument följer dessa källor i följande företrädesordning:
 
-1. [IT-ord](https://it-ord.computersweden.se/).
-2. [Myndigheternas skrivregler](https://www.isof.se/utforska/publikationer/publikationer/2014-01-01-myndigheternas-skrivregler).
-
-Använd IT-ord för svenska it-termer och översättningar från engelska. Följ Myndigheternas skrivregler för övriga skrivfrågor. Båda får användas som referenser.
-
-Knyt ihop självständiga huvudsatser med en lämplig konjunktion eller dela upp dem i meningar. Kontrollera särskilt satsradning vid språkgranskningen.
+1. [IT-ord](https://it-ord.computersweden.se/): för svenska IT-termer och översättning från engelska.
+2. [Myndigheternas skrivregler](https://www.isof.se/utforska/publikationer/publikationer/2014-01-01-myndigheternas-skrivregler): för övriga skrivfrågor.
 
 ## Struktur
 
