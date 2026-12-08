@@ -1,109 +1,48 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i objektorienterad programmering
+kurs: programmering-2
+moment: 03-objektorienterad-programmering-del-1
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, objektorientering, bedömning, gy25]
+---
 
-- Grunderna för klasserna, objekt, egenskaper och metoder.
+# Förmågor och innehåll i objektorienterad programmering
 
-<!-- -->
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- ~~Arv, inkapsling och~~ polymorfism.
+Bedömningsstödet gäller moment 3 och 5. Kursens gemensamma kriterier finns i [Betygskriterier för kursen](../01-repetition-av-java/betygskriterier.md).[^gy11]
 
-<!-- -->
+## Förmågor
 
-- Variablers och metoders synlighet och livslängd.
+- Förklara hur klasser, objekt, konstruktorer och gränssnitt används i ett program.
+- Utgå från ett problem, strukturera lösningen i klasser och välj tydliga namn för fält och metoder.
+- Använd åtkomstmodifierare och åtkomstmetoder för att styra hur andra delar av programmet läser och ändrar ett objekts tillstånd.
+- Använd polymorfism för att hantera olika typer av objekt via ett gemensamt gränssnitt. I moment 5 arbetar du även med arv och abstrakta klasser.
+- Dokumentera metodernas användning med Javadoc. Testa beräkningar mot förväntade resultat och felsök syntaxfel, körtidsfel och logiska fel.
 
-- Stark och svag samt statisk och dynamisk typning.
+## Centralt innehåll
 
-- Identifierares synlighet och livslängd.
+Momenten anknyter till följande delar av Programmering nivå 2 (PROG2000X).
 
-- Det valda programspråkets kontrollstrukturer.
+- Det objektorienterade paradigmet i ett objektorienterat programspråk.
+- Analys och design som grund för att skapa klasser och objekt.
+- Strukturering av kod och klasshierarkier, inklusive hur arv kan ändra eller utöka klassers beteende.
+- Testning, undantagshantering och metoder för att förebygga och åtgärda fel.
+- Läsbar kod, dokumentation och testbarhet.
 
-- Undantagshantering.
+## Läs mer
 
-# Förmågor som tränas på momentet
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-<table style="width:99%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 26%" />
-<col style="width: 29%" />
-<col style="width: 28%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Förmåga/kunskap</strong></p></td>
-<td style="text-align: center;"><p><strong>E</strong></p></td>
-<td style="text-align: center;"><p><strong>C</strong></p></td>
-<td style="text-align: center;"><p><strong>A</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Planera</strong><br />
-(pseudokod och diagramteknik)</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>i samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>viss säkerhet</strong> lämpliga programspråk.</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>efter samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>viss säkerhet</strong> lämpliga programspråk.</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>efter samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>säkerhet</strong> lämpliga programspråk.</p></td>
-</tr>
-<tr>
-<td><p><strong>Begrepp</strong></p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med viss säkerhet</strong> datavetenskapliga begrepp.</p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med viss säkerhet</strong> datavetenskapliga begrepp.</p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med säkerhet</strong> datavetenskapliga begrepp.</p></td>
-</tr>
-<tr>
-<td><p><strong>programspråk, programmeringsparadigm</strong></p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust i program av <strong>enkel</strong> karaktär.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>god</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust i program av <strong>komplex</strong> karaktär.</p></td>
-</tr>
-<tr>
-<td><p><strong>Skriva, läsa, strukturera, analysera, dokumentera, kommentera</strong></p></td>
-<td style="text-align: center;"><p>Eleven analyserar och modellerar <strong>enklare</strong> uppgifter <strong>i samråd</strong> med handledare.</p>
-<p>Eleven designar <strong>med viss säkerhet</strong> utifrån den analyserade uppgiften en <strong>enkel</strong> lösning och dokumenterar denna med ett <strong>enkelt</strong> klassdiagram.</p>
-<p>I sin programmering skriver eleven med konsekvent kodningsstil och tydlig namngivning en korrekt, strukturerad och <strong>enkelt</strong> kommenterad källkod med <strong>tillfredsställande</strong> resultat.</p></td>
-<td style="text-align: center;"><p>Eleven analyserar och modellerar uppgifter <strong>efter samråd</strong> med handledare.</p>
-<p>Eleven designar <strong>med viss säkerhet</strong> utifrån den analyserade uppgiften en lösning och dokumenterar denna med ett klassdiagram.</p>
-<p>I sin programmering skriver eleven med konsekvent kodningsstil och tydlig namngivning en korrekt, strukturerad och <strong>noggrant</strong> kommenterad källkod med <strong>tillfredsställande</strong> resultat.</p></td>
-<td style="text-align: center;"><p>Eleven analyserar och modellerar <strong>komplexa</strong> uppgifter <strong>efter samråd</strong> med handledare.</p>
-<p>Eleven designar <strong>med säkerhet</strong> utifrån den analyserade uppgiften en <strong>komplex</strong> lösning och dokumenterar denna med ett <strong>avancerat</strong> klassdiagram.</p>
-<p>I sin programmering skriver eleven med konsekvent kodningsstil och tydlig namngivning en korrekt, strukturerad och <strong>noggrant och utförligt</strong> kommenterad källkod med <strong>gott</strong> resultat.</p></td>
-</tr>
-<tr>
-<td><p><strong>Användargränssnitt</strong></p>
-<p>(Skapa program med ett givet syfte och för en avsedd användare)</p></td>
-<td style="text-align: center;"><p>Eleven väljer <strong>med viss säkerhet</strong> ett uttryckssätt och ett gränssnitt som är anpassat för att på ett <strong>tillfredsställande</strong> sätt interagera med den avsedda användaren.</p></td>
-<td style="text-align: center;"><p>Eleven väljer <strong>med viss säkerhet</strong> ett uttryckssätt och ett gränssnitt som är anpassat för att på ett <strong>tillfredsställande</strong> sätt interagera med den avsedda användaren.</p></td>
-<td style="text-align: center;"><p>Eleven väljer <strong>med säkerhet</strong> ett uttryckssätt och ett gränssnitt som är anpassat för att på ett <strong>gott</strong> sätt interagera med den avsedda användaren.</p></td>
-</tr>
-<tr>
-<td><p><strong>Gränssnitt</strong><br />
-(mot filer, filsystem, databashanterare och internet)</p></td>
-<td style="text-align: center;"><p>Eleven skapar någon <strong>enkel</strong> lösning där programmet kommunicerar över internet.</p>
-<p><em>(Görs i webbserverprogrammering 1 och webbutveckling 2)</em></p></td>
-<td style="text-align: center;"><p>Eleven skapar någon lösning där programmet kommunicerar över internet.</p>
-<p><em>(Görs i webbserverprogrammering 1 och webbutveckling 2)</em></p></td>
-<td style="text-align: center;"><p>Eleven skapar någon <strong>genomarbetad</strong> lösning där programmet kommunicerar över internet.</p>
-<p><em>(Görs i webbserverprogrammering 1 och webbutveckling 2)</em></p></td>
-</tr>
-<tr>
-<td><p><strong>OOP</strong></p></td>
-<td style="text-align: center;"><p>Eleven skapar <strong>med viss säkerhet</strong> enklare program med klasser där arv används i <strong>begränsad</strong> utsträckning.</p>
-<p>Eleven använder <strong>med viss säkerhet</strong> <strong>någon</strong> generisk klass.</p></td>
-<td style="text-align: center;"><p>Eleven skapar <strong>med viss säkerhet</strong> enklare program med klasser där arv används.</p>
-<p>Eleven använder <strong>med viss säkerhet</strong> <strong>några</strong> generiska klasser.</p></td>
-<td style="text-align: center;"><p>Eleven skapar <strong>med säkerhet</strong> enklare program med klasser där arv används i <strong>omfattande</strong> utsträckning.</p>
-<p>Eleven använder <strong>med säkerhet</strong> <strong>flera</strong> generiska klasser.</p></td>
-</tr>
-<tr>
-<td><p><strong>Felsökning</strong> och undantagshantering</p></td>
-<td style="text-align: center;"><p>Eleven anpassar <strong>med viss säkerhet</strong> sin planering av programutvecklingsprocessen och utför felsökning av <strong>enkla</strong> syntaxfel.</p></td>
-<td style="text-align: center;"><p>Eleven anpassar <strong>med viss säkerhet</strong> sin planering av programutvecklingsprocessen och utför <strong>på ett systematiskt sätt</strong> felsökning av syntaxfel, <strong>körtidsfel och programmeringslogiska fel</strong>.</p></td>
-<td style="text-align: center;"><p>Eleven anpassar <strong>med säkerhet</strong> sin planering av programutvecklingsprocessen, <strong>anpassar polymorfi</strong> och utför <strong>på ett systematiskt och effektivt sätt</strong> felsökning av syntaxfel, <strong>körtidsfel och programmeringslogiska fel</strong>.</p></td>
-</tr>
-<tr>
-<td><p><strong>Samspelet</strong> mellan program, exekveringsmiljö, operativsystem och hårdvara</p></td>
-<td style="text-align: center;"><p>Innan programutvecklingen avslutas utvärderar eleven med <strong>enkla</strong> omdömen programmets prestanda och ändamålsenlighet i <strong>någon</strong> situation och i <strong>något</strong> sammanhang.</p></td>
-<td style="text-align: center;"><p>Innan programutvecklingen avslutas utvärderar eleven med <strong>nyanserade</strong> omdömen programmets prestanda och ändamålsenlighet i <strong>några</strong> situationer och sammanhang.</p></td>
-<td style="text-align: center;"><p>Innan programutvecklingen avslutas utvärderar eleven med <strong>nyanserade</strong> omdömen <strong>och ger förslag på förbättringar</strong> av programmets prestanda och ändamålsenlighet i <strong>flera</strong> situationer och sammanhang.</p></td>
-</tr>
-</tbody>
-</table>
+### Dokument
 
-####
+- [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
+
+[^gy11]: Originalet använde en matris med kunskapskraven för Programmering 2 (PRRPRR02) enligt Gy11. Det här bedömningsstödet utgår från ämnesplanen för Gy25 och beskriver vad du tränar på i momenten.
