@@ -1,95 +1,44 @@
-## Slide 1
+---
+titel: MVC i korthet
+kurs: programmering-2
+moment: 09-mvc-och-separation-av-logik
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, mvc, rendering]
+---
 
-![](../.img/09-mvc-och-separation-av-logik/mvc-bildspel-1.png "Google Shape;54;p13")
+# MVC i korthet
 
-MVC-Arkitekturen
+_Programmering 2 · Moment 9 · MVC och separation av logik · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-View
+## Tre delar i samma program
 
-Gränssnittet mot användaren. I  vårt spel är detta  GameScreen . Gränssnitt behöver inte vara grafiskt.
+- **Modellen** beskriver spelvärlden. Den kan innehålla spelfigurer, positioner och en karta över spelplanen.
+- **Vyn** visar spelvärlden. Den kan vara spelbibliotekets `GameScreen` eller klassens egen `GameView`.
+- **Styrenheten** tolkar inmatning, uppdaterar modellen och ber vyn rita den nya bilden.
 
-Controller
+En karta kan lagra rutornas innehåll som tal. Till exempel kan 0 betyda tom ruta och 1 betyda vägg. Vyn väljer färg eller bild för varje ruta. Det är kartans data som bestämmer var rutorna ligger.
 
-Controllern är programmets styrenhet och sköter samspelet mellan modellen och vyn. I Vårt program är detta  GameMain .
+## Följ en bild genom spelet
 
-Model
+1. Styrenheten läser tangentstatusen och uppdaterar figurernas positioner.
+2. Styrenheten anropar `view.render(figures)`.
+3. Vyn förbereder ritytan och anropar `draw` för varje `Drawable`.
+4. Vyn presenterar bufferten när figurerna är färdigritade.
 
-Programmets bild av verkligheten. I vårt spel är det våra Entiteter som  AlienEntity ,  ShipEntity  och  MissileEntity . Förändringar i dessa skall inte medföra att förändringar måste göras i de övriga delarna.
+Ett enskilt objekt kan renderas med `view.render(ship)`. En lista renderas med `view.render(figures)`. I båda fallen avgör objektens egna `draw`-metoder vad som ritas, så styrenheten behöver inte rita ut detaljerna.
 
-## Slide 2
+## Läs mer
 
-View
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-Controller
+### Dokument
 
-Model
-
-![](../.img/09-mvc-och-separation-av-logik/mvc-bildspel-2.png "Google Shape;67;p14")
-
-![](../.img/09-mvc-och-separation-av-logik/mvc-bildspel-3.png "Google Shape;68;p14")
-
-![](../.img/09-mvc-och-separation-av-logik/mvc-bildspel-4.png "Google Shape;69;p14")
-
-![](../.img/09-mvc-och-separation-av-logik/mvc-bildspel-5.png "Google Shape;70;p14")
-
-Uppdatera
-
-Rendera
-
-GameScreen
-
-GameMain/GameController
-
-ShipEntity /AlienEntity/Entity  (+ Map)
-
-![](../.img/09-mvc-och-separation-av-logik/mvc-bildspel-6.png "Google Shape;82;p14")
-
-public void  render(Drawable drawObj) {
-
-   Graphics2D g = (Graphics2D)canvas.getGraphics();
-
-   g.setColor(Color.black);
-
-   g.fillRect( 0 ,  0 , width, height);
-
-   drawObj.draw(g);
-
-}
-
-public void  render() {
-
-    gv .render( Ship );
-
-}
-
-public void  draw(Graphics2D g) {
-
-    g.drawImage(image,( int )xPos,( int )yPos, null );
-
-}
-
-## Slide 3
-
-public void  render(Drawable drawObj) {
-
-   Graphics2D g = (Graphics2D)canvas.getGraphics();
-
-   g.setColor(Color.black);
-
-   g.fillRect( 0 ,  0 , width, height);
-
-   drawObj.draw(g);
-
-}
-
-public void  draw(Graphics2D g) {
-
-     g.drawImage(image,( int )xPos,( int )yPos, null );
-
-}
-
-public void  render() {
-
-    gv .render( entityList );
-
-}
+- [Bygg en egen vy](mvc-och-separation-av-logik.md#bygg-en-egen-vy) visar var de tre delarna finns i kodexemplet.
+- [Dubbelbuffring](mvc-och-separation-av-logik.md#dubbelbuffring) beskriver hur nästa bild ritas färdig innan den visas.
