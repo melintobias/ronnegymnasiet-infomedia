@@ -1,37 +1,52 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll för DOM och JavaScript
+kurs: webbutveckling-1
+moment: 06-javascript
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom]
+---
 
-*Webbens betydelse och funktion*
+# Förmågor och innehåll för DOM och JavaScript
 
-- Grundläggande terminologi inom området webbutveckling.
+_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-*Webbsidor*
+## Förmågor
 
-- Märkspråk och deras inbördes roller, syntax och semantik med fokus på standarderna för HTML (hypertext markup language) och CSS (cascading style sheets).
+I momentet tränar du på att förstå och ändra JavaScript som läser och ändrar en webbsidas innehåll, stil och beteende via DOM. Du använder också det du har lärt dig om HTML, CSS och webbutvecklingsprocessen när du bygger små webblösningar.
 
-- Skapande av webbsidor med HTML och CSS.
+## Centralt innehåll
 
+Momentet fokuserar på:
+
+- Orientering om JavaScript och DOM (dokumentobjektmodellen).
+
+Momentet bygger också vidare på:
+
+- Grundläggande terminologi inom webbutveckling.
+- HTML:s och CSS:s roller, syntax och semantik samt skapande av webbsidor med HTML och CSS.
 - Introduktion till responsiv design.
-
 - Översikt av alternativa metoder för att skapa och redigera webbsidor.
-
-- Användning av bilder och media i lämpliga format för webben.
-
-- Kvalitetssäkring av webblösningars funktion och validering av koders kvalitet.
-
+- Bilder och medier i lämpliga format för webben.
+- Kvalitetssäkring av webblösningars funktion och validering av koden.
 - Teckenkodning, begrepp, standarder och handhavande.
-
 - Introduktion till typsnitt, färgscheman och principer för layout av gränssnitt.
+- Riktlinjer för god praxis och tillgänglighet samt anpassning av kod, bilder och medier för tillgänglighet.
+- Interoperabilitet genom standarder och testning i olika webbläsare och på olika enheter.
+- Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design, kodning, verifiering av funktion och dokumentation.
 
-- **Orientering om javascript och DOM (dokumentobjektsmodellen).**
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-*Tillgänglighet*
+## Läs mer
 
-- Riktlinjer för god praxis och tillgänglighet inom webbutveckling.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-- Introduktion till hantering och anpassning av kod, bilder och media för att uppnå tillgänglighet.
+### Dokument
 
-- Interoperabilitet genom standarder och testning på olika användaragenter.
-
-*Webbutvecklingsprocessen*
-
-- Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design. Kodning och verifiering av funktion och dokumentation.
+- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
