@@ -19,7 +19,7 @@ _Programmering 2 · Moment 9 · MVC och separation av logik · Genomgång · [He
 
 ## Modell, vy och styrenhet
 
-MVC står för *Model–View–Controller*. Modellen beskriver tillståndet som programmet hanterar. Vyn presenterar tillståndet för användaren. Styrenheten hanterar inmatning och samordnar uppdatering och presentation. I ett webbprogram kan formuläret vara en del av vyn, en begäran hanteras av en styrenhet och modellen använda en databas för lagring.
+MVC står för *Model–View–Controller*. Modellen beskriver tillståndet som programmet hanterar. Vyn presenterar tillståndet för användaren. Styrenheten hanterar inmatning och samordnar uppdatering och presentation. I ett webbprogram kan formuläret vara en del av vyn. En styrenhet kan hantera en begäran. Modellen kan använda en databas för lagring.
 
 | Del | Ansvar i spelet |
 | --- | --- |
