@@ -14,7 +14,7 @@ Varje kurs har en `README.md` utan frontmatter, som momentens. Den innehåller k
 ## Moment
 Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
 
-I Webbserverprogrammering 1 ligger PHP- och Node.js-momenten under `php/` respektive `nodejs/`. Kursens README och `.img` ligger kvar i kursroten. Använd `--extract-media=../../.img/<moment>` när du konverterar ett dokument från en momentmapp i `php/` eller `nodejs/`.
+I Webbserverprogrammering 1 ligger PHP-, Node.js- och Python-momenten under `php/`, `nodejs/` respektive `python/`. Kursens README och `.img` ligger kvar i kursroten. Använd `--extract-media=../../.img/<moment>` när du konverterar ett dokument från en momentmapp i `php/`, `nodejs/` eller `python/`.
 
 Varje moment har en `README.md` utan frontmatter. Den innehåller momentets namn som rubrik, en synlig rad (`_Kurs · Moment 3 · Moment_`), en lista över dokumenten i planeringens ordning under `## Innehåll` (`- [Titel](fil.md) (typ)`) och momentets gemensamma [Läs mer](#läs-mer).
 

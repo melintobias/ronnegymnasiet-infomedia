@@ -17,7 +17,7 @@ taggar: [python, flask, rest-api, crud, mariadb, mongodb, bcrypt, jwt, cookie]
 
 _Webbserverprogrammering 1 · Moment 6 · API med Flask · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Det här momentet är ett alternativ till [PHP och MySQL](../php/06-php-och-mysql/php-och-mysql.md) och [API med Express](../nodejs/06-api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
+Det här momentet är ett alternativ till [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) och [API med Express](../../nodejs/06-api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
 
 - köra Python-program och installera paket
 - skapa en webbserver med Flask och förstå routefunktioner
@@ -566,7 +566,7 @@ if __name__ == "__main__":
 
 ## REST API med databaser
 
-Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../php/05-databashantering/databashantering.md).
+Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../../php/05-databashantering/databashantering.md).
 
 Du behöver:
 
@@ -632,7 +632,7 @@ Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` 
 
 ### Frågor i MongoDB
 
-I [moment 5](../php/05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet, som använder JavaScript. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
+I [moment 5](../../php/05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet, som använder JavaScript. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
 
 ```js
 // SELECT * FROM city
@@ -926,7 +926,7 @@ Starta miljön med `docker compose up -d` och testa API:et i webbläsaren, till 
 
 ## Autentisering med bcrypt, JWT och cookie
 
-I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../php/05-databashantering/databashantering.md). API:et ska kunna
+I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../../php/05-databashantering/databashantering.md). API:et ska kunna
 
 - lägga till användare
 - logga in användare och skapa en JWT i en cookie
@@ -1001,7 +1001,7 @@ Användarens `uid` skapas av MariaDB med `UUID()`. `db.commit()` sparar ändring
 
 ### Logga in
 
-![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../.img/06-api-med-flask/api-med-flask-jwt-cookie.png)
+![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../../.img/06-api-med-flask/api-med-flask-jwt-cookie.png)
 
 När en användare loggar in händer följande:
 
@@ -1274,9 +1274,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^objectid]: Tidigare gjordes svaren om till JSON med `bson.json_util.dumps`, som skriver `_id` som `{"$oid": "..."}`. Landskoderna jämfördes med ett reguljärt uttryck byggt av texten i sökvägen. Då kan besökaren skicka egna reguljära uttryck till databasen.
 
-[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../nodejs/06-api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
+[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../../nodejs/06-api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
 
-[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
 [^jwt]: Se [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) och [PyJWT](https://pyjwt.readthedocs.io/).
 
