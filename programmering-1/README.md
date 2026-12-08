@@ -16,7 +16,7 @@ Veckorna och proven följer planeringen för läsåret 2025–2026. Momenten lä
 | 43–45 | [4 Arrayer](04-arrayer/README.md) | |
 | 46–49 | [5 Repetitionssatser](05-repetitionssatser/README.md) | Begrepp, moment 3–5, samt praktisk programmeringsteknik |
 | 50–51 | Provperiod | Teoriprov och praktiskt prov |
-| 02–04 | 6 Metoder | |
+| 02–04 | [6 Metoder](06-metoder/README.md) | |
 | 05–09 | 7 Klasser och objekt | Begrepp, moment 6–7, samt praktisk programmeringsteknik |
 | 10–13 | 8 Grafiskt användargränssnitt | |
 | 15–16 | 9 Datastrukturer | |
