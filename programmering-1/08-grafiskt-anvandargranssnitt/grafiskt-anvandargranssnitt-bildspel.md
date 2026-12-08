@@ -1,67 +1,62 @@
-## Slide 1
+---
+titel: GUI med Java i korthet
+kurs: programmering-1
+moment: 08-grafiskt-anvandargranssnitt
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, gui, swing, windowbuilder]
+---
 
-GUI med Java
+# GUI med Java i korthet
 
-![Skärmavbild 2016-03-29 kl. 10.13.30.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-1.png "Google Shape;55;p13")
+_Programmering 1 · Moment 8 · Grafiskt användargränssnitt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-![Skärmavbild 2016-03-29 kl. 19.10.50.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-2.png "Google Shape;56;p13")
+Det här är presentationens innehåll i kort form. Detaljer och fler exempel finns i [genomgången](grafiskt-anvandargranssnitt.md).
 
-## Slide 2
+## GUI med Swing
 
-![Skärmavbild 2016-03-25 kl. 06.40.09.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-3.png "Google Shape;61;p14")
+GUI står för graphical user interface, grafiskt användargränssnitt. Swing är ett bibliotek med grafiska komponenter och behållare, och varje komponent och behållare är en klass. Se [GUI med Swing](grafiskt-anvandargranssnitt.md#gui-med-swing).
 
-| Swing  är ett bibliotek med grafiska komponenter och behållare. En komponent/behållare är en klass. För att skapa ett fönster (behållare) skapar man en instans av klassen  JFrame . En knapp i Swing är en instans av klassen  JButton  som kan placeras i en behållare. |
-|----|
+```java
+JFrame myFrame = new JFrame("Mitt fönster");
+```
 
-| JFrame  myFrame  =  new  JFrame( "Mitt fönster" ); |
-|----------------------------------------------------|
+| Komponent | Klass | Funktion |
+| --- | --- | --- |
+| Knapp | `JButton` | Startar en händelse. |
+| Etikett | `JLabel` | Visar text. |
+| Textfält | `JTextField` | Läser in text från användaren. |
 
-GUI med Swing
+## WindowBuilder
 
-| Komponent | Klass      | Funktion                     |
-|-----------|------------|------------------------------|
-| Knapp     | JButton    | Aktivera händelser           |
-| Etikett   | JLabel     | Presenterar text             |
-| Textruta  | JTextField | Läsa in  text från användare |
+I WindowBuilder bygger du gränssnittet genom att dra komponenter till fönstret. Se [Layout med WindowBuilder](grafiskt-anvandargranssnitt.md#layout-med-windowbuilder).
 
-GUI =  graphical user interface
+![Designläget i WindowBuilder med komponentlistan, egenskaperna, paletten och fönstrets layout.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-arbetsytor.png)
 
-## Slide 3
+## Miniräknaren
 
-WindowBuilder
+Miniräknaren har en `BorderLayout`. Displayen ligger i den övre ytan, `NORTH`, och knapparna i en `JPanel` med `GridBagLayout`, `ButtonPanel`, i mittenytan, `CENTER`. Se [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-miniräknare).
 
-![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-4.png "Google Shape;72;p15")
+![En miniräknare med en display som visar 0 och knappar för siffrorna, de fyra räknesätten, decimaltecken, AC, +/− och likhetstecken.](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-kalkylator.png)
 
-## Slide 4
+| Knapp | Namn (Variable) |
+| --- | --- |
+| 0–9 | `b_0`–`b_9` |
+| + | `b_add` |
+| − | `b_sub` |
+| x | `b_mult` |
+| / | `b_div` |
+| = | `b_equal` |
+| . | `b_dot` |
+| +/− | `b_sign` |
+| AC | `b_AC` |
 
-Miniräknaren
+## Läs mer
 
-![Skärmavbild 2016-03-29 kl. 10.13.30.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-1.png "Google Shape;78;p16")
-
-## Slide 5
-
-JPanel
-
-ButtonPanel
-
-![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-5.png "Google Shape;84;p17")
-
-![Skärmavbild 2016-03-29 kl. 09.57.20.png](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-6.png "Google Shape;85;p17")
-
-| Knapp | Namn, Variable |     |
-|-------|----------------|-----|
-| 0 - 9 | b_0 till b_9   |     |
-| \+    | b_add          |     |
-| \-    | b_sub          |     |
-| x     | b_mult         |     |
-| /     | b_div          |     |
-| =     | b_equal        |     |
-| ,     | b_dot          |     |
-| +/-   | b_sign         |     |
-| AC    | b_AC           |     |
-
-## Slide 6
-
-BorderLayOut
-
-![](../.img/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel-7.png "Google Shape;92;p18")
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
