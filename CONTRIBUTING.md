@@ -19,6 +19,8 @@ Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen
 
 Varje kurs har en `README.md` utan frontmatter, som momentens. Den innehåller kursens namn som rubrik, en synlig rad (`_Kurs · Planering_`), en tabell under `## Moment` med vecka, länk till momentets README och prov, samt kursens gemensamma [Läs mer](#läs-mer).
 
+Kursens README länkar till `planering.md` i kursroten. Planeringsdokumentet återger originalets ordning, veckor, prov och resurser och anger vilken version det bygger på. Länka migrerade resurser relativt och behåll originallänkarna till övrigt material.
+
 ## Moment
 Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
 
@@ -43,6 +45,8 @@ Varje dokument läggs till i tre commits:
 3. `docs`: bearbetad version.
 
 Bilderna hamnar i `<kurs>/.img/<moment>/`. Filtret [`markdown-bilder.lua`](verktyg/markdown-bilder.lua) döper om dem till `<dokument>-<n>.<ext>` och skriver dem som Markdown i stället för HTML. I bearbetningen får bilderna beskrivande namn (`<dokument>-<beskrivning>.<ext>`) och placeras där de hör hemma i texten. Rent dekorativa bilder tas bort.
+
+För en kursplanering från en publicerad webbsida sparas originalet som `<kurs>/planering.html` och råkonverteras med `--extract-media=.img/planering` från kursroten.
 
 ## Metadata
 Varje dokument inleds med YAML-frontmatter och en synlig rad under rubriken:
@@ -69,6 +73,7 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 ```
 
 - `kurs` och `moment` är mappnamnen. I den synliga raden skrivs momentnumret utan inledande nolla.
+- Kursplaneringen använder `typ: planering` och utelämnar `moment` eftersom den gäller hela kursen.
 - `typ` är ett av: `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd`, `planering`.
 - Originalförfattaren är Henrik Bygren, om inte annat framgår av dokumentet.
 - Varje namn länkar till personens GitHub-profil.
@@ -118,6 +123,8 @@ docs(webutv1,html): modernisera introduktion till HTML
 Kursnivån (1) skrivs direkt efter förkortningen (webutv): `webutv1`
 
 Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens nummerprefix.
+
+För kursplaneringar består scope av kursförkortningen och kursnivån, till exempel `docs(webutv1): bearbeta kursplaneringen`.
 
 | Kurs                    | Förkortning |
 |-------------------------|-------------|

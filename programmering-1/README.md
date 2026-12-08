@@ -6,7 +6,7 @@ Programmering nivå 1 (PROG1000X). Du skriver program i Java och arbetar med bla
 
 ## Moment
 
-Veckorna och proven följer planeringen för läsåret 2025–2026. Momenten länkas här när materialet finns i kursmappen.
+Veckorna och proven följer [kursplaneringen för 2025–2026](planering.md), som samlar uppgifter, genomgångar och filmer för varje moment.
 
 | Vecka | Moment | Prov |
 | --- | --- | --- |
@@ -29,5 +29,4 @@ Höstlovet är vecka 44, jullovet vecka 52–01, sportlovet vecka 8 och påsklov
 
 ### Dokument
 
-- [Kursplaneringen för 2025–2026](https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub) samlar uppgifter, genomgångar och filmer för varje moment.
 - [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) innehåller centralt innehåll och betygskriterier för nivå 1.
