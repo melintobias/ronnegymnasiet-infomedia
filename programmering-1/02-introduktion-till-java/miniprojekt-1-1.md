@@ -29,7 +29,7 @@ Projektet finns i mappen [kod/miniprojekt-1](kod/miniprojekt-1/).
 
    ![Importdialogen i Eclipse med Existing Projects into Workspace markerat.](../.img/02-introduktion-till-java/miniprojekt-1-1-importera-projekt.png)
 
-4. Välj ***Select root directory***, klicka på ***Browse*** och välj mappen `miniprojekt-1`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
+4. Välj ***Select root directory***. Klicka på ***Browse*** och välj mappen `miniprojekt-1`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
 
 ## Programmet
 
