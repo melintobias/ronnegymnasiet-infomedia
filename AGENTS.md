@@ -7,6 +7,7 @@ Följ [CONTRIBUTING.md](CONTRIBUTING.md). Bearbeta uppladdade dokument ett i tag
 - Kontrollera att innehållet stämmer. Ange källor för icketriviala påståenden.
 - Modernisera föråldrade uppgifter. Beskriv tidigare beteende i en fotnot när det är relevant eller nämns i materialet.
 - Kod ska vara körbar (utom pseudokod) och följa moderna standarder. Är en standard för avancerad för målgruppen, förklara det i en fotnot och hänvisa till korrekt användning.
+- Fråga användaren innan du stryker innehåll från originalet, till exempel steg, bilder, uppgiftsdetaljer eller uppmaningar. Det gäller även föråldrat innehåll. Rent dekorativa bilder får utelämnas enligt CONTRIBUTING.md.
 - Lägg till metadatablocket enligt CONTRIBUTING.md.
 - Fråga användaren när något inte framgår av instruktionerna.
 
