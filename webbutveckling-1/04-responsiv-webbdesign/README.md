@@ -5,6 +5,7 @@ _Webbutveckling 1 · Moment 4 · Responsiv webbdesign_
 ## Innehåll
 
 - [Responsiv webbdesign](responsiv-webbdesign.md) (genomgång)
+- [Uppgifter om responsiv webbdesign](uppgifter.md) (uppgift)
 
 ## Läs mer
 
