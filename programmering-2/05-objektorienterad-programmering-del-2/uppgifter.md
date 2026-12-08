@@ -1,158 +1,80 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i objektorienterad programmering del 2
+kurs: programmering-2
+moment: 05-objektorienterad-programmering-del-2
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, arv, polymorfism, abstrakta klasser]
+---
 
-1.  Vad är skillnaden mellan **protected** och **private**?
+# Uppgifter i objektorienterad programmering del 2
 
-2.  Förklara begreppen\
-    a\) Arv\
-    b\) Överskuggning\
-    c\) Abstrakta klasser\
-    d\) Polymorfism\
-    e\) Dynamisk bindning
+_Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Förklara följande nyckelord i Java\
-    a\) this\
-    b\) super\
-    c\) extends\
-    d\) implements
+Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [miniprojektet](../04-miniprojekt-1/entity.md).
 
-# Praktiska uppgifter
+## Teoriuppgifter
 
-### Uppgift 1
+1. Vad innebär `protected` och `private` för åtkomst till fält och metoder?
+2. Förklara arv, åsidosättning av metoder, abstrakta klasser, polymorfism och dynamisk bindning.
+3. Förklara hur `this`, `super`, `extends` och `implements` används i Java.
 
-**Utgå från klassen *Person* i teorin.**
+## Praktiska uppgifter
 
-Skapa en ny klass ***Student*** som ärver från klassen Person.
+### Uppgift 1. Skapa en Student
 
-Student skall ha, förutom de egenskaper som finns i Person.
+Skapa en klass `Student` som ärver från `Person`. Lägg till fälten `education` av typen `String` och `grade` av typen `int`. Skriv åtkomstmetoder för `grade`. Åsidosätt `printInfo` så att även utbildning och betyg skrivs ut. Skapa en testklass som kontrollerar åtkomstmetoderna och utskriften.
 
-**education** String\
-**grade** int
+### Uppgift 2. Rita figurer med ShapeTest
 
-Skapa åtkomst-metoder till grade.
+Skapa eller ändra klasserna `Rectangle`, `Square` och `Circle` enligt genomgången så att de fungerar i `ShapeTest`. Kontrollera utskrifterna och figurerna i fönstret.
 
-Överskugga printInfo så att även grade och education skrivs ut.
+### Uppgift 3. Kapsla in figurernas tillstånd
 
-Skapa en testklass som testar de nya metoderna i Student.
+Gör instansfälten i `Shape` privata. Lägg till åtkomstmetoder för färg och koordinater, exempelvis via **Source → Generate Getters and Setters** i Eclipse. Uppdatera `Rectangle` och `Circle` så att de använder metoderna. Testa genom att ändra en figurs färg och position mellan två renderingar.
 
-### Uppgift 2
+### Uppgift 4. Lägg till en ellips
 
-**Uppgiften utgår från programmet *ShapeTest*** **och klassen *Shape* i teorin.**
+Skapa en klass `Ellipse` som ärver från `Shape` och har en diameter för vardera axeln. Använd `fillOval` för ritningen. Låt `a` och `b` vara halva längden av var sin diameter. Arean är π × a × b. För omkretsen kan du använda Ramanujans approximation med h = ((a − b) / (a + b))².[^ellips]
 
-Du skall nu skapa/ förändra klasserna Rectangle, Square och Circle så att dessa fungerar i ShapeTest. Detta bör vara enkelt då alla klasser finns i teorin.
+```text
+omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
+```
 
-### Uppgift 3
+Ändra sedan `Circle` så att den ärver från `Ellipse` och skickar samma diameter för båda axlarna, på samma sätt som `Square` använder samma värde för två sidor. Lägg till en ellips i `ShapeTest` och förklara var polymorfism och dynamisk bindning används.
 
-**Uppgiften utgår från uppgift 2 ovan.**
+### Uppgift 5. Gör Entity abstrakt
 
-- Börja med att göra alla instansvariabler *private*, i klassen *Shape*.
+Kopiera miniprojektet till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
 
-- För att göra det möjligt att i efterhand ändra färg och position på figurer skall nu get- och set-metoder implementeras i klassen Shape. Detta görs enklast i Eclipse genom att välja ***Source/Generate Getters and Setters…***.
+| Typ | Fält | Innehåll |
+| --- | --- | --- |
+| `Image` | `img` | Spelfigurens bild. |
+| `double` | `x`, `y` | Positionen i x- och y-led. |
+| `int` | `speed` | Hastigheten per uppdatering. |
+| `int` | `dx`, `dy` | Riktningen längs respektive axel, från −1 till 1. Båda börjar på 0. |
+| `boolean` | `active` | Om figuren är aktiv. Börjar på `true`. |
 
-- Eftersom instansvariablerna blivit privata i *Shape* är dessa inte längre synliga i *Rectangle* och *Circle*. Detta gör att klasserna alstrar felmeddelanden. Åtgärda dessa fel. Tips använd dina get- och setmetoder som nu även tillhör *Rektangle* och *Circle*.
+Skriv en konstruktor med parametrarna `Image image, double xPos, double yPos, int speed`. Behåll `draw(Graphics2D g)` och deklarera `move()` som en abstrakt metod med returtypen `void`. Lägg till `setDirectionX(int dx)`, `setDirectionY(int dy)` och åtkomstmetoder för `x`, `y` och `active`. När du gör `Entity` abstrakt kan spelkoden använda en konkret subklass som i uppgift 6.
 
-### Uppgift 4
+### Uppgift 6. Flytta ett skepp
 
-**Uppgiften utgår från uppgift 3.**
+↗ Lägg [ship.png](https://data.egyweb.se/graphics/ship.png) i projektets resursmapp. Skapa `ShipEntity` som ärver från `Entity`. Ge den samma konstruktortyper som `Entity` och skicka argumenten vidare med `super`.
 
-- Skapa en klass ***Ellipse*** som ärver från *Shape* på samma sätt som de övrig geometriska figurerna. En ellips har två diametrar, en i x-led och en i y-led, till skillnad från cirkeln som bara har en diameter.\
-  En förenklad formel för Ellipsens omkrets\
-  O = $`\pi \cdot`$
+Implementera `move()` så att positionen i x-led ökar med riktningen `dx` multiplicerad med hastigheten `speed`. Lägg vid behov till åtkomstmetoder i `Entity`. Ändra spelkoden så att `player` refererar till en `ShipEntity` med skeppets bild. Sätt riktningen till −1 för vänster, 1 för höger och 0 när du vill stanna. Anropa `move()` vid varje uppdatering och kontrollera att skeppet kan röra sig i båda riktningarna och stanna.
 
-- Nu skall *Circle* ärva från *Ellipse* på samma sätt som Square ärver från *Rectangle*. Det innebär att du får skriva om koden för *Circle*.
+## Läs mer
 
-- Testa med att lägga in en ellips i array’en i programmet *ShapeTest*.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-- Förklara hur Polymorfism och Dynamisk bindning kommer in i denna uppgift.
+### Externa resurser
 
-### Uppgift 5
+- [Ellipsens omkrets i NIST:s Digital Library of Mathematical Functions](https://dlmf.nist.gov/19.9.E10) beskriver Ramanujans approximation och en korrektion för mycket avlånga ellipser.
 
-Du skall nu skapa en abstrakt klass ***Entity***. Du kan med fördel utgå från den klassen du gjorde i ***MiniProjekt 1***. Klassen kommer sedan att användas i uppgift 6 om du väljer att göra den uppgiften.
-
-***Kopiera ditt miniprojekt; så du inte förstör detta, och klistra in som nytt projekt.***
-
-Klassen skall implementera gränssnittet ***Drawable*** eftersom den skall kunna renderas med en instans av ***GameScreen***.
-
-#### Instansvariabler
-
-|         |                |                            |
-|---------|----------------|----------------------------|
-| **Typ** | **Namn**       | **Funktion**               |
-| Image   | img            | Bild på spelfigur          |
-| double  | x              | Spelfigurens x-position    |
-| double  | y              | Spelfigurens y-position    |
-| int     | speed          | hastighet                  |
-| int     | dx = 0, dy = 0 | rörelseriktning (-1, 0, 1) |
-| boolean | active = true  | lever/död                  |
-
-Entity-klassen skall ha följande metoder
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 18%" />
-<col style="width: 25%" />
-<col style="width: 51%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>Typ</strong></td>
-<td><strong>Namn</strong></td>
-<td><strong>Funktion</strong></td>
-</tr>
-<tr>
-<td>Konstruktor</td>
-<td colspan="2">Entity (Image image, double xPos, double yPos, int speed)</td>
-</tr>
-<tr>
-<td>void</td>
-<td>draw(graphics2D g)</td>
-<td>Rita ut figuren, bilden, på en yta</td>
-</tr>
-<tr>
-<td>abstract void</td>
-<td>move();</td>
-<td>Förflyttar bilden, ändrar x-, y-koordinat</td>
-</tr>
-<tr>
-<td>void</td>
-<td>setDirectionX(int dx)</td>
-<td>Ändra rörelseriktningen i x-led e.g dx</td>
-</tr>
-<tr>
-<td>void</td>
-<td>setDirectionY(int dy)</td>
-<td>Ändra rörelseriktningen i y-led e.g dy</td>
-</tr>
-<tr>
-<td colspan="2">Åtkomstmetoder</td>
-<td>x, y och active</td>
-</tr>
-</tbody>
-</table>
-
-### ↑ Uppgift 6
-
-**Uppgiften utgår från uppgift 5.**
-
-Börja med att hämta bilden [<u>ship.png</u>](https://drive.google.com/file/d/1sWIyo-O9s5rXzrRkcw7naNRmKpQNUXeE/view?usp=sharing) och lägg in den i "resources".
-
-Skapa en klass ***ShipEntity*** som ärver från ***Entity*** med följande konstruktor
-
-public ShipEntity (Image image, double xPos, double yPos, int speed)
-
-Du måste nu skapa metoden ***move*** med nedanstående kod. Skapa nödvändiga åtkomstmetoder i Entity-klassen för beräkningen av x i move-metoden.
-
-|                 |
-|-----------------|
-| x += dx\*speed; |
-
-Förändra ditt spel så att ***player*** är en instans av klassen **<u>ShipEntity</u>** i stället.
-
-För att förändra rörelseriktningen i x-led skall du nu istället anropa ***setDirectionX()***. Du skickar värdet
-
-1 för höger
-
-0 stå stilla
-
--1 för vänster
-
-Vid varje uppdatering (update) skall move-metoden anropas.
+[^ellips]: Formeln i originalets export var ofullständig. Approximationen här ger cirkelns vanliga omkrets när halvaxlarna är lika långa.
