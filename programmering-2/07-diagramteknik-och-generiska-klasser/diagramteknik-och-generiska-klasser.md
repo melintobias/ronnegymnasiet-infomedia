@@ -21,7 +21,23 @@ _Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Genomgån
 
 UML står för *Unified Modeling Language*. Ett klassdiagram visar klasser och deras relationer. En klassruta kan ha tre delar med klassnamn, fält och metoder. Minustecknet betyder privat och plustecknet betyder publik. Fältets typ står efter fältnamnet. En metod kan också visa parametrar och returtyp.[^uml]
 
-![Klassdiagram för Account med privata fält och publika metoder för insättning, uttag och läsning av kontouppgifter.](../.img/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser-account.png)
+```mermaid
+classDiagram
+    class Account {
+        -balance : double
+        -accountNr : int
+        -ssn : String
+        -name : String
+        -accountCount : int
+        +Account(String, String)
+        +withdrawal(double)
+        +deposit(double)
+        +getBalance() double
+        +getSsn() String
+        +getName() String
+        +getAccountNumber() int
+    }
+```
 
 ## Skilj på relationerna
 
