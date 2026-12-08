@@ -32,7 +32,7 @@ Det här är presentationens innehåll i kort form. Detaljer och exempel finns i
   | `iadd` | `96` |
   | `istore sum` | `54 2` |
 
-  Exemplet visar instruktioner för Javas virtuella maskin, se [genomgången](introduktion-till-programmering.md#varför-räcker-inte-assembler).
+  Exemplet visar instruktioner för Javas virtuella maskin. Se [genomgången](introduktion-till-programmering.md#varför-räcker-inte-assembler).
 
 ## Högnivåspråk
 
