@@ -1,115 +1,116 @@
-# Teoriuppgifter
+---
+titel: Uppgifter i introduktionen till Java
+kurs: programmering-1
+moment: 02-introduktion-till-java
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, variabler, datatyper, operatorer, inmatning]
+---
 
-1.  Hur namnger man enligt camelCase?\
-    a\) Klasser\
-    b\) Variabler
+# Uppgifter i introduktionen till Java
 
-2.  Vilken datatyp/er lagrar\
-    a\) Heltal\
-    b\) Tecken\
-    c\) Flyttal
+_Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vad bör man tänka på när man tilldelar en\
-    a\) char-variabel ett tecken?\
-    b\) String text?
+Använd [genomgången](introduktion-till-java.md). Uppgifter markerade med ↗ är svårare.
 
-4.  Fungerar följande rad? Motivera!\
-    **int** helTal = 'a';
+## Teoriuppgifter
 
-5.  Vilka värden tilldelas variablerna nedan?\
-    a\) **int** x = 5/3;\
-    b\) **int** y = (**int**)1.99;\
-    c\) **double** z = 5/3;
+1. Hur namnger man enligt camelCase
+   1. klasser?
+   2. variabler?
+2. Vilken eller vilka datatyper lagrar
+   1. heltal?
+   2. tecken?
+   3. flyttal?
+3. Vad ska du tänka på när du tilldelar
+   1. en `char`-variabel ett tecken?
+   2. en `String`-variabel en text?
+4. Fungerar följande rad? Motivera.
 
-6.  Vilka värden får variablen **v** efter varje steg nedan?
+   ```java
+   int helTal = 'a';
+   ```
 
-    1.  **int** v = 5%3; v = …...
+5. Vilka värden får variablerna?
+   1. `int x = 5 / 3;`
+   2. `int y = (int) 1.99;`
+   3. `double z = 5 / 3;`
+6. Vilket värde har variabeln `v` efter varje steg? Stegen körs i ordning.
+   1. `int v = 5 % 3;`
+   2. `v++;`
+   3. `v += 5;`
+   4. `v *= 2;`
 
-    2.  v ++; v = …...
+## Praktiska uppgifter
 
-    3.  v += 5; v = …...
-
-    4.  v \*= 2; v = …...
-
-# Praktiska uppgifter
+Skriv programmen så att de är välkommenterade och luftiga, det vill säga med tomma rader mellan kodens delar.
 
 ### Uppgift 1
 
-Skriv ett program som gör följande utskrift. Läs på om [<u>Utskrifter av speciella tecken</u>](https://docs.google.com/document/d/1wriXCYTJKaIedKhsGQewi6HCGRSVnFhGDvn-EFDba_k/edit#bookmark=id.lmmc1napylp4).
+Skriv ett program som ger utskriften nedan. Läs om specialtecken i avsnittet [Klasser och utskrifter](introduktion-till-java.md#klasser-och-utskrifter).
 
-|                                                           |
-|:----------------------------------------------------------|
-| Detta är tecknet snabel-a ‘@’ och här kommer en “sträng”. |
+```text
+Detta är tecknet snabel-a '@' och här kommer en "sträng".
+```
 
-Skapa även ett medvetet programmeringslogiskt fel som du visar upp innan det rättas till.
+Lägg också in ett medvetet logiskt fel i programmet. Visa felet för läraren innan du rättar det.
 
 ### Uppgift 2
 
-Skriv ett program som läser in längden och bredden på en rektangel och därefter beräknar arean som skrivs ut.
+Skriv ett program som läser in längden och bredden på en rektangel och skriver ut rektangelns area.
 
 ### Uppgift 3
 
-Gör ett program som läser in en temperatur i fahrenheit och sedan skriver ut temperaturen i °C.\
-För beräkningen gäller
+Skriv ett program som läser in en temperatur i grader Fahrenheit och skriver ut den i grader Celsius. Använd formeln
 
-|                                |
-|--------------------------------|
-| C = (F - 32) <sup>.</sup> 0.56 |
+*C* = (*F* − 32) · 5 / 9
 
-Programmet skall vara välkommenterat och “luftigt”.
+Tänk på heltalsdivisionen: `5 / 9` blir `0` i Java om båda talen är heltal.[^celsius]
 
 ### Uppgift 4
 
-Skriv programmet som [<u>exempel 6.2.2</u>](https://docs.google.com/document/d/1wriXCYTJKaIedKhsGQewi6HCGRSVnFhGDvn-EFDba_k/edit#bookmark=id.drnihyj2czld) beskriver. Programmet skall vara väl kommenterat och “luftigt”
+Skriv ett program som läser in en tid i sekunder och skriver ut den i timmar, minuter och sekunder. Använd division och modulus som i exemplet med 3 725 sekunder i avsnittet [Aritmetik](introduktion-till-java.md#aritmetik).
 
 ### Uppgift 5
 
-Skriv ett program som läser in åldern på 3 personer som heltal. Programmet ska beräkna och skriva ut medelåldern. Programmet skall vara välkommenterat och “luftigt”.
+Skriv ett program som läser in tre personers ålder som heltal och skriver ut medelåldern.
 
-**Exempel på körning**
+Exempel på körning:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>Ange ålder för 3 personer<br />
-12</p>
-<p>11</p>
-<p>15</p>
-<p><em>Medelåldern = 12.6666666667 år</em></p></td>
-</tr>
-</tbody>
-</table>
+```text
+Ange ålder för 3 personer
+12
+11
+15
+Medelåldern = 12.666666666666666 år
+```
 
-Programmet skall vara väl kommenterat och “luftigt”
+### Uppgift 6 ↗
 
-### ↗Uppgift 6
+Skriv ett program som läser in ett belopp i kronor och skriver ut hur många sedlar och mynt av valörerna 200, 100, 50, 20, 5 och 1 kr som behövs för beloppet.[^valorer] Utgå från programmet i uppgift 4. Rita också ett flödesschema för programmet.
 
-Skriv ett program som läser in ett belopp i kr. Programmet skall sedan skriva ut hur många mynt eller sedlar som krävs av valörerna
+Exempel på körning:
 
-200 kr, 100 kr, 50 kr, 20 kr , 5 kr och 1 kr
+```text
+Ange ett belopp i kr
+793
+793 kr = 3x200kr + 1x100kr + 1x50kr + 2x20kr + 0x5kr + 3x1kr
+```
 
-för att få samma belopp.
+### Uppgift 7
 
-Utgå från programmet i uppgift 4. Skriv även ett flödesschema till programmet. Programmet skall vara välkommenterat och “luftigt”.
+Vilken typ av fel var vanligast när du gjorde uppgift 1–6: syntaxfel, exekveringsfel eller logiska fel?
 
-**Exempel på körning**
+## Läs mer
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Ange ett belopp i kr<br />
-793</p>
-<p><em>793 kr = 3x200kr + 1x100kr + 1x50kr + 2x20kr + 0x5kr + 3x1kr</em></p></td>
-</tr>
-</tbody>
-</table>
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-Uppgift 7
+[^celsius]: Originalet använde faktorn 0,56, som är en avrundning av 5/9 ≈ 0,5556.
 
-Vilken typ av fel var vanligast när du gjorde uppgifterna 1 till 6?
+[^valorer]: Uppgiften använder ett urval av valörerna. Sverige har i dag sedlarna 20, 50, 100, 200, 500 och 1 000 kr och mynten 1, 2, 5 och 10 kr. [Riksbanken om sedlar](https://www.riksbank.se/sv/sedlar-och-mynt/sedlar/) och [om mynt](https://www.riksbank.se/sv/sedlar-och-mynt/mynt/).
