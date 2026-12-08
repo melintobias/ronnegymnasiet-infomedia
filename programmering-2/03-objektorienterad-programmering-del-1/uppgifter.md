@@ -81,7 +81,7 @@ Skapa en klass `Circle` som implementerar `Drawable`. Använd `Graphics2D.fillOv
 
 ### Uppgift 6. Flytta en rektangel
 
-↗ Bygg vidare på uppgift 3. Lägg till åtkomstmetoder för rektangelns x- och y-position. Vänta två sekunder efter den första renderingen, flytta sedan en rektangel och rendera hela arrayen igen.
+↗ Bygg vidare på uppgift 3. Lägg till åtkomstmetoder för rektangelns x- och y-position. Vänta två sekunder efter den första renderingen. Flytta sedan en rektangel och rendera hela arrayen igen.
 
 Använd `Thread.sleep(2_000)` i programmets huvudtråd. Lägg till `throws InterruptedException` i deklarationen av `main` så att ett avbrott kan avsluta testprogrammet.[^avbrott]
 
