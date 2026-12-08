@@ -1,0 +1,2332 @@
+{
+  "id": "webbutveckling-2",
+  "titel": "Webbutveckling 2",
+  "typ": "Kurs",
+  "källor": [
+    {
+      "titel": "Bygrens kursindex",
+      "url": "https://data.egyweb.se/kurser.html"
+    }
+  ],
+  "barn": [
+    {
+      "id": "webbutveckling-2/kursplanering",
+      "titel": "Kursplanering",
+      "typ": "Planering",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-2/planering.md",
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        },
+        {
+          "titel": "Sparat original (4554c51)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/01-sass",
+      "titel": "1 · Sass",
+      "typ": "Moment",
+      "repofil": "webbutveckling-2/01-sass/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-2/01-sass/kunskapskrav-och-centralt-innehall-i-sass",
+          "titel": "Kunskapskrav och centralt innehåll i Sass",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-sass/kunskapskrav-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-2/01-sass/sass-och-scss",
+          "titel": "Sass och SCSS",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-sass/sass-scss.md"
+        },
+        {
+          "id": "webbutveckling-2/01-sass/uppgifter-i-sass",
+          "titel": "Uppgifter i Sass",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-sass/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter att redovisa",
+              "url": "https://docs.google.com/document/d/1tR7KFnotehK7kL0mtEfBVIuWlm-0CoT4rTUVnJ9uG4E/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/01-sass/uppgifter-i-sass/genomgangen-av-sass-och-scss",
+              "titel": "genomgången av Sass och SCSS",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/01-sass/sass-och-scss"
+            },
+            {
+              "id": "webbutveckling-2/01-sass/uppgifter-i-sass/scss-egytalk",
+              "titel": "scss-egytalk",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/scss-egytalk"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/01-sass/uppgifter.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/betygskriterier-for-kursen",
+          "titel": "Betygskriterier för kursen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1FB0uuxoBtRWVdWQrlGW7H2Tkj6VDEsxjRQA_2dH_jbU/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/01-sass/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/miniprojekt-1.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/centralt-innehall",
+          "titel": "Centralt innehåll",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/17lzIzgmZsEw_irerYTL9Sw_8LcSF2Yi2iqKCTJMSYQs/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/01-sass/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/repetition-av-html5",
+          "titel": "Repetition av HTML5",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/64cX01eT9xg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/01-sass/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/sa-fungerar-parprogrammering",
+          "titel": "Så fungerar parprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/01-sass/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/mer-om-sass",
+          "titel": "Mer om Sass",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://sass-lang.com/guide"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/sass-scss",
+          "titel": "SASS/SCSS",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/15vni1v-ucwm5zf4CrDpwHtZVAU8mnSQXmSbIkE8cbLE/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/01-sass/kunskapskrav-och-innehall",
+          "titel": "Kunskapskrav och innehåll",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1G71U72-g-DBtM4vjA7T-y2EENqSKeADd-Dv6uGGZIlI/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/02-sveltekit",
+      "titel": "2 · SvelteKit",
+      "typ": "Moment",
+      "repofil": "webbutveckling-2/02-sveltekit/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-2/02-sveltekit/app-1",
+          "titel": "app-1",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/kod/app-1/README.md"
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/komponenter-och-navigering-i-sveltekit",
+          "titel": "Komponenter och navigering i SvelteKit",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/komponenter-och-navigering.md",
+          "källor": [
+            {
+              "titel": "Original: Komponenter och navigering",
+              "url": "https://docs.google.com/presentation/d/1lc7cDZlgXRNj20g9SrcLkGhCa2muxSm8K70YnAQcVvo/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/02-sveltekit/komponenter-och-navigering-i-sveltekit/app-html",
+              "titel": "app.html",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/app-1"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/miniprojekt-1-front-end-ramverk-och-scss",
+          "titel": "Miniprojekt 1: Front-end-ramverk och SCSS",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/miniprojekt-1.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 1",
+              "url": "https://docs.google.com/document/d/1xEtcd5NN4ig5SdRot3Tuq_YvzLK1AuV2uDtpswZ_RFM/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/02-sveltekit/miniprojekt-1-front-end-ramverk-och-scss/teorin-om-sveltekit",
+              "titel": "teorin om SvelteKit",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/miniprojekt-1-front-end-ramverk-och-scss/kunskapskrav-for-kursen",
+              "titel": "Kunskapskrav för kursen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/01-sass/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/reaktivitet-i-svelte",
+          "titel": "Reaktivitet i Svelte",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/reaktivitet.md",
+          "källor": [
+            {
+              "titel": "Original: Reaktivitet med SvelteKit",
+              "url": "https://docs.google.com/presentation/d/1roZWLtloZJ3o3wpc2ZI4f0avLMp7ooQxEfAAggzw8og/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/02-sveltekit/reaktivitet-i-svelte/oka-knappen",
+              "titel": "Öka-knappen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/app-1"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/snabbguide-till-sveltekit",
+          "titel": "Snabbguide till SvelteKit",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/snabbguide.md",
+          "källor": [
+            {
+              "titel": "Original: Snabbguide",
+              "url": "https://docs.google.com/document/d/1U1xORugQRr1ejqKDSx23pkHaxqot8gn3m7jpKPNZ6O0/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/02-sveltekit/snabbguide-till-sveltekit/teorin-om-sveltekit",
+              "titel": "teorin om SvelteKit",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/snabbguide-till-sveltekit/snabbguide",
+              "titel": "Snabbguide",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/snabbguide"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/sveltekit",
+          "titel": "SvelteKit",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/sveltekit.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/momentet-sveltekit-och-api",
+              "titel": "momentet SvelteKit och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/tips-och-trix",
+              "titel": "tips och trix",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/snabbguide-till-sveltekit"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/global-scss",
+              "titel": "global.scss",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/app-1"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/the-future-of-svelte-interview-with-rich-harris",
+              "titel": "The Future of Svelte (Interview with Rich Harris)",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/uQntFkK8Z54"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/rich-harris-rethinking-reactivity",
+              "titel": "Rich Harris – Rethinking reactivity",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.youtube.com/watch?v=AdNJ3fydeao"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/sveltekit-egyweb-se",
+              "titel": "sveltekit.egyweb.se",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://sveltekit.egyweb.se/"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/1-installera-nodejs-och-npm",
+              "titel": "1 Installera NodeJS och NPM",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/1-installera-node-js-och-npm"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/2-skapa-och-distribuera-sveltekit-projekt",
+              "titel": "2 Skapa och distribuera SvelteKit-projekt",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/2-skapa-och-distribuera-sveltekit-projekt"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/3-sveltekit-mallen-filer-och-kataloger",
+              "titel": "3 SvelteKit-mallen, filer och kataloger",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/3-sveltekit-mallen-filer-och-kataloger"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/4-sidor-komponenter-och-layout",
+              "titel": "4 Sidor, komponenter och layout",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/4-sidor-komponenter-och-layout"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/5-1-forsta-applikationen",
+              "titel": "5.1 Första applikationen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/5-1-sveltekit-projekt-del-1"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/sveltekit-egyweb-se-images",
+              "titel": "sveltekit.egyweb.se/images",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://sveltekit.egyweb.se/images"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/sveltekit-egyweb-se-2",
+              "titel": "sveltekit.egyweb.se",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://sveltekit.egyweb.se"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/5-2-sveltekit-projekt-del-2-menyn",
+              "titel": "5.2 SvelteKit-projekt, del 2 (menyn)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/5-2-sveltekit-projekt-del-2-menyn"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/6-1-reaktivitet-del-1-teori",
+              "titel": "6.1 Reaktivitet, del 1 (teori)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/6-1-reaktivitet-del1-teori"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/6-2-reaktivitet-del-2-praktiskt-i-vs-code",
+              "titel": "6.2 Reaktivitet, del 2 (praktiskt i VS Code)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/6-2-reaktivitet-del2-praktiskt-i-vs-code"
+            },
+            {
+              "id": "webbutveckling-2/02-sveltekit/sveltekit/7-komponenter-props-och-events",
+              "titel": "7 Komponenter, props och events",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/7-komponenter-props-och-events"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/1-installera-node-js-och-npm",
+          "titel": "1 Installera Node.js och npm",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/LQHJAWjGMZg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/2-skapa-och-distribuera-sveltekit-projekt",
+          "titel": "2 Skapa och distribuera SvelteKit-projekt",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/0-b58iWLPZQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/3-sveltekit-mallen-filer-och-kataloger",
+          "titel": "3 SvelteKit-mallen, filer och kataloger",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/VrNsiurWDRY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/4-sidor-komponenter-och-layout",
+          "titel": "4 Sidor, Komponenter och Layout",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/VAZvWe9LhUw?si=wFPnGJrIIoZ8nTKH"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/5-1-sveltekit-projekt-del-1",
+          "titel": "5.1 SvelteKit-Projekt, Del 1",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ovea2Lhcbds?si=aUILXLQTOtt9dwwt"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/5-2-sveltekit-projekt-del-2-menyn",
+          "titel": "5.2 SvelteKit Projekt, Del 2 (Menyn)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Jm100ml3q_8?si=_CPgN9-vqn9CZU4W"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/6-1-reaktivitet-del1-teori",
+          "titel": "6.1 Reaktivitet, Del1 (Teori)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/xn6q-vy5gyY?si=Sl3iJPETkPEcbPMm"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/6-2-reaktivitet-del2-praktiskt-i-vs-code",
+          "titel": "6.2 Reaktivitet, Del2 (Praktiskt i VS Code)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/OUKfIn0D9TM?si=QD0GrjBX-cDERzK2"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/7-komponenter-props-och-events",
+          "titel": "7 Komponenter, props och events",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/7xEVErzTUC8?si=W9Wb8UGuV1spzWJ2"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/sveltekit.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/sveltekit-teori-kap-1-2",
+          "titel": "SvelteKit (Teori kap. 1+2)",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/12fEBUlL6htgr6S-dGB-hNfkRM8jqnkbz9GmpCwy7c8c/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/sveltekit-och-api-fr-o-m-kap-3",
+          "titel": "SvelteKit och API, fr.o.m. kap 3",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/12fEBUlL6htgr6S-dGB-hNfkRM8jqnkbz9GmpCwy7c8c/edit#bookmark=id.xehxilsmnz8e"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/uppgifter-att-redovisa",
+          "titel": "Uppgifter att redovisa",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/18pII0znXdgpyZPalrPKdjuFUBRxZWsJ-5iHBWC4BFQI/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/projektmall-pa-github",
+          "titel": "Projektmall på GitHub",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://github.com/ByHe/egytalk-sveltekit-v5-mall"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/presentation-back-end-fran-filmen",
+          "titel": "Presentation, Back-End (från filmen)",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1eSkDBJTXR9gyi38_elIs1lio3SNimCKK19kGAajas3E/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/presentation-front-end-fran-filmen",
+          "titel": "Presentation, Front-End (från filmen)",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1ptYAf7EtC9_JTIWIcGTjqThzDpis2uIH5dXpWZeXRXo/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/snabbguide",
+          "titel": "Snabbguide",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/6uW4EicvPnA"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/02-sveltekit/snabbguide.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/03-javascript",
+      "titel": "3 · DOM, API och JavaScript",
+      "typ": "Moment",
+      "repofil": "webbutveckling-2/03-javascript/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-2/03-javascript/api-anrop-med-javascript",
+          "titel": "API-anrop med JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/api-och-javascript.md"
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/dom-och-javascript",
+          "titel": "DOM och JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/dom-och-javascript.md",
+          "källor": [
+            {
+              "titel": "Original: DOM och JavaScript",
+              "url": "https://docs.google.com/presentation/d/1WLkgCvgCVxAsC8AqoacwS4cW5bXYGOdZE8YPyQRXLko/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/dom-och-javascript/se-ett-dom-trad-med-en-tabell",
+              "titel": "Se ett DOM-träd med en tabell",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/grunder-i-javascript"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/dom-och-javascript/javascript-och-api",
+              "titel": "JavaScript och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/javascript-och-api"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/javascript-och-api",
+          "titel": "JavaScript och API",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/js-api.md",
+          "källor": [
+            {
+              "titel": "Original: JavaScript och API",
+              "url": "https://docs.google.com/document/d/1EVsSkZIowF5_T2PBduB0D9ndsEmvBg2bnTgP-qXI-rA/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/javascript-och-api/fordjupning-i-javascript",
+              "titel": "Fördjupning i JavaScript",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/fordjupning-i-javascript"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/javascript-och-api/fullstandigt-exempel-med-css-och-felhantering",
+              "titel": "fullständigt exempel med CSS och felhantering",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/skapa-och-uppdatera-en-kund-med-javascript"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/javascript-och-api/momentet-sveltekit-och-api",
+              "titel": "momentet SvelteKit och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/javascript-och-api/json-formatter",
+              "titel": "JSON Formatter",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-api.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/javascript-och-api/ett-separat-dokument",
+              "titel": "ett separat dokument",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-api.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/fordjupning-i-javascript",
+          "titel": "Fördjupning i JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/js-fordjupning.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/fordjupning-i-javascript/grunder-i-javascript",
+              "titel": "Grunder i JavaScript",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/grunder-i-javascript"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/fordjupning-i-javascript/javascript-och-api",
+              "titel": "JavaScript och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/javascript-och-api"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/grunder-i-javascript",
+          "titel": "Grunder i JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/js-grunder.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/planeringen-for-webbutveckling-1",
+              "titel": "planeringen för Webbutveckling 1",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-1-teori",
+              "titel": "DOM och JavaScript 1, teori",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/4nuiKkSSUn4"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-2-teori-exempel-1",
+              "titel": "DOM och JavaScript 2, teori + exempel 1",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/8c-hbmegwSw"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-grunder-3-exempel-2",
+              "titel": "DOM och JavaScript grunder 3, exempel 2",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/_dKXdbX5xHM"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-grunder-4-exempel-3",
+              "titel": "DOM och JavaScript grunder 4, exempel 3",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/Wwjssi5-3rA"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-grunder-5-exempel-4",
+              "titel": "DOM och JavaScript grunder 5, exempel 4",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/btifa98wKoQ"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-grunder-6-exempel-5",
+              "titel": "DOM och JavaScript grunder 6, exempel 5",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/-CJXgfZgN0k"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-grunder-7-exempel-6",
+              "titel": "DOM och JavaScript grunder 7, exempel 6",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/pL8FTzOWpfU"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dynamiska-dokumentobjekt-med-javascript",
+              "titel": "Dynamiska dokumentobjekt med JavaScript",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/qu3SCeSV6oI"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/grunder-i-javascript/anonyma-och-arrowfunktioner",
+              "titel": "Anonyma- och arrowfunktioner",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/0dW2bfmRoR4"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/js-grunder.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/json-som-utbytesformat",
+          "titel": "JSON som utbytesformat",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/json.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/json-som-utbytesformat/javascript-och-api",
+              "titel": "JavaScript och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/javascript-och-api"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/kund-api",
+          "titel": "kund-api",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/kod/kund-api/"
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/skapa-och-uppdatera-en-kund-med-javascript",
+          "titel": "Skapa och uppdatera en kund med JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/kund-api-kod.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/skapa-och-uppdatera-en-kund-med-javascript/skapa-kund",
+              "titel": "Skapa kund",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/kund-api"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript",
+          "titel": "Uppgifter i DOM, API och JavaScript",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/03-javascript/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter att redovisa",
+              "url": "https://docs.google.com/document/d/1UpEI155W1vLpgj5NJ5kb9sVVYBR2cXtdqmnDqQMPKQ4/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/handelsehantering-i-teorin",
+              "titel": "händelsehantering i teorin",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/grunder-i-javascript"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/javascript-och-api",
+              "titel": "JavaScript och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/javascript-och-api"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/kund-api-ets-dokumentation",
+              "titel": "Kund-API:ets dokumentation",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/03-javascript/kund-api-ets-dokumentation"
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/shl",
+              "titel": "SHL",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/shl/"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/uppgifter.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/sdhl",
+              "titel": "SDHL",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/sdhl/"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/uppgifter.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/exempel-for-shl",
+              "titel": "exempel för SHL",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/shl/exampleView.php"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/uppgifter.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/03-javascript/uppgifter-i-dom-api-och-javascript/exempel-for-sdhl",
+              "titel": "exempel för SDHL",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/sdhl/exampleView.php"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/03-javascript/uppgifter.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/dokumentobjekt-med-javascript",
+          "titel": "Dokumentobjekt med JavaScript",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ucU108qjASI"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/anonyma-funktioner-och-pilfunktioner",
+          "titel": "Anonyma funktioner och pilfunktioner",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/SH6tnJ3QTWg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/for-of-map-och-foreach",
+          "titel": "For-of, map och forEach",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ztEEKq9Ut-g"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/async-await",
+          "titel": "async-await",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/PRpX2Knmu_w"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/import-och-export",
+          "titel": "import och export",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/uqo9-xX9rnc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/json-ett-utbytesformat",
+          "titel": "JSON - Ett utbytesformat",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/n_tHmCSW2FA"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/javascript-och-api-teori",
+          "titel": "JavaScript och API (Teori)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/5oGJNbdprVc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/javascript-och-api-praktiskt",
+          "titel": "JavaScript och API (Praktiskt)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/zGtKbI0pFS0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/javascript-grunder",
+          "titel": "JavaScript Grunder",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1mo0V8xS0sWZ5DE_g8VFbU4S_0X473sCyH-O85glk3Co/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/javascript-fordjupning",
+          "titel": "JavaScript Fördjupning",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1Zw-tOnYZPYXfSjKF9wPctjBFi80ZLwXEKCwNDJcAJ9U/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/json-ett-utbytesformat-2",
+          "titel": "JSON - Ett utbytesformat",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1FDQFDQ5pydA4xGzXOxI7mLnHzjK8surR7yzN7M7MRoQ/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/api-och-javascript",
+          "titel": "API och JavaScript",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1AAeMybPMkRPOjlBs-o0_D9v7UDFoMszZAG7Za6OXYuU/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/for-of-map-och-foreach-2",
+          "titel": "For-of, Map och forEach",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://www.youtube.com/watch?v=ztEEKq9Ut-g"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/kund-api-ets-dokumentation",
+          "titel": "Kund-API:ets dokumentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://data.egyweb.se/api/company/doc.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/03-javascript/uppgifter.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/04-interaktiv-grafik",
+      "titel": "4 · Interaktiv grafik",
+      "typ": "Moment",
+      "repofil": "webbutveckling-2/04-interaktiv-grafik/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik-med-javascript",
+          "titel": "Interaktiv grafik med JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik.md",
+          "källor": [
+            {
+              "titel": "Original: Interaktiv grafik med JavaScript",
+              "url": "https://docs.google.com/document/d/1aLGo249dcHxdysEw5cyZ4a1tZ1LP2lkIfaYh8SDqKa0/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik-med-javascript/index-html",
+              "titel": "index.html",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/04-interaktiv-grafik/canvas-fagel"
+            },
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik-med-javascript/originalbilder-till-canvasexemplet",
+              "titel": "Originalbilder till canvasexemplet",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNeFd3bzFib0RHYVk/view?usp=sharing&resourcekey=0-3KdN0kFzwBUFMrsUmDtsRg"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/alienattack",
+          "titel": "alienattack",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/alienattack/"
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/canvas-fagel",
+          "titel": "canvas-fagel",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/canvas-fagel/"
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/film-41",
+          "titel": "film-41",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/film-41/"
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/film-42",
+          "titel": "film-42",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/film-42/"
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/film-43",
+          "titel": "film-43",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/film-43/"
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/praktiska-uppgifter-i-interaktiv-grafik",
+          "titel": "Praktiska uppgifter i interaktiv grafik",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter att redovisa",
+              "url": "https://docs.google.com/document/d/1XAtMdARxcgrbP6OftQBkpZnoIwlKWkcoAkgAfm96uuU/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/praktiska-uppgifter-i-interaktiv-grafik/exemplet-med-klassen-sprite",
+              "titel": "exemplet med klassen Sprite",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik-med-javascript"
+            },
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/praktiska-uppgifter-i-interaktiv-grafik/alienattack-mall",
+              "titel": "AlienAttack-mall",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/04-interaktiv-grafik/alienattack"
+            },
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/praktiska-uppgifter-i-interaktiv-grafik/kod-till-film-4-1",
+              "titel": "Kod till film 4.1",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/04-interaktiv-grafik/film-41"
+            },
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/praktiska-uppgifter-i-interaktiv-grafik/kod-till-film-4-2",
+              "titel": "Kod till film 4.2",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/04-interaktiv-grafik/film-42"
+            },
+            {
+              "id": "webbutveckling-2/04-interaktiv-grafik/praktiska-uppgifter-i-interaktiv-grafik/kod-till-film-4-3",
+              "titel": "Kod till film 4.3",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/04-interaktiv-grafik/film-43"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/m-4-1-spelprogrammering",
+          "titel": "M 4.1 Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/kmw2MtPcq7U"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/04-interaktiv-grafik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/m-4-2-spelprogrammering",
+          "titel": "M 4.2 Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/MmHF8cY_40Q"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/04-interaktiv-grafik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/m-4-3-spelprogrammering",
+          "titel": "M 4.3 Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/t7ZFo37ItxQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/04-interaktiv-grafik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/m-4-4-fullstandigt-spel",
+          "titel": "M 4.4 Fullständigt spel",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/e-MUVRBjutg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/04-interaktiv-grafik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/m-4-5-snabbgenomgang-alienattack",
+          "titel": "M 4.5 Snabbgenomgång AlienAttack",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/_YBgQP0uGjs"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/04-interaktiv-grafik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/kod-till-film-4-1",
+          "titel": "Kod till film 4.1",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNYk02a0VULWpDSmM/view?usp=sharing&resourcekey=0-WvIUkMVQ7cosf0TwKmlyEg"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/kod-till-film-4-2",
+          "titel": "Kod till film 4.2",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNR0JYX0tWZjh5QWM/view?usp=sharing&resourcekey=0-M4Dx0cxAjlCAUAwG3qSXqA"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/kod-till-film-4-3",
+          "titel": "Kod till film 4.3",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNTHJSMHI2aEFzVXM/view?usp=sharing&resourcekey=0-K8XDmwA-2sKiZBd6By0J0Q"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/04-interaktiv-grafik/kodmall-till-alienattack",
+          "titel": "Kodmall till AlienAttack",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/file/d/1rUPEhqnPYGUd4ULfzZvAt2sl-1--k_xV/view?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (4554c51)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/05-sveltekit-api",
+      "titel": "5 · SvelteKit och API",
+      "typ": "Moment",
+      "repofil": "webbutveckling-2/05-sveltekit-api/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/api-world",
+          "titel": "api-world",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/05-sveltekit-api/kod/api-world/README.md"
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/logikblock-i-svelte",
+          "titel": "Logikblock i Svelte",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/05-sveltekit-api/logikblock.md",
+          "källor": [
+            {
+              "titel": "Original: Logikblock i Svelte",
+              "url": "https://docs.google.com/presentation/d/13zIxYF9UFAzq3sPQwA3Y3jnBqKa_OWgldPpqgKbGeU0/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api",
+          "titel": "SvelteKit och API",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/sveltekit-kapitel-1-2",
+              "titel": "SvelteKit, kapitel 1–2",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit"
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/exempelprojektet-api-world",
+              "titel": "exempelprojektet API World",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/api-world"
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/lander-i-europa",
+              "titel": "Länder i Europa",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/world/getcountries.php"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/lander-i-asien",
+              "titel": "Länder i Asien",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/world/getcountries.php?continent=asia"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/stader-i-sverige",
+              "titel": "Städer i Sverige",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/api/world/getcities.php?code=SWE"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/kursens-docker-mall",
+              "titel": "kursens Docker-mall",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/docker-mall-for-sveltekit-och-php"
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/flaggarkiv",
+              "titel": "Flaggarkiv",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api/kursmallens-compose-fil",
+              "titel": "kursmallens Compose-fil",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/docker-lemp-sveltekit/blob/main/docker-compose.yml"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/praktiska-uppgifter-i-sveltekit-och-api",
+          "titel": "Praktiska uppgifter i SvelteKit och API",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/05-sveltekit-api/uppgifter.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/praktiska-uppgifter-i-sveltekit-och-api/api-world",
+              "titel": "API World",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/api-world"
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/praktiska-uppgifter-i-sveltekit-och-api/kapitel-3-2",
+              "titel": "kapitel 3.2",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
+            },
+            {
+              "id": "webbutveckling-2/05-sveltekit-api/praktiska-uppgifter-i-sveltekit-och-api/sveltekit-och-egy-talk",
+              "titel": "SvelteKit och EGY Talk",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/snabbguide",
+          "titel": "Snabbguide",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-2/02-sveltekit/snabbguide-till-sveltekit"
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/8-logikblock-i-svelte",
+          "titel": "8 Logikblock i Svelte",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/e4v14s8loEs?si=oQSVydjxwY6yXhJo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/9-projekt-api-world",
+          "titel": "9 Projekt API World",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/f7RV8nBOGi0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/10-sokvagsparametrar-i-sveltekit",
+          "titel": "10 Sökvägsparametrar i SvelteKit",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/8og3HZtC768"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/11-formular-och-fetch-med-post-metoden",
+          "titel": "11 Formulär och fetch med POST-metoden",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/i8UChL5A-u0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/12-docker-med-sveltekit-och-php",
+          "titel": "12 Docker med SvelteKit och PHP",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/5LxAILvKqpw"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/genomgang-av-api-world",
+          "titel": "Genomgång av API World",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/75tENV0764I"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/05-sveltekit-api/docker-mall-for-sveltekit-och-php",
+          "titel": "Docker-mall för SvelteKit och PHP",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://github.com/ByHe/docker-lemp-sveltekit"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md"
+            },
+            {
+              "titel": "Bygrens resursindex",
+              "url": "https://data.egyweb.se/resurser.html"
+            }
+          ],
+          "anteckning": "Används som kursmall och länkas från kursmaterialet. Om repot ska behandlas som ett avsiktligt undantag återstår att besluta."
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/07-egytalk",
+      "titel": "7 · SvelteKit och EGY Talk",
+      "typ": "Moment",
+      "repofil": "webbutveckling-2/07-egytalk/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-2/07-egytalk/backend-i-egy-talk",
+          "titel": "Backend i EGY Talk",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/07-egytalk/egytalk-backend.md"
+        },
+        {
+          "id": "webbutveckling-2/07-egytalk/frontend-i-egy-talk",
+          "titel": "Frontend i EGY Talk",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/07-egytalk/egytalk-frontend.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/07-egytalk/frontend-i-egy-talk/kursens-teori-om-formular",
+              "titel": "kursens teori om formulär",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/07-egytalk/egytalk-mall",
+          "titel": "egytalk-mall",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/07-egytalk/kod/egytalk-mall/README.md",
+          "barn": [
+            {
+              "id": "webbutveckling-2/07-egytalk/egytalk-mall/sql-export-for-egy-talk",
+              "titel": "SQL-export för EGY Talk",
+              "typ": "Beroende",
+              "läge": "kvar",
+              "källor": [
+                {
+                  "titel": "Sparat originalarkiv",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/e8b54a2/webbutveckling-2/07-egytalk/egytalk-mall.zip"
+                },
+                {
+                  "titel": "Ärende #8",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/8"
+                }
+              ],
+              "anteckning": "Startmallen behöver exporten för kursens databas. Exporten saknas i det sparade originalarkivet och i repot. Utan den kan eleven inte sätta upp kursdatabasen med repots anvisningar.",
+              "avvikelse": {
+                "bedömning": "Allvarlig",
+                "tidpunkt": "Tidpunkt ej belagd"
+              }
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk",
+          "titel": "Projektbeskrivning för SvelteKit och EGY Talk",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/07-egytalk/projektbeskrivning.md",
+          "källor": [
+            {
+              "titel": "Original: Projektbeskrivning",
+              "url": "https://docs.google.com/document/d/17PabHEnOarxod8GFFm59nEhDOMQb-jfD__nRCa6L4o0/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk/egy-talk-mallen",
+              "titel": "EGY Talk-mallen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/07-egytalk/egytalk-mall"
+            },
+            {
+              "id": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk/kapitel-3-5-i-sveltekit-och-api",
+              "titel": "kapitel 3.5 i SvelteKit och API",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/07-egytalk/film-1-genomgang-av-funktionerna",
+          "titel": "Film 1, Genomgång av funktionerna",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/8PC4DSDRENg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/07-egytalk/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/07-egytalk/film-2-backend",
+          "titel": "Film 2, backend",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/CzCmH6P_W3c"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/07-egytalk/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/07-egytalk/film-3-frontend",
+          "titel": "Film 3, frontend",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/UeGCkI-OxB0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-2/07-egytalk/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-2/06-redovisning",
+      "titel": "6 · Redovisning",
+      "typ": "Moment",
+      "barn": [
+        {
+          "id": "webbutveckling-2/06-redovisning/uppgifter-att-redovisa",
+          "titel": "Uppgifter att redovisa",
+          "typ": "Uppgift",
+          "läge": "okontrollerat",
+          "anteckning": "Originalplaneringen anger en redovisning men saknar länkmål för uppgifterna. Kontrollera om ett separat uppgiftsdokument finns.",
+          "källor": [
+            {
+              "titel": "Ärende #3",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/3"
+            }
+          ],
+          "avvikelse": {
+            "bedömning": "Bedömning återstår",
+            "tidpunkt": "Tidpunkt ej belagd"
+          }
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
+        }
+      ]
+    }
+  ],
+  "reprofil": "webbutveckling-2/README.md"
+}

@@ -1,0 +1,2450 @@
+{
+  "id": "webbutveckling-1",
+  "titel": "Webbutveckling 1",
+  "typ": "Kurs",
+  "källor": [
+    {
+      "titel": "Bygrens kursindex",
+      "url": "https://data.egyweb.se/kurser.html"
+    }
+  ],
+  "barn": [
+    {
+      "id": "webbutveckling-1/kursplanering",
+      "titel": "Kursplanering",
+      "typ": "Planering",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/planering.md",
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/01-introduktion",
+      "titel": "1 · Introduktion",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/01-introduktion/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/01-introduktion/formagor-och-innehall-for-introduktionen",
+          "titel": "Förmågor och innehåll för introduktionen",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/formagor-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/kursens-upplagg-och-webbens-grunder",
+          "titel": "Kursens upplägg och webbens grunder",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/introduktion-bildspel.md"
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling",
+          "titel": "Introduktion till webbutveckling",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling/exempelfilen",
+              "titel": "exempelfilen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/01-introduktion/forsta-webbsidan"
+            },
+            {
+              "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling/linux-filsystemet-och-terminalen",
+              "titel": "Linux, filsystemet och terminalen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/01-introduktion/linux-filsystemet-och-terminalen"
+            },
+            {
+              "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling/centralt-innehall",
+              "titel": "Centralt innehåll",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/01-introduktion/centralt-innehall"
+            },
+            {
+              "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling/betygskriterier",
+              "titel": "Betygskriterier",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/01-introduktion/betygskriterier-for-kursen"
+            },
+            {
+              "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling/terminologi-och-begrepp",
+              "titel": "Terminologi och begrepp",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/01-introduktion/terminologi-och-begrepp-i-kursen"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/forsta-webbsidan",
+          "titel": "forsta-webbsidan",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/kod/forsta-webbsidan/"
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/introduktionsuppgifter-i-webbutveckling",
+          "titel": "Introduktionsuppgifter i webbutveckling",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/16qjHyCu4YyaB3INpDSmBuElrPQY9QkxWnRgpioq_9mA/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/01-introduktion/introduktionsuppgifter-i-webbutveckling/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/installation-av-manjaro-linux",
+          "titel": "Installation av Manjaro Linux",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/manjaro-linux/installation-av-manjaro"
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/centralt-innehall",
+          "titel": "Centralt innehåll",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1IAzeDL5noqnrvMdJGUBYDp7tuyOymPwKMBraHsbGGBs/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/betygskriterier-for-kursen",
+          "titel": "Betygskriterier för kursen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/terminologi-och-begrepp-i-kursen",
+          "titel": "Terminologi och begrepp i kursen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/css-grid",
+          "titel": "CSS-grid",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://css-tricks.com/snippets/css/complete-guide-grid/"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/optimera-bilder-for-webben",
+          "titel": "Optimera bilder för webben",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://seo.se/optimera-bilder-for-webben/"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/introduktion-lektion-1",
+          "titel": "Introduktion Lektion 1",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ulO2wdfgbM4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/01-introduktion/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/vs-code-forsta-webbsidan",
+          "titel": "VS Code, första webbsidan",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/gQjk9c1qTS0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/01-introduktion/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/linux-filsystemet-och-terminalen",
+          "titel": "Linux, Filsystemet och Terminalen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/wU3zzmmATBM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/05-versionshantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/teori-introduktion-till-webbutveckling-1",
+          "titel": "Teori, Introduktion till WebbUtveckling 1",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1OKpwG7IzeA79owG1PW7AAoxO-lSeKd8LAgAl1EBw7fw/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/centralt-innehall-2",
+          "titel": "Centralt innehåll",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1zDkWMYrLWwBvrtAFZDvY6y3brYG7v_GwJoaZcWnn87o/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/introduktion-presentation",
+          "titel": "Introduktion (presentation)",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/19RnQU-fLNySCA1tLG185p1b0jXSkTcGCyK-wfjur9qA/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/01-introduktion/kursplaneringen",
+          "titel": "Kursplaneringen",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/kursplanering"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/02-html-grunder",
+      "titel": "2 · HTML-grunder",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/02-html-grunder/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/02-html-grunder/formagor-och-innehall-for-html-grunder",
+          "titel": "Förmågor och innehåll för HTML-grunder",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/02-html-grunder/formagor-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html-fran-grundstomme-till-sidstruktur",
+          "titel": "HTML från grundstomme till sidstruktur",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/02-html-grunder/html-bildspel.md"
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/grunderna-i-html",
+          "titel": "Grunderna i HTML",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/02-html-grunder/html-grunder.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/exempelsidan",
+              "titel": "exempelsidan",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/semantisk-webbsida"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/html5-grunderna",
+              "titel": "HTML5, grunderna",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-grunderna-i"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/html5-grundstommen",
+              "titel": "HTML5, grundstommen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-grundstommen-2"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/lankar",
+              "titel": "Länkar",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-lankar"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/menyer-och-listor",
+              "titel": "menyer och listor",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-menyer-och-listor"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/tabeller",
+              "titel": "tabeller",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-tabeller"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/html5-gott-och-blandat",
+              "titel": "HTML5, gott och blandat",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-gott-och-blandat"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/validering-och-automatiserade-tester",
+              "titel": "Validering och automatiserade tester",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-validering-och-automatiserade-tester"
+            },
+            {
+              "id": "webbutveckling-1/02-html-grunder/grunderna-i-html/bildoptimering",
+              "titel": "Bildoptimering",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/html5-bildoptimering"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/semantisk-webbsida",
+          "titel": "semantisk-webbsida",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/02-html-grunder/kod/semantisk-webbsida/"
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/teckenkodning-pa-webben",
+          "titel": "Teckenkodning på webben",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/02-html-grunder/teckenkodning.md"
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/uppgifter-om-grunderna-i-html",
+          "titel": "Uppgifter om grunderna i HTML",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/02-html-grunder/uppgifter.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/02-html-grunder/uppgifter-om-grunderna-i-html/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/02-html-grunder/grunderna-i-html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html-tutorial-w3schools",
+          "titel": "HTML-Tutorial, W3Schools",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://www.w3schools.com/html/default.asp"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-grunderna-i",
+          "titel": "HTML5, Grunderna I",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Gjsn_MmFMjc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-grundstommen-2",
+          "titel": "HTML5, Grundstommen 2",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/4LOmMS1dlRI"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-lankar",
+          "titel": "HTML5, Länkar",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/LakyrNUYHBk"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-menyer-och-listor",
+          "titel": "HTML5, Menyer och Listor",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/7ll8fVQgZlo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-tabeller",
+          "titel": "HTML5, Tabeller",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/S1kDdK4jrcQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-gott-och-blandat",
+          "titel": "HTML5, Gott och Blandat",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/bRu0TpZSewM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-validering-och-automatiserade-tester",
+          "titel": "HTML5, Validering och Automatiserade tester",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/-ELQ53nf_rM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/02-html-grunder/html5-bildoptimering",
+          "titel": "HTML5, Bildoptimering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/-ks7nzAyv-4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/02-html-grunder/html-grunder.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/03-css-grunder",
+      "titel": "3 · CSS-grunder",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/03-css-grunder/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/03-css-grunder/grunderna-i-css",
+          "titel": "Grunderna i CSS",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/css-grunder.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/03-css-grunder/grunderna-i-css/exempelsidan",
+              "titel": "exempelsidan",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/03-css-grunder/css-exempel"
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/grunderna-i-css/bildspelet-om-display-och-position",
+              "titel": "Bildspelet om display och position",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/03-css-grunder/mer-om-display-och-positionering"
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/grunderna-i-css/css-position",
+              "titel": "CSS position",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/03-css-grunder/css-position"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/formagor-och-innehall-for-css-grunder",
+          "titel": "Förmågor och innehåll för CSS-grunder",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/formagor-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-exempel",
+          "titel": "css-exempel",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/kod/css-exempel/"
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-mall",
+          "titel": "miniprojekt-1-mall",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/kod/miniprojekt-1-mall/",
+          "barn": [
+            {
+              "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-mall/licens-for-bakgrundsbilden",
+              "titel": "Licens för bakgrundsbilden",
+              "typ": "Beroende",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-1/03-css-grunder/kod/miniprojekt-1-mall/img/bg-header.jpg",
+              "anteckning": "Bilden finns i repot. Licensen är ännu inte styrkt.",
+              "källor": [
+                {
+                  "titel": "Ärende #2",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-formge-en-webbplats-med-css",
+          "titel": "Miniprojekt 1: Formge en webbplats med CSS",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/miniprojekt-1.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 1",
+              "url": "https://docs.google.com/document/d/1wSRdkgFtgKFpydzCYHzXFCXM4KDmBrFASPa4bIumV2A/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-formge-en-webbplats-med-css/kodmallen",
+              "titel": "kodmallen",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/03-css-grunder/miniprojekt-1-mall"
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-formge-en-webbplats-med-css/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/03-css-grunder/grunderna-i-css"
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-formge-en-webbplats-med-css/miniprojekt-1",
+              "titel": "Miniprojekt 1",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/n-b9wqV2vKQ"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/03-css-grunder/miniprojekt-1.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/miniprojekt-1-formge-en-webbplats-med-css/originalmallen-pa-github",
+              "titel": "originalmallen på GitHub",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/koder-till-miniprojekt-1"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/mer-om-display-och-positionering",
+          "titel": "Mer om display och positionering",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/positionering-bildspel.md",
+          "källor": [
+            {
+              "titel": "Original: Mer om positionering",
+              "url": "https://docs.google.com/presentation/d/198S80mdP9Y6J8VhpYPg_KsYzWDm1fa63-c3TUzG9v3I/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css",
+          "titel": "Uppgifter om grunderna i CSS",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/uppgifter.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/03-css-grunder/grunderna-i-css"
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css/projektet-css-data-egyweb",
+              "titel": "projektet css-data.egyweb",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/wu1/css-extra/css-data.egyweb.tar.gz"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/03-css-grunder/uppgifter.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css/data-egyweb-se",
+              "titel": "data.egyweb.se",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/03-css-grunder/uppgifter.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-tutorial-w3schools",
+          "titel": "CSS-Tutorial, W3Schools",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://www.w3schools.com/css/default.asp"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-nyheter",
+          "titel": "CSS Nyheter",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/44FTAS-qT8Q?si=TtueNRWpn6mkjKLu"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-grunderna",
+          "titel": "CSS, Grunderna",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/qpazneHdajQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-ladmodellen",
+          "titel": "CSS, Lådmodellen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Xv43-ve7iZA"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-class-id-och-element-i-element",
+          "titel": "CSS, class, id och element i element",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/x3onW-JuDxY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-menyer",
+          "titel": "CSS, Menyer",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/DstqhKFpcm4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-position",
+          "titel": "CSS, position",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/kIDIATE3--w"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/css-grunder.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/03-css-grunder/css-absolute-fixed-och-center",
+          "titel": "CSS, absolute, fixed och center",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/p4eWjX3tZis"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/03-css-grunder/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/04-responsiv-webbdesign",
+      "titel": "4 · Responsiv webbdesign",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/04-responsiv-webbdesign/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/formagor-och-innehall-for-responsiv-webbdesign",
+          "titel": "Förmågor och innehåll för responsiv webbdesign",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/formagor-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-exempel",
+          "titel": "responsiv-exempel",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/kod/responsiv-exempel/"
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/rutnatsmallar",
+          "titel": "rutnatsmallar",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/kod/rutnatsmallar/"
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/miniprojekt-2-responsiv-webbplats",
+          "titel": "Miniprojekt 2: Responsiv webbplats",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/miniprojekt-2.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 2",
+              "url": "https://docs.google.com/document/d/1zsx6XQK5O-G4rfSBdjadTdwKk5eIDlphKFT4-bl8dX0/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/04-responsiv-webbdesign/miniprojekt-2-responsiv-webbplats/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-design-med-rutnat-och-media-queries",
+          "titel": "Responsiv design med rutnät och media queries",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/responsiv-design-bildspel.md",
+          "källor": [
+            {
+              "titel": "Original: Responsiv design, bildspel",
+              "url": "https://docs.google.com/presentation/d/1To81b9neEY48yUkrKcMDaY-g6Ri4w0oqhl1Kvu3xhYs/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-design-med-rutnat-och-media-queries/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign",
+          "titel": "Responsiv webbdesign",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign/dator",
+              "titel": "dator",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/rutnatsmallar"
+            },
+            {
+              "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign/startkoden",
+              "titel": "startkoden",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-exempel"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/uppgifter-om-responsiv-webbdesign",
+          "titel": "Uppgifter om responsiv webbdesign",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1hHGWxylKIQO-sSt5Ty8APcsNcHjajrUKYK9mFWRi800/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/04-responsiv-webbdesign/uppgifter-om-responsiv-webbdesign/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign"
+            },
+            {
+              "id": "webbutveckling-1/04-responsiv-webbdesign/uppgifter-om-responsiv-webbdesign/startkoden",
+              "titel": "startkoden",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-exempel"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign-introduktion",
+          "titel": "Responsiv webbdesign, Introduktion",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/RrA2tZnIIMY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/04-responsiv-webbdesign/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign-i-praktiken-del-1-menyn",
+          "titel": "Responsiv webbdesign i praktiken, del 1, menyn",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/122GIiT5Qyw"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/04-responsiv-webbdesign/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign-i-praktiken-del-2-kolumnsystemet",
+          "titel": "Responsiv webbdesign, i praktiken, del 2 kolumnsystemet",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/rNNEr5zDnXE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/04-responsiv-webbdesign/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/film-fran-coding-tech-som-visar-css-grid-i-praktiken",
+          "titel": "Film från Coding Tech som visar css-grid i praktiken",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/dIrz8WNxNxE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/css-grid-del-1",
+          "titel": "CSS-grid, Del 1",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/SftGZ5vrzjA"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/04-responsiv-webbdesign/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/css-grid-del-2",
+          "titel": "CSS-grid, Del 2",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/gegr7Q75EMo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/04-responsiv-webbdesign/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/teori-responsiv-webbdesign",
+          "titel": "Teori, Responsiv Webbdesign",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1HiBktcPEEDTMG6lZBFPCWhB2Y66F6OPBByDg4I0qHOw/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/centralt",
+          "titel": "Centralt",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1mwSc79ylMcImfLRD7lXTE9HeibU5VQNbcrRnXouomjs/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/05-versionshantering",
+      "titel": "5 · Versionshantering",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/05-versionshantering/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/05-versionshantering/versionshantering-med-git",
+          "titel": "Versionshantering med Git",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/05-versionshantering/git-bildspel.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/05-versionshantering/versionshantering-med-git/github-om-git-och-github",
+              "titel": "GitHub om Git och GitHub",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/git-bildspel.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/git-med-github.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/git-med-github",
+          "titel": "Git med GitHub",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/05-versionshantering/git-med-github.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/05-versionshantering/git-med-github/github-med-ssh-nycklar",
+              "titel": "GitHub med SSH-nycklar",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar"
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/git-med-github/github-om-git-och-github",
+              "titel": "GitHub om Git och GitHub",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/versionshantering-med-git/github-om-git-och-github"
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/git-med-github/github-om-att-skapa-ett-repo",
+              "titel": "GitHub om att skapa ett repo",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/git-med-github.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/git-med-github/github-om-fjarrepon",
+              "titel": "GitHub om fjärrepon",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/git-med-github.md"
+                }
+              ]
+            }
+          ],
+          "anteckning": "Kursversionen finns i repot och Extra hänvisar dit. Kontrollera om det öppna placeringsärendet kan avslutas.",
+          "källor": [
+            {
+              "titel": "Ärende #4",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/4"
+            },
+            {
+              "titel": "Bygrens resursindex",
+              "url": "https://data.egyweb.se/resurser.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar",
+          "titel": "GitHub med SSH-nycklar",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md",
+          "källor": [
+            {
+              "titel": "Original: GitHub med SSH-nycklar",
+              "url": "https://docs.google.com/document/d/1ZmG_fXETq_7SO5wK_1lHttNHxvAcqCV1cKNaamHZsdE/edit?usp=sharing"
+            },
+            {
+              "titel": "Ärende #4",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/4"
+            },
+            {
+              "titel": "Bygrens resursindex",
+              "url": "https://data.egyweb.se/resurser.html"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-ssh",
+              "titel": "GitHub om SSH",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-att-skapa-en-ssh-nyckel",
+              "titel": "GitHub om att skapa en SSH-nyckel",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-att-lagga-till-en-ssh-nyckel",
+              "titel": "GitHub om att lägga till en SSH-nyckel",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/githubs-fingeravtryck",
+              "titel": "GitHubs fingeravtryck",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-att-testa-anslutningen",
+              "titel": "GitHub om att testa anslutningen",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-att-lagga-till-ett-lokalt-projekt",
+              "titel": "GitHub om att lägga till ett lokalt projekt",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-ssh-felsokning",
+              "titel": "GitHub om SSH-felsökning",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/troubleshooting-ssh"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar/github-om-losenfraser",
+              "titel": "GitHub om lösenfraser",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar.md"
+                }
+              ]
+            }
+          ],
+          "anteckning": "Kursversionen finns i repot och Extra hänvisar dit. Kontrollera om det öppna placeringsärendet kan avslutas."
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/uppgifter-om-versionshantering",
+          "titel": "Uppgifter om versionshantering",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/05-versionshantering/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1IEJFmKQBkvDPcfXPptIRrimUHBbqXe-BtwCr4pj9Z24/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/05-versionshantering/uppgifter-om-versionshantering/git-med-github",
+              "titel": "Git med GitHub",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/git-1-hantera-terminalen-i-linux",
+          "titel": "Git 1, Hantera terminalen i Linux",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/01-introduktion/linux-filsystemet-och-terminalen"
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/git-2-installation-och-konfiguration",
+          "titel": "Git 2, Installation och konfiguration",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Uwv23wWJo3k"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/05-versionshantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/git-3-git-och-github-i-praktiken",
+          "titel": "Git 3, Git och GitHub i Praktiken",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/m1bbtupnX9c"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/05-versionshantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/git-4-grenar-eller-sidospar",
+          "titel": "Git 4, Grenar eller Sidospår",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/bc6DAJkBuuM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/05-versionshantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/git-5-gitea-och-github-med-ssh-nycklar",
+          "titel": "Git 5, (Gitea och) GitHub med SSH-nycklar",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/laFMotPftU4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/05-versionshantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/teori-git-med-github",
+          "titel": "Teori, Git med GitHub",
+          "typ": "Hänvisning",
+          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/git-med"
+        },
+        {
+          "id": "webbutveckling-1/05-versionshantering/presentation",
+          "titel": "Presentation",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1qKIjj0VqEu9vDror0SWm80kSgVNZxt-t9PAUhUDrZ2s/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/06-javascript",
+      "titel": "6 · DOM och JavaScript",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/06-javascript/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/06-javascript/dom-och-javascript",
+          "titel": "DOM och JavaScript",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/dom-och-javascript.md",
+          "barn": [
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/dom-exempel",
+              "titel": "dom-exempel",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/dom-exempel"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/momentet-om-responsiv-webbdesign",
+              "titel": "momentet om responsiv webbdesign",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/dynamisk-meny",
+              "titel": "dynamisk-meny",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/dynamisk-meny"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/bildvisare",
+              "titel": "bildvisare",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/bildvisare"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/uppgift-6",
+              "titel": "uppgift 6",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/uppgifter-om-dom-och-javascript"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/kalkylator-formular",
+              "titel": "kalkylator-formular",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/kalkylator-formular"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/javascript-och-dom-introduktion",
+              "titel": "JavaScript och DOM, introduktion",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/javascript-och-dom-introduktion"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/praktisk-javascript-1-funktioner",
+              "titel": "Praktisk JavaScript 1, Funktioner",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/praktisk-javascript-1-funktioner"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/praktisk-javascript-2-dom",
+              "titel": "Praktisk JavaScript 2, DOM",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/praktisk-javascript-2-dom"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/praktisk-javascript-3-handelselyssnare",
+              "titel": "Praktisk JavaScript 3, Händelselyssnare",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/praktisk-javascript-3-handelselyssnare"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/praktisk-javascript-3-bildvisare",
+              "titel": "Praktisk JavaScript 3, Bildvisare",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/praktisk-javascript-3-bildvisare"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/dom-och-javascript/praktisk-javascript-4-formular",
+              "titel": "Praktisk JavaScript 4, Formulär",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/praktisk-javascript-4-formular"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/extrauppgifter-om-dom-och-javascript",
+          "titel": "Extrauppgifter om DOM och JavaScript",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/extrauppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Extrauppgifter",
+              "url": "https://docs.google.com/document/d/1e4NNKMum0FdE9kD2XwzE5RrnWAJPFsctjYa7XSHiaGs/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/06-javascript/extrauppgifter-om-dom-och-javascript/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/dom-och-javascript"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/formagor-och-innehall-for-dom-och-javascript",
+          "titel": "Förmågor och innehåll för DOM och JavaScript",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/formagor-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/javascript-fran-dom-till-handelser",
+          "titel": "JavaScript från DOM till händelser",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/javascript-bildspel.md"
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/bildvisare",
+          "titel": "bildvisare",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/kod/bildvisare/"
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/dom-exempel",
+          "titel": "dom-exempel",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/kod/dom-exempel/"
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/dynamisk-meny",
+          "titel": "dynamisk-meny",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/kod/dynamisk-meny/"
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/kalkylator-formular",
+          "titel": "kalkylator-formular",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/kod/kalkylator-formular/",
+          "anteckning": "Mallen använder output för resultatfältet. Originalet och filmen visar input disabled. Skillnaden gäller hur resultatfältet återges. Beslut om hur skillnaden ska hanteras återstår.",
+          "källor": [
+            {
+              "titel": "Ärende #10",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/10"
+            },
+            {
+              "titel": "Ändring 9d9909f",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/9d9909f"
+            }
+          ],
+          "avvikelse": {
+            "bedömning": "Övrig",
+            "tidpunkt": "Vid migreringen efter repots skapande"
+          }
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/wu-1-calculator-app",
+          "titel": "wu-1-calculator-app",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/kod/wu-1-calculator-app/README.md"
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator",
+          "titel": "Miniprojekt 3: Kalkylator",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/miniprojekt-3.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 3 – kalkylator",
+              "url": "https://docs.google.com/document/d/1Rlqm7a4XQNWXwI2pQOnPdNLFvG8J-z63P0wDzF9nppY/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/wu-1-calculator-app",
+              "titel": "wu-1-calculator-app",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/wu-1-calculator-app"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/lagar-bestammelser-och-etik",
+              "titel": "Lagar, bestämmelser och etik",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/07-lagar-och-bestammelser/lagar-bestammelser-och-etik"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/original-pa-github",
+              "titel": "original på GitHub",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/wu-1-calculator-app"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/skapa-ett-repo",
+              "titel": "Skapa ett repo",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github/github-om-att-skapa-ett-repo"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/bjud-in-medarbetare",
+              "titel": "Bjud in medarbetare",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/klona-ett-repo",
+              "titel": "Klona ett repo",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+                }
+              ]
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/kalkylator-som-app",
+              "titel": "Kalkylator som app",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/beskrivning-av-miniprojektet-som-pwa"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator/doto",
+              "titel": "Doto",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://fonts.google.com/specimen/Doto"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/uppgifter-om-dom-och-javascript",
+          "titel": "Uppgifter om DOM och JavaScript",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1Cy-wZchXfwal9WkELzkJqioRkUFTyh6UpGlLwn36dIU/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/06-javascript/uppgifter-om-dom-och-javascript/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/dom-och-javascript"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/uppgifter-om-dom-och-javascript/bildvisare",
+              "titel": "bildvisare",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/bildvisare"
+            },
+            {
+              "id": "webbutveckling-1/06-javascript/uppgifter-om-dom-och-javascript/kalkylator-formular",
+              "titel": "kalkylator-formular",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/06-javascript/kalkylator-formular"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/javascript-och-dom-introduktion",
+          "titel": "JavaScript och DOM introduktion",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/BuRAzVTySSs"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/praktisk-javascript-1-funktioner",
+          "titel": "Praktisk JavaScript 1, Funktioner",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/cGwtrT4RTlE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/praktisk-javascript-2-dom",
+          "titel": "Praktisk JavaScript 2, DOM",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Q_q3p4p-Ywg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/praktisk-javascript-3-handelselyssnare",
+          "titel": "Praktisk JavaScript 3, Händelselyssnare",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/7TFl8qlUtuE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/praktisk-javascript-3-bildvisare",
+          "titel": "Praktisk JavaScript 3, Bildvisare",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/GZfYuJ4o-n0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/praktisk-javascript-4-formular",
+          "titel": "Praktisk JavaScript 4, Formulär",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/fVACfq265L4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/beskrivning-av-miniprojektet-som-pwa",
+          "titel": "Beskrivning av miniprojektet som PWA",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/5euEH5anvP8"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "webbutveckling-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/teori-dom-och-javascript",
+          "titel": "Teori, DOM och JavaScript",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1L21s4LEHUujlMoBrUi6M1P5HYV0Fuxsqbx1MERr0mEY/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/centralt-innehall",
+          "titel": "Centralt innehåll",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/15R43NXwm4kcgawqDhA0Hkl6IFuSmL313W5jatkWZ8fo/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/06-javascript/javascript-bildspel",
+          "titel": "JavaScript, bildspel",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1LvoBDtHHQj3eQCupcWHgAaRDVS9vId_4kSYHyz3RFiU/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/07-lagar-och-bestammelser",
+      "titel": "7 · Lagar och bestämmelser",
+      "typ": "Moment",
+      "repofil": "webbutveckling-1/07-lagar-och-bestammelser/README.md",
+      "barn": [
+        {
+          "id": "webbutveckling-1/07-lagar-och-bestammelser/formagor-och-innehall-for-lagar-och-bestammelser",
+          "titel": "Förmågor och innehåll för lagar och bestämmelser",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/formagor-och-innehall.md"
+        },
+        {
+          "id": "webbutveckling-1/07-lagar-och-bestammelser/lagar-bestammelser-och-etik",
+          "titel": "Lagar, bestämmelser och etik",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/lagar-och-bestammelser.md",
+          "källor": [
+            {
+              "titel": "Original: Lagar och bestämmelser",
+              "url": "https://docs.google.com/a/skola.engelholm.se/document/d/1Zg6IOwR6T2eFrgMjUIkcLKKaz34ysFmBiygjt1dWAfk/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/07-lagar-och-bestammelser/lagar-bestammelser-och-etik/tillganglighet-i-praktiken",
+              "titel": "Tillgänglighet i praktiken",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.youtube.com/watch?v=2oiBKSjOOFE"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/07-lagar-och-bestammelser/lagar-och-bestammelser.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/07-lagar-och-bestammelser/uppgifter-om-lagar-bestammelser-och-etik",
+          "titel": "Uppgifter om lagar, bestämmelser och etik",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/a/skola.engelholm.se/document/d/1rCN7Uo8qy-vd5TIW9cJVxBOVou_w5yYeIrr7Ql3ril4/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbutveckling-1/07-lagar-och-bestammelser/uppgifter-om-lagar-bestammelser-och-etik/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/07-lagar-och-bestammelser/lagar-bestammelser-och-etik"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/07-lagar-och-bestammelser/centralt-innehall",
+          "titel": "Centralt innehåll",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/13CuwiC9rZvLYLGK-MxeRyrhQS_zSxvhXt8CT8wcxUbE/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (48895f3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/teori-grunderna-i-html5",
+      "titel": "Teori, Grunderna i HTML5",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1YZOtk8_ZcGY07ZnCJE3AKVNywNfOdISlXJdbJ68YRDg/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/uppgifter",
+      "titel": "Uppgifter",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1S395jmprZUa3teOx5T44TgI1kEChvvZ0Jq4Em4AYF_A/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/centralt",
+      "titel": "Centralt",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1Weth_sWsRONKMyuyvZqVLl4Iclafr-rei8OWcR1SBOY/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/teckentabeller",
+      "titel": "Teckentabeller",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/presentation/d/1iLx8sq983D27vL3hOapOML0VeXlVtY0JWF79uXyxc9k/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/genomgang-html",
+      "titel": "Genomgång HTML",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/presentation/d/1CmAUHkvWIN1haJpdr7HHXatSgRcuFHXx4H4EGCvRmpk/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/teori-grunderna-i-css-3",
+      "titel": "Teori, Grunderna i CSS 3",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1YncD6AZt5-abnGG8gtz5bfe21QYZuaerBgitXm7A2s8/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/uppgifter-2",
+      "titel": "Uppgifter",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1XJTOkVd5t2OZrLQpptfEqav0R2Z2XOxUkLGueh9v9jU/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/centralt-2",
+      "titel": "Centralt",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1uzpAcdlTedl3CKs9JSXj0LPoY3ZMKOT2qRYAFOt3zqk/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/koder-till-miniprojekt-1",
+      "titel": "Koder till MiniProjekt 1",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://github.com/ByHe/wu1-mp-1-mall"
+        },
+        {
+          "titel": "Sparat original (48895f3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbutveckling-1/03-css-grunder/miniprojekt-1.md"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/3-css-grunder-miniprojekt-1",
+      "titel": "3 CSS-grunder: miniprojekt 1",
+      "typ": "Hänvisning",
+      "hänvisning": "webbutveckling-1/03-css-grunder/miniprojekt-1-formge-en-webbplats-med-css"
+    },
+    {
+      "id": "webbutveckling-1/4-responsiv-webbdesign-redovisning-av-miniprojekt-2",
+      "titel": "4 Responsiv webbdesign: redovisning av miniprojekt 2",
+      "typ": "Hänvisning",
+      "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/miniprojekt-2-responsiv-webbplats"
+    },
+    {
+      "id": "webbutveckling-1/6-dom-och-javascript-miniprojekt-3",
+      "titel": "6 DOM och JavaScript: miniprojekt 3",
+      "typ": "Hänvisning",
+      "hänvisning": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator"
+    },
+    {
+      "id": "webbutveckling-1/datum-for-javascript-provet",
+      "titel": "Datum för JavaScript-provet",
+      "typ": "Prov",
+      "läge": "okontrollerat",
+      "anteckning": "Förkortningen ”ök” har tolkats som ”överenskommelse”. Tolkningen behöver bekräftas.",
+      "källor": [
+        {
+          "titel": "Ärende #6",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/6"
+        }
+      ]
+    }
+  ],
+  "reprofil": "webbutveckling-1/README.md"
+}

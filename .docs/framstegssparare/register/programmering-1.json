@@ -1,0 +1,2285 @@
+{
+  "id": "programmering-1",
+  "titel": "Programmering 1",
+  "typ": "Kurs",
+  "källor": [
+    {
+      "titel": "Bygrens kursindex",
+      "url": "https://data.egyweb.se/kurser.html"
+    }
+  ],
+  "barn": [
+    {
+      "id": "programmering-1/kursplanering",
+      "titel": "Kursplanering",
+      "typ": "Planering",
+      "läge": "i-repot",
+      "repofil": "programmering-1/planering.md",
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        },
+        {
+          "titel": "Sparat original (b592552)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/01-introduktion",
+      "titel": "1 · Introduktion",
+      "typ": "Moment",
+      "repofil": "programmering-1/01-introduktion/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/01-introduktion/bedomningsmall-for-praktisk-programmering",
+          "titel": "Bedömningsmall för praktisk programmering",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/bedomningsmall.md",
+          "barn": [
+            {
+              "id": "programmering-1/01-introduktion/bedomningsmall-for-praktisk-programmering/betygskriterierna",
+              "titel": "betygskriterierna",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/begrepp-i-kursen",
+          "titel": "Begrepp i kursen",
+          "typ": "Instuderingsfrågor",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/begrepp.md",
+          "källor": [
+            {
+              "titel": "Original: Begrepp i kursen",
+              "url": "https://docs.google.com/document/d/1_QN7Lf0pQZVhAc1MNn2gSaTDq4AZn9UoZkz7ct5uEy4/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/betygskriterier-for-kursen",
+          "titel": "Betygskriterier för kursen",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/betygskriterier.md"
+        },
+        {
+          "id": "programmering-1/01-introduktion/centralt-innehall-for-kursen",
+          "titel": "Centralt innehåll för kursen",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/centralt-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Centralt innehåll",
+              "url": "https://docs.google.com/document/d/1TfChOz8_ycA2-RmgCilUGL4wkryzp54psso91vivEb4/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/formagor-och-innehall-for-introduktionen",
+          "titel": "Förmågor och innehåll för introduktionen",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1e1UgnTqZLmaSmV2jlgE2sXoyQNFY8faKjtzHE5qVkpg/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/git-med-eclipse",
+          "titel": "Git med Eclipse",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/git-med-eclipse.md",
+          "barn": [
+            {
+              "id": "programmering-1/01-introduktion/git-med-eclipse/git-med-github",
+              "titel": "Git med GitHub",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+            },
+            {
+              "id": "programmering-1/01-introduktion/git-med-eclipse/github-med-ssh-nycklar",
+              "titel": "GitHub med SSH-nycklar",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar"
+            },
+            {
+              "id": "programmering-1/01-introduktion/git-med-eclipse/git-med-eclipse",
+              "titel": "Git med Eclipse",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/git-med-eclipse-2"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/introduktion-till-programmering-i-korthet",
+          "titel": "Introduktion till programmering i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/introduktion-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/01-introduktion/introduktion-till-programmering-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/introduktion-till-programmering-1",
+          "titel": "Introduktion till Programmering 1",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/introduktion-till-programmering.md",
+          "källor": [
+            {
+              "titel": "Original: Introduktion till Programmering 1",
+              "url": "https://docs.google.com/document/d/19ZKMJp2QYlLWKdbNyYkeKLCXV3TURhI5iJFe4b0AAnQ/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/01-introduktion/introduktion-till-programmering-1/lejos-med-lego-mindstorms-ev3",
+              "titel": "leJOS med LEGO Mindstorms EV3",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
+            },
+            {
+              "id": "programmering-1/01-introduktion/introduktion-till-programmering-1/installation-av-eclipse-och-jdk",
+              "titel": "Installation av Eclipse och JDK",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/m-1-1-kom-igang-med-eclipse-windows"
+            },
+            {
+              "id": "programmering-1/01-introduktion/introduktion-till-programmering-1/github-copilot",
+              "titel": "GitHub Copilot",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/copilot"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/01-introduktion/introduktion-till-programmering.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/java-i-komprimerat-format",
+          "titel": "Java i komprimerat format",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/java-i-komprimerat-format.md",
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1_ITADCddSMc0LThH0qe138KGb1W1NWsS1ITpjCiHedM/edit"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/lejos-ev3",
+          "titel": "lejos-ev3",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/kod/lejos-ev3/"
+        },
+        {
+          "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3",
+          "titel": "leJOS med LEGO Mindstorms EV3",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md",
+          "barn": [
+            {
+              "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/motortest-java",
+              "titel": "MotorTest.java",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/lejos-ev3"
+            },
+            {
+              "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/originalguiden-om-eclipse-och-lejos",
+              "titel": "Originalguiden om Eclipse och leJOS",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md"
+                }
+              ]
+            }
+          ],
+          "anteckning": "Exemplen kompilerar. Provkörning på en fysisk EV3 återstår.",
+          "källor": [
+            {
+              "titel": "Ärende #9",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/9"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/uppgifter-i-introduktionen",
+          "titel": "Uppgifter i introduktionen",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/uppgifter.md",
+          "barn": [
+            {
+              "id": "programmering-1/01-introduktion/uppgifter-i-introduktionen/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/git-med-eclipse-2",
+          "titel": "Git med Eclipse",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/tuiWBU0BNUs"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/01-introduktion/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/01-introduktion/git-med-eclipse.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/m-1-1-kom-igang-med-eclipse-windows",
+          "titel": "M 1.1 Kom igång med Eclipse (Windows)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Ahp1yKm42RU"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/01-introduktion/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/01-introduktion/introduktion-till-programmering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/m-1-1-kom-igang-med-eclipse-manjaro",
+          "titel": "M 1.1 Kom igång med Eclipse (Manjaro)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/w7mNnyPOMto"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/01-introduktion/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/uppgifter",
+          "titel": "Uppgifter",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1PNErncvTvhNPU2M6WkFsTIxLRVrSTr-dPkmghTgZa-c/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/introduktion",
+          "titel": "Introduktion",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1xyyEMl0Up0gKEmUtX5ilnREF57SuBTm9U95KslNf8fw/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/01-introduktion/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/kunskapskrav-for-kursen",
+          "titel": "Kunskapskrav för kursen",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/11cDdiSj9X_qYu4zej9nnshjOWiJgwP3SsnUTqAZ_jU8/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/bedomningsmall-praktisk-programmering",
+          "titel": "Bedömningsmall praktisk programmering",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/spreadsheets/d/1GbBfjW7xCSJJpvpSjqH1YBILQfrafg617y5MzZBJm9o/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/java-i-zip-format-en-sammanfattning-av-grunderna-i-java",
+          "titel": "Java i zip-format, en sammanfattning av grunderna i Java",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/open?id=1_ITADCddSMc0LThH0qe138KGb1W1NWsS1ITpjCiHedM"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/git-med-eclipse-3",
+          "titel": "Git med Eclipse",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1e9nB0cfGgcNgqGgLlWBDMPGMq_01rZQzuyQKpfU58ag/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/uppgifter-2",
+          "titel": "Uppgifter",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1jWg8mcJueu9w4ic0AFpifkqpVcqmzbzBhndkb7jKaZ4/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/formagor-och-innehal",
+          "titel": "Förmågor och innehål",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1Ib_BRKvKmQyhF1sy-hnjv66GqKw6nQFPEALXKPUrWgs/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/01-introduktion/presentation",
+          "titel": "Presentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1hvNMskB62v-kwm_BtoyGTcw7sr0Tl7KCEc2nyVr4FMc/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/02-introduktion-till-java",
+      "titel": "2 · Introduktion till Java",
+      "typ": "Moment",
+      "repofil": "programmering-1/02-introduktion-till-java/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/02-introduktion-till-java/extrauppgifter-i-introduktionen-till-java",
+          "titel": "Extrauppgifter i introduktionen till Java",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/extrauppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Extrauppgifter",
+              "url": "https://docs.google.com/document/d/1hnRzbUjZB92XrEyv3oZ3TcPbnkeQiiDLJOgClfUNiYs/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/02-introduktion-till-java/extrauppgifter-i-introduktionen-till-java/lasbar-kod",
+              "titel": "Läsbar kod",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/formagor-och-innehall-for-introduktionen-till-java",
+          "titel": "Förmågor och innehåll för introduktionen till Java",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/formagor-och-innehall.md"
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet",
+          "titel": "Programmering i Java i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
+            },
+            {
+              "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet/introduktion-till-programmering-1",
+              "titel": "Introduktion till Programmering 1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/introduktion-till-java",
+          "titel": "Introduktion till Java",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java.md",
+          "källor": [
+            {
+              "titel": "Original: Introduktion till Java",
+              "url": "https://docs.google.com/document/d/1wriXCYTJKaIedKhsGQewi6HCGRSVnFhGDvn-EFDba_k/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/02-introduktion-till-java/introduktion-till-java/introduktionen",
+              "titel": "introduktionen",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
+            },
+            {
+              "id": "programmering-1/02-introduktion-till-java/introduktion-till-java/java-i-komprimerat-format",
+              "titel": "Java i komprimerat format",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/java-i-komprimerat-format"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/miniprojekt-1",
+          "titel": "miniprojekt-1",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/kod/miniprojekt-1/"
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/miniprojekt-1-1",
+          "titel": "Miniprojekt 1.1",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/miniprojekt-1-1.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 1.1",
+              "url": "https://docs.google.com/document/d/1vKKDry5D8UkrmLEOamukmFES0UzM_x9daRDxqzlcnnw/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/02-introduktion-till-java/miniprojekt-1-1/originalprojektet-som-zip-fil",
+              "titel": "Originalprojektet som zip-fil",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNWVlwX0lMRDlrU2M/view?usp=sharing&resourcekey=0-9nJi8MIm5gaychW78clDew"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/02-introduktion-till-java/miniprojekt-1-1.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/uppgifter-i-introduktionen-till-java",
+          "titel": "Uppgifter i introduktionen till Java",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/uppgifter.md",
+          "barn": [
+            {
+              "id": "programmering-1/02-introduktion-till-java/uppgifter-i-introduktionen-till-java/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-1-utskrifter-exportera-for-inlamning",
+          "titel": "M 2.1 Utskrifter/Exportera för inlämning",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/gP4p8VDxj8I"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-2-variabler-sammanfattning-av-momentet",
+          "titel": "M 2.2 Variabler + sammanfattning av momentet",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/n_ABEUBEDCM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-3-inmatning",
+          "titel": "M 2.3 Inmatning",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/oW8Z4pD4Xhc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-4-mer-om-strangar-tecken-och-variabler",
+          "titel": "M 2.4 Mer om strängar, tecken och variabler",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/XX5lwC7shNQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-5-praktisk-programmering",
+          "titel": "M 2.5 Praktisk programmering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/foGBQ_XVUlY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-6-aritmetiska-operatorer",
+          "titel": "M 2.6 Aritmetiska Operatorer",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/VLVwxpdvEGo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/m-2-7-tilldelande-operatorer",
+          "titel": "M 2.7 Tilldelande Operatorer",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/jojTCbQxb-A"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/02-introduktion-till-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/02-introduktion-till-java/introduktion-till-java-2",
+          "titel": "Introduktion till Java",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/01-introduktion/presentation"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/03-selektioner-och-felhantering",
+      "titel": "3 · Selektioner och felhantering",
+      "typ": "Moment",
+      "repofil": "programmering-1/03-selektioner-och-felhantering/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/formagor-och-innehall-for-selektioner-och-felhantering",
+          "titel": "Förmågor och innehåll för selektioner och felhantering",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/a/skola.engelholm.se/document/d/18PXPGkeg-wdU_zsfGUEUcYYFviLxoonCMjH8X1N0KwE/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2",
+          "titel": "miniprojekt-2-2",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/kod/miniprojekt-2-2/"
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2-2",
+          "titel": "Miniprojekt 2.2",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 2.2",
+              "url": "https://docs.google.com/document/d/1x7QfywHfInY9zQnEH8RNqEt5y3_0h0VAQ_NmOTVzx2Y/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2-2/miniprojekt-1-1",
+              "titel": "Miniprojekt 1.1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/02-introduktion-till-java/miniprojekt-1-1"
+            },
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2-2/miniprojekt-2-2-release",
+              "titel": "Miniprojekt 2.2 Release",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNcjlwR0E2eG02Nmc/view?usp=sharing"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2",
+          "titel": "Miniprojekt 2",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2.md",
+          "barn": [
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2/miniprojekt-1-1",
+              "titel": "Miniprojekt 1.1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/02-introduktion-till-java/miniprojekt-1-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/villkorssatser-i-korthet",
+          "titel": "Villkorssatser i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/villkorssatser-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering",
+          "titel": "Selektioner och felhantering",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md",
+          "källor": [
+            {
+              "titel": "Original: Selektioner och felhantering",
+              "url": "https://docs.google.com/document/d/1jUFXshwC6dfVkY5joe-OBycBD4RRZOF522P0jF7cKec/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering/m-3-5-eclipses-debugger",
+              "titel": "M 3.5 Eclipses debugger",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/03-selektioner-och-felhantering/m-3-5-eclipse-s-debugger"
+            },
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering/m-3-3-switch-case",
+              "titel": "M 3.3 Switch-Case",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/03-selektioner-och-felhantering/m-3-3-switch-case"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/uppgifter-om-selektioner-och-felhantering",
+          "titel": "Uppgifter om selektioner och felhantering",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1Q5nEdec3vQhQxb9h1MEEHEUdCWC_DNrDdWEhU4xcbdU/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/03-selektioner-och-felhantering/uppgifter-om-selektioner-och-felhantering/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/m-3-1-selektioner",
+          "titel": "M 3.1 Selektioner",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/3efjJc0_xW4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/koder-till-filmen-m-3-1-selektioner",
+          "titel": "Koder till filmen “M 3.1 Selektioner”",
+          "typ": "Resurs",
+          "läge": "kvar",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNX05UZGdIaUJzMUk/view?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Ärende #5",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/5"
+            }
+          ],
+          "anteckning": "Originalet kräver inloggning. Hämta koden med behörighet och jämför den med det migrerade materialet."
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/m-3-2-jamfora-strangar",
+          "titel": "M 3.2 Jämföra Strängar",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/laDuGUCEb_w"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/m-3-3-switch-case",
+          "titel": "M 3.3 Switch-Case",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ltKRwNHomcY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/m-3-4-undantagshantering-try-catch",
+          "titel": "M 3.4 Undantagshantering, try-catch",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/kZN4ao0hfG0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/m-3-5-eclipse-s-debugger",
+          "titel": "M 3.5 Eclipse’s debugger",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/nEX2e9dcAuw"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt",
+          "titel": "Miniprojekt",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1ZlE6hrsOx3LVAkPbE1y1RmRi7vwHGlqf-177l8oJOF8/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/03-selektioner-och-felhantering/selektioner-presentation-genomgangar",
+          "titel": "Selektioner, presentation genomgångar",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1sM60FrDdV820flWrhjOTL0WXcVvElYvb-BmGLBHwIF4/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/04-arrayer",
+      "titel": "4 · Arrayer",
+      "typ": "Moment",
+      "repofil": "programmering-1/04-arrayer/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/04-arrayer/arrayer-i-korthet",
+          "titel": "Arrayer i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/04-arrayer/arrayer-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/04-arrayer/arrayer-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/04-arrayer/arrayer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/arrayer",
+          "titel": "Arrayer",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/04-arrayer/arrayer.md",
+          "källor": [
+            {
+              "titel": "Original: Arrayer",
+              "url": "https://docs.google.com/document/d/1DtyV-7ljz7RmiHssyHgox-nRGybHatG-cY_gEkkfnUY/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/formagor-och-innehall-for-arrayer",
+          "titel": "Förmågor och innehåll för arrayer",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/04-arrayer/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1I_2_Mr89ttOOPLSrAGW4wZQ287Ynq2NMVOu-salIzv4/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/uppgifter-om-arrayer",
+          "titel": "Uppgifter om arrayer",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/04-arrayer/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1fFymy2xt8hx-yvPYxJp049JZN4AyhqPCnBgZ86RyZlc/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/04-arrayer/uppgifter-om-arrayer/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/04-arrayer/arrayer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/m-4-1-array",
+          "titel": "M 4.1 Array",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Oe5ppbnfo04"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/04-arrayer/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/m-4-2-exempel-med-array",
+          "titel": "M 4.2 Exempel med array",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/9IOlUb3lJlc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/04-arrayer/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/m-4-3-array-byt-plats",
+          "titel": "M 4.3 Array, Byt plats",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/nMDD2h1XCbc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/04-arrayer/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/04-arrayer/arrayer-presentation-genomgang",
+          "titel": "Arrayer, presentation genomgång",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1-eO5SzoBPANYbhLeUhwyOUW-DzlikZW5FS2aDVEvP64/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/04-arrayer/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/05-repetitionssatser",
+      "titel": "5 · Repetitionssatser",
+      "typ": "Moment",
+      "repofil": "programmering-1/05-repetitionssatser/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/05-repetitionssatser/formagor-och-innehall-for-repetitionssatser",
+          "titel": "Förmågor och innehåll för repetitionssatser",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/05-repetitionssatser/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1zDxXmI3PParxWaxc60TlfGnpRZDlnCFPD0nw5XRhJyU/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/repetitionssatser-i-korthet",
+          "titel": "Repetitionssatser i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/05-repetitionssatser/repetitionssatser-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/repetitionssatser",
+          "titel": "Repetitionssatser",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser.md",
+          "källor": [
+            {
+              "titel": "Original: Repetitionssatser",
+              "url": "https://docs.google.com/document/d/1JNmi4MHs80auWvvpU96S_IOyPzrIvcfSkdPlIMBJ3g8/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/05-repetitionssatser/repetitionssatser/switch-satsen",
+              "titel": "switch-satsen",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/uppgifter-om-repetitionssatser",
+          "titel": "Uppgifter om repetitionssatser",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/05-repetitionssatser/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1aa5raRxXOTrksESI87D2Gq3etcoiXP2rXGQYbGbcOkk/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/05-repetitionssatser/uppgifter-om-repetitionssatser/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/m-5-1-for-satsen",
+          "titel": "M 5.1 For-satsen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/NEBUQ0r8qSA"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/05-repetitionssatser/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/m-5-2-while-satsen",
+          "titel": "M 5.2 While-satsen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/FfDPaXMujZo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/05-repetitionssatser/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/m-5-3-do-while-satsen",
+          "titel": "M 5.3 Do-While-satsen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/7NjguJ0gZ4w"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/05-repetitionssatser/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/05-repetitionssatser/repetitionssatser-presentation-genomgang",
+          "titel": "Repetitionssatser, presentation genomgång",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1-2bx7jKyXaq5vlZY1GobBqUid91dIoRwaMi0-BhGafA/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/05-repetitionssatser/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/06-metoder",
+      "titel": "6 · Metoder",
+      "typ": "Moment",
+      "repofil": "programmering-1/06-metoder/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/06-metoder/formagor-och-innehall-for-metoder",
+          "titel": "Förmågor och innehåll för metoder",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/06-metoder/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1Kop0H4md9mMgS_7NnuXmWyy-EggY1kAvIvAoJLbjUWI/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/metoder-i-korthet",
+          "titel": "Metoder i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/06-metoder/metoder-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/06-metoder/metoder-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/06-metoder/metoder"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/metoder",
+          "titel": "Metoder",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/06-metoder/metoder.md",
+          "källor": [
+            {
+              "titel": "Original: Metoder",
+              "url": "https://docs.google.com/a/skola.engelholm.se/document/d/1PhNOAByxqAI1FXpovLaCqIxUuoDM4FlxdEQd2cji50U/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/uppgifter-om-metoder",
+          "titel": "Uppgifter om metoder",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/06-metoder/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1Eo69xd-Aa2bDlYFMf5czhEMI4nu8ZrDjn-8kTBzrlwg/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/06-metoder/uppgifter-om-metoder/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/06-metoder/metoder"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/m-6-1introduktion",
+          "titel": "M 6.1Introduktion",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/n4k9kvYsByo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/06-metoder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/m-6-2metoder-i-metoder",
+          "titel": "M 6.2Metoder i metoder",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/6MHJxyEL8Ds"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/06-metoder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/m-6-3",
+          "titel": "M 6.3",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/hTbXVcc4Flc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/06-metoder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/m-6-4",
+          "titel": "M 6.4",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/vWJ817wL-PI"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/06-metoder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/m-6-5",
+          "titel": "M 6.5",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/DpyfX67hqaE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/06-metoder/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/06-metoder/metoder-presentation-genomgang",
+          "titel": "Metoder, presentation genomgång",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1fz-tgO9jgF4z6rrbzDIzGnMsvnxvJY6_aLkQY8WF19Y/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/06-metoder/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/07-klasser-och-objekt",
+      "titel": "7 · Klasser och objekt",
+      "typ": "Moment",
+      "repofil": "programmering-1/07-klasser-och-objekt/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/07-klasser-och-objekt/formagor-och-innehall-for-klasser-och-objekt",
+          "titel": "Förmågor och innehåll för klasser och objekt",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/07-klasser-och-objekt/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1-8AhYr9Urn5lP95a2zbMeXr8_h82nrK3uTpU-aUP6T8/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-i-korthet",
+          "titel": "Klasser och objekt i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt",
+          "titel": "Klasser och objekt",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+          "källor": [
+            {
+              "titel": "Original: Klasser och objekt",
+              "url": "https://docs.google.com/document/d/12Vjq4qFyjm6mwVlU7xAm53C6OXC8CXzWQv_mw7uUP6M/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt/lejos-med-lego-mindstorms-ev3",
+              "titel": "leJOS med LEGO Mindstorms EV3",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1",
+          "titel": "Miniprojekt 3.1",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md",
+          "källor": [
+            {
+              "titel": "Original: Miniprojekt 3.1",
+              "url": "https://docs.google.com/document/d/1roeY69iNJXyB3zJUwda9dzYzWu6SHIIWkIjRWNjASNE/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1/lejos-med-lego-mindstorms-ev3",
+              "titel": "leJOS med LEGO Mindstorms EV3",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
+            },
+            {
+              "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1/klasser-och-objekt",
+              "titel": "Klasser och objekt",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
+            },
+            {
+              "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1/jas-39-gripen-kraschade-1989",
+              "titel": "JAS 39 Gripen kraschade 1989",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/java/line-following-med-lego-mindstorms/ett-jas-39-gripen-kraschar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt",
+          "titel": "Uppgifter om klasser och objekt",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/07-klasser-och-objekt/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1MXWP9Ps8Gzj9Ta32mS5qvBvaFj4ABoxzTCC_Lg3xB84/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
+            },
+            {
+              "id": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt/lejos-med-lego-mindstorms-ev3",
+              "titel": "leJOS med LEGO Mindstorms EV3",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
+            },
+            {
+              "id": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt/miniprojekt-3-1",
+              "titel": "Miniprojekt 3.1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/m-7-1-2-klasser-och-objekt-introduktion",
+          "titel": "M 7.1-2 Klasser och Objekt, Introduktion",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ixCgetfZ9Ww"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/m-7-3-egna-klasser",
+          "titel": "M 7.3 Egna Klasser",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/nBvhdqaSGn8"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/m-7-4-och-6-klassmetoder-och-klassdiagram",
+          "titel": "M 7.4 och 6 Klassmetoder och Klassdiagram",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/2p8aLvI6yHo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-presentation",
+          "titel": "Klasser och objekt, presentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/13mdxWyimFhb4XWCm9iFs2MpHXnma2LRxQh6FwE6R_9k/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/08-grafiskt-anvandargranssnitt",
+      "titel": "8 · Grafiskt användargränssnitt",
+      "typ": "Moment",
+      "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/formagor-och-innehall-for-grafiskt-anvandargranssnitt",
+          "titel": "Förmågor och innehåll för grafiskt användargränssnitt",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/13E8qrogSG5zenxbuJODy4rebGYQ8OGhqyaG1m0DDYBU/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/gui-med-java-i-korthet",
+          "titel": "GUI med Java i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/08-grafiskt-anvandargranssnitt/gui-med-java-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt",
+          "titel": "Grafiskt användargränssnitt",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
+          "källor": [
+            {
+              "titel": "Original: Grafiskt användargränssnitt",
+              "url": "https://docs.google.com/document/d/1-_qXk4Q5L8lCfycgZjpAvAAl-NGtd3dp0DmxtMfYrdY/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/uppgifter-om-grafiskt-anvandargranssnitt",
+          "titel": "Uppgifter om grafiskt användargränssnitt",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1va-O5XsRSUgdj79VwHJq5K_w1ngYp2XbPnmK9aYrUcc/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/08-grafiskt-anvandargranssnitt/uppgifter-om-grafiskt-anvandargranssnitt/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
+            },
+            {
+              "id": "programmering-1/08-grafiskt-anvandargranssnitt/uppgifter-om-grafiskt-anvandargranssnitt/uppgift-3",
+              "titel": "uppgift 3",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/06-metoder/uppgifter-om-metoder"
+            },
+            {
+              "id": "programmering-1/08-grafiskt-anvandargranssnitt/uppgifter-om-grafiskt-anvandargranssnitt/uppgift-4",
+              "titel": "uppgift 4",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/m-8-1-gui-med-java-grunder",
+          "titel": "M 8.1 GUI med Java, grunder",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/NG76qcQvSVA"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/m-8-2-kalkylatorn",
+          "titel": "M 8.2 Kalkylatorn",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/8IQvKX3eL18"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/08-grafiskt-anvandargranssnitt/gui-med-java-presentation",
+          "titel": "GUI med java, presentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1AjcpaDLeVWLMZC4VzskS46o_ap1_FsGHD36uhteIgDo/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/09-datastrukturer",
+      "titel": "9 · Datastrukturer",
+      "typ": "Moment",
+      "repofil": "programmering-1/09-datastrukturer/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/09-datastrukturer/datastrukturer-i-korthet",
+          "titel": "Datastrukturer i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/09-datastrukturer/datastrukturer-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/09-datastrukturer/datastrukturer-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/datastrukturer",
+          "titel": "Datastrukturer",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/09-datastrukturer/datastrukturer.md",
+          "källor": [
+            {
+              "titel": "Original: Datastrukturer",
+              "url": "https://docs.google.com/document/d/1nfh5WgQWH_5ksuz3Hq9gPs7mG3bT0MSZWBkcd7HTQrk/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/09-datastrukturer/datastrukturer/grafiskt-anvandargranssnitt",
+              "titel": "Grafiskt användargränssnitt",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
+            },
+            {
+              "id": "programmering-1/09-datastrukturer/datastrukturer/uppgift-4",
+              "titel": "uppgift 4",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/formagor-och-innehall-for-datastrukturer",
+          "titel": "Förmågor och innehåll för datastrukturer",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/09-datastrukturer/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1yeJjst8SNzSbNVmIgoOEwQxWD0U_RTOAkGD-G25Prvc/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/uppgifter-om-datastrukturer",
+          "titel": "Uppgifter om datastrukturer",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/09-datastrukturer/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1sSdceocxyiociExVLrRM49P_L4L-SyEit9JKUH0AnZs/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/09-datastrukturer/uppgifter-om-datastrukturer/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/m-9-1-intro-datastrukturer-och-arraylist",
+          "titel": "M 9.1 Intro Datastrukturer och ArrayList",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/2xp5lIm9vTk"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/09-datastrukturer/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/m-9-2-hashmap",
+          "titel": "M 9.2 HashMap",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Pb2cJxHtp4A"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/09-datastrukturer/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/m-9-3-queue-och-stack",
+          "titel": "M 9.3 Queue och Stack",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/RlfsNe_l0Pg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-1/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/09-datastrukturer/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/09-datastrukturer/datastrukturer-presentation",
+          "titel": "Datastrukturer, presentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1ijzxiUkcTjh0O-pJ8Z4p7IjPvGFOR_MtPNMdbWlPoFw/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/09-datastrukturer/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-1/10-algoritmer",
+      "titel": "10 · Algoritmer",
+      "typ": "Moment",
+      "repofil": "programmering-1/10-algoritmer/README.md",
+      "barn": [
+        {
+          "id": "programmering-1/10-algoritmer/algoritmer-i-korthet",
+          "titel": "Algoritmer i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/10-algoritmer/algoritmer-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-1/10-algoritmer/algoritmer-i-korthet/exemplet-med-medelvarde",
+              "titel": "exemplet med medelvärde",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/10-algoritmer/algoritmer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/10-algoritmer/algoritmer",
+          "titel": "Algoritmer",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/10-algoritmer/algoritmer.md",
+          "källor": [
+            {
+              "titel": "Original: Algoritmer",
+              "url": "https://docs.google.com/document/d/1F9n_y6XmfevvvIB4TAD0v4tqvLJqmnZR0P-bIpaYZiA/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/10-algoritmer/algoritmer/ovning-1-och-2",
+              "titel": "övning 1 och 2",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/10-algoritmer/ovningar-pa-sokning-och-sortering"
+            },
+            {
+              "id": "programmering-1/10-algoritmer/algoritmer/klassmetoder-och-klassvariabler",
+              "titel": "Klassmetoder och klassvariabler",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
+            },
+            {
+              "id": "programmering-1/10-algoritmer/algoritmer/google-rigorous-testing",
+              "titel": "Google, Rigorous testing",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/10-algoritmer/algoritmer.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/10-algoritmer/formagor-och-innehall-for-algoritmer",
+          "titel": "Förmågor och innehåll för algoritmer",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-1/10-algoritmer/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1HIz2CvboqKqSdvbb9DJDryf7LmcmRwl-RU8bEM2yYmA/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/10-algoritmer/ovningar-pa-sokning-och-sortering",
+          "titel": "Övningar på sökning och sortering",
+          "typ": "Övning",
+          "läge": "i-repot",
+          "repofil": "programmering-1/10-algoritmer/ovningar.md",
+          "källor": [
+            {
+              "titel": "Original: Övningar på sökning och sortering",
+              "url": "https://docs.google.com/document/d/1wDHYlk2dXbc53LZEVF6LXKuNViT7ohrcgpO2omqpo0c/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/10-algoritmer/ovningar-pa-sokning-och-sortering/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/10-algoritmer/algoritmer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/10-algoritmer/uppgifter-om-algoritmer",
+          "titel": "Uppgifter om algoritmer",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-1/10-algoritmer/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1HMaFH0oqZgFvdpoXmmtS903rEIGEP4KG9misYg0s2Pc/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-1/10-algoritmer/uppgifter-om-algoritmer/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/10-algoritmer/algoritmer"
+            }
+          ]
+        },
+        {
+          "id": "programmering-1/10-algoritmer/algoritmer-presentation",
+          "titel": "Algoritmer, presentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1oH_H_KdpopVgfqmKXiXgNPqqewsNmX83pqXtF616yAM/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (b592552)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b592552/programmering-1/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-1/10-algoritmer/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
+        }
+      ]
+    }
+  ],
+  "reprofil": "programmering-1/README.md"
+}

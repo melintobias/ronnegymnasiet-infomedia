@@ -123,6 +123,22 @@ Momentets egna dokument länkas bara under Läs mer med ankare till ett visst av
 ## Modernisering
 Befintligt material granskas regelbundet med skillen [`modernisera`](.claude/skills/modernisera/SKILL.md), som öppnar en PR per moment på grenen `modernisera/<kurs>/<moment>`.
 
+## Framstegsspårare
+
+Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med titel och antingen repofil eller URL. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`.
+
+| `läge` | Betydelse |
+|---------|-----------|
+| `i-repot` | Angiven fil eller kodmapp finns i repot. |
+| `kvar` | Ett känt arbete återstår. |
+| `okontrollerat` | Källan eller dess motsvarighet i repot behöver kontrolleras. |
+| `länkad` | Materialet hänvisar till en extern resurs. |
+| `externt` | Resursen hämtas avsiktligt från ett separat repo. |
+
+Beskriv uppföljning och konsekvens i `anteckning`. För en belagd avvikelse, ange bedömningen `Allvarlig`, `Övrig` eller `Bedömning återstår` i `avvikelse.bedömning`. Bedöm varje fall för sig. Stöd `avvikelse.tidpunkt` med en daterad källa när det går. Skriv annars `Tidpunkt ej belagd`. För jämförelsen används [repots skapandetid på GitHub](https://api.github.com/repos/melintobias/ronnegymnasiet-infomedia), 7 december 2026 kl. 13.40 svensk tid.
+
+GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) när en ändring där når `main`. Registret ska bara innehålla uppgifter och källhänvisningar som kan visas offentligt.
+
 ## Commits
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) på svenska, med scope `kurs,moment`:
 

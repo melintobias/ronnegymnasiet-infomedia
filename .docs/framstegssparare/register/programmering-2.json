@@ -1,0 +1,2419 @@
+{
+  "id": "programmering-2",
+  "titel": "Programmering 2",
+  "typ": "Kurs",
+  "källor": [
+    {
+      "titel": "Bygrens kursindex",
+      "url": "https://data.egyweb.se/kurser.html"
+    }
+  ],
+  "barn": [
+    {
+      "id": "programmering-2/kursplanering",
+      "titel": "Kursplanering",
+      "typ": "Planering",
+      "läge": "i-repot",
+      "repofil": "programmering-2/planering.md",
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        },
+        {
+          "titel": "Sparat original (f7742b3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/01-repetition-av-java",
+      "titel": "1 · Repetition av Java",
+      "typ": "Moment",
+      "repofil": "programmering-2/01-repetition-av-java/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/01-repetition-av-java/begrepp-i-kursen",
+          "titel": "Begrepp i kursen",
+          "typ": "Instuderingsfrågor",
+          "läge": "i-repot",
+          "repofil": "programmering-2/01-repetition-av-java/begrepp.md"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen",
+          "titel": "Betygskriterier för kursen",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/01-repetition-av-java/betygskriterier.md",
+          "barn": [
+            {
+              "id": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen/kursens-centrala-innehall",
+              "titel": "kursens centrala innehåll",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/centralt-innehall-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/centralt-innehall-for-kursen",
+          "titel": "Centralt innehåll för kursen",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/01-repetition-av-java/centralt-innehall.md"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/grafteori",
+          "titel": "Grafteori",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/01-repetition-av-java/grafteori.md",
+          "barn": [
+            {
+              "id": "programmering-2/01-repetition-av-java/grafteori/lankade-listor",
+              "titel": "Länkade listor",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/lankade-listor"
+            },
+            {
+              "id": "programmering-2/01-repetition-av-java/grafteori/depth-first-search",
+              "titel": "Depth-first search",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/Xmo6rlYxAxc"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/01-repetition-av-java/grafteori.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-2/01-repetition-av-java/grafteori/breadth-first-search",
+              "titel": "Breadth-first search",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/X-zQxuQD3x8"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/01-repetition-av-java/grafteori.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-2/01-repetition-av-java/grafteori/dijkstras-algoritm",
+              "titel": "Dijkstras algoritm",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/bwZTtCksf3E"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/01-repetition-av-java/grafteori.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-2/01-repetition-av-java/grafteori/heuristisk-sokning",
+              "titel": "Heuristisk sökning",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/u2WaTA0SLMI"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/01-repetition-av-java/grafteori.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-2/01-repetition-av-java/grafteori/grafteori-i-praktiken",
+              "titel": "Grafteori i praktiken",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/fordjupning-grafteori"
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1L9tKr5LfqfOGmAPrKjp8taQr4ZEAlNH3bv27tcFSt_8/edit"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/lankade-listor",
+          "titel": "Länkade listor",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/01-repetition-av-java/lankade-listor.md",
+          "barn": [
+            {
+              "id": "programmering-2/01-repetition-av-java/lankade-listor/generiska-klasser-i-java",
+              "titel": "Generiska klasser i Java",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1m-YiVdhYvwC0E2B7PzFNFANHDM025EAjD3j8HP4QhTM/edit"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/01-repetition-av-java/lankade-listor.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-2/01-repetition-av-java/lankade-listor/lankade-listor-i-praktiken",
+              "titel": "Länkade listor i praktiken",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/3eLnr1nusss"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/01-repetition-av-java/lankade-listor.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/07-diagramteknik-och-generiska-klasser/README.md"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1SuYvqO6-BOj1JJt25S6Z93kb4FxgQKzSLzuuH8DWkwI/edit"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/uppgifter-i-repetitionen-av-java",
+          "titel": "Uppgifter i repetitionen av Java",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/01-repetition-av-java/uppgifter.md"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/kom-igang-med-eclipse",
+          "titel": "Kom igång med Eclipse",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Rg9-zlFk7po"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/in-ut-matning-felhantering",
+          "titel": "In/ut-matning, felhantering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/LESyLnkOEao"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/array-falt-for-och-while",
+          "titel": "Array (fält), for och while",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/v7o9asY5Olk"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/villkorssatser",
+          "titel": "Villkorssatser",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/M9ldogOrw4g"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/grafik-och-spelbibliotek",
+          "titel": "Grafik- och spelbibliotek",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/git-med-eclipse",
+          "titel": "Git med Eclipse",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/01-introduktion/git-med-eclipse"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/git-med-eclipse-2",
+          "titel": "Git med Eclipse",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/01-introduktion/git-med-eclipse-2"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/fordjupning-grafteori",
+          "titel": "Fördjupning grafteori",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/grafteori.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/tilemap-spelprogrammering",
+          "titel": "TileMap, Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/tilemap-spelprogrammering-2",
+          "titel": "TileMap, Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Bdelwb6Yon8"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/kursplanering-for-programmering-1",
+          "titel": "Kursplanering för Programmering 1",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/kursplanering"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/java-i-komprimerat-format",
+          "titel": "Java i komprimerat format",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/01-introduktion/java-i-komprimerat-format"
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/arraylist",
+          "titel": "ArrayList",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/TxlQ0Jc3uSo"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/01-repetition-av-java/hashmap",
+          "titel": "HashMap",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/zQCaVOyczKY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/01-repetition-av-java/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/11-robotprogrammering",
+      "titel": "11 · Robotprogrammering med LEGO Mindstorms",
+      "typ": "Moment",
+      "barn": [
+        {
+          "id": "programmering-2/11-robotprogrammering/robotprogrammering-med-lego-mindstorms",
+          "titel": "Robotprogrammering med LEGO Mindstorms",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1152JdrwcKbyQBgnITLdvxkyWwrIz7salt4gx9b5ba4A/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/11-robotprogrammering/uppgifter",
+          "titel": "Uppgifter",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1-ZfBR07J8Q6KdHe1nGWsnvGjjT9rxntfF-SDD3CC4lE/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/11-robotprogrammering/formagor-och-innehall",
+          "titel": "Förmågor och innehåll",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1d4HlitwY2Vbso14bqa0Z7GZu8k-4zr5eIIsPIFCpf5Q/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/11-robotprogrammering/installation-av-tillagget-lejos",
+          "titel": "Installation av tillägget leJOS",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Em6k-41A1Eg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel",
+          "titel": "Robotikhandledning och leJOS-exempel",
+          "typ": "Genomgång",
+          "läge": "kvar",
+          "källor": [
+            {
+              "titel": "Ändring 49aac03",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/49aac03"
+            },
+            {
+              "titel": "Ärende #11",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/11"
+            }
+          ],
+          "anteckning": "Bearbetningen finns på en separat gren. leJOS-adressen för Eclipse ger 404. Beslut om plattform och provkörning på en robot återstår.",
+          "avvikelse": {
+            "bedömning": "Bedömning återstår",
+            "tidpunkt": "Tidpunkt ej belagd"
+          }
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/02-spelprogrammering-del-1",
+      "titel": "2 · Spelprogrammering del 1",
+      "typ": "Moment",
+      "repofil": "programmering-2/02-spelprogrammering-del-1/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/formagor-och-innehall-i-spelprogrammering-del-1",
+          "titel": "Förmågor och innehåll i spelprogrammering del 1",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1_97-xYJ50d-4fd1Z3GXSS2fDOvp5t9yntoV3-8A-6zw/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/formagor-och-innehall-i-spelprogrammering-del-1/betygskriterier-for-kursen",
+              "titel": "Betygskriterier för kursen",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/graphics",
+          "titel": "graphics",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/kod/graphics/README.md",
+          "källor": [
+            {
+              "titel": "Original: ship.png",
+              "url": "https://data.egyweb.se/graphics/ship.png"
+            },
+            {
+              "titel": "Original: alien.png",
+              "url": "https://data.egyweb.se/graphics/alien.png"
+            },
+            {
+              "titel": "Ändring 89184c3",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/89184c3"
+            },
+            {
+              "titel": "Ärende #13",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/13"
+            }
+          ],
+          "anteckning": "Dokumentation, exempel och resurser finns i repot. Själva JAR-filen länkas från originalplatsen enligt beslutet i det stängda ärendet."
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-i-korthet",
+          "titel": "Spelprogrammering i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-i-korthet/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1"
+            },
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-i-korthet/se-egy-graphics-v7-6-4-jar",
+              "titel": "se.egy.graphics.v7.6.4.jar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1",
+          "titel": "Grunderna i spelprogrammering del 1",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering.md",
+          "källor": [
+            {
+              "titel": "Original: Grunderna i spelprogrammering del 1",
+              "url": "https://docs.google.com/document/d/1YxpZ197jLSiEWjVO1158de8wzJCFFft5FdBOP-WzGsY/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1/playerimg-png",
+              "titel": "playerImg.png",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+            },
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar",
+              "titel": "se.egy.graphics.v7.6.4.jar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/uppgifter-i-spelprogrammering-del-1",
+          "titel": "Uppgifter i spelprogrammering del 1",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1bu3yYmCaDY06H014XOYZ1UKERz41kWiPTKxszeSdg9I/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/uppgifter-i-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1",
+              "titel": "Grunderna i spelprogrammering del 1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1"
+            },
+            {
+              "id": "programmering-2/02-spelprogrammering-del-1/uppgifter-i-spelprogrammering-del-1/ship-png",
+              "titel": "`ship.png`",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-del-1-1",
+          "titel": "Spelprogrammering del 1.1",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Soob30hQjPM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/02-spelprogrammering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-del-1-2",
+          "titel": "Spelprogrammering del 1.2",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/KcZxNMaxOFc"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/02-spelprogrammering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/presentation",
+          "titel": "Presentation",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1XF9lmSSXCDfZGOE5qeEquRietZstnYiiS-wr6_zmW-4/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/02-spelprogrammering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar",
+          "titel": "se.egy.graphics.v7.6.4.jar",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/02-spelprogrammering-del-1/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-bildspel.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/uppgifter.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/objektorienterad-programmering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/06-spelprogrammering-del-2/spelprogrammering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/03-objektorienterad-programmering-del-1",
+      "titel": "3 · Objektorienterad programmering del 1",
+      "typ": "Moment",
+      "repofil": "programmering-2/03-objektorienterad-programmering-del-1/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/formagor-och-innehall-i-objektorienterad-programmering",
+          "titel": "Förmågor och innehåll i objektorienterad programmering",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1xvRuSM33QHGo5D1miufUUYlIc_Nc028F8iFTbhwJfvQ/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/formagor-och-innehall-i-objektorienterad-programmering/betygskriterier-for-kursen",
+              "titel": "Betygskriterier för kursen",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt",
+          "titel": "Från klass till objekt",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt.md",
+          "barn": [
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt/de-tva-varianterna-av-squarecalc",
+              "titel": "de två varianterna av SquareCalc",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet",
+          "titel": "Gränssnitt i spelet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet.md",
+          "barn": [
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet/moment-2",
+              "titel": "moment 2",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1"
+            },
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet/exemplet-med-rektanglar",
+              "titel": "Exemplet med rektanglar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1",
+          "titel": "Objektorienterad programmering del 1",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering.md",
+          "källor": [
+            {
+              "titel": "Original: Objektorienterad programmering",
+              "url": "https://docs.google.com/document/d/19_wYEGKFvwaRsIlnwptLudatNZMBLqIVVaUPmvjX9AM/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1/grundlaggande-objektorienterad-programmering-fran-programmering-1",
+              "titel": "grundläggande objektorienterad programmering från Programmering 1",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/12Vjq4qFyjm6mwVlU7xAm53C6OXC8CXzWQv_mw7uUP6M/edit"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1/se-egy-graphics-v7-6-4-jar",
+              "titel": "se.egy.graphics.v7.6.4.jar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/uppgifter-i-objektorienterad-programmering-del-1",
+          "titel": "Uppgifter i objektorienterad programmering del 1",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1kUmrfjGCm1DYTM2TTOsmAGYA92-7qbIo1OYbdvYFOUk/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/uppgifter-i-objektorienterad-programmering-del-1/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1"
+            },
+            {
+              "id": "programmering-2/03-objektorienterad-programmering-del-1/uppgifter-i-objektorienterad-programmering-del-1/se-egy-graphics-v7-6-4-jar",
+              "titel": "se.egy.graphics.v7.6.4.jar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/oop-grunderna",
+          "titel": "OOP Grunderna",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/2oY7uV_cntY"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/klassen-rectangle",
+          "titel": "Klassen Rectangle",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/g_zJjuvXMwA"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-interface",
+          "titel": "Gränssnitt, interface",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/cR2NnxWgkj4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/interface-polymorfism-och-grafik",
+          "titel": "Interface, polymorfism och Grafik",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/cPiD_Zm8JYQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/03-objektorienterad-programmering-del-1/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/presentation-oop",
+          "titel": "Presentation OOP",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1XSxPH36q7v2nPJvJOk_6vkwLggftQe0yEGPr6RihInE/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/presentation-granssnitt-spelet",
+          "titel": "Presentation Gränssnitt, spelet",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1ZWoEbJ8AA10NLngz7favrOaAyicjQwcsGCBIMwJ1eHw/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/03-objektorienterad-programmering-del-1/se-egy-graphics-v7-6-4-jar",
+          "titel": "se.egy.graphics.v7.6.4.jar",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/04-miniprojekt-1",
+      "titel": "4 · Miniprojekt 1",
+      "typ": "Moment",
+      "repofil": "programmering-2/04-miniprojekt-1/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/04-miniprojekt-1/entity-en-klass-for-spelfigurer",
+          "titel": "Entity – en klass för spelfigurer",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/04-miniprojekt-1/entity.md",
+          "källor": [
+            {
+              "titel": "Original: Klassen Entity representerar en spelfigur",
+              "url": "https://docs.google.com/document/d/1r0rJyowJm4IPjU1VKkkeiqMXA6ch1TRZj_3GW5-kHHo/edit?usp=sharing"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/04-miniprojekt-1/grunderna-i-spelprogrammering-2",
+          "titel": "Grunderna i spelprogrammering 2",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1FhzNLZECuqD3OWbF8mliteDqC9hnZF58cDNWVqIt4kI/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/04-miniprojekt-1/uppgifter",
+          "titel": "Uppgifter",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1Q5aKM1jcnNzbyvivLu1dtABCWCd4266qtrI9wKn4rdI/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/04-miniprojekt-1/formagor-och-innehall",
+          "titel": "Förmågor och innehåll",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1cer3sca_xFrIlR34dp_RMdwtUZ1b6CNLDm3igYG9KZ8/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/04-miniprojekt-1/grunderna-i-spelprogrammering-del-1",
+          "titel": "Grunderna i spelprogrammering del 1",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1"
+        },
+        {
+          "id": "programmering-2/04-miniprojekt-1/granssnitt-i-spelet",
+          "titel": "Gränssnitt i spelet",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/05-objektorienterad-programmering-del-2",
+      "titel": "5 · Objektorienterad programmering del 2",
+      "typ": "Moment",
+      "repofil": "programmering-2/05-objektorienterad-programmering-del-2/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/objektorienterad-programmering-del-2",
+          "titel": "Objektorienterad programmering del 2",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/05-objektorienterad-programmering-del-2/objektorienterad-programmering.md",
+          "källor": [
+            {
+              "titel": "Original: Objektorienterad programmering del 2",
+              "url": "https://docs.google.com/document/d/1jsZxXzENtXwMYWBZov2zse9ciHd9aq9PpS-HSQeW4EA/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/05-objektorienterad-programmering-del-2/objektorienterad-programmering-del-2/person",
+              "titel": "Person",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt"
+            },
+            {
+              "id": "programmering-2/05-objektorienterad-programmering-del-2/objektorienterad-programmering-del-2/spelbiblioteket",
+              "titel": "spelbiblioteket",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter-i-objektorienterad-programmering-del-2",
+          "titel": "Uppgifter i objektorienterad programmering del 2",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1qbvLgoilxgGgH7scOhHKX1q42qa8Dwue5kTaTd5F_bE/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter-i-objektorienterad-programmering-del-2/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/05-objektorienterad-programmering-del-2/objektorienterad-programmering-del-2"
+            },
+            {
+              "id": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter-i-objektorienterad-programmering-del-2/miniprojektet",
+              "titel": "miniprojektet",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/04-miniprojekt-1/entity-en-klass-for-spelfigurer"
+            },
+            {
+              "id": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter-i-objektorienterad-programmering-del-2/ship-png",
+              "titel": "ship.png",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/formagor-och-innehall",
+          "titel": "Förmågor och innehåll",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/formagor-och-innehall-i-objektorienterad-programmering"
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/ship-png",
+          "titel": "ship.png",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/arv-teoretisk-beskrivning",
+          "titel": "Arv, teoretisk beskrivning",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/eBGWct_BQuk"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/arv-i-praktiken-del-1-person-klassen",
+          "titel": "Arv i praktiken del 1, Person-klassen",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/cGKIR9mqqOw"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/arv-i-praktiken-del-2-shape-och-abstrakta-klasser",
+          "titel": "Arv i praktiken del 2, Shape och abstrakta klasser",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/nid2QP-6Dv4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/polymorfism-och-dynamisk-bindning",
+          "titel": "Polymorfism och dynamisk bindning",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/FnlNdLAxza4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/abstrakta-klassen-shape",
+          "titel": "Abstrakta klassen Shape",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/7724BwvYC0c"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/klassen-circle",
+          "titel": "Klassen Circle",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/YMaYRJ_553w"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/rectangle-och-square",
+          "titel": "Rectangle och Square",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/kKLv5dVQ3vg"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/polymorfism-och-dynamisk-bindning-tidigare-genomgang",
+          "titel": "Polymorfism och dynamisk bindning, tidigare genomgång",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/QxZxYJi8C1o"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/05-objektorienterad-programmering-del-2/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/06-spelprogrammering-del-2",
+      "titel": "6 · Spelprogrammering del 2",
+      "typ": "Moment",
+      "repofil": "programmering-2/06-spelprogrammering-del-2/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/formagor-och-innehall-i-spelprogrammering-del-2",
+          "titel": "Förmågor och innehåll i spelprogrammering del 2",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/06-spelprogrammering-del-2/formagor-och-innehall.md",
+          "barn": [
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/formagor-och-innehall-i-spelprogrammering-del-2/kursens-gemensamma-betygskriterier",
+              "titel": "kursens gemensamma betygskriterier",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/rymdskepp",
+          "titel": "rymdskepp",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/06-spelprogrammering-del-2/kod/rymdskepp/"
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2",
+          "titel": "Grunderna i spelprogrammering del 2",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/06-spelprogrammering-del-2/spelprogrammering.md",
+          "barn": [
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2/moment-2",
+              "titel": "moment 2",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/grunderna-i-spelprogrammering-del-1"
+            },
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2/entity-java",
+              "titel": "Entity.java",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/06-spelprogrammering-del-2/rymdskepp"
+            },
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2/ship-png",
+              "titel": "ship.png",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+            },
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2/se-egy-graphics-v7-6-4-jar",
+              "titel": "se.egy.graphics.v7.6.4.jar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/uppgifter-i-spelprogrammering-del-2",
+          "titel": "Uppgifter i spelprogrammering del 2",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/06-spelprogrammering-del-2/uppgifter.md",
+          "barn": [
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/uppgifter-i-spelprogrammering-del-2/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2"
+            },
+            {
+              "id": "programmering-2/06-spelprogrammering-del-2/uppgifter-i-spelprogrammering-del-2/alien-png",
+              "titel": "alien.png",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/ship-png",
+          "titel": "ship.png",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/entity-och-shipentity",
+          "titel": "Entity och ShipEntity",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/P1tgU2ebp_o"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/06-spelprogrammering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/gamemain-spellogiken",
+          "titel": "GameMain, Spellogiken",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/36OI4ZlJrfU"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/06-spelprogrammering-del-2/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/06-spelprogrammering-del-2/fps",
+          "titel": "FPS",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/pMpCAbiLeww"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/06-spelprogrammering-del-2/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/07-diagramteknik-och-generiska-klasser",
+      "titel": "7 · Diagramteknik och generiska klasser",
+      "typ": "Moment",
+      "repofil": "programmering-2/07-diagramteknik-och-generiska-klasser/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser",
+          "titel": "Diagramteknik och generiska klasser",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser.md",
+          "källor": [
+            {
+              "titel": "Original: Diagramteknik och generiska klasser",
+              "url": "https://docs.google.com/document/d/1m-YiVdhYvwC0E2B7PzFNFANHDM025EAjD3j8HP4QhTM/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser/spelexemplet",
+              "titel": "spelexemplet",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2"
+            },
+            {
+              "id": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser/lankade-listor",
+              "titel": "Länkade listor",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/lankade-listor"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/07-diagramteknik-och-generiska-klasser/formagor-och-innehall-i-diagramteknik-och-generiska-klasser",
+          "titel": "Förmågor och innehåll i diagramteknik och generiska klasser",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/07-diagramteknik-och-generiska-klasser/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/19Ub-oKmrtJJ8u5XtT2VMOoq-uNu-gKDFtLm72bDkkTQ/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/07-diagramteknik-och-generiska-klasser/formagor-och-innehall-i-diagramteknik-och-generiska-klasser/kursens-gemensamma-betygskriterier",
+              "titel": "kursens gemensamma betygskriterier",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/07-diagramteknik-och-generiska-klasser/uppgifter-i-diagramteknik-och-generiska-klasser",
+          "titel": "Uppgifter i diagramteknik och generiska klasser",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/07-diagramteknik-och-generiska-klasser/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1DL8Ey665Hmq0jiXIzjTa8kPDO-KECjguSuY1DgqGi-0/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/07-diagramteknik-och-generiska-klasser/uppgifter-i-diagramteknik-och-generiska-klasser/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser"
+            },
+            {
+              "id": "programmering-2/07-diagramteknik-och-generiska-klasser/uppgifter-i-diagramteknik-och-generiska-klasser/person-i-moment-3",
+              "titel": "Person i moment 3",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/07-diagramteknik-och-generiska-klasser/lankade-listor",
+          "titel": "Länkade listor",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/01-repetition-av-java/lankade-listor/lankade-listor-i-praktiken"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/08-spelprogrammering-del-3",
+      "titel": "8 · Spelprogrammering del 3",
+      "typ": "Moment",
+      "repofil": "programmering-2/08-spelprogrammering-del-3/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/08-spelprogrammering-del-3/formagor-och-innehall-i-spelprogrammering-del-3",
+          "titel": "Förmågor och innehåll i spelprogrammering del 3",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/08-spelprogrammering-del-3/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1JThucBzmQpvpuKw3tr0-iKsBRdg6iag4X__7k276diM/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/08-spelprogrammering-del-3/formagor-och-innehall-i-spelprogrammering-del-3/kursens-gemensamma-betygskriterier",
+              "titel": "kursens gemensamma betygskriterier",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/08-spelprogrammering-del-3/grunderna-i-spelprogrammering-del-3",
+          "titel": "Grunderna i spelprogrammering del 3",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/08-spelprogrammering-del-3/spelprogrammering.md",
+          "källor": [
+            {
+              "titel": "Original: Grunderna i spelprogrammering del 3",
+              "url": "https://docs.google.com/document/d/1owwa_WnTnxYphPZhlCMjMVGixxMb1UFVlapNLvoe2Ac/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/08-spelprogrammering-del-3/grunderna-i-spelprogrammering-del-3/missile-png",
+              "titel": "missile.png",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/08-spelprogrammering-del-3/uppgifter-i-spelprogrammering-del-3",
+          "titel": "Uppgifter i spelprogrammering del 3",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/08-spelprogrammering-del-3/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1RrrcjxoQPy5BgFq810c3x4ISldML5sZM5O_t92tXjZc/edit#"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/08-spelprogrammering-del-3/uppgifter-i-spelprogrammering-del-3/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/08-spelprogrammering-del-3/grunderna-i-spelprogrammering-del-3"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/08-spelprogrammering-del-3/missile-png",
+          "titel": "missile.png",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+        },
+        {
+          "id": "programmering-2/08-spelprogrammering-del-3/placering-av-tilemap-presentationen-och-fordjupningsfilmen",
+          "titel": "Placering av TileMap-presentationen och fördjupningsfilmen",
+          "typ": "Uppföljning",
+          "läge": "kvar",
+          "anteckning": "Placeringen behöver avgöras.",
+          "källor": [
+            {
+              "titel": "Ärende #12",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/12"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/09-mvc-och-separation-av-logik",
+      "titel": "9 · MVC och separation av logik",
+      "typ": "Moment",
+      "repofil": "programmering-2/09-mvc-och-separation-av-logik/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/formagor-och-innehall-i-mvc-och-separation-av-logik",
+          "titel": "Förmågor och innehåll i MVC och separation av logik",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1wlnIlqNhDig4gOW6dcRNECiGbv4X-bpD5fprFDg0cXk/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/formagor-och-innehall-i-mvc-och-separation-av-logik/kursens-gemensamma-betygskriterier",
+              "titel": "kursens gemensamma betygskriterier",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-prov",
+          "titel": "mvc-prov",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/kod/mvc-prov/"
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-spel",
+          "titel": "mvc-spel",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/kod/mvc-spel/"
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-i-korthet",
+          "titel": "MVC i korthet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-bildspel.md",
+          "barn": [
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-i-korthet/bygg-en-egen-vy",
+              "titel": "Bygg en egen vy",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik",
+          "titel": "MVC och separation av logik",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik.md",
+          "källor": [
+            {
+              "titel": "Original: MVC och separation av logik",
+              "url": "https://docs.google.com/document/d/10pEL8jRU_TOXXxt17UUOhx8PB67FowlaFRVZvv5lkZU/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik/gameview-java",
+              "titel": "GameView.java",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-spel"
+            },
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik/entity-java",
+              "titel": "Entity.java",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/06-spelprogrammering-del-2/rymdskepp"
+            },
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik/bildresurs-och-resurssokvag-som-i-moment-6",
+              "titel": "bildresurs och resurssökväg som i moment 6",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov-i-objektorienterad-spelprogrammering-med-mvc",
+          "titel": "Praktiskt prov i objektorienterad spelprogrammering med MVC",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov.md",
+          "barn": [
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov-i-objektorienterad-spelprogrammering-med-mvc/mvc-och-separation-av-logik",
+              "titel": "MVC och separation av logik",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik"
+            },
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov-i-objektorienterad-spelprogrammering-med-mvc/se-egy-graphics-v7-6-4-jar",
+              "titel": "se.egy.graphics.v7.6.4.jar",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/uppgifter-i-mvc-och-separation-av-logik",
+          "titel": "Uppgifter i MVC och separation av logik",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1Ab5oE9Nhwps9PCKSygIGPDZ5cHkmfnZXet-THYy9cZo/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/09-mvc-och-separation-av-logik/uppgifter-i-mvc-och-separation-av-logik/genomgangen",
+              "titel": "genomgången",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-teori-hur-fungerar-det",
+          "titel": "MVC - Teori, hur fungerar det?",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/gS3L3eeAGdI"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/09-mvc-och-separation-av-logik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-arkitekturen-i-praktiken",
+          "titel": "MVC Arkitekturen i praktiken",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/VIxuq4G4OM0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/09-mvc-och-separation-av-logik/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-presentation-fran-filmerna",
+          "titel": "MVC Presentation från filmerna",
+          "typ": "Resurs",
+          "läge": "okontrollerat",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1yJWQuNSkxpbb7LvRfXZBHeF-C_73l-sSDcSw4htmFMU/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (f7742b3)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/09-mvc-och-separation-av-logik/fortydligande-kring-spelet-och-projektet",
+          "titel": "Förtydligande kring spelet och projektet",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/fortydligande-kring-spelet-och-projektet"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/10-kommunikation-over-internet",
+      "titel": "10 · Kommunikation över internet",
+      "typ": "Moment",
+      "repofil": "programmering-2/10-kommunikation-over-internet/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/formagor-och-innehall-i-kommunikation-over-internet",
+          "titel": "Förmågor och innehåll i kommunikation över internet",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/formagor-och-innehall.md",
+          "källor": [
+            {
+              "titel": "Original: Förmågor och innehåll",
+              "url": "https://docs.google.com/document/d/1nXbvKKlR7mWYZSjpvwciAfLOdKalaGWFAYX4JEsRaPw/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/10-kommunikation-over-internet/formagor-och-innehall-i-kommunikation-over-internet/kursens-gemensamma-betygskriterier",
+              "titel": "kursens gemensamma betygskriterier",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/chatt",
+          "titel": "chatt",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/kod/chatt/"
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/chattklient",
+          "titel": "chattklient",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/kod/chattklient/"
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/eko",
+          "titel": "eko",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/kod/eko/"
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/spelklient",
+          "titel": "spelklient",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/kod/spelklient/"
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/spelserver",
+          "titel": "spelserver",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/kod/spelserver/"
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet",
+          "titel": "Kommunikation över internet",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet.md",
+          "källor": [
+            {
+              "titel": "Original: Kommunikation över internet",
+              "url": "https://docs.google.com/document/d/1YDBO9jWUId_rFolmQv0pKSe3Nj9MteziTLcEgNe07IY/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet/socket-del-1",
+              "titel": "Socket del 1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/10-kommunikation-over-internet/socket-del-1"
+            },
+            {
+              "id": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet/undantag",
+              "titel": "Undantag",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/10-kommunikation-over-internet/undantag"
+            },
+            {
+              "id": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet/klassen-playerthread",
+              "titel": "Klassen PlayerThread",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/10-kommunikation-over-internet/klassen-playerthread"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/uppgifter-i-kommunikation-over-internet",
+          "titel": "Uppgifter i kommunikation över internet",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/10-kommunikation-over-internet/uppgifter.md",
+          "källor": [
+            {
+              "titel": "Original: Uppgifter",
+              "url": "https://docs.google.com/document/d/1vtvP1t_jiIdHj-2aJh9rTcH9R5ySJvmRnWIVcWLEfB8/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "programmering-2/10-kommunikation-over-internet/uppgifter-i-kommunikation-over-internet/kommunikation-over-internet",
+              "titel": "Kommunikation över internet",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet"
+            },
+            {
+              "id": "programmering-2/10-kommunikation-over-internet/uppgifter-i-kommunikation-over-internet/kod-chattklient",
+              "titel": "`kod/chattklient`",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-2/10-kommunikation-over-internet/chattklient"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/gameclient-jar-for-test-mot-servern",
+          "titel": "GameClient.jar för test mot servern",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://drive.google.com/file/d/1XEmUpPGYqjwJEjj0LvOiWOlGIAq54gjw/view?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/introduktion",
+          "titel": "Introduktion",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/5cSsYsjicGw"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/socket-del-1",
+          "titel": "Socket del 1",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/-1K7J9m76V4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/socket-del-2-och-tradar",
+          "titel": "Socket del 2 och trådar",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/uIv3k2zY0xg"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/enkel-chat-och-synchronized",
+          "titel": "Enkel chat och synchronized",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/j217TWKA-mQ"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/synchronized-i-praktiken-och-volatile",
+          "titel": "Synchronized i praktiken och volatile",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Pz9n1gTb9P8"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/undantag",
+          "titel": "Undantag",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/D7yKw9MQjRM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/introduktion-till-spelservern",
+          "titel": "Introduktion till spelservern",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/nnasz83WEM4"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/klasserna-gameserver-och-player",
+          "titel": "Klasserna GameServer och Player",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/ln_z_LuPH2Y"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/klassen-playerthread",
+          "titel": "Klassen PlayerThread",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/oDs6HBztPCM"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/introduktion-spelet-klienten",
+          "titel": "Introduktion, spelet/klienten",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/gobSTimcuRE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/gameframe-vy",
+          "titel": "GameFrame, vy",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Hkx75Tb39xE"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/player-och-communicator-modell",
+          "titel": "Player och Communicator, modell",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/GlodCfWpJK0"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/10-kommunikation-over-internet/gamecontroller-styrenhet",
+          "titel": "GameController, styrenhet",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/mp1feRN_j58"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/10-kommunikation-over-internet/README.md"
+            }
+          ]
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/12-slutprojekt",
+      "titel": "12 · Slutprojekt",
+      "typ": "Moment",
+      "repofil": "programmering-2/12-slutprojekt/README.md",
+      "barn": [
+        {
+          "id": "programmering-2/12-slutprojekt/kommunikation-over-internet",
+          "titel": "Kommunikation över internet",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/10-kommunikation-over-internet/kommunikation-over-internet"
+        },
+        {
+          "id": "programmering-2/12-slutprojekt/kursens-gemensamma-betygskriterier",
+          "titel": "Kursens gemensamma betygskriterier",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+        }
+      ],
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/fortydligande-kring-spelet-och-projektet",
+      "titel": "Förtydligande kring spelet och projektet",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/IqScdt5L1wQ"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "programmering-2/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "programmering-2/09-mvc-och-separation-av-logik/README.md"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/uppgifter",
+      "titel": "Uppgifter",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1OLzr_QGHgcpDyOCjhk6YMJt1eHewwNP1tXqMXFBAvKQ/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (f7742b3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/uppgifter-och-bedomning",
+      "titel": "Uppgifter och Bedömning",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://docs.google.com/document/d/1mIbocuRPr4N_ZVhN-c3AGMo3nPTdYpuzLOwyOySW7vg/edit?usp=sharing"
+        },
+        {
+          "titel": "Sparat original (f7742b3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/projektet",
+      "titel": "Projektet",
+      "typ": "Resurs",
+      "läge": "okontrollerat",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://data.egyweb.se/mvc/MVC-OOP-Uppgift-2024.zip"
+        },
+        {
+          "titel": "Sparat original (f7742b3)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "programmering-2/betygskriterier",
+      "titel": "Betygskriterier",
+      "typ": "Hänvisning",
+      "hänvisning": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen"
+    },
+    {
+      "id": "programmering-2/centralt-innehall",
+      "titel": "Centralt innehåll",
+      "typ": "Hänvisning",
+      "hänvisning": "programmering-2/01-repetition-av-java/centralt-innehall-for-kursen"
+    },
+    {
+      "id": "programmering-2/grafik-och-spelbiblioteket",
+      "titel": "Grafik- och spelbiblioteket",
+      "typ": "Hänvisning",
+      "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
+    }
+  ],
+  "reprofil": "programmering-2/README.md"
+}

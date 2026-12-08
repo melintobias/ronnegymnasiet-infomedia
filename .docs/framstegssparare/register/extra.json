@@ -1,0 +1,304 @@
+{
+  "id": "extra",
+  "titel": "Extra",
+  "typ": "Samling",
+  "källor": [
+    {
+      "titel": "Bygrens resursindex",
+      "url": "https://data.egyweb.se/resurser.html"
+    }
+  ],
+  "barn": [
+    {
+      "id": "extra/docker",
+      "titel": "Docker Compose",
+      "typ": "Grupp",
+      "repofil": "extra/docker/README.md",
+      "barn": [
+        {
+          "id": "extra/docker/introduktion-till-php-och-docker",
+          "titel": "Introduktion till PHP och Docker",
+          "typ": "Hänvisning",
+          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker"
+        },
+        {
+          "id": "extra/docker/docker-lemp-v-2-x",
+          "titel": "docker-lemp-v-2.x",
+          "typ": "Hänvisning",
+          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+        },
+        {
+          "id": "extra/docker/docker-lemp",
+          "titel": "docker-lemp",
+          "typ": "Hänvisning",
+          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/docker-lemp-webbserve"
+        },
+        {
+          "id": "extra/docker/installera-och-kom-igang-med-docker",
+          "titel": "Installera och kom igång med Docker",
+          "typ": "Hänvisning",
+          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m0-teori-med-docker"
+        }
+      ]
+    },
+    {
+      "id": "extra/frontend",
+      "titel": "Frontend",
+      "typ": "Grupp",
+      "repofil": "extra/frontend/README.md",
+      "barn": [
+        {
+          "id": "extra/frontend/sveltekit",
+          "titel": "SvelteKit",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit"
+        },
+        {
+          "id": "extra/frontend/sveltekit-och-api",
+          "titel": "SvelteKit och API",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
+        },
+        {
+          "id": "extra/frontend/snabbguide-till-sveltekit",
+          "titel": "Snabbguide till SvelteKit",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-2/02-sveltekit/snabbguide-till-sveltekit"
+        },
+        {
+          "id": "extra/frontend/sveltekit-alla-filmer",
+          "titel": "SvelteKit, alla filmer",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://www.youtube.com/playlist?list=PLPxl6vmRCX-tgtOfIlBXkQduFH_A6nL9g"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/frontend/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra/git",
+      "titel": "Git, Gitea och GitHub",
+      "typ": "Grupp",
+      "repofil": "extra/git/README.md",
+      "barn": [
+        {
+          "id": "extra/git/git-med-github",
+          "titel": "Git med GitHub",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+        },
+        {
+          "id": "extra/git/github-med-ssh-nycklar",
+          "titel": "GitHub med SSH-nycklar",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar"
+        },
+        {
+          "id": "extra/git/skolans-gitea",
+          "titel": "Skolans Gitea",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://gitea.egyweb.se"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/git/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra/java",
+      "titel": "Java",
+      "typ": "Grupp",
+      "repofil": "extra/java/README.md",
+      "barn": [
+        {
+          "id": "extra/java/line-following",
+          "titel": "line-following",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "extra/java/kod/line-following/README.md"
+        },
+        {
+          "id": "extra/java/line-following-med-lego-mindstorms",
+          "titel": "Line following med Lego Mindstorms",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/java/line-following.md",
+          "barn": [
+            {
+              "id": "extra/java/line-following-med-lego-mindstorms/linefollowingev3-java",
+              "titel": "`LineFollowingEV3.java`",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/java/line-following"
+            },
+            {
+              "id": "extra/java/line-following-med-lego-mindstorms/ett-jas-39-gripen-kraschar",
+              "titel": "ett JAS 39 Gripen kraschar",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.youtube.com/watch?v=k6yVU_yYtEc"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/java/line-following.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit"
+            }
+          ]
+        },
+        {
+          "id": "extra/java/java-i-komprimerat-format",
+          "titel": "Java i komprimerat format",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/01-introduktion/java-i-komprimerat-format"
+        },
+        {
+          "id": "extra/java/lankade-listor",
+          "titel": "Länkade listor",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/01-repetition-av-java/lankade-listor"
+        },
+        {
+          "id": "extra/java/grafteori",
+          "titel": "Grafteori",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/01-repetition-av-java/grafteori"
+        }
+      ]
+    },
+    {
+      "id": "extra/manjaro-linux",
+      "titel": "Manjaro Linux",
+      "typ": "Grupp",
+      "repofil": "extra/manjaro-linux/README.md",
+      "barn": [
+        {
+          "id": "extra/manjaro-linux/installation-av-manjaro",
+          "titel": "Installation av Manjaro",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/manjaro-linux/installation-av-manjaro.md",
+          "barn": [
+            {
+              "id": "extra/manjaro-linux/installation-av-manjaro/introduktion-till-programmering-1",
+              "titel": "Introduktion till Programmering 1",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
+            },
+            {
+              "id": "extra/manjaro-linux/installation-av-manjaro/windows-10-repair-efi-partition",
+              "titel": "Windows 10 - Repair EFI Partition",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.youtube.com/watch?v=l_I4K2-Rr_Y"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/manjaro-linux/installation-av-manjaro.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/manjaro-linux/installation-av-manjaro/manjaro-dual-boot-with-windows-10",
+              "titel": "Manjaro: dual boot with Windows 10",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.youtube.com/watch?v=bpmYrZHNfx0"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/manjaro-linux/installation-av-manjaro.md"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1K_hG2d9DgzlTUfc_Y_dyHp6Sw5-1rxWA5Rcd3Y5LtcM/edit"
+            }
+          ]
+        },
+        {
+          "id": "extra/manjaro-linux/linux-filsystemet-och-terminalen",
+          "titel": "Linux, filsystemet och terminalen",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling"
+        },
+        {
+          "id": "extra/manjaro-linux/create-manjaro-linux-bootable-flash-drive-on-windows-using-rufus-software",
+          "titel": "Create Manjaro Linux Bootable Flash Drive on Windows using Rufus software",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/cGERbZ7sqg4"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/manjaro-linux/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra/ovrigt",
+      "titel": "Övrigt",
+      "typ": "Grupp",
+      "repofil": "extra/ovrigt/README.md",
+      "barn": [
+        {
+          "id": "extra/ovrigt/inriktning-informations-och-medieteknik",
+          "titel": "Inriktning Informations- och medieteknik",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/e/2PACX-1vRwtLQW1eLViOraWORjzl8nrWy0xvFF9x6n0FynVsRjOw5zNPH5ZVGcgrRODiYLVzzdBTYgU9-694EZ/pub?start=true&loop=true&delayms=10000"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/ovrigt/README.md"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

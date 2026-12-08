@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Framstegsspårare · Rönnegymnasiet Infomedia</title>
+    <link rel="stylesheet" href="stil.css">
+    <script defer src="sparare.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p><a href="https://github.com/melintobias/ronnegymnasiet-infomedia">Rönnegymnasiet Infomedia</a></p>
+        <h1>Framstegsspårare</h1>
+        <p>Följ kursernas material, beroenden och återstående arbete.</p>
+      </header>
+      <form id="filter" hidden>
+        <label>Sök
+          <input id="sok" type="search" placeholder="Dokument, moment eller ärende">
+        </label>
+        <label>Migrering
+          <select id="lage">
+            <option value="">Alla lägen</option>
+            <option value="i-repot">Finns i repot</option>
+            <option value="kvar">Återstår</option>
+            <option value="okontrollerat">Ej färdigkontrollerat</option>
+            <option value="länkad">Länkat</option>
+            <option value="externt">Avsiktligt externt</option>
+          </select>
+        </label>
+        <label>Belagd avvikelse
+          <select id="avvikelse">
+            <option value="">Alla poster</option>
+            <option value="belagd">Alla belagda avvikelser</option>
+            <option>Allvarlig</option>
+            <option>Övrig</option>
+            <option>Bedömning återstår</option>
+            <option value="efter">Belagd efter repots skapande</option>
+          </select>
+        </label>
+      </form>
+      <details class="guide">
+        <summary>Så läser du spåraren</summary>
+        <ul>
+          <li><strong>Finns i repot</strong> anger en dokumenterad repofil eller kodmapp. Innehållet kan fortfarande ha uppföljning.</li>
+          <li><strong>Återstår</strong> anger ett känt arbete, till exempel en saknad bilaga eller en migrering som ligger på en separat gren.</li>
+          <li><strong>Ej färdigkontrollerat</strong> anger att källan eller dess motsvarighet i repot behöver undersökas.</li>
+          <li><strong>Länkat</strong> anger att materialet hänvisar till en extern resurs. <strong>Avsiktligt externt</strong> anger ett separat repo som hämtas från sin egen källa.</li>
+          <li>Allvarligheten bedöms från fall till fall. Om en avvikelse är belagd visas även vad källorna säger om tidpunkten.</li>
+        </ul>
+      </details>
+      <p id="status" role="status">Läser registret …</p>
+      <noscript><p>Aktivera JavaScript för att läsa och filtrera registret.</p></noscript>
+      <div id="trad"></div>
+    </main>
+  </body>
+</html>

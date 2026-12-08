@@ -1,0 +1,2719 @@
+{
+  "id": "webbserverprogrammering-1",
+  "titel": "Webbserverprogrammering 1",
+  "typ": "Kurs",
+  "källor": [
+    {
+      "titel": "Bygrens kursindex",
+      "url": "https://data.egyweb.se/kurser.html"
+    }
+  ],
+  "barn": [
+    {
+      "id": "webbserverprogrammering-1/kursplanering",
+      "titel": "Kursplanering",
+      "typ": "Planering",
+      "läge": "i-repot",
+      "repofil": "webbserverprogrammering-1/planering.md",
+      "källor": [
+        {
+          "titel": "Publicerad originalplanering",
+          "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+        },
+        {
+          "titel": "Sparat original (375512e)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/node-js",
+      "titel": "Node.js",
+      "typ": "Kursdel",
+      "barn": [
+        {
+          "id": "webbserverprogrammering-1/node-js/06-api-med-express",
+          "titel": "6 · API med Express",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express",
+              "titel": "API med Express",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/api-med-express.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/php-och-mysql",
+                  "titel": "PHP och MySQL",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/readme",
+                  "titel": "README",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/crud"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/moment-5",
+                  "titel": "moment 5",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/readme-2",
+                  "titel": "README",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/docker-nodejs-auth-egytalk"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/docker-nginx-node-mysql-mongo",
+                  "titel": "docker-nginx-node-mysql-mongo",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/docker-nginx-node-mysql-mongo"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/mariadb-world-db-tar-gz",
+                  "titel": "mariadb-world-db.tar.gz",
+                  "typ": "Resurs",
+                  "läge": "länkad",
+                  "källor": [
+                    {
+                      "titel": "Källa",
+                      "url": "https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz"
+                    },
+                    {
+                      "titel": "Hänvisning i materialet",
+                      "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/api-med-express.md"
+                    },
+                    {
+                      "titel": "Hänvisning i materialet",
+                      "fil": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask.md"
+                    }
+                  ]
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/data-egyweb-se-db-mongodb",
+                  "titel": "data.egyweb.se/db/mongodb",
+                  "typ": "Resurs",
+                  "läge": "länkad",
+                  "källor": [
+                    {
+                      "titel": "Källa",
+                      "url": "https://data.egyweb.se/db/mongodb/"
+                    },
+                    {
+                      "titel": "Hänvisning i materialet",
+                      "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/api-med-express.md"
+                    },
+                    {
+                      "titel": "Hänvisning i materialet",
+                      "fil": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask.md"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/crud",
+              "titel": "crud",
+              "typ": "Kod och filer",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/kod/crud/README.md"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/docker-nodejs-auth-egytalk",
+              "titel": "docker-nodejs-auth-egytalk",
+              "typ": "Kod och filer",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/kod/docker-nodejs-auth-egytalk/README.md"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-i-api-med-express",
+              "titel": "Uppgifter i API med Express",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/uppgifter.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-i-api-med-express/api-med-express",
+                  "titel": "API med Express",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-i-api-med-express/readme",
+                  "titel": "README",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/docker-nodejs-auth-egytalk"
+                },
+                {
+                  "id": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-i-api-med-express/uppgifterna-i-moment-5",
+                  "titel": "uppgifterna i moment 5",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/uppgifter-i-databashantering"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-expressjs-mongodb-mariadb",
+              "titel": "API med ExpressJS, MongoDB, MariaDB",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1m8ZbwliKByv54Ne-8oxUTsisuTMsrsSeYvqGGlqgZlk/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-att-redovisa",
+              "titel": "Uppgifter att redovisa",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1bm0qeoHmBFmuGRStZ3gYSltnfPKulakcSE1nj8YhhAM/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/nodejs-och-npm-introduktion",
+              "titel": "NodeJS och npm introduktion",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/introduktion-till-node-js-och-npm"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/kom-igang-med-express-js",
+              "titel": "Kom igång med Express JS",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/kom-igang-med-express"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/middleware-funktioner-i-express-js",
+              "titel": "Middleware-funktioner i Express JS",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/middleware-med-express"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/rest-api-med-crud",
+              "titel": "Rest API med CRUD",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/rest-api-med-crud"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/docker-miljo-till-rest-api-med-mongodb-och-mariadb",
+              "titel": "Docker-miljö till Rest API med MongoDB och MariaDB",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/docker-miljo-till-rest-api-med-mongodb-och-mariadb"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/rest-api-med-databaser",
+              "titel": "Rest API med databaser",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/rest-api-med-databaser"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/autentisering-med-bcrypt-jwt-och-cookie-projektet",
+              "titel": "Autentisering med bcrypt, JWT och cookie (projektet)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/autentisering-i-projektbeskrivning"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/autentisering-med-bcrypt-jwt-och-cookie-kod-och-teori",
+              "titel": "Autentisering med bcrypt, JWT och cookie (kod och teori)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/autentisering-ii-kod-teori"
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/learn-express-js-in-35-minutes",
+              "titel": "Learn Express JS In 35 Minutes",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/SccSCuHhOw0"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/docker-nginx-node-mysql-mongo",
+              "titel": "docker-nginx-node-mysql-mongo",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/docker-nginx-node-mysql-mongo"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/api-med-express.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-api-med-express/databasen-world",
+              "titel": "Databasen world",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/db"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/php",
+      "titel": "PHP",
+      "typ": "Kursdel",
+      "barn": [
+        {
+          "id": "webbserverprogrammering-1/php/00-introduktion",
+          "titel": "0 · Introduktion",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/00-introduktion/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker",
+              "titel": "Introduktion till PHP och Docker",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/webbutveckling-1",
+                  "titel": "Webbutveckling 1",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbutveckling-1/kursplanering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/git-med-github",
+                  "titel": "Git med GitHub",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/docker-lemp-v-2-x",
+                  "titel": "docker-lemp-v-2.x",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/docker-som-webbserver",
+                  "titel": "Docker som webbserver",
+                  "typ": "Resurs",
+                  "läge": "länkad",
+                  "källor": [
+                    {
+                      "titel": "Källa",
+                      "url": "https://youtu.be/7GRTxStiF5I"
+                    },
+                    {
+                      "titel": "Hänvisning i materialet",
+                      "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                    }
+                  ]
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/docker-som-webbserver-med-vs-code",
+                  "titel": "Docker som webbserver med VS Code",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m-0-1-1-docker-som-webbserver-med-vs-code"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/lokal-utveckling-och-publicering-arbetsflodet",
+                  "titel": "Lokal utveckling och publicering, arbetsflödet",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m-0-1-2-arbetsflodet-fran-utveckling-till-produktion-te"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/klient-server-skript",
+                  "titel": "Klient/Server-skript",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m-0-2-klient-server-skript"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/copypaste-med-php",
+                  "titel": "CopyPaste med PHP",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m-0-3-klipp-och-klistra-med-php"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/introduktion",
+                  "titel": "Introduktion",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-presentation"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/arbetsflodet-i-projekt",
+                  "titel": "Arbetsflödet i projekt",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/arbetsflodet-i-projekt"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/git-projektfloden",
+                  "titel": "Git projektflöden",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/git-projekt-floden"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/kunskapskrav-for-kursen",
+                  "titel": "Kunskapskrav för kursen",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/kunskapskrav-for-kursen"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/centralt-innehall",
+                  "titel": "Centralt innehåll",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/centralt-innehall"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/docker-lemp",
+                  "titel": "docker-lemp",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/docker-lemp-webbserve"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen",
+              "titel": "Uppgifter i introduktionen",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://drive.google.com/open?id=1xuRyeD8UeJgTocRERuqCk-mGjotVRgPkiEygrC52Cm8"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/introduktion-till-php-och-docker",
+                  "titel": "Introduktion till PHP och Docker",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/git-med-github",
+                  "titel": "Git med GitHub",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/anslut-till-webbservern-med-ssh",
+                  "titel": "Anslut till webbservern med ssh",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/klipp-och-klistra-med-php",
+                  "titel": "Klipp och klistra med PHP",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m-0-3-klipp-och-klistra-med-php"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/docker-lemp-v-2-x",
+                  "titel": "docker-lemp-v-2.x",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/vpn-atkomst-till-edt-natet",
+              "titel": "VPN-åtkomst till EDT-nätet",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/vpn-klient.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/vpn-atkomst-till-edt-natet/anslut-till-webbservern-med-ssh",
+                  "titel": "Anslut till webbservern med ssh",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver",
+              "titel": "Konfigurera din webbserver",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/webbserver-konfiguration.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver/vpn",
+                  "titel": "VPN",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/vpn-atkomst-till-edt-natet"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver/felsokningen-for-dockers-interna-nat",
+                  "titel": "felsökningen för Dockers interna nät",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver/docker-lemp-v-2-x",
+                  "titel": "docker-lemp-v-2.x",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-presentation",
+              "titel": "Introduktion (Presentation)",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/1TLWDVob3dhLONGJIsVF19zmKvlaXi_vLPcIabn-_AIg/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/arbetsflodet-i-projekt",
+              "titel": "Arbetsflödet i projekt",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/17b36BONTzoZaVEmoWr9e78JCVLVvV5pfOxU4DSAx4iE/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/kunskapskrav-for-kursen",
+              "titel": "Kunskapskrav för kursen",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/centralt-innehall",
+              "titel": "Centralt innehåll",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/kursplanering-for-webbutveckling-1",
+              "titel": "Kursplanering för Webbutveckling 1",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/kursplanering"
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x",
+              "titel": "Webbservermiljön docker-lemp-v-2.x",
+              "typ": "Externt repo",
+              "läge": "externt",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/docker-lemp-v-2.x"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/uppgifter.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/webbserver-konfiguration.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/databashantering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md"
+                },
+                {
+                  "titel": "Ärende #7",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/7"
+                }
+              ],
+              "anteckning": "Avsiktligt externt repo. Ett belagt fel i konfigurationen väntar på rapportering till Bygren.",
+              "avvikelse": {
+                "bedömning": "Bedömning återstår",
+                "tidpunkt": "Tidpunkt ej belagd"
+              }
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/git-med-github",
+              "titel": "Git med GitHub",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/git-projekt-floden",
+              "titel": "Git Projekt-flöden",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/15OSK5kyzXwor4MYE7XXeJCmtgvISKfoQmxUYNRnJid0/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/m-0-1-1-docker-som-webbserver-med-vs-code",
+              "titel": "M 0.1.1 Docker som webbserver med VS Code",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/Etiz-qA7RzY"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/m-0-1-2-arbetsflodet-fran-utveckling-till-produktion-te",
+              "titel": "M 0.1.2 Arbetsflödet från utveckling till produktion (TE)",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/v9CC3suz5C4"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/m-0-2-klient-server-skript",
+              "titel": "M 0.2 Klient/Server-skript",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/vkPcGQOxCKM"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/m-0-3-klipp-och-klistra-med-php",
+              "titel": "M 0.3 Klipp och klistra med PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/fVVjUuBy9RA"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/uppgifter.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/m0-teori-med-docker",
+              "titel": "M0 Teori med Docker",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1V-AfeGh0ucq3Txcpkdz3sowElHufOwQyTVptnWo_9g8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                },
+                {
+                  "titel": "Bygrens resursindex",
+                  "url": "https://data.egyweb.se/resurser.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/webbserver-config-te3inf",
+              "titel": "Webbserver - config (TE3inf)",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1FYeMGNACifHVC1H9xRpesCg5G9LpDKxDWwqnt8hnwbk/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/vpn-klient-konfiguration",
+              "titel": "VPN-klient konfiguration",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/175g6Oe5zNWknruVXp29RAa39lUgjyVuQfz0rkwUdXx8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/webbutveckling-1",
+              "titel": "Webbutveckling 1",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/u/1/d/1oFbpIGvoqQsW28a_VG4HMFJ9iwBaEfaQuLm_P5-sY_4/pub"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/docker-lemp-webbserve",
+              "titel": "docker-lemp (äldre webbservermiljö)",
+              "typ": "Externt repo",
+              "läge": "externt",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/docker-lemp"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
+                }
+              ],
+              "anteckning": "Den äldre PHP-miljön har ett eget repo hos Bygren."
+            },
+            {
+              "id": "webbserverprogrammering-1/php/00-introduktion/git-med",
+              "titel": "Git med",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                },
+                {
+                  "titel": "Sparat original (48895f3)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/01-formular-och-php",
+          "titel": "1 · Formulär och PHP",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/01-formular-och-php/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/formagor-och-innehall-i-formular-och-php",
+              "titel": "Förmågor och innehåll i formulär och PHP",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/01-formular-och-php/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/1XcF6FoTnOSP21IcDY1OogecI0CjatoAt3g5gfkPCt0w/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/01-formular-och-php/formagor-och-innehall-i-formular-och-php/genomgangen",
+                  "titel": "genomgången",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/01-formular-och-php/formagor-och-innehall-i-formular-och-php/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/01-formular-och-php/uppgifter-i-formular-och-php"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php",
+              "titel": "Formulär och PHP",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php/introduktion-till-php-och-docker",
+                  "titel": "Introduktion till PHP och Docker",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php/docker-lemp-v-2-x",
+                  "titel": "docker-lemp-v-2.x",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/uppgifter-i-formular-och-php",
+              "titel": "Uppgifter i formulär och PHP",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/01-formular-och-php/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://docs.google.com/document/d/1IFh5KNZSQGH0kV51sZdiAQjBJTJ_vkbC_PL9vwwIm9Y/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/01-formular-och-php/uppgifter-i-formular-och-php/formular-och-php",
+                  "titel": "Formulär och PHP",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/formular-php",
+              "titel": "Formulär → PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/01-formular-och-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/m-1-1-formular-med-html",
+              "titel": "M 1.1 Formulär med HTML",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/0AOymXC5G-Y"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/01-formular-och-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/m-1-2-formular-och-php",
+              "titel": "M 1.2 Formulär och PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/TbNNz0YjPSY"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/01-formular-och-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/m-1-3-lank-med-data",
+              "titel": "M 1.3 Länk med data",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/270OtV6w6bo"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/01-formular-och-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/01-formular-och-php/m1-formular-och-php",
+              "titel": "M1 Formulär och PHP",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1oBhG18v4ewoSuuuU_0FkQFm2pkbcD7PJ9OrcFYtBpw8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/02-mer-om-php",
+          "titel": "2 · Mer om PHP",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/02-mer-om-php/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/formagor-och-innehall-i-mer-om-php",
+              "titel": "Förmågor och innehåll i Mer om PHP",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/02-mer-om-php/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/1hBRIRxlVrGS3vsR8yLwWc_A6QGiYXYNx7uMVp9hINVw/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/02-mer-om-php/formagor-och-innehall-i-mer-om-php/genomgangen",
+                  "titel": "genomgången",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/02-mer-om-php/formagor-och-innehall-i-mer-om-php/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/02-mer-om-php/uppgifter-i-mer-om-php"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php",
+              "titel": "Mer om PHP",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php/formular-och-php",
+                  "titel": "Formulär och PHP",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/uppgifter-i-mer-om-php",
+              "titel": "Uppgifter i Mer om PHP",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/02-mer-om-php/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://docs.google.com/document/d/1OfQcwWKMKOy9wjKi8nogsbZXqEyHNGARGBuPiGCHKlQ/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/02-mer-om-php/uppgifter-i-mer-om-php/mer-om-php",
+                  "titel": "Mer om PHP",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/02-mer-om-php/uppgifter-i-mer-om-php/login-med-php",
+                  "titel": "Login med PHP",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/02-mer-om-php/m-2-6-inloggning-med-php"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/teckenkodning-presentation",
+              "titel": "Teckenkodning (Presentation)",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/open?id=1gmzcPTs4kku6X8W771ITPu7vG-leqaZpffmkyc5BGcw"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-1-teckenkodning",
+              "titel": "M 2.1 Teckenkodning",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/k-_79Ip7ZGc"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-2-mer-om-php",
+              "titel": "M 2.2 Mer om PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/Lg2JRA-rMGI"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-3-funktioner-i-separat-fil",
+              "titel": "M 2.3 Funktioner i separat fil",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/yczBtIb0RQo"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-4-sakerhet",
+              "titel": "M 2.4 Säkerhet",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/rvcIzzxI8CY"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-5-exempel-kontroll-av-formulardata",
+              "titel": "M 2.5 Exempel kontroll av formulärdata",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/-_OSbr5Zgq0"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-6-inloggning-med-php",
+              "titel": "M 2.6 Inloggning med PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/w87N5kpxzvQ"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/02-mer-om-php/uppgifter.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/02-mer-om-php/m2-mer-om-php",
+              "titel": "M2 Mer om PHP",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/open?id=1J4J9SLwey7v_kVl6YQXiDTKxuH8lPaijNjhMgw-jC90"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner",
+          "titel": "3 · Mallar, sessioner och filhantering",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/formagor-och-innehall-i-mallar-sessioner-och-filhantering",
+              "titel": "Förmågor och innehåll i mallar, sessioner och filhantering",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/15N9X5lC7F9Eo0AT9LzRDRjQ0EOK7CnLaXLPJeBszifw/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/formagor-och-innehall-i-mallar-sessioner-och-filhantering/genomgangen",
+                  "titel": "genomgången",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-sessioner-och-filhantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/formagor-och-innehall-i-mallar-sessioner-och-filhantering/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/uppgifter-i-mallar-sessioner-och-filhantering"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/pagecontroller",
+              "titel": "pagecontroller",
+              "typ": "Kod och filer",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/kod/pagecontroller/README.md"
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-sessioner-och-filhantering",
+              "titel": "Mallar, sessioner och filhantering",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-och-sessioner.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-sessioner-och-filhantering/pagecontroller",
+                  "titel": "pagecontroller",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/pagecontroller"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/uppgifter-i-mallar-sessioner-och-filhantering",
+              "titel": "Uppgifter i mallar, sessioner och filhantering",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://docs.google.com/document/d/1xsKT_3yNQ1qvo9t1wEHmbQ-5k5bn26B9qe7qInsa7mg/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/uppgifter-i-mallar-sessioner-och-filhantering/mallar-sessioner-och-filhantering",
+                  "titel": "Mallar, sessioner och filhantering",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-sessioner-och-filhantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/uppgifter-i-mallar-sessioner-och-filhantering/pagecontroller",
+                  "titel": "pagecontroller",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/pagecontroller"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/uppgifter-i-mallar-sessioner-och-filhantering/klasser-och-objekt",
+                  "titel": "Klasser och objekt",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-och-pagecontroller",
+              "titel": "Mallar och PageController",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/1SGRiKESwdkWx8q5UX6tj-pxmtMeRnDuOCGTT5u3OyFY/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/sessioner-med-php",
+              "titel": "Sessioner med PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/119Ejw3WRkT-WEk3_R8tSv12Xm3T3ZcqpprTkXdUgE-4/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m-3-1-lanka-in-i-mall-med-php-page-controller",
+              "titel": "M 3.1 Länka in i mall med PHP (Page Controller)",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/mVemrJfW8-4"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m-3-2-sessioner-och-inloggning",
+              "titel": "M 3.2 Sessioner och inloggning",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/5mtn6e3dNPs"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m-3-3-inloggning-till-var-php-mall",
+              "titel": "M 3.3 Inloggning till vår PHP-mall",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/gg9n_I4GrFg"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m-3-4-filhantering",
+              "titel": "M 3.4 Filhantering",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/uqRAFbYKpHU"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m3-mallar-sessioner-och-filhantering",
+              "titel": "M3 Mallar, Sessioner och Filhantering",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/open?id=1SasbxLHpVxYkPcM7U3J1CGewLg4Ad41vxZmqhL4Vqts"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/fardig-dockermiljo-till",
+              "titel": "Färdig Dockermiljö till",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/pagecontroller"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/04-sakerhet",
+          "titel": "4 · Mer säkerhet",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/04-sakerhet/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/formagor-och-innehall-i-mer-sakerhet",
+              "titel": "Förmågor och innehåll i Mer säkerhet",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/04-sakerhet/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/1tHvzRGvuDapJCYXEA6GYZ5qrDAgA_w5b0PmtNB5HPSA/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/formagor-och-innehall-i-mer-sakerhet/genomgangen",
+                  "titel": "genomgången",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/formagor-och-innehall-i-mer-sakerhet/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/uppgifter-i-mer-sakerhet"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet",
+              "titel": "Mer säkerhet",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/04-sakerhet/sakerhet.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet/klotterplank",
+                  "titel": "Klotterplank",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-sessioner-och-filhantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet/xss-i-praktiken",
+                  "titel": "XSS i praktiken",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/m-4-2-xss-i-praktiken"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet/csrf-i-praktiken",
+                  "titel": "CSRF i praktiken",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/m-4-3-csrf-i-praktiken"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet/lfi-i-praktiken",
+                  "titel": "LFI i praktiken",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/m-4-4-lfi-i-praktiken"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/uppgifter-i-mer-sakerhet",
+              "titel": "Uppgifter i Mer säkerhet",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/04-sakerhet/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://drive.google.com/open?id=1uQNLnr38OW_mLa_lbD7MqkOWM7hacDFccUYxu7HZFi8"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/04-sakerhet/uppgifter-i-mer-sakerhet/mer-sakerhet",
+                  "titel": "Mer säkerhet",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/m-4-1-mer-om-sakerhet",
+              "titel": "M 4.1 Mer om säkerhet",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/pUbR_tMvb68"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/04-sakerhet/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/m-4-2-xss-i-praktiken",
+              "titel": "M 4.2 XSS i praktiken",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/fkz5Knm9w08"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/04-sakerhet/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/04-sakerhet/sakerhet.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/m-4-3-csrf-i-praktiken",
+              "titel": "M 4.3 CSRF i praktiken",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/J-1_ltgLKow"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/04-sakerhet/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/04-sakerhet/sakerhet.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/m-4-4-lfi-i-praktiken",
+              "titel": "M 4.4 LFI i praktiken",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/o7XnFn-3Um8"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/04-sakerhet/sakerhet.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/04-sakerhet/m4-mer-sakerhet",
+              "titel": "M4 Mer säkerhet",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1X8oMBvxRLa1kxtu0Btmm93l2Qy4mbzLRHUVbKjKO3IU/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/05-databashantering",
+          "titel": "5 · Databashantering",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/05-databashantering/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/databashantering",
+              "titel": "Databashantering",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/05-databashantering/databashantering.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/databashantering/moment-4",
+                  "titel": "moment 4",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/databashantering/stall-in-port-och-losenord",
+                  "titel": "Ställ in port och lösenord",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/databashantering/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/uppgifter-i-databashantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/databashantering/docker-lemp-v-2-x",
+                  "titel": "docker-lemp-v-2.x",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/formagor-och-innehall-i-databashantering",
+              "titel": "Förmågor och innehåll i Databashantering",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/05-databashantering/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/1xKmFlW-u7Rs2TYR-mFn8EaMQ448o6Mycva4ExQYlSQI/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/formagor-och-innehall-i-databashantering/genomgangen",
+                  "titel": "genomgången",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/formagor-och-innehall-i-databashantering/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/uppgifter-i-databashantering"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/uppgifter-i-databashantering",
+              "titel": "Uppgifter i Databashantering",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/05-databashantering/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://docs.google.com/document/d/1V8nmRAyxMl7BvW224E2-fuWgEmx3au1THICkcPp79lI/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/05-databashantering/uppgifter-i-databashantering/databashantering",
+                  "titel": "Databashantering",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/databashantering-grunder-presentation",
+              "titel": "Databashantering, grunder (Presentation)",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/1T1RC9HzGojyAhIrk7Rfcqcc84qwZk7TDwIu64bVx60g/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/m-5-1-databashantering-grunderna",
+              "titel": "M 5.1 Databashantering, grunderna",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/__tbk7y6rE0"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/m-5-2-introduktion-till-phpmyadmin-och-import-av-worlddb",
+              "titel": "M 5.2 Introduktion till phpMyAdmin och import av worldDB",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/FOcIgbQ2KZ0"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/m-5-3-skapa-databaser-tabeller-och-relationer",
+              "titel": "M 5.3 Skapa databaser, tabeller och relationer",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/dlwscY4E0UE"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/m-5-4-sql-grunder",
+              "titel": "M 5.4 SQL, grunder",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/C14NTSgiZlE"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/m-5-5-sql-join-fordjupning",
+              "titel": "M 5.5 SQL JOIN, fördjupning",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/NllXKmCya14"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/05-databashantering/m5-databashantering",
+              "titel": "M5 Databashantering",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://drive.google.com/open?id=1mbjqI0-Ge1G7cbg2iRubX9TpOuMGhAmIr49kZ0KWb_4"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/06-php-och-mysql",
+          "titel": "6 · PHP och MySQL",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/formagor-och-innehall-i-php-och-mysql",
+              "titel": "Förmågor och innehåll i PHP och MySQL",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/1cxyVtt9Tnv-Lklnx_yN6Pnd0PeqA0PTA4yZKnYkHHCE/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/06-php-och-mysql/formagor-och-innehall-i-php-och-mysql/genomgangen",
+                  "titel": "genomgången",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/06-php-och-mysql/formagor-och-innehall-i-php-och-mysql/uppgifterna",
+                  "titel": "uppgifterna",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/uppgifter-i-php-och-mysql"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql",
+              "titel": "PHP och MySQL",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md",
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql/moment-5",
+                  "titel": "moment 5",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql/moment-4",
+                  "titel": "moment 4",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql/docker-lemp-v-2-x",
+                  "titel": "docker-lemp-v-2.x",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/00-introduktion/webbservermiljon-docker-lemp-v-2-x"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/uppgifter-i-php-och-mysql",
+              "titel": "Uppgifter i PHP och MySQL",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgifter att redovisa",
+                  "url": "https://docs.google.com/document/d/1GDHBfDJezR5d-MiI1sMKbc2sEKAwmatsrEbojUOlINA/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/06-php-och-mysql/uppgifter-i-php-och-mysql/php-och-mysql",
+                  "titel": "PHP och MySQL",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/anslut-till-mysql-med-php",
+              "titel": "Anslut till MySQL med PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/1neiIoBPgM0MxwbeoB_HlG4qQdIri10Epc-IzoFXxUHE/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/api-er-med-php",
+              "titel": "API:er med PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/presentation/d/1ebQg942mwV7-eM8xFag5uguWp1ZgxgRuqhobaoBeroY/edit?usp=sharing"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-1-php-och-mysql-grunder",
+              "titel": "M 6.1 PHP och MySQL, Grunder",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/HPXwn8c92gs"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-2-interaktivitet-sql-injektioner",
+              "titel": "M 6.2 Interaktivitet +SQL-injektioner",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/Yh7wXsVPom4"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-3-lagg-till-anvandare-via-formular",
+              "titel": "M 6.3 Lägg till användare via formulär",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/LC7YxFc3hMA"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-4-inloggning-med-php-och-mysql",
+              "titel": "M 6.4 Inloggning med PHP och MySQL",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/pWHLqNrqwN4"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-5-api-er-med-php",
+              "titel": "M 6.5 API:er med PHP",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/w7F3uV-SnmU"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-6-mvc-och-separation-av-logik-del-1",
+              "titel": "M 6.6 MVC och separation av logik, Del 1",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/apAzKrlfaJI"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-7-mvc-och-separation-av-logik-del-2",
+              "titel": "M 6.7 MVC och separation av logik, Del 2",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/D0YSZ1j3Uh0"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/06-php-och-mysql/m6-php-och-mysql",
+              "titel": "M6 PHP och MySQL",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/11wI5vC0ZT2BXVRT7dQpYyiLNmmzMI0N82e5eCkaiYq8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        },
+        {
+          "id": "webbserverprogrammering-1/php/07-slutprojekt",
+          "titel": "7 · Slutprojekt",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/php/07-slutprojekt/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/07-slutprojekt/formagor-och-innehall-i-slutprojekt",
+              "titel": "Förmågor och innehåll i Slutprojekt",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/07-slutprojekt/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Original: Förmågor och innehåll",
+                  "url": "https://docs.google.com/document/d/1luKcL284dHqKRZnMnjAT_DC-c7L4XrUcxMz2521fzhM/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/07-slutprojekt/formagor-och-innehall-i-slutprojekt/slutprojektet",
+                  "titel": "slutprojektet",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/07-slutprojekt/slutprojekt"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/07-slutprojekt/egytalk-template",
+              "titel": "egytalk-template",
+              "typ": "Kod och filer",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/07-slutprojekt/kod/egytalk-template/README.md"
+            },
+            {
+              "id": "webbserverprogrammering-1/php/07-slutprojekt/slutprojekt",
+              "titel": "Slutprojekt",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/07-slutprojekt/slutprojekt.md",
+              "källor": [
+                {
+                  "titel": "Original: Uppgift att redovisa",
+                  "url": "https://docs.google.com/document/d/1S8IZJRLbzgowq44p3SSCMyMMzCGlpN1va9euSEMhsw0/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/php/07-slutprojekt/slutprojekt/startmallen-egytalk-template",
+                  "titel": "startmallen egytalk-template",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/07-slutprojekt/egytalk-template"
+                },
+                {
+                  "id": "webbserverprogrammering-1/php/07-slutprojekt/slutprojekt/formagor-och-innehall-i-slutprojekt",
+                  "titel": "Förmågor och innehåll i Slutprojekt",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/07-slutprojekt/formagor-och-innehall-i-slutprojekt"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/07-slutprojekt/genomgang-av-egy-talk",
+              "titel": "Genomgång av EGY Talk",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://youtu.be/3r5v6fdEQ7w"
+                },
+                {
+                  "titel": "Kursplanering i repot",
+                  "fil": "webbserverprogrammering-1/planering.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/php/07-slutprojekt/README.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/php/07-slutprojekt/mall-till-egytalk",
+              "titel": "Mall till egytalk",
+              "typ": "Resurs",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/egytalk-template"
+                },
+                {
+                  "titel": "Sparat original (375512e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/375512e/webbserverprogrammering-1/planering.html"
+                }
+              ]
+            }
+          ],
+          "källor": [
+            {
+              "titel": "Publicerad originalplanering",
+              "url": "https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/python",
+      "titel": "Python",
+      "typ": "Kursdel",
+      "barn": [
+        {
+          "id": "webbserverprogrammering-1/python/06-api-med-flask",
+          "titel": "6 · API med Flask",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/python/06-api-med-flask/README.md",
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask",
+              "titel": "API med Flask",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask.md",
+              "källor": [
+                {
+                  "titel": "Original: API med Flask och MariaDB",
+                  "url": "https://docs.google.com/document/d/1IWPsR7rbOEmp6PbkJZvAuzL0WVYduXITmSz9nwMj-sw/edit?usp=sharing"
+                }
+              ],
+              "barn": [
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/php-och-mysql",
+                  "titel": "PHP och MySQL",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/api-med-express",
+                  "titel": "API med Express",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/readme",
+                  "titel": "README",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/python/06-api-med-flask/crud"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/moment-5",
+                  "titel": "moment 5",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/readme-2",
+                  "titel": "README",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/python/06-api-med-flask/docker-flask-auth-egytalk"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/docker-nginx-python-mysql-mongodb",
+                  "titel": "docker-nginx-python-mysql-mongodb",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/python/06-api-med-flask/docker-nginx-python-mysql-mongodb"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/mariadb-world-db-tar-gz",
+                  "titel": "mariadb-world-db.tar.gz",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/mariadb-world-db-tar-gz"
+                },
+                {
+                  "id": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask/data-egyweb-se-db-mongodb",
+                  "titel": "data.egyweb.se/db/mongodb",
+                  "typ": "Hänvisning",
+                  "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express/data-egyweb-se-db-mongodb"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/crud",
+              "titel": "crud",
+              "typ": "Kod och filer",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/python/06-api-med-flask/kod/crud/README.md"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/docker-flask-auth-egytalk",
+              "titel": "docker-flask-auth-egytalk",
+              "typ": "Kod och filer",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/python/06-api-med-flask/kod/docker-flask-auth-egytalk/README.md"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/nodejs-och-npm-introduktion",
+              "titel": "NodeJS och npm introduktion",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/introduktion-till-node-js-och-npm"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/kom-igang-med-express-js",
+              "titel": "Kom igång med Express JS",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/kom-igang-med-express"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/middleware-funktioner-i-express-js",
+              "titel": "Middleware-funktioner i Express JS",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/middleware-med-express"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/rest-api-med-crud",
+              "titel": "Rest API med CRUD",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/rest-api-med-crud"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/docker-miljo-till-rest-api-med-mongodb-och-mariadb",
+              "titel": "Docker-miljö till Rest API med MongoDB och MariaDB",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/docker-miljo-till-rest-api-med-mongodb-och-mariadb"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/rest-api-med-databaser",
+              "titel": "Rest API med databaser",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/rest-api-med-databaser"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/autentisering-med-bcrypt-jwt-och-cookie-projektet",
+              "titel": "Autentisering med bcrypt, JWT och cookie (projektet)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/autentisering-i-projektbeskrivning"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/autentisering-med-bcrypt-jwt-och-cookie-kod-och-teori",
+              "titel": "Autentisering med bcrypt, JWT och cookie (kod och teori)",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/autentisering-ii-kod-teori"
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/docker-nginx-python-mysql-mongodb",
+              "titel": "docker-nginx-python-mysql-mongodb",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/docker-nginx-python-mysql-mongodb"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbserverprogrammering-1/python/06-api-med-flask/api-med-flask.md"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/python/06-api-med-flask/databasen-world",
+              "titel": "Databasen world",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/databasen-world"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/introduktion-till-node-js-och-npm",
+      "titel": "Introduktion till Node.js och npm",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/6eTTKQsctCw"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/kom-igang-med-express",
+      "titel": "Kom igång med Express",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/qpKSDLJTJCE"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/middleware-med-express",
+      "titel": "Middleware med Express",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/lNx4mnoaV_A"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/rest-api-med-crud",
+      "titel": "REST-API med CRUD",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/i2YJcW23Wb4"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/docker-miljo-till-rest-api-med-mongodb-och-mariadb",
+      "titel": "Docker-miljö till REST-API med MongoDB och MariaDB",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/30hCaU8qcKY"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/rest-api-med-databaser",
+      "titel": "REST-API med Databaser",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/JNHZYFddnkw"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/autentisering-i-projektbeskrivning",
+      "titel": "Autentisering I (Projektbeskrivning)",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/mvILLACZgJo"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    },
+    {
+      "id": "webbserverprogrammering-1/autentisering-ii-kod-teori",
+      "titel": "Autentisering II (Kod + Teori)",
+      "typ": "Resurs",
+      "läge": "länkad",
+      "källor": [
+        {
+          "titel": "Källa",
+          "url": "https://youtu.be/dm8Om4vQkZc"
+        },
+        {
+          "titel": "Kursplanering i repot",
+          "fil": "webbserverprogrammering-1/planering.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/nodejs/06-api-med-express/README.md"
+        },
+        {
+          "titel": "Hänvisning i materialet",
+          "fil": "webbserverprogrammering-1/python/06-api-med-flask/README.md"
+        }
+      ]
+    }
+  ],
+  "reprofil": "webbserverprogrammering-1/README.md"
+}
