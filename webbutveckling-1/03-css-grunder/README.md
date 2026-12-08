@@ -5,6 +5,7 @@ _Webbutveckling 1 · Moment 3 · CSS-grunder_
 ## Innehåll
 
 - [Grunderna i CSS](css-grunder.md) (genomgång)
+- [Uppgifter om grunderna i CSS](uppgifter.md) (uppgift)
 
 ## Läs mer
 
