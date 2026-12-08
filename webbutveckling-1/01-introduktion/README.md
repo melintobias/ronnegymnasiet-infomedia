@@ -18,4 +18,4 @@ _Webbutveckling 1 · Moment 1 · Introduktion_
 
 ### Dokument
 
-- [Kursplaneringen](https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub) visar vad du ska arbeta med under varje moment.
+- [Kursplaneringen](../planering.md) visar vad du ska arbeta med under varje moment.

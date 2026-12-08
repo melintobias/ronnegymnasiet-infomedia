@@ -6,6 +6,8 @@ Kursen Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS o
 
 ## Moment
 
+Veckorna och proven följer [kursplaneringen för HT 2026–VT 2027](planering.md).
+
 | Vecka | Moment | Prov |
 | --- | --- | --- |
 | 34–36 | [1 Introduktion](01-introduktion/README.md) | |
@@ -26,7 +28,6 @@ Höstlovet är vecka 44, jullovet vecka 52–01, sportlovet vecka 8 och påsklov
 
 ### Dokument
 
-- [Kursplaneringen](https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub) för HT26–VT27 visar veckor, material och filmer för varje moment.
 - [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) innehåller kursens centrala innehåll och betygskriterier.
 - [Terminologi och begrepp](https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit) samlar de begrepp som proven tar upp.
 
