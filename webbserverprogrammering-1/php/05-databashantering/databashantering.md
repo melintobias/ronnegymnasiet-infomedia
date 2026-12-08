@@ -17,7 +17,7 @@ taggar: [databaser, sql, mariadb, phpmyadmin, join, referensintegritet]
 
 _Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i [docker-lemp](https://github.com/ByHe/docker-lemp). MariaDB är en relationsdatabashanterare (RDBMS) och en vidareutveckling av MySQL.[^mariadb]
+En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). MariaDB är en relationsdatabashanterare (RDBMS) och en vidareutveckling av MySQL.[^mariadb]
 
 ## Relationsdatabaser
 
@@ -93,9 +93,9 @@ erDiagram
 
 Det här avsnittet blir tydligast på film. Se gärna filmerna under [Läs mer](#läs-mer) samtidigt som du läser.
 
-Du administrerar MariaDB med webbverktyget phpMyAdmin. Starta docker-lemp och öppna `http://localhost:8080`. Logga in med användaren `root` och lösenordet `12345`, som är satt i `docker-compose.yml`.[^xampp]
+Du administrerar MariaDB med webbverktyget phpMyAdmin. Starta docker-lemp-v-2.x och öppna `http://localhost/pma/`. Logga in med användaren `root` och lösenordet från `PASSWORD` i `.env`, i kursen `12345`.[^xampp] Se [Ställ in port och lösenord](../00-introduktion/php-och-docker.md#ställ-in-port-och-lösenord).
 
-phpMyAdmin visar menyerna på webbläsarens språk. Nedan står de svenska namnen, med de engelska inom parentes.
+phpMyAdmin visar menyerna på engelska.[^pma-sprak] Nedan står de svenska namnen, med de engelska inom parentes.
 
 Du ska kunna
 
@@ -295,7 +295,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^varchar]: Tidigare var fältet `password` 80 tecken långt. En bcrypt-hash är 60 tecken, men `PASSWORD_DEFAULT` kan byta till en algoritm med längre hashar. PHP rekommenderar därför 255 tecken. Se [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php).
 
-[^xampp]: Tidigare beskrevs även XAMPP, där phpMyAdmin nås via `localhost`. Kursen använder docker-lemp; se [PHP och Docker](../00-introduktion/php-och-docker.md).
+[^xampp]: Tidigare beskrevs även XAMPP, där phpMyAdmin nås via `localhost`. I den tidigare miljön docker-lemp nåddes phpMyAdmin via `localhost:8080`. Kursen använder nu docker-lemp-v-2.x; se [PHP och Docker](../00-introduktion/php-och-docker.md).
+
+[^pma-sprak]: docker-lemp-v-2.x låser språket med `$cfg['Lang'] = 'en'` i `config/pma/config.inc.php`, eftersom svenska (`sv_SE`) gav ett fel i MariaDB. Tidigare följde phpMyAdmin webbläsarens språk. Se [phpMyAdmin om `Lang`](https://docs.phpmyadmin.net/en/latest/config.html#cfg_Lang).
 
 [^world]: Tidigare skapade du först en tom databas `world` och importerade filen i den. Den nuvarande filen innehåller `CREATE DATABASE` och skapar databasen själv. phpMyAdmin kan även importera komprimerade filer, men bara om namnet slutar på till exempel `.sql.zip`. Se [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) och [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html).
 
