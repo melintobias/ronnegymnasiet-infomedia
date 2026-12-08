@@ -256,27 +256,28 @@ Här går vi igenom de viktigaste katalogerna och filerna, med fokus på att sna
 
 ### Filstrukturen
 
-```text
-app-1/
-├── node_modules/
-├── src/
-│   ├── lib/
-│   │   ├── assets/
-│   │   │   └── favicon.svg
-│   │   └── index.js
-│   ├── routes/
-│   │   ├── +layout.svelte
-│   │   └── +page.svelte
-│   └── app.html
-├── static/
-│   └── robots.txt
-├── .gitignore
-├── .npmrc
-├── jsconfig.json
-├── package-lock.json
-├── package.json
-├── README.md
-└── vite.config.js
+```mermaid
+flowchart LR
+    n0["app-1/"]
+    n0 --- n1["node_modules/"]
+    n0 --- n2["src/"]
+    n2 --- n3["lib/"]
+    n3 --- n4["assets/"]
+    n4 --- n5["favicon.svg"]
+    n3 --- n6["index.js"]
+    n2 --- n7["routes/"]
+    n7 --- n8["+layout.svelte"]
+    n7 --- n9["+page.svelte"]
+    n2 --- n10["app.html"]
+    n0 --- n11["static/"]
+    n11 --- n12["robots.txt"]
+    n0 --- n13[".gitignore"]
+    n0 --- n14[".npmrc"]
+    n0 --- n15["jsconfig.json"]
+    n0 --- n16["package-lock.json"]
+    n0 --- n17["package.json"]
+    n0 --- n18["README.md"]
+    n0 --- n19["vite.config.js"]
 ```
 
 ### Kataloger i ordning efter hur mycket vi använder dem
