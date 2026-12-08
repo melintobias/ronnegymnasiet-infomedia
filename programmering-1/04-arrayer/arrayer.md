@@ -1,386 +1,299 @@
-**När en användare av våra program matar in uppgifter, sparar vi dessa i variabler. En variabel per inläst uppgift. I programmet Excel kan det matas in upp mot tusen olika värden i rutnätet, där varje värde måste sparas i datorns minne.**
+---
+titel: Arrayer
+kurs: programmering-1
+moment: 04-arrayer
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, array, undantag, string]
+---
 
-**Med nuvarande kunskaper blir det oöverstigligt att spara den mängden data. Det är här begreppet arrayer kommer in och förenklar hanteringen av stora mängder data.**
+# Arrayer
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>En array är en datastruktur som kan samla flera olika värden av samma datatyp. Varje värde identifieras med ett index. Första värdet har alltid index = 0. En variabel kan endast innehålla ett värde medans en array kan innehålla ett valfritt antal värden.</p>
-<p>Andra namn för array är vektor, matris eller fält.</p></td>
-</tr>
-</tbody>
-</table>
+_Programmering 1 · Moment 4 · Arrayer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-# 1 Vad är en array
+**När användaren matar in uppgifter sparar programmet dem i variabler, en variabel per uppgift. I ett kalkylark som Excel kan det finnas miljontals värden, och alla måste sparas i datorns minne.[^excel] Med en variabel per värde vore det omöjligt. Här kommer arrayer in. De gör det enkelt att hantera stora mängder data.**
 
-För att förklara skillnaden mellan “vanliga” variabler och arrayer kan vi likna variabler vid boxar eller lådor. Dessa lådor tilldelas ett namn och ett innehåll.
+> En **array** är en datastruktur som samlar flera värden av samma datatyp. Varje värde kallas ett *element* och identifieras med ett *index*. Det första elementet har alltid index 0. En variabel kan bara innehålla ett värde, medan en array kan innehålla så många värden som du väljer när du skapar den.
+>
+> På svenska kallas en array även fält eller vektor.
 
-![](../.img/04-arrayer/arrayer-1.png)
+## Vad är en array?
 
-Detta motsvarar
+För att förklara skillnaden mellan vanliga variabler och arrayer kan vi likna en variabel vid en låda. Lådan har ett namn och ett innehåll.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>int</strong> tal = 56;</p>
-<p>//eller</p>
-<p>int tal;</p>
-<p>tal = 56;</p></td>
-</tr>
-</tbody>
-</table>
+![En låda med namnet tal som innehåller värdet 56.](../.img/04-arrayer/arrayer-variabel.png)
 
-![](../.img/04-arrayer/arrayer-1.png)
+Det motsvarar:
 
-En array kan liknas vid en byrå med ett bestämt antal lådor. Varje låda har ett index, så att man kan särskilja de olika lådorna i byrån.
+```java
+int tal = 56;
 
-I Java skriver man
+// eller
+int tal;
+tal = 56;
+```
 
-<table style="width:58%;">
-<colgroup>
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>int</strong>[] talArray = <strong>new</strong> <strong>int</strong>[5];</p>
-<p>talArray[0] = 56;</p>
-<p>talArray[1] = 12;</p>
-<p>talArray[2] = 11;</p>
-<p>talArray[3] = 20;</p>
-<p>talArray[5] = 32;</p></td>
-</tr>
-</tbody>
-</table>
+En array kan liknas vid en byrå med ett bestämt antal lådor. Varje låda har ett index, så att man kan skilja lådorna åt.
 
-om vi vill deklarera en array med 5 heltal med namnet *talArray*.
+![En byrå med namnet talArray och fem lådor med index 0 till 4. Lådorna innehåller 56, 12, 11, 20 och 32.](../.img/04-arrayer/arrayer-byra.png)
 
-Efter deklarationen tilldelas varje “låda” ett värde. Det går även att deklarera och tilldela på en och samma rad.
+En array med namnet `talArray` och plats för fem heltal deklareras och fylls så här:
 
-|                                              |
-|:---------------------------------------------|
-| **int**\[\] talArray = {56, 12, 11, 20, 32}; |
+```java
+int[] talArray = new int[5];
+talArray[0] = 56;
+talArray[1] = 12;
+talArray[2] = 11;
+talArray[3] = 20;
+talArray[4] = 32;
+```
 
-För att skriva ut det 3:e talet skriver man.
+Det går också att deklarera arrayen och ge den värden på en och samma rad:
 
-|                                          |
-|:-----------------------------------------|
-| System.***out***.println(talArray\[2\]); |
+```java
+int[] talArray = {56, 12, 11, 20, 32};
+```
 
-Lägg märke till att de 3:e talet har index 2.
+Så skriver du ut det tredje talet. Lägg märke till att det tredje talet har index 2.
 
-Array har en egenskap *length* som returnerar antalet element i arrayen som ett heltal.
+```java
+System.out.println(talArray[2]); // Skriver ut 11
+```
 
-|                                                            |
-|:-----------------------------------------------------------|
-| System.***out***.println(talArray.length); // Skriver ut 5 |
+En array har egenskapen `length`, som ger antalet element:
 
-Sista elementen i *talArray* har positionen (talArray.length -1). Detta gäller för alla arrayer oavsett storlek eller typ.
+```java
+System.out.println(talArray.length); // Skriver ut 5
+```
 
-# 2 In- och utmatning
+Det sista elementet har alltså index `talArray.length - 1`. Det gäller alla arrayer, oavsett storlek och typ.
 
-Enklast att visa hur man sköter in- och utmatning av värden till/från en array är att titta på ett enkelt exempel.
+## In- och utmatning
 
-#### Exempel 2.1
+Det enklaste sättet att visa in- och utmatning med en array är ett exempel.
 
-Programmet kommer läsa in fyra heltal och därefter skriva ut dessa.
+#### Exempel: fyra tal
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> ArrayTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p><strong>double</strong>[] talArray = <strong>new</strong> <strong>double</strong>[4];</p>
-<p>System.<em><strong>out</strong></em>.println("Mata in 4:a flyttal");</p>
-<p>talArray[0] = input.nextDouble();</p>
-<p>talArray[1] = input.nextDouble();</p>
-<p>talArray[2] = input.nextDouble();</p>
-<p>talArray[3] = input.nextDouble();</p>
-<p>System.<em><strong>out</strong></em>.println("Talen i vår array: " + talArray[0] +" "+</p>
-<p>talArray[1] +" "+ talArray[2] +" "+ talArray[3]);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Programmet läser in fyra decimaltal och skriver sedan ut dem.[^locale]
 
-# 3 Mer om felhantering
+```java
+import java.util.Scanner;
 
-Ett vanligt fel som uppstår när man arbetar med arrayer, är att man använder ett index som inte finns. Ofta beroende på att man glömmer att det sista indexet = (anta element -1)
+public class ArrayTest {
 
-#### Exempel 3.1
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        double[] talArray = new double[4];
 
-Med detta exempel kan vi testa och åtgärda fel.
+        System.out.println("Mata in fyra decimaltal");
+        talArray[0] = input.nextDouble();
+        talArray[1] = input.nextDouble();
+        talArray[2] = input.nextDouble();
+        talArray[3] = input.nextDouble();
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> ArrayException {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>String[] textArray = {"Henrik", "Ewa", "Linus", "Sara",</p>
-<p>"Jessica"};</p>
-<p>System.<em><strong>out</strong></em>.println("Vilket index i arrayen vill du skriva ut?</p>
-<p>");</p>
-<p><strong>int</strong> index = input.nextInt();</p>
-<p>System.<em><strong>out</strong></em>.println("På index = " + index + " finns " +</p>
-<p>textArray[index]);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+        System.out.println("Talen i arrayen: " + talArray[0] + " " + talArray[1] + " "
+                + talArray[2] + " " + talArray[3]);
+    }
+}
+```
 
-Eftersom arrayen består av 5 textsträngar har den sista strängen index = 4. Om vi provar
+## Mer om felhantering
 
-att skriva in ett heltal ≥ 5 kommer felet
+Ett vanligt fel är att använda ett index som inte finns, ofta för att man glömmer att det sista indexet är antalet element minus 1.
 
-|                                |
-|--------------------------------|
-| ArrayIndexOutOfBoundsException |
+#### Exempel: felaktigt index
 
-uppstå.
+Med det här exemplet kan du framkalla fel och sedan åtgärda dem.
 
-För att åtgärda detta får vi använda try-catch-satsen runt sista raden.
+```java
+import java.util.Scanner;
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>try</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("På index = " + index + " finns " +</p>
-<p>textArray[index]);</p>
-<p>}<strong>catch</strong>(ArrayIndexOutOfBoundsException aiobe){</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktigt index!\nProva nytt index.");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+public class ArrayException {
 
-Tyvärr kan även ett annat fel uppstå. Om man matar in 1,3 som index kommer programmet alstra felet
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        String[] textArray = {"Henrik", "Ewa", "Linus", "Sara", "Jessica"};
 
-|                        |
-|:-----------------------|
-| InputMismatchException |
+        System.out.println("Vilket index i arrayen vill du skriva ut?");
+        int index = input.nextInt();
+        System.out.println("På index " + index + " finns " + textArray[index]);
+    }
+}
+```
 
-Detta beror på att programmet förväntar sig att det inmatade talet skall vara ett heltal och inget annat. För att tydliggöra detta för användaren kan man lägga till en catch-sats. Nu måste även raden för inläsningen av index vara inuti try-blocket.
+Arrayen innehåller fem strängar, så den sista har index 4. Om du skriver in ett heltal som är 5 eller större, eller ett negativt tal, avbryts programmet med undantaget:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>try</strong>{</p>
-<p><strong>int</strong> index = input.nextInt();</p>
-<p>System.<em><strong>out</strong></em>.println("På index = " + index + " finns " +</p>
-<p>textArray[index]);</p>
-<p>}<strong>catch</strong>(ArrayIndexOutOfBoundsException aiobe){</p>
-<p>System.<em><strong>out</strong></em>.println("Index saknas!\nProva nytt index.");</p>
-<p>}<strong>catch</strong>(InputMismatchException ime){</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktigt format på index!\nProva nytt index.");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```text
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException
+```
 
-Ett ytterligare alternativ, är att skapa **en** catch-sats som tar hand om alla de fel som kan alstras vid programkörningen.
+För att åtgärda det lägger du en `try-catch`-sats runt den sista raden:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> ArrayException {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>String[] textArray = {"Henrik", "Ewa", "Linus", "Sara",</p>
-<p>"Jessica"};</p>
-<p>System.<em><strong>out</strong></em>.println("Vilket index i arrayen vill du skriva ut?</p>
-<p>");</p>
-<p><strong>try</strong>{</p>
-<p><strong>int</strong> index = input.nextInt();</p>
-<p>System.<em><strong>out</strong></em>.println("På index = " + index + " finns " +</p>
-<p>textArray[index]);</p>
-<p>}<strong>catch</strong>(Exception e){</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktigt index!\nProva nytt index.");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+try {
+    System.out.println("På index " + index + " finns " + textArray[index]);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Felaktigt index!\nProva ett nytt index.");
+}
+```
 
-# 3 Swap, byt plats på två element
+Tyvärr kan även ett annat fel uppstå. Om du skriver in 1,3 som index avbryts programmet med undantaget `InputMismatchException`. Det beror på att programmet förväntar sig ett heltal. För att förklara felet för användaren kan du lägga till ytterligare ett `catch`-block. Då måste också raden som läser in index ligga i `try`-blocket.
 
-Swap är det engelska ordet för byt. Ordet är en vanlig term inom programmering och datateknik. I vårt fall kommer det handla om att byta plats på två element i en array. Denna metod kommer vi ha nytta av när vi skall fördjupa oss i sorteringsalgoritmer.
+```java
+try {
+    int index = input.nextInt();
+    System.out.println("På index " + index + " finns " + textArray[index]);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Index saknas!\nProva ett nytt index.");
+} catch (InputMismatchException e) {
+    System.out.println("Felaktigt format på index!\nProva ett nytt index.");
+}
+```
 
-#### Exempel 2.1
+Ska båda felen hanteras på samma sätt kan ett `catch`-block fånga flera undantagstyper. Typerna skiljs åt med `|`.[^multicatch]
 
-I detta exempel skall vi byta plats på första och sista elementet i en array. För att göra koden mer generell så kommer jag använda *length - 1* som index för sista elementet.
+```java
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
-För att klara detta behöver vi skapa en temporär variabel som sparar värdet som ligger på position 0.
+public class ArrayException {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        String[] textArray = {"Henrik", "Ewa", "Linus", "Sara", "Jessica"};
+
+        System.out.println("Vilket index i arrayen vill du skriva ut?");
+        try {
+            int index = input.nextInt();
+            System.out.println("På index " + index + " finns " + textArray[index]);
+        } catch (ArrayIndexOutOfBoundsException | InputMismatchException e) {
+            System.out.println("Felaktigt index!\nProva ett nytt index.");
+        }
+    }
+}
+```
+
+## Byt plats på två element
+
+*Swap* är engelska för byta. Ordet är vanligt inom programmering och betyder här att två element i en array byter plats. Tekniken kommer till nytta när du senare arbetar med sorteringsalgoritmer.
+
+#### Exempel: byt plats på första och sista elementet
+
+Exemplet byter plats på det första och det sista elementet i en array. För att koden ska fungera för alla arrayer används `length - 1` som index för det sista elementet.
+
+En tillfällig variabel, `temp`, sparar värdet på index 0.
 
 **Pseudokod för algoritmen**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>temp = array[0]</p>
-<p>array[0] = array[length -1]</p>
-<p>array[length-1] = temp</p></td>
-</tr>
-</tbody>
-</table>
+```text
+temp = array[0]
+array[0] = array[length - 1]
+array[length - 1] = temp
+```
 
-![](../.img/04-arrayer/arrayer-1.png)
+![Arrayen 6, 3, 7, 1 med index 0 till 3. Pil 1 kopierar 6 till temp, pil 2 kopierar 1 till index 0 och pil 3 kopierar temp till index 3.](../.img/04-arrayer/arrayer-swap.png)
 
-anledningen till att vi sparar *array\[0*\] i *temp*, är att dess värde skrivs över då vi kopierar värdet på sista elementet till *array\[0\]*.
+Värdet i `array[0]` sparas i `temp`, eftersom det skrivs över när det sista elementets värde kopieras till `array[0]`.
 
-Programmet i sin helhet
+Hela programmet:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Swap {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong>[] array = {6, 3, 7, 1};</p>
-<p>System.<em><strong>out</strong></em>.println("Före: array[0] = " + array[0] + ", " +</p>
-<p>"array[length - 1] = " + array[array.length - 1]);</p>
-<p><strong>int</strong> temp = array[0];</p>
-<p>array[0] = array[array.length - 1];</p>
-<p>array[array.length - 1] = temp;</p>
-<p>System.<em><strong>out</strong></em>.println("Efter: array[0] = " + array[0] + ", " +</p>
-<p>"array[length - 1] = " + array[array.length - 1]);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class Swap {
 
-Även om vi ändrar storleken på arrayen så kommer vårt program att fungera. Detta beror bl.a. på raden
+    public static void main(String[] args) {
+        int[] array = {6, 3, 7, 1};
 
-|                                         |
-|-----------------------------------------|
-| array\[0\] = array\[array.length - 1\]; |
+        System.out.println("Före: array[0] = " + array[0] + ", "
+                + "array[length - 1] = " + array[array.length - 1]);
 
-Eftersom array.length är antalet positioner i arrayen kommer ***alltid*** sista positionen bli array.length - 1.
+        int temp = array[0];
+        array[0] = array[array.length - 1];
+        array[array.length - 1] = temp;
 
-# 4 Stringklassen
+        System.out.println("Efter: array[0] = " + array[0] + ", "
+                + "array[length - 1] = " + array[array.length - 1]);
+    }
+}
+```
 
-Tidigare använde man ofta teckenarrayer för att spara text i olika programmeringsspråk. I Java skulle det kunna se ut som nedan.
+Programmet fungerar även om du ändrar storleken på arrayen. Det beror bland annat på raden:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p><strong>char</strong>[] txt = input.next().toCharArray();</p>
-<p>System.<em><strong>out</strong></em>.println((<strong>char</strong>[])txt);</p></td>
-</tr>
-</tbody>
-</table>
+```java
+array[0] = array[array.length - 1];
+```
 
-I dag har de flesta programmeringsspråk någon form av behållare för text. Dessa textbehållare kallas för *abstrakta datatyper* (ADT). Med dessa följer ett antal metoder för att manipulera texträngar. Detta till skillnad mot de *primitiva datatyperna* som int, double och char.
+Eftersom `array.length` är antalet element är det sista indexet **alltid** `array.length - 1`.
 
-Stringklassen är ingen regelrätt array utan en samlingsklass för tecken. Däremot har varje tecken ett eget index som vi kan nå med olika metoder beroende på vad vi vill göra.
+## Klassen String
 
-Antag att vi har
+I äldre programspråk, som C, sparas text ofta i en array av tecken. I Java kan det se ut så här:
 
-|                              |
-|:-----------------------------|
-| String txt= "Henrik Bygren"; |
+```java
+Scanner input = new Scanner(System.in);
+char[] txt = input.next().toCharArray();
+System.out.println(txt);
+```
 
-så kan bl.a. följande metoder användas.
+I dag har de flesta programspråk en egen typ för text. I Java är det klassen `String`. Till skillnad från de *primitiva datatyperna*, som `int`, `double` och `char`, är `String` en klass med metoder för att bearbeta text.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 25%" />
-<col style="width: 37%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>Metodanrop</strong></p></td>
-<td style="text-align: left;"><p><strong>Returnerar</strong></p></td>
-<td style="text-align: left;"><p><strong>Anmärkning</strong></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>txt.charAt(2)</p></td>
-<td style="text-align: left;"><p>n</p></td>
-<td style="text-align: left;"><p>Tecknet med index 2.</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>txt.length()</p></td>
-<td style="text-align: left;"><p>13</p></td>
-<td style="text-align: left;"><p>Antal tecken i strängen.</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>String [] txtArray = txt.split(" ");</p></td>
-<td style="text-align: left;"><p>txtArray[0] = "Henrik"</p>
-<p>txtArray[1] = "Bygren"</p></td>
-<td style="text-align: left;"><p>Delar upp strängen med mellanslag som delare.</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>txt.substring(0, 6);</p></td>
-<td style="text-align: left;"><p>Henrik</p></td>
-<td style="text-align: left;"><p>Från och med index 0 till 6.<br />
-Tecken 6 är ej med!</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>txt.substring(7);</p></td>
-<td style="text-align: left;"><p>Bygren</p></td>
-<td style="text-align: left;"><p>Från och med tecken 7 och resterande tecken.</p></td>
-</tr>
-</tbody>
-</table>
+En `String` är ingen array, men varje tecken har ett index, och med olika metoder kommer du åt tecknen.
 
-Fler metoder hittar du i [<u>Javas dokumentation</u>](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html).
+Antag att vi har:
 
-#### Exempel 4.1
+```java
+String txt = "Henrik Bygren";
+```
 
-Detta exempel visar hur metoderna i tabellen ovan fungerar. Det bästa sättet att lära sig är att testa programmet och byta ut olika värden på variabeln *txt* för att se vad som händer.
+Då kan bland annat följande metoder användas:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> StringTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>String txt = "Henrik Bygren";</p>
-<p>System.<em><strong>out</strong></em>.println(txt.charAt(2));</p>
-<p>System.<em><strong>out</strong></em>.println(txt.length());</p>
-<p>String [] txtArray = txt.split(" ");</p>
-<p>System.<em><strong>out</strong></em>.println(txtArray[0] + ", " + txtArray[1]);</p>
-<p>System.<em><strong>out</strong></em>.println(txt.substring(0,6));</p>
-<p>System.<em><strong>out</strong></em>.println(txt.substring(7));</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+| Metodanrop | Returnerar | Anmärkning |
+| --- | --- | --- |
+| `txt.charAt(2)` | `'n'` | Tecknet med index 2. |
+| `txt.length()` | `13` | Antalet tecken i strängen. |
+| `String[] txtArray = txt.split(" ");` | `txtArray[0]` är `"Henrik"` och `txtArray[1]` är `"Bygren"` | Delar upp strängen vid mellanslagen. |
+| `txt.substring(0, 6)` | `"Henrik"` | Från och med index 0 till index 6. Tecknet med index 6 ingår inte. |
+| `txt.substring(7)` | `"Bygren"` | Från och med index 7 till slutet. |
+
+Fler metoder finns i [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
+
+#### Exempel: strängmetoder
+
+Exemplet visar hur metoderna i tabellen fungerar. Kör programmet och byt ut värdet på `txt` för att se vad som händer.
+
+```java
+public class StringTest {
+
+    public static void main(String[] args) {
+        String txt = "Henrik Bygren";
+
+        System.out.println(txt.charAt(2));
+        System.out.println(txt.length());
+
+        String[] txtArray = txt.split(" ");
+        System.out.println(txtArray[0] + ", " + txtArray[1]);
+
+        System.out.println(txt.substring(0, 6));
+        System.out.println(txt.substring(7));
+    }
+}
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [The Java Tutorials: Arrays](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html): Oracles genomgång av arrayer.
+
+[^excel]: Ett kalkylblad i Excel har 1 048 576 rader och 16 384 kolumner. Originalet talade om upp mot tusen värden. [Specifikationer och begränsningar i Excel, Microsoft](https://support.microsoft.com/sv-se/office/specifikationer-och-begr%C3%A4nsningar-i-excel-1672b34d-7043-467e-8e27-269d656771c3).
+
+[^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du decimalkomma, till exempel `2,5`. [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+
+[^multicatch]: Ett `catch`-block för flera undantagstyper finns sedan Java 7. Originalet fångade i stället `Exception`, som fångar nästan alla undantag. Det fungerar, men döljer även fel du inte räknat med. [The Java Tutorials: The catch Blocks](https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html).
