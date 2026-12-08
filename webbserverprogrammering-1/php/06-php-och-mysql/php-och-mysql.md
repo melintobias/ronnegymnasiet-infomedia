@@ -31,12 +31,13 @@ PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar med fle
 
 Exemplen utgår från mappstrukturen i [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
 
-```text
-www/
-├── inc/      filer som bara inkluderas, till exempel inloggning till databasen
-├── model/    modellen i MVC, se slutet av genomgången
-└── public/   webbroten
-    └── api/  API:erna
+```mermaid
+flowchart LR
+    n0["www/"]
+    n0 --- n1["inc/<br/>filer som bara inkluderas, till exempel inloggning till databasen"]
+    n0 --- n2["model/<br/>modellen i MVC, se slutet av genomgången"]
+    n0 --- n3["public/<br/>webbroten"]
+    n3 --- n4["api/<br/>API:erna"]
 ```
 
 ## Kommunikation mellan PHP och MariaDB
