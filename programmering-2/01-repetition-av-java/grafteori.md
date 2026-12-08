@@ -19,17 +19,38 @@ _Programmering 2 · Moment 1 · Repetition av Java · Genomgång · [Henrik Bygr
 
 En graf består av ett antal noder, _vertex_, med bågar mellan sig. Varje båge kan ha en vikt. Läs [Länkade listor](lankade-listor.md) först, eftersom en vertex fungerar ungefär som en nod i en länkad lista.
 
-![En riktad graf med fem noder, Vertex 1 till 5, och viktade bågar mellan dem.](../.img/01-repetition-av-java/grafteori-riktad-graf.png)
+```mermaid
+flowchart TD
+    v1[Vertex 1] -- 2 --> v2[Vertex 2]
+    v2 -- 3 --> v1
+    v1 -- 2 --> v4[Vertex 4]
+    v3[Vertex 3] -- 4 --> v1
+    v4 -- 1 --> v3
+    v4 -- 2 --> v5[Vertex 5]
+```
 
 Ett binärt sökträd är ett specialfall av en graf.
 
 Ett praktiskt exempel på en graf är kartan i ett GPS-program. Där innehåller varje vertex en stad, och bågarna är vägar mellan städerna. Vikten på en båge kan vara avståndet mellan städerna.
 
-![Malmö, Göteborg och Stockholm med två riktade bågar mellan varje par av städer, en åt varje håll, märkta 300, 400 och 600 km.](../.img/01-repetition-av-java/grafteori-stader-riktad.png)
+```mermaid
+flowchart TD
+    malmo[Malmö] -- 300 km --> goteborg[Göteborg]
+    goteborg -- 300 km --> malmo
+    malmo -- 600 km --> stockholm[Stockholm]
+    stockholm -- 600 km --> malmo
+    goteborg -- 400 km --> stockholm
+    stockholm -- 400 km --> goteborg
+```
 
 En väg går att köra åt båda hållen. Därför passar en oriktad graf (undirected), där bågen gäller åt båda hållen, bättre för kartan ovan.
 
-![Samma tre städer med en oriktad båge mellan varje par.](../.img/01-repetition-av-java/grafteori-stader-oriktad.png)
+```mermaid
+flowchart TD
+    malmo[Malmö] -- 300 km --- goteborg[Göteborg]
+    malmo -- 600 km --- stockholm[Stockholm]
+    goteborg -- 400 km --- stockholm
+```
 
 ## Vertex
 
@@ -43,13 +64,26 @@ En båge har en vikt, så att den kan jämföras med andra bågar.
 
 I en oriktad graf gäller bågen åt båda hållen. I implementationen nedan representeras en oriktad båge av två riktade bågar, en åt varje håll.
 
-![Överst en riktad båge från Vertex 1 till Vertex 2, underst en oriktad båge mellan samma vertex.](../.img/01-repetition-av-java/grafteori-riktad-och-oriktad.png)
+```mermaid
+flowchart LR
+    r1[Vertex 1] -- Riktad --> r2[Vertex 2]
+    o1[Vertex 1] -- Oriktad --- o2[Vertex 2]
+```
 
 ## Begrepp inom grafteorin
 
 Begreppen anges på engelska, eftersom det är de termerna du möter i litteratur och kod.
 
-![En oriktad graf med noderna A till E och bågarna a till g.](../.img/01-repetition-av-java/grafteori-begreppsgraf.png)
+```mermaid
+flowchart TD
+    A((A)) -- a --- B((B))
+    B -- e --- C((C))
+    A -- b --- D((D))
+    B -- c --- D
+    B -- g --- E((E))
+    C -- f --- E
+    D -- d --- E
+```
 
 Tabellen förklarar begreppen med den oriktade grafen ovan, med noderna A till E och bågarna a till g.
 
@@ -201,7 +235,16 @@ Klassen `GraphTest` testar om dina klasser fungerar. Testet använder grafen ned
 
 Varje inritad båge består av två riktade bågar åt motsatt håll. Bågarna i ett par har samma vikt för enkelhetens skull. Grafen har alltså dubbelt så många bågar som figuren visar.
 
-![Noderna A till E med dubbelriktade bågar a till g.](../.img/01-repetition-av-java/grafteori-testgraf.png)
+```mermaid
+flowchart TD
+    A((A)) <-- a --> B((B))
+    B <-- e --> C((C))
+    A <-- b --> D((D))
+    B <-- c --> D
+    B <-- g --> E((E))
+    C <-- f --> E
+    D <-- d --> E
+```
 
 Bågarna har följande vikter:
 

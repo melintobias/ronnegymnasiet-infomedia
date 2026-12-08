@@ -31,11 +31,41 @@ Variabeln `alien` innehåller adressen i minnet till det nya objektet.
 
 En länkad lista består av noder. Varje nod har en referens till ett objekt och en referens, `next`, till nästa nod. Den sista nodens `next` pekar inte på något, utan är `null`.
 
-![En nod med ett fält för objektet och ett fält för next.](../.img/01-repetition-av-java/lankade-listor-nod.png)
+```mermaid
+flowchart LR
+    subgraph nod [" "]
+        direction LR
+        objekt[Objekt] ~~~ next[next]
+    end
+```
 
 Listan håller reda på den första noden med `head` och den sista med `tail`.
 
-![Fyra noder i rad. head pekar på den första noden. tail pekar på den sista noden och den sista nodens next pekar på null.](../.img/01-repetition-av-java/lankade-listor-lista.png)
+```mermaid
+flowchart LR
+    head([head]) --> n1
+    subgraph n1 [" "]
+        direction LR
+        o1[Objekt] ~~~ x1[next]
+    end
+    subgraph n2 [" "]
+        direction LR
+        o2[Objekt] ~~~ x2[next]
+    end
+    subgraph n3 [" "]
+        direction LR
+        o3[Objekt] ~~~ x3[next]
+    end
+    subgraph n4 [" "]
+        direction LR
+        o4[Objekt] ~~~ x4[next]
+    end
+    x1 --> n2
+    x2 --> n3
+    x3 --> n4
+    x4 --> null([null])
+    tail([tail]) --> n4
+```
 
 Klassen `Node` ser ut så här:[^next]
 
