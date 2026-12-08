@@ -1,0 +1,4 @@
+public enum Command {
+    CONNECTED, MOVE, HIT, DEAD,
+    NEW_PLAYER, GET_ALL, UPDATE_ALL, REMOVE
+}
