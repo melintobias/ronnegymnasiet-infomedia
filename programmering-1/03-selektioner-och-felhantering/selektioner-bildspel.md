@@ -21,7 +21,7 @@ Det här är presentationens innehåll i kort form. Detaljer och fler exempel fi
 
 ## if-satsen
 
-Är villkoret sant körs det första blocket, annars blocket efter `else`. Se [Villkor och if-else-satsen](selektioner-och-felhantering.md#villkor-och-if-else-satsen).
+Om villkoret är sant körs det första blocket. Annars körs blocket efter `else`. Se [Villkor och if-else-satsen](selektioner-och-felhantering.md#villkor-och-if-else-satsen).
 
 ```java
 if (age >= 65) {
