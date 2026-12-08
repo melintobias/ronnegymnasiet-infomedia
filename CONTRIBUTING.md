@@ -117,23 +117,32 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 
 | Moment | Förkortning |
 |--------|-------------|
+| `algoritmer` | `algo` |
 | `api-med-express` | `express` |
 | `api-med-flask` | `flask` |
+| `arrayer` | `array` |
 | `css-grunder` | `css` |
 | `databashantering` | `db` |
+| `datastrukturer` | `ds` |
 | `egytalk` | `egytalk` |
 | `formular-och-php` | `form` |
+| `grafiskt-anvandargranssnitt` | `gui` |
 | `html-grunder` | `html` |
 | `interaktiv-grafik` | `grafik` |
 | `introduktion` | `intro` |
+| `introduktion-till-java` | `java` |
 | `javascript` | `js` |
+| `klasser-och-objekt` | `klass` |
 | `lagar-och-bestammelser` | `lag` |
 | `mallar-och-sessioner` | `sess` |
 | `mer-om-php` | `php` |
+| `metoder` | `metod` |
 | `php-och-mysql` | `phpdb` |
+| `repetitionssatser` | `loop` |
 | `responsiv-webbdesign` | `resweb` |
 | `sakerhet` | `sak` |
 | `sass` | `sass` |
+| `selektioner-och-felhantering` | `sel` |
 | `slutprojekt` | `slut` |
 | `sveltekit` | `svkit` |
 | `sveltekit-api` | `svapi` |
