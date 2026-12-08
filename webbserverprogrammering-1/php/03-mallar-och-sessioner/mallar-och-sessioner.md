@@ -425,6 +425,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^exit]: Se [`header()`](https://www.php.net/manual/en/function.header.php).
 
-[^rattigheter]: Tidigare fick filen ofta skapas för hand på skolans Mac-datorer, med ändrade rättigheter. I docker-lemp har PHP skrivrättighet i projektmappen. Filer som inte ska kunna hämtas av besökare bör ligga utanför webbroten, till exempel i `www` i stället för `www/public`.
+[^rattigheter]: Tidigare fick filen ofta skapas för hand på skolans Mac-datorer, med ändrade rättigheter. I docker-lemp-v-2.x har PHP skrivrättighet i projektmappen. Filer som inte ska kunna hämtas av besökare bör ligga utanför webbroten, till exempel i `www` i stället för `www/public`.
 
 [^klotter-xss]: Tidigare sparades meddelandena som färdig HTML utan kontroll, och en kommentar i koden påpekade att programmet saknade nödvändiga kontroller. Attacken kallas _cross-site scripting_ (XSS) och tas upp i moment 4.

@@ -6,8 +6,8 @@ Mallen är en vanlig webbplats där varje sida innehåller hela layouten. I mome
 
 ## Kör mallen
 
-1. Hämta [docker-lemp](https://github.com/ByHe/docker-lemp); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
-2. Kopiera innehållet i mappen `www/public` här till `www/public` i docker-lemp. Ersätt den befintliga `index.php`.
+1. Hämta [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
+2. Kopiera innehållet i mappen `www/public` här till `www/public` i docker-lemp-v-2.x. Ersätt den befintliga `index.php`.
 3. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
 
 Utan Docker kan du provköra mallen med PHP:s inbyggda webbserver:
@@ -25,4 +25,4 @@ php -S localhost:8000 -t www/public
 - `www/public/inc/` är tom. Här lägger du sidhuvud, meny, aside och sidfot.
 - `www/public/css/styleSheet.css` och `www/public/bilder/bgImg.png` ger sidan dess utseende.
 
-Tidigare innehöll mallen en egen Docker-miljö med nginx, PHP, MariaDB och phpMyAdmin. Den är ersatt av docker-lemp, som används i hela kursen.
+Tidigare innehöll mallen en egen Docker-miljö med nginx, PHP, MariaDB och phpMyAdmin. Den är ersatt av docker-lemp-v-2.x, som används i hela kursen.
