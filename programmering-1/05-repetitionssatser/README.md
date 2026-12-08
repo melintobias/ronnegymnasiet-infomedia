@@ -5,6 +5,7 @@ _Programmering 1 · Moment 5 · Repetitionssatser_
 ## Innehåll
 
 - [Repetitionssatser](repetitionssatser.md) (genomgång)
+- [Uppgifter om repetitionssatser](uppgifter.md) (uppgift)
 
 ## Läs mer
 
