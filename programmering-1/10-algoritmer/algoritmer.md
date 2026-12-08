@@ -1,416 +1,403 @@
-**Algoritmer är något vi genomgående använt oss av i kursen. När vi skriver en metod för att lösa en bestämd uppgift skapar vi en algoritm. Det kan t.ex. vara en metod som skall beräknar ett medelvärde. I metoden ger vi “steg för steg” instruktioner till datorn hur beräkningarna ska ske.**
+---
+titel: Algoritmer
+kurs: programmering-1
+moment: 10-algoritmer
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, algoritmer, sökning, sortering, pseudokod, tidskomplexitet]
+---
 
-Fokus i detta moment kommer att ligga på sök- och sorteringsalgoritmer. I dag med den enorma mängd data krävs bra algoritmer för sökning och sortering.
+# Algoritmer
 
-I dag finns drygt [<u>1 miljard webbplatser</u>](http://www.internetlivestats.com/total-number-of-websites/) där varje webbplats i sin tur består av undersidor. När vi söker efter information m.h.a en sökmotor förväntar vi oss att blixtsnabbt få upp relevanta träffar. Detta kräver enorma databaser som ständigt arbetar med sortering, indexering och sökning.
+_Programmering 1 · Moment 10 · Algoritmer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**[<u>Google förändrar sin sökalgoritm ca 5 - 600 ggr per år</u>](https://moz.com/google-algorithm-change)!**
+Du har använt algoritmer genom hela kursen. När du skriver en metod som löser en bestämd uppgift, till exempel beräknar ett medelvärde, skapar du en algoritm. Metoden ger datorn instruktioner steg för steg om hur beräkningen ska göras.
 
-# 1 Vad är en algoritm
+Det här momentet handlar om sök- och sorteringsalgoritmer. Med dagens enorma datamängder krävs bra algoritmer för att söka och sortera.
 
-|  |
-|----|
-| **Definition:** En algoritm är en stegvis metod av väldefinierade exekverbara (körbara) instruktioner avsedda att utföra en uppgift eller lösa ett problem. |
+I november 2026 svarade drygt 1,5 miljarder webbplatser i Netcrafts mätning, och varje webbplats består i sin tur av många sidor.[^netcraft] När du söker med en sökmotor förväntar du dig ändå relevanta träffar på ett ögonblick. Det kräver enorma databaser som hela tiden sorterar, indexerar och söker. Google gjorde till exempel fler än 4 000 förbättringar av sin sökning under 2023.[^google]
 
-En algoritm kan ses som ett matrecept. Receptet talar om hur man skall tillaga en viss rätt. Därefter skall kocken följa detta recept till ett färdigt resultat.
+## Vad är en algoritm?
 
-[![](../.img/10-algoritmer/algoritmer-1.png)](http://www.kristianhagglund.com/album/lexigraphics/recept%20p%C3%A5%20scones-png/)
+> **Definition:** En algoritm är en stegvis metod av väldefinierade, körbara instruktioner som utför en uppgift eller löser ett problem.
 
-För att beskriva en algoritm används ofta pseudokod. Detta för att algoritmen skall vara oberoende av programmeringsspråket. Ett annat sätt är att använda flödesschema.
+En algoritm kan liknas vid ett recept. Receptet talar om hur en viss rätt tillagas, och kocken följer det steg för steg till ett färdigt resultat.
 
-#### Exempel 1.1
+Algoritmer beskrivs ofta med **pseudokod**, så att beskrivningen blir oberoende av programspråket. Ett annat sätt är att rita ett **flödesschema**.
 
-Nedan beskrivs en algoritm för att beräkna medelvärdet av talen i en array.
+#### Exempel: medelvärde
 
-#### **Pseudokod**
+Algoritmen beräknar medelvärdet av talen i en array.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><h4 id="averagearray">average(array)</h4>
-<p>sum = 0<br />
-i = 0</p>
-<p>while i &lt; array.length<br />
-sum = sum +array[i]<br />
-i = i +1</p>
-<p>avg = summa / array.length<br />
-return avg</p></td>
-</tr>
-</tbody>
-</table>
+**Pseudokod**
+
+```text
+average(array)
+    sum = 0
+    i = 0
+    while i < array.length
+        sum = sum + array[i]
+        i = i + 1
+    avg = sum / array.length
+    return avg
+```
 
 **Flödesschema**
 
-|                                             |
-|---------------------------------------------|
-| ![](../.img/10-algoritmer/algoritmer-2.png) |
-
-## 1.1 Övningar
-
-Innan du går vidare bör du göra [**<u>övning 1 och 2</u>**](https://docs.google.com/document/d/1wDHYlk2dXbc53LZEVF6LXKuNViT7ohrcgpO2omqpo0c/edit?usp=sharing).
-
-# 2 Sökalgoritmer
-
-Exemplen kommer att utgå från att talen ligger i en array av den primitiva datatypen *int*. Talen kan då variera mellan cirka ± 2 miljarder.
-
-Om det sökta talet finns i arrayen, kommer våra sökalgoritmer att returnera positionen på talet. I annat fall returneras -1. Anledningen är att -1 inte finns som en position i en array.
-
-## 2.1 Linjär sökning
-
-Om den array som skall genomsökas inte är sorterad finns det inga genvägar att hitta det sökta talet. Man får helt enkelt börja med att jämföra med första talet i arrayen för att sedan gå vidare till nästa tal. Detta upprepas tills man finner talet eller man kommit till slutet av arrayen utan träff.
-
-Vid träff returneras positionen annars -1, som markerar att talet inte finns i listan. Valet av -1 beror på att det inte finns som en position i en array.
-
-#### Pseudokod för linjär sökning
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>linearSearch(value, array)</p>
-<p>i = 0</p>
-<p>while i &lt; array.length</p>
-<p>if array[i] == value</p>
-<p>return i</p>
-<p>i = i + 1</p>
-<p>return -1</p></td>
-</tr>
-</tbody>
-</table>
-
-## 2.2 Binär sökning
-
-Denna algoritm fungerar om talen i arrayen är sorterad. Algoritmen är betydligt snabbare än den linjära sökalgoritmen. Om vi har en array med 16 tal, behövs max 4 sökningar innan vi hittar det sökta talet. För 1024 tal behövs max 10 sökningar.
-
-Algoritmen bygger på att man jämför det sökta värdet mot talet som ligger mitt i arrayen, **mp**. Om man inte får en träff så återstår endast hälften av talen, de till höger eller vänster i listan runt **mp**. Därefter fortsätter man med att jämföra med det tal som ligger mitt i på de återstående positionerna i arrayen. Vid jämna antal positioner blir det två positioner som ligger i mitten. Då väljer man den lägre positionen av de två som **mp**.
-
-#### Exempel 2.2.1
-
-Om vi söker talet **12** i en array med 9 tal, kan det se ut som nedan. Här markerar **vp** och **hp** mellan vilka positioner det sökta talet kan befinna sig.
-
-Här visar jag ett värstafallsscenario, där det krävs maximalt antal jämförelser innan rätt tal hittas i arrayen.
-
-**Steg 1**
-
-<table>
-<tbody>
-<tr>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;"><strong>4</strong></td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">8</td>
-</tr>
-<tr>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /><br />
-<strong>vp</strong></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-4.png" /><strong>mp</strong></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /><strong>hp</strong></td>
-</tr>
-</tbody>
-</table>
+```mermaid
+flowchart TD
+    start([Start]) --> init["sum = 0<br>i = 0"]
+    init --> loop{"i < array.length?"}
+    loop -- Ja --> add["sum = sum + array[i]<br>i = i + 1"]
+    add --> loop
+    loop -- Nej --> avg["avg = sum / array.length"]
+    avg --> stop([Returnera avg])
+```
 
-**Steg 2**
+**Java**
 
-<table>
-<tbody>
-<tr>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;"><strong>1</strong></td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">7</td>
-<td style="text-align: center;">8</td>
-</tr>
-<tr>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /><br />
-<strong>vp</strong></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-5.png" /><strong>mp</strong></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /><strong>hp</strong></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-4.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-<td style="text-align: center;"><img src="../.img/10-algoritmer/algoritmer-3.png" /></td>
-</tr>
-</tbody>
-</table>
+```java
+public static double average(int[] array) {
+    int sum = 0;
+    int i = 0;
+    while (i < array.length) {
+        sum = sum + array[i];
+        i = i + 1;
+    }
+    return (double) sum / array.length;
+}
+```
+
+Omvandlingen till `double` behövs eftersom en division mellan två heltal annars ger ett heltal.
+
+Gör [övning 1 och 2](ovningar.md) innan du går vidare.
+
+## Sökalgoritmer
+
+Exemplen utgår från att talen ligger i en array av den primitiva datatypen `int`. Talen kan då vara mellan ungefär −2 och 2 miljarder.
+
+Om det sökta talet finns i arrayen returnerar sökalgoritmerna talets index. Annars returneras −1, eftersom −1 aldrig är ett giltigt index i en array.
+
+### Linjär sökning
+
+Om arrayen inte är sorterad finns det ingen genväg till det sökta talet. Du får jämföra med det första talet i arrayen och sedan gå vidare till nästa. Det upprepas tills talet hittas eller arrayen tar slut.
+
+**Pseudokod**
 
-**Steg 3**
+```text
+linearSearch(value, array)
+    i = 0
+    while i < array.length
+        if array[i] == value
+            return i
+        i = i + 1
+    return -1
+```
 
-|  |  |  |  |  |  |  |  |  |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 0 | 1 | **2** | 3 | 4 | 5 | 6 | 7 | 8 |
-| ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-5.png) | ![](../.img/10-algoritmer/algoritmer-6.png)**vp, mp** | ![](../.img/10-algoritmer/algoritmer-3.png)**hp** | ![](../.img/10-algoritmer/algoritmer-4.png) | ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-3.png) |
+**Java**
 
-**\
-Steg 4**
+```java
+public static int linearSearch(int value, int[] array) {
+    for (int i = 0; i < array.length; i++) {
+        if (array[i] == value) {
+            return i;
+        }
+    }
+    return -1;
+}
+```
 
-|  |  |  |  |  |  |  |  |  |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 0 | 1 | 2 | **3** | 4 | 5 | 6 | 7 | 8 |
-| ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-5.png) | ![](../.img/10-algoritmer/algoritmer-6.png) | ![](../.img/10-algoritmer/algoritmer-7.png)**vp, mp, hp** | ![](../.img/10-algoritmer/algoritmer-4.png) | ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-3.png) | ![](../.img/10-algoritmer/algoritmer-3.png) |
+### Binär sökning
 
-#### Binär sökning, med stegvisa instruktioner
+Binär sökning fungerar bara om talen i arrayen är sorterade, men den är betydligt snabbare än linjär sökning. I en array med 16 tal behövs högst 5 jämförelser, och i en array med 1 024 tal behövs högst 11.[^log2]
 
-1.  **vp = 0, hp = array.length - 1**
+Algoritmen jämför det sökta värdet med talet i mitten av arrayen, på index **mp**. Blir det ingen träff återstår bara hälften av talen, de till vänster eller de till höger om **mp**. Sedan jämförs värdet med talet i mitten av den återstående delen, och så vidare. Är antalet återstående tal jämnt finns två tal i mitten. Då väljs det lägre indexet som **mp**.
 
-2.  **mp = (hp + vp) / 2**
+#### Exempel: sök talet 12
 
-3.  Om sökt **värde = array\[mp\]** så returnera **mp**.
-
-4.  Om **mp = vp = hp** avsluta och returnera **-1**.
-
-5.  Om **värde \> array\[mp\]** så sätt **vp = mp + 1** annars **hp = mp - 1**.
-
-6.  Gå till **punkt 2**.
-
-# 3 Sorteringsalgoritmer
-
-Det finns en mängd olika sorteringsalgoritmer. Det som skiljer dessa åt är prestandan. d.v.s. hur fort sorteringen utförs. Enklast är då att alltid välja den med bäst prestandan. Men det är som med “prylar”, den bästa “prylen” är oftast den dyraste. Kostnaden kommer här i abstraktion och antalet kodrader. Dessutom är sorteringsalgoritmer olika bra för olika typer av material, d.v.s. hur osorterat materialet är.
-
-## 3.1 Urvalssortering
-
-Denna metod är enkel att förstå, men lite krångligare att implementera.
-
-|  |
-|----|
-| [![SelctionSort.gif](../.img/10-algoritmer/algoritmer-8.gif)](http://piratelearner.com/en/C/course/computer-science/algorithms/trivial-sorting-algorithms-selection-sort/28/) |
-
-#### Urvalssortering, med stegvisa instruktioner
-
-1.  **N** = antal positioner i listan
-
-2.  Sätt **pos** till **0**.
-
-3.  Leta reda på det minsta talet, **min**, i listan fr.o.m. position **pos** till slutet av listan.
-
-4.  Byt plats så att **min** hamnar på **pos** och talet på plats **pos** hamnar på den position **min** låg på.
-
-5.  Öka **pos** med **1**.
-
-6.  gå till **punkt 2** så länge **pos \< N**
-
-### 3.1.1 Från algoritm till program
-
-Nedan visar hur ett program skapas utifrån en algoritmen. I detta fall algoritmen för urvalssorteringen ovan,
-
-- Först skapar jag en metod, *selectionSort*.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> selectionSort(<strong>int</strong>[] array){</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- Punkt 1, 2, 4, 6 kan sammanfattas i en for-loop.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> selectionSort(<strong>int</strong>[] array){</p>
-<p><strong>for</strong>(<strong>int</strong> pos = 0; i &lt; array.length; pos++){</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- För punkt 3 skapar jag en separat metod, *findMin*, som returnerar positionen på det minsta talet.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>int</strong> findMin(<strong>int</strong>[] array, <strong>int</strong> fromPos){</p>
-<p><strong>int</strong> min = array[fromPos];</p>
-<p><strong>int</strong> minPos = fromPos;</p>
-<p><strong>for</strong>(<strong>int</strong> i = fromPos + 1; i &lt; array.length; i++){</p>
-<p><strong>if</strong>(array[i] &lt; min){</p>
-<p>min = array[i];</p>
-<p>minPos = i;</p>
-<p>}</p>
-<p>}</p>
-<p><strong>return</strong> minPos;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- Efter detta se sorteringsmetoden ut som nedan.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>void</strong> selectionSort(<strong>int</strong>[] array){</p>
-<p><strong>for</strong>(<strong>int</strong> pos = 0; i &lt; array.length; pos++){</p>
-<p><strong>int</strong> minPos = findMin(array, pos);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- Punkt 4 blir också en separat metod, *swap*.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> swap(<strong>int</strong>[] array, <strong>int</strong> firstPos, <strong>int</strong> secondPos){</p>
-<p><strong>int</strong> temp = array[firstPos];</p>
-<p>array[firstPos] = array[secondPos];</p>
-<p>array[secondPos] = temp;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-- Den färdiga sorteringsmetoden.
-
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>void</strong> selectionSort(<strong>int</strong>[] array){</p>
-<p><strong>for</strong>(<strong>int</strong> pos = 0; pos &lt; array.length ; pos++){</p>
-<p><strong>int</strong> minPos = findMin(array, pos);</p>
-<p>swap(array, pos, minPos);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-## 3.2 Bubbelsortering
-
-Denna sorteringsalgoritm är snabbare än urvalssortering om datan som skall sorteras inte är allt för osorterad.
-
-Algoritmen är att man stegar sig igenom listan om talet efter (pos + 1) är mindre, så byter man plats på talen. Efter en genomgång är sista talet på rätt plats. Man upprepar förfarandet tills listan är sorterad eller att inga byten skett.
-
-|  |
-|----|
-| [![bubbleSortNew.gif](../.img/10-algoritmer/algoritmer-9.gif)](https://commons.wikimedia.org/wiki/File:Bubble-sort-example-300px.gif) |
-
-#### Bubbelsortering, pseudokod
-
-Pseudokoden utnyttjar metoden *swap* från urvalsorteringen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>bubbleSort(array)</p>
-<p>n = array.length<br />
-swap = true</p>
-<p>while swap = true AND n &gt; 1<br />
-n = n -1<br />
-i = 0</p>
-<p>swap = false</p>
-<p>for i = 0 ; i &lt; n; step 1<br />
-if array[i] &gt; array[i + 1]<br />
-swap(array, i, i+1)<br />
-swap = true</p>
-<p>i = i + 1</p></td>
-</tr>
-</tbody>
-</table>
-
-# 4 Tidskomplexitet
-
-Tidskomplexitet handlar om hur snabbt en algoritm löser ett problem. Vi ska inte fördjupa oss i detta ämne. Men det är viktigt att beakta hur effektiv en algoritm är.
-
-Tidskomplexiteten för en algoritm bestäms genom att beräkna **antalet steg** som krävs för att lösa uppgiften, inte tiden i sekunder. Detta är naturligt då olika datorer är olika snabba.
-
-### Exempel 4.1
-
-För att åskådliggöra detta gör jag ett test med två olika sorteringsalgoritmer. Jag jämför urvals- och quicksortering. Den senare är inbyggd i Javas klass *Arrays*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>int</strong>[] array= <strong>new</strong> <strong>int</strong>[100000];</p>
-<p>Random ran = <strong>new</strong> Random();</p>
-<p><strong>for</strong>(<strong>int</strong> i = 0; i&lt;array.length; i++){</p>
-<p>array[i] = ran.nextInt(1000000); // Tal mellan 0 och 10^6</p>
-<p>}</p>
-<p><strong>int</strong>[] arrayCopy = Arrays.<em>copyOf</em>(array,100000);</p>
-<p><strong>long</strong> startTime = System.<em>currentTimeMillis</em>();</p>
-<p>selectionSort(arrayCopy);</p>
-<p><strong>long</strong> deltaTime = System.<em>currentTimeMillis</em>() - startTime;</p>
-<p>System.<em><strong>out</strong></em>.println("Urvalssortering = " + deltaTime + " ms");</p>
-<p>startTime = System.<em>currentTimeMillis</em>();</p>
-<p>Arrays.<em>sort</em>(array);</p>
-<p>deltaTime = System.<em>currentTimeMillis</em>() - startTime;</p>
-<p>System.<em><strong>out</strong></em>.println("Quicksort = " + deltaTime + " ms");</p></td>
-</tr>
-</tbody>
-</table>
-
-I först testet skapar jag en lista med 100 000 tal där varje tal ligger mellan 0 och 999 999, vilket gör att listan blir mycket osorterad.
-
-I det andra försöket slumpar jag tal mellan 0 och 9, vilket gör att listan inte blir så extremt osorterad. Här förekommer samma tal på många ställen i listan.
-
-Varje försök består av 5 körningar. Därefter beräknar jag medelvärdet av tiderna.
-
-**Resultat**
-
-|            |                     |               |                       |
-|:-----------|:--------------------|:--------------|:----------------------|
-| **Försök** | **Urvalssortering** | **Quicksort** | **Förhållande (U/Q)** |
-| 1          | 1581 ms             | 20 ms         | 79                    |
-| 2          | 1634 ms             | 7 ms          | 233                   |
+Arrayen har nio sorterade tal. **vp** (vänster position) och **hp** (höger position) visar mellan vilka index det sökta talet kan finnas. Tal som algoritmen ännu inte har jämfört med visas som `?`. Exemplet visar värsta fallet, där det krävs så många jämförelser som möjligt.
+
+**Steg 1:** mp = (0 + 8) / 2 = 4. Eftersom 12 < 19 sätts hp = mp − 1 = 3.
+
+| Index | 0 | 1 | 2 | 3 | **4** | 5 | 6 | 7 | 8 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Tal | ? | ? | ? | ? | **19** | ? | ? | ? | ? |
+| | vp | | | | mp | | | | hp |
+
+**Steg 2:** mp = (0 + 3) / 2 = 1. Eftersom 12 > 7 sätts vp = mp + 1 = 2.
+
+| Index | 0 | **1** | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Tal | ? | **7** | ? | ? | 19 | ? | ? | ? | ? |
+| | vp | mp | | hp | | | | | |
+
+**Steg 3:** mp = (2 + 3) / 2 = 2. Eftersom 12 > 10 sätts vp = mp + 1 = 3.
+
+| Index | 0 | 1 | **2** | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Tal | ? | 7 | **10** | ? | 19 | ? | ? | ? | ? |
+| | | | vp, mp | hp | | | | | |
+
+**Steg 4:** mp = (3 + 3) / 2 = 3. Talet 12 finns på index 3, så algoritmen returnerar 3.
+
+| Index | 0 | 1 | 2 | **3** | 4 | 5 | 6 | 7 | 8 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Tal | ? | 7 | 10 | **12** | 19 | ? | ? | ? | ? |
+| | | | | vp, mp, hp | | | | | |
+
+#### Binär sökning steg för steg
+
+1. Sätt **vp = 0** och **hp = array.length − 1**.
+2. Om **vp > hp** finns inte värdet. Returnera **−1**.
+3. Sätt **mp = (vp + hp) / 2**.
+4. Om **värdet = array[mp]**, returnera **mp**.
+5. Om **värdet > array[mp]**, sätt **vp = mp + 1**. Annars sätt **hp = mp − 1**.
+6. Gå till punkt 2.[^stopp]
+
+**Java**
+
+```java
+public static int binarySearch(int value, int[] array) {
+    int vp = 0;
+    int hp = array.length - 1;
+    while (vp <= hp) {
+        int mp = (vp + hp) / 2;
+        if (array[mp] == value) {
+            return mp;
+        } else if (value > array[mp]) {
+            vp = mp + 1;
+        } else {
+            hp = mp - 1;
+        }
+    }
+    return -1;
+}
+```
+
+`(vp + hp) / 2` fungerar för alla arrayer du skriver i kursen, men kan bli fel för mycket stora arrayer.[^overflow] Javas egen metod `Arrays.binarySearch` gör samma sak.
+
+## Sorteringsalgoritmer
+
+Det finns många sorteringsalgoritmer, och de skiljer sig framför allt i hur snabbt de sorterar. Det låter enklast att alltid välja den snabbaste, men som med många andra saker har det bästa ett pris. Här är priset mer abstrakt och längre kod. Sorteringsalgoritmer passar dessutom olika bra beroende på hur osorterade data är från början.
+
+### Urvalssortering
+
+Urvalssortering (selection sort) är lätt att förstå men lite krångligare att skriva.
+
+1. Låt **N** vara antalet tal i arrayen.
+2. Sätt **pos = 0**.
+3. Hitta det minsta talet, **min**, från index **pos** till slutet av arrayen.
+4. Byt plats på **min** och talet på index **pos**.
+5. Öka **pos** med 1.
+6. Gå till punkt 3 så länge **pos < N − 1**.[^punkt]
+
+Så här sorteras arrayen `{5, 2, 4, 6, 1, 3}`. Den sorterade delen står i fetstil.
+
+| pos | Minsta talet | Arrayen efter bytet |
+| :-: | :-: | --- |
+| 0 | 1 | **1** 2 4 6 5 3 |
+| 1 | 2 | **1 2** 4 6 5 3 |
+| 2 | 3 | **1 2 3** 6 5 4 |
+| 3 | 4 | **1 2 3 4** 5 6 |
+| 4 | 5 | **1 2 3 4 5** 6 |
+
+När bara ett tal återstår ligger det redan rätt.
+
+#### Från algoritm till program
+
+Så här kan algoritmen bli ett program.
+
+1. Skapa metoden `selectionSort`:
+
+   ```text
+   public static void selectionSort(int[] array) {
+   }
+   ```
+
+2. Punkt 1, 2, 5 och 6 kan sammanfattas i en `for`-sats:
+
+   ```text
+   public static void selectionSort(int[] array) {
+       for (int pos = 0; pos < array.length - 1; pos++) {
+       }
+   }
+   ```
+
+3. Punkt 3 blir en egen metod, `findMin`, som returnerar indexet för det minsta talet:
+
+   ```java
+   public static int findMin(int[] array, int fromPos) {
+       int min = array[fromPos];
+       int minPos = fromPos;
+       for (int i = fromPos + 1; i < array.length; i++) {
+           if (array[i] < min) {
+               min = array[i];
+               minPos = i;
+           }
+       }
+       return minPos;
+   }
+   ```
+
+4. Punkt 4 blir också en egen metod, `swap`:
+
+   ```java
+   public static void swap(int[] array, int firstPos, int secondPos) {
+       int temp = array[firstPos];
+       array[firstPos] = array[secondPos];
+       array[secondPos] = temp;
+   }
+   ```
+
+5. Den färdiga sorteringsmetoden:
+
+   ```java
+   public static void selectionSort(int[] array) {
+       for (int pos = 0; pos < array.length - 1; pos++) {
+           int minPos = findMin(array, pos);
+           swap(array, pos, minPos);
+       }
+   }
+   ```
+
+Metoderna är `static` så att du kan anropa dem direkt från `main`.[^static]
+
+### Bubbelsortering
+
+Bubbelsortering (bubble sort) går igenom arrayen och jämför varje tal med talet efter. Är talet efter mindre byter de plats. Efter en genomgång ligger det största talet sist, på rätt plats. Genomgångarna upprepas tills arrayen är sorterad, alltså tills en genomgång inte ger några byten. Är arrayen nästan sorterad från början blir det få genomgångar, och då kan bubbelsortering vara snabbare än urvalssortering.
+
+![Animering av bubbelsortering av talen 6, 5, 3, 1, 8, 7, 2 och 4. Bild: Swfung8, Bubble-sort-example-300px.gif, Wikimedia Commons, CC BY-SA 3.0.](../.img/10-algoritmer/algoritmer-bubbelsortering.gif)
+
+Bilden kommer från [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubble-sort-example-300px.gif) och används under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+**Pseudokod**
+
+Pseudokoden använder metoden `swap` från urvalssorteringen.
+
+```text
+bubbleSort(array)
+    n = array.length
+    swapped = true
+    while swapped AND n > 1
+        n = n - 1
+        swapped = false
+        for i = 0 to n - 1
+            if array[i] > array[i + 1]
+                swap(array, i, i + 1)
+                swapped = true
+```
+
+**Java**
+
+```java
+public static void bubbleSort(int[] array) {
+    int n = array.length;
+    boolean swapped = true;
+    while (swapped && n > 1) {
+        n = n - 1;
+        swapped = false;
+        for (int i = 0; i < n; i++) {
+            if (array[i] > array[i + 1]) {
+                swap(array, i, i + 1);
+                swapped = true;
+            }
+        }
+    }
+}
+```
+
+## Tidskomplexitet
+
+**Tidskomplexitet** beskriver hur snabbt en algoritm löser ett problem. Du behöver inte fördjupa dig i det, men det är viktigt att tänka på hur effektiv en algoritm är.
+
+Tidskomplexiteten bestäms av **antalet steg** som algoritmen behöver, inte av tiden i sekunder. Olika datorer är ju olika snabba. Den skrivs ofta med **ordo** (stort O), som anger hur antalet steg växer med antalet element, *n*:
+
+| Algoritm | Antal steg i värsta fall |
+| --- | --- |
+| Linjär sökning | O(*n*) |
+| Binär sökning | O(log *n*) |
+| Urvalssortering | O(*n*²) |
+| Bubbelsortering | O(*n*²) |
+| `Arrays.sort` för `int` (quicksort) | O(*n* log *n*)[^arrayssort] |
+
+#### Exempel: urvalssortering mot quicksort
+
+Testet jämför urvalssortering med quicksort, som är inbyggd i Javas klass `Arrays`. Metoden `selectionSort` från avsnittet om urvalssortering ligger här i klassen `Algorithms`.
+
+```java
+import java.util.Arrays;
+import java.util.Random;
+
+public class SortTiming {
+
+    public static void main(String[] args) {
+        int[] array = new int[100_000];
+        Random random = new Random();
+        for (int i = 0; i < array.length; i++) {
+            array[i] = random.nextInt(1_000_000); // Tal från 0 till 999 999
+        }
+        int[] arrayCopy = Arrays.copyOf(array, array.length);
+
+        long startTime = System.nanoTime();
+        Algorithms.selectionSort(arrayCopy);
+        long deltaTime = (System.nanoTime() - startTime) / 1_000_000;
+        System.out.println("Urvalssortering = " + deltaTime + " ms");
+
+        startTime = System.nanoTime();
+        Arrays.sort(array);
+        deltaTime = (System.nanoTime() - startTime) / 1_000_000;
+        System.out.println("Quicksort = " + deltaTime + " ms");
+    }
+}
+```
+
+`System.nanoTime()` är avsedd för att mäta förfluten tid, medan `System.currentTimeMillis()` visar klockslaget och kan ändras medan programmet körs.[^nanotime]
+
+I försök 1 innehåller arrayen 100 000 tal mellan 0 och 999 999, vilket gör den mycket osorterad. I försök 2 är talen mellan 0 och 9. Då förekommer samma tal på många ställen, och arrayen blir inte lika osorterad. Varje försök kördes fem gånger, och tabellen visar medelvärdet.
+
+**Resultat** (Java 25)[^resultat]
+
+| Försök | Urvalssortering | Quicksort | Förhållande |
+| --- | --- | --- | --- |
+| 1 | 1 375 ms | 33 ms | 41 |
+| 2 | 1 356 ms | 13 ms | 103 |
 
 **Diskussion**
 
-Här ser vi att quicksort är mellan 79 och 233 ggr snabbare.
-
-Om vi tänker oss scenariot att vi har två företag med olika webbplatser men med exakt samma funktioner. På ena webbplatsen använder programmeraren den långsamma algoritmen och på den andra används den snabba algoritmen.
-
-Företaget med programmeraren som använder en långsam algoritm kommer behöva investera i drygt **230** servrar för att klara samma belastning som företaget med **en** server och den snabba algoritmen.
+Quicksort är här mellan 41 och 103 gånger snabbare. Tänk dig två företag med webbplatser som har exakt samma funktioner. På den ena webbplatsen använder programmeraren den långsamma algoritmen och på den andra den snabba. Företaget med den långsamma algoritmen kan behöva omkring 100 servrar för att klara samma belastning som det andra företaget klarar med en.
 
 **Slutsats**
 
-Valet av algoritmer kan ha både tidsmässiga och ekonomiska betydelser.
+Valet av algoritm kan få stora följder för både tid och pengar.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+- [API-dokumentationen för Arrays](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html) beskriver bland annat `sort` och `binarySearch`.
+
+[^netcraft]: [Netcraft, November 2026 Web Server Survey](https://www.netcraft.com/blog/november-2026-web-server-survey): ”we received responses from 1,546,204,128 sites”. Originalet angav drygt 1 miljard webbplatser enligt Internet Live Stats.
+
+[^google]: [Google, Rigorous testing](https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/): ”In 2023, we ran over 700,000 experiments that resulted in more than 4,000 improvements to Search.” Originalet angav 500–600 ändringar per år, enligt en äldre sammanställning från Moz.
+
+[^log2]: Högsta antalet jämförelser är ⌊log₂ *n*⌋ + 1. Originalet angav 4 respektive 10 jämförelser, vilket är för lite.
+
+[^stopp]: Originalet avslutade sökningen när mp = vp = hp. Det villkoret uppfylls inte alltid. Söker du till exempel 0 i arrayen `{1, 3}` blir hp = −1 medan vp och mp är 0, och då tar sökningen aldrig slut. Villkoret vp > hp fångar alla fall.
+
+[^overflow]: Om vp + hp blir större än det största värdet en `int` kan ha, drygt 2 miljarder, blir summan negativ. Felet fanns länge i Javas eget bibliotek. Ett säkert sätt är `int mp = vp + (hp - vp) / 2;`. Se [Joshua Bloch, Extra, Extra – Read All About It: Nearly All Binary Searches and Mergesorts are Broken](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/).
+
+[^punkt]: Originalet hänvisade till punkt 2, vilket skulle nollställa pos, och fortsatte så länge pos < N. Det sista varvet behövs inte, eftersom det sista talet då redan ligger rätt.
+
+[^static]: I originalet saknade metoderna `static`. Då måste de anropas via ett objekt av klassen. Se [Klassmetoder och klassvariabler](../07-klasser-och-objekt/klasser-och-objekt.md#klassmetoder-och-klassvariabler).
+
+[^arrayssort]: Enligt [API-dokumentationen för Arrays.sort(int[])](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html#sort(int%5B%5D)) används Dual-Pivot Quicksort, som ger O(*n* log *n*) för alla data.
+
+[^nanotime]: Se [API-dokumentationen för System.nanoTime()](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#nanoTime()). Originalet mätte med `System.currentTimeMillis()`.
+
+[^resultat]: Mätt 2026 på en vanlig dator. Resultaten varierar mellan datorer. I originalets mätning var urvalssortering 79 respektive 233 gånger långsammare.
