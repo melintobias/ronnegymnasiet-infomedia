@@ -1,650 +1,490 @@
-<div>
+---
+titel: Grafteori
+kurs: programmering-2
+moment: 01-repetition-av-java
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, datastrukturer, grafer, dijkstra, a-stjärna, generiska klasser]
+---
 
-<span class="c4 c10 c21"></span>
+# Grafteori
 
-<span class="c56 c33">Grafteori och Programmering                                                Henrik Bygren\
-</span>
+_Programmering 2 · Moment 1 · Repetition av Java · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-------------------------------------------------------------------------
+En graf består av ett antal noder, _vertex_, med bågar mellan sig. Varje båge kan ha en vikt. Läs [Länkade listor](lankade-listor.md) först, eftersom en vertex fungerar ungefär som en nod i en länkad lista.
 
-</div>
+![En riktad graf med fem noder, Vertex 1 till 5, och viktade bågar mellan dem.](../.img/01-repetition-av-java/grafteori-riktad-graf.png)
 
-# <span class="c4 c44 c10">Grafteori </span>
+Ett binärt sökträd är ett specialfall av en graf.
 
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 20.00px; height: 21.88px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-1.png)</span> <span class="c40"><a href="https://www.google.com/url?q=https://www.youtube.com/playlist?list%3DPLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u&amp;sa=D&amp;source=editors&amp;ust=1796718633498350&amp;usg=AOvVaw0lm_nOzia0f4SzDe94oDIi" class="c24">Filmer som förklarar teorin i praktiken</a></span>
+Ett praktiskt exempel på en graf är kartan i ett GPS-program. Där innehåller varje vertex en stad, och bågarna är vägar mellan städerna. Vikten på en båge kan vara avståndet mellan städerna.
 
-<span class="c2">En graf består av ett antal vertex, noder, med bågar mellan olika vertex. Varje båge kan ha en vikt. </span>
+![Malmö, Göteborg och Stockholm med två riktade bågar mellan varje par av städer, en åt varje håll, märkta 300, 400 och 600 km.](../.img/01-repetition-av-java/grafteori-stader-riktad.png)
 
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 264.50px; height: 105.13px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-2.png)</span>
+En väg går att köra åt båda hållen. Därför passar en oriktad graf (undirected), där bågen gäller åt båda hållen, bättre för kartan ovan.
 
-<span class="c2">Ett binärt sökträd är ett specialfall av en graf.</span>
-
-<span class="c2">Ett praktiskt exempel på graf är en karta till ett gps-program. Där skulle vertex innehålla en stad och bågarna utgöras av vägar mellan städerna. Vikten på bågarna kan vara sträckan mellan städerna.</span>
-
-<span class="c2"></span>
-
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 251.50px; height: 122.74px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-3.png)</span>
-
-<span class="c2">Det finns även grafer där en båge är riktad år bägge hållen (undirected), vilket hade fungerat bättre för grafen ovan.</span>
-
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 251.50px; height: 122.74px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-4.png)</span>
-
-## <span class="c4 c22 c10">Vertex</span>
-
-<span class="c2">Vertex fyller samma funktion som en nod i en länkad lista. Denna är en behållare för någon form av objekt. Till behållaren finns ett antal bågar som kopplar samman olika objekt (e.g. vertex) med varandra.</span>
-
-## <span class="c4 c22 c10">Båge, edge</span>
-
-<span class="c2">En båge (edge på engelska) är en koppling mellan två vertex, noder. Bågen har en riktning från en vertex till en annan. Bågarna som utgår från en vertex kan lagras internt i vertex.</span>
-
-<span class="c2">En båge har en vikt som är till för att kunna jämföra med andra bågar.</span>
-
-<span class="c2">Det finns även grafer där en båge är riktad åt bägge hållen (undirected). Dessa bör inte sparas i vertex.</span>
-
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 255.00px; height: 86.00px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-5.png)</span>
-
-## <span class="c4 c22 c10">Begrepp inom grafteorin</span>
-
-<span class="c2">Här kommer jag endast använda de engelska begreppen.</span>
-
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 178.50px; height: 97.81px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-6.png)</span>
-
-<span class="c2">För att förklara de olika begreppen används den oriktade grafen ovan med vertex A till E och bågarna a till g.</span>
-
-|  |  |
-|----|----|
-| <span class="c4 c19 c10">Begrepp</span> | <span class="c4 c19 c10">Förklaring</span> |
-| <span class="c9">Adjacent</span> | En vertex som som har en båge (edge) till en annan vertex. B är <span class="c16">adjacent</span><span class="c2"> till A.</span> |
-| <span class="c9">Adjacent list</span> | En lista med alla vertex som har båge till en annan vertex. <span class="c33">En adjacent list </span><span class="c2">till A skall innehålla B och D.</span> |
-| <span class="c9">Distance</span> | <span class="c2">Summan av vikterna( ∑weight) från en vertex till en annan.</span> |
-| <span class="c9">Edge</span> | En <span class="c16">edge</span><span class="c2"> är en kopplingen mellan två vertex. a till g i figuren är bågar.</span> |
-| <span class="c9">Neighbor</span> | Se <span class="c16">adjecent</span><span class="c2">!</span> |
-| <span class="c9">Neighborhood</span> | A har grannarna B och D. Se <span class="c9">adjacent list</span> |
-| <span class="c9">Vertex</span> | Behållare för någon form av objekt. A till E i figuren. I pluralis <span class="c16">vertices</span><span class="c2"> på engelska men vertex på svenska.</span> |
-| <span class="c9">Weight</span> | <span class="c2">Vikten på en båge.</span> |
-
-# <span class="c4 c44 c10">Graf med Java</span>
-
-<span class="c2">Läs detta samtidigt som du implementerar de olika klasserna i avsnittet.</span>
-
-<span class="c2">Vi kommer skapa en graf med riktade bågar (directed graph).</span>
-
-<span class="c2">Vi kommer skapa följande klasser</span>
-
-- <span class="c2">Graph</span>
-- <span class="c2">Vertex</span>
-- <span class="c2">Edge</span>
-
-<span class="c16 c33">Graph</span><span class="c2"> är själva samlingsklassen för grafen. Eftersom grafen skall vara oberoende av typ kommer våra våra klasser bli generiska.</span>
-
-<span class="c2">Bågens vikt kommer förenklas och representeras av ett heltal.</span>
+![Samma tre städer med en oriktad båge mellan varje par.](../.img/01-repetition-av-java/grafteori-stader-oriktad.png)
 
 ## Vertex
 
-<table class="c63">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c47 c64"><p><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">class</span><span class="c5"> Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> </span><span class="c4 c0 c3">{</span></p>
-<p><span class="c5">   </span><span class="c0 c7">private</span><span class="c5"> T element</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c20 c5 c16">/** Bågar till intilliggande vertex. */</span></p>
-<p><span class="c5">   </span><span class="c0 c7">private</span><span class="c5"> Map</span><span class="c0 c3">&lt;</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;,</span><span class="c5"> Edge</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;&gt;</span><span class="c5"> adjacencyMap </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c7">new</span><span class="c5"> HashMap</span><span class="c0 c3">&lt;</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;,</span><span class="c5"> Edge</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c4 c0 c3">&gt;&gt;();</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c20 c5 c16">/** För att markera om vertex varit besökt vid sökning. */</span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">boolean</span><span class="c5"> visited </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c7">false</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> Vertex</span><span class="c0 c3">(</span><span class="c5">T element</span><span class="c0 c3">){</span><span class="c5"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> T getElement</span><span class="c0 c3">()</span><span class="c5"> </span><span class="c0 c3">{</span><span class="c5"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">void</span><span class="c5"> addNeighbor</span><span class="c0 c3">(</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> neighbor</span><span class="c0 c3">,</span><span class="c5"> </span><span class="c0 c7">int</span><span class="c5"> weight</span><span class="c0 c3">)</span><span class="c5"> </span><span class="c0 c3">{</span><span class="c5"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> Edge</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> removeNeighbor</span><span class="c0 c3">(</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> neighbor</span><span class="c0 c3">){</span><span class="c5"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> Map</span><span class="c0 c3">&lt;</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;,</span><span class="c5"> Edge</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;&gt;</span><span class="c5"> getNeighbors</span><span class="c0 c3">(){</span><span class="c5"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">int</span><span class="c5"> getWeight</span><span class="c0 c3">(</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> v</span><span class="c0 c3">){</span><span class="c5"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c0 c3">}</span></p></td>
-</tr>
-</tbody>
-</table>
-
-### <span class="c28 c4">Förklaring till delar av klassen</span>
-
-|  |
-|----|
-| <span class="c0 c7">private</span><span class="c5"> T element</span><span class="c0 c3">;</span> |
-
-<span class="c2">\
-Vertex skall lagra element av typen T.\
-</span>
-
-|  |
-|----|
-| <span class="c0 c7">private</span><span class="c5"> Map</span><span class="c0 c3">\<</span><span class="c5">Vertex</span><span class="c0 c3">\<</span><span class="c5">T</span><span class="c0 c3">\>,</span><span class="c5"> Edge</span><span class="c0 c3">\<</span><span class="c5">T</span><span class="c0 c3">\>\></span><span class="c5"> adjacencyMap </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c7">new</span><span class="c5"> HashMap</span><span class="c0 c3">\<</span><span class="c5">Vertex</span><span class="c0 c3">\<</span><span class="c5">T</span><span class="c0 c3">\>,</span><span class="c5"> Edge</span><span class="c0 c3">\<</span><span class="c5">T</span><span class="c0 c3">\>\>();</span> |
-
-<span class="c2">\
-Vår adjencent list lagras i en HashMap där nyckeln är vertex till grannen och värdet bågen.</span>
-
-## <span class="c4 c22 c10">Edge</span>
-
-<table class="c14">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c52 c47"><p><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">class</span><span class="c5"> Edge</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> </span><span class="c4 c0 c3">{</span></p>
-<p><span class="c5">   </span><span class="c0 c7">private</span><span class="c5"> Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> from</span><span class="c0 c3">,</span><span class="c5"> to</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c5">   </span><span class="c0 c7">private</span><span class="c5"> </span><span class="c0 c7">int</span><span class="c5"> weight</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> Edge</span><span class="c0 c3">(</span><span class="c5">Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> from</span><span class="c0 c3">,</span><span class="c5"> Vertex</span><span class="c0 c3">&lt;</span><span class="c5">T</span><span class="c0 c3">&gt;</span><span class="c5"> to</span><span class="c0 c3">,</span><span class="c5"> </span><span class="c0 c7">int</span><span class="c5"> weight</span><span class="c0 c3">)</span><span class="c5"> </span><span class="c4 c0 c3">{ }</span></p>
-<p><span class="c4 c5 c10">           </span></p>
-<p><span class="c5">   </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">int</span><span class="c5"> getWeight</span><span class="c4 c0 c3">(){ }</span></p>
-<p><span class="c0 c3">}</span></p></td>
-</tr>
-</tbody>
-</table>
-
-## Graph
-
-<table class="c14">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c47 c52"><p><span class="c0 c7">public class Graph</span><span class="c0 c3">&lt;</span><span class="c0">T</span><span class="c0 c3">&gt;</span><span class="c0 c7"> </span><span class="c4 c0 c3">{</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           private Map</span><span class="c0 c3">&lt;</span><span class="c0">T</span><span class="c0 c3">,</span><span class="c0">Vertex</span><span class="c0 c3">&lt;</span><span class="c0">T</span><span class="c0 c3">&gt;&gt;</span><span class="c0 c7"> vertexMap </span><span class="c0 c3">=</span><span class="c0 c7"> new HashMap</span><span class="c0 c3">&lt;</span><span class="c0">T</span><span class="c0 c3">,</span><span class="c0">Vertex</span><span class="c0 c3">&lt;</span><span class="c0">T</span><span class="c4 c0 c3">&gt;&gt;();</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public Graph</span><span class="c0 c3">(){ </span><span class="c5 c16 c65">/** Tom */</span><span class="c4 c0 c3"> }</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public void addElement</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public void addEdge</span><span class="c0 c3">(</span><span class="c0">T from</span><span class="c0 c3">,</span><span class="c0 c7"> T to</span><span class="c0 c3">,</span><span class="c0 c7"> int weight</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public void removVertex</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public void removerEdge</span><span class="c0 c3">(</span><span class="c0">T from</span><span class="c0 c3">,</span><span class="c0 c7"> T to</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c4 c0 c3"></span></p>
-<p><span class="c0 c7">       public void setVisited</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c0 c3">){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">       public boolean isVisited</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c0 c3">){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">       public boolean allVisited</span><span class="c0 c3">(){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">       public void setAllUnVisited</span><span class="c0 c3">(){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7">       </span></p>
-<p><span class="c0 c7">       public void setVisited</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c0 c3">){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">       public boolean isVisited</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c0 c3">){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">       public boolean allVisited</span><span class="c0 c3">(){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">       public void setAllUnVisited</span><span class="c0 c3">(){</span><span class="c0 c7"> </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c0 c7"></span></p>
-<p><span class="c0 c7">           public int getWeight</span><span class="c0 c3">(</span><span class="c0">T from</span><span class="c0 c3">,</span><span class="c0 c7"> T to</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public boolean adjacent</span><span class="c0 c3">(</span><span class="c0">T from</span><span class="c0 c3">,</span><span class="c0 c7"> T to</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c4 c0 c7"> </span></p>
-<p><span class="c0 c7">           public Map</span><span class="c0 c3">&lt;</span><span class="c0">T</span><span class="c0 c3">,</span><span class="c0">Integer</span><span class="c0 c3">&gt;</span><span class="c0 c7"> getNeighbors</span><span class="c0 c3">(</span><span class="c0">T e</span><span class="c4 c0 c3">){ }</span></p>
-<p><span class="c0 c3">}</span></p></td>
-</tr>
-</tbody>
-</table>
-
-### <span class="c28 c4">Förklaring till delar av klassen</span>
-
-|  |
-|----|
-| <span class="c0 c7">private Map</span><span class="c0 c3">\<</span><span class="c0">T</span><span class="c0 c3">,</span><span class="c0">Vertex</span><span class="c0 c3">\<</span><span class="c0">T</span><span class="c0 c3">\>\></span><span class="c0 c7"> vertexMap </span><span class="c0 c3">=</span><span class="c0 c7"> new HashMap</span><span class="c0 c3">\<</span><span class="c0">T</span><span class="c0 c3">,</span><span class="c0">Vertex</span><span class="c0 c3">\<</span><span class="c0">T</span><span class="c0 c3">\>\>();</span> |
-
-<span class="c2">\
-Alla vertex lagras i en HashMap där elementet är nyckeln och värdet är vertex där elementet “lagras”.</span>
-
-### <span class="c28 c4">GraphTest</span>
-
-<span class="c2">Denna klass testar om vår grafklass fungerar. Vi utgår från grafen nedan.</span>
-
-<span class="c2">Varje inritad båge består två olika bågar som pekar åt motsatta håll. Jag väljer att ge dessa par har samma vikt för att förenkla.</span>
-
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 178.50px; height: 97.81px;">![](../../.img/01-repetition-av-java/GrafteorimedJava-7.png)</span>
-
-<span class="c2">Där bågarna har följande värden:</span>
-
-<span class="c2"></span>
-
-|  |  |  |  |  |  |  |  |
-|----|----|----|----|----|----|----|----|
-| <span class="c33">Båge</span> | <span class="c2">a</span> | <span class="c2">b</span> | <span class="c2">c</span> | <span class="c2">d</span> | <span class="c2">e</span> | <span class="c2">f</span> | <span class="c2">g</span> |
-| <span class="c33">Vikt</span> | <span class="c2">5</span> | <span class="c2">2</span> | <span class="c2">4</span> | <span class="c2">1</span> | <span class="c2">6</span> | <span class="c2">2</span> | <span class="c2">3</span> |
-
-<span class="c2">\
-OBS! Antal bågar blir det dubbla till antalet!</span>
-
-## <span class="c4 c22 c10">GraphTest</span>
-
-<span class="c2">Med denna klass kan du testa om dina klasser fungerar korrekt.</span>
-
-<table class="c14">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c52 c47"><p><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">class</span><span class="c5"> GraphTest </span><span class="c4 c0 c3">{</span></p>
-<p><span class="c5">           </span><span class="c0 c7">private</span><span class="c5"> Graph</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c0 c3">&gt;</span><span class="c5"> graph</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c4 c5 c10">           </span></p>
-<p><span class="c5">           </span><span class="c20 c5 c16">// Vertices</span></p>
-<p><span class="c5">           </span><span class="c0 c7">private</span><span class="c5"> String A </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c5 c37">"A"</span><span class="c0 c3">,</span><span class="c5"> B </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c5 c37">"B"</span><span class="c0 c3">,</span><span class="c5"> C </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c5 c37">"C"</span><span class="c0 c3">,</span><span class="c5"> D </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c5 c37">"D"</span><span class="c0 c3">,</span><span class="c5"> E </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c5 c37">"E"</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c20 c5 c16">// Edges x 2</span></p>
-<p><span class="c5">           </span><span class="c0 c7">private</span><span class="c5"> </span><span class="c0 c7">int</span><span class="c5"> a </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">5</span><span class="c0 c3">,</span><span class="c5"> b </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">2</span><span class="c0 c3">,</span><span class="c5"> c </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">4</span><span class="c0 c3">,</span><span class="c5"> d </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">1</span><span class="c0 c3">,</span><span class="c5"> e </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">6</span><span class="c0 c3">,</span><span class="c5"> f </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">2</span><span class="c0 c3">,</span><span class="c5"> g </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c43">3</span><span class="c4 c0 c3">;</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c0 c7">public</span><span class="c5"> GraphTest</span><span class="c4 c0 c3">(){</span></p>
-<p><span class="c5">                 createGraph</span><span class="c4 c0 c3">();</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c20 c5 c16">/** DFS */</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">println</span><span class="c0 c3">(</span><span class="c5 c37">"DFS"</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5 c37">"Start"</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 depthFirstSearch</span><span class="c0 c3">(</span><span class="c5">E</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">println</span><span class="c0 c3">(</span><span class="c5">graph</span><span class="c0 c3">.</span><span class="c5 c29">allVisited</span><span class="c4 c0 c3">());</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">setAllUnVisited</span><span class="c4 c0 c3">();</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c20 c5 c16">/** BFS */</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">println</span><span class="c0 c3">(</span><span class="c5 c37">"\nBFS"</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 breadthFirstSearch</span><span class="c0 c3">(</span><span class="c5">A</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">setAllUnVisited</span><span class="c0 c3 c4">();</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c20 c5 c16">/** Djisktra */</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">println</span><span class="c0 c3">(</span><span class="c5 c37">"\n\nShortes path"</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 Map</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c0 c3">,</span><span class="c5">VertexDistance</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c0 c3">&gt;&gt;</span><span class="c5"> path </span><span class="c0 c3">=</span><span class="c5"> graph</span><span class="c0 c3">.</span><span class="c5 c29">shortestPath</span><span class="c0 c3">(</span><span class="c5">A</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">println</span><span class="c0 c3">(</span><span class="c5">path</span><span class="c0 c3">.</span><span class="c5 c29">get</span><span class="c0 c3">(</span><span class="c5">C</span><span class="c0 c3">).</span><span class="c5 c29">getDistance</span><span class="c4 c0 c3">());</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">println</span><span class="c0 c3">(</span><span class="c5">path</span><span class="c0 c3">.</span><span class="c5 c29">get</span><span class="c0 c3">(</span><span class="c5">C</span><span class="c0 c3">).</span><span class="c5 c29">getPrevius</span><span class="c4 c0 c3">());</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">void</span><span class="c5"> createGraph</span><span class="c4 c0 c3">(){</span></p>
-<p><span class="c5">                 graph </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c7">new</span><span class="c5"> Graph</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c4 c0 c3">&gt;();</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c5 c16 c20">// Add vertices</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addElement</span><span class="c0 c3">(</span><span class="c5">A</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addElement</span><span class="c0 c3">(</span><span class="c5">B</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addElement</span><span class="c0 c3">(</span><span class="c5">C</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addElement</span><span class="c0 c3">(</span><span class="c5">D</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addElement</span><span class="c0 c3">(</span><span class="c5">E</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c20 c5 c16">// Add edges</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">A</span><span class="c0 c3">,</span><span class="c5"> B</span><span class="c0 c3">,</span><span class="c5"> a</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">A</span><span class="c0 c3">,</span><span class="c5"> D</span><span class="c0 c3">,</span><span class="c5"> b</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">B</span><span class="c0 c3">,</span><span class="c5"> A</span><span class="c0 c3">,</span><span class="c5"> a</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">B</span><span class="c0 c3">,</span><span class="c5"> C</span><span class="c0 c3">,</span><span class="c5"> e</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">B</span><span class="c0 c3">,</span><span class="c5"> D</span><span class="c0 c3">,</span><span class="c5"> c</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">B</span><span class="c0 c3">,</span><span class="c5"> E</span><span class="c0 c3">,</span><span class="c5"> g</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">C</span><span class="c0 c3">,</span><span class="c5"> B</span><span class="c0 c3">,</span><span class="c5"> e</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">C</span><span class="c0 c3">,</span><span class="c5"> E</span><span class="c0 c3">,</span><span class="c5"> f</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">D</span><span class="c0 c3">,</span><span class="c5"> A</span><span class="c0 c3">,</span><span class="c5"> b</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">D</span><span class="c0 c3">,</span><span class="c5"> B</span><span class="c0 c3">,</span><span class="c5"> c</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">D</span><span class="c0 c3">,</span><span class="c5"> E</span><span class="c0 c3">,</span><span class="c5"> d</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">E</span><span class="c0 c3">,</span><span class="c5"> B</span><span class="c0 c3">,</span><span class="c5"> g</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">E</span><span class="c0 c3">,</span><span class="c5"> C</span><span class="c0 c3">,</span><span class="c5"> f</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">addEdge</span><span class="c0 c3">(</span><span class="c5">E</span><span class="c0 c3">,</span><span class="c5"> D</span><span class="c0 c3">,</span><span class="c5"> d</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">           </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">void</span><span class="c5"> depthFirstSearch</span><span class="c0 c3">(</span><span class="c5">String start</span><span class="c4 c0 c3">){</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5 c37">"-&gt; "</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5">start</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 Map</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c0 c3">,</span><span class="c5"> Integer</span><span class="c0 c3">&gt;</span><span class="c5"> adjacencyMap </span><span class="c0 c3">=</span><span class="c5"> graph</span><span class="c0 c3">.</span><span class="c5 c29">getNeighbors</span><span class="c0 c3">(</span><span class="c5">start</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">setVisited</span><span class="c0 c3">(</span><span class="c5">start</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c0 c7">for</span><span class="c0 c3">(</span><span class="c5">String </span><span class="c5 c46">key:</span><span class="c5"> adjacencyMap</span><span class="c0 c3">.</span><span class="c5 c29">keySet</span><span class="c4 c0 c3">()){</span></p>
-<p><span class="c5">                        </span><span class="c0 c7">if</span><span class="c0 c3">(!</span><span class="c5">graph</span><span class="c0 c3">.</span><span class="c5 c29">isVisited</span><span class="c0 c3">(</span><span class="c5">key</span><span class="c4 c0 c3">)){</span></p>
-<p><span class="c5">                              System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5 c37">" -"</span><span class="c5"> </span><span class="c0 c3">+</span><span class="c5"> graph</span><span class="c0 c3">.</span><span class="c5 c29">getWeight</span><span class="c0 c3">(</span><span class="c5">start</span><span class="c0 c3">,</span><span class="c5"> key</span><span class="c4 c0 c3">));</span></p>
-<p><span class="c5">                              depthFirstSearch</span><span class="c0 c3">(</span><span class="c5">key</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                        </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c5">                 </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c5">           </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">void</span><span class="c5"> breadthFirstSearch</span><span class="c0 c3">(</span><span class="c5">String start</span><span class="c4 c0 c3">){</span></p>
-<p><span class="c5">                 graph</span><span class="c0 c3">.</span><span class="c5 c29">setVisited</span><span class="c0 c3">(</span><span class="c5">start</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 Queue</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c0 c3">&gt;</span><span class="c5"> queue </span><span class="c0 c3">=</span><span class="c5"> </span><span class="c0 c7">new</span><span class="c5"> LinkedList</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c4 c0 c3">&gt;();</span></p>
-<p><span class="c5">                 queue</span><span class="c0 c3">.</span><span class="c5 c29">add</span><span class="c0 c3">(</span><span class="c5">start</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5 c37">"Start -&gt; "</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                 </span><span class="c0 c7">while</span><span class="c0 c3">(!</span><span class="c5">queue</span><span class="c0 c3">.</span><span class="c5 c29">isEmpty</span><span class="c4 c0 c3">()){</span></p>
-<p><span class="c5">                        String element </span><span class="c0 c3">=</span><span class="c5"> queue</span><span class="c0 c3">.</span><span class="c5 c29">poll</span><span class="c4 c0 c3">();</span></p>
-<p><span class="c5">                        System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5">element</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                        Map</span><span class="c0 c3">&lt;</span><span class="c5">String</span><span class="c0 c3">,</span><span class="c5"> Integer</span><span class="c0 c3">&gt;</span><span class="c5"> neighborHood </span><span class="c0 c3">=</span><span class="c5"> graph</span><span class="c0 c3">.</span><span class="c5 c29">getNeighbors</span><span class="c0 c3">(</span><span class="c5">element</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">                        </span><span class="c0 c7">for</span><span class="c0 c3">(</span><span class="c5">String neighbor </span><span class="c0 c3">:</span><span class="c5"> neighborHood</span><span class="c0 c3">.</span><span class="c5 c29">keySet</span><span class="c4 c0 c3">()){</span></p>
-<p><span class="c5">                              </span><span class="c0 c7">if</span><span class="c0 c3">(!</span><span class="c5">graph</span><span class="c0 c3">.</span><span class="c5 c29">isVisited</span><span class="c0 c3">(</span><span class="c5">neighbor</span><span class="c4 c0 c3">)){</span></p>
-<p><span class="c5">                                     queue</span><span class="c0 c3">.</span><span class="c5 c29">add</span><span class="c0 c3">(</span><span class="c5">neighbor</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                                     graph</span><span class="c0 c3">.</span><span class="c5 c29">setVisited</span><span class="c0 c3">(</span><span class="c5">neighbor</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                              </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c5">                        </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c5">                        </span><span class="c0 c7">if</span><span class="c0 c3">(!</span><span class="c5">queue</span><span class="c0 c3">.</span><span class="c5 c29">isEmpty</span><span class="c4 c0 c3">())</span></p>
-<p><span class="c5">                              System</span><span class="c0 c3">.</span><span class="c5 c29">out</span><span class="c0 c3">.</span><span class="c5 c29">print</span><span class="c0 c3">(</span><span class="c5 c37">" --&gt; "</span><span class="c4 c0 c3">);</span></p>
-<p><span class="c5">                 </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c5">           </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c5">           </span><span class="c0 c7">public</span><span class="c5"> </span><span class="c0 c7">static</span><span class="c5"> </span><span class="c0 c7">void</span><span class="c5"> main</span><span class="c0 c3">(</span><span class="c5">String</span><span class="c0 c3">[]</span><span class="c5"> args</span><span class="c0 c3">)</span><span class="c5"> </span><span class="c4 c0 c3">{</span></p>
-<p><span class="c5">                 </span><span class="c0 c7">new</span><span class="c5"> GraphTest</span><span class="c4 c0 c3">();</span></p>
-<p><span class="c5">           </span><span class="c4 c0 c3">}</span></p>
-<p><span class="c4 c5 c10"> </span></p>
-<p><span class="c0 c3">}</span></p></td>
-</tr>
-</tbody>
-</table>
-
-# <span class="c4 c44 c10">Sökning och traversering</span>
-
-<span class="c2">Att förstå och implementera sökalgoritmer och traversera i grafer ger förmågan att tänka datalogiskt (computational thinking), vilket är den viktigaste förmågan vid problemlösning inom datavetenskapen. </span>
-
-<span class="c2">Många av implementeringarna kan användas i modifierade varianter för att lösa andra typer av problem. Vissa typer av problem kan bli klumpiga om man löser dessa med grafer, men tekniken kan vara användbar.</span>
-
-### <span class="c4 c28">Depth-First-Search</span>
-
-<span class="c2">För att beskriva denna sökning hänvisar jag till filmen nedan.</span>
-
-<span class="c40"><a href="https://www.google.com/url?q=https://youtu.be/Xmo6rlYxAxc&amp;sa=D&amp;source=editors&amp;ust=1796718633526834&amp;usg=AOvVaw2EWrbXm_N9P5kay0NFbYQg" class="c24">https://youtu.be/Xmo6rlYxAxc</a></span>
-
-### <span class="c28 c4">Breadth-First-Search</span>
-
-<span class="c2">För att beskriva denna sökning hänvisar jag till filmen nedan.</span>
-
-<span class="c15"><a href="https://www.google.com/url?q=https://youtu.be/X-zQxuQD3x8&amp;sa=D&amp;source=editors&amp;ust=1796718633527012&amp;usg=AOvVaw16XH0gjb1q9VNZBqSufl5i" class="c24">https://youtu.be/X-zQxuQD3x8</a></span>
-
-<span class="c4 c19 c10">Pseudokod</span>
-
-<table class="c14">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c52"><p><span class="c0">besök</span><span class="c5">(</span><span class="c0 c16">nod</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c4 c5 c10">        skriv ut nodens innehåll</span></p>
-<p><span class="c5">        sätt </span><span class="c0">nod</span><span class="c4 c5 c10"> till besökt</span></p>
-<p><span class="c5">        För alla grannar till </span><span class="c0">nod</span><span class="c5"> som </span><span class="c0">granne</span></p>
-<p><span class="c4 c5 c10">                om granne ej besökt</span></p>
-<p><span class="c5">                        </span><span class="c0">besök</span><span class="c5">(</span><span class="c0 c16">granne</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c4 c5 c10">                </span></p>
-<p><span class="c0">besök</span><span class="c5">(</span><span class="c0">A</span><span class="c5">)</span></p></td>
-</tr>
-</tbody>
-</table>
-
-<span class="c61 c35"></span>
-
-### <span class="c28 c4">Shortest-Path-Search med Dijkstra algoritmen</span>
-
-<span class="c2">Här handlar det om att hitta kortaste vägen, distance, mellan två vertex i en graf. Distansen mellan två noder beräknas genom att ta summan av bågarnas vikter som ger en möjlig väg.</span>
-
-<span class="c2">För att beskriva denna sökning hänvisar jag till filmen nedan.</span>
-
-<span class="c15"><a href="https://www.google.com/url?q=https://youtu.be/bwZTtCksf3E&amp;sa=D&amp;source=editors&amp;ust=1796718633528083&amp;usg=AOvVaw0o3e_CNfAYYb1CQWzcS8Is" class="c24">https://youtu.be/bwZTtCksf3E</a></span>
-
-<span class="c4 c19 c10">Pseudokod</span>
-
-<table class="c14">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c52"><p><span class="c0">shortestPath(from)</span></p>
-<p><span class="c5">    </span><span class="c0">from</span><span class="c4 c5 c10">.distance = 0;</span></p>
-<p><span class="c5">    </span><span class="c0">priorityQueue</span><span class="c5">.add(</span><span class="c0">from</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c4 c5 c10">        </span></p>
-<p><span class="c5">    while </span><span class="c0">priorityQueue</span><span class="c4 c5 c10"> not empty</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c5">         </span><span class="c0">from</span><span class="c5"> = </span><span class="c0">priorityQueue</span><span class="c4 c5 c10">.poll</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c5">         for all </span><span class="c0">neighbors</span><span class="c5"> to </span><span class="c0">from</span><span class="c5"> as </span><span class="c4 c0 c10">to</span></p>
-<p><span class="c4 c0 c10"></span></p>
-<p><span class="c0">              </span><span class="c5">if not</span><span class="c0"> to.</span><span class="c4 c5 c10">visited</span></p>
-<p><span class="c0">                  distance = from</span><span class="c5">.distance + </span><span class="c0">from</span><span class="c5">.weight(</span><span class="c0">to</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c5">                  if </span><span class="c0">to</span><span class="c4 c5 c10">.distance&gt;distance</span></p>
-<p><span class="c5">      </span><span class="c0">to</span><span class="c4 c5 c10">.distance = distance</span></p>
-<p><span class="c5">      </span><span class="c23">to</span><span class="c57">.setPrevius = </span><span class="c23">from</span></p>
-<p><span class="c5">      </span><span class="c0">priorityQueue</span><span class="c5">.remove(</span><span class="c0">from</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c5">      </span><span class="c0">priorityQueue</span><span class="c5">.add(</span><span class="c0">to</span><span class="c4 c5 c10">)  </span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c4 c5 c10">          from.visited = true</span></p></td>
-</tr>
-</tbody>
-</table>
-
-<span class="c35 c4"></span>
-
-### <span class="c28 c4">Shortest-Path-Search med heuristisk sökning</span>
-
-<span class="c15"><a href="https://www.google.com/url?q=https://youtu.be/u2WaTA0SLMI&amp;sa=D&amp;source=editors&amp;ust=1796718633530214&amp;usg=AOvVaw0mhsot_UI56tz4mtENQEij" class="c24">https://youtu.be/u2WaTA0SLMI</a></span>
-
-Ett generellt sätt att förbättra sökning efter kortaste vägen mellan två noder är med heuristik<span class="c2"> försöka finna en lätt beräknad, heuristisk, metod som uppskattar hur långt från målet man är i en given nod.</span>
-
-<span class="c2">På en karta har man m.h.a gps-koordinaterna möjlighet att beräkna fågelvägen mellan olika noder. Lämpligt är att hela tiden prioritera noder med kortast “fågelvägen” till destinationen.</span>
-
-Denna typ av sökning fungerar med <span class="c16 c33">Dijkstra</span> algoritmen. Distansen för varje nod beräknas genom att lägga till fågelvägen,heuristik, från noden till målet. Nu kallas algoritmen ofta för <span class="c33">A\*</span><span class="c2"> (A-star).</span>
-
-<span class="c2">För att pseudokoden nedan skall fungera måste våra vertex (nod) även innehålla koordinaterna x och y. </span>
-
-<table class="c14">
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="c30">
-<td class="c52"><p><span class="c0">shortestPath(startNod, endNode)</span></p>
-<p><span class="c5">    </span><span class="c0">startNod</span><span class="c4 c5 c10">.distance = 0;</span></p>
-<p><span class="c5">    </span><span class="c0">priorityQueue</span><span class="c5">.add(</span><span class="c0">startNod</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c4 c5 c10">        </span></p>
-<p><span class="c5">    while </span><span class="c0">priorityQueue</span><span class="c4 c5 c10"> not empty</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c5">         </span><span class="c0">from</span><span class="c5"> = </span><span class="c0">priorityQueue</span><span class="c4 c5 c10">.poll</span></p>
-<p><span class="c5">        if </span><span class="c0">from</span><span class="c5"> = </span><span class="c0">endNode</span><span class="c4 c5 c10"> return</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c5">         for all </span><span class="c0">neighbors</span><span class="c5"> to </span><span class="c0">from</span><span class="c5"> as </span><span class="c4 c0 c10">to</span></p>
-<p><span class="c4 c0 c10"></span></p>
-<p><span class="c0">            </span><span class="c5">if not</span><span class="c0"> to.</span><span class="c4 c5 c10">visited</span></p>
-<p><span class="c0">              distance = from</span><span class="c5">.distance + </span><span class="c0">from</span><span class="c5">.weight(</span><span class="c0">to</span><span class="c5">) + </span><span class="c0">heuristic</span><span class="c5">(</span><span class="c0">to</span><span class="c5">, </span><span class="c0">endNode</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c5">              if </span><span class="c0">to</span><span class="c4 c5 c10">.distance&gt;distance</span></p>
-<p><span class="c5">   </span><span class="c0">to</span><span class="c4 c5 c10">.distance = distance</span></p>
-<p><span class="c23">      to</span><span class="c57">.setPrevius = </span><span class="c23">from</span></p>
-<p><span class="c5">   </span><span class="c0">priorityQueue</span><span class="c5">.remove(</span><span class="c0">from</span><span class="c4 c5 c10">)</span></p>
-<p><span class="c5">   </span><span class="c0">priorityQueue</span><span class="c5">.add(</span><span class="c0">to</span><span class="c4 c5 c10">)  </span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c4 c5 c10">          from.visited = true</span></p>
-<p><span class="c4 c5 c10"></span></p>
-<p><span class="c4 c0 c10">heuristic(nod, endNod)</span></p>
-<p><span class="c5">    return sqrt((nod.x - endNod.x)</span><span class="c5 c54">2</span><span class="c5"> + (nod.y - endNod.y)</span><span class="c5 c54">2</span></p></td>
-</tr>
-</tbody>
-</table>
-
-<span class="c2"></span>
-
-<span class="c2"></span>
-
-------------------------------------------------------------------------
-
-<span class="c2"></span>
-
-# <span class="c4 c10 c44">Uppgifter</span>
-
-<span class="c4 c19 c10">Arbetet med uppgifterna kommer antagligen kräva att du bollar dina tankar och idéer med läraren. Uppgifterna ligger på högre universitetsnivå, men är bra att behärska för att lyckas i programmeringstävlingar.</span>
-
-<span class="c4 c19 c10">Du kommer antagligen inte ha en direkt men däremot indirekt nytta av uppgifterna för att bli bättre på tävlingsprogrammering. Många av tankestrategierna är liknande de som används för att lösa olika datalogiska problem.</span>
-
-<span class="c4 c19 c10">Uppgifterna kommer att direkt förbereda dig för högre studier på universitetet inom datavetenskap.</span>
-
-## <span class="c4 c10 c22">Uppgift 1</span>
-
-Skapa klasserna <span class="c16 c33">Vertex</span> och <span class="c16 c33">Edge</span><span class="c2">.</span>
-
-## <span class="c4 c22 c10">Uppgift 2</span>
-
-Skapa klassen <span class="c16 c33">Graph</span> och testkör mot <span class="c16 c33">GraphTest.java</span><span class="c2">.</span>
-
-## <span class="c4 c22 c10">Uppgift 3</span>
-
-Skapa metoden <span class="c16 c33">shortestPath(T from)</span> i klassen <span class="c16 c33">Graph</span><span class="c2"> med Dijksta’s algoritm. </span>
-
-<span class="c2">Testa att metoden fungerar.</span>
-
-## <span class="c4 c22 c10">Uppgift 4</span>
-
-<span class="c2">Uppgiften ger insikt i hur navigeringsprogram fungerar för att ta fram bästa vägen till en destination.</span>
-
-Du skall skapa en metod <span class="c16 c33">shortestPath(T from, T to)</span><span class="c2"> som med A\* sökning hittar kortaste vägen mellan två vertex. A\* sökning använder sig av Dijkstra’s algoritm med heuristik.</span>
-
-<span class="c2">Testa med följande exempel och undersök hur man kör från A till K.</span>
-
-<span class="c2"></span>
-
-<table class="c14">
-<tbody>
-<tr class="c38">
-<td class="c32 c47"><p><span class="c4 c19 c10">Nod</span></p></td>
-<td class="c34 c47"><p><span class="c4 c19 c10">Koordinat</span></p></td>
-<td rowspan="13" class="c17"><p><span class="c2"></span></p></td>
-<td class="c13 c47"><p><span class="c4 c19 c10">Båge</span></p></td>
-<td class="c50 c47"><p><span class="c4 c10 c19">Längd</span></p></td>
-<td rowspan="13" class="c25"><p><span class="c2"></span></p></td>
-<td class="c26 c47"><p><span class="c4 c19 c10">Båge</span></p></td>
-<td class="c41 c47"><p><span class="c4 c19 c10">Längd</span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">A</span></p></td>
-<td class="c34"><p><span class="c2">(5,10)</span></p></td>
-<td class="c13"><p><span class="c2">a</span></p></td>
-<td class="c50"><p><span class="c2">5</span></p></td>
-<td class="c26"><p><span class="c2">m</span></p></td>
-<td class="c41"><p><span class="c2">3</span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">B</span></p></td>
-<td class="c34"><p><span class="c2">(3,11)</span></p></td>
-<td class="c13"><p><span class="c2">b</span></p></td>
-<td class="c50"><p><span class="c2">7</span></p></td>
-<td class="c26"><p><span class="c2">n</span></p></td>
-<td class="c41"><p><span class="c2">2</span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">C</span></p></td>
-<td class="c34"><p><span class="c2">(1,9)</span></p></td>
-<td class="c13"><p><span class="c2">c</span></p></td>
-<td class="c50"><p><span class="c2">3</span></p></td>
-<td class="c26"><p><span class="c2">o</span></p></td>
-<td class="c41"><p><span class="c2">1</span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">D</span></p></td>
-<td class="c34"><p><span class="c2">(8,11)</span></p></td>
-<td class="c13"><p><span class="c2">d</span></p></td>
-<td class="c50"><p><span class="c2">4</span></p></td>
-<td class="c26"><p><span class="c2">p</span></p></td>
-<td class="c41"><p><span class="c2">3</span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">E</span></p></td>
-<td class="c34"><p><span class="c2">(5,5)</span></p></td>
-<td class="c13"><p><span class="c2">e</span></p></td>
-<td class="c50"><p><span class="c2">5</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">F</span></p></td>
-<td class="c34"><p><span class="c2">(10,1)</span></p></td>
-<td class="c13"><p><span class="c2">f</span></p></td>
-<td class="c50"><p><span class="c2">2</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">G</span></p></td>
-<td class="c34"><p><span class="c2">(3,4)</span></p></td>
-<td class="c13"><p><span class="c2">g</span></p></td>
-<td class="c50"><p><span class="c2">3</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">H</span></p></td>
-<td class="c34"><p><span class="c2">(9,4)</span></p></td>
-<td class="c13"><p><span class="c2">h</span></p></td>
-<td class="c50"><p><span class="c2">6</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">I</span></p></td>
-<td class="c34"><p><span class="c2">(3,7)</span></p></td>
-<td class="c13"><p><span class="c2">i</span></p></td>
-<td class="c50"><p><span class="c2">5</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">J</span></p></td>
-<td class="c34"><p><span class="c2">(9,8)</span></p></td>
-<td class="c13"><p><span class="c2">j</span></p></td>
-<td class="c50"><p><span class="c2">4</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">K</span></p></td>
-<td class="c34"><p><span class="c2">(6,3)</span></p></td>
-<td class="c13"><p><span class="c2">k</span></p></td>
-<td class="c50"><p><span class="c2">5</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-<tr class="c38">
-<td class="c32"><p><span class="c2">L</span></p></td>
-<td class="c34"><p><span class="c2">(7,6)</span></p></td>
-<td class="c13"><p><span class="c2">l</span></p></td>
-<td class="c50"><p><span class="c2">4</span></p></td>
-<td class="c26"><p><span class="c2"></span></p></td>
-<td class="c41"><p><span class="c2"></span></p></td>
-</tr>
-</tbody>
-</table>
-
-<span class="c2"></span>
-
-<span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 601.70px; height: 521.33px;">![Skärmavbild 2017-03-21 kl. 09.21.15.png](../../.img/01-repetition-av-java/GrafteorimedJava-8.png)</span>
-
-<span class="c2"></span>
-
-<span class="c2"></span>
-
-<span class="c2"></span>
-
-<span class="c2"> </span>
-
-<div>
-
-<span class="c2"></span>
-
-</div>
+En vertex fyller samma funktion som en nod i en länkad lista. Den är en behållare för något objekt. Från en vertex går ett antal bågar som kopplar ihop den med andra vertex.
+
+## Båge (edge)
+
+En båge (edge) är en koppling mellan två vertex. I en riktad graf går bågen från en vertex till en annan. Bågarna som utgår från en vertex kan lagras i den vertexen.
+
+En båge har en vikt, så att den kan jämföras med andra bågar.
+
+I en oriktad graf gäller bågen åt båda hållen. I implementationen nedan representeras en oriktad båge av två riktade bågar, en åt varje håll.
+
+![Överst en riktad båge från Vertex 1 till Vertex 2, underst en oriktad båge mellan samma vertex.](../.img/01-repetition-av-java/grafteori-riktad-och-oriktad.png)
+
+## Begrepp inom grafteorin
+
+Begreppen anges på engelska, eftersom det är de termerna du möter i litteratur och kod.
+
+![En oriktad graf med noderna A till E och bågarna a till g.](../.img/01-repetition-av-java/grafteori-begreppsgraf.png)
+
+Tabellen förklarar begreppen med den oriktade grafen ovan, med noderna A till E och bågarna a till g.
+
+| Begrepp | Förklaring |
+| --- | --- |
+| _Adjacent_ | En vertex är adjacent (intilliggande) till en annan vertex om det finns en båge mellan dem. B är adjacent till A. |
+| _Adjacency list_ | En lista med alla vertex som en viss vertex har bågar till. A:s adjacency list innehåller B och D. |
+| _Distance_ | Summan av vikterna (∑ weight) längs en väg från en vertex till en annan. |
+| _Edge_ | En båge, det vill säga kopplingen mellan två vertex. a till g i figuren är bågar. |
+| _Neighbor_ | Samma som adjacent. |
+| _Neighborhood_ | Alla grannar till en vertex. A har grannarna B och D. Se _adjacency list_. |
+| _Vertex_ | En behållare för något objekt. A till E i figuren. Pluralformen på engelska är _vertices_. På svenska säger man oftast nod eller hörn. |
+| _Weight_ | Vikten på en båge. |
+
+## Graf med Java
+
+Läs avsnittet samtidigt som du skriver klasserna. Du ska skriva en graf med riktade bågar (directed graph) och följande klasser:
+
+- `Graph`
+- `Vertex`
+- `Edge`
+
+`Graph` är samlingsklassen för grafen. Grafen ska fungera med alla typer av element, så klasserna är generiska. Bågens vikt förenklas till ett heltal.
+
+Klasserna nedan är skelett. Metoderna kastar `UnsupportedOperationException` tills du ersätter innehållet med din egen kod. Då kompilerar koden redan från början.
+
+### Vertex
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Vertex<T> {
+    private T element;
+
+    /** Bågar till intilliggande vertex. */
+    private Map<Vertex<T>, Edge<T>> adjacencyMap = new HashMap<>();
+
+    /** Markerar om vertexen har besökts vid en sökning. */
+    public boolean visited = false;
+
+    public Vertex(T element) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public T getElement() {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public void addNeighbor(Vertex<T> neighbor, int weight) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public Edge<T> removeNeighbor(Vertex<T> neighbor) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public Map<Vertex<T>, Edge<T>> getNeighbors() {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public int getWeight(Vertex<T> v) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+}
+```
+
+Fältet `element` lagrar vertexens element av typen `T`.
+
+Fältet `adjacencyMap` är vertexens adjacency list. Den lagras i en `HashMap` där nyckeln är grannens vertex och värdet är bågen dit.
+
+### Edge
+
+```java
+public class Edge<T> {
+    private Vertex<T> from, to;
+    private int weight;
+
+    public Edge(Vertex<T> from, Vertex<T> to, int weight) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public int getWeight() {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+}
+```
+
+### Graph
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public class Graph<T> {
+    private Map<T, Vertex<T>> vertexMap = new HashMap<>();
+
+    public void addElement(T e) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public void addEdge(T from, T to, int weight) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public void removeVertex(T e) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public void removeEdge(T from, T to) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public void setVisited(T e) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public boolean isVisited(T e) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public boolean allVisited() {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public void setAllUnvisited() {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public int getWeight(T from, T to) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public boolean adjacent(T from, T to) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+
+    public Map<T, Integer> getNeighbors(T e) {
+        throw new UnsupportedOperationException("Inte implementerad");
+    }
+}
+```
+
+Alla vertex lagras i `vertexMap`, en `HashMap` där elementet är nyckeln och värdet är den vertex som lagrar elementet.[^skelett]
+
+### GraphTest
+
+Klassen `GraphTest` testar om dina klasser fungerar. Testet använder grafen nedan.
+
+Varje inritad båge består av två riktade bågar åt motsatt håll. Bågarna i ett par har samma vikt för enkelhetens skull. Grafen har alltså dubbelt så många bågar som figuren visar.
+
+![Noderna A till E med dubbelriktade bågar a till g.](../.img/01-repetition-av-java/grafteori-testgraf.png)
+
+Bågarna har följande vikter:
+
+| Båge | a | b | c | d | e | f | g |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Vikt | 5 | 2 | 4 | 1 | 6 | 2 | 3 |
+
+Kommentarerna i slutet av `run` testar Dijkstras algoritm från uppgift 3. Ta bort kommentarstecknen när du har gjort uppgiften. Kortaste vägen från A till C är 5 och går via E.[^vertexdistance]
+
+```java
+import java.util.ArrayDeque;
+import java.util.Map;
+import java.util.Queue;
+
+public class GraphTest {
+    private Graph<String> graph;
+
+    // Vertex
+    private final String A = "A", B = "B", C = "C", D = "D", E = "E";
+
+    // Bågarnas vikter, varje båge läggs till åt båda hållen
+    private final int a = 5, b = 2, c = 4, d = 1, e = 6, f = 2, g = 3;
+
+    public void run() {
+        createGraph();
+
+        System.out.println("DFS");
+        System.out.print("Start");
+        depthFirstSearch(E);
+        System.out.println();
+        System.out.println(graph.allVisited());
+        graph.setAllUnvisited();
+
+        System.out.println("\nBFS");
+        breadthFirstSearch(A);
+        graph.setAllUnvisited();
+
+        // System.out.println("\n\nKortaste vägen");
+        // Map<String, VertexDistance<String>> path = graph.shortestPath(A);
+        // System.out.println(path.get(C).getDistance());
+        // System.out.println(path.get(C).getPrevious());
+    }
+
+    public void createGraph() {
+        graph = new Graph<>();
+
+        graph.addElement(A);
+        graph.addElement(B);
+        graph.addElement(C);
+        graph.addElement(D);
+        graph.addElement(E);
+
+        graph.addEdge(A, B, a);
+        graph.addEdge(A, D, b);
+        graph.addEdge(B, A, a);
+        graph.addEdge(B, C, e);
+        graph.addEdge(B, D, c);
+        graph.addEdge(B, E, g);
+        graph.addEdge(C, B, e);
+        graph.addEdge(C, E, f);
+        graph.addEdge(D, A, b);
+        graph.addEdge(D, B, c);
+        graph.addEdge(D, E, d);
+        graph.addEdge(E, B, g);
+        graph.addEdge(E, C, f);
+        graph.addEdge(E, D, d);
+    }
+
+    public void depthFirstSearch(String start) {
+        System.out.print(" -> " + start);
+        Map<String, Integer> adjacencyMap = graph.getNeighbors(start);
+        graph.setVisited(start);
+
+        for (String key : adjacencyMap.keySet()) {
+            if (!graph.isVisited(key)) {
+                System.out.print(" -" + graph.getWeight(start, key));
+                depthFirstSearch(key);
+            }
+        }
+    }
+
+    public void breadthFirstSearch(String start) {
+        graph.setVisited(start);
+        Queue<String> queue = new ArrayDeque<>();
+        queue.add(start);
+        System.out.print("Start -> ");
+
+        while (!queue.isEmpty()) {
+            String element = queue.poll();
+            System.out.print(element);
+            Map<String, Integer> neighborhood = graph.getNeighbors(element);
+
+            for (String neighbor : neighborhood.keySet()) {
+                if (!graph.isVisited(neighbor)) {
+                    queue.add(neighbor);
+                    graph.setVisited(neighbor);
+                }
+            }
+
+            if (!queue.isEmpty()) {
+                System.out.print(" --> ");
+            }
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        new GraphTest().run();
+    }
+}
+```
+
+## Sökning och traversering
+
+Att förstå och implementera sökning och traversering i grafer tränar datalogiskt tänkande (computational thinking), en central förmåga för problemlösning inom datavetenskap.
+
+Många av implementationerna går att modifiera för att lösa andra typer av problem. Vissa problem blir klumpiga att lösa med grafer, men tekniken är ofta användbar.
+
+### Djupet först (depth-first search)
+
+Djupet först-sökning går så långt som möjligt längs en väg innan den backar och provar nästa granne. Filmen [Depth-first search](https://youtu.be/Xmo6rlYxAxc) visar hur sökningen fungerar.
+
+```text
+besök(nod)
+    skriv ut nodens innehåll
+    markera nod som besökt
+    för varje granne till nod
+        om granne inte är besökt
+            besök(granne)
+
+besök(A)
+```
+
+### Bredden först (breadth-first search)
+
+Bredden först-sökning besöker alla grannar till en nod innan den går vidare till grannarnas grannar. Den använder en kö. Filmen [Breadth-first search](https://youtu.be/X-zQxuQD3x8) visar hur sökningen fungerar.[^dfs]
+
+```text
+bfs(start)
+    markera start som besökt
+    lägg start i kön
+    så länge kön inte är tom
+        nod = ta första noden ur kön
+        skriv ut nodens innehåll
+        för varje granne till nod
+            om granne inte är besökt
+                markera granne som besökt
+                lägg granne i kön
+```
+
+### Kortaste vägen med Dijkstras algoritm
+
+Dijkstras algoritm hittar den kortaste vägen (distance) från en vertex till alla andra i en graf. Avståndet längs en väg är summan av vikterna på bågarna. Algoritmen kräver att ingen vikt är negativ. Filmen [Dijkstras algoritm](https://youtu.be/bwZTtCksf3E) visar hur sökningen fungerar.
+
+Prioritetskön sorterar noderna efter `distance`, så att `poll` alltid ger noden med kortast avstånd hittills. Javas `PriorityQueue` fungerar.[^dijkstra]
+
+```text
+shortestPath(start)
+    sätt distance till oändligheten för alla noder
+    start.distance = 0
+    priorityQueue.add(start)
+    så länge priorityQueue inte är tom
+        from = priorityQueue.poll()
+        om from är besökt
+            fortsätt med nästa varv
+        markera from som besökt
+        för varje granne to till from
+            om to inte är besökt
+                distance = from.distance + vikt(from, to)
+                om distance < to.distance
+                    to.distance = distance
+                    to.previous = from
+                    priorityQueue.add(to)
+```
+
+### Kortaste vägen med heuristisk sökning (A*)
+
+När du söker kortaste vägen till ett bestämt mål kan du ofta snabba upp sökningen med en _heuristik_: en enkel beräkning som uppskattar hur långt det är kvar till målet från en viss nod. Filmen [Heuristisk sökning](https://youtu.be/u2WaTA0SLMI) visar idén.
+
+På en karta kan du räkna ut fågelvägen mellan två noder med hjälp av deras koordinater. Sökningen prioriterar då noder där avståndet hittills plus fågelvägen till målet är kortast.
+
+Det är Dijkstras algoritm där prioriteten är `distance` plus heuristiken. Varianten kallas **A\*** (A-stjärna). För att pseudokoden ska fungera måste varje vertex också ha koordinaterna `x` och `y`.[^astar]
+
+```text
+shortestPath(start, end)
+    sätt distance till oändligheten för alla noder
+    start.distance = 0
+    priorityQueue.add(start, prioritet = heuristic(start, end))
+    så länge priorityQueue inte är tom
+        from = priorityQueue.poll()
+        om from == end
+            returnera
+        om from är besökt
+            fortsätt med nästa varv
+        markera from som besökt
+        för varje granne to till from
+            om to inte är besökt
+                distance = from.distance + vikt(from, to)
+                om distance < to.distance
+                    to.distance = distance
+                    to.previous = from
+                    priorityQueue.add(to, prioritet = distance + heuristic(to, end))
+
+heuristic(node, end)
+    returnera √((node.x − end.x)² + (node.y − end.y)²)
+```
+
+## Uppgifter
+
+Du behöver antagligen diskutera dina tankar och idéer med läraren under arbetet. Uppgifterna motsvarar universitetsnivå. De förbereder dig för högre studier i datavetenskap och tränar tankestrategier som är användbara i tävlingsprogrammering.
+
+### Uppgift 1
+
+Skriv klasserna `Vertex` och `Edge`.
+
+### Uppgift 2
+
+Skriv klassen `Graph` och testkör den med `GraphTest`.
+
+### Uppgift 3
+
+Skriv metoden `shortestPath(T from)` i klassen `Graph` med Dijkstras algoritm. Metoden ska returnera en `Map<T, VertexDistance<T>>`, där klassen `VertexDistance` har metoderna `getDistance()` och `getPrevious()`. Testa metoden med `GraphTest`.
+
+### Uppgift 4
+
+Uppgiften visar hur navigeringsprogram hittar den bästa vägen till ett mål.
+
+Skriv metoden `shortestPath(T from, T to)`, som hittar kortaste vägen mellan två vertex med A\*-sökning. A\* bygger på Dijkstras algoritm med en heuristik.
+
+Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
+
+| Nod | Koordinat |
+| :-: | --- |
+| A | (5, 10) |
+| B | (3, 11) |
+| C | (1, 9) |
+| D | (8, 11) |
+| E | (5, 5) |
+| F | (10, 1) |
+| G | (3, 4) |
+| H | (9, 4) |
+| I | (3, 7) |
+| J | (9, 8) |
+| K | (6, 3) |
+| L | (7, 6) |
+
+| Båge | Mellan | Längd |
+| :-: | :-: | :-: |
+| a | K–H | 5 |
+| b | B–L | 7 |
+| c | B–A | 3 |
+| d | A–D | 4 |
+| e | B–D | 5 |
+| f | C–B | 2 |
+| g | C–I | 3 |
+| h | A–J | 6 |
+| i | J–H | 5 |
+| j | H–F | 4 |
+| k | K–F | 5 |
+| l | G–K | 4 |
+| m | I–G | 3 |
+| n | I–E | 2 |
+| o | E–L | 1 |
+| p | L–J | 3 |
+
+![Ett koordinatsystem med noderna A till L på sina koordinater och de oriktade bågarna a till p mellan dem.](../.img/01-repetition-av-java/grafteori-karta.png)
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Filmer
+
+- [Grafteori i praktiken](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista med filmer om länkade listor och grafteori.
+
+[^skelett]: Originalets skelett innehöll metoderna `setVisited`, `isVisited`, `allVisited` och `setAllUnVisited` två gånger, och metoderna hette `removVertex` och `removerEdge`. Dubbletterna är borttagna och namnen rättade till `removeVertex`, `removeEdge` och `setAllUnvisited`.
+
+[^vertexdistance]: I originalet hette metoden `getPrevius`. Den heter nu `getPrevious`. Originalet testade Dijkstras algoritm direkt, så att `GraphTest` inte kompilerade förrän uppgift 3 var gjord.
+
+[^dfs]: I originalet stod den rekursiva pseudokoden under bredden först. Den beskriver djupet först-sökning och står nu där, och bredden först har fått egen pseudokod.
+
+[^dijkstra]: Originalets pseudokod tog bort `from` ur kön i stället för att uppdatera `to`, och satte inte avstånden till oändligheten från början. Här används en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) och [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
+
+[^astar]: Originalets pseudokod lade heuristiken till själva avståndet. Då summeras uppskattningarna för varje steg och avståndet blir fel. Heuristiken ska bara påverka prioriteten i kön. Se [Hart, Nilsson och Raphael, ”A Formal Basis for the Heuristic Determination of Minimum Cost Paths” (1968)](https://doi.org/10.1109/TSSC.1968.300136).
+
+[^karta]: A\* hittar garanterat kortaste vägen bara om heuristiken aldrig överskattar den verkliga sträckan. Bågarna f, n och o är kortare än fågelvägen mellan sina noder, så fågelvägen kan överskatta. I just det här exemplet hittar A\* ändå samma väg som Dijkstras algoritm.
