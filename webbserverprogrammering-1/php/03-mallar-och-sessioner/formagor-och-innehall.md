@@ -30,7 +30,7 @@ Bedömningsstödet kopplar [genomgången](mallar-och-sessioner.md) och [uppgifte
 | HTTP och samspel mellan klient och server | Förklara hur sessions-id:t i en cookie gör att servern känner igen besökaren mellan sidorna. |
 | Kodpraxis och separation av logik | Dela upp sidan i sidhuvud, meny, innehåll och sidfot i egna filer. |
 | Kvalitetssäkring | Prova inloggningen med rätt och fel uppgifter och kontrollera att utloggningen tömmer sessionen. |
-| Grundläggande säkerhet | Tillåt bara kända sidor i page controllern, hasha lösenord och koda text från besökare vid utskrift. |
+| Grundläggande säkerhet | Tillåt bara kända sidor i page controllern. Hasha lösenord och koda text från besökare vid utskrift. |
 
 ## Förmågor som du tränar
 
