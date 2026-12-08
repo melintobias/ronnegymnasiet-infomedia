@@ -1,837 +1,485 @@
-**Selektioner gör det möjligt för programmet att ta olika “vägar” eller göra olika val beroende på ett viss tillstånd. Tillståndet testas genom ett villkor som antingen kan vara sant eller falskt, *true* eller *false*.**
-
-Vi kommer titta på två olika selektioner, villkorssatser.
-
-- **if-else-satsen**\
-  Satsen kan leda programmet åt två olika riktningar. Riktningen beror på ett villkor som kan anta värdena *true* eller *false*.
-
-- **switch-satsen**\
-  Denna sats kan leda programmet åt flera olika riktningar. Är användbar i samband med olika menyval.
-
-I slutet av häftet tittar vi på felhantering och då
-
-- Eclipse’s debugger
-
-- try-catch-satsen
-
-# 1 Villkor och if-else-satsen
-
-Vid ett vägval i programmet, selektion, kontrollerar programmet om ett **villkor** är sant eller falskt, ***true*** eller ***false***. Utifrån detta exekveras olika block.
+---
+titel: Selektioner och felhantering
+kurs: programmering-1
+moment: 03-selektioner-och-felhantering
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, selektion, villkor, operatorer, switch, undantag]
+---
 
-#### Exempel 1.1
-
-Om ett program skall avgöra om en person är myndig eller inte, måste vi undersöka om åldern är över eller under arton år.
-
-Villkoret är, om den inmatade åldern är större än eller lika med 18, är personen myndig. Annars är personen omyndig.
-
-I ett aktivitetsdiagram och med pseudokod kan det se ut på följande sätt.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 45%" />
-<col style="width: 50%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><img src="../.img/03-selektioner-och-felhantering/selektioner-och-felhantering-1.png" /></p></td>
-<td><blockquote>
-<p>read <strong>age</strong></p>
-<p>if <strong>age</strong> &gt;= 18</p>
-<p>write "Myndig"</p>
-<p>else</p>
-<p>write "Omyndig"</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
-
-I Java kommer det se ut som nedan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> SeniorTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>System.<em><strong>out</strong></em>.println("Ange din ålder:");</p>
-<p><strong>int</strong> age = input.nextInt();</p>
-<p><strong>if</strong>(age &gt;= 18){</p>
-<p>System.<em><strong>out</strong></em>.println("Myndig");</p>
-<p>}<strong>else</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Omyndig");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Selektionen i programmet
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>if</strong>(age &gt;= 18){<img src="../.img/03-selektioner-och-felhantering/selektioner-och-felhantering-1.png" /></p>
-<p>System.<em><strong>out</strong></em>.println("Myndig");</p>
-<p>}<strong>else</strong>{<img src="../.img/03-selektioner-och-felhantering/selektioner-och-felhantering-1.png" /></p>
-<p>System.<em><strong>out</strong></em>.println("Omyndig");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Här kommer programmet att utvärdera villkoret i if-satsen.
-
-|            |
-|------------|
-| age \>= 18 |
-
-Om villkoret utvärderas till *true*, så utförs koden i kod-blocket direkt efter. Om det i stället är *false* så utförs koden i kod-blocket efter else-satsen.
-
-Ett villkor kan anta värdena *true* eller *false*. Tabellen visar olika värden på variabeln *age* och hur villkoret utvärderas.
-
-|         |                |
-|:-------:|:--------------:|
-| **age** | **age \>= 18** |
-|   15    |     false      |
-|   18    |      true      |
-|   20    |      true      |
-
-# 2 Operatorer
-
-Vi har redan tittat på en operator, *\>=* - operatorn. Operatorer är till för att kunna utvärdera olika villkor.
-
-Vi kan dela in operatorerna i två grupper.
-
-- Jämförande operatorer
-
-- Logiska operatorer
-
-## 2.1 Jämförande operatorer
-
-Dessa operatorer används för att jämföra olika variabler och tal.
-
-<table>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Operator</strong></td>
-<td style="text-align: left;"><strong>Namn</strong></td>
-<td style="text-align: left;"><strong>Exempel, age = 18</strong></td>
-<td style="text-align: left;"><strong>Resultat</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;">==</td>
-<td style="text-align: left;">Lika med</td>
-<td style="text-align: left;">age == 15<br />
-age == 18</td>
-<td style="text-align: left;">false<br />
-true</td>
-</tr>
-<tr>
-<td style="text-align: left;">!=</td>
-<td style="text-align: left;">Skilt ifrån</td>
-<td style="text-align: left;">age != 15<br />
-age != 18</td>
-<td style="text-align: left;">true<br />
-false</td>
-</tr>
-<tr>
-<td style="text-align: left;">&gt;</td>
-<td style="text-align: left;">Större än</td>
-<td style="text-align: left;">age &gt; 15<br />
-age &gt; 18</td>
-<td style="text-align: left;">true<br />
-false</td>
-</tr>
-<tr>
-<td style="text-align: left;">&gt;=</td>
-<td style="text-align: left;">Större än eller lika med</td>
-<td style="text-align: left;">age &gt;= 15<br />
-age &gt;= 18</td>
-<td style="text-align: left;">true<br />
-true</td>
-</tr>
-<tr>
-<td style="text-align: left;">&lt;</td>
-<td style="text-align: left;">Mindre än</td>
-<td style="text-align: left;">age &lt; 15<br />
-age &lt; 18</td>
-<td style="text-align: left;">false<br />
-false</td>
-</tr>
-<tr>
-<td style="text-align: left;">&lt;=</td>
-<td style="text-align: left;">Mindre än eller lika med</td>
-<td style="text-align: left;">age &lt;= 15<br />
-age &lt;= 18</td>
-<td style="text-align: left;">true<br />
-true</td>
-</tr>
-</tbody>
-</table>
-
-**Tänk på!!**
-
-Operatorn som jämför likhet skrivs med dubbla likhetstecken, ==. Ett enkelt likhetstecken, =, används av de flesta programmeringsspråk för tilldelning. Att använda ett likhetstecken vid jämförelse är ett vanligt fel och alstrar inga felmeddelande, ett så kallat logiskt fel.
-
-## 2.2 Logiska operatorer
-
-När man vill undersöka flera villkor samtidigt kan man använda logiska operatorer.
-
-I digitalteknik använder man logiska kretsar, vilka har samma funktion som de logiska operatorerna. Skillnaden är att i digitalteknik är 0 = false och 1= true. Att dessa likheter finns är inte så konstigt då datorn är byggd av digitala kretsar som endast förstår 1:or och 0:or.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 31%" />
-<col style="width: 15%" />
-<col style="width: 17%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Operator</strong></p></td>
-<td><p><strong>Namn</strong></p></td>
-<td><p><strong>Exempel, age = 18</strong></p></td>
-<td><p><strong>Resultat</strong></p></td>
-<td><p><strong>Kommentar</strong></p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>&amp;&amp;</p></td>
-<td style="text-align: left;"><p>OCH</p></td>
-<td><p>age &gt; 13 <strong>&amp;&amp;</strong> age &lt; 19<br />
-age &gt; 13 <strong>&amp;&amp;</strong> age &lt; 17</p>
-<p>age &gt; 19 <strong>&amp;&amp;</strong> age &lt; 65</p></td>
-<td style="text-align: left;"><p>true<br />
-false<br />
-false</p></td>
-<td><p>Bägge true<br />
-En false<br />
-Bägga false</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>||</p></td>
-<td style="text-align: left;"><p>ELLER</p></td>
-<td><p>age &gt; 13 <strong>||</strong> age &lt; 19<br />
-age &gt; 13 <strong>||</strong> age &lt; 17</p>
-<p>age &gt; 19 <strong>||</strong> age &lt; 65</p></td>
-<td style="text-align: left;"><p>true<br />
-true<br />
-false</p></td>
-<td><p>Bägge true<br />
-En true<br />
-Bägga false</p></td>
-</tr>
-<tr>
-<td style="text-align: left;"><p>!</p></td>
-<td style="text-align: left;"><p>ICKE</p></td>
-<td style="text-align: left;"><p><strong>!</strong>(age &gt; 13)<br />
-<strong>!</strong>(age &gt;30)</p></td>
-<td style="text-align: left;"><p>false<br />
-true</p></td>
-<td><p>true ⟶ false<br />
-false ⟶ true</p></td>
-</tr>
-</tbody>
-</table>
-
-I digitalteknik används flitigt sanningstabeller. I tabellerna står A och B för olika villkor.
-
-T = true, F = false
-
-<table style="width:84%;">
-<colgroup>
-<col style="width: 32%" />
-<col style="width: 32%" />
-<col style="width: 20%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><p><strong>OCH</strong></p>
-<table style="width:29%;">
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 9%" />
-<col style="width: 11%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>A</strong></td>
-<td style="text-align: center;"><strong>B</strong></td>
-<td style="text-align: center;"><strong>A &amp;&amp; B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">T</td>
-</tr>
-<tr>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">F</td>
-</tr>
-<tr>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">F</td>
-</tr>
-<tr>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">F</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><p><strong>ELLER</strong></p>
-<table style="width:29%;">
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 9%" />
-<col style="width: 11%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>A</strong></td>
-<td style="text-align: center;"><strong>B</strong></td>
-<td style="text-align: center;"><strong>A || B</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">T</td>
-</tr>
-<tr>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">T</td>
-</tr>
-<tr>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">T</td>
-</tr>
-<tr>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">F</td>
-</tr>
-</tbody>
-</table></td>
-<td style="text-align: center;"><p><strong>ICKE</strong></p>
-<table style="width:18%;">
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 9%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>A</strong></td>
-<td style="text-align: center;"><strong>!A</strong></td>
-</tr>
-<tr>
-<td style="text-align: center;">T</td>
-<td style="text-align: center;">F</td>
-</tr>
-<tr>
-<td style="text-align: center;">F</td>
-<td style="text-align: center;">T</td>
-</tr>
-</tbody>
-</table></td>
-</tr>
-</tbody>
-</table>
-
-#### Exempel 2.2.1
-
-Detta program skall kontrollera om en person är tonåring eller inte. En tonårig är en person som är 13 ton år eller äldre **och** 19 år eller yngre.
-
-Antag att variabeln *age* innehåller åldern. Villkoret som programmet behöver utvärdera blir då
-
-|                              |
-|------------------------------|
-| om age ≥ 13 **OCH** age ≤ 19 |
-
-I java och många andra programmeringsspråk används **&&** som den logiska operatorn **OCH**. Här krävs att bägge villkoren är sanna, för att programmet skall utvärdera uttrycket som *true*.
-
-|                         |
-|:------------------------|
-| age \>= 13 && age \<=19 |
-
-Programmet i sin helhet
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> TeenageTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>System.<em><strong>out</strong></em>.println("Ange din ålder:");</p>
-<p><strong>int</strong> age = input.nextInt();</p>
-<p><strong>if</strong>(age &gt;= 13 &amp;&amp; age &lt;= 19 ){</p>
-<p>System.<em><strong>out</strong></em>.println("Tonåring");</p>
-<p>}<strong>else</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Icke tonåring");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-#### Exempel 2.2.2
-
-Detta exemplet kastar två tärningar. Om minst en av tärningarna visar en 6:a har man vunnit, annars har man förlorat.
-
-Vi kommer skapa två variabler som får ett slumpmässigt tal mellan 1 och 6. Hur man skall skriva sitt logiska uttryck, görs enklast genom att skriva det på svenska.
-
-|  |
-|----|
-| “Om ena tärningen är en 6:a **eller** andra tärningen är en 6:a så blir det vinst.” |
-
-I Java blir det
-
-|                                        |
-|:---------------------------------------|
-| **if**(diceOne == 6 \|\| diceTwo == 6) |
-
-Programmet i sin helhet.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> DiceGame {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong> diceOne = (<strong>int</strong>)(Math.<em>random</em>()*6) + 1;</p>
-<p><strong>int</strong> diceTwo = (<strong>int</strong>)(Math.<em>random</em>()*6) + 1;</p>
-<p>System.<em><strong>out</strong></em>.println("Tärning 1: " + diceOne);</p>
-<p>System.<em><strong>out</strong></em>.println("Tärning 2: " + diceTwo);</p>
-<p><strong>if</strong>(diceOne == 6 || diceTwo == 6){</p>
-<p>System.<em><strong>out</strong></em>.println("Vinst");</p>
-<p>}<strong>else</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Förlust");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-# 3 Mer om if-else-satser
-
-## 3.1 if utan else
-
-Det är inte nödvändigt att använd else-satsen i en villkorssats.
-
-Man skulle kunna ändra i [<u>exempel 2.2.2</u>](#trfccc3jsht2) så att else-satsen inte behövs.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>String result = "Förlust";</p>
-<p><strong>if</strong>(diceOne == 6 || diceTwo == 6){</p>
-<p>result = "Vinst";</p>
-<p>}</p>
-<p>System.<em><strong>out</strong></em>.println(result);</p></td>
-</tr>
-</tbody>
-</table>
-
-## 3.2 if-else-if
-
-Nackdelen med if-else-satsen är att man endast kan dirigera programmet åt två olika håll. En meny med många olika alternativ behöver styras åt flera håll än två.
-
-Tricket att klara detta är att efter else-satsen bygga på med ytterligare en if-else-sats.
-
-#### Exempel 3.2.1
-
-Programmet låter en användare mata in ålder, vikt och längd. Därefter dyker en meny upp med 4 alternaItiv. Beroende på användarens val (1-4) utför programmet olika beräkningar.
-
-Nedanför visas stommen för valet av beräkning i programmet.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>int</strong> choise = input.nextInt();</p>
-<p><strong>if</strong>(choise == 1){</p>
-<p>// Kod för val 1</p>
-<p>}<strong>else</strong> <strong>if</strong>(choise == 2){</p>
-<p>// Kod för val 2</p>
-<p>}<strong>else</strong> <strong>if</strong>(choise == 3){</p>
-<p>// Kod för val 3</p>
-<p>}<strong>else</strong> <strong>if</strong>(choise == 4){</p>
-<p>// Kod för val 4</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Programmet i sin helhet
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Menu {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>System.<em><strong>out</strong></em>.println(" Mata in ålder, längd(m) och vikt(kg)");</p>
-<p><strong>int</strong> age = input.nextInt();</p>
-<p><strong>double</strong> height = input.nextDouble();</p>
-<p><strong>int</strong> weight = input.nextInt();</p>
-<p>System.<em><strong>out</strong></em>.println("[1] Beräkna BMI");</p>
-<p>System.<em><strong>out</strong></em>.println("[2] År kvar till pension");</p>
-<p>System.<em><strong>out</strong></em>.println("[3] Nästa jämna födelsedag");</p>
-<p>System.<em><strong>out</strong></em>.println("[4] Din längs om 10 år med ett barns</p>
-<p>tillväxtkurva");</p>
-<p><strong>int</strong> choise = input.nextInt();</p>
-<p><strong>if</strong>(choise == 1){</p>
-<p><strong>double</strong> bmi = (<strong>double</strong>)weight/(height*height);</p>
-<p>System.<em><strong>out</strong></em>.println("BMI = " + bmi);</p>
-<p>}<strong>else</strong> <strong>if</strong>(choise == 2){</p>
-<p><strong>int</strong> yearsToRetirement = 65 - age;</p>
-<p>System.<em><strong>out</strong></em>.println("År till pension = " +</p>
-<p>yearsToRetirement);</p>
-<p>}<strong>else</strong> <strong>if</strong>(choise == 3){</p>
-<p><strong>int</strong> nextDecadeBirthday = (age/10 +1)*10 - age;</p>
-<p>System.<em><strong>out</strong></em>.println("Nästa jämna födelsedag om " +</p>
-<p>nextDecadeBirthday + " år");</p>
-<p>}<strong>else</strong> <strong>if</strong>(choise == 4){</p>
-<p><strong>double</strong> newHeight = 0.32*Math.<em>log</em>(age+10) + 0.66;</p>
-<p>System.<em><strong>out</strong></em>.println("Längd om 10 år = " + newHeight);</p>
-<p>}<strong>else</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktigt val");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Sista beräkningen är en egenhändigt skapad funktion som fungerar på barn från 1 till 14 år.
-
-I stället för if-else-if som användes i exemplet kan man även skriva
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>if</strong>(choise == 1){</p>
-<p>// Kod för val 1</p>
-<p>}</p>
-<p><strong>if</strong>(choise == 2){</p>
-<p>// Kod för val 2</p>
-<p><strong>if</strong>(choise == 3){</p>
-<p>// Kod för val 3</p>
-<p>}</p>
-<p><strong>if</strong>(choise == 4){</p>
-<p>// Kod för val 4</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-med samma funktionalitet.
-
-Problemet med denna kod är att, om *choise* är 1 så kommer även övriga if-satser köras. Detta belastar programmets körtid, visserligen obetydligt i detta exempel.
-
-## 3.3 Jämföra strängar
-
-Det går inte att jämföra strängar med jämförelseoperatorn ==. Istället har klassen String metoder som sköter detta.
-
-Om vi har två strängar *sträng_1* och *sträng_2* kan dessa jämföras på följande sätt
-
-|  |  |
-|----|:---|
-| **Jämförande metod** | **Returnerar** |
-| sträng_1.equals(sträng_2) | true om strängarna är lika annars false |
-| sträng_1.equalsIgnoreCase(sträng_2) | Som ovan men tar inte hänsyn till gemener och versaler |
-| sträng_1.compareTo(sträng_2) | 0 om strängarna är lika annars ett positivt eller negativt tal |
-
-#### Exempel 3.3.1
-
-I detta exempel jämförs två inlästa strängar. Medoden *equals* kommer att användas.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> StringCompare {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>System.<em><strong>out</strong></em>.println("Mata in två strängar för jämförelse");</p>
-<p>String text_1 = input.next();</p>
-<p>String text_2 = input.next();<u>)</u></p>
-<p><strong>if</strong>(text_1.equals(text_2)){</p>
-<p>System.<em><strong>out</strong></em>.println("Samma text");</p>
-<p>}<strong>else</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Olika texter");</p>
-<p>}</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Testa programmet med olika varianter på text. Byt även ut metoden *equals* mot de andra metoderna i tabellen ovan.
-
-# 4 Switch-case-satsen
-
-I [<u>exempel 3.2.1</u>](#30sjpxd32y0) användes if-else-if för att lösa problemet att leda programmet till rätt kod när fler än två alternativ används. Här är det bättre att använda switch-satsen.
-
-Med switch-case-satsen kan man dirigera programmet till olika kodavsnitt beroende på innehållet i en variabel.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>switch</strong>(variabel) {</p>
-<p><strong>case</strong> värde:</p>
-<p>sats;</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> värde:</p>
-<p>sats;</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> värde:</p>
-<p>sats;</p>
-<p><strong>break</strong>;</p>
-<p><strong>default</strong>:</p>
-<p>sats;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Prova att byta ut if-else-if i [<u>exempel 3.2.1</u>](#30sjpxd32y0) mot koden nedan.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>switch</strong>(choise) {</p>
-<p><strong>case</strong> 1:</p>
-<p><strong>double</strong> bmi = (<strong>double</strong>)weight/(height*height);</p>
-<p>System.<em><strong>out</strong></em>.println("BMI = " + bmi);</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> 2:</p>
-<p><strong>int</strong> yearsToRetirement = 65 - age;</p>
-<p>System.<em><strong>out</strong></em>.println("År till pension = " + yearsToRetirement);</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> 3:</p>
-<p><strong>int</strong> nextDecadeBirthday = (age/10 +1)*10 - age;</p>
-<p>System.<em><strong>out</strong></em>.println("Nästa jämna födelsedag om " +</p>
-<p>nextDecadeBirthday + " år");</p>
-<p><strong>break</strong>;</p>
-<p><strong>case</strong> 4:</p>
-<p><strong>double</strong> newHeight = 0.32*Math.<em>log</em>(age+10) + 0.66;</p>
-<p>System.<em><strong>out</strong></em>.println("Längd om 10 år = " + newHeight);</p>
-<p><strong>break</strong>;</p>
-<p><strong>default</strong>:</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktigt val");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Nyckel ordet *break* används för att avsluta switch-case-satsen. Utan break hade koden i nästkommande case-sats körts.
-
-Om inget värde på variabeln passar in kommer koden under *default* att köras. Det är inte nödvändigt att ha med denna sats.
-
-# 5 boolean
-
-I java finns en datatyp som heter boolean. Variabler av typen boolean kan endast anta värdena *true* eller *false*.
-
-Exempelvis skulle detta fungera i [<u>exempel 2.2.1</u>](#q5jzsd1aet63)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>boolean</strong> isTeenAge = (age &gt;= 13 &amp;&amp; age &lt;= 19);</p>
-<p><strong>if</strong>(isTeenAge){</p>
-<p>System.<em><strong>out</strong></em>.println("Tonåring!");</p>
-<p>}<strong>else</strong>{</p>
-<p>System.<em><strong>out</strong></em>.println("Inte tonåring!");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-# 6 Variablers synlighet
-
-En variabel är synlig från raden där den deklareras till slutet på kod-blocket, }. En variabel som deklareras i en if-sats är endast giltig där. Utanför if-satsen kan variabeln inte användas.
-
-En variabel som deklareras i main är synlig i if-satserna eftersom kodblocket slutar där programmet slutar. Detta under förutsättning att variabel deklareras innan if-satsen.
-
-Områden där variabler är synlig kallas scope. I Java begränsas ett scope av ett kodblock {}.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>sats;</p>
-<p>sats;</p>
-<p><strong>if</strong>(villkor){</p>
-<p>sats;<img src="../.img/03-selektioner-och-felhantering/selektioner-och-felhantering-1.png" /></p>
-<p>int nr = 1;</p>
-<p>sats;</p>
-<p>sats;</p>
-<p>}else{</p>
-<p>sats;</p>
-<p>}</p>
-<p>sats;</p></td>
-</tr>
-</tbody>
-</table>
-
-# 7 Felhantering
-
-Att program kraschar under utveckling händer, men är något som är viktigt att åtgärda innan programmet släpps.
-
-## 7.1 Eclipse’s debugger
-
-För att hitta fel i program kan man använda Eclipse’s debugger. Titta på [<u>filmen</u>](https://youtu.be/nEX2e9dcAuw) hur den fungerar.
-
-## 7.2 try-catch-satsen
-
-Vissa fel beror på hur användaren använder programmet, men ett program skall aldrig krasch p.g.a. hur det hanteras. Däremot skall information ges när användaren gör något felaktigt.
-
-Ett annat fel kan bero på att programmet inte kan läsa en fil eller att filen inte existerar.
-
-Javas try-catch-sats består av två delar. I den första, *try*, skrivs koden där något kan gå fel, exempelvis vid en inmatning från en användare. Om ett fel uppstår “glöms” det koden utförde och programmet kraschar inte. I stället körs koden i den andra delen, *catch*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>try</strong>{<img src="../.img/03-selektioner-och-felhantering/selektioner-och-felhantering-1.png" /></p>
-<p>sats;</p>
-<p>sats_som _kan_gå _fel;</p>
-<p>sats;</p>
-<p>}<strong>catch</strong>(Exception e){<img src="../.img/03-selektioner-och-felhantering/selektioner-och-felhantering-1.png" /></p>
-<p>sats;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-I catch-satsen tas en parameter emot av typen Exception. Det finns olika varianter på parametertyper vid felhantering; beroende på felet som alstras. Exception tar dock emot alla typer av fel.
-
-#### Exempel 7.2.1
-
-Programmet läser in två tal som sedan skall divideras. I första programmet kör vi utan felhantering för att se vilken typ av fel som kan skapas.
-
-När vi matar in ett av talen, skriver vi in en bokstav för att få programmet att krascha.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> ExceptionHandler {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner input = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p>System.<em><strong>out</strong></em>.print(" Mata in två tal: ");</p>
-<p><strong>double</strong> numberOne = input.nextDouble();</p>
-<p><strong>double</strong> numberTwo = input.nextDouble();</p>
-<p><strong>double</strong> ratio = numberOne/numberTwo;</p>
-<p>System.<em><strong>out</strong></em>.println("Kvoten = " + ratio);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Vid körning får vi följande felmeddelande
-
-|                                                                    |
-|:-------------------------------------------------------------------|
-| Exception in thread "main" <u>java.util.InputMismatchException</u> |
-
-Om man endast skall ta hänsyn till detta specifika fel, skall parametern i catch-satsen vara av typen *InputMismatchException*.
-
-|                                     |
-|-------------------------------------|
-| **catch**(InputMismatchException e) |
-
-**Programmet när det tar hand om eventuella fel.**
-
-Om vi deklarerar variablerna *numberOne* och *numberTwo* i try-blocket {}, är dessa endast giltiga där. Då faller beräkningen av kvoten som ligger utanför try-blocket. Därför lyfter vi ut och deklarerar dessa variabler utanför blocket, i main-blocket. Variablerna måste även initieras med ett värde, 0, eftersom dessa riskerar att inte få något värde innan beräkningen.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> ExceptionHandler {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>Scanner <u>input</u> = <strong>new</strong> Scanner(System.<em><strong>in</strong></em>);</p>
-<p><strong>double</strong> numberOne = 0;</p>
-<p><strong>double</strong> numberTwo = 0;</p>
-<p>System.<em><strong>out</strong></em>.print(" Mata in två tal: ");</p>
-<p><strong>try</strong>{</p>
-<p>numberOne = input.nextDouble();</p>
-<p>numberTwo = input.nextDouble();</p>
-<p>}<strong>catch</strong>(InputMismatchException ime){</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktig inmatning");</p>
-<p>}</p>
-<p><strong>double</strong> ratio = numberOne/numberTwo;</p>
-<p>System.<em><strong>out</strong></em>.println("Kvoten = " + ratio);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Om du är osäker på vilket fel som alstras kan du istället skriva
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>catch</strong>(Exception e){</p>
-<p>System.<em><strong>out</strong></em>.println("Felaktig inmatning");</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Ett problem som kvarstår är att vi kan råka ut för nolldivision. Inneslut beräkningen av kvoten med en if-sats som kontrollerar att numnerTwo är skilt ifrån 0.
+# Selektioner och felhantering
+
+_Programmering 1 · Moment 3 · Selektioner och felhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Med selektioner kan programmet välja olika vägar beroende på ett tillstånd. Tillståndet prövas med ett villkor som är antingen sant eller falskt, `true` eller `false`. Momentet tar upp två sorters villkorssatser:
+
+- **if-else-satsen** leder programmet åt ett av två håll beroende på ett villkor.
+- **switch-satsen** leder programmet åt ett av flera håll och passar till exempel för menyval.
+
+Sist i genomgången kommer felhantering med Eclipses debugger och `try-catch`.
+
+## Villkor och if-else-satsen
+
+Vid en selektion kontrollerar programmet om ett **villkor** är `true` eller `false` och kör olika kodblock beroende på svaret.
+
+### Exempel: myndig
+
+Ett program ska avgöra om en person är myndig. Om den inmatade åldern är 18 eller mer är personen myndig, annars inte.
+
+Som aktivitetsdiagram:
+
+```mermaid
+flowchart TD
+    start([Start]) --> las[/Läs in age/]
+    las --> villkor{age >= 18}
+    villkor -- true --> myndig[/Skriv: Myndig/]
+    villkor -- false --> omyndig[/Skriv: Omyndig/]
+    myndig --> stopp([Stopp])
+    omyndig --> stopp
+```
+
+Som pseudokod:
+
+```text
+Läs age
+Om age >= 18
+    Skriv "Myndig"
+annars
+    Skriv "Omyndig"
+```
+
+I Java:
+
+```java
+import java.util.Scanner;
+
+public class AdultTest {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Ange din ålder:");
+        int age = input.nextInt();
+
+        if (age >= 18) {
+            System.out.println("Myndig");
+        } else {
+            System.out.println("Omyndig");
+        }
+    }
+}
+```
+
+Programmet utvärderar villkoret `age >= 18`. Om det är `true` körs kodblocket direkt efter `if`. Om det är `false` körs kodblocket efter `else`.
+
+| `age` | `age >= 18` |
+| :-: | :-: |
+| 15 | `false` |
+| 18 | `true` |
+| 20 | `true` |
+
+## Operatorer
+
+Operatorerna i villkor kan delas in i två grupper: jämförelseoperatorer och logiska operatorer.
+
+### Jämförelseoperatorer
+
+Jämförelseoperatorer jämför två värden. I exemplen är `age = 18`.
+
+| Operator | Namn | Exempel | Resultat |
+| :-: | --- | --- | --- |
+| `==` | Lika med | `age == 15`<br>`age == 18` | `false`<br>`true` |
+| `!=` | Skilt från | `age != 15`<br>`age != 18` | `true`<br>`false` |
+| `>` | Större än | `age > 15`<br>`age > 18` | `true`<br>`false` |
+| `>=` | Större än eller lika med | `age >= 15`<br>`age >= 18` | `true`<br>`true` |
+| `<` | Mindre än | `age < 15`<br>`age < 18` | `false`<br>`false` |
+| `<=` | Mindre än eller lika med | `age <= 15`<br>`age <= 18` | `false`<br>`true` |
+
+**Tänk på!** Likhet jämförs med dubbla likhetstecken, `==`. Ett enkelt likhetstecken, `=`, betyder tilldelning. Att blanda ihop dem är ett vanligt fel. I Java ger `if (age = 18)` ett kompileringsfel, eftersom villkoret måste vara av typen `boolean`.[^tilldelning]
+
+### Logiska operatorer
+
+Med logiska operatorer kan du pröva flera villkor samtidigt. De motsvarar grindarna i digitaltekniken, där 0 betyder falskt och 1 sant. Det är inte konstigt, eftersom datorn är byggd av digitala kretsar.
+
+I exemplen är `age = 18`.
+
+| Operator | Namn | Exempel | Resultat | Kommentar |
+| :-: | --- | --- | --- | --- |
+| `&&` | OCH | `age > 13 && age < 19`<br>`age > 13 && age < 17`<br>`age < 13 && age > 65` | `true`<br>`false`<br>`false` | Båda sanna<br>Ett falskt<br>Båda falska |
+| `\|\|` | ELLER | `age > 13 \|\| age < 19`<br>`age > 13 \|\| age < 17`<br>`age < 13 \|\| age > 65` | `true`<br>`true`<br>`false` | Båda sanna<br>Ett sant<br>Båda falska |
+| `!` | ICKE | `!(age > 13)`<br>`!(age > 30)` | `false`<br>`true` | `true` blir `false`<br>`false` blir `true` |
+
+I digitaltekniken används sanningstabeller. A och B står för två villkor, T för `true` och F för `false`.
+
+| A | B | A `&&` B | A `\|\|` B | `!`A |
+| :-: | :-: | :-: | :-: | :-: |
+| T | T | T | T | F |
+| T | F | F | T | F |
+| F | T | F | T | T |
+| F | F | F | F | T |
+
+#### Exempel: tonåring
+
+Programmet ska avgöra om en person är tonåring, det vill säga 13 år eller äldre **och** 19 år eller yngre. Villkoret blir:
+
+*age* ≥ 13 **OCH** *age* ≤ 19
+
+I Java och många andra språk skrivs OCH som `&&`. Uttrycket blir bara `true` om båda villkoren är sanna:
+
+```java
+import java.util.Scanner;
+
+public class TeenageTest {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Ange din ålder:");
+        int age = input.nextInt();
+
+        if (age >= 13 && age <= 19) {
+            System.out.println("Tonåring");
+        } else {
+            System.out.println("Inte tonåring");
+        }
+    }
+}
+```
+
+#### Exempel: tärningsspel
+
+Programmet kastar två tärningar. Om minst en av dem visar en sexa vinner du, annars förlorar du. Det logiska uttrycket blir enklast att skriva om du först formulerar det på svenska: ”Om den ena tärningen är en sexa **eller** den andra tärningen är en sexa blir det vinst.” I Java skrivs ELLER som `||`.
+
+```java
+import java.util.Random;
+
+public class DiceGame {
+
+    public static void main(String[] args) {
+        Random random = new Random();
+
+        int diceOne = random.nextInt(1, 7); // Slumptal från 1 till och med 6
+        int diceTwo = random.nextInt(1, 7);
+
+        System.out.println("Tärning 1: " + diceOne);
+        System.out.println("Tärning 2: " + diceTwo);
+
+        if (diceOne == 6 || diceTwo == 6) {
+            System.out.println("Vinst");
+        } else {
+            System.out.println("Förlust");
+        }
+    }
+}
+```
+
+`nextInt(1, 7)` ger ett heltal från och med 1 till, men inte med, 7.[^random]
+
+## Mer om if-else-satser
+
+### if utan else
+
+En `if`-sats behöver inte ha något `else`. Tärningsspelet kan skrivas så här:
+
+```java
+String result = "Förlust";
+if (diceOne == 6 || diceTwo == 6) {
+    result = "Vinst";
+}
+System.out.println(result);
+```
+
+### if-else-if
+
+En `if-else`-sats leder bara programmet åt två håll. En meny med fler alternativ behöver fler vägar. Då kan du lägga en ny `if-else`-sats efter `else`.
+
+#### Exempel: meny
+
+Användaren matar in ålder, längd och vikt. Sedan visas en meny med fyra alternativ, och programmet gör olika beräkningar beroende på valet.
+
+Stommen för valet ser ut så här:
+
+```java
+int choice = input.nextInt();
+if (choice == 1) {
+    // Kod för val 1
+} else if (choice == 2) {
+    // Kod för val 2
+} else if (choice == 3) {
+    // Kod för val 3
+} else if (choice == 4) {
+    // Kod för val 4
+}
+```
+
+Hela programmet:
+
+```java
+import java.util.Scanner;
+
+public class Menu {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Mata in ålder, längd (m) och vikt (kg):");
+        int age = input.nextInt();
+        double height = input.nextDouble();
+        int weight = input.nextInt();
+
+        System.out.println("[1] Beräkna BMI");
+        System.out.println("[2] År kvar till pension");
+        System.out.println("[3] Nästa jämna födelsedag");
+        System.out.println("[4] Din längd om 10 år (för barn)");
+        int choice = input.nextInt();
+
+        if (choice == 1) {
+            double bmi = weight / (height * height);
+            System.out.println("BMI = " + bmi);
+        } else if (choice == 2) {
+            int yearsToRetirement = 65 - age;
+            System.out.println("År till pension = " + yearsToRetirement);
+        } else if (choice == 3) {
+            int yearsToNextDecade = (age / 10 + 1) * 10 - age;
+            System.out.println("Nästa jämna födelsedag om " + yearsToNextDecade + " år");
+        } else if (choice == 4) {
+            double newHeight = 0.32 * Math.log(age + 10) + 0.66;
+            System.out.println("Längd om 10 år = " + newHeight + " m");
+        } else {
+            System.out.println("Felaktigt val");
+        }
+    }
+}
+```
+
+Längden skrivs med decimalkomma när datorn har svenska inställningar, till exempel `1,75`.[^locale] Formeln i val 4 är påhittad för exemplet och fungerar ungefär för barn mellan 1 och 14 år.
+
+Menyn skulle också kunna skrivas med fristående `if`-satser:
+
+```java
+if (choice == 1) {
+    // Kod för val 1
+}
+if (choice == 2) {
+    // Kod för val 2
+}
+if (choice == 3) {
+    // Kod för val 3
+}
+if (choice == 4) {
+    // Kod för val 4
+}
+```
+
+Resultatet blir detsamma, men programmet prövar alla villkor även när det första redan har stämt. Med `else if` avbryts prövningen när ett villkor är sant. Du kan inte heller lägga till ett gemensamt `else` för felaktiga val.
+
+### Jämföra strängar
+
+Använd inte `==` för att jämföra strängars innehåll. `==` jämför om två variabler refererar till samma objekt, och två strängar med samma text kan vara olika objekt. Klassen `String` har i stället metoder för jämförelser. [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
+
+| Metod | Returnerar |
+| --- | --- |
+| `text1.equals(text2)` | `true` om strängarna är lika, annars `false` |
+| `text1.equalsIgnoreCase(text2)` | Som ovan, men skiljer inte på gemener och versaler |
+| `text1.compareTo(text2)` | 0 om strängarna är lika, ett negativt tal om `text1` kommer före `text2` i teckenordning och annars ett positivt tal |
+
+#### Exempel: jämföra två ord
+
+```java
+import java.util.Scanner;
+
+public class StringCompare {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Mata in två ord att jämföra:");
+        String text1 = input.next();
+        String text2 = input.next();
+
+        if (text1.equals(text2)) {
+            System.out.println("Samma text");
+        } else {
+            System.out.println("Olika texter");
+        }
+    }
+}
+```
+
+Testa programmet med olika ord. Byt också ut `equals` mot de andra metoderna i tabellen.
+
+## switch-satsen
+
+I menyexemplet användes `if-else-if` för att välja mellan fler än två alternativ. Ofta passar en `switch`-sats bättre. Den väljer kodavsnitt utifrån värdet i en variabel:
+
+```text
+switch (variabel) {
+    case värde1 -> sats;
+    case värde2 -> sats;
+    case värde3, värde4 -> sats;
+    default -> sats;
+}
+```
+
+Bara det fall som matchar körs. Matchar inget fall körs koden efter `default`, som är frivillig. Behövs flera satser i ett fall skriver du dem inom klammerparenteser.[^switch]
+
+Byt ut `if-else-if` i menyexemplet mot koden nedan:
+
+```java
+switch (choice) {
+    case 1 -> {
+        double bmi = weight / (height * height);
+        System.out.println("BMI = " + bmi);
+    }
+    case 2 -> {
+        int yearsToRetirement = 65 - age;
+        System.out.println("År till pension = " + yearsToRetirement);
+    }
+    case 3 -> {
+        int yearsToNextDecade = (age / 10 + 1) * 10 - age;
+        System.out.println("Nästa jämna födelsedag om " + yearsToNextDecade + " år");
+    }
+    case 4 -> {
+        double newHeight = 0.32 * Math.log(age + 10) + 0.66;
+        System.out.println("Längd om 10 år = " + newHeight + " m");
+    }
+    default -> System.out.println("Felaktigt val");
+}
+```
+
+## Datatypen boolean
+
+En variabel av typen `boolean` kan bara ha värdet `true` eller `false`. I tonåringsexemplet kan villkoret sparas i en variabel:
+
+```java
+boolean isTeenager = age >= 13 && age <= 19;
+if (isTeenager) {
+    System.out.println("Tonåring!");
+} else {
+    System.out.println("Inte tonåring!");
+}
+```
+
+## Variablers synlighet
+
+En variabel är synlig från raden där den deklareras till slutet av kodblocket, alltså till närmaste `}`. Området där en variabel är synlig kallas dess *räckvidd* (scope). En variabel som deklareras i en `if`-sats kan bara användas där. En variabel som deklareras i `main` före `if`-satsen kan användas i `if`-satsen.
+
+```java
+int total = 0;           // Synlig i resten av main
+if (total == 0) {
+    int nr = 1;          // Synlig bara i detta kodblock
+    total = total + nr;
+} else {
+    // nr finns inte här
+}
+// nr finns inte här heller, men total gör det
+```
+
+## Felhantering
+
+Det är vanligt att program kraschar under utvecklingen, men felen måste åtgärdas innan programmet lämnas ut.
+
+### Eclipses debugger
+
+Med Eclipses debugger kan du köra programmet steg för steg och se variablernas värden. Filmen [M 3.5 Eclipses debugger](https://youtu.be/nEX2e9dcAuw) visar hur den fungerar.
+
+### try-catch-satsen
+
+Vissa fel beror på hur användaren använder programmet, till exempel att någon skriver text i stället för ett tal. Ett annat fel kan vara att en fil inte går att läsa. Programmet ska inte krascha i sådana lägen utan i stället berätta vad som gick fel.
+
+En `try-catch`-sats har två delar. I `try` skriver du koden där något kan gå fel. Om ett *undantag* (exception) uppstår avbryts resten av `try`-blocket, och koden i `catch` körs i stället. Programmet kraschar alltså inte.
+
+```text
+try {
+    sats;
+    sats som kan gå fel;
+    sats;
+} catch (Undantagstyp e) {
+    sats som hanterar felet;
+}
+```
+
+`catch` tar emot undantaget som en parameter. Typen anger vilka undantag som fångas. `Exception` fångar nästan alla, men fånga hellre de specifika undantag du förväntar dig.
+
+#### Exempel: division
+
+Programmet läser in två tal och dividerar dem. Först körs det utan felhantering. Skriv en bokstav i stället för ett tal för att få programmet att krascha.
+
+```java
+import java.util.Scanner;
+
+public class Division {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Mata in två tal: ");
+        double numberOne = input.nextDouble();
+        double numberTwo = input.nextDouble();
+
+        double ratio = numberOne / numberTwo;
+        System.out.println("Kvoten = " + ratio);
+    }
+}
+```
+
+Programmet avbryts med felmeddelandet:
+
+```text
+Exception in thread "main" java.util.InputMismatchException
+```
+
+För att bara hantera det felet ska parametern i `catch` vara av typen `InputMismatchException`.
+
+Variabler som deklareras i `try`-blocket finns bara där. Beräkningen av kvoten ligger efter blocket, så `numberOne` och `numberTwo` deklareras före `try`. De får startvärdet 0, eftersom inläsningen kan misslyckas innan de har fått ett värde.
+
+```java
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class DivisionWithCheck {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        double numberOne = 0;
+        double numberTwo = 0;
+
+        System.out.print("Mata in två tal: ");
+        try {
+            numberOne = input.nextDouble();
+            numberTwo = input.nextDouble();
+        } catch (InputMismatchException e) {
+            System.out.println("Felaktig inmatning");
+        }
+
+        double ratio = numberOne / numberTwo;
+        System.out.println("Kvoten = " + ratio);
+    }
+}
+```
+
+Ett problem återstår: division med noll. För flyttal ger det inget undantag utan resultatet `Infinity` eller `NaN` (inte ett tal).[^noll] Lägg därför beräkningen i en `if`-sats som kontrollerar att `numberTwo` är skilt från 0.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [The Java Tutorials: Control Flow Statements](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/flow.html): Oracles genomgång av `if`, `switch` och andra styrsatser.
+
+[^tilldelning]: I språk som C är `if (age = 18)` tillåtet och ger ett logiskt fel som är svårt att hitta. I Java kompilerar det bara när variabeln är av typen `boolean`, till exempel `if (done = true)`.
+
+[^random]: Metoden `nextInt(från, till)` finns sedan Java 17. Originalet använde `(int) (Math.random() * 6) + 1`, som ger samma resultat. [API-dokumentationen för RandomGenerator](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/random/RandomGenerator.html#nextInt(int,int)).
+
+[^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+
+[^switch]: Pilsyntaxen finns sedan Java 14. [JEP 361](https://openjdk.org/jeps/361). Tidigare skrevs varje fall med kolon och avslutades med `break`, till exempel `case 1: ... break;`. Utan `break` fortsätter körningen in i nästa fall. Den formen finns kvar och visas i filmen [M 3.3 Switch-Case](https://youtu.be/ltKRwNHomcY).
+
+[^noll]: Heltalsdivision med noll ger däremot undantaget `ArithmeticException`. [Språkspecifikationen om division](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2).
