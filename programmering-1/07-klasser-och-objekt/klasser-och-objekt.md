@@ -1,713 +1,627 @@
-**Java är ett objektorienterat språk. Detta innebär att programmen hanterar olika objekt. För att skapa ett objekt utgår man ifrån en klass. I Java finns en mängd färdiga klasser som vi redan använt. Man kan också skapa egna klasser, vilket vi kommer beröra i detta moment. När man använder ett objekt anropar man dess metoder.**![info-803717_960_720.png](../.img/07-klasser-och-objekt/klasser-och-objekt-1.png)
+---
+titel: Klasser och objekt
+kurs: programmering-1
+moment: 07-klasser-och-objekt
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, klasser, objekt, konstruktor, inkapsling, static, arv, klassdiagram, lejos]
+---
 
-Några av exemplen/uppgifterna kommer bygga på Lego Mindstorms. Installera därför [<u>leJOS plugginet i Eclipse</u>](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit?usp=sharing) och bygg en [<u>modifierad Tracker3R</u>](https://docs.google.com/document/d/1CwVOL7YlTuJfqk_h3lufXlHA2nht8_izHA76QS1dDhk/edit?usp=sharing). Man kan naturligtvis tillgodogöra sig detta moment utan att använda Lego Mindstorms.
+# Klasser och objekt
 
-# 1 Från klass till objekt
+_Programmering 1 · Moment 7 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-|  |
-|:---|
-| Ett objekt är en instans av en klass. En referens är en variabel som har adressen till minnet där objektet har allokerat minne. referensvariabeln används för att nå objektets (instansens) publika medlemmar. |
+**Java är ett objektorienterat språk. Det innebär att programmen arbetar med objekt. Ett objekt skapas utifrån en klass. Java har många färdiga klasser, och flera av dem har du redan använt. Du kan också skapa egna klasser, vilket det här momentet tar upp. När du använder ett objekt anropar du dess metoder.**
 
-## 1.1 Skapa ett objekt av Javas egna klass JFrame
+Några exempel och uppgifter bygger på LEGO Mindstorms EV3. Följ i så fall guiden [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md): [förbered Eclipse för leJOS](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#förbered-eclipse-för-lejos) och [bygg en modifierad TRACK3R](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#bygg-en-modifierad-track3r). Du kan tillgodogöra dig momentet även utan LEGO Mindstorms.
 
-#### Exempel 1.1.1
+## Från klass till objekt
 
-När man skapar ett objekt av klassen *JFrame*, deklareras en **referens** till objektet. *JFrame* är en klass som kan hantera ett fönster. Här döps referensen till *window*.
+> Ett **objekt** är en instans av en klass. En **referens** är en variabel som innehåller adressen till objektet i minnet. Genom referensen når du objektets publika medlemmar.
 
-|                |
-|:---------------|
-| JFrame window; |
+### Skapa ett objekt av klassen JFrame
 
-För att skapa ett reellt objekt skriver man “new Klassnamn()”.
+#### Exempel: ett fönster
 
-|                            |
-|:---------------------------|
-| window = **new** JFrame(); |
+Klassen `JFrame` hanterar ett fönster. Först deklareras en **referens** till ett `JFrame`-objekt. Här heter referensen `window`.
 
-Detta heter att en **instans av klassen** *JFrame* skapats.
+```java
+JFrame window;
+```
 
-Självklart går det att deklarera och instansera på en och samma rad.
+Objektet skapas med `new Klassnamn()`:
 
-|                                   |
-|:----------------------------------|
-| JFrame window = **new** JFrame(); |
+```java
+window = new JFrame();
+```
 
-Vi kan nu använda objektet som *window* refererar till i programmet genom att anropas dess **metoder**. En metod anropas genom att man skriver namn.metod(eventuella parametrar).
+Man säger att en **instans av klassen** `JFrame` har skapats.
 
-Metoden *setVisible()* gör att fönstret blir synlig eller osynligt beroende på vilket värde på parametern vi skickar med. Metoden setSize() används för att ange storleken på fönstret.
+Deklarationen och instansieringen kan också skrivas på en rad:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>window.setSize(400, 300);</p>
-<p>window.setVisible(<strong>true</strong>);</p></td>
-</tr>
-</tbody>
-</table>
+```java
+JFrame window = new JFrame();
+```
 
-Programmet i sin helhet
+Nu kan programmet använda objektet som `window` refererar till genom att anropa dess **metoder**. En metod anropas med `referens.metod(parametrar)`.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>import</strong> javax.swing.JFrame;</p>
-<p><strong>public</strong> <strong>class</strong> KlassTillObjekt1 {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p>JFrame window = <strong>new</strong> JFrame();</p>
-<p>window.setSize(400, 300);</p>
-<p>window.setVisible(<strong>true</strong>);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Metoden `setVisible` visar eller döljer fönstret beroende på vilket värde du skickar med. Metoden `setSize` anger fönstrets storlek i bildpunkter.
 
-Resultatet av körningen.
+```java
+window.setSize(400, 300);
+window.setVisible(true);
+```
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-2.png)
+Hela programmet:[^jframe]
 
-För att hitta vilka metoder olika objekt kan anropa är [<u>Java´s dokumentation</u>](https://docs.oracle.com/javase/8/docs/api/) bra.
+```java
+import javax.swing.JFrame;
 
-## 1.2 Black box
-
-När vi använder objekt (instanser) av Javas inbyggda klasser så förutsätter vi att dessa skall fungera. När en metod anropas, räknar vi med att få ett resultat. Klasserna och dess synliga metoder döljer mängder av kod som vi slipper se. Det enda vi önskar är att objekten skall fungera som tänkt. Tänk om vi hade behövt skriva all kod själv för att skapa ett fönster. Klassen *JFrame* underlättar vår programmering, så vi kan lägga energin på vad programmet skall göra istället.
-
-Ett objekt fungerar som en svart låda. Vad den innehåller är mindre viktigt. Det viktiga är att den gör det klassen utlovat.
-
-![Skärmavbild 2016-03-21 kl. 13.18.47.png](../.img/07-klasser-och-objekt/klasser-och-objekt-3.png)
+public class KlassTillObjekt1 {
 
-## 1.3 Hantera färdiga klasser till Lego Mindstorms
+    public static void main(String[] args) {
+        JFrame window = new JFrame();
+        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        window.setSize(400, 300);
+        window.setVisible(true);
+    }
+}
+```
 
-**Glöm inte att installera [<u>leJOS plugginet i Eclipse</u>](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit?usp=sharing) och bygg en [<u>modifierad Tracker3R</u>](https://docs.google.com/document/d/1CwVOL7YlTuJfqk_h3lufXlHA2nht8_izHA76QS1dDhk/edit?usp=sharing) eller annan robot.**
+Raden med `setDefaultCloseOperation` gör att programmet avslutas när du stänger fönstret.
 
-Klassen **RegulatedMotor** kan användas för att styra Legos motorer. Några metoder som klassen erbjuder
+Resultatet:
 
-|  |  |
-|:---|:---|
-| **Metod** | **Beskrivning** |
-| void forward() | Får motorn att rotera medurs tills någon av metoderna stop() eller flt() anropas. |
-| void backward() | Får motorn att rotera moturs tills någon av metoderna stop() eller flt() anropas. |
-| [rotate](http://www.lejos.org/ev3/docs/lejos/robotics/RegulatedMotor.html#rotate-int-)(int vinkel) | Roterar antal grader medsols. Om negativa grader sker rotation motsols. |
-| void stop() | Stannar motorn. |
-| void waitComplete() | Väntar tills föregående motoroperation är klar. Kan var bra att ha efter rotate(). Risken är annars att rotationen avbryts av ett annat metodanrop. |
+![Ett tomt fönster, 400 gånger 300 bildpunkter.](../.img/07-klasser-och-objekt/klasser-och-objekt-fonster.png)
 
-Fler metoder hittar man i dokumentationen för [<u>leJOS EV3</u>](http://www.lejos.org/ev3/docs/).
+Vilka metoder ett objekt har står i [Javas API-dokumentation](https://docs.oracle.com/en/java/javase/25/docs/api/index.html), till exempel för [JFrame](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JFrame.html).
 
-#### Exempel 1.3.1
-
-I exemplet skall roboten
-
-- åka rakt fram i 3 sekunder (3000 ms)
-
-- därefter stanna
-
-- sedan skall höger hjul vridas 360°
-
-- följt av det vänstra som skall vrida sig 360° åt andra hållet
-
-- programmet avslutas
-
-Motorerna kommer kopplas till ingång B och C på EV3 i mitt exempel. När man skapar en instans av klassen **RegulatedMotor** måste man ange vilken port motorn är kopplad till.
-
-|  |
-|:---|
-| RegulatedMotor leftMotor = **new** EV3LargeRegulatedMotor(MotorPort.***B***); |
-
-För att motorerna skall börja rotera anropar man metoden *forward()*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>rightMotor.forward();</p>
-<p>leftMotor.forward();</p></td>
-</tr>
-</tbody>
-</table>
+### Svart låda
 
-När vi skapar program till våra robotar kommer vi behöva pausa i exekveringen av koder. Detta gör vi med
+När du använder objekt av Javas inbyggda klasser förutsätter du att de fungerar. När du anropar en metod räknar du med att få ett resultat. Klasserna döljer mängder av kod som du slipper se. Tänk om du hade behövt skriva all kod för att skapa ett fönster själv. Klassen `JFrame` gör programmeringen enklare, så att du kan lägga kraften på vad programmet ska göra.
 
-|                          |
-|--------------------------|
-| Delay.msDelay(tid i ms); |
+Ett objekt fungerar alltså som en svart låda. Vad den innehåller är mindre viktigt. Det viktiga är att den gör det klassen lovar. Fönstret ovan är en sådan låda: du skickar in storleken med `setSize(400, 300)` och `true` med `setVisible`, och ut kommer ett fönster på skärmen.
 
-Programmet i sin helhet.
+### Färdiga klasser för LEGO Mindstorms
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>import</strong> lejos.hardware.motor.EV3LargeRegulatedMotor;</p>
-<p><strong>import</strong> lejos.hardware.port.MotorPort;</p>
-<p><strong>import</strong> lejos.robotics.RegulatedMotor;</p>
-<p><strong>import</strong> lejos.utility.Delay;</p>
-<p><strong>public</strong> <strong>class</strong> LejosExempel {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p>/**</p>
-<p>* Skapar motorerobjekt till hjulen.</p>
-<p>* Kontrollera att portarna är rätt för din EV3!</p>
-<p>*/</p>
-<p>RegulatedMotor leftMotor =</p>
-<p><strong>new</strong> EV3LargeRegulatedMotor(MotorPort.<em><strong>B</strong></em>);</p>
-<p>RegulatedMotor rightMotor =</p>
-<p><strong>new</strong> EV3LargeRegulatedMotor(MotorPort.<em><strong>C</strong></em>);</p>
-<p>/** Kör framåt */</p>
-<p>leftMotor.forward();</p>
-<p>rightMotor.forward();</p>
-<p>/** Pausar så att körningen inte avbryts av nästa kommando */</p>
-<p>Delay.<em>msDelay</em>(3000);</p>
-<p>/** Stannar bägge motorerna */</p>
-<p>leftMotor.stop();</p>
-<p>rightMotor.stop();</p>
-<p>/** Vrider höger 360 ° medsols och vänster motsols */</p>
-<p>rightMotor.rotate(360);</p>
-<p>leftMotor.rotate(-360);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Testa och modifiera programmet!
-
-# 
-
-\
-=
-
-# 2 Skillnad mellan klass och objekt
-
-|  |
-|----|
-| En **klass** är en beskrivning eller som en ritning. Ett **objekt** är det verkliga som skapats efter beskrivningen/ritningen. |
-
-Bilden nedan till vänster visar en ritning till en Legorobot, vår klass. Till höger ser vi de konkreta robotarna som skapats efter ritningen, våra objekt.
-
-Ritning/Klass Objekt (instanser) av ritningen/klassen\
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-4.png) ![](../.img/07-klasser-och-objekt/klasser-och-objekt-5.png)
-
-Man kan naturligtvis skapa flera **instanser** av samma klass, precis som bilden visar. Objekten måste dock ha olika namn på **referenserna**. Med vårt fönsterexempel skulle vi kunna skapa två objekt av klassen JFrame.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>JFrame windowOne = <strong>new</strong> JFrame();</p>
-<p>JFrame windowTwo = <strong>new</strong> JFrame();</p></td>
-</tr>
-</tbody>
-</table>
-
-Tänk på att objekten vi skapat är **lika** men **inte samma**. *windowOne* och *windowTwo* är helt separata och skilda från varandra.
-
-# 
-
-\
-=
-
-# 3 Skapa egna klasser
-
-Varje program vi skapat är egentligen en klass. Vi har aldrig skapat något objekt av våra klasser. Att det fungerar överhuvudtaget kan verka lite märkligt, men det tar vi upp senare i detta moment.
-
-## 3.1 Synlighet, public och private
-
-|  |
-|----|
-| Före varje deklaration, <u>utanför main</u>, kommer jag använda ett av nyckelorden **private** eller **public**. Detta har med synlighet att göra. Det som deklarerats som public kan instanser av klassen (objekt) anropa. Om man deklarera en variabel eller metod som private kan den bara hanteras internt i instansen, den svarta låda. |
-
-## 3.2 Enkel klass
-
-Första klassen kommer innehålla en metod och två variabler. Dessa variabler kallas **instansvariabler**, **attribut** eller **medlemsvariabler**. Kärt barn …
-
-#### Exempel 3.2.1
-
-Vår klass skall beskriva en person med två egenskaper, namn och ålder.
-
-- Börja med att skapa ett nytt projekt.
-
-- Skapa därefter en klass med namnet **Person** utan main metoden.
-
-**Klassen Person.java**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public class Person {</strong></p>
-<p><strong>public String name;</strong></p>
-<p><strong>public int age;</strong></p>
-<p><strong>public void printInfo(){</strong></p>
-<p><strong>System.<em>out</em>.println("Namn: " + name);</strong></p>
-<p><strong>System.<em>out</em>.println("Ålder: " + age);</strong></p>
-<p><strong>}</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-- Skapa en klass som heter **PersonTest** i samma projekt.
-
-- Klassen skall ha metoden *public static void main(String\[\] args)*.
-
-Den nya klassen används för att testa klassen Person. Vi skapar två personer och anger namn och ålder. Därefter anropar vi metoden *printInfo()* för bägge objekten (instanserna).
-
-**Klassen PeronTest.java**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> PersonTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p>/** Skapar en instanser av klassen Person med referensen person1</p>
-<p>och person2 till de olika objekten */</p>
-<p>Person person1 = <strong>new</strong> Person();</p>
-<p>Person person2 = <strong>new</strong> Person();</p>
-<p>person1.name = "Henrik Bygren";</p>
-<p>person1.age = 52;</p>
-<p>person2.name = "Ewa Larsson";</p>
-<p>person2.age = 32;</p>
-<p>person1.printInfo();</p>
-<p>person2.printInfo();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Avsnittet kräver en LEGO Mindstorms EV3 med leJOS. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
+
+Med gränssnittet `RegulatedMotor` styr du LEGO:s motorer. Några av metoderna:
+
+| Metod | Beskrivning |
+| --- | --- |
+| `void forward()` | Motorn roterar framåt tills `stop()` eller `flt()` anropas. |
+| `void backward()` | Motorn roterar bakåt tills `stop()` eller `flt()` anropas. |
+| `void rotate(int angle)` | Motorn roterar det angivna antalet grader. Ett negativt värde ger rotation bakåt. Metoden väntar tills rotationen är klar. |
+| `void stop()` | Stannar motorn. |
+| `void waitComplete()` | Väntar tills den pågående motorrörelsen är klar. |
+
+Fler metoder finns i [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/).
+
+#### Exempel: kör och sväng
+
+Roboten ska
+
+- köra rakt fram i 3 sekunder (3 000 ms),
+- stanna,
+- vrida höger hjul 360° framåt,
+- vrida vänster hjul 360° bakåt
+- och sedan avsluta programmet.
+
+I exemplet är motorerna kopplade till portarna B och C på EV3:an. När du skapar ett motorobjekt anger du vilken port motorn är kopplad till:
+
+```text
+RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
+```
+
+Motorerna börjar rotera när du anropar `forward()`:
+
+```text
+rightMotor.forward();
+leftMotor.forward();
+```
+
+Programmet behöver ofta pausa en stund. Det gör du med:
+
+```text
+Delay.msDelay(tid i ms);
+```
+
+Hela programmet:[^lejos]
+
+```text
+import lejos.hardware.motor.EV3LargeRegulatedMotor;
+import lejos.hardware.port.MotorPort;
+import lejos.robotics.RegulatedMotor;
+import lejos.utility.Delay;
+
+public class LejosExempel {
+
+    public static void main(String[] args) {
+        // Skapar motorobjekt för hjulen.
+        // Kontrollera att portarna stämmer för din EV3!
+        RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
+        RegulatedMotor rightMotor = new EV3LargeRegulatedMotor(MotorPort.C);
+
+        // Kör framåt
+        leftMotor.forward();
+        rightMotor.forward();
+
+        // Väntar 3 sekunder innan nästa kommando
+        Delay.msDelay(3000);
+
+        // Stannar båda motorerna
+        leftMotor.stop();
+        rightMotor.stop();
+
+        // Vrider höger hjul 360° framåt och vänster hjul 360° bakåt
+        rightMotor.rotate(360);
+        leftMotor.rotate(-360);
+    }
+}
+```
+
+Testa och ändra programmet.
+
+## Skillnad mellan klass och objekt
+
+> En **klass** är en beskrivning, som en ritning. Ett **objekt** är det verkliga som har skapats efter ritningen.
+
+LEGO:s [bygginstruktion för TRACK3R](https://www.lego.com/cdn/product-assets/product.bi.additional.extra.pdf/31313_X_TRACK3R.pdf) är ritningen, alltså klassen. Robotarna nedan är byggda efter ritningen. De är objekten.
+
+![Två likadana LEGO-robotar av modellen TRACK3R, byggda efter samma instruktion.](../.img/07-klasser-och-objekt/klasser-och-objekt-robotar.png)
+
+Du kan skapa flera **instanser** av samma klass, precis som på bilden. Referenserna måste då ha olika namn. Med fönsterexemplet kan du skapa två objekt av klassen `JFrame`:
+
+```java
+JFrame windowOne = new JFrame();
+JFrame windowTwo = new JFrame();
+```
+
+Objekten är **lika** men **inte samma**. `windowOne` och `windowTwo` är helt skilda från varandra.
+
+## Skapa egna klasser
+
+Varje program du har skrivit är egentligen en klass, men du har aldrig skapat något objekt av den. Att det ändå fungerar kan verka märkligt. Det förklaras senare i momentet.
+
+### Synlighet: public och private
+
+> Före varje deklaration utanför metoderna står nyckelordet **`public`** eller **`private`**. De anger synlighet. Det som är `public` kan användas utanför klassen, till exempel av kod som har en referens till ett objekt. Det som är `private` kan bara användas inuti klassen, i den svarta lådan.
+
+### En enkel klass
+
+Den första klassen innehåller en metod och två variabler. Variablerna kallas **instansvariabler**, **attribut** eller **medlemsvariabler**. Kärt barn har många namn.
+
+#### Exempel: klassen Person
+
+Klassen beskriver en person med två egenskaper, namn och ålder.
+
+1. Skapa ett nytt projekt.
+2. Skapa en klass med namnet `Person`, utan `main`-metod.
+
+**Person.java**
+
+```java
+public class Person {
+    public String name;
+    public int age;
+
+    public void printInfo() {
+        System.out.println("Namn: " + name);
+        System.out.println("Ålder: " + age);
+    }
+}
+```
+
+3. Skapa en klass med namnet `PersonTest` i samma projekt.
+4. Klassen ska ha metoden `public static void main(String[] args)`.
+
+`PersonTest` testar klassen `Person`. Den skapar två personer och anger namn och ålder. Sedan anropar den `printInfo()` för båda objekten.
+
+**PersonTest.java**
+
+```java
+public class PersonTest {
+
+    public static void main(String[] args) {
+        // Skapar två instanser av klassen Person med referenserna person1 och person2
+        Person person1 = new Person();
+        Person person2 = new Person();
+
+        person1.name = "Henrik Bygren";
+        person1.age = 52;
+        person2.name = "Ewa Larsson";
+        person2.age = 32;
+
+        person1.printInfo();
+        person2.printInfo();
+    }
+}
+```
 
 På raderna
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Person person1 = <strong>new</strong> Person();</p>
-<p>Person person2 = <strong>new</strong> Person();</p></td>
-</tr>
-</tbody>
-</table>
+```java
+Person person1 = new Person();
+Person person2 = new Person();
+```
 
-skapas två objekt i minnet där *person1* och *person2* är **referenser** till dessa. Även om instansvariablerna har samma namn i bägge objekten så är det olika variabler med olika innehåll, se figuren.
+skapas två objekt i minnet, och `person1` och `person2` är **referenser** till dem. Instansvariablerna har samma namn i båda objekten, men de är olika variabler med olika innehåll.
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-6.png)
+![Klassen Person som ritning med instansvariablerna name och age och metoden printInfo. Referensen person1 pekar på ett objekt med Henrik Bygren och 52, och person2 på ett objekt med Ewa Larsson och 32.](../.img/07-klasser-och-objekt/klasser-och-objekt-personer.png)
 
-## 3.3 Konstruktorn
+### Konstruktorn
 
-När vi skapade en instans av klassen RegulatedMotor i exempel 1.3.1 så skickade vi med vilken port objektet skall jobba mot för att styra en motor. Det vi skickar med som parameter går till klassens konstruktor.
+När du skapade ett motorobjekt i [exemplet med roboten](#exempel-kör-och-sväng) skickade du med vilken port motorn är kopplad till. Det du skickar med går till klassens konstruktor.
 
-|  |
-|----|
-| RegulatedMotor LeftMotor = **new** EV3LargeRegulatedMotor(MotorPort.***B***); |
+```text
+RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
+```
 
-Alla klasser har en konstruktor. Om ingen skapas så skapar Java själv en konstruktor som är helt tom.
+> **Konstruktorn** körs när en instans av klassen skapas.
 
-|                                                                       |
-|-----------------------------------------------------------------------|
-| Konstruktorn är en metod som anropas då en instans av klassen skapas. |
+En konstruktor har samma namn som klassen och ingen returtyp, inte ens `void`. Om klassen saknar konstruktor skapar Java en tom konstruktor utan parametrar. För klassen `Person` ser den ut så här, men den syns inte i koden:
 
-En konstruktor döps till samma namn som klassen och har ingen returtyp, inte ens void. För vår klass *Person* skapar Java en tom konstruktor som skulle se ut som nedan. Denna visas dock inte i vår kod även om den finns.
+```text
+public Person() { }
+```
 
-|                        |
-|:-----------------------|
-| **public** Person(){ } |
+#### Exempel: konstruktor med parametrar
 
-#### Exempel 3.3.1
+Klassen `Person` ska förbättras. Det är lämpligt att ange namn och ålder när en person skapas. Nu måste du först skapa objektet och sedan ge det namn och ålder. Det löser en konstruktor med två parametrar, en för namnet och en för åldern.
 
-Vi skall förbättra klassen Person. I samband med att man skapar en instans av klassen Person är det lämpligt att ange namn och ålder. I nuläget måste vi först skapa en instans, därefter tilldela objektet namnet och åldern. Detta gör vi genom att skapa en konstruktor med två inparametrar. En för namn och en för ålder.
+```java
+public class Person {
+    public String name;
+    public int age;
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Person {</p>
-<p><strong>public</strong> String name;</p>
-<p><strong>public</strong> <strong>int</strong> age;</p>
-<p>/** Konstruktor */</p>
-<p><strong>public</strong> Person(String name, <strong>int</strong> age){</p>
-<p><strong>this</strong>.name = name;</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> printInfo(){</p>
-<p>System.<em><strong>out</strong></em>.println("Namn: " + name);</p>
-<p>System.<em><strong>out</strong></em>.println("Ålder: " + age);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+    /** Konstruktor */
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
 
-Lägg märket till nyckel ordet ***this***. Det används för att skilja på instansvariablerna och parametrarna som konstruktorn tar emot. Dessa har samma namn och måste skiljas åt.
+    public void printInfo() {
+        System.out.println("Namn: " + name);
+        System.out.println("Ålder: " + age);
+    }
+}
+```
 
-|                                                                          |
-|:-------------------------------------------------------------------------|
-| Nyckelordet ***this*** refererar till den aktuell instansen av en klass. |
+Lägg märke till nyckelordet `this`. Instansvariablerna och konstruktorns parametrar har samma namn, och `this` skiljer dem åt.
 
-Testprogrammet skulle kunna se ut som nedan
+> Nyckelordet **`this`** refererar till den aktuella instansen av klassen.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> PersonTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p>/* Skapar en instanser av klassen Person med referensen person1</p>
-<p>och person2 till objekten */</p>
-<p>Person person1 = <strong>new</strong> Person("Henrik Bygren", 52);</p>
-<p>Person person2 = <strong>new</strong> Person("Ewa Larsson", 32);</p>
-<p>person1.printInfo();</p>
-<p>person2.printInfo();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Testprogrammet kan se ut så här:
 
-## 3.4 Åtkomstmetoder, set- och getmetoder
+```java
+public class PersonTest {
 
-Vi kan betrakta ett objekt som en svart låda. Att tillåta någon utanför den svarta lådan få tillgång till instansvariabler är en säkerhetsrisk. Därför brukar man skydda alla instansvariabler med nyckelordet **private**.
+    public static void main(String[] args) {
+        // Skapar två instanser av klassen Person med referenserna person1 och person2
+        Person person1 = new Person("Henrik Bygren", 52);
+        Person person2 = new Person("Ewa Larsson", 32);
 
-|  |
-|----|
-| Vill man ge åtkomst till privata instansvariabler, får man skapa metoder för detta. Dessa metoder kallas **åtkomstmetoder**. |
+        person1.printInfo();
+        person2.printInfo();
+    }
+}
+```
 
-#### Exempel 3.4.1
+### Åtkomstmetoder: set- och get-metoder
 
-Vi skall nu säkra våra instansvariabler i klassen Person med nyckelordet **private**. Samtidigt skapar vi åtkomstmetoder, dock endast för *age*.
+Ett objekt kan ses som en svart låda. Får kod utanför lådan ändra instansvariablerna direkt kan den ge dem felaktiga värden, till exempel en negativ ålder. Därför skyddar man oftast instansvariablerna med nyckelordet **`private`**. Det kallas *inkapsling*.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Person {</p>
-<p><strong>private</strong> String name;</p>
-<p><strong>private</strong> <strong>int</strong> age;</p>
-<p>/** Konstruktor */</p>
-<p><strong>public</strong> Person(String name, <strong>int</strong> age){</p>
-<p><strong>this</strong>.name = name;</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p>
-<p>/** Åtkomstmetod, set-metod */</p>
-<p><strong>public</strong> <strong>void</strong> setAge(<strong>int</strong> age){</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p>
-<p>/** Åtkomstmetod, get-metod */</p>
-<p><strong>public</strong> <strong>int</strong> getAge(){</p>
-<p><strong>return</strong> <strong>this</strong>.age;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> printInfo(){</p>
-<p>System.<em><strong>out</strong></em>.println("Namn: " + name);</p>
-<p>System.<em><strong>out</strong></em>.println("Ålder: " + age);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+> För att ge åtkomst till privata instansvariabler skapar du metoder för det. De kallas **åtkomstmetoder**.
 
-Det går inte längre att skriva
+#### Exempel: privata instansvariabler
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>person1.age = 52;</p>
-<p>System.<em><strong>out</strong></em>.println(person1.age);</p></td>
-</tr>
-</tbody>
-</table>
+Instansvariablerna i `Person` skyddas med `private`. Samtidigt skapas åtkomstmetoder för `age`.
 
-om åldern skall ändras eftersom *age* är skyddade med **private**. I stället får vi skriva på följande sätt för att uppnå önskat resultat.
+```java
+public class Person {
+    private String name;
+    private int age;
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>person1.setAge(33);</p>
-<p>System.<em><strong>out</strong></em>.println(person1.getAge());</p></td>
-</tr>
-</tbody>
-</table>
+    /** Konstruktor */
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
 
-Gör egna tester med klassen PersonTest.
+    /** Åtkomstmetod, set-metod */
+    public void setAge(int age) {
+        this.age = age;
+    }
 
-# 4 Klassmetoder och klassmedlemmar
+    /** Åtkomstmetod, get-metod */
+    public int getAge() {
+        return age;
+    }
 
-Två problem som kvarstår
+    public void printInfo() {
+        System.out.println("Namn: " + name);
+        System.out.println("Ålder: " + age);
+    }
+}
+```
+
+Eftersom `age` är `private` går det inte längre att skriva:
+
+```text
+person1.age = 52;
+System.out.println(person1.age);
+```
+
+I stället skriver du:
+
+```text
+person1.setAge(33);
+System.out.println(person1.getAge());
+```
+
+Gör egna tester med klassen `PersonTest`.
+
+## Klassmetoder och klassvariabler
+
+Två frågor återstår:
 
 - Varför kan man anropa metoder utan att skapa ett objekt?
+- Varför kan ett program startas från en klass?
 
-- Varför kan vi skapa ett program ur en klass?
+### Varför kan man anropa metoder utan att skapa ett objekt?
 
-## 4.1 Varför kan man anropa metoder utan att skapa ett objekt?
+En klass är en ritning till ett objekt, så det borde inte gå. Med klassen `Person` går det inte heller. Men i [exemplet med roboten](#exempel-kör-och-sväng) skrev vi
 
-En klass är en ritning till ett blivande objekt. Då borde detta inte fungera, och fungerar inte heller med vår klass Person. Men i exempel 1.3.1 skrev vi
+```text
+Delay.msDelay(3000);
+```
 
-|                      |
-|----------------------|
-| Delay.msDelay(3000); |
+för att pausa programmet. `Delay` är en klass och `msDelay` en metod i klassen. I API-dokumentationen för leJOS deklareras metoden så här:
 
-för att programmet skulle pausa. *Delay* är en klass och *msDelay()* är en metod till klassen.
+```text
+public static void msDelay(long period)
+```
 
-I [<u>leJOS dokumentation</u>](http://www.lejos.org/ev3/docs/) kan man läsa följande
+Lägg märke till nyckelordet `static`.
 
-![Skärmavbild 2016-03-21 kl. 05.34.11.png](../.img/07-klasser-och-objekt/klasser-och-objekt-7.png)
+> Medlemmar som deklareras med **`static`** nås via klassens namn. Det behövs ingen instans av klassen. Medlemmarna delas av alla instanser och kallas **klassmetoder** och **klassvariabler**.
 
-om *Delay*. Lägg märke till deklarationen av metoden *msDelay()*.
+Svaret på den första frågan är alltså att det går när metoden eller variabeln är deklarerad med `static`. Det används ofta i hjälpklasser som `Math`. Några av klassmetoderna i `Math`:
 
-|                                                         |
-|:--------------------------------------------------------|
-| **public** **static** **void** msDelay(**long** period) |
+| Anrop | Returnerar |
+| --- | --- |
+| `Math.pow(2, 3)` | 2³ = 8,0 |
+| `Math.sqrt(16)` | kvadratroten ur 16, 4,0 |
+| `Math.abs(-5)` | absolutbeloppet av −5, 5 |
+| `Math.max(3, 7)` | det största av talen, 7 |
 
-Här används nyckelordet ***static***.
+Alla metoder i `Math` finns i [API-dokumentationen för Math](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html).
 
-|  |
-|----|
-| Alla medlemmar som deklareras med ***static*** kan nås genom anrop med klassens namn. Det behövs ingen instans av klassen. Medlemmarna är gemensamma för alla instanser av klassen. Dessa kallas klassmetoder eller klassmedlemmar |
+### Varför kan ett program startas från en klass?
 
-Svaret på första frågan är, det går om metoder eller variabler deklareras med *static*. Detta används flitigt i hjälpklasser som Math.
+Ett körbart Javaprogram har en klass med metoden `public static void main(String[] args)`. Eftersom metoden är `static` behöver ingen instans av klassen skapas för att anropa den. När JVM startar programmet letar den upp `main` i klassen och kör den.
 
-Nästa bild visar ett axplock av klassen Math’s alla metoder som är deklarerade static.
+Dina program har alltså fungerat tack vare `main` och att alla dina egna metoder har varit deklarerade med `static`.
 
-|  |
-|----|
-| ![Skärmavbild 2016-03-21 kl. 13.40.15.png](../.img/07-klasser-och-objekt/klasser-och-objekt-8.png) |
+För att arbeta mer objektorienterat kan du skapa en instans av klassen i `main` och anropa en vanlig metod på objektet. Metoderna behöver då inte vara `static`.[^konstruktor]
 
-Om $`2^{3}`$skall beräkna skriver man
+#### Exempel: två varianter
 
-|                |
-|:---------------|
-| Math.pow(2, 3) |
+Två varianter av en klass som kvadrerar heltal.
 
-## 4.2 Varför kan vi starta ett program från en klass?
+**Med klassmetod**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Ett körbart program i java har en klass med metoden <strong>public static void main(String[] args)</strong>. Eftersom metoden är deklarerad static behövs inte en instans av klassen skapas för att nå mainmetoden.</p>
-<p>När JVM startar en klass letar den efter main-metoden och kör den.</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class SquareCalc {
 
-Våra program har fungerat p.g.a. main-metoden och att alla egna metoder är deklarerade med static.
+    public static int square(int a) {
+        return a * a;
+    }
 
-För att skapa ett objekt och arbeta mer objektorienterat går det att skapa en instans av klassen i *main* och lägga övrig kod i konstruktorn. Metoderna behöver då inte deklareras med *static*.
+    public static void main(String[] args) {
+        int x = 5;
+        System.out.println("Kvadraten av " + x + " = " + square(x));
+    }
+}
+```
 
-#### Exempel 4.2.1
+**Med objekt**
 
-Här visas två varianter på en klass som kvadrerar heltal.
+```java
+public class SquareCalc {
 
-**Gamla varianten**
+    public int square(int a) {
+        return a * a;
+    }
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> SquareCalc {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>int</strong> square(<strong>int</strong> a) {</p>
-<p><strong>return</strong> a*a;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong> x = 5;</p>
-<p>System.<em><strong>out</strong></em>.println("Kvadraten på " + x + " = " + <em>square</em>(x));</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+    public void run() {
+        int x = 5;
+        System.out.println("Kvadraten av " + x + " = " + square(x));
+    }
 
-**Nya varianten**
+    public static void main(String[] args) {
+        new SquareCalc().run();
+    }
+}
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> SquareCalc {</p>
-<p><strong>public</strong> SquareCalc() {</p>
-<p><strong>int</strong> x = 5;</p>
-<p>System.<em><strong>out</strong></em>.println("Kvadraten på " + x + " = " + square(x));</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> square(<strong>int</strong> a) {</p>
-<p><strong>return</strong> a*a;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>new</strong> SquareCalc();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+I `main` skapas en instans av klassen, och metoden `run` anropas direkt på objektet. Metoderna behöver inte vara `static`.
 
-I main-metoden skapar vi bara en instans av klassen utan någon referens till den. Ett objekt skapas och koden i konstruktorn körs. Vi slipper dessutom deklarera vår metod med static.
+#### Exempel: klassvariabel
 
-#### Exempel 4.2.2
-
-För att visa ett praktiskt exempel med en klassvariabel skapar vi en klass Account, konto. Klassen skall innehålla klassvariabeln *accountCounter* som håller reda på hur många konton som skapats. Denna variabel delas av alla objekt. När en instans av klassen skapas ökas *accountCounter* med 1. Eftersom variabeln delas kan varje objekt se på antalet konton. Variabeln används även för att skapa ett unikt kontonummer.
+Klassen `Account` beskriver ett bankkonto. Klassvariabeln `accountCount` håller reda på hur många konton som har skapats. Variabeln delas av alla objekt och ökar med 1 varje gång ett konto skapas. Den används också för att ge varje konto ett unikt kontonummer.
 
 **Account.java**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Account {</p>
-<p><strong>private</strong> <strong>double</strong> balance;</p>
-<p><strong>private</strong> <strong>int</strong> accountNr;</p>
-<p><strong>private</strong> String ssn;</p>
-<p><strong>private</strong> String name;</p>
-<p><strong>private</strong> <strong>static</strong> <strong>int</strong> <em>accountCount</em> = 0; // Initierar med 0</p>
-<p><strong>public</strong> Account(String ssn, String name){</p>
-<p><strong>this</strong>.ssn = ssn;</p>
-<p><strong>this</strong>.name = name;</p>
-<p>balance = 0;</p>
-<p><em>accountCount</em>++;</p>
-<p>accountNr = 1000 + <em>accountCount</em>;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> withdrawal(<strong>double</strong> amount){</p>
-<p><strong>if</strong>(balance &gt;= amount){</p>
-<p>balance -= amount;</p>
-<p>}</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> deposit(<strong>double</strong> amount){</p>
-<p>balance += amount;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>double</strong> getBalance(){</p>
-<p><strong>return</strong> balance;</p>
-<p>}</p>
-<p><strong>public</strong> String getSsn(){</p>
-<p><strong>return</strong> ssn;</p>
-<p>}</p>
-<p><strong>public</strong> String getName(){</p>
-<p><strong>return</strong> name;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> getAccountNr(){</p>
-<p><strong>return</strong> accountNr;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class Account {
+    private double balance;
+    private int accountNr;
+    private String ssn;
+    private String name;
+    private static int accountCount = 0; // Delas av alla konton
+
+    public Account(String ssn, String name) {
+        this.ssn = ssn;
+        this.name = name;
+        balance = 0;
+        accountCount++;
+        accountNr = 1000 + accountCount;
+    }
+
+    public void withdrawal(double amount) {
+        if (balance >= amount) {
+            balance -= amount;
+        }
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getSsn() {
+        return ssn;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAccountNr() {
+        return accountNr;
+    }
+}
+```
 
 **AccountTest.java**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> AccountTest {</p>
-<p><strong>public</strong> AccountTest() {</p>
-<p>Account accountOne = <strong>new</strong> Account("9203171212", "Lina Karlsson");</p>
-<p>Account accountTwo = <strong>new</strong> Account("9702041322", "Per Johansson");</p>
-<p>accountOne.deposit(3400);</p>
-<p>System.<em><strong>out</strong></em>.println("Saldo (1) = " + accountOne.getBalance());</p>
-<p>accountOne.withdrawal(340);</p>
-<p>System.<em><strong>out</strong></em>.println("Saldo (1) = " + accountOne.getBalance());</p>
-<p>System.<em><strong>out</strong></em>.println("Kontonr(1) = " + accountOne.getAccountNr());</p>
-<p>System.<em><strong>out</strong></em>.println("Kontonr(2) = " + accountTwo.getAccountNr());</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p><strong>new</strong> AccountTest();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class AccountTest {
 
-# 5 Lite om arv
+    public void run() {
+        Account accountOne = new Account("920317-XXXX", "Lina Karlsson");
+        Account accountTwo = new Account("970204-XXXX", "Per Johansson");
 
-För att få förstå nästa moment i kursen så tar vi en titt på begreppet arv. Arv ingår i kursen Programmering 2.
+        accountOne.deposit(3400);
+        System.out.println("Saldo (1) = " + accountOne.getBalance());
+        accountOne.withdrawal(340);
+        System.out.println("Saldo (1) = " + accountOne.getBalance());
 
-|  |
-|:---|
-| En klass kan ärva en annans klass egenskaper (instansvariabler) och metoder. I Java används nyckelordet **extends** för att ange att en klass ärver från en annan klass. |
+        System.out.println("Kontonr (1) = " + accountOne.getAccountNr());
+        System.out.println("Kontonr (2) = " + accountTwo.getAccountNr());
+    }
 
-#### Exempel 5.1
+    public static void main(String[] args) {
+        new AccountTest().run();
+    }
+}
+```
 
-Vi skapar klassen *MyWin* som ärver från *JFrame*. Då blir *MyWin* en *JFrame* och det går att bygga vidare och utveckla *JFrame* så den passar våra syften.
+## Lite om arv
+
+För att förstå nästa moment behöver du känna till begreppet arv. Arv behandlas mer i Programmering nivå 2.
+
+> En klass kan **ärva** instansvariabler och metoder från en annan klass. I Java anger nyckelordet **`extends`** att en klass ärver från en annan.
+
+#### Exempel: ett eget fönster
+
+Klassen `MyWin` ärver från `JFrame`. Då *är* `MyWin` en `JFrame`, och du kan bygga vidare på den så att den passar dina syften.
 
 **MyWin.java**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>import</strong> java.awt.*;</p>
-<p><strong>import</strong> javax.swing.JFrame;</p>
-<p><strong>public</strong> <strong>class</strong> <strong><mark>MyWin extends JFrame</mark></strong>{</p>
-<p><strong>public</strong> MyWin(){</p>
-<p>setSize(400, 300);</p>
-<p>setVisible(<strong>true</strong>);</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> paint(Graphics g){;</p>
-<p>g.setColor(Color.<em><strong>black</strong></em>);</p>
-<p>g.fillRect(10,30,100,100);</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>new</strong> MyWin();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+import java.awt.Color;
+import java.awt.Graphics;
 
-Jämför programmet med exempel 1.1.1.
+import javax.swing.JFrame;
 
-Här kan vi använda metoderna *setSize()* och *setVisible()* eftersom dom är beskrivna i klassen *JFrame*. Metoderna tillhör nu klassen MyWin, även om vi inte kan se dessa.
+@SuppressWarnings("serial") // Fönstret sparas aldrig till fil
+public class MyWin extends JFrame {
 
-Metoden *paint()* är lite speciell. Den anropas av operativsystemet då en komponent behöver ritas om.
+    public void showWindow() {
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(400, 300);
+        setVisible(true);
+    }
 
-# 6 Klassdiagram
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+        g.setColor(Color.BLACK);
+        g.fillRect(10, 30, 100, 100);
+    }
 
-Syftet med detta avsnitt är i första hand att ni skall kunna tolka klassdiagram.
+    public static void main(String[] args) {
+        new MyWin().showWindow();
+    }
+}
+```
 
-|  |
-|----|
-| Ett klassdiagram är en grafisk beskrivning av en klass med dess instansvariabler och metoder. |
+Jämför med [exemplet med ett fönster](#exempel-ett-fönster).
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-9.png)
+I metoden `showWindow` kan `MyWin` anropa `setSize` och `setVisible` utan referens eftersom metoderna finns i klassen `JFrame`. De tillhör nu också `MyWin`, även om de inte syns i koden.
 
-Nedan beskrivs klassen Account i exempel 4.4.2 i ett klassdiagram.
+Metoden `paint` är speciell. Systemet anropar den när fönstret behöver ritas om. Raden `@Override` visar att metoden ersätter en metod med samma namn i `JFrame`.[^paint]
 
-![](../.img/07-klasser-och-objekt/klasser-och-objekt-10.png)
+## Klassdiagram
 
-Här är **+** = public och **-** = private
+Syftet med avsnittet är framför allt att du ska kunna tolka klassdiagram.
+
+> Ett **klassdiagram** beskriver en klass grafiskt med dess instansvariabler och metoder.
+
+Ett klassdiagram har tre fält: klassens namn, instansvariablerna och metoderna.
+
+```mermaid
+classDiagram
+    class Klassnamn {
+        Instansvariabler
+        Metoder()
+    }
+```
+
+Så här ser klassen `Account` från [exemplet med klassvariabel](#exempel-klassvariabel) ut i ett klassdiagram. **+** betyder `public` och **−** betyder `private`. Klassvariabler (`static`) är understrukna.
+
+```mermaid
+classDiagram
+    class Account {
+        -double balance
+        -int accountNr
+        -String ssn
+        -String name
+        -int accountCount$
+        +Account(String ssn, String name)
+        +withdrawal(double amount) void
+        +deposit(double amount) void
+        +getBalance() double
+        +getSsn() String
+        +getName() String
+        +getAccountNr() int
+    }
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [The Java Tutorials: Classes and Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html): Oracles genomgång av klasser och objekt.
+
+[^jframe]: Swing-komponenter ska egentligen skapas i Swings händelsetråd med `SwingUtilities.invokeLater`. För så här små program fungerar det ändå. Mer om grafiska gränssnitt kommer i nästa moment. [The Java Tutorials: Initial Threads](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html).
+
+[^lejos]: Exemplet kräver leJOS-biblioteket och en EV3 och kan inte köras på en vanlig dator. Det har inte provkörts på en EV3 i samband med revisionen. leJOS EV3 är inte längre under aktiv utveckling, och den senaste versionen är 0.9.1-beta.
+
+[^konstruktor]: Originalet lade programmets kod i konstruktorn och skapade objektet med `new SquareCalc();`. Det fungerar, men en konstruktor bör bara göra objektet klart att använda.
+
+[^paint]: Originalet saknade `super.paint(g)` och `@Override` och ställde in fönstret i konstruktorn. I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).
