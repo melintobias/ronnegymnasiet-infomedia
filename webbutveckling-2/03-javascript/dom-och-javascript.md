@@ -25,7 +25,7 @@ Webbläsaren representerar ett HTML-dokument som ett träd av noder. `window` re
 
 ## Skript, värden och funktioner
 
-JavaScript kan köras i webbläsaren och i andra miljöer, till exempel Node.js. Ett skript kan finnas direkt i HTML eller länkas som en separat fil. `<script src="script.js" defer></script>` laddar filen och kör den när dokumentet är läst. `console.log()` skriver till utvecklarkonsolen, `alert()` öppnar en dialogruta och `textContent` ändrar texten i ett element. Använd en CSS-klass för att växla flera stilar samtidigt.[^dom]
+JavaScript kan köras i webbläsaren och i andra miljöer, till exempel Node.js. Ett skript kan finnas direkt i HTML eller länkas som en separat fil. `<script src="script.js" defer></script>` laddar filen och kör den när dokumentet är läst. `console.log()` skriver till utvecklarkonsolen. `alert()` öppnar en dialogruta och `textContent` ändrar texten i ett element. Använd en CSS-klass för att växla flera stilar samtidigt.[^dom]
 
 Deklarera variabler med `const` när de behåller sin tilldelning och `let` när de får ett nytt värde. `0 === "0"` är falskt eftersom värdena har olika typer. En array kan skapas med `[]`, utökas med `push()` och läsas med `for...of`. En funktion kan ta emot parametrar och lämna tillbaka ett värde med `return`.
 
