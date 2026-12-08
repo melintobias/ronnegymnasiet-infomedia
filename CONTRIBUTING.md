@@ -215,7 +215,7 @@ Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. 
 
 - `uvx prek run --all-files` stavningskontrollerar prosan i Markdown-filerna med cspell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
 
-Med `uvx prek install` körs kontrollerna även vid varje commit. Då kontrolleras också att meddelandet följer [Commits](#commits) och är rättstavat. GitHub Actions kör samma kontroller för varje push och pull request.
+GitHub Actions kör samma kontroller för varje push och pull request.
 
 ## Modernisering
 
