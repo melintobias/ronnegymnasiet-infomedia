@@ -9,6 +9,7 @@ _Programmering 1 · Moment 3 · Selektioner och felhantering_
 - [Förmågor och innehåll för selektioner och felhantering](formagor-och-innehall.md) (bedömningsstöd)
 - [Miniprojekt 2](miniprojekt-2.md) (uppgift)
 - [Miniprojekt 2.2](miniprojekt-2-2.md) (uppgift)
+- [Villkorssatser i korthet](selektioner-bildspel.md) (genomgång)
 
 ## Läs mer
 
