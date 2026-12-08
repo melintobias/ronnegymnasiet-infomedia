@@ -1,300 +1,141 @@
-## Slide 1
+---
+titel: Metoder i korthet
+kurs: programmering-1
+moment: 06-metoder
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, metoder, parametrar, räckvidd, javadoc, rekursion]
+---
 
-Programmering 1
+# Metoder i korthet
 
-![](../.img/06-metoder/metoder-bildspel-1.png "Google Shape;55;p13")
+_Programmering 1 · Moment 6 · Metoder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Metoder 1, Introduktion
+Det här är presentationens innehåll i kort form. Detaljer och fler exempel finns i [genomgången](metoder.md). Avsnitten motsvarar filmerna M 6.1–6.5 i [momentets README](README.md#filmer).
 
-## Slide 2
+## Vad är en metod?
 
-Programmering 1
+En metod
 
- Metoder
+- är en avgränsad del av programmet.
+- utför en bestämd uppgift.
+- kan ta emot data och returnera data.
 
-Vad är metoder
+I vissa programspråk kallas metoder *funktioner*. En metod kan liknas vid en svart låda. Se [Vad är en metod?](metoder.md#vad-är-en-metod)
 
-Metoder
+![En svart låda med namnet kvadrera. Talet 5 går in och 25 kommer ut.](../.img/06-metoder/metoder-kvadrera.png)
 
-- delar upp programmet i mindre delar
-- utför en bestämd uppgift
-- kan ta emot data och returnera data
-- I vissa språk används termen  funktion
+## Skapa en metod
 
-![](../.img/06-metoder/metoder-bildspel-2.png "Google Shape;63;p14")
+En metod ska utföra en bestämd sak, ha ett namn som beskriver vad den gör och ha en kommentar som beskriver den. Variablerna inom parentesen kallas parametrar. Se [Skapa en metod](metoder.md#skapa-en-metod).
 
-![](../.img/06-metoder/metoder-bildspel-3.png "Google Shape;64;p14")
-
-![](../.img/06-metoder/metoder-bildspel-4.png "Google Shape;65;p14")
-
-| Lådan tar emot ett tal och levererar tillbaka kvadraten på talet Lådan tar emot två tal och levererar tillbaka det minsta talet. Lådan anropas och skriver då ut en meny på skärmen |
-|----|
-
-Black box
-
-## Slide 3
-
-Programmering 1
-
- Hur skapar man Metoder
-
-När man skapar en metod är det viktigt att metoden  
-
-- utför en bestämd sak, detta för att separera olika delar av programmet
-- har ett namn som beskriver vad den gör
-- har en kommentar som beskriver metoden
-
-| /\*\*  \* Metoden ...  \*/ public   static   returtyp  metodNamn( typ   variabelnamn,  typ  variabelnamn, ... ){ 	// Kod 	return värde eller variabel; } |
-|----|
-
-Variablerna i parentesen kallas  parametrar  eller  argument .
-
-## Slide 4
-
-Programmering 1
-
- Metod som kvadrerar två tal
-
-public   static   int  square( int   number ){
-
-  	 int   sqr  =  number  \*  number ;
-
-  	 return   sqr ;
-
+```java
+/**
+ * Beräknar kvadraten av ett heltal.
+ */
+public static int square(int number) {
+    int sqr = number * number;
+    return sqr;
 }
+```
 
-- public static Förklaringen till varför vi skriver detta kommer i nästa moment, men skall vara med.
-- int  före metodnamnet, square talar om vilken typ av värde som metoden returnerar. I detta fall ett heltal, int.
-- square namnet på metoden.
-- int number talar om att metoden tar emot ett heltal av typen int och lagrar värdet i variabeln,  parametern ,  number . parametern  number  kan användas i metodens kod.
-- return sqr Här returneras värdet på variablen  sqr .
+## Anropa en metod
 
-## Slide 5
+Värdet som returneras sparas i en variabel. Se [Anropa en metod](metoder.md#anropa-en-metod).
 
-Programmering 1
+```java
+int number = 5;
+int sqr = square(number); // sqr får värdet 25
+```
 
- Anrop av en Metod
+## Metoder utan returvärde
 
-| int   number  = 5;  int   sqr  =  square ( number ); |
-|------------------------------------------------------|
+En metod som inte returnerar något har `void` som returtyp. Se [Metoder utan returvärde](metoder.md#metoder-utan-returvärde).
 
-![](../.img/06-metoder/metoder-bildspel-5.png "Google Shape;89;p17")
-
-## Slide 6
-
-Programmering 1
-
- Metoder utan returtyp
-
-| public   static   void  printMenu(){  	System. out .println( "\[1\] Skriv in ett tal" );  	System. out .println( "\[2\] Summera" );  	System. out .println( "\[3\] Beräkna medel" );  	System. out .println( "\[4\] avsluta" ); } |
-|----|
-
-| public   static   void  printStars( int   nrOfStars ){ 	for ( int   i  = 0;  i  \<  nrOfStars ;  i ++){      	     System. out .print( '\*' );       } } |
-|----|
-
-| printStars (6); |
-|-----------------|
-
-| \*\*\*\*\*\* |
-|--------------|
-
-## Slide 7
-
-Programmering 1
-
- Fullständigt exempel
-
-| public   class  SquareTest {   	 /\*\*   	 \* Metoden beräknar kvadraten på ett heltal   	 \*/   	 public   static   int  square( int   number ){        	 int   square  =  number  \*  number ;        	 return   square ;   	}   	   	 public   static   void  main(String\[\]  args ) {        	Scanner  input  =  new  Scanner(System. in );        	        	System. out .println( "Mata in ett heltal" );        	 int   number  =  input .nextInt();        	        	 int   sqr  =  square ( number );        	        	System. out .println( number  +  "² = "  +  sqr );   	} } |
-|----|
-
-## Slide 8
-
-Programmering 1
-
-![](../.img/06-metoder/metoder-bildspel-1.png "Google Shape;110;p20")
-
-- Metoder 2, Metoder i metoder
-
-## Slide 9
-
-Ange höjd och bredd på en rektangel du vill rita:
-
-3 5
-
-\*\*\*\*\*
-
-\*\*\*\*\*
-
-\*\*\*\*\*
-
-Programmering 1
-
- Metod som anropar metoder
-
-  	 public   static   void  printStars( int   nrOfStars ){
-
-            for ( int   i  = 0;  i  \<  nrOfStars ;  i ++){
-
-              System. out .print( '\*' );
-
-          }
-
- 	}
-
- 	
-
-      /\*\* Skriver ut en rektangel med stjärnor \*/
-
- 	 public   static   void  printRectangle( int   width ,  int   height ){
-
-      	 for ( int   i  = 0;  i  \<  height ;  i ++){
-
-           	     printStars ( width );
-
-           	    System. out .println();  // Radbrytning för ny rad.
-
-      	}
-
- 	}
-
-Programkörning  
-
-Metoder  
-
-## Slide 10
-
-Programmering 1
-
-![](../.img/06-metoder/metoder-bildspel-1.png "Google Shape;126;p22")
-
-- Metoder 3, Variabler, synlighet, scope
-
-## Slide 11
-
-Programmering 1
-
-  Variabler, synlighet och scope
-
-| Variabler existerar bara inom sitt  scope . I Java innebär detta att variablerna endast existerar inom ett block av kod. Dessa block avgränsas med { och }. Variabler existerar även i underblock. En metod är ett eget scope. Därför kan vi deklarera variabler med samma namn på två olika ställen i koden. |
-|----|
-
-| public   class  Scope {  // Scope 0       static   int   var_0 ;  // Synlig överallt, även i metoder   	       public   static   void  main(String\[\]  args ) { // Scope 1        	 int   var_1 ;  // Synlig i hela main d.v.s. scope 1, 2, 3A, 3 B. Inte Synlig i metoder        	{ // Scope 2                      int   var_2 ;  // Synlig i scope 2, 3A, 3 B                     { // Scope 3A                 	     int   var_3a ;  // Synlig i endast 3A                      } //--- END 3A ---             	                      { // Scope 3B                 	      int   var_3b ;  // Synlig i endast 3A                       } //--- END 3B ---        	  } //--- END 2 ---       } //--- END 1 --- } //--- END 0 --- |
-|----|
-
-## Slide 12
-
-Programmering 1
-
-![](../.img/06-metoder/metoder-bildspel-1.png "Google Shape;140;p24")
-
-- Metoder 4,  Array som parameter till metoder
-
-## Slide 13
-
-Programmering 1
-
-  Array som parameter till metoder
-
-| Eftersom en array kan uppta ett stort minnesutrymme. Därför skickas endast adressen till minnet där arrayen ligger. Det man skickar som värde till metoden kallas för en  referens . Det innebär att, ändrar man arrayen inuti metoden så ändrar man även arrayen i main. Detta eftersom det är  samma array . |
-|----|
-
-Datorns minne
-
-{1,2,3,4,.., 1000000}
-
-public   static   void  changeArrayValue( int \[\]  array ){
-
-     array \[2\] = 100;
-
+```java
+public static void printStars(int nrOfStars) {
+    for (int i = 0; i < nrOfStars; i++) {
+        System.out.print('*');
+    }
 }
+```
 
-int \[\]  talArray  = {1,2,3,4,...,1000000};
+Anropet `printStars(6);` skriver ut `******`.
 
-changeArrayValue( talArray )
+## Metoder som anropar metoder
 
-## Slide 14
+`printRectangle` anropar `printStars` en gång för varje rad. Se [Metoder som anropar metoder](metoder.md#metoder-som-anropar-metoder).
 
-Programmering 1
-
-![](../.img/06-metoder/metoder-bildspel-1.png "Google Shape;158;p26")
-
-- Metoder 5,  Kommentera och dokumentera
-
-## Slide 15
-
-Programmering 1
-
-  Kommentera och dokumentera
-
-| Taggar | Beskrivning |
-|----|----|
-| @author | Namnet på utvecklaren. |
-| @param | För att beskriva en parameter till en funktion |
-| @return | Beskrivning vad metoden returnerar |
-| @see | Anger en koppling till en annan metod eller klass. Om en metod använder en annan metod skall den nämnas här. |
-| @since | När klassen skapades |
-| @version | Version av koden. Uppdateras då ändringar görs. |
-
-Om man kommenterar metoder och klasser korrekt enligt JavaDoc-standarden, så kan Eclipse (Java) skapa en dokumentation över klasser och metoder. 
-
-Korrekta kommentarer ger även standardiserad dokumentation.
-
-Till vår hjälp har vi ett antal JavaDoc-taggar.
-
-## Slide 16
-
-Programmering 1
-
-![](../.img/06-metoder/metoder-bildspel-1.png "Google Shape;172;p28")
-
-- Metoder 6\*, Rekursiva anrop av funktioner
-
-OBS!  I ngår ej i kursen
-
-## Slide 17
-
-Programmering 1
-
- Rekursiva funktionsanrop,  Ingår ej i kursen
-
-public   class  Fraktorial {
-
-   public   static   int  fractorial( int   n ) {
-
-      if ( n  == 1)
-
-         return  1;
-
-      else  {
-
-         return   n  \*  fractorial ( n -1);
-
-     }
-
-  }
-
- 
-
-   public   static   void  main(String\[\]  args ) {
-
-      int   number  = 4;
-
-      int   result  =  fractorial (4);
-
-    
-
-     System. out .println( "Fakulteten av "  +  number  +  " = "  +  result );
-
-  }
-
+```java
+/** Skriver ut en rektangel med stjärnor. */
+public static void printRectangle(int width, int height) {
+    for (int i = 0; i < height; i++) {
+        printStars(width);
+        System.out.println(); // Radbrytning inför nästa rad
+    }
 }
+```
 
-result = fractorial(4) 
+## Variablers räckvidd
 
-fractorial(4) = 4 x  fractorial(3)
+En variabel finns bara i det kodblock där den deklareras och i block inuti det. En metod har en egen räckvidd, så variabler i olika metoder kan ha samma namn. Se [Variablers livslängd och räckvidd](metoder.md#variablers-livslängd-och-räckvidd).
 
-fractorial(3) = 3 x fractorial(2)
+## Array som parameter
 
-fractorial(2) = 2 x fractorial(1)
+En array kan ta stor plats i minnet. Därför kopieras inte innehållet när arrayen skickas till en metod, utan metoden får en referens till samma array. Ändrar metoden i arrayen ändras den även i `main`. Se [Array som parameter](metoder.md#array-som-parameter).
 
-fractorial(1) = 1
+```java
+public static void changeArrayValue(int[] array) {
+    array[2] = 100; // Ändrar även arrayen som skickades in
+}
+```
+
+## Kommentera och dokumentera
+
+Med Javadoc-kommentarer kan Eclipse skapa dokumentation över klasser och metoder. Taggarna `@author`, `@param`, `@return`, `@see`, `@since` och `@version` beskriver koden. Se [Kommentera och dokumentera](metoder.md#kommentera-och-dokumentera).
+
+## Extra: rekursion
+
+Rekursion ingår inte i kursen. En rekursiv metod anropar sig själv. Metoden nedan beräknar fakulteten av ett tal, till exempel 4! = 4 · 3 · 2 · 1 = 24.
+
+```java
+public class Factorial {
+
+    public static int factorial(int n) {
+        if (n <= 1) {
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        int number = 4;
+        int result = factorial(number);
+
+        System.out.println("Fakulteten av " + number + " = " + result);
+    }
+}
+```
+
+Anropet `factorial(4)` beräknas i flera steg:
+
+```text
+factorial(4) = 4 · factorial(3)
+factorial(3) = 3 · factorial(2)
+factorial(2) = 2 · factorial(1)
+factorial(1) = 1
+```
+
+Villkoret `n <= 1` avslutar rekursionen. Utan det skulle metoden anropa sig själv tills programmet kraschar med `StackOverflowError`.[^rekursion]
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^rekursion]: Originalet använde villkoret `n == 1`, som ger oändlig rekursion om metoden anropas med 0 eller ett negativt tal.
