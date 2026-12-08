@@ -106,9 +106,23 @@ I exemplen läses JavaScript-filen in i `head` med attributet `defer`. Då körs
 
 #### Exempel 1 🛠️
 
-Vi ska skapa tre nya `p`-element i `main`. Bilden visar sidans DOM-träd. De streckade `p`-elementen är de som ska skapas.
+Vi ska skapa tre nya `p`-element i `main`. I DOM-trädet har de nya `p`-elementen prickad kant.
 
-![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../.img/03-javascript/js-grunder-dom-main.png)
+```mermaid
+flowchart TD
+    html --- head
+    html --- body
+    body --- header
+    body --- main
+    body --- footer
+    header --- h1
+    main --- p1[p]
+    main --- h2
+    main --- p2[p]
+    main --- p3[p]
+    classDef prickad stroke-dasharray:2 2
+    class p1,p2,p3 prickad
+```
 
 `main` blir förälder till de tre `p`-elementen, som blir dess barn. Vi lägger två `p`-element sist i `main` och ett först.
 
@@ -186,9 +200,25 @@ Nu skapar vi en tabell med två rader och tre kolumner i `main`. Tabellen ska se
 
 ![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../.img/03-javascript/js-grunder-tabell.png)
 
-Så här ser DOM-trädet ut från `main`. De streckade elementen ska skapas:
+I DOM-trädet nedan har de nya elementen streckad eller prickad kant.
 
-![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../.img/03-javascript/js-grunder-dom-tabell.png)
+```mermaid
+flowchart TD
+    main --- h1
+    main --- table
+    table --- tr1[tr]
+    table --- tr2[tr]
+    tr1 --- td1[td]
+    tr1 --- td2[td]
+    tr1 --- td3[td]
+    tr2 --- td4[td]
+    tr2 --- td5[td]
+    tr2 --- td6[td]
+    classDef streckad stroke-dasharray:6 4
+    classDef prickad stroke-dasharray:2 2
+    class table,tr1,tr2 streckad
+    class td1,td2,td3,td4,td5,td6 prickad
+```
 
 Först skapar vi en `table` som barn till `main`. `table` blir förälder till två barn, `tr`, som i sin tur får tre barn vardera, `td`.
 
@@ -597,7 +627,32 @@ Vid ett **synkront** anrop stannar programmet och väntar på resultatet. Det ka
 
 Vid ett **asynkront** anrop fortsätter programmet att köra annan kod medan det väntar. När resultatet kommer tas det om hand, och programmet upplevs inte som att det hänger sig. Det kallas _non-blocking_.
 
-![Synkront väntar programmet efter anropet i steg 3 tills steg 4–7 är klara. Asynkront fortsätter det med steg 8 och 9 och tar emot resultatet i steg 10.](../.img/03-javascript/js-fordjupning-synkront-asynkront.png)
+I det synkrona flödet väntar programmet efter anropet i steg 3 tills steg 4–7 är klara. I det asynkrona flödet fortsätter programmet med steg 8 och 9 och tar emot resultatet i steg 10.
+
+```mermaid
+flowchart TB
+    synkront["`**Synkront**`"] ~~~ s1
+    asynkront["`**Asynkront**`"] ~~~ y1
+    s1[1] --- s2[2] --- s3[3 Anrop]
+    s3 == Väntar === s8[8]
+    s8 --- s9[9] --- s10[10]
+    s3 --> a4[4]
+    a4 --- a5[5] --- a6[6] --- a7[7]
+    a7 --> s8
+    y1[1] --- y2[2] --- y3[3 Anrop]
+    y3 --> a4
+    y3 -- Fortsätter --> y8[8]
+    y8 --- y9[9] --- y10[10]
+    a7 --> y10
+    classDef rubrik fill:none,stroke:none
+    classDef synk fill:#cfe2f3,color:#000
+    classDef asynk fill:#d9ead3,color:#000
+    classDef anrop fill:#eeeeee,color:#000
+    class synkront,asynkront rubrik
+    class s1,s2,s3,s8,s9,s10 synk
+    class y1,y2,y3,y8,y9,y10 asynk
+    class a4,a5,a6,a7 anrop
+```
 
 ### Promise
 

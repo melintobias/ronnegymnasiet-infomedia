@@ -42,20 +42,20 @@ Filmer:
 
 Ett HTML-dokument består av ett antal så kallade dokumentobjekt. Objekten kan beskrivas med en trädstruktur, DOM-trädet.[^dom]
 
-```text
-html
-├── head
-│   └── title
-└── body
-    ├── h1
-    └── table
-        └── tbody
-            ├── tr
-            │   ├── td
-            │   └── td
-            └── tr
-                ├── td
-                └── td
+```mermaid
+flowchart TD
+    html --- head
+    html --- body
+    head --- title
+    body --- h1
+    body --- table
+    table --- tbody
+    tbody --- tr1[tr]
+    tbody --- tr2[tr]
+    tr1 --- td1[td]
+    tr1 --- td2[td]
+    tr2 --- td3[td]
+    tr2 --- td4[td]
 ```
 
 Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
@@ -958,9 +958,23 @@ _Dynamiskt_ innebär att HTML-elementen skapas när JavaScript-koden körs. Sida
 
 ### Exempel 1 🛠️
 
-Vi ska skapa tre nya `p`-element i `main`. Bilden visar sidans DOM-träd. De streckade `p`-elementen är de som ska skapas.
+Vi ska skapa tre nya `p`-element i `main`. I DOM-trädet har de nya `p`-elementen prickad kant.
 
-![DOM-trädet med header, main och footer, där main får tre nya p-element runt h2](../.img/03-javascript/js-grunder-dom-main.png)
+```mermaid
+flowchart TD
+    html --- head
+    html --- body
+    body --- header
+    body --- main
+    body --- footer
+    header --- h1
+    main --- p1[p]
+    main --- h2
+    main --- p2[p]
+    main --- p3[p]
+    classDef prickad stroke-dasharray:2 2
+    class p1,p2,p3 prickad
+```
 
 `main` blir förälder (_parent_) till de tre `p`-elementen, som blir dess barn (_children_). Vi lägger två `p`-element sist i `main` och ett först.
 
@@ -1038,9 +1052,25 @@ Nu skapar vi en tabell med två rader och tre kolumner i `main`. Tabellen ska se
 
 ![En tabell med bokstäverna A, B och C på första raden och D, E och F på andra](../.img/03-javascript/js-grunder-tabell.png)
 
-Så här ser DOM-trädet ut från `main`. De streckade elementen ska skapas:
+I DOM-trädet nedan har de nya elementen streckad eller prickad kant.
 
-![DOM-trädet från main med h1 och en table med två tr som har tre td vardera](../.img/03-javascript/js-grunder-dom-tabell.png)
+```mermaid
+flowchart TD
+    main --- h1
+    main --- table
+    table --- tr1[tr]
+    table --- tr2[tr]
+    tr1 --- td1[td]
+    tr1 --- td2[td]
+    tr1 --- td3[td]
+    tr2 --- td4[td]
+    tr2 --- td5[td]
+    tr2 --- td6[td]
+    classDef streckad stroke-dasharray:6 4
+    classDef prickad stroke-dasharray:2 2
+    class table,tr1,tr2 streckad
+    class td1,td2,td3,td4,td5,td6 prickad
+```
 
 Först skapar vi en `table` som barn till `main`. `table` blir förälder till två barn, `tr`, som i sin tur får tre barn vardera, `td`.
 
