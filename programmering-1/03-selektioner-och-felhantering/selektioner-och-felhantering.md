@@ -30,7 +30,7 @@ Vid en selektion kontrollerar programmet om ett **villkor** är `true` eller `fa
 
 ### Exempel: myndig
 
-Ett program ska avgöra om en person är myndig. Om den inmatade åldern är 18 eller mer är personen myndig, annars inte.
+Ett program ska avgöra om en person är myndig. Om den inmatade åldern är 18 eller mer är personen myndig. Annars är personen inte myndig.
 
 Som aktivitetsdiagram:
 
@@ -154,7 +154,7 @@ public class TeenageTest {
 
 #### Exempel: tärningsspel
 
-Programmet kastar två tärningar. Om minst en av dem visar en sexa vinner du, annars förlorar du. Det logiska uttrycket blir enklast att skriva om du först formulerar det på svenska: ”Om den ena tärningen är en sexa **eller** den andra tärningen är en sexa blir det vinst.” I Java skrivs ELLER som `||`.
+Programmet kastar två tärningar. Om minst en av dem visar en sexa vinner du. Annars förlorar du. Det logiska uttrycket blir enklast att skriva om du först formulerar det på svenska: ”Om den ena tärningen är en sexa **eller** den andra tärningen är en sexa blir det vinst.” I Java skrivs ELLER som `||`.
 
 ```java
 import java.util.Random;
