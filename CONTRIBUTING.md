@@ -222,6 +222,8 @@ Lägg till varje dokument från det tidigare kursmaterialet i tre commits enligt
 2. Ersätt källfilen med den råkonverterade Markdown-filen i en `chore`-commit.
 3. Bearbeta dokumentet enligt [`Nytt dokument`](#nytt-dokument) och spara den färdiga versionen i en `docs`-commit. Ange Henrik Bygren som ursprunglig författare om källan saknar en annan författarangivelse.
 
+Stryk inget innehåll från källan utan godkännande, till exempel steg, bilder, uppgiftsdetaljer eller uppmaningar. Det gäller även föråldrat innehåll. Lista planerade strykningar och vänta på svar innan du gör den tredje commiten. Rent dekorativa bilder får utelämnas enligt [`Nytt dokument`](#nytt-dokument). Innehåll som flyttas, till exempel kod till `kod/`, eller som rättas med en fotnot räknas inte som strykning.
+
 Kör Pandoc från dokumentets katalog. Ersätt `<bildkatalog>` med den relativa sökvägen till bildkatalogen, vanligen `../.img/<momentkatalog>/`. Ange repositoriets rotkatalog som `<repositorium>`.
 
 ```sh
