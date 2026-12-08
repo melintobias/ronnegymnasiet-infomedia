@@ -7,6 +7,7 @@ _Programmering 1 · Moment 5 · Repetitionssatser_
 - [Repetitionssatser](repetitionssatser.md) (genomgång)
 - [Uppgifter om repetitionssatser](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för repetitionssatser](formagor-och-innehall.md) (bedömningsstöd)
+- [Repetitionssatser i korthet](repetitionssatser-bildspel.md) (genomgång)
 
 ## Läs mer
 
