@@ -30,7 +30,7 @@ Bedömningsstödet kopplar [genomgången](mer-om-php.md) och [uppgifterna](uppgi
 | Teckenkodning | Förklara skillnaden mellan ASCII och UTF-8 och använd `mb_`-funktioner för text med Å, Ä och Ö. |
 | Kodpraxis och separation av logik | Lägg funktioner i en egen fil och läs in den med `require_once`. |
 | Kvalitetssäkring | Prova formulären med tomma fält, mellanslag och specialtecken. |
-| Grundläggande säkerhet | Kontrollera indata på servern, skriv ut text med `htmlspecialchars()` och spara aldrig lösenord i klartext. |
+| Grundläggande säkerhet | Kontrollera indata på servern och skriv ut text med `htmlspecialchars()`. Spara aldrig lösenord i klartext. |
 
 ## Förmågor som du tränar
 
