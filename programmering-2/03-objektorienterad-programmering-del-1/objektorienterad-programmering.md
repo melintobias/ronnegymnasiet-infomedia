@@ -1,675 +1,567 @@
-**Börja med att repetera grundläggande OOP från programmering 1.\
-[<u>https://docs.google.com/document/d/12Vjq4qFyjm6mwVlU7xAm53C6OXC8CXzWQv_mw7uUP6M/edit?usp=sharing</u>](https://docs.google.com/document/d/12Vjq4qFyjm6mwVlU7xAm53C6OXC8CXzWQv_mw7uUP6M/edit?usp=sharing)**
+---
+titel: Objektorienterad programmering del 1
+kurs: programmering-2
+moment: 03-objektorienterad-programmering-del-1
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, objektorientering, klasser, gränssnitt, polymorfism, javadoc]
+---
 
-# 1 Repetition av grundläggande OOP 
+# Objektorienterad programmering del 1
 
-Detta avsnitt är en snabbrepetition av OOP från programmering 1. För att snabbt komma in i och förstå OOP kommer vi studera ett antal programmeringsexempel för att repetera. Alla import satser är bortplockade p.g. a. platsbrist
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## 1.1 Klasser och metoden main
+Börja med att repetera [grundläggande objektorienterad programmering från Programmering 1](https://docs.google.com/document/d/12Vjq4qFyjm6mwVlU7xAm53C6OXC8CXzWQv_mw7uUP6M/edit).
+
+## Repetition av grundläggande OOP
+
+Avsnittet är en snabb repetition av objektorienterad programmering (OOP) från Programmering 1, med ett antal kodexempel.
+
+### Klasser och metoden main
 
 Alla Javaprogram består av minst en klass.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Hello {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] arg) {</p>
-<p>System.<em>out</em>.println("Hello World");</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
+```
 
-Här heter klassen Hello och Java-filen döptes även till detta namn. I ett projekt måste det finnas en klass som Java startar med. Den och endast den klassen skall även innehålla en *main* metod,
+Klassen heter `Hello`, och filen heter därför `Hello.java`. Klassen som programmet startar från ska ha en `main`-metod:
 
-|                                                     |
-|-----------------------------------------------------|
-| **public** **static** **void** main(String\[\] arg) |
+```java
+public static void main(String[] args)
+```
 
-*\*
-som JVM anropar när programmet startar. Det är därför vi skrivit all vår programkod i denna metod. Metoden tillhör klassen Hello, vilket fler metoder och variabler kan göra.
+Den virtuella maskinen (JVM) anropar `main` när programmet startar. Därför har du hittills skrivit all programkod i `main`. Metoden tillhör klassen `Hello`, och en klass kan ha fler metoder och variabler.
 
-En klass är passiv på samma sätt som en *int* fram tills en deklaration och tilldelning. Med andra ord kan man inte använda klasser i programmering. Undantaget är de metoder i en klass som är deklarerade som ***static***. Tur är väl detta, annars hade vi inte kunnat skapa ett enda program fram tills nu.
+En klass är en ritning. För att använda klassens vanliga metoder och variabler måste du först skapa ett objekt, en instans av klassen. Undantaget är metoder som är deklarerade med `static`. De kan anropas utan att du skapar något objekt, och det är därför dina program har fungerat hittills.
 
-|  |
-|:---|
-| Alla metoder som är typdeklarerade som **static** kan *anropas* i en klass. |
+> [!NOTE]
+> Metoder som är deklarerade med `static` kan anropas direkt via klassen, utan ett objekt.
 
-Dessa kallas även för *statiska medlems-metoder* eller *klassmedlemmar*.
+De kallas _statiska metoder_ eller _klassmetoder_. Ett exempel som du redan har använt är `parseDouble` i klassen `Double`:
 
-Exempel på statisk medlems-metod som vi redan använt är *parseDouble* i klassen *Double*.
+```java
+String talStrang = "12.34";
+double talDouble = Double.parseDouble(talStrang);
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>String talStrang = "12.34";</p>
-<p><strong>double</strong> talDouble = Double.<em>parseDouble</em>(talStrang);</p></td>
-</tr>
-</tbody>
-</table>
+`Double` är en klass, och `parseDouble` är en statisk metod i den.
 
-***Double*** är en klass och till den hör metoden *parseDouble*, vilken är deklarerad som *static*.
+### Skapa egna klasser
 
-## 1.2 Skapa egna klasser
+> [!NOTE]
+> Före varje deklaration utanför `main` står ett av nyckelorden `private` eller `public`. De styr synligheten. Det som är `public` kan användas utifrån, via objektet. Det som är `private` kan bara användas inuti objektet. Objektet blir då en svart låda.
 
-|  |
-|----|
-| Före varje deklaration, <u>utanför main</u>, kommer jag använda ett av nyckelorden **private** eller **public**. Detta har med synlighet att göra. Det som deklarerats som public kan instanser av klassen (objekt) anropa. Om man deklarera en variabel eller metod som private kan den bara hanteras internt i instansen, den svarta låda. |
+#### En enkel klass
 
-### 1.2.1 En enkel klass
+Den första klassen har en metod och två variabler. Variablerna kallas **instansvariabler**, **attribut** eller **fält**.
 
-Första klassen kommer innehålla en metod och två variabler. Dessa variabler kallas **instansvariabler**, **attribut** eller **medlemsvariabler**. Kärt barn …
+Klassen beskriver en person med två egenskaper, namn och ålder.
 
-Vår klass skall beskriva en person med två egenskaper, namn och ålder.
+**Person.java**
 
-**Klassen Person.java**
+```java
+public class Person {
+    public String name;
+    public int age;
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> Person {</p>
-<p><strong>public</strong> String name;</p>
-<p><strong>public</strong> <strong>int</strong> age;</p>
-<p>/** Konstruktor */</p>
-<p><strong>public</strong> Person(String name, <strong>int</strong> age){</p>
-<p><strong>this</strong>.name = name;</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> printInfo(){</p>
-<p>System.<em><strong>out</strong></em>.println("Namn: " + name);</p>
-<p>System.<em><strong>out</strong></em>.println("Ålder: " + age);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+    /** Konstruktor */
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
 
-Lägg märket till nyckelordet ***this***. Det används för att skilja på instansvariablerna och parametrarna som konstruktorn tar emot. Dessa har samma namn och måste skiljas åt.
+    public void printInfo() {
+        System.out.println("Namn: " + name);
+        System.out.println("Ålder: " + age);
+    }
+}
+```
 
-|                                                                          |
-|--------------------------------------------------------------------------|
-| Nyckelordet ***this*** refererar till den aktuell instansen av en klass. |
+Lägg märke till nyckelordet `this`. Det skiljer instansvariablerna från konstruktorns parametrar, som har samma namn.
 
-Vi skapar ytterligare en klass för att testa klassen *Person*. Vi skapar två personer och anger namn och ålder. Därefter anropar vi metoden *printInfo()* för bägge objekten (instanserna).
+> [!NOTE]
+> Nyckelordet `this` refererar till den aktuella instansen av klassen.
 
-**Klassen PeronTest.java**
+Klassen `PersonTest` testar klassen `Person`. Den skapar två personer med namn och ålder och anropar sedan `printInfo()` för båda objekten.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> PersonTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args){</p>
-<p>/* Skapar en instanser av klassen Person med referensen person1</p>
-<p>och person2 till objekten */</p>
-<p>Person person1 = <strong>new</strong> Person("Henrik Bygren", 52);</p>
-<p>Person person2 = <strong>new</strong> Person("Ewa Larsson", 32);</p>
-<p>person1.printInfo();</p>
-<p>person2.printInfo();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+**PersonTest.java**
 
-På raderna
+```java
+public class PersonTest {
+    public static void main(String[] args) {
+        // Skapar två instanser av klassen Person.
+        // person1 och person2 är referenser till objekten.
+        Person person1 = new Person("Anna Svensson", 52);
+        Person person2 = new Person("Erik Johansson", 32);
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Person person1 = <strong>new</strong> Person("Henrik Bygren", 52);</p>
-<p>Person person2 = <strong>new</strong> Person("Ewa Larsson", 32);</p></td>
-</tr>
-</tbody>
-</table>
+        person1.printInfo();
+        person2.printInfo();
+    }
+}
+```
 
-skapas två objekt i minnet där *person1* och *person2* är **referenser** till dessa. Även om instansvariablerna har samma namn i bägge objekten så är det olika variabler med olika innehåll, se figuren.
+Raderna
 
-![](../.img/03-objektorienterad-programmering-del-1/objektorienterad-programmering-1.png)
+```java
+Person person1 = new Person("Anna Svensson", 52);
+Person person2 = new Person("Erik Johansson", 32);
+```
 
-Alla klasser har en konstruktor. Om ingen skapas så skapar Java själv en konstruktor som är helt tom.
+skapar två objekt i minnet. `person1` och `person2` är **referenser** till objekten. Instansvariablerna har samma namn i båda objekten, men de är olika variabler med olika innehåll.
 
-|                                                                       |
-|-----------------------------------------------------------------------|
-| Konstruktorn är en metod som anropas då en instans av klassen skapas. |
+```mermaid
+flowchart LR
+    klass["<b>Klass (ritning): Person</b><br>Instansvariabler: name, age<br>Metoder: printInfo()"]
+    obj1["<b>Objekt i minnet</b><br>name = Anna Svensson<br>age = 52<br>printInfo()"]
+    obj2["<b>Objekt i minnet</b><br>name = Erik Johansson<br>age = 32<br>printInfo()"]
+    klass -- person1 --> obj1
+    klass -- person2 --> obj2
+```
 
-En konstruktor döps till samma namn som klassen och har ingen returtyp, inte ens void.
+Alla klasser har en konstruktor. Om du inte skriver någon skapar Java en tom konstruktor utan parametrar.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> Person(String name, <strong>int</strong> age){</p>
-<p><strong>this</strong>.name = name;</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+> [!NOTE]
+> Konstruktorn är en metod som anropas när en instans av klassen skapas.
 
-## 1.3 Åtkomstmetoder, set- och get-metoder
+Konstruktorn har samma namn som klassen och ingen returtyp, inte ens `void`.
 
-Vi kan betrakta ett objekt som en svart låda. Att tillåta någon utanför den svarta lådan få tillgång till instansvariabler är en säkerhetsrisk. Därför brukar man skydda alla instansvariabler med nyckelordet **private**.
+```java
+public Person(String name, int age) {
+    this.name = name;
+    this.age = age;
+}
+```
 
-|  |
-|----|
-| Vill man ge åtkomst till privata instansvariabler, får man skapa metoder för detta. Dessa metoder kallas **åtkomstmetoder**. |
+### Åtkomstmetoder (set- och get-metoder)
+
+Du kan se ett objekt som en svart låda. Om kod utanför objektet kan ändra instansvariablerna direkt kan den sätta ogiltiga värden, och det blir svårt att ändra klassen senare. Därför skyddar man oftast alla instansvariabler med nyckelordet `private`.
+
+> [!NOTE]
+> Om du vill ge åtkomst till privata instansvariabler skriver du metoder för det. De kallas **åtkomstmetoder**.
 
 #### Exempel
 
-Vi skall nu säkra våra instansvariabler i klassen Person med nyckelordet ***private***. Samtidigt skapar vi åtkomstmetoder, dock endast för *age*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> Person {</p>
-<p><strong>private</strong> String name;</p>
-<p><strong>private</strong> <strong>int</strong> age;</p>
-<p>/** Konstruktor */</p>
-<p><strong>public</strong> Person(String name, <strong>int</strong> age){</p>
-<p><strong>this</strong>.name = name;</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p>
-<p>/** Åtkomstmetod, set-metod */</p>
-<p><strong>public</strong> <strong>void</strong> setAge(<strong>int</strong> age){</p>
-<p><strong>this</strong>.age = age;</p>
-<p>}</p>
-<p>/** Åtkomstmetod, get-metod */</p>
-<p><strong>public</strong> <strong>int</strong> getAge(){</p>
-<p><strong>return</strong> <strong>this</strong>.age;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> printInfo(){</p>
-<p>System.<em><strong>out</strong></em>.println("Namn: " + name);</p>
-<p>System.<em><strong>out</strong></em>.println("Ålder: " + age);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Det går inte längre att skriva
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>person1.age = 52;</p>
-<p>System.<em><strong>out</strong></em>.println(person1.age);</p></td>
-</tr>
-</tbody>
-</table>
-
-om åldern skall ändras eftersom *age* är skyddade med **private**. I stället får vi skriva på följande sätt för att uppnå önskat resultat.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>person1.setAge(33);</p>
-<p>System.<em><strong>out</strong></em>.println(person1.getAge());</p></td>
-</tr>
-</tbody>
-</table>
-
-Gör egna tester med klassen PersonTest.
-
-## 1.4 Varför kan vi starta ett program från en klass?
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Ett körbart program i java har en klass med metoden <strong>public static void main(String[] args)</strong>. Eftersom metoden är deklarerad static behövs inte en instans av klassen skapas för att nå mainmetoden.</p>
-<p>När JVM startar en klass letar den efter main-metoden och kör den.</p></td>
-</tr>
-</tbody>
-</table>
-
-Våra program har fungerat p.g.a. main-metoden och att alla egna metoder är deklarerade med static.
-
-För att skapa ett objekt och arbeta mer objektorienterat går det att skapa en instans av klassen i *main* och lägga övrig kod i konstruktorn. Metoderna behöver då inte deklareras med *static*.
-
-#### Exempel 
-
-Här visas två varianter på en klass som kvadrerar heltal.
-
-**Gamla varianten**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> SquareCalc {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>int</strong> square(<strong>int</strong> a) {</p>
-<p><strong>return</strong> a*a;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong> x = 5;</p>
-<p>System.<em><strong>out</strong></em>.println("Kvadraten på " + x + " = " + <em>square</em>(x));</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-**Nya varianten**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> SquareCalc {</p>
-<p><strong>public</strong> SquareCalc() {</p>
-<p><strong>int</strong> x = 5;</p>
-<p>System.<em><strong>out</strong></em>.println("Kvadraten på " + x + " = " + square(x));</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> square(<strong>int</strong> a) {</p>
-<p><strong>return</strong> a*a;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>new</strong> SquareCalc();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-I main-metoden skapar vi bara en instans av klassen utan någon referens till den. Ett objekt skapas och koden i konstruktorn körs. Vi slipper dessutom deklarera vår metod med static.
-
-### 1.5 Synlighet 
-
-Metoder och instansvariabler (fält) deklareras oftast med något av nyckelorden *public, private eller protected*. Dessa nyckelord talar om vem som har rättigheter till en metod eller variabel.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong></p>
-<p>Ger fullständiga rättigheter till medlemmen.</p>
-<p><strong>private</strong></p>
-<p>Dessa medlemmar kan endast anropas internt i objektet</p>
-<p><strong>protected</strong></p>
-<p>Ett mellanting mellan public och private. Används vid arv och tas upp senare.</p></td>
-</tr>
-</tbody>
-</table>
-
-# 2 Mer om OOP och grafik
-
-Tänk på att de program vi gör kommer att utvecklas vidare i kommande delar. Det är därför viktigt att göra/följa alla exempel.
-
-## 2.1 En enkel rektangelklass
-
-Vi börjar med klassen *Rectangle* som skapas i en separat fil. Alla importerade bibliotek har jag valt att inte ta med av platsbrist.
-
-Det är viktigt att du lagt till [<u>se.egy.graphics.v\*.jar</u>](https://data.egyweb.se/graphics/) till ditt projekt. Högerklicka på projektet och välj "build Path/Add External Archives". Leta nu rätt på filen ***se.egy.graphics.v\*.jar.***
-
-I Java finns redan en inbyggd klass som heter *Rectangle*. Den kan med lite otur leda till krockar med “märkliga” fel.![info-803717_960_720.png](../.img/03-objektorienterad-programmering-del-1/objektorienterad-programmering-2.png)
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> Rectangle {</p>
-<p><strong>private</strong> <strong>int</strong> width;</p>
-<p><strong>private</strong> <strong>int</strong> height;</p>
-<p><strong>private</strong> <strong>int</strong> xPos, yPos;</p>
-<p><strong>private</strong> Color color;</p>
-<p>/**</p>
-<p><strong>*</strong> Konstruktor</p>
-<p>*/</p>
-<p><strong>public</strong> Rectangle(<strong>int</strong> w, <strong>int</strong> h, <strong>int</strong> x, <strong>int</strong> y, Color c){</p>
-<p>width = w;</p>
-<p>height = h;</p>
-<p>xPos = x;</p>
-<p>yPos = y;</p>
-<p>color = c;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> getArea(){</p>
-<p><strong>int</strong> area = width*height;</p>
-<p><strong>return</strong> area;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> getOmk(){</p>
-<p><strong>int</strong> omk = 2*width + 2*height;</p>
-<p><strong>return</strong> omk;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Den andra filen som skall testa klassen, *RectangleTest.java*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> RectangleTest {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(<strong>String</strong>[] args) {</p>
-<p>Rectangle rect = <strong>new</strong> Rectangle(100,300,50,70, Color.green);</p>
-<p><strong>int</strong> area = rect.getArea();</p>
-<p><strong>System</strong>.out.println("Arean är = " + area);</p>
-<p><strong>System</strong>.out.println("Omkretsen är = " + rect.getOmk());</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-## 2.2 Gränssnitt, interface
-
-Ett gränssnitt i java påminner om en klass. I ett gränssnitt anger man ett antal metoder. Dessa metoder måste sedan skapas i de klasser som implementerar gränssnittet.
-
-Vi har använt gränsnittet ***KeyListener***. Om vi inte implementerar dess metoder *keyPressed*, *KeyReleased* och *keyTyped* får vi felmeddelanden. Nu är *KeyListener* ett speciellt gränssnitt då det styrs av JVM. Metoderna anropas per automatik då någon trycker på en tangent.
-
-### 2.2.1 Skapa egna gränssnitt
-
-Jag skapar ett gränssnitt och sedan en klass som implementerar detta. Detta för att förstå hur det fungerar. Dessa kod-rutor behöver ni inte testa.
-
-Vi kommer senare implementera ett gränssnitt till vår rektangelklass.
-
-#### Gränssnittet
-
-För att skapa ett interface väljer man *File/New/Interface*.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>interface</strong> CalculatorXY {</p>
-<p><strong>public</strong> <strong>double</strong> calc();</p>
-<p><strong>public</strong> <strong>double</strong> getX();</p>
-<p><strong>public</strong> <strong>double</strong> getY();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-#### Klass som implementerar gränssnittet
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> AddXY <strong>implements</strong> CalculatorXY{</p>
-<p><strong>private</strong> <strong>double</strong> x,y;</p>
-<p><strong>public</strong> AddXY(<strong>double</strong> x, <strong>double</strong> y) {</p>
-<p><strong>this</strong>.x = x;</p>
-<p><strong>this</strong>.y = y;</p>
-<p>}</p>
-<p>// Nedanstående 3 metoder MÅSTE implementeras</p>
-<p><strong>public</strong> <strong>double</strong> calc() {</p>
-<p><strong>double</strong> sum = x + y;</p>
-<p><strong>return</strong> sum;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>double</strong> getX() {</p>
-<p><strong>return</strong> x;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>double</strong> getY() {</p>
-<p><strong>return</strong> y;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-I klassen *måste* nu de metoder som angavs i gränssnittet “kodas”. Självklart kan klassen ha andra metoder också.
-
-### 2.2.2 Fördelen med att använda gränssnitt
-
-***Vi kommer inte skap så många egna gränssnitt i kursen utan snarare använda färdiga.***
-
-#### 2.2.2.1 Polymorfism 
-
-En av fördelarna med gränssnitt är att de kan användas som inparameter till metoder. Detta innebär att alla instanser av klasser som implementerar ett visst gränssnitt kan också skickas till metoder som tar emot detta gränssnitt. Detta brukar kalla ***polymorfism***, olika klasser kan skickas till samma metod. Detta tack vare att de implementerar samma gränssnitt.
-
-I spelbiblioteket ni importerat följer gränssnittet ***Drawable*** med.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>interface</strong> Drawable {</p>
-<p>/**</p>
-<p><strong>*</strong> Renderar figuren<strong>/</strong>bilden</p>
-<p><strong>*</strong> <strong>@param</strong> g grafikobjekt som figuren skall renderas av.</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>void</strong> draw(Graphics2D g);</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Detta gör att alla klasser som implementerar ***Drawable*** **måste** implementera metoden ***draw***.
-
-Om vi tittar på Klassen ***GameScreen*** och specifikt hur en av metoderna ***render*** är implementerad.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>/**</p>
-<p><strong>*</strong> Renderar en enskild Drawable.</p>
-<p><strong>*</strong> Kan exempelvis vara en bild som lagrats i en {<strong>@</strong>link ImgContainer}.</p>
-<p><strong>*</strong></p>
-<p><strong>*</strong> <strong>@param</strong> drawable Bildbehållaren</p>
-<p>*/</p>
-<p><strong>public</strong> void render(Drawable drawable) {</p>
-<p>beginRender();</p>
-<p>drawable.draw(g);</p>
-<p>show();</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Lägg märke till att metoden tar emot ett objekt av typen ***Drawable***. Detta innebär att objektet garanterat har en metoden ***draw***. Man kan förenklat säga att det enda krav render-metoden har är att objektet man skickar till metoden har en draw-metod.
-
-Här använder man objektet genom att anropas dess draw-metod.
-
-Detta innebär att en klass som implementerar gränssnittet ***Drawable*** kan per automatik även renderas av ***GameScreen*** och då med metoden ***render***. Självklart ställer det vissa krav på hur vi kodar i metoden ***draw*** för att det skall fungera i praktiken.
-
-## 2.3 Praktiskt exempel med gränssnitt
-
-Här kommer vi fortsätta vårt exempel med rektangelklassen. Det är viktigt att du lagt till [<u>se.egy.graphics.v\*.jar</u>](https://data.egyweb.se/graphics/) till ditt projekt.
-
-### 2.3.1 Klassen Rectangle
-
-Vi börjar med att implementera gränssnittet ***Drawable***. Då kommer vi tvingas att skapa metoden ***draw*** och därmed kommer rektangeln kunna renderas av ***GameScreen***.
-
-Metoden ***draw*** måste enligt gränssnittet ta emot ett objekt av klassen ***Graphics2D***. På dessa objekt kan man rendera grafik. I det här fallet kommer det *GameScreen* vi renderar på.
-
-Ny kod är markerad med grön färg.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>public</strong> <strong>class</strong> Rectangle <strong>implements</strong> <strong>Drawable</strong> {</p>
-<p><strong>private</strong> <strong>int</strong> width;</p>
-<p><strong>private</strong> <strong>int</strong> height;</p>
-<p><strong>private</strong> <strong>int</strong> xPos, yPos;</p>
-<p><strong>private</strong> Color color;</p>
-<p>/**</p>
-<p><strong>*</strong> Konstruktor</p>
-<p>*/</p>
-<p><strong>public</strong> Rectangle(<strong>int</strong> w, <strong>int</strong> h, <strong>int</strong> x, <strong>int</strong> y, Color c){</p>
-<p>width = w;</p>
-<p>height = h;</p>
-<p>xPos = x;</p>
-<p>yPos = y;</p>
-<p>color = c;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> getArea(){</p>
-<p><strong>int</strong> area = width*height;</p>
-<p><strong>return</strong> area;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>int</strong> getOmk(){</p>
-<p><strong>int</strong> omk = 2*width + 2*height;</p>
-<p><strong>return</strong> omk;</p>
-<p>}</p>
-<p><strong>public</strong> <strong>void</strong> draw(Graphics2D g) {</p>
-<p>g.setColor(color);</p>
-<p>g.fillRect(xPos, yPos, width, height);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-Draw metodens kod är tydlig och kommenteras inte.
-
-### 2.3.2 Klassen RectangleTest
-
-Vi kommer skapa en instans av klassen ***GameScreen*** för att sedan rendera vår rektangel på den.
-
-Det behövs endast **två** rader för att åstadkomma detta. Dock måste naturligtvis koden ligga på rätt ställe.
-
-Skapa en instans av GameScreen.
-
-|                                                                        |
-|------------------------------------------------------------------------|
-| GameScreen gs = **new** GameScreen("Rektanglar", 800, 600, **false**); |
-
-Rendera rektangeln.
-
-|                  |
-|------------------|
-| gs.render(rect); |
-
-### 2.3.3 Lagra instanser i en array
-
-För att skapa ett fält med objekt får man dela upp detta på flera rader kod. Först skapar man ett tomt fält . I detta fall så skapas ett fält med plats för 4 *Rectangle*-objekt.
-
-|                                                  |
-|--------------------------------------------------|
-| Rectangle\[\] recArray = **new** Rectangle\[4\]; |
-
-Därefter skall vi skapa objekt och lägga in i fältet. Jag visa endast två. Ni får själva skap de två andra.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>recArray[0] = <strong>new</strong> Rectangle(200, 100,100 ,200, Color.<em>green</em>);</p>
-<p>recArray[1] = <strong>new</strong> Rectangle(200, 100,500 ,400, Color.<em>red</em>);</p></td>
-</tr>
-</tbody>
-</table>
-
-***GameScreen*** renderar alltid om hela-skärmen vid anrop av render-metoden. Nu kan render även ta emot en array av objekt som skall renderas. Detta är egentligen en annan metod med samma namn. Mer om hur det fungerar tar vi upp senare i kursen.
-
-|                      |
-|----------------------|
-| gs.render(recArray); |
-
-# 3 Klasser som inte kan instansieras 
-
-Ibland vill man skapa klasser med ett antal bra-att-ha metoder inom ett område, som Java’s egna Math-klass. För att göra detta vill man förhindra att objekt av klassen kan skapas samt att andra klasser kan ärva från klassen.
-
-Detta gör vi genom att skapa en tom **konstruktor** som är deklarerad med ***private**.* Då kan inga instanser av klassen skapas. För att förhindra att man kan ärva från klassen använder man nyckelordet ***final*** vid klass-deklarationen. Ordet ***final*** betyder oföränderlig.
-
-Alla metoder som skall vara synliga måste nu deklareras med ***static***.
-
-## 3.1 Exempel med en fysik-klass
-
-Här beskrivs även JavaDoc-standarden när man skriver kommentarer.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>/**</p>
-<p>* Klassen består av ett antal hjälpmetoder för att förenkla</p>
-<p>* fysikaliska beräkningar.</p>
-<p>*</p>
-<p>* <strong>@author</strong> Henrik Bygren</p>
-<p>* <strong>@version</strong> 1.0</p>
-<p>* <strong>@since</strong> 2017-02-14</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>final</strong> <strong>class</strong> Physics {</p>
-<p><strong>private</strong> Physics(){}</p>
-<p>/**</p>
-<p>* Beräknar sträckan vid konstant hastighet</p>
-<p>*</p>
-<p>* <strong>@param</strong> velocity Hastigheten</p>
-<p>* <strong>@param</strong> time Färdtiden</p>
-<p>* <strong>@return</strong> Sträckan</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>static</strong> <strong>double</strong> distance(<strong>double</strong> velocity, <strong>double</strong> time){</p>
-<p><strong>return</strong> velocity*time;</p>
-<p>}</p>
-<p>/**</p>
-<p>* Beräknar medelhastigheten.</p>
-<p>*</p>
-<p>* <strong>@param</strong> distance Sträcka som tillryggalagts</p>
-<p>* <strong>@param</strong> time Tiden för färden</p>
-<p>* <strong>@return</strong> Medelhastigheten</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>static</strong> <strong>double</strong> velocity(<strong>double</strong> distance, <strong>double</strong> time){</p>
-<p><strong>return</strong> distance/time;</p>
-<p>}</p>
-<p>/**</p>
-<p>* Beräknar tiden vid rörelse med konstant hastighet</p>
-<p>*</p>
-<p>* <strong>@param</strong> distance Sträckan</p>
-<p>* <strong>@param</strong> velocity Medelhastigheten</p>
-<p>* <strong>@return</strong> tiden som färden tagit</p>
-<p>*/</p>
-<p><strong>public</strong> <strong>static</strong> <strong>double</strong> time(<strong>double</strong> distance, <strong>double</strong> velocity){</p>
-<p><strong>return</strong> distance/velocity;</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Här skyddas instansvariablerna i `Person` med `private`. Klassen får åtkomstmetoder, men bara för `age`.
+
+```java
+public class Person {
+    private String name;
+    private int age;
+
+    /** Konstruktor */
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    /** Åtkomstmetod, set-metod */
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    /** Åtkomstmetod, get-metod */
+    public int getAge() {
+        return age;
+    }
+
+    public void printInfo() {
+        System.out.println("Namn: " + name);
+        System.out.println("Ålder: " + age);
+    }
+}
+```
+
+Nu går det inte längre att skriva
+
+```java
+person1.age = 52;
+System.out.println(person1.age);
+```
+
+eftersom `age` är skyddad med `private`. I stället skriver du så här:
+
+```java
+person1.setAge(33);
+System.out.println(person1.getAge());
+```
+
+Gör egna tester med klassen `PersonTest`.
+
+### Varför kan ett program starta från en klass?
+
+Ett körbart Javaprogram har en klass med metoden `public static void main(String[] args)`. Eftersom metoden är `static` behövs ingen instans av klassen för att anropa den. När JVM startar programmet letar den efter `main` och kör den.
+
+Dina tidigare program har fungerat tack vare `main` och att alla egna metoder har varit deklarerade med `static`.
+
+Om du vill arbeta mer objektorienterat kan du skapa en instans av klassen i `main` och lägga resten av koden i konstruktorn. Metoderna behöver då inte vara `static`.
+
+#### Exempel
+
+Här är två varianter av en klass som kvadrerar heltal.
+
+**Den gamla varianten**
+
+```java
+public class SquareCalc {
+    public static int square(int a) {
+        return a * a;
+    }
+
+    public static void main(String[] args) {
+        int x = 5;
+        System.out.println("Kvadraten på " + x + " = " + square(x));
+    }
+}
+```
+
+**Den nya varianten**
+
+```java
+public class SquareCalc {
+    public SquareCalc() {
+        int x = 5;
+        System.out.println("Kvadraten på " + x + " = " + square(x));
+    }
+
+    public int square(int a) {
+        return a * a;
+    }
+
+    public static void main(String[] args) {
+        new SquareCalc();
+    }
+}
+```
+
+`main` skapar bara en instans av klassen, utan någon referens till den. Objektet skapas och koden i konstruktorn körs. Metoden `square` behöver inte vara `static`.
+
+### Synlighet
+
+Metoder och instansvariabler (fält) deklareras oftast med något av nyckelorden `public`, `private` eller `protected`. De anger vem som får använda metoden eller variabeln.
+
+| Nyckelord | Betydelse |
+| --- | --- |
+| `public` | Alla får använda medlemmen. |
+| `private` | Medlemmen kan bara användas inuti klassen. |
+| `protected` | Ett mellanting mellan `public` och `private`. Används vid arv och tas upp senare.[^protected] |
+
+## Mer om OOP och grafik
+
+Programmen i avsnittet utvecklas vidare senare i kursen. Gör därför alla exempel.
+
+### En enkel rektangelklass
+
+Börja med klassen `Rectangle`, i en egen fil.
+
+Se till att du har lagt till [spelbiblioteket `se.egy.graphics`](https://data.egyweb.se/graphics/) i projektet. Högerklicka på projektet, välj **Build Path → Add External Archives…** och välj jar-filen.
+
+> [!WARNING]
+> Java har redan en klass som heter `Rectangle`, i paketet `java.awt`. Om du importerar hela paketet med `import java.awt.*;` kan den krocka med din klass och ge märkliga fel. Importera därför bara de klasser du behöver, till exempel `import java.awt.Color;`.
+
+```java
+import java.awt.Color;
+
+public class Rectangle {
+    private int width;
+    private int height;
+    private int xPos, yPos;
+    private Color color;
+
+    /** Konstruktor */
+    public Rectangle(int w, int h, int x, int y, Color c) {
+        width = w;
+        height = h;
+        xPos = x;
+        yPos = y;
+        color = c;
+    }
+
+    public int getArea() {
+        return width * height;
+    }
+
+    public int getOmk() {
+        return 2 * width + 2 * height;
+    }
+}
+```
+
+Den andra filen, `RectangleTest.java`, testar klassen.
+
+```java
+import java.awt.Color;
+
+public class RectangleTest {
+    public static void main(String[] args) {
+        Rectangle rect = new Rectangle(100, 300, 50, 70, Color.GREEN);
+        int area = rect.getArea();
+        System.out.println("Arean är " + area);
+        System.out.println("Omkretsen är " + rect.getOmk());
+    }
+}
+```
+
+### Gränssnitt (interface)
+
+Ett gränssnitt i Java påminner om en klass. Gränssnittet anger ett antal metoder, som sedan måste finnas i alla klasser som implementerar gränssnittet.
+
+Du har redan använt gränssnittet `KeyListener`. Om du inte skriver dess metoder `keyPressed`, `keyReleased` och `keyTyped` får du kompileringsfel. `KeyListener` är speciellt, eftersom Java anropar metoderna automatiskt när någon trycker på en tangent.
+
+#### Skapa egna gränssnitt
+
+Exemplet nedan visar ett gränssnitt och en klass som implementerar det, så att du ser hur det fungerar. Du behöver inte testa koden. Senare implementerar rektangelklassen ett gränssnitt.
+
+**Gränssnittet**
+
+I Eclipse skapar du ett gränssnitt med **File → New → Interface**.
+
+```java
+public interface CalculatorXY {
+    double calc();
+
+    double getX();
+
+    double getY();
+}
+```
+
+Metoder i ett gränssnitt är alltid `public`, så du behöver inte skriva det.[^interface]
+
+**En klass som implementerar gränssnittet**
+
+```java
+public class AddXY implements CalculatorXY {
+    private double x, y;
+
+    public AddXY(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    // De tre metoderna nedan MÅSTE implementeras
+    @Override
+    public double calc() {
+        return x + y;
+    }
+
+    @Override
+    public double getX() {
+        return x;
+    }
+
+    @Override
+    public double getY() {
+        return y;
+    }
+}
+```
+
+Klassen måste innehålla de metoder som gränssnittet anger. Den kan också ha andra metoder. Annoteringen `@Override` gör att kompilatorn kontrollerar att metoden verkligen finns i gränssnittet.
+
+#### Fördelen med gränssnitt
+
+Du kommer inte att skapa så många egna gränssnitt i kursen, utan snarare använda färdiga.
+
+##### Polymorfism
+
+En fördel med gränssnitt är att de kan användas som parametertyp i metoder. Då kan metoden ta emot objekt av alla klasser som implementerar gränssnittet. Det kallas **polymorfism**: olika klasser kan skickas till samma metod, eftersom de implementerar samma gränssnitt.
+
+Spelbiblioteket innehåller gränssnittet `Drawable`:
+
+```java
+public interface Drawable {
+    /**
+     * Renderar figuren eller bilden.
+     *
+     * @param g grafikobjektet som figuren ska renderas med
+     */
+    void draw(Graphics2D g);
+}
+```
+
+Alla klasser som implementerar `Drawable` **måste** alltså ha metoden `draw`.
+
+Så här är en av metoderna `render` i klassen `GameScreen` skriven (utdrag ur biblioteket):
+
+```java
+/**
+ * Renderar en enskild Drawable.
+ * Kan till exempel vara en bild som lagrats i en {@link ImgContainer}.
+ *
+ * @param drawable bildbehållaren
+ */
+public void render(Drawable drawable) {
+    beginRender();
+    drawable.draw(g);
+    show();
+}
+```
+
+Metoden tar emot ett objekt av typen `Drawable`. Objektet har därför garanterat en metod `draw`. Förenklat är det enda kravet att objektet har en `draw`-metod, och `render` använder objektet genom att anropa den.
+
+En klass som implementerar `Drawable` kan alltså automatiskt renderas av `GameScreen` med `render`. Koden i `draw` måste förstås också vara skriven så att det fungerar i praktiken.
+
+### Praktiskt exempel med gränssnitt
+
+Nu fortsätter exemplet med rektangelklassen. Spelbiblioteket måste vara tillagt i projektet.
+
+#### Klassen Rectangle
+
+Klassen implementerar nu gränssnittet `Drawable`. Då måste den ha metoden `draw`, och rektangeln kan renderas av `GameScreen`.
+
+Enligt gränssnittet tar `draw` emot ett objekt av klassen `Graphics2D`, som man kan rita grafik med. Här ritar det på `GameScreen`.
+
+Det nya är `implements Drawable`, importen av biblioteket och metoden `draw`.
+
+```java
+import java.awt.Color;
+import java.awt.Graphics2D;
+
+import se.egy.graphics.Drawable;
+
+public class Rectangle implements Drawable {
+    private int width;
+    private int height;
+    private int xPos, yPos;
+    private Color color;
+
+    /** Konstruktor */
+    public Rectangle(int w, int h, int x, int y, Color c) {
+        width = w;
+        height = h;
+        xPos = x;
+        yPos = y;
+        color = c;
+    }
+
+    public int getArea() {
+        return width * height;
+    }
+
+    public int getOmk() {
+        return 2 * width + 2 * height;
+    }
+
+    @Override
+    public void draw(Graphics2D g) {
+        g.setColor(color);
+        g.fillRect(xPos, yPos, width, height);
+    }
+}
+```
+
+#### Klassen RectangleTest
+
+Nu skapar du en instans av `GameScreen` och renderar rektangeln på den. Det behövs bara **två** rader, men de måste stå på rätt ställe.
+
+Skapa en instans av `GameScreen`:
+
+```java
+GameScreen gs = new GameScreen("Rektanglar", 800, 600, false);
+```
+
+Rendera rektangeln:
+
+```java
+gs.render(rect);
+```
+
+#### Lagra instanser i en array
+
+En array med objekt skapas i flera steg. Först skapar du en tom array, här med plats för fyra `Rectangle`-objekt:
+
+```java
+Rectangle[] recArray = new Rectangle[4];
+```
+
+Sedan skapar du objekten och lägger in dem i arrayen. Exemplet visar två. Skapa de två andra själv.
+
+```java
+recArray[0] = new Rectangle(200, 100, 100, 200, Color.GREEN);
+recArray[1] = new Rectangle(200, 100, 500, 400, Color.RED);
+```
+
+`GameScreen` ritar om hela skärmen varje gång `render` anropas. `render` kan också ta emot en array med objekt som ska renderas. Det är egentligen en annan metod med samma namn, en så kallad överlagring. Mer om det senare i kursen.
+
+```java
+gs.render(recArray);
+```
+
+## Klasser som inte kan instansieras
+
+Ibland vill man samla ett antal användbara metoder inom ett område i en klass, som Javas egen klass `Math`. Då vill man förhindra att det går att skapa objekt av klassen och att andra klasser ärver från den.
+
+Det gör du genom att skriva en tom konstruktor som är `private`. Då går det inte att skapa instanser av klassen. Nyckelordet `final` i klassdeklarationen förhindrar arv. `final` betyder oföränderlig.
+
+Alla metoder som ska gå att använda måste då vara `static`.
+
+### Exempel med en fysikklass
+
+Exemplet visar också hur du skriver kommentarer enligt [Javadoc-standarden](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
+
+```java
+/**
+ * Klassen består av ett antal hjälpmetoder som förenklar
+ * fysikaliska beräkningar.
+ *
+ * @author Henrik Bygren
+ * @version 1.0
+ * @since 2017-02-14
+ */
+public final class Physics {
+    private Physics() {
+    }
+
+    /**
+     * Beräknar sträckan vid konstant hastighet.
+     *
+     * @param velocity hastigheten
+     * @param time     färdtiden
+     * @return sträckan
+     */
+    public static double distance(double velocity, double time) {
+        return velocity * time;
+    }
+
+    /**
+     * Beräknar medelhastigheten.
+     *
+     * @param distance sträckan som har tillryggalagts
+     * @param time     tiden för färden
+     * @return medelhastigheten
+     */
+    public static double velocity(double distance, double time) {
+        return distance / time;
+    }
+
+    /**
+     * Beräknar tiden vid rörelse med konstant hastighet.
+     *
+     * @param distance sträckan
+     * @param velocity medelhastigheten
+     * @return tiden som färden har tagit
+     */
+    public static double time(double distance, double velocity) {
+        return distance / velocity;
+    }
+}
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^protected]: `protected` ger också åtkomst för klasser i samma paket. Utan nyckelord blir synligheten _paketsynlig_ (package-private). [Oracles handledning om åtkomstnivåer](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).
+
+[^interface]: Originalet skrev `public` framför metoderna i gränssnitten. Det är tillåtet men överflödigt, och [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.4) avråder från det.
