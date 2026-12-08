@@ -5,6 +5,7 @@ _Programmering 1 · Moment 2 · Introduktion till Java_
 ## Innehåll
 
 - [Introduktion till Java](introduktion-till-java.md) (genomgång)
+- [Uppgifter i introduktionen till Java](uppgifter.md) (uppgift)
 
 ## Läs mer
 
