@@ -1,141 +1,122 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om metoder
+kurs: programmering-1
+moment: 06-metoder
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, metoder, parametrar, array, javadoc]
+---
 
-1.  Vad är en metod?
+# Uppgifter om metoder
 
-2.  Varför använder man metoder?
+_Programmering 1 · Moment 6 · Metoder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Vilken datatyp **returnerar** metoderna nedan?\
-    a\) public static int sum(double\[\] array)\
-    b\) public static void printStars(int nrOfStars)
+Använd [genomgången](metoder.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-4.  Vad är skillnaden mellan att skicka en variabel och en array till en metod?
+## Teoriuppgifter
 
-5.  Vad kännetecknar en **klassvariabel**?
+1. Vad är en metod?
+2. Varför använder man metoder?
+3. Vilken datatyp **returnerar** metoderna nedan?
+   1. `public static int sum(double[] array)`
+   2. `public static void printStars(int nrOfStars)`
+4. Vad är skillnaden mellan att skicka en variabel och en array till en metod?
+5. Vad kännetecknar en **klassvariabel**?
+6. Kan två variabler med samma namn deklareras i samma klass? Motivera.
 
-6.  Kan man deklarera två variabler med samma namn i en klass?\
-    Motivera!
+## Praktiska uppgifter
 
-# Praktiska uppgifter![](../.img/06-metoder/uppgifter-1.png)
+**När du ska skapa en metod ska du också skriva ett färdigt program som testar metoden.**
 
-**I de uppgifter det står att du skall skapa en metod, skall du även skapa ett färdigt program som testar metoderna.**
-
-**En valfri uppgift skall kommenteras och dokumenteras.**
+**Kommentera och dokumentera en valfri uppgift med Javadoc.**
 
 ### Uppgift 1
 
-Klassen Math har många metoder för matematiska beräkningar. Gör ett program, inte en metod, som läser in en double och sedan skriver ut vad roten ur det inlästa talet blir.
+Klassen `Math` har många metoder för matematiska beräkningar. Skriv ett program, inte en metod, som läser in ett tal av typen `double` och skriver ut kvadratroten ur talet.
 
-Använd lämplig metod i klassen Math. Läs på [<u>https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html</u>](https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html)
+Använd en lämplig metod i klassen `Math`. Läs i [API-dokumentationen för Math](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html).
 
 ### Uppgift 2
 
-Skapa en metod som summerar två tal och returnerar summan. Metodhuvudet skall se ut som nedan.
+Skapa en metod som summerar två tal och returnerar summan. Metodhuvudet ska se ut så här:
 
-|                                                                      |
-|:---------------------------------------------------------------------|
-| **public** **static** **double** sum(**double** nr1, **double** nr2) |
+```java
+public static double sum(double nr1, double nr2)
+```
 
 ### Uppgift 3
 
-Skapa en metod som heter ***fahrenheitToCelsius***. Metoden skall ta emot temperaturen i fahrenheit och returnera temperaturen i °C.
+Skapa en metod med namnet `fahrenheitToCelsius`. Metoden ska ta emot en temperatur i grader Fahrenheit och returnera temperaturen i grader Celsius.
 
-För att omvandla kan du använda formeln
+Använd formeln
 
-$`c = \frac{(F - 32)}{1.8}`$
+$$C = \frac{F - 32}{1{,}8}$$
 
 ### Uppgift 4
 
-Skriv en metod med parametrarna name, ssn (personnummer) och phone. Alla är av typen String. Metoden skall skriva ut information om personen som i rutan nedan.
+Skriv en metod med parametrarna `name`, `ssn` (personnummer) och `phone`, alla av typen `String`. Metoden ska skriva ut uppgifterna om personen så här:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>Namn: Jeny Bylund</p>
-<p>Personnummer: 19921102-1212</p>
-<p>Telefon: 0451 34 43 34</p></td>
-</tr>
-</tbody>
-</table>
+```text
+Namn: Jeny Bylund
+Personnummer: 19921102-XXXX
+Telefon: 0451-XX XX XX
+```
 
 ### Uppgift 5
 
-Skriv en metod som tar emot två heltal som parametrar. Metoden skall returnera det minsta av talen. Döp metoden till ***min***.
+Skriv en metod som tar emot två heltal och returnerar det minsta av dem. Kalla metoden `min`.
 
-### ↗Uppgift 6
+### Uppgift 6 ↗
 
-Skapa en metod ***printRomb(int side)***. Metoden skall skriva ut en romb av stjärnor.
+Skapa metoden `printRomb(int side)`, som skriver ut en romb av stjärnor.
 
-Vid anropet
+Anropet `printRomb(3);` ska ge utskriften:
 
-|                 |
-|-----------------|
-| *printRomb(3);* |
+```text
+***
+ ***
+  ***
+```
 
-skall utskriften bli
+Varje ny rad börjar med ett mellanslag mer än raden ovanför.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>***<br />
-***<br />
-***</td>
-</tr>
-</tbody>
-</table>
+Använd metoden `printStars` från [exemplet med stjärnor](metoder.md#exempel-stjärnor).
 
-Varje ny rad börjar med ett extra mellanslag.
+### Uppgift 7 ↗
 
-Använd metoden ***printStars*** i [<u>exempel 4.1</u>](https://docs.google.com/document/d/1PhNOAByxqAI1FXpovLaCqIxUuoDM4FlxdEQd2cji50U/edit#bookmark=id.7bcn5rs9yfnt).
+1. Skriv en metod som tar emot en array med värden av typen `double` och ett heltal med antalet värden i arrayen. Metoden ska returnera det minsta talet i arrayen.
+2. Skriv en ny metod som i stället returnerar det största talet i arrayen.
 
-### ↗Uppgift 7
+### Uppgift 8 ↑
 
-1.  Skriv en metod som tar emot en array av datatypen double och en int med antalet värden i arrayen.\
-    Metoden skall returnera det minsta talet i arrayen.
+*I uppgiften kan du visa kunnande på C- och A-nivå inom begrepp och algoritmer.*
 
-2.  Skapa en ny metod som istället returnerar det största värdet i arrayen
+Skriv en metod som tar emot en array med värden av typen `double` och ett heltal med antalet värden i arrayen. Metoden ska returnera variationsbredden, alltså skillnaden mellan det största och det minsta värdet.
 
-### ↑Uppgift 8
+Använd metoderna från uppgift 7.
 
-*På denna uppgift kan du visa C och A förmåga på "Begrepp och Algoritmer".*
+### Uppgift 9 ↑
 
-Skriv en metod som tar emot en array av datatypen *double* och en *int* med antalet värden i arrayen.
+*I uppgiften kan du visa kunnande på C- och A-nivå inom planering, begrepp och algoritmer samt i hur du skriver, strukturerar, analyserar och dokumenterar kod.*
 
-Metoden skall returnera variationsbredden.
+Gör bara uppgiften om du har tid över. Problemet kommer tillbaka senare i kursen, i momentet Algoritmer.
 
-|                                                                |
-|----------------------------------------------------------------|
-| Variationsbredd = skillnaden mellan störst- och minsta värdet. |
+Algoritmen nedan sorterar talen i en array:
 
-Utnyttja metoderna i uppgift 7.
+1. Börja med **position** = 0.
+2. Leta upp index för det minsta talet från och med **position** till slutet av arrayen. Kalla indexet **posMin**.
+3. Byt plats (swap) på talen med index **position** och **posMin**.
+4. Öka **position** med 1.
+5. Om **position** < arrayens längd − 1, gå till steg 2. Annars är arrayen sorterad.
 
-### ↑Uppgift 9
+Skapa metoden `sortArray`, som sorterar talen i en array. Skapa gärna en hjälpmetod, `swap`, som byter plats på två tal.
 
-På denna uppgift kan du visa C och A förmåga på
+## Läs mer
 
-- Planera
-
-- Begrepp och algoritmer
-
-- Skriva, läsa, strukturera, analysera, dokumentera, kommentera.
-
-Gör endast denna uppgift om du har tid över. Vi kommer behandla detta problem senare i kursen i momentet Algoritmer.
-
-Nedan beskrivs en algoritm för att sortera tal i en array.
-
-1.  Börja med **position** = 0
-
-2.  Leta från **position efter** det minsta talets position, **posMin** i arrayen.
-
-3.  Byt plats (swap) på talen på **position** och **posMin**.
-
-4.  Öka **position** med 1
-
-5.  Om **position \< längden på arrayen-1**, gå till **punkt 2** annars **avsluta.**
-
-Skapa en metod, ***sortArray***, som sorterar värdena i en array. Här är det lämpligt att skapa en hjälpmetod, ***swap***, för att underlätta sorteringen.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
