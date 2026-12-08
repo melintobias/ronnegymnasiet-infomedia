@@ -17,7 +17,7 @@ taggar: [java, variabler, inmatning, aritmetik]
 
 _Programmering 1 · Moment 2 · Introduktion till Java · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Du skriver små program som läser in värden, räknar och visar resultat. Kör exemplen i Eclipse eller med kommandot `java Filnamn.java` i en terminal. Ändra ett uttryck i taget, försök förutsäga resultatet och kör programmet igen. Programmera gärna i par och byt regelbundet vem som skriver koden. I [introduktionen](../01-introduktion/introduktion-till-programmering.md#ai-i-programmering) finns tips om hur du kan använda AI för att förstå kod och felmeddelanden.
+Du skriver små program som läser in värden, räknar och visar resultat. Kör exemplen i Eclipse eller med kommandot `java Filnamn.java` i en terminal. Ändra ett uttryck i taget. Försök förutsäga resultatet och kör sedan programmet igen. Programmera gärna i par och byt regelbundet vem som skriver koden. I [introduktionen](../01-introduktion/introduktion-till-programmering.md#ai-i-programmering) finns tips om hur du kan använda AI för att förstå kod och felmeddelanden.
 
 ## Klasser och utskrifter
 
