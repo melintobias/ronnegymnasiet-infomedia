@@ -119,7 +119,7 @@ Skapa en användare som bara har rättigheter till databasen `world`. Det är va
 1. Öppna fliken **Användarkonton** (_User accounts_) på startsidan och klicka på **Lägg till användare** (_Add user account_).
 2. Fyll i användarnamnet `world`, välj **Vilken värd som helst** (_Any host_) och ange ett lösenord. Klicka på **Kör** (_Go_) längst ned på sidan.
 
-   ![Formuläret Add user account med användarnamnet world, värden % (Any host) och ett lösenord som skrivs två gånger.](../.img/05-databashantering/databashantering-lagg-till-anvandare.png)
+   ![Formuläret Add user account med användarnamnet world, värden % (Any host) och ett lösenord som skrivs två gånger.](../../.img/05-databashantering/databashantering-lagg-till-anvandare.png)
 
 3. Klicka på knappen **Databas** (_Database_) överst på sidan.
 4. Välj databasen `world` i listan och klicka på **Kör**.
@@ -139,7 +139,7 @@ Databasen `egytalk` används resten av kursen.
 3. Fyll i fälten enligt tabellen i [Tabeller](#tabeller). Välj `PRIMARY` som index för `uid` och `UNIQUE` för `username`. Klicka på **Spara** (_Save_). Du kan ändra strukturen i efterhand under fliken **Struktur** (_Structure_).
 4. Lägg till några poster under fliken **Lägg till** (_Insert_). Välj `UUID` under **Funktion** för `uid` och lämna värdet tomt. MariaDB skapar ett unikt id när posten sparas.[^uuid]
 
-   ![Formuläret Lägg till med funktionen UUID för uid, namnet Henrik Bygren, användarnamnet byhe och en lösenordshash.](../.img/05-databashantering/databashantering-lagg-till-post.png)
+   ![Formuläret Lägg till med funktionen UUID för uid, namnet Henrik Bygren, användarnamnet byhe och en lösenordshash.](../../.img/05-databashantering/databashantering-lagg-till-post.png)
 
    Skapa hashen till lösenordet med PHP. Lägg till exempel en fil `hash.php` i `www/public` och öppna den i webbläsaren:
 

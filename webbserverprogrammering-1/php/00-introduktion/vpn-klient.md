@@ -32,7 +32,7 @@ Stegen följer skrivbordsmiljön i skärmbilden. Andra skrivbordsmiljöer kan ha
 2. Klicka på **+** längst ned till höger för att lägga till en ny anslutning.
 3. Välj **Importera VPN-anslutning…** längst ned i listan och klicka på **Skapa**. Välj sedan din `.ovpn`-fil.
 
-   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../.img/00-introduktion/vpn-klient-importera.png)
+   ![Dialogrutan Välj en anslutningstyp med alternativet Importera VPN-anslutning markerat längst ned.](../../.img/00-introduktion/vpn-klient-importera.png)
 
    Saknas OpenVPN bland anslutningstyperna installerar du stödet för NetworkManager:[^nm-openvpn]
 

@@ -574,7 +574,7 @@ Du väljer själv om du arbetar objektorienterat med klassen `DbEgyTalk` eller m
 
 I steg 1 var vyn och kontrollern ihopslagna. Oftast är vyn en HTML-sida med JavaScript, som hämtar data från servern och bygger sidan utifrån den. Ramverk som SvelteKit och React förenklar arbetet med vyn. Kontrollern blir då serverns gränssnitt mot front-end, alltså ett API.
 
-![Vyn är en sida i EGY Talk med inlägg och kommentarer, byggd med HTML och JavaScript. Den kommunicerar med kontrollern på servern, som är skriven i PHP. Kontrollern anropar modellen, som består av dbFunctions eller DbEgyTalk och databasen egytalk.](../.img/06-php-och-mysql/php-och-mysql-mvc.png)
+![Vyn är en sida i EGY Talk med inlägg och kommentarer, byggd med HTML och JavaScript. Den kommunicerar med kontrollern på servern, som är skriven i PHP. Kontrollern anropar modellen, som består av dbFunctions eller DbEgyTalk och databasen egytalk.](../../.img/06-php-och-mysql/php-och-mysql-mvc.png)
 
 #### Ett första API
 

@@ -105,7 +105,7 @@ Du behöver inte förstå Docker i detalj. Vi använder färdiga Compose-mallar 
 - **Docker** kör program i _containrar_. En container är avskild från resten av datorn och fungerar likadant oavsett operativsystem. Containrar påminner om virtuella maskiner men är betydligt lättare.
 - **Docker Compose** startar flera containrar som körs samtidigt och kommunicerar med varandra i ett internt nät. Du kan nå containrarna utifrån via öppnade portar. En hel Compose-miljö startas och stoppas med ett kommando, och du kan köra flera kopior av samma miljö.
 
-![Docker kör en container. Docker Compose kör flera containrar som kommunicerar med varandra i ett gemensamt nät.](../.img/00-introduktion/php-och-docker-docker-och-compose.png)
+![Docker kör en container. Docker Compose kör flera containrar som kommunicerar med varandra i ett gemensamt nät.](../../.img/00-introduktion/php-och-docker-docker-och-compose.png)
 
 ### Webbservermiljön docker-lemp
 
@@ -118,7 +118,7 @@ Filen `docker-compose.yml` styr vilka containrar som startas och hur. Vår milj�
 
 I början av kursen använder vi bara webbservern och PHP.
 
-![Inne i Docker Compose: nginx, MariaDB och phpMyAdmin. Utanför: VS Code arbetar i www/public, som är kopplad till /var/www/public i nginx. Webbläsaren når nginx via localhost eller 127.0.0.1 och phpMyAdmin via localhost:8080.](../.img/00-introduktion/php-och-docker-compose-miljo.png)
+![Inne i Docker Compose: nginx, MariaDB och phpMyAdmin. Utanför: VS Code arbetar i www/public, som är kopplad till /var/www/public i nginx. Webbläsaren når nginx via localhost eller 127.0.0.1 och phpMyAdmin via localhost:8080.](../../.img/00-introduktion/php-och-docker-compose-miljo.png)
 
 Du når webbservern genom att skriva `localhost` eller `127.0.0.1` i webbläsarens adressfält. Webbservern hämtar sidorna från mappen `www/public` i projektet.
 
@@ -280,7 +280,7 @@ Med JavaScript kan du koppla ett formulär till kod som körs i webbläsaren, ti
 
 Formuläret innehåller några uppgifter som användaren svarar på. När användaren klickar på **Rätta** rättas testet.
 
-![Formuläret med frågorna 4 + 5 och 3 × 5 och knappen Rätta.](../.img/00-introduktion/php-och-docker-formular.png)
+![Formuläret med frågorna 4 + 5 och 3 × 5 och knappen Rätta.](../../.img/00-introduktion/php-och-docker-formular.png)
 
 `test.html`:
 
@@ -370,7 +370,7 @@ Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygge
 
 1. Användaren fyller i användarnamn och lösenord och klickar på **Logga in**.
 
-   ![Facebooks inloggningsformulär med fälten för e-post och lösenord.](../.img/00-introduktion/php-och-docker-facebook-inloggning.png)
+   ![Facebooks inloggningsformulär med fälten för e-post och lösenord.](../../.img/00-introduktion/php-och-docker-facebook-inloggning.png)
 
 2. Inloggningsuppgifterna skickas med POST över HTTPS. POST lägger uppgifterna i anropets innehåll. HTTPS skyddar dem under överföringen. [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
 3. I ett PHP-system kan servern verifiera lösenordet mot en lagrad hash med [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php).
@@ -381,7 +381,7 @@ Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygge
 
 1. Användaren skriver ett inlägg och klickar på **Skicka**. Texten postas till en PHP-sida.
 
-   ![Rutan för att skriva ett nytt inlägg på Facebook.](../.img/00-introduktion/php-och-docker-facebook-inlagg.png)
+   ![Rutan för att skriva ett nytt inlägg på Facebook.](../../.img/00-introduktion/php-och-docker-facebook-inlagg.png)
 
 2. PHP-sidan tar emot texten. Via cookien vet sidan vem som skrev inlägget.
 3. Texten sparas i databasen med datum, tid och författare.
@@ -391,7 +391,7 @@ Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygge
 
 1. Användaren skriver en kommentar och trycker på <kbd>Enter</kbd>. Texten postas till en PHP-sida, tillsammans med dolda fält (`<input type="hidden">`) som bland annat anger vilket inlägg kommentaren gäller.
 
-   ![Ett kommentarsfält under ett inlägg på Facebook.](../.img/00-introduktion/php-och-docker-facebook-kommentar.png)
+   ![Ett kommentarsfält under ett inlägg på Facebook.](../../.img/00-introduktion/php-och-docker-facebook-kommentar.png)
 
 2. Texten sparas i databasen tillsammans med din identitet från cookien och informationen från de dolda fälten. Kommentaren är nu kopplad till inlägget.
 

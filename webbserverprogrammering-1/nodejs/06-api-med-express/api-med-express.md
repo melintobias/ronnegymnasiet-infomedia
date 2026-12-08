@@ -17,7 +17,7 @@ taggar: [nodejs, npm, express, rest-api, crud, mariadb, mongodb, bcrypt, jwt, co
 
 _Webbserverprogrammering 1 · Moment 6 · API med Express · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Det här momentet är ett alternativ till [PHP och MySQL](../06-php-och-mysql/php-och-mysql.md). Du bygger REST API:er i JavaScript med Node.js och ramverket Express. Du kommer att
+Det här momentet är ett alternativ till [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md). Du bygger REST API:er i JavaScript med Node.js och ramverket Express. Du kommer att
 
 - köra JavaScript på datorn med Node.js och installera paket med npm
 - skapa en webbserver med Express och förstå middleware-funktioner
@@ -146,7 +146,7 @@ Middleware-funktionerna är hjärtat i en Express-applikation. Namnet kommer av 
 | `res` (_response_) | Ett objekt som skickar svaret till klienten, till exempel med `res.send('...')` eller `res.json({...})`. |
 | `next` | En funktion som går vidare till nästa middleware-funktion. Om funktionen varken skickar ett svar eller anropar `next()` stannar anropet. |
 
-![Ett anrop med req och res går genom tre middleware-funktioner. Var och en skickar svaret med res.send eller går vidare med next.](../.img/06-api-med-express/api-med-express-middleware.png)
+![Ett anrop med req och res går genom tre middleware-funktioner. Var och en skickar svaret med res.send eller går vidare med next.](../../.img/06-api-med-express/api-med-express-middleware.png)
 
 ### Registrera middleware-funktioner
 
@@ -159,7 +159,7 @@ Du registrerar middleware-funktioner med `app.use()`, `app.get()`, `app.post()`,
 | `app.get('/api/users', function (req, res, next) { })` | vid `GET` till `/api/users`, till exempel `http://localhost:5000/api/users` |
 | `app.post('/api/users', function (req, res, next) { })` | vid `POST` till `/api/users` |
 
-![app.get('/api/users', function(req, res, next) med förklaringar: get är metoden, '/api/users' är sökvägen och funktionen är middleware-funktionen med request-objektet, response-objektet och referensen till nästa middleware-funktion.](../.img/06-api-med-express/api-med-express-middleware-funktion.png)
+![app.get('/api/users', function(req, res, next) med förklaringar: get är metoden, '/api/users' är sökvägen och funktionen är middleware-funktionen med request-objektet, response-objektet och referensen till nästa middleware-funktion.](../../.img/06-api-med-express/api-med-express-middleware-funktion.png)
 
 ## Ett enkelt REST API
 
@@ -608,7 +608,7 @@ app.listen(5000)
 
 ## REST API med databaser
 
-Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../05-databashantering/databashantering.md).
+Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../../php/05-databashantering/databashantering.md).
 
 Du behöver:
 
@@ -673,7 +673,7 @@ Lägg till skriptet `dev` i `package.json`. Docker-miljön startar servern med `
 
 ### Frågor i MongoDB
 
-I [moment 5](../05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
+I [moment 5](../../php/05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
 
 ```js
 // SELECT * FROM city
@@ -968,7 +968,7 @@ Starta miljön med `docker compose up -d` och testa API:et i webbläsaren, till 
 
 ## Autentisering med bcrypt, JWT och cookie
 
-I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../05-databashantering/databashantering.md). API:et ska kunna
+I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../../php/05-databashantering/databashantering.md). API:et ska kunna
 
 - lägga till användare
 - logga in användare och skapa en JWT i en cookie
@@ -1039,7 +1039,7 @@ Användarens `uid` skapas av MariaDB med `UUID()`. `finally` stänger anslutning
 
 ### Logga in
 
-![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../.img/06-api-med-express/api-med-express-jwt-cookie.png)
+![Webbläsaren skickar användarnamn och lösenord till servern. Servern svarar med en JWT i en cookie, som webbläsaren sedan skickar med vid varje anrop.](../../.img/06-api-med-express/api-med-express-jwt-cookie.png)
 
 När en användare loggar in händer följande:
 
@@ -1278,7 +1278,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^splat]: Tidigare skrevs sökvägen `'/*'`. Express 5 kräver att jokertecken har ett namn, till exempel `'/{*splat}'`. Tidigare svarade API:et dessutom med statuskoden 200 och `/countries/:continent` returnerade bara det första landet. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
 
-[^bcryptjs]: Tidigare användes paketet `bcrypt`, som innehåller kod som kompileras vid installationen. `bcryptjs` är skrivet i JavaScript och kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcryptjs](https://www.npmjs.com/package/bcryptjs).
+[^bcryptjs]: Tidigare användes paketet `bcrypt`, som innehåller kod som kompileras vid installationen. `bcryptjs` är skrivet i JavaScript och kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcryptjs](https://www.npmjs.com/package/bcryptjs).
 
 [^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Se [`password_hash`](https://www.php.net/manual/en/function.password-hash.php) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 

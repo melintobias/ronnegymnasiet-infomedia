@@ -25,7 +25,7 @@ Du kör PHP-koden i webbservermiljön [docker-lemp](https://github.com/ByHe/dock
 
 Ett formulär består oftast av några [inmatningselement](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) och en skicka-knapp.
 
-![Ett formulär med en textruta, en textyta, en kryssruta, två radioknappar och knappen Skicka.](../.img/01-formular-och-php/formular-och-php-formularelement.png)
+![Ett formulär med en textruta, en textyta, en kryssruta, två radioknappar och knappen Skicka.](../../.img/01-formular-och-php/formular-och-php-formularelement.png)
 
 ### Textrutor
 

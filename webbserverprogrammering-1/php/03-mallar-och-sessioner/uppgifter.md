@@ -57,7 +57,7 @@ Utgå från uppgift 4.
 
 När besökaren är inloggad ska menyalternativet **Klotterplanket** visas. Det länkar till klotterplanket, som bara inloggade kan använda. Använd den inloggade personens användarnamn som namn på meddelandena.
 
-![Menyn med alternativen Hem, Blogg, Bilder, Kontakt och Klotterplanket.](../.img/03-mallar-och-sessioner/uppgifter-meny-klotterplanket.png)
+![Menyn med alternativen Hem, Blogg, Bilder, Kontakt och Klotterplanket.](../../.img/03-mallar-och-sessioner/uppgifter-meny-klotterplanket.png)
 
 ### Uppgift 6 (svårast)
 
