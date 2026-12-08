@@ -32,7 +32,8 @@ const status = document.getElementById('status');
 const records = new Map();
 const toggled = new Map();
 let roots = [];
-let stateFilter = '';
+// Valda lägen. Tom mängd visar alla lägen.
+const states = new Set();
 
 function create(tag, text = '', className = '') {
   const element = document.createElement(tag);
@@ -68,7 +69,7 @@ function select(item, query, inheritedText = '') {
   const branchText = inheritedText + ' ' + recordText(item);
   const haystack = normalize(branchText + (target ? ' ' + recordText(target) : ''));
   const matchesWords = query.words.every((word) => haystack.includes(word));
-  const matchesState = !query.state || item.läge === query.state;
+  const matchesState = !query.states?.size || query.states.has(item.läge);
   const difference = item.avvikelse;
   const matchesDeviation = !query.deviation || (difference && (
     query.deviation === 'belagd' ||
@@ -247,10 +248,10 @@ function render() {
   const value = search.value.trim();
   const query = {
     words: value ? normalize(value).split(/\s+/) : [],
-    state: stateFilter,
+    states,
     deviation: deviation.value,
   };
-  const expand = Boolean(value || query.state || query.deviation);
+  const expand = Boolean(value || states.size || query.deviation);
   const visible = roots.map((root) => select(root, query)).filter(Boolean);
   tree.replaceChildren(...visible.map((branch) => displayCourse(branch, expand)));
   deviation.classList.toggle('active', Boolean(query.deviation));
@@ -276,8 +277,10 @@ function buildStateFilter() {
   stateGroup.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
-    stateFilter = stateFilter === button.dataset.state ? '' : button.dataset.state;
-    for (const other of stateGroup.children) other.setAttribute('aria-pressed', String(other === button && stateFilter !== ''));
+    const {state} = button.dataset;
+    if (states.has(state)) states.delete(state);
+    else states.add(state);
+    button.setAttribute('aria-pressed', String(states.has(state)));
     render();
   });
 }
@@ -299,7 +302,7 @@ function reveal(id) {
 
 function resetFilters() {
   form.reset();
-  stateFilter = '';
+  states.clear();
   for (const button of stateGroup.children) button.setAttribute('aria-pressed', 'false');
   render();
 }
