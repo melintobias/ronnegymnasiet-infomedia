@@ -20,7 +20,7 @@ Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md).
 | 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | |
 | 09–22 | *Betyg och bedömning* | |
 
-*Höstlovet är vecka 44, jullovet infaller under moment 6 och sportlovet är vecka 8.*
+*Höstlovet är vecka 44. Jullovet infaller under moment 6. Sportlovet är vecka 8.*
 
 ## Läs mer
 
