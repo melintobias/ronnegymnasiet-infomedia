@@ -29,7 +29,7 @@ Elementet `canvas` är spelets rityta. Attributen `width` och `height` anger rit
 
 En `Set` håller reda på de piltangenter som är nedtryckta. Händelsen `keydown` lägger in tangenten och `keyup` tar bort den. Ändringar i positionen sker sedan i samma spelloop, även när två tangenter hålls nere samtidigt. `preventDefault()` hindrar sidan från att rulla när spelytan har fokus och spelaren använder pilarna. Tangenterna nollställs när fokus lämnar spelet.[^tangenter]
 
-## Spellopen
+## Spelloopen
 
 `requestAnimationFrame()` ber webbläsaren köra funktionen inför nästa omritning. Funktionen får en tidsstämpel i millisekunder. Skillnaden mellan två tidsstämplar delad med 1 000 ger tiden i sekunder. Multiplicera den med hastigheten i pixlar per sekund för att få hur långt fågeln ska flyttas under bildrutan. Exemplet begränsar tidssteget till 0,1 sekunder så att fågeln inte hoppar långt efter en paus.[^animation]
 
