@@ -1,127 +1,138 @@
-##
+---
+titel: GitHub med SSH-nycklar
+kurs: webbutveckling-1
+moment: 05-versionshantering
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [git, github, ssh]
+---
 
-## Skapa ssh-nyckel och koppla till github
+# GitHub med SSH-nycklar
 
-1.  Gå till hemkatalogen i terminalen (default när terminalen öppnas).
+_Webbutveckling 1 · Moment 5 · Versionshantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-|      |
-|:-----|
-| cd ~ |
+Med en SSH-nyckel kan datorn ansluta till GitHub utan att du loggar in varje gång. Du skapar ett nyckelpar: en privat nyckel som stannar på datorn och en publik nyckel som du lägger in på GitHub. Gör stegen en gång för varje dator du använder. [GitHub om SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh).
 
-2.  Gå till katalogen ***.ssh***. Om den inte finns så skapa den först.
+Skriv kommandona i Bash: terminalen i Linux och macOS eller Git Bash i Windows. Git Bash följer med Git for Windows.
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>mkdir .ssh (testa raden nedan innan du skapar katalogen)</p>
-<p>cd .ssh</p></td>
-</tr>
-</tbody>
-</table>
+## Skapa en SSH-nyckel
 
-3.  Skriv in följande i terminalen (genererar ssh-nykeln). Byt till din egen e-post-adress. Tryck på enter tills det är klart. Självklart kan du mata in namn och lösenord om så önskas
+1. Skapa nyckeln. Byt ut e-postadressen mot din egen:
 
-|                                                   |
-|---------------------------------------------------|
-| ssh-keygen -t ed25519 -C "your_email@example.com" |
+   ```bash
+   ssh-keygen -t ed25519 -C "din.adress@example.com"
+   ```
 
-4.  Utskriften bör se ungefär ut som nedan. Namnet på min ssh-fil har grön textfärg och kommer att användas senare.
+2. Tryck på Enter för att spara nyckeln på standardplatsen `~/.ssh/id_ed25519`. Katalogen `.ssh` i hemkatalogen skapas om den saknas.
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>Generating public/private ed25519 key pair.</p>
-<p>Enter file in which to save the key (/home/bygren/.ssh/id_ed25519):</p>
-<p>Enter passphrase (empty for no passphrase):</p>
-<p>Enter same passphrase again:</p>
-<p>Your identification has been saved in /home/bygren/.ssh/id_ed25519</p>
-<p>Your public key has been saved in /home/bygren/.ssh/<strong>id_ed25519</strong>.pub</p>
-<p>The key fingerprint is:</p>
-<p>SHA256:azDUwNUsxqjVV1F4MHKi78ODbwd3bpcRn0JY79JpzAQ your_email@example.com</p>
-<p>The key's randomart image is:</p>
-<p>+--[ED25519 256]--+</p>
-<p>| ..=.oo.*=. |</p>
-<p>| +o=.++.E. |</p>
-<p>| o..oo o.o |</p>
-<p>| .. . . . + |</p>
-<p>| o S . . * =|</p>
-<p>| o =. .o.X.|</p>
-<p>| + =o o+ o|</p>
-<p>| . ..o. o..|</p>
-<p>| ... . . |</p>
-<p>+----[SHA256]-----+</p></td>
-</tr>
-</tbody>
-</table>
+3. Ange en lösenfras och upprepa den, eller tryck på Enter två gånger för att hoppa över den. En lösenfras skyddar nyckeln om någon kommer åt din dator.[^agent]
 
-5.  Öppna filen config. Om den inte finns så skapas den.
+   Utskriften ser ungefär ut så här:
 
-|             |
-|-------------|
-| nano config |
+   ```text
+   Generating public/private ed25519 key pair.
+   Enter file in which to save the key (/home/elev/.ssh/id_ed25519):
+   Enter passphrase (empty for no passphrase):
+   Enter same passphrase again:
+   Your identification has been saved in /home/elev/.ssh/id_ed25519
+   Your public key has been saved in /home/elev/.ssh/id_ed25519.pub
+   The key fingerprint is:
+   SHA256:azDUwNUsxqjVV1F4MHKi78ODbwd3bpcRn0JY79JpzAQ din.adress@example.com
+   ```
 
-6.  Skriv in nedanstående. Ändra till rätt namn på din fil (grön text) och spara (Ctrl+o tryck därefter enter). Stäng sedan textredigeraren (Ctrl+x)
+   `id_ed25519` är den privata nyckeln, som du aldrig delar. `id_ed25519.pub` är den publika nyckeln, som du lägger in på GitHub.[^rsa]
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Host github.com</p>
-<p>HostName github.com</p>
-<p>User git</p>
-<p>IdentityFile ~/.ssh/<strong>id_ed25519</strong></p>
-<p>IdentitiesOnly yes</p></td>
-</tr>
-</tbody>
-</table>
+[GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
-7.  Skriv in i terminalen och byt till det namn på filen som din dator skapade. I mitt fall skapades namnet "id_ed25519" med grön text. Lägg till ändelsen "***<span class="mark">.pub</span>***"
+## Ange vilken nyckel som ska användas
 
-|                        |
-|------------------------|
-| cat **id_ed25519.pub** |
+Skapa eller öppna filen `config` i katalogen `.ssh`:
 
-8.  Utskriften bör se ut som nedan. Markera och kopiera med Ctrl+shift+c.
+```bash
+nano ~/.ssh/config
+```
 
-|  |
-|----|
-| ssh-ed25519 AAAAC3NqbD4lZDI1NTE5AAAAIPToed4bXbO32DAkYIQep7NajxT67pvaca73vx3yWSEG your_email@example.com |
+Skriv in raderna nedan. Om din nyckel har ett annat filnamn ändrar du raden `IdentityFile`.
 
-9.  Gå till github. Klicka på profilbilden uppe till höger och välj "Settings". Därefter "SSH and GPG Keys" till vänster. Klicka på "New SSH Key".
+```text
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+```
 
-10. Skriv in i "Title" vilken dator som nyckeln skall kopplas till och klistra in nyckeln i "Key" som kopierades under punkt 8. Klicka på "Add SSH key" ner till vänster i bilden.\
-    ![](../.img/05-versionshantering/github-med-ssh-nycklar-1.png)
+Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att SSH bara använder den angivna nyckeln mot GitHub. Det behövs särskilt om du har flera nycklar eller har gett nyckeln ett eget namn. [ssh_config](https://man.openbsd.org/ssh_config).
 
-11. Klart
+## Lägg in nyckeln på GitHub
 
-## Koppla repository till github
+1. Kopiera den publika nyckeln:
 
-1.  Skapa ett nytt tomt repository på GitHub. I mitt fall med det dåligt valda namnet "xxx"
+   | System | Kommando |
+   | --- | --- |
+   | Windows (Git Bash) | `clip < ~/.ssh/id_ed25519.pub` |
+   | macOS | `pbcopy < ~/.ssh/id_ed25519.pub` |
+   | Linux | `cat ~/.ssh/id_ed25519.pub`, markera raden och kopiera med Ctrl+Shift+C. |
 
-2.  Markera att du skall använda SSH och kopiera url:n till repositoryt.\
-    ![](../.img/05-versionshantering/github-med-ssh-nycklar-2.png)
+   Nyckeln är en enda rad som börjar med `ssh-ed25519` och slutar med din e-postadress.
 
-3.  Skriv in följande i terminalen lokalt på din dator där projektet finns. Byt ut url:n (grön textfärg).
+2. Gå till GitHub. Klicka på din profilbild uppe till höger och välj **Settings**.
+3. Välj **SSH and GPG keys** under **Access** i menyn till vänster och klicka på **New SSH key**.
+4. Skriv i **Title** vilken dator nyckeln hör till, till exempel *Bärbar skoldator*. Låt **Key type** vara *Authentication Key* och klistra in nyckeln i **Key**.
+5. Klicka på **Add SSH key**. GitHub kan be dig bekräfta med ditt lösenord.
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git init</p>
-<p>git add .</p>
-<p>git commit -m "first commit"</p>
-<p>git remote add origin <strong>git@github.com:ByHe/xxx.git</strong></p>
-<p>git push -u origin main</p></td>
-</tr>
-</tbody>
-</table>
+   ![GitHubs formulär Add new SSH Key med titeln Bärbar skoldator, nyckeltypen Authentication Key och en publik ed25519-nyckel i fältet Key.](../.img/05-versionshantering/github-med-ssh-nycklar-ny-nyckel.png)
+
+[GitHub om att lägga till en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+
+## Testa anslutningen
+
+```bash
+ssh -T git@github.com
+```
+
+Första gången frågar SSH om du litar på servern och visar dess fingeravtryck. Jämför det med [GitHubs fingeravtryck](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) och svara `yes`. Om allt fungerar svarar GitHub:
+
+```text
+Hi användarnamn! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+[GitHub om att testa anslutningen](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection).
+
+## Koppla ett projekt till GitHub
+
+1. Skapa ett nytt, tomt repo på GitHub. Lägg inte till README, `.gitignore` eller licens.
+2. Välj **SSH** på sidan *Quick setup* och kopiera repots adress.
+
+   ![Sidan Quick setup på GitHub där SSH är valt och adressen git@github.com:ByHe/xxx.git visas bredvid en kopieringsknapp.](../.img/05-versionshantering/github-med-ssh-nycklar-ssh-adress.png)
+
+3. Öppna terminalen i projektets katalog och skriv kommandona nedan. Byt ut adressen mot den du kopierade.
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Första versionen"
+   git branch -M main
+   git remote add origin git@github.com:användarnamn/repo.git
+   git push -u origin main
+   ```
+
+   `git branch -M main` ser till att grenen heter `main`.[^main] [GitHub om att lägga till ett lokalt projekt](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [GitHub om SSH-felsökning](https://docs.github.com/en/authentication/troubleshooting-ssh) går igenom vanliga fel, till exempel *Permission denied (publickey)*.
+
+[^agent]: Med lösenfras behöver du skriva den när nyckeln används. En ssh-agent kan komma ihåg lösenfrasen så att du bara anger den en gång per inloggning; se [GitHub om lösenfraser](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases).
+[^rsa]: Äldre guider skapar RSA-nycklar med `ssh-keygen -t rsa`. Ed25519 ger korta nycklar och är förstahandsvalet i GitHubs guide, som anger `-t rsa -b 4096` för äldre system utan stöd för Ed25519.
+[^main]: Git döper fortfarande den första grenen till `master` om inget annat är inställt, medan GitHub använder `main` för nya repon sedan oktober 2020. Se [git init](https://git-scm.com/docs/git-init) och [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/).
