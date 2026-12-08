@@ -1,90 +1,102 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om arrayer
+kurs: programmering-1
+moment: 04-arrayer
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, array, undantag, string]
+---
 
-1.  Vilka alternativa namn finns för array?
+# Uppgifter om arrayer
 
-2.  Om vi har arrayen
+_Programmering 1 · Moment 4 · Arrayer · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-|                                             |
-|---------------------------------------------|
-| **int**\[\] <u>array</u> = {1, 5, 7, 2, 9}; |
+Använd [genomgången](arrayer.md). Uppgifter markerade med ↗ eller ↑ är svårare.
 
-> Vilket index har\
-> a\) Första elementet (1)?\
-> b\) Sista elementet (9)?
+## Teoriuppgifter
 
-3.  Hur sker deklarationen av en array med plats för 100 heltal?\
-    Visa med ett exempel.
+1. Vilka andra namn finns för array?
+2. Vi har arrayen:
 
-4.  Hur skriver man för att skriva ut tecknet med index 3?
+   ```java
+   int[] array = {1, 5, 7, 2, 9};
+   ```
 
-|                              |
-|------------------------------|
-| String txt= "Henrik Bygren"; |
+   Vilket index har
+   1. det första elementet (1)?
+   2. det sista elementet (9)?
+3. Hur deklarerar man en array med plats för 100 heltal? Visa med ett exempel.
+4. Hur skriver man ut tecknet med index 3 i strängen nedan?
 
-# Praktiska uppgifter![info-803717_960_720.png](../.img/04-arrayer/uppgifter-1.png)
+   ```java
+   String txt = "Henrik Bygren";
+   ```
 
-Dessa uppgifter har till syfta att träna oss i att hantera arrayer. Detta för att vara väl förberedda inför nästa moment då vi kommer att praktiskt tillämpa arrayer.
+## Praktiska uppgifter
+
+Uppgifterna tränar dig i att hantera arrayer, så att du är väl förberedd när arrayerna används i praktiken i nästa moment.
 
 ### Uppgift 1
 
-Skriv ett program som låter användaren mata in 4: flyttal (double) i en array. Programmet skall därefter skriva ut samtliga tal i omvänd ordning.
+Skriv ett program som låter användaren mata in fyra decimaltal (`double`) i en array. Programmet ska sedan skriva ut talen i omvänd ordning.
 
 ### Uppgift 2
 
 Utgå från programmet nedan.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>public</strong> <strong>class</strong> <u>ArraySort</u> {</p>
-<p><strong>public</strong> <strong>static</strong> <strong>void</strong> main(String[] args) {</p>
-<p><strong>int</strong>[] talArray = {56, 12, 11, 25};</p>
-<p>// Din kod här!</p>
-<p>System.<em><strong>out</strong></em>.println(talArray[0] + ", " + talArray[1] + ", " +</p>
-<p>talArray[2] + ", " +talArray[3]);</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+```java
+public class ArraySort {
 
-Gör så att
+    public static void main(String[] args) {
+        int[] talArray = {56, 12, 11, 25};
 
-1)  talen med index 0 och 1 byter plats.
+        // Din kod här!
 
-2)  talen med index 0 och 1 byter plats om talet med index 1 är mindre än talet med index 0.
+        System.out.println(talArray[0] + ", " + talArray[1] + ", " + talArray[2] + ", " + talArray[3]);
+    }
+}
+```
 
-3)  talen med index 1 och 2 byter plats om talet med index 2 är mindre än talet med index 1.
+Se till att
+
+1. talen med index 0 och 1 byter plats.
+2. talen med index 0 och 1 byter plats om talet med index 1 är mindre än talet med index 0.
+3. talen med index 1 och 2 byter plats om talet med index 2 är mindre än talet med index 1.
 
 ### Uppgift 3
 
-Utgå från programmet i uppgift 2. Programmet skall låta användaren mata in ett index. Därefter ska programmet skriva ut talet i talArray på det inlästa indexets position.
+Utgå från programmet i uppgift 2. Programmet ska låta användaren mata in ett index och sedan skriva ut talet i `talArray` på det indexet.
 
-Programmet skall ta hand om fel som kan uppstå och meddela användaren.
+Programmet ska hantera de fel som kan uppstå och meddela användaren.
 
-### ↗Uppgift 4
+### Uppgift 4 ↗
 
-|                               |
-|-------------------------------|
-| String txt= "Jag heter Olle"; |
+```java
+String txt = "Jag heter Olle";
+```
 
 Skriv ett program som
 
-1)  skriver ut samtliga ord i textsträngen med radbrytning efter varje ord.
+1. skriver ut alla ord i strängen, ett ord per rad.
+2. skriver ut ”lle”. Använd `substring`.
+3. skriver ut ”eter”. Använd `substring`.
 
-2)  skriver ut “lle”. Använd *substring*!
+### Uppgift 5 ↑
 
-3)  skriver ut “eter”. Använd *substring*!
+Utgå från uppgift 2 med `int[] talArray = {56, 12, 11, 25};`.
 
-### ↑Uppgift 5
+Sortera talen i arrayen i storleksordning med det minsta talet först. Skriv sedan ut talen.
 
-Utgå ifrån uppgift 2 med **int\[\] talArray = {56, 12, 11, 25};**
+### Uppgift 6 ↑↑ (om du får tid över)
 
-Gör så att alla tal i en array med fyra tal sorteras i storleksordning med minsta talet först. Skriv sedan ut alla talen i arrayen.
+Talen i arrayen ska kunna ändras, och programmet ska ändå skriva ut dem i storleksordning. Arrayen har fortfarande fyra tal.
 
-### ↑↑Uppgift 5 (tid över)
+## Läs mer
 
-Talen i arrayen ska kunna ändras och programmet skall skriva ut talen i storleksordning. Antalet tal kommer inte att ändras.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
