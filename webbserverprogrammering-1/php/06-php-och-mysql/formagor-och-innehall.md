@@ -27,7 +27,7 @@ Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](up
 | Grundläggande PHP | Anslut till databasen med PDO och använd förberedda frågor, loopar, sessioner och funktioner eller klasser. |
 | HTTP och samspel mellan klient och server | Skicka parametrar till API:er med GET och POST och förklara hur svaret når klienten som JSON. |
 | Datalagring i relationsdatabas | Hämta, sök efter och lägg till poster i `world` och `egytalk` från PHP. |
-| Kodpraxis och separation av logik | Lägg databaskoden i en modell, skilj den från vyn och kontrollern enligt MVC och kommentera funktionerna. |
+| Kodpraxis och separation av logik | Lägg databaskoden i en modell och skilj den från vyn och kontrollern enligt MVC. Kommentera funktionerna. |
 | Kvalitetssäkring | Testa API:erna i webbläsaren eller med `curl`, och prova inloggningen med rätt och fel uppgifter. |
 
 ## Förmågor som du tränar
