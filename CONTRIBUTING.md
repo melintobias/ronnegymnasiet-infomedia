@@ -132,6 +132,7 @@ Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens 
 | `interaktiv-grafik` | `grafik` |
 | `introduktion` | `intro` |
 | `introduktion-till-java` | `java` |
+| `java` | `java` |
 | `javascript` | `js` |
 | `klasser-och-objekt` | `klass` |
 | `kommunikation-over-internet` | `natverk` |
