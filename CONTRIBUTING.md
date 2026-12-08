@@ -6,6 +6,17 @@
 - Filreferenser är relativa, om inte annat anges.
 - Kod formateras med områdets standardverktyg, t.ex. Prettier (frontend) och Ruff (Python).
 
+## Skrivregler
+
+Samtliga dokument följer dessa källor i följande företrädesordning:
+
+1. [IT-ord](https://it-ord.computersweden.se/).
+2. [Myndigheternas skrivregler](https://www.isof.se/utforska/publikationer/publikationer/2014-01-01-myndigheternas-skrivregler).
+
+Använd IT-ord för svenska it-termer och översättningar från engelska. Följ Myndigheternas skrivregler för övriga skrivfrågor. Båda får användas som referenser.
+
+Knyt ihop självständiga huvudsatser med en lämplig konjunktion eller dela upp dem i meningar. Kontrollera särskilt satsradning vid språkgranskningen.
+
 ## Struktur
 
 ```
