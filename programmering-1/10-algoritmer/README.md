@@ -5,6 +5,7 @@ _Programmering 1 · Moment 10 · Algoritmer_
 ## Innehåll
 
 - [Algoritmer](algoritmer.md) (genomgång)
+- [Övningar på sökning och sortering](ovningar.md) (övning)
 
 ## Läs mer
 
