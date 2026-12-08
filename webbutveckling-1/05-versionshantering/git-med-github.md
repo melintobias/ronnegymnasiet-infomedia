@@ -1,778 +1,516 @@
-# Så funkar Git
+---
+titel: Git med GitHub
+kurs: webbutveckling-1
+moment: 05-versionshantering
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [git, github, versionshantering, terminal, ssh]
+---
+
+# Git med GitHub
+
+_Webbutveckling 1 · Moment 5 · Versionshantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
+
+GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. Git fungerar på samma sätt mot båda. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
+
+## Varför Git?
+
+- **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
+- **Säkrare utveckling.** Du kan prova idéer i en gren utan att riskera den fungerande koden, och du kan gå tillbaka till en tidigare version.
+- **Samarbete.** Med ett gemensamt fjärrepo har gruppen en gemensam kodbas.
+- **Öppen källkod.** Vem som helst kan granska och vidareutveckla Git, och programmet är gratis.
+
+## Begrepp
+
+| Begrepp | Betydelse |
+| --- | --- |
+| Arbetskatalog (*working tree*) | Projektets filer som du redigerar. |
+| Staging area (*index*) | Mellanlager där du samlar de ändringar som ska ingå i nästa commit. |
+| Lokalt repo (*local repository*) | Projektets sparade versioner på din dator, i mappen `.git`. |
+| Fjärrepo (*remote repository*) | En kopia av repot på en server, till exempel GitHub. |
+
+| Kommando | Vad det gör |
+| --- | --- |
+| `git add` | Lägger ändringar i staging area. |
+| `git commit` | Sparar innehållet i staging area som en ny version i det lokala repot. |
+| `git push` | Skickar nya commits från det lokala repot till fjärrepot. |
+| `git fetch` | Hämtar nya commits från fjärrepot till det lokala repot utan att ändra dina filer. |
+| `git merge` | Slår ihop en gren med den gren du står i. |
+| `git pull` | Kör `git fetch` och slår sedan ihop eller rebaserar de hämtade ändringarna. |
+
+[git pull](https://git-scm.com/docs/git-pull) och [Pro Git om grunderna](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F).
+
+```mermaid
+flowchart LR
+  subgraph Datorn
+    A[Arbetskatalog] -- add --> S[Staging area] -- commit --> L[Lokalt repo]
+  end
+  subgraph GitHub
+    R[Fjärrepo]
+  end
+  L -- push --> R
+```
+
+```mermaid
+flowchart LR
+  subgraph GitHub
+    R[Fjärrepo]
+  end
+  subgraph Datorn
+    L[Lokalt repo] -- merge --> A[Arbetskatalog]
+  end
+  R -- fetch --> L
+  R -. "pull = fetch + merge" .-> A
+```
+
+## Terminalen
+
+Git styrs enklast med kommandon i en terminal. Exemplen i dokumentet skrivs i Bash: terminalen i Linux och macOS eller Git Bash i Windows. Git-kommandona fungerar också i PowerShell och i VS Codes inbyggda terminal.
+
+I Linux och macOS utgår alla sökvägar från rotkatalogen `/`. Varje användare har en hemkatalog, som förkortas `~`. Katalogen `/root` är administratörens hemkatalog, inte rotkatalogen.
+
+```text
+/                       Datorns rot
+├── etc
+├── home
+│   └── elev            Hemkatalog (~)
+│       ├── Desktop
+│       ├── Documents
+│       └── Projects
+│           ├── Programmering
+│           └── Web
+│               ├── m1
+│               ├── m2
+│               └── m5
+│                   └── git_test
+├── root                Administratörens hemkatalog
+└── var
+```
+
+| Kommando | Vad det gör |
+| --- | --- |
+| `cd /home/elev/Projects/Web/m5/git_test` | Byter katalog med en absolut sökväg, som utgår från `/`. |
+| `cd Projects/Web/m5/git_test` | Byter katalog med en relativ sökväg, här från hemkatalogen. |
+| `cd ..` | Går upp en nivå, i exemplet till `m5`. |
+| `cd ~` eller `cd` | Går till hemkatalogen. |
+| `ls` | Listar katalogens innehåll. |
+| `ls -a` | Listar även dolda filer, till exempel `.gitignore`. |
+| `ls -al` | Listar innehållet med mer information. |
+| `pwd` | Visar vilken katalog du står i. |
+| `mkdir css` | Skapar katalogen `css` i den katalog du står i. |
+| `nano index.html` | Öppnar filen i textredigeraren nano och skapar den om den saknas. Spara med Ctrl+O och Enter och avsluta med Ctrl+X. |
+| `sudo kommando` | Kör ett kommando som administratör i Linux och macOS. |
 
-Git är ett versionshanteringssystem utvecklat av Linus Torvalds 2005.
+[Bash-manualen](https://www.gnu.org/software/bash/manual/bash.html).[^powershell]
 
-Programmet underlättar programmering i projekt och skapar "snapshots", versioner, av koden vid olika tidpunkter. Detta gör det möjligt att återställa till äldre versioner men även arbeta med sidospår, grenar.
+## Installera Git
 
-## Varför skall man använda Git
+**Windows.** Ladda ned Git for Windows från [git-scm.com](https://git-scm.com/install/windows). Följ installationsprogrammets förval, utom på dessa sidor:
 
-Detta är min helt subjektiva lista över varför Git är viktig för er att känna till
+- **Adjusting the name of the initial branch in new repositories:** välj *Override the default branch name for new repositories* och skriv `main`.
+- **Choose the default behavior of `git pull`:** välj *Rebase*.
+- **Choose a credential helper:** välj *None* om du bara ansluter med SSH-nyckel. Behåll *Git Credential Manager* om du vill kunna logga in över HTTPS.
 
-- ***Alla använder Git***\
-  I stort sätt alla programmerare använder Git eller liknande system av vilka Git är den mest använda.
+**Linux.** I Manjaro och andra Arch-baserade system installerar du Git med `sudo pacman -Syu git` eller via programhanteraren. [Git för Linux](https://git-scm.com/install/linux).
 
-- ***Säkrare utvecklingsmiljö***\
-  Du har versionshantering och kan utveckla i sidospår utan att riskera bas-koden.
+**macOS.** Följ [Git för macOS](https://git-scm.com/install/mac).
 
-- ***Underlättar samarbete***\
-  Med ett remote repository har man i gruppen en gemensam kod-bas
+### Inställningar
 
-- ***Opensource***\
-  Vem som helst kan granska (och utveckla) koden till Git, vilket gör den säkrare. Dessutom helt gratis.
+Ange ditt namn och din e-postadress första gången. De sparas i varje commit.
 
-## Några begrepp
+```bash
+git config --global user.name "Ditt Namn"
+git config --global user.email "din.adress@example.com"
+git config --global init.defaultBranch main
+git config --global pull.rebase true
+git config --global core.editor "code --wait"
+```
 
-**Local repository**\
-Plats där olika versioner av projektets filer sparas på den lokala datorn.
+`init.defaultBranch main` gör att nya repon får grenen `main`.[^master] `pull.rebase true` gör att `git pull` lägger dina lokala commits ovanpå de hämtade i stället för att skapa en sammanslagningscommit. Det ger en rakare historik.[^pull] `core.editor` väljer VS Code som textredigerare när Git behöver ett meddelande av dig. [git config](https://git-scm.com/docs/git-config) och [Pro Git om förstagångsinställningar](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup).
 
-**Staging area\**
-Mellanlagring för filer innan dessa slutgiltligen sparas i projektets lokala repository, se ovan.
+## Skapa ett fjärrepo på GitHub
 
-**Remote repository**\
-Lagringsplats för projektets filer på servern, GitHub,
+1. Skapa ett konto på [github.com](https://github.com/).
+2. Klicka på **+** uppe till höger och välj **New repository**.
+3. Ange ett namn och välj om repot ska vara *Public* eller *Private*. Lägg inte till README, `.gitignore` eller licens om du ska ladda upp ett befintligt projekt; annars kan det uppstå en konflikt vid första `push`.
+4. Klicka på **Create repository**.
 
-### ![](../.img/05-versionshantering/git-med-github-1.png)![](../.img/05-versionshantering/git-med-github-2.png)
+[GitHub om att skapa ett repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
 
-**add (kommando)**\
-Mellanlagrar en fil i datorns "staging area".
+Sidan som visas sedan, *Quick setup*, visar repots adress och kommandona för att komma igång. Adressen kan anges på två sätt:
 
-**commit (kommando)\**
-Spara en ny version av filerna som ligger i "staging area".
+```text
+https://github.com/användarnamn/repo.git
+git@github.com:användarnamn/repo.git
+```
 
-**push (kommando)**\
-Sparar alla nya filer från local repository till remote repository.
+Den första adressen använder HTTPS och den andra SSH. I kursen ansluter vi med SSH-nyckel.[^https] [GitHub om fjärrepon](https://docs.github.com/en/get-started/git-basics/about-remote-repositories).
 
-**pull (kommando)**\
-Hämtar och uppdaterar "local repository" med nya filer från "remote repository". Kan köras i två steg med **fetch** och **merge**.
+## Lokalt repo
 
-\
--
+Exemplet utgår från ett påbörjat projekt med filer på datorn. Om du i stället vill hämta ett befintligt repo läser du [Klona ett projekt](#klona-ett-projekt).
 
-# Terminalkommandon i unix-lika system
+### Starta Git i projektet
 
-För att förstå hur man navigerar i datorn i terminalen är det viktigt att förstå katalogstrukturen för unix-lika system som osx. Katalogen högst upp i hierarkin heter rot men skrivs med "/". Detta innebär att toppkatalogen heter "/", vilket vid första anblick kan verka konstigt. Det finns en katalog som heter "root" men det är administratörens hemkatalog. Bilden längst ner ger en förenklad bild över katalogstrukturen i din linux-dator.
+Öppna projektmappen i VS Code, öppna terminalen och skriv:
 
-## Vanliga bash-kommandon
+```bash
+git init
+```
 
-**cd, byter katalog**
+Om grenen heter `master` byter du namn till `main`:
 
-\$cd /home/bygren/Projects/Web/m5/git_test Absolut sökväg, anges från rot "/"
+```bash
+git branch -M main
+```
 
-\$cd Projects/Web/m5/git_test Relativ sökväg, du ligger i "bygren"
-
-\$cd .. Backar 1 steg upp, hamnar i m5
-
-**ls, listar innehåll i katalog**
-
-\$ls Enkel visning av katalogens innehåll
-
-\$ls -a Listar även dolda filer
-
-\$ls -al Visar mer data om innehållet
-
-**Övriga bra-att-ha kommandon**
-
-\$pwd Visar i vilken katalog du är i
-
-\$mkdir css Skapar katalogen css där du befinner din
-
-\$sudo -i Byter till administratör, root. Hamnar i katalogen root.
-
-\$sudo + cmd Kör ett kommando som admin, kan ibland behövas.
-
-**Enkel textredigerare**
-
-\$nano index.html Öppnar filen index.htm eller skapar den om den inte finns.
-
-**Katalogstrukturen i linux\**
-![](../.img/05-versionshantering/git-med-github-3.png)
-
-# Installera git på datorn
-
-## Manjaro Linux
-
-Skriv in i terminalen om git inte redan finns.
-
-|                      |
-|----------------------|
-| sudo pacman -Syu git |
-
-Alternativt installera med "Läggtill/Tabort Program". Välj Git från det officiella "reprot".
-
-## Globala inställningar
-
-Du behöver ange namn och e-postadress först gången.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git config --global user.email "henrik.bygren@engelholm.se"</p>
-<p>git config --global user.name "bygren"</p>
-<p>git config --global pull.rebase true</p></td>
-</tr>
-</tbody>
-</table>
-
-På sista raden kan du även välja "false", vilket är default. Det finns olika åsikter om valet mellan true eller false, vilket i nuläget inte är det viktiga. Det bör dock nämnas att många rekommenderar att använda *true*. d.v.s rebase[^1].
-
-Ändra Gits textredigerare, vim, till VS Code.
-
-|                                               |
-|-----------------------------------------------|
-| git config --global core.editor "code --wait" |
-
-##
-
-##
-
-##
-
-##
-
-## Windows
-
-1.  Hämta git för Windows från [<u>https://git-scm.com/download/win</u>](https://git-scm.com/download/win)
-
-2.  Börja installationen och följ rekommendationerna **utom vid**\
-    **Choose the default behavior of \`git pull\`**\
-    Välj: **Rebase\
-    \
-    Choose a credential helper\**
-    Välj: **None**
-
-\
-=
-
-# Skapa ett "remote repository" på GitHub
-
-Börja med att gå till [<u>github.com</u>](http://github.com) och skapa ett konto.
-
-Vi ska nu skapa ett nytt repository. Gå till startsidan ( klicka på katt-loggan). Klicka på knappen "New" uppe till vänster.![](../.img/05-versionshantering/git-med-github-4.png)
-
-![](../.img/05-versionshantering/git-med-github-5.png)
-
-Det räcker med att fylla i namnet på ditt "repository" och om det skall vara privat eller publikt.
-
-![](../.img/05-versionshantering/git-med-github-6.png)
-
-När du och skapat (Create) ditt repository kommer du komma till följande sida.
-
-![](../.img/05-versionshantering/git-med-github-7.png)
-
-På denna sida har du all information du behöver för att komma igång med git och GitHub.
-
-Nu är ditt repository på github skapat och url:en till ditt repository blir (https)
-
-|                                                                     |
-|---------------------------------------------------------------------|
-| https://github.com/***ditt_användarnamn/namnet_på_repository***.git |
-
-eller (ssh)
-
-|                                                                 |
-|-----------------------------------------------------------------|
-| git@github.com:***ditt_användarnamn/namnet_på_repository***.git |
-
-Vi kommer använda den sistnämnda adressen då vi kommer att ansluta med ssh.
-
-\
-=
-
-# Lokalt git-repository
-
-***Jag utgår i detta exempel från ett påbörjat projekt med ett antal filer lokalt på datorn. Det vill säga inget tomt projekt. Ibland vill man klona ett projekt, men det tar vi senare.***
-
-## Skapa ett lokalt repro
-
-### Aktivera Git i ditt projekt
-
-Öppna terminalen i VS-code i ditt projekt och skriv.
-
-|          |
-|----------|
-| git init |
-
-Om den skapade "branchen" heter **master** så skall den byta namn till **main**.
-
-|                    |
-|--------------------|
-| git branch -M main |
-
-Visas längst ner till vänster i VS Code.\
-![](../.img/05-versionshantering/git-med-github-8.png)
+Grenens namn syns längst ned till vänster i VS Codes statusfält.
 
 ### Ignorera filer
 
-Skapa en fil med namnet "**.gitignore**". Skriv i filen (om du har mac)
+Skapa filen `.gitignore` i projektmappen. Den anger filer som Git ska ignorera. På en Mac skapar Finder filen `.DS_Store` i varje mapp. Den hör inte till projektet och läggs därför ofta i `.gitignore`:
 
-|           |
-|:----------|
-| .DS_Store |
+```gitignore
+.DS_Store
+```
 
-*\
-filen .gitignore talar om vilka filer som skall ignoreras när vi arbetar med git.\*
-Jag väljer att filen ".DS_Store" skall ignoreras beroende på att den skapas av automatiskt av finder på mac-datorer och har inget med vårt projekt att göra. Brukligt att i mac-miljö ha med den i gitignore.
+[gitignore](https://git-scm.com/docs/gitignore).
 
 ### Spara en version
 
-För att lägga till alla filer till git och då i dess "staging area" skriver man.
+Lägg alla nya och ändrade filer i staging area:
 
-|           |
-|-----------|
-| git add . |
-
-Detta är nu filer som git nu känner till men ännu inte sparats till vårt lokala repository.
+```bash
+git add .
+```
 
-Nästa steg är att spara ner alla "ändringar" till vårt lokala repository. Skriv
+Spara dem sedan som en ny version i det lokala repot:
 
-|                                 |
-|---------------------------------|
-| git commit -m "My first commit" |
+```bash
+git commit -m "Första versionen"
+```
 
-## Arbetsgång (lokalt)
+Skriv ett kort meddelande som beskriver vad du har gjort. `git status` visar vilka filer som är ändrade och vilka som ligger i staging area. Kör det om du är osäker på om du har kört `add` eller `commit`.
 
-***Om du skapat nya filer, kataloger eller bara uppdaterat fil***
+## Anslut till GitHub med SSH-nyckel
 
-|           |
-|-----------|
-| git add . |
-
-**Om du vill spara det du gjort för att ha en kopia i ditt lokala repository**
-
-|                                      |
-|--------------------------------------|
-| git commit -m "This have I done ..." |
-
-Skriv meddelandet kort och koncist.
-
-**Kontrollera statusen**
-
-Bra om du inte kommer ihåg om du kört add eller commit.
-
-|            |
-|------------|
-| git status |
-
-\
-=
-
-# Anslut till GitHub med ssh-nyckel
-
-Vi kommer använda ssh-nycklar för att ansluta till GitHub-kontot.![](../.img/05-versionshantering/git-med-github-9.png)
+En SSH-nyckel låter datorn logga in på GitHub utan lösenord. Du skapar ett nyckelpar på datorn och lägger in den publika nyckeln på GitHub. Följ stegen i [GitHub med SSH-nycklar](github-med-ssh-nycklar.md) för varje dator du använder.
 
-[<u>Gitea och GitHub med SSH-nycklar</u>](https://youtu.be/laFMotPftU4)
-
-## Skapa ssh-nyckel och koppla till GitHub
+## Arbeta mot GitHub
 
-1.  Gå till hemkatalogen i terminalen (default när terminalen öppnas).
+Koppla det lokala repot till fjärrepot och ladda upp grenen `main`. Byt ut adressen mot ditt repos SSH-adress:
 
-|      |
-|------|
-| cd ~ |
+```bash
+git remote add origin git@github.com:användarnamn/miniprojekt-2.git
+git push -u origin main
+```
 
-2.  Gå till katalogen ***.ssh***. Om den inte finns så skapa den först.
+`origin` är det namn som det lokala repot använder för fjärrepot. `-u` kopplar den lokala grenen till grenen på GitHub, så att det därefter räcker med `git push` och `git pull`. [git push](https://git-scm.com/docs/git-push).
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>mkdir .ssh (testa raden nedan innan du skapar katalogen)</p>
-<p>cd .ssh</p></td>
-</tr>
-</tbody>
-</table>
+Hela flödet för ett nytt projekt blir alltså:
 
-3.  Skriv in följande i terminalen (genererar ssh-nyckeln). Byt till din egen e-post-adress. Tryck på enter tills det är klart. Självklart kan du mata in namn och lösenord om så önskas
+```bash
+git init
+git add .
+git commit -m "Första versionen"
+git branch -M main
+git remote add origin git@github.com:användarnamn/repo.git
+git push -u origin main
+```
 
-|                                                   |
-|---------------------------------------------------|
-| ssh-keygen -t ed25519 -C "your_email@example.com" |
+### Arbetsgång
 
-4.  Utskriften bör se ungefär ut som nedan. Namnet på min ssh-fil har grön textfärg och kommer att användas senare.
+1. Börja med att hämta den senaste versionen, så att du inte arbetar i en gammal version:
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Generating public/private ed25519 key pair.</p>
-<p>Enter file in which to save the key (/home/bygren/.ssh/id_ed25519):</p>
-<p>Enter passphrase (empty for no passphrase):</p>
-<p>Enter same passphrase again:</p>
-<p>Your identification has been saved in /home/bygren/.ssh/id_ed25519</p>
-<p>Your public key has been saved in /home/bygren/.ssh/<strong>id_ed25519</strong>.pub</p>
-<p>The key fingerprint is:</p>
-<p>SHA256:azDUwNUsxqjVV1F4MHKi78ODbwd3bpcRn0JY79JpzAQ your_email@example.com</p>
-<p>The key's randomart image is:</p>
-<p>+--[ED25519 256]--+</p>
-<p>| ..=.oo.*=. |</p>
-<p>| +o=.++.E. |</p>
-<p>| o..oo o.o |</p>
-<p>| .. . . . + |</p>
-<p>| o S . . * =|</p>
-<p>| o =. .o.X.|</p>
-<p>| + =o o+ o|</p>
-<p>| . ..o. o..|</p>
-<p>| ... . . |</p>
-<p>+----[SHA256]-----+</p></td>
-</tr>
-</tbody>
-</table>
+   ```bash
+   git pull
+   ```
 
-5.  Öppna filen config. Om den inte finns så skapas den.
+   Om någon annan har ändrat samma rader som du kan det uppstå en konflikt. Git markerar då raderna i filen, och du rättar dem för hand innan du går vidare. Det hindrar att ni skriver över varandras kod. [Pro Git om konflikter](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts).
 
-|             |
-|-------------|
-| nano config |
+2. Koda och spara. Lägg ändringarna i staging area och gör en commit då och då:
 
-6.  Skriv in nedanstående. Ändra till rätt namn på din fil (grön text) och spara (Ctrl+o tryck därefter enter). Stäng sedan textredigeraren (Ctrl+x)
+   ```bash
+   git add .
+   git commit -m "Lägg till kontaktsida"
+   ```
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>Host github.com</p>
-<p>HostName github.com</p>
-<p>User git</p>
-<p>IdentityFile ~/.ssh/<strong>id_ed25519</strong></p>
-<p>IdentitiesOnly yes</p></td>
-</tr>
-</tbody>
-</table>
+3. Upprepa steg 2 tills du är klar och skicka sedan dina commits till GitHub:
 
-7.  Skriv in i terminalen och byt till det namn på filen som din dator skapade. I mitt fall skapades namnet "id_ed25519" med grön text. Lägg till ändelsen "***<span class="mark">.pub</span>***"
+   ```bash
+   git push
+   ```
 
-|                        |
-|------------------------|
-| cat **id_ed25519.pub** |
+## Klona ett projekt
 
-8.  Utskriften bör se ut som nedan. Markera och kopiera med Ctrl+shift+c.
+Om du vill fortsätta arbeta på en annan dator klonar du projektet dit. Installera Git och [koppla datorn till GitHub med en SSH-nyckel](github-med-ssh-nycklar.md) först.
 
-|  |
-|----|
-| ssh-ed25519 AAAAC3NqbD4lZDI1NTE5AAAAIPToed4bXbO32DAkYIQep7NajxT67pvaca73vx3yWSEG your_email@example.com |
+Skapa en tom katalog för projektet, öppna den i VS Code och skriv i terminalen:
 
-9.  Gå till GitHub. Klicka på profilbilden uppe till höger och välj "Settings". Därefter "SSH and GPG Keys" till vänster. Klicka på "New SSH Key".
+```bash
+git clone git@github.com:användarnamn/miniprojekt-2.git .
+```
 
-10. Skriv in i "Title" vilken dator som nyckeln skall kopplas till och klistra in nyckeln i "Key" som kopierades under punkt 8. Klicka på "Add SSH key" ner till vänster i bilden.\
-    ![](../.img/05-versionshantering/git-med-github-10.png)
+Punkten sist gör att projektet hamnar i den katalog du står i. Utan punkt skapar Git en ny katalog med repots namn. [git clone](https://git-scm.com/docs/git-clone).
 
-11. Klart
+Glöm inte `git pull` när du börjar och `git push` när du slutar.
 
-# Arbeta mot GitHub, remote repository
+## Grenar
 
-Vi utgår från mitt exempel så får ni ändra så att det passar ert. Jag skapade på github ett "remote repository" med namnet **miniprojekt-2**.
+Om du vill prova något du är osäker på kan du skapa en gren. Du lämnar då huvudspåret och arbetar vidare i ett sidospår. Du kan växla mellan grenarna, och om du blir nöjd slår du ihop sidospåret med huvudspåret. Huvudgrenen heter oftast `main`.[^master] [Pro Git om grenar](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
-***Skapa koppling till GitHub och ditt remote repository***
+### Skapa och växla gren
 
-|                                                                 |
-|-----------------------------------------------------------------|
-| git remote add origin git@github.com:~~byhe/miniprojekt-2.git~~ |
+Skapa grenen `cssextra`:
 
-***Ladda upp alla filer till GitHub***
+```bash
+git branch cssextra
+```
 
-|                         |
-|-------------------------|
-| git push -u origin main |
+Du står fortfarande kvar i `main`. Växla till den nya grenen med `git switch`:[^checkout]
 
-Efter första gången räcker det med
+```bash
+git switch cssextra
+```
 
-|          |
-|----------|
-| git push |
+Du kan också skapa en gren och växla till den direkt:
 
-## Arbetsgång (lokalt mot remote repository)
+```bash
+git switch -c cssextra
+```
 
-***Uppdatera från remote repository.***\
-Detta bör du börja med för att få in den senaste versionen och inte börja arbeta i en gammal version.
+Prova att lägga till en fil i `cssextra` och kör `git add` och `git commit`. Växla sedan tillbaka:
 
-|          |
-|----------|
-| git pull |
+```bash
+git switch main
+```
 
-Här kan det uppstå konflikter som man manuellt måste rätta innan man går vidare. Detta är bra då flera som arbetar med samma projekt kan skriva över varandras kod.\
-\
-***När du gjort ändringar som du vill spara på GitHub.***
+Filen du skapade i `cssextra` syns inte längre. `git branch` listar grenarna och markerar den aktiva med en asterisk:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git add .</p>
-<p>git commit -m "This have I done ..."</p>
-<p>git push</p></td>
-</tr>
-</tbody>
-</table>
+```console
+$ git branch
+  cssextra
+* main
+  sass
+```
 
-## Koppla repository till github
+[git switch](https://git-scm.com/docs/git-switch) och [git branch](https://git-scm.com/docs/git-branch).
 
-1.  Skapa ett nytt tomt repository på GitHub. I mitt fall med det dåligt valda namnet "xxx"
+### Grenar på GitHub
 
-2.  Markera att du skall använda SSH och kopiera url:n till repositoryt.\
-    ![](../.img/05-versionshantering/git-med-github-11.png)
+Skicka en ny gren till GitHub:
 
-3.  Skriv in följande i terminalen lokalt på din dator där projektet finns. Byt ut url:n (grön textfärg).
+```bash
+git switch cssextra
+git push -u origin cssextra
+```
 
-<table style="width:88%;">
-<colgroup>
-<col style="width: 88%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git init</p>
-<p>git add .</p>
-<p>git commit -m "first commit"</p>
-<p>git remote add origin <strong>git@github.com:ByHe/xxx.git</strong></p>
-<p>git push -u origin main</p></td>
-</tr>
-</tbody>
-</table>
+Därefter räcker det med `git push`. Om grenen `sass` finns på GitHub men inte på din dator hämtar du den och växlar till den:
 
-\
-=
+```bash
+git fetch
+git switch sass
+```
 
-# Klona ett projekt från GitHub, remote repository
+`git switch` skapar då en lokal gren `sass` som följer grenen på GitHub.
 
-När du kommer hem till din stationära dator och vill fortsätta med ditt skolprojekt kan du nu enkelt klona projektet till datorn. Därefter är det bara att arbeta med projektet. Glöm dock inte att "push:a" dina förändringar. Naturligtvis måste du installera git på datorn först.
+### Slå ihop grenar
 
-***SSH-nyckel***
+När du är nöjd med `cssextra` slår du ihop den med `main`. Stå i den gren som ska ta emot ändringarna:
 
-[<u>Först måste den nya datorn kopplas med en SSH-nyckel till github.</u>](#htckkjuwnwp9)
+```bash
+git switch main
+git merge cssextra
+```
 
-***Klona ett projekt.***
+Nu finns ändringarna från `cssextra` i `main`. Du kan fortsätta arbeta i `cssextra` och slå ihop den igen senare, eller ta bort den:
 
-Skapa en katalog tilldär projektet skall kopieras.
+```bash
+git branch -d cssextra
+git push origin --delete cssextra
+```
 
-Öppna katalogen med VS Code och terminalen. Skriv
+Den första raden tar bort den lokala grenen och den andra grenen på GitHub. [git merge](https://git-scm.com/docs/git-merge).
 
-|                                                       |
-|-------------------------------------------------------|
-| git clone git@github.com:~~byhe/miniprojekt-2.git~~ . |
+## Återställ äldre versioner
 
-**\
-OBS! Glöm inte punkten efter url:n till ditt repository.**
+Varje `commit` sparar en version lokalt och `push` sparar den på GitHub. Exemplen utgår från att filen `index.html` ska återställas.
 
-\
-=
+### Ångra `git add`
 
-# Branches, sidospår
+Ta bort filen från staging area men behåll ändringarna i filen:
 
-Om du vill testa något du är osäker på kan du skapa en så kallad **branch**, gren, med Git. Detta innebär att du lämnar ditt huvudspår och går in i en kopia som du arbetar i. Det går enkelt att växla mellan huvudspåret och sidospåret. Om du sedan är nöjd med sidospåret kan du slå ihop det, ***merge***, med huvudspåret. Huvudspåret heter i Git ***main***. Kan dock ha andra namn, men om du följt detta dokument så heter den main.
+```bash
+git restore --staged index.html
+```
 
-## Skapa ny branch, gren, med namnet ***cssextra***
+### Ångra ändringar sedan senaste commit
 
-|                     |
-|---------------------|
-| git branch cssextra |
+Återställ filen till den senaste sparade versionen. Osparade ändringar i filen försvinner.
 
-Du har nu skapat ett sidospår men ligger fortfarande i huvudgrenen, main.
+```bash
+git restore --staged --worktree index.html
+```
 
-**Alternativt**
+[git restore](https://git-scm.com/docs/git-restore).[^checkout]
 
-Om du vill skapa en ny gren och direkt gå in i den, skriver man
+### Hämta en äldre version av en fil
 
-|                        |
-|------------------------|
-| git switch -c cssextra |
+Lista de sparade versionerna:
 
-### Växla mellan olika grenar
+```console
+$ git log --oneline
+e1678f6 (HEAD -> main, origin/main) Lägg till h2
+887d5f4 Uppdatera README.md
+1ee0798 Lägg till filmer
+2492af1 Lägg till .gitignore för Mac
+6cb8bd8 Lägg till README.md
+36bcd7f Första versionen
+```
 
-Du har nu två grenar, ***main*** och ***cssextra***. För att växla till en annan gren används kommandot ***switch***. (Har uppdaterat med switch istället för checkout)
+Den första kolumnen är ett förkortat id för varje commit. Visa hur `index.html` såg ut i en viss version:
 
-|                     |
-|---------------------|
-| git switch cssextra |
+```bash
+git show 36bcd7f:index.html
+```
 
-Prova nu att lägga till en fil till projektet. Kör sedan ***add*** och ***commit*** så att den sparas.
+Tryck på Q för att avsluta visningen. Hämta sedan filen från den versionen och spara återställningen som en ny version:
 
-Växla sedan över till huvudgrenen, ***main***.
+```bash
+git restore --source=36bcd7f index.html
+git add index.html
+git commit -m "Återställ index.html från första versionen"
+git push
+```
 
-|                 |
-|-----------------|
-| git switch main |
+### Återställ hela projektet
 
-Lägg märke till att filen du skapade i grenen, sidospåret, cssextra, inte syns längre.
+Du kan flytta grenen tillbaka till en tidigare commit:
 
-Om du är osäker på vilken gren du befinner dig i kan du skriva
+```bash
+git reset --hard 36bcd7f
+git push --force-with-lease
+```
 
-|            |
-|------------|
-| git branch |
+`reset --hard` tar bort alla senare commits från grenen och alla osparade ändringar. Eftersom historiken på GitHub då inte längre stämmer med din måste du tvinga fram uppladdningen. `--force-with-lease` vägrar om någon annan har laddat upp nya commits sedan du senast hämtade. Använd det bara om du arbetar ensam i grenen.[^force] I ett gemensamt projekt är `git revert` säkrare, eftersom det skapar en ny commit som tar bort ändringarna i stället för att skriva om historiken. [git reset](https://git-scm.com/docs/git-reset) och [git revert](https://git-scm.com/docs/git-revert).
 
-Vilket resulterar i (exempel)
+### Återställ från GitHub
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>$ git branch</p>
-<p>csstest</p>
-<p>* hotfix</p>
-<p>main</p>
-<p>sass</p></td>
-</tr>
-</tbody>
-</table>
+Om det lokala repot har hamnat i oordning kan du återställa det till versionen på GitHub. Spara först det du har gjort i en ny gren:
 
-Där den aktiva grenen är markerad med asterix (\*).
+```bash
+git switch -c backup
+git add .
+git commit -m "Säkerhetskopia"
+```
 
-## Spara gren på GitHub
+Återställ sedan `main` till GitHubs version och ta bort filer som Git inte känner till:
 
-För att skicka din nya gren till GitHub skriver du
+```bash
+git switch main
+git fetch origin
+git reset --hard origin/main
+git clean -fd
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>git switch cssextra<br />
-git push -u origin cssextra</td>
-</tr>
-</tbody>
-</table>
+`git clean -n` visar vad som skulle tas bort utan att ta bort något.[^clean] [git clean](https://git-scm.com/docs/git-clean).
 
-Därefter räcker det med
+### Skriv över GitHub med den lokala versionen
 
-|          |
-|----------|
-| git push |
+Att tvinga upp den lokala versionen till GitHub är oftast en dålig idé, men det kan vara befogat om du är ensam i projektet:
 
-## Hämta en ny "branch" på remote repository
+```bash
+git push --force-with-lease
+```
 
-Antar att den nya grenen **sass** finns på GitHub.
+Kör sedan `git fetch` och `git reset --hard origin/main` på andra datorer som är kopplade till repot.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td>git pull<br />
-git switch sass</td>
-</tr>
-</tbody>
-</table>
+## Det dagliga arbetet
 
-## Slå ihop en gren med en annan
+1. `git pull` när du börjar, särskilt om du har projektet på flera datorer.
+2. Koda och spara. Kör `git add .`.
+3. Spara en version då och då med `git commit -m "Kort beskrivning"`.
+4. Upprepa steg 2 och 3 tills du är klar.
+5. `git push` när du slutar.
 
-Du skall nu befinna dig i huvudgrenen, main. Tanken är att vi nu är nöjda med det vi gjort och vill sammanfoga grenen ***cssextra*** med ***main***.
+## Arbetsflöden med grenar
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git switch main</p>
-<p>git merge cssextra</p></td>
-</tr>
-</tbody>
-</table>
+Ett vanligt arbetsflöde är att `main` innehåller den stabila koden som ska ligga på webbservern, medan utvecklingen sker i grenen `dev`. När koden i `dev` är stabil slår du ihop den med `main` och publicerar `main`. Sedan fortsätter utvecklingen i `dev`.
 
-Nu är allt i huvudgrenen och du kan se filen du skapade i cssextra.
+```mermaid
+gitGraph
+  commit id: "Version 0"
+  branch dev
+  commit
+  commit
+  commit
+  checkout main
+  merge dev id: "Version 1"
+  checkout dev
+  commit
+  commit
+  checkout main
+  merge dev id: "Version 2"
+```
 
-Du kan nu välja mellan att fortsätta med grenen *cssextra* eller ta bort den. Om du fortsätter arbetet i *cssextra* får du slå ihop den igen med *main* när det är färdigt.
+Större projekt skapar ofta en egen gren för varje ny funktion. När funktionen är klar slås den ihop med `dev`. En gren som inte ledde någonstans tas bort med `git branch -d`, eller `git branch -D` om den inte har slagits ihop.
 
-## Ta bort en gren "branch"
+```mermaid
+gitGraph
+  commit
+  branch dev
+  commit
+  commit
+  branch funktion-1
+  commit
+  commit
+  checkout dev
+  merge funktion-1
+  commit
+  branch funktion-2
+  commit
+  commit
+  checkout dev
+  commit
+  checkout main
+  merge dev
+```
 
-För att ta bort en gren skriver man.
+I diagrammet slås `funktion-1` ihop med `dev`, medan `funktion-2` blir en återvändsgränd som tas bort.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git switch main</p>
-<p>git branch -d cssextra</p></td>
-</tr>
-</tbody>
-</table>
+Fjärrepot är navet som alla datorer synkar grenarna mot. Webbservern får koden från `main`, eller från en särskild gren för publicering, i stället för att någon kopierar filer dit för hand.
 
-För att även ta bort den från vårt remote repository skriver man
+```mermaid
+flowchart LR
+  D[Stationär dator] <-- "main, dev …" --> R[(Fjärrepo på GitHub)]
+  B[Bärbar dator] <-- "main, dev …" --> R
+  R -- "main eller release" --> W[Webbserver]
+  D -. "FTP, scp eller push" .-> W
+```
 
-|                                   |
-|-----------------------------------|
-| git push origin --delete cssextra |
+## Läs mer
 
-\
-=
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-# Versionshantering
+### Externa resurser
 
-När vi kör kommandot ***commit*** så sparas en ny version av våra filer lokalt på datorn. När vi därefter kör kommandot ***push*** så kommer även versionerna att sparas på servern.
+- [Pro Git](https://git-scm.com/book/sv/v2) är en fri bok om Git som finns översatt till svenska.
+- [GitHubs mallar för .gitignore](https://github.com/github/gitignore) innehåller färdiga `.gitignore`-filer för olika språk och verktyg.
+- [Git i Eclipse](https://www.vogella.com/tutorials/EclipseGit/article.html) beskriver hur du använder Git med tillägget EGit i Eclipse.
 
-Vi utgår från att det är filen ***index.html*** som behöver återskapas från en äldre version.
-
-## Ångra git add .
-
-|                                 |
-|---------------------------------|
-| git restore --staged index.html |
-
-## Hämta koden från det senaste commit
-
-|                              |
-|------------------------------|
-| git checkout HEAD index.html |
-
-## Byt till en äldre sparad version
-
-### Endast index.html
-
-***Börja med att lista olika versioner med***
-
-|                   |
-|-------------------|
-| git log --oneline |
-
-I mitt fall blir resultatet enligt nedan
-
-|                                                         |
-|---------------------------------------------------------|
-| ![](../.img/05-versionshantering/git-med-github-12.png) |
-
-***Nu gäller det att välja vilket commit som innehåller önskad version.***\
-Välja rätt id-nummer, brun text t.h., för den version som önskas. Jag vill byta till index.html från "My first commit".
-
-Om du vill se en specifik version av fil som sparats med commit kan du göra detta med kommandot ***show***. Här är ***36bcd7f*** ett commit-id som du ser med brun text på bilden ovan.
-
-|                             |
-|-----------------------------|
-| git show 36bcd7f:index.html |
-
-Filen index.html visas nu i terminalen. För att avsluta terminalvisningen trycker man på tangenten "q".
-
-Hämta nu filen från ditt lokala repository med ***checkout***.
-
-|                                 |
-|---------------------------------|
-| git checkout 36bcd7f index.html |
-
-**Se till att återställa ordningen**
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git add index.html</p>
-<p>git commit -m "Restore from first commit"</p>
-<p>git push</p></td>
-</tr>
-</tbody>
-</table>
-
-### Hela projektet
-
-En variant som backar till tidigare commit. Ta fram id (36bcd7f) för det commit du vill återställa till (*git log --oneline*).
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>git reset --hard 36bcd7f</p>
-<p>git push -f</p></td>
-</tr>
-</tbody>
-</table>
-
-## Återställ från remote-repository
-
-Vid ev. fel kan man återställa från remote-repository. Där skall den aktuella versionen ligga som alla datorer/användare delar på.
-
-Om du vill spara det du redan gjort innan du uppdaterar på datorn kan du skapa en ny gren.
-
-|                      |
-|----------------------|
-| git switch -C backup |
-
-Återställ från remote-repro
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>(git switch main)</p>
-<p>git fetch origin<br />
-git reset --hard origin/main</p>
-<p>git clean -xdf</p></td>
-</tr>
-</tbody>
-</table>
-
-## Återställ från local-repository
-
-En påtvingad ändring från det locala-reprot på datorn till remote-repro är oftast en dålig ide. Men om man är ensam på projektet kan det ibland vara befogat.
-
-|             |
-|-------------|
-| git push -f |
-
-Glöm inte att köra ***git pull*** på andra datorer anslutna till reprott
-
-# Det dagliga arbetet
-
-### Arbetsrutiner i ett local- och remote-repro
-
-1.  Om du har projektet på två datorer börjar du med\
-    **git pull**
-
-2.  Koda och spara. Därefter\
-    **git add .**
-
-3.  Spara som lokal kopia då och då\
-    **git commi -m "Kort text vad du gjort"**
-
-4.  Gå till punkt **2** tills du är klar.
-
-5.  Spara på servern, GitHub\
-    **git push**
-
-\
--
-
-# Exempel på arbetsflöden med git
-
-De färgade punkterna symboliserar en ny version (commit/push) i olika utvecklingsgrenar, branches.
-
-## Arbetet med git
-
-Här är **main (master) branch** den ***stabila*** koden som även skall ligga på webbservern.
-
-***Utvecklingen*** sker i en gren, branch, som brukar döpas till **dev**.
-
-När man under utvecklingen anser att koden i **dev** är stabil kan den "kopieras ner" i **main** branch, ***merge***. Därefter lägger man upp koden i **main-branch** på webbservern. Fortsatt utveckling sker nu i **dev** tills man åter är nöjd med koden.
-
-![](../.img/05-versionshantering/git-med-github-13.png)
-
-## Visualiserad arbetsgång
-
-![](../.img/05-versionshantering/git-med-github-14.png)
-
-# Git med Eclipse
-
-Eclipse använder en plugin för git, EGit. Denna är troligen redan installerad i Eclipse.
-
-En bra sida som beskriver hur du använder Git med Eclipse hittar du på [<u>https://www.vogella.com/tutorials/EclipseGit/article.html</u>](https://www.vogella.com/tutorials/EclipseGit/article.html)
-
-[^1]: [<u>https://www.vogella.com/tutorials/EclipseGit/article.html#configure-git-to-rebase-during-pull-operations</u>](https://www.vogella.com/tutorials/EclipseGit/article.html#configure-git-to-rebase-during-pull-operations)
+[^powershell]: I PowerShell fungerar `cd`, `ls`, `pwd` och `mkdir` som alias för motsvarande kommandon, men flaggorna skiljer sig. Där skriver du till exempel `ls -Force` i stället för `ls -a`. Git Bash har inget `sudo`.
+[^master]: Git döper fortfarande den första grenen till `master` om inget annat anges. Namnet ändras till `main` i Git 3.0; se [git init](https://git-scm.com/docs/git-init). GitHub bytte standardnamnet för nya repon till `main` i oktober 2020; se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Äldre material och skärmbilder visar därför ofta `master`.
+[^pull]: Utan inställningen stoppar `git pull` om din gren och fjärrgrenen har gått isär, och du får välja mellan sammanslagning och rebasering. Valet påverkar bara hur historiken ser ut. Se [git pull](https://git-scm.com/docs/git-pull).
+[^https]: GitHub tar sedan den 13 augusti 2021 inte emot kontots lösenord för Git över HTTPS. Över HTTPS loggar du i stället in med en personlig åtkomsttoken eller via Git Credential Manager. Se [GitHub Changelog](https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/).
+[^checkout]: Tidigare användes `git checkout` både för att byta gren och för att återställa filer, till exempel `git checkout cssextra` och `git checkout 36bcd7f index.html`. Sedan Git 2.23 finns de tydligare kommandona `git switch` och `git restore`. `git checkout` fungerar fortfarande. Se [git switch](https://git-scm.com/docs/git-switch) och [git restore](https://git-scm.com/docs/git-restore).
+[^force]: `git push -f`, eller `--force`, skriver över fjärrgrenen även om någon annan har laddat upp nya commits, som då försvinner. Se [git push](https://git-scm.com/docs/git-push).
+[^clean]: Med `git clean -xdf` tas även filer som `.gitignore` anger bort, till exempel `.env` och `node_modules`. Använd `-x` bara om du verkligen vill ta bort dem.
