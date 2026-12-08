@@ -1,60 +1,42 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i diagramteknik och generiska klasser
+kurs: programmering-2
+moment: 07-diagramteknik-och-generiska-klasser
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [programmering, uml, bedömning, gy25]
+---
 
-- Grunderna för klasserna, objekt, egenskaper och metoder.
+# Förmågor och innehåll i diagramteknik och generiska klasser
 
-- Arv, inkapsling och polymorfism.
+_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Skapande av klasser och objekt i ett objektorienterat programspråk utifrån tidigare analys och design.
+## Förmågor
 
-- Användning av klasser och att genom arv förändra beteende hos klasser som ingår i egna och andras klasshierarkier och standardbibliotek.
+Du läser och ritar klassdiagram som visar hur klasser samarbetar. Du använder diagrammet för att förklara arv, ägarskap och beroenden i ett program. I Java utvecklar och testar du en generisk klass med olika typargument och förklarar hur typkontroll och dynamisk bindning används.[^gy11]
 
-- Generiska klasser och metoder.
+## Centralt innehåll
 
-- Design av lämplig lösning ur föregående analys med lämpligt verktyg och metoder som klassdiagram.
+Momentet anknyter till följande delar av Programmering nivå 2 (PROG2000X).
 
-# Förmågor som tränas på momentet
+- Analys, nedbrytning och modellering av problem och design av lösningar.
+- Användning av modelleringsverktyg för att beskriva klasser och deras relationer.
+- Skapande och användning av klasser och objekt i ett objektorienterat programspråk.
+- Strukturering av kod och klasshierarkier.
+- Användning och testning av generiska klasser.
 
-<table style="width:99%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 26%" />
-<col style="width: 29%" />
-<col style="width: 28%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Förmåga/kunskap</strong></p></td>
-<td style="text-align: center;"><p><strong>E</strong></p></td>
-<td style="text-align: center;"><p><strong>C</strong></p></td>
-<td style="text-align: center;"><p><strong>A</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Planera</strong><br />
-(pseudokod och diagramteknik)</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>i samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>viss säkerhet</strong> lämpliga programspråk.</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>efter samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>viss säkerhet</strong> lämpliga programspråk.</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>efter samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>säkerhet</strong> lämpliga programspråk.</p></td>
-</tr>
-<tr>
-<td><p><strong>Begrepp</strong></p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med viss säkerhet</strong> datavetenskapliga begrepp.</p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med viss säkerhet</strong> datavetenskapliga begrepp.</p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med säkerhet</strong> datavetenskapliga begrepp.</p></td>
-</tr>
-<tr>
-<td><p><strong>programspråk, programmeringsparadigm</strong></p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust i program av <strong>enkel</strong> karaktär.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>god</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust i program av <strong>komplex</strong> karaktär.</p></td>
-</tr>
-<tr>
-<td><p><strong>OOP</strong></p></td>
-<td style="text-align: center;"><p>Eleven skapar <strong>med viss säkerhet</strong> enklare program med klasser där arv används i <strong>begränsad</strong> utsträckning.</p>
-<p>Eleven använder <strong>med viss säkerhet</strong> <strong>någon</strong> generisk klass.</p></td>
-<td style="text-align: center;"><p>Eleven skapar <strong>med viss säkerhet</strong> enklare program med klasser där arv används.</p>
-<p>Eleven använder <strong>med viss säkerhet</strong> <strong>några</strong> generiska klasser.</p></td>
-<td style="text-align: center;"><p>Eleven skapar <strong>med säkerhet</strong> enklare program med klasser där arv används i <strong>omfattande</strong> utsträckning.</p>
-<p>Eleven använder <strong>med säkerhet</strong> <strong>flera</strong> generiska klasser.</p></td>
-</tr>
-</tbody>
-</table>
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Dokument
+
+- [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
+
+[^gy11]: Originalet använde en matris för Programmering 2 (PRRPRR02) enligt Gy11. Se [kursens gemensamma betygskriterier](../01-repetition-av-java/betygskriterier.md) för Gy25.
