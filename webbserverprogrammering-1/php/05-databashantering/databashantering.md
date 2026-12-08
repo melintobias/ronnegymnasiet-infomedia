@@ -117,7 +117,7 @@ Filen skapar själv databasen `world` med alla tabeller.[^world]
 Skapa en användare som bara har rättigheter till databasen `world`. Det är vanligt att ge användaren samma namn som databasen.
 
 1. Öppna fliken **Användarkonton** (_User accounts_) på startsidan och klicka på **Lägg till användare** (_Add user account_).
-2. Fyll i användarnamnet `world`, välj **Vilken värd som helst** (_Any host_) och ange ett lösenord. Klicka på **Kör** (_Go_) längst ned på sidan.
+2. Fyll i användarnamnet `world` och välj **Vilken värd som helst** (_Any host_). Ange ett lösenord. Klicka på **Kör** (_Go_) längst ned på sidan.
 
    ![Formuläret Add user account med användarnamnet world, värden % (Any host) och ett lösenord som skrivs två gånger.](../../.img/05-databashantering/databashantering-lagg-till-anvandare.png)
 
@@ -135,7 +135,7 @@ Databasen `egytalk` används resten av kursen.
 
    Kollationeringen bestämmer hur text jämförs och sorteras. Med `utf8mb4_swedish_ci` sorteras Å, Ä och Ö som i svenskan. Andra språk sorterar på andra sätt.
 
-2. Klicka på `egytalk` i listan till vänster. Skriv `user` som tabellnamn under **Skapa tabell** (_Create table_), välj 5 kolumner och klicka på **Kör**.
+2. Klicka på `egytalk` i listan till vänster. Skriv `user` som tabellnamn under **Skapa tabell** (_Create table_). Välj 5 kolumner och klicka på **Kör**.
 3. Fyll i fälten enligt tabellen i [Tabeller](#tabeller). Välj `PRIMARY` som index för `uid` och `UNIQUE` för `username`. Klicka på **Spara** (_Save_). Du kan ändra strukturen i efterhand under fliken **Struktur** (_Structure_).
 4. Lägg till några poster under fliken **Lägg till** (_Insert_). Välj `UUID` under **Funktion** för `uid` och lämna värdet tomt. MariaDB skapar ett unikt id när posten sparas.[^uuid]
 
@@ -183,7 +183,7 @@ De fyra vanligaste satserna är
 - `UPDATE`, som ändrar en eller flera poster i en tabell.
 - `DELETE`, som tar bort en eller flera poster i en tabell.
 
-Eftersom `SELECT` är vanligast får den mest utrymme här. Öppna databasen `world`, klicka på tabellen `city` och välj fliken **SQL**. Kör frågorna nedan en i taget och titta på resultatet.
+Eftersom `SELECT` är vanligast får den mest utrymme här. Öppna databasen `world` och klicka på tabellen `city`. Välj fliken **SQL**. Kör frågorna nedan en i taget och titta på resultatet.
 
 ```sql
 SELECT * FROM city;
