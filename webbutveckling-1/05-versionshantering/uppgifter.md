@@ -1,39 +1,51 @@
-# Teoriuppgifter
+---
+titel: Uppgifter om versionshantering
+kurs: webbutveckling-1
+moment: 05-versionshantering
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [git, github, versionshantering]
+---
 
-1.  Vad är git?
+# Uppgifter om versionshantering
 
-2.  Vad är Gitea och GitHub?
+_Webbutveckling 1 · Moment 5 · Versionshantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Förklara begreppen
+## Teori
 
-    1.  staging area
+Använd genomgången [Git med GitHub](git-med-github.md) och svara med egna ord.
 
-    2.  local repository
+1. Vad är Git?
+2. Vad är Gitea och GitHub?
+3. Förklara begreppen:
+   1. staging area
+   2. lokalt repo (*local repository*)
+   3. fjärrepo (*remote repository*)
+4. Vad gör följande Git-kommandon?
+   1. `add`
+   2. `commit`
+   3. `push`
+   4. `pull`
+   5. `branch`
+   6. `switch`
+   7. `merge`
 
-    3.  remote repository
+## Praktisk uppgift
 
-4.  Vad gör följande kommandon i Git
+Använd Git och GitHub i ett av dina projekt.
 
-    1.  add
+När du redovisar visar du hur arbetet går till under utvecklingen. Visa att du kan använda kommandona i teorifråga 4 i praktiken.
 
-    2.  commit
+## Läs mer
 
-    3.  push
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-    4.  pull
+### Externa resurser
 
-    5.  branch
-
-    6.  switch
-
-    7.  merge
-
-# Praktisk uppgift
-
-### Uppgift 1
-
-Implementera Git och GitHub i ett av dina projekt.
-
-När du redovisar skall du visa hur arbetet går till under utveckling. Du skall visa att du kan praktiskt använda kommandona i uppgift 4 ovan.
-
-###
+- [Pro Git om grunderna i Git](https://git-scm.com/book/sv/v2/Grunderna-i-Git-Skaffa-ett-Git%e2%80%91kodf%c3%b6rr%c3%a5d) visar hur du skapar ett repo och sparar ändringar.
