@@ -4,6 +4,7 @@ _Programmering 1 · Moment 1 · Introduktion_
 
 ## Innehåll
 
+- [Introduktion till Programmering 1](introduktion-till-programmering.md) (genomgång)
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
 
 ## Läs mer
