@@ -41,7 +41,28 @@ En socket är en ändpunkt för kommunikation mellan två program i ett nätverk
 3. Servern accepterar anslutningen och skapar en egen `Socket` för kommunikationen med klienten.
 4. Servern skapar en ny `Socket` för varje klient som ansluter.
 
-![Tre klienter med var sin socket. Pilar går till servern, där en ServerSocket har skapat Socket 1, 2 och 3, en för varje klient.](../.img/10-kommunikation-over-internet/kommunikation-over-internet-sockets.png)
+```mermaid
+flowchart LR
+    subgraph k3[Klient 3]
+        ks3[Socket]
+    end
+    subgraph k2[Klient 2]
+        ks2[Socket]
+    end
+    subgraph k1[Klient 1]
+        ks1[Socket]
+    end
+    subgraph server[Server]
+        s3[Socket 3]
+        s2[Socket 2]
+        s1[Socket 1]
+        ss[ServerSocket]
+    end
+    ks3 <--> s3
+    ks2 <--> s2
+    ks1 <--> s1
+    s3 & s2 & s1 ~~~ ss
+```
 
 Till varje socket kopplar du två strömmar: en för att läsa och en för att skriva.
 
@@ -515,7 +536,64 @@ switch (cmd) {
 
 ### Serverns struktur
 
-![UML-diagram över servern: GameServer skapar en PlayerThread per klient. PlayerThread har en Player och en gemensam tabell med alla PlayerThread och använder enum-typen Command.](../.img/10-kommunikation-over-internet/kommunikation-over-internet-uml-server.png)
+```mermaid
+classDiagram
+    class GameServer {
+        -port : int
+        -listener : ServerSocket
+        +GameServer(int)
+        +listenToConnections()
+        +main(String[])$
+    }
+    class Command {
+        <<enum>>
+        MOVE
+        HIT
+        DEAD
+        CONNECTED
+        NEW_PLAYER
+        GET_ALL
+        UPDATE_ALL
+        REMOVE
+    }
+    class PlayerThread {
+        -player : Player
+        -socket : Socket
+        -in : BufferedReader
+        -out : PrintWriter
+        -playerMap : HashMap~Integer, Player~$
+        -newPlayerID : int
+        -quit : boolean
+        +PlayerThread(Socket)
+        +notifyAllClients(Command)
+        +notifyMyClient(Command)
+        +exeCommand()
+        +getPrintWriter() PrintWriter
+        +run()
+        +closeConnection()
+        +toString() String
+    }
+    class Player {
+        -playerID : int
+        -xPos : int
+        -yPos : int
+        -health : int
+        -area : Rectangle
+        +Player(int, int, int, int)
+        +Player(int, int, int, int, Rectangle)
+        +update(int)
+        +update(int, int)
+        +update(int, int, int)
+        +getArea() Rectangle
+        +collision(Player) boolean
+        +getID() int
+        +toString() String
+    }
+    GameServer "1" .. "0..n" PlayerThread
+    PlayerThread .. Command
+    PlayerThread "1" --o "0..n" PlayerThread
+    PlayerThread --* "1" Player
+```
 
 Diagrammet visar originalets klasser. Koden nedan skiljer sig på några punkter, som fotnoterna beskriver.
 
@@ -776,7 +854,98 @@ Spelet är mycket enkelt och har många brister. Tanken är att du får en stomm
 
 ### Klientens struktur
 
-![UML-diagram över klienten: GameMain skapar GameFrame och GameController. GameController har en Communicator, en tabell med Player-objekt och en ClientPlayer, som ärver från Player.](../.img/10-kommunikation-over-internet/kommunikation-over-internet-uml-klient.png)
+```mermaid
+classDiagram
+    class Command {
+        <<enum>>
+        MOVE
+        HIT
+        DEAD
+        CONNECTED
+        NEW_PLAYER
+        GET_ALL
+        UPDATE_ALL
+        REMOVE
+    }
+    class GameMain {
+        +gameController : GameController
+        +gameFrame : GameFrame
+        +host : String
+        +GameMain()
+        +main(String[])$
+    }
+    class GameController {
+        -gameFrame : GameFrame
+        -communicator : Communicator
+        -playerMap : HashMap~Integer, Player~
+        -me : ClientPlayer
+        +GameController(GameFrame, String)
+        +closeConnection()
+        +run()
+        +update(long)
+        +updatePlayerMap(String)
+    }
+    class Communicator {
+        -socket : Socket
+        -port : int
+        -host : String
+        -in : BufferedReader
+        -out : PrintWriter
+        -gameController : GameController
+        -quit : boolean
+        +Communicator(GameController, String, int)
+        +notifyServer(Command, String)
+        +notifyServer(Command)
+        +closeConnection()
+        +run()
+    }
+    class GameFrame {
+        -gameCanvas : Canvas
+        -backBuffer : BufferStrategy
+        -keyDown : HashMap~String, Boolean~
+        -canvasDimension : Dimension
+        +GameFrame()
+        +createWindow()
+        +render(HashMap~Integer, Player~)
+        +keyPressed(KeyEvent)
+        +keyReleased(KeyEvent)
+        +getCanvasDimension() Dimension
+    }
+    class Player {
+        -playerID : int
+        #xPos : double
+        #yPos : double
+        -health : int
+        -color : Color
+        +Player()
+        +setColor(Color)
+        +update(int)
+        +update(int, int)
+        +update(int, int, int)
+        +draw(Graphics2D)
+        +toString() String
+    }
+    class ClientPlayer {
+        -dx : int
+        -dy : int
+        -xLast : int
+        -yLast : int
+        -speed : int
+        +ClientPlayer(int, int, int, int)
+        +update(double)
+        +setDirectionX(int)
+        +setDirectionY(int)
+    }
+    Command .. GameController
+    GameMain --* GameController
+    GameController --* Communicator
+    GameMain --* GameFrame
+    GameController --o GameFrame
+    GameController --o Player
+    GameController --* ClientPlayer
+    GameFrame -- Player
+    Player <|-- ClientPlayer
+```
 
 - **`GameMain`** startar spelet. Först frågar en dialogruta efter spelserverns adress. Sedan skapas objekt av `GameFrame` och `GameController`.
 - **`GameFrame`** liknar fönstren från spelprogrammeringen. Metoden `render` tar emot en tabell med alla spelare som ska ritas. Spelarna lagras i en `HashMap`, eftersom spelet hela tiden uppdaterar enskilda spelare och en `HashMap` hittar en spelare snabbare än en `ArrayList`. Spelloopen ligger i `GameController`.
