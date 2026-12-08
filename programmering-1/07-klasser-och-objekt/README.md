@@ -5,6 +5,7 @@ _Programmering 1 · Moment 7 · Klasser och objekt_
 ## Innehåll
 
 - [Klasser och objekt](klasser-och-objekt.md) (genomgång)
+- [Uppgifter om klasser och objekt](uppgifter.md) (uppgift)
 
 ## Läs mer
 
