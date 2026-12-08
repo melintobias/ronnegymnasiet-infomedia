@@ -66,7 +66,7 @@ På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma p�
 ### Uppgift 4 (endast TE)
 
 1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
-2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på [docker-lemp](https://github.com/ByHe/docker-lemp).
+2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x).
 3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git. Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 4. Skapa grenen `dev` och pusha den till GitHub:
 
