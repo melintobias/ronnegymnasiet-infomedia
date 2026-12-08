@@ -1,65 +1,46 @@
 # Bidra
 
-## Konventioner
-- Dokument skrivs i Markdown.
-- Mappnamn är slugs med gemener, utan mellanslag eller bokstäverna Å, Ä och Ö.
-- Filreferenser är relativa, om inte annat anges.
-- Kod formateras med områdets standardverktyg, t.ex. Prettier (frontend) och Ruff (Python).
+## Förslag
 
-## Skrivregler
+Har du förslag på hur kursmaterialet kan förbättras? Skapa ett ärende eller öppna en pull request på GitHub.
 
-Samtliga dokument följer dessa källor i följande företrädesordning:
+## Katalogstruktur
 
-1. [IT-ord](https://it-ord.computersweden.se/): för svenska IT-termer och översättning från engelska.
-2. [Myndigheternas skrivregler](https://www.isof.se/utforska/publikationer/publikationer/2014-01-01-myndigheternas-skrivregler): för övriga skrivfrågor.
-3. [Google Style Guides](https://google.github.io/styleguide/): för kodstil och teknisk formatering.
+En vanlig sökväg för ett moment är `<kurs>/<nn>-<moment>/`, till exempel `webbutveckling-1/02-html-grunder/`.
 
-## Struktur
+### Moment
 
-```
-<kurs>/<nn>-<moment>/
-```
+Ge varje momentkatalog ett tvåsiffrigt nummerprefix, som i `01-formular-och-php`. Stäm av nya momentnummer före första commit. Använd momentkatalogens fullständiga namn för dess bildkatalog under `<kurs>/.img/`.
 
-Till exempel `webbutveckling-1/02-html-grunder/`. Varje moment har en `README.md` med dokumentlista och gemensamma länkar.
+Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/moment-readme.md). Momentöversikten skrivs utan frontmatter.
 
-## Ny kurs
-Varje kurs bearbetas i en egen T3-tråd och worktree. Starta tråden med skillen [`ny-kurstrad`](.claude/skills/ny-kurstrad/SKILL.md).
+### Extra
 
-Varje kurs har en `README.md` utan frontmatter, som momentens. Den innehåller kursens namn som rubrik, en synlig rad (`_Kurs · Planering_`), en tabell under `## Moment` med vecka, länk till momentets README och prov, samt kursens gemensamma [Läs mer](#läs-mer).
+Använd `extra/<grupp>/` enbart för resurser som saknas på andra ställen i repositoriet. Ge gruppen samma katalogstruktur som ett moment och använd gruppens namn som katalognamn, utan nummerprefix. Länka relativt till resurser som redan finns i repositoriet.
 
-Kursens README länkar till `planering.md` i kursroten. Planeringsdokumentet återger originalets ordning, veckor, prov och resurser och anger vilken version det bygger på. Länka migrerade resurser relativt och behåll originallänkarna till övrigt material.
+### Ny kurs
 
-Skriv avbrott och andra notiser som inte hör till momenten i kursiv stil i kursöversikter och planeringar, till exempel `*Påsklov*`.
+Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-readme.md). Kursöversikten skrivs utan frontmatter.
 
-## Moment
-Följ kursplaneringens numrering, även när den börjar på 0. Sätt ett tvåsiffrigt prefix på momentets mappnamn, som `01-formular-och-php`. Använd samma namn för momentets bildmapp under `.img`. Om ett moment saknar nummer i planeringen, stäm av numret före första commit.
+Lägg kursens aktuella planering i `planering.md` i kursroten och länka dit från kursens `README.md`. Ange vilken period planeringen gäller samt momentens ordning, veckor, prov och resurser.
 
-I Webbserverprogrammering 1 ligger PHP-, Node.js- och Python-momenten under `php/`, `nodejs/` respektive `python/`. Kursens README och `.img` ligger kvar i kursroten. Använd `--extract-media=../../.img/<moment>` när du konverterar ett dokument från en momentmapp i `php/`, `nodejs/` eller `python/`.
-
-Varje moment har en `README.md` utan frontmatter. Den innehåller momentets namn som rubrik, en synlig rad (`_Kurs · Moment 3 · Moment_`), en lista över dokumenten i planeringens ordning under `## Innehåll` (`- [Titel](fil.md) (typ)`) och momentets gemensamma [Läs mer](#läs-mer).
-
-## Extra
-`extra/<grupp>/` innehåller bara resurser som inte finns någon annanstans. Mappen har samma uppbyggnad som ett moment men utan nummerprefix. I metadata är `kurs` `extra` och `moment` gruppens mappnamn. Scope är `extra,<grupp>`. Resurser som redan finns i en kurs länkas relativt i stället för att bearbetas igen.
+Skriv avbrott och andra notiser som inte hör till momenten i kursöversikter och planeringar med kursiv stil, till exempel `*Påsklov*`.
 
 ## Material
-- Material är allt som kursplaneringen länkar till och allt som det materialet bygger på, t.ex. länkad kod, även om det saknas i planeringen.
-- Ren fördjupning länkas under [Läs mer](#läs-mer).
-- Kod läggs i `<moment>/kod/<namn>/` och görs körbar när det går.
+
+- Repositoriet är den kanoniska källan för kursmaterialet. Här ingår materialet i kursplaneringen och det som behövs för att använda det, till exempel tillhörande kod.
+- Länka till fördjupning under [`Läs mer`](#läs-mer).
+- Lägg kod i `<momentkatalog>/kod/<namn>/` och gör den körbar när det går.
 
 ## Nytt dokument
-Varje dokument läggs till i tre commits:
 
-1. `docs`: originalfilen, oförändrad.
-2. `chore`: råkonvertering till Markdown som ersätter originalet. Kör kommandot i dokumentets mapp:
-   `pandoc <original> -t gfm --wrap=none --extract-media=../.img/<moment> --lua-filter=<repo>/.verktyg/markdown-bilder.lua -o <dokument>.md`
-3. `docs`: bearbetad version.
+1. Skapa dokumentet i rätt katalog enligt [`Konventioner`](#konventioner) och [`Skrivregler`](#skrivregler). Lägg till [`Metadata`](#metadata).
+2. Samla kompletterande länkar enligt [`Läs mer`](#läs-mer). Spara dokumentets bilder i momentets bildkatalog och ge dem beskrivande namn enligt `<dokument>-<beskrivning>.<filändelse>`. Placera bilderna där de hör hemma i texten och utelämna rent dekorativa bilder.
+3. Lägg till dokumentet i momentets `README.md` om det hör till ett moment. Spara ändringen enligt [`Commits`](#commits).
 
-Bilderna hamnar i `<kurs>/.img/<moment>/`. Filtret [`markdown-bilder.lua`](.verktyg/markdown-bilder.lua) döper om dem till `<dokument>-<n>.<ext>` och skriver dem som Markdown i stället för HTML. I bearbetningen får bilderna beskrivande namn (`<dokument>-<beskrivning>.<ext>`) och placeras där de hör hemma i texten. Rent dekorativa bilder tas bort.
+### Metadata
 
-För en kursplanering från en publicerad webbsida sparas originalet som `<kurs>/planering.html` och råkonverteras med `--extract-media=.img/planering` från kursroten.
-
-## Metadata
-Varje dokument inleds med YAML-frontmatter och en synlig rad under rubriken:
+Inled kursdokumentet med ett metadatablock i YAML. Lägg till den synliga metadataraden under dokumentets huvudrubrik.
 
 ```markdown
 ---
@@ -82,46 +63,60 @@ taggar: [html, semantik]
 _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 ```
 
-- `kurs` och `moment` är mappnamnen. I den synliga raden skrivs momentnumret utan inledande nolla.
+- Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`. Skriv momentnumret utan inledande nolla i den synliga raden.
 - Kursplaneringen använder `typ: planering` och utelämnar `moment` eftersom den gäller hela kursen.
-- `typ` är ett av: `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd`, `planering`.
-- Originalförfattaren är Henrik Bygren, om inte annat framgår av dokumentet.
+- I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
+- Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
 - Varje namn länkar till personens GitHub-profil.
 
-## Läs mer
-Kompletterande länkar samlas under `## Läs mer`. Länkar som gäller hela momentet, t.ex. momentets filmer och presentationer, står en gång i momentets `README.md`. Länkar som bara gäller ett dokument står i dokumentets egen korta `## Läs mer`, sist i dokumentet (före fotnoterna). Den inleds med en hänvisning till README:
+### Läs mer
+
+Samla kompletterande länkar under `## Läs mer`. Lägg länkar som gäller hela momentet i momentets `README.md`. Lägg länkar som gäller ett enskilt dokument sist i dokumentet, före eventuella fotnoter. Inled det avsnittet med en hänvisning till momentets `README.md`.
 
 ```markdown
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 ```
 
-Momentets egna dokument länkas bara under Läs mer med ankare till ett visst avsnitt, eftersom README listar dem. Länkarna grupperas under H3-rubriker i denna ordning; tomma grupper utelämnas:
+Länka till momentets egna dokument under `Läs mer` endast när länken pekar på ett visst avsnitt. Dokumenten listas redan i momentets `README.md`. Gruppera länkarna under rubriker på nivå tre i följande ordning. Utelämna tomma grupper.
 
-1. Filmer
-2. Presentationer
-3. Dokument
-4. Kod och filer
-5. Externa resurser
+1. `Filmer`
+2. `Presentationer`
+3. `Dokument`
+4. `Kod och filer`
+5. `Externa resurser`
 
 ```markdown
 ## Läs mer
 
 ### Filmer
 
-- [HTML5 repetition](https://youtu.be/64cX01eT9xg): Repetition av HTML5-strukturen från Webbutveckling 1.
+- [HTML5 repetition](https://youtu.be/64cX01eT9xg) repeterar HTML5-strukturen från Webbutveckling 1.
 
 ### Externa resurser
 
-- [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass-syntaxen.
+- [Sass-guiden](https://sass-lang.com/guide) introducerar Sass-syntaxen.
 ```
 
-- Varje länk har en beskrivande titel och en mening om vad den tar upp.
-- Material som finns i repot länkas relativt. Övrigt länkas med originallänken tills materialet migrerats.
+Ge varje länk en beskrivande titel och en mening om vad den tar upp.
 
-## Modernisering
-Befintligt material granskas regelbundet med skillen [`modernisera`](.claude/skills/modernisera/SKILL.md), som öppnar en PR per moment på grenen `modernisera/<kurs>/<moment>`.
+## Konventioner
+
+- Skriv kursdokument i Markdown.
+- Skriv katalognamn med gemener och skilj ord åt med bindestreck. Återge Å, Ä och Ö som `a`, `a` respektive `o`, som i `01-formular-och-php`.
+- Använd relativa länkar till filer i repositoriet.
+- Använd projektets formateringsverktyg när ett sådant anges. Följ annars kodexemplets befintliga stil.
+
+## Skrivregler
+
+Följ källorna i denna ordning.
+
+1. [IT-ord](https://it-ord.computersweden.se/) för svenska IT-termer och översättningar från engelska.
+2. [Myndigheternas skrivregler](https://www.isof.se/utforska/publikationer/publikationer/2014-01-01-myndigheternas-skrivregler) för övriga skrivfrågor.
+3. [Google Style Guides](https://google.github.io/styleguide/) för kodstil och teknisk formatering.
+
+Skriv ut ord och uttryck i löptext. Använd vid behov de förkortningar som rekommenderas i *Myndigheternas skrivregler*. Sätt backticks runt sökvägar och rubriknamn när du hänvisar till dem, även i commitmeddelanden.
 
 ## Framstegsspårare
 
@@ -140,17 +135,18 @@ Beskriv uppföljning och konsekvens i `anteckning`. För en belagd avvikelse, an
 GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) när en ändring där når `main`. Registret ska bara innehålla uppgifter och källhänvisningar som kan visas offentligt.
 
 ## Commits
-[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) på svenska, med scope `kurs,moment`:
+
+Skriv commitmeddelanden på svenska enligt [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) och använd `kurs,moment` som scope.
 
 ```
-docs(webutv1,html): modernisera introduktion till HTML
+docs(webutv1,html): uppdatera `html-grunder.md`
 ```
 
-Kursnivån (`1`) skrivs direkt efter förkortningen (`webutv`): `webutv1`
-
-Momentets förkortning i scope hämtas från tabellen utan hänsyn till mappens nummerprefix.
+Skriv kursnivån direkt efter kursförkortningen, som i `webutv1`. Hämta momentförkortningen från tabellen utifrån katalognamnet utan nummerprefix.
 
 För kursplaneringar består scope av kursförkortningen och kursnivån, till exempel `docs(webutv1): bearbeta kursplaneringen`.
+
+Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens förkortning från momenttabellen.
 
 | Kurs                    | Förkortning |
 |-------------------------|-------------|
@@ -207,3 +203,25 @@ För kursplaneringar består scope av kursförkortningen och kursnivån, till ex
 | `sveltekit` | `svkit` |
 | `sveltekit-api` | `svapi` |
 | `versionshantering` | `git` |
+
+## Modernisering
+
+Granska befintligt material regelbundet med arbetsflödet [`modernisera`](.claude/skills/modernisera/SKILL.md). Öppna en pull request per moment från grenen `modernisera/<kurs>/<moment>`.
+
+## Initial migration
+
+Lägg till varje dokument från det tidigare kursmaterialet i tre commits enligt [`Commits`](#commits).
+
+1. Spara den oförändrade källfilen i en `docs`-commit.
+2. Ersätt källfilen med den råkonverterade Markdown-filen i en `chore`-commit.
+3. Bearbeta dokumentet enligt [`Nytt dokument`](#nytt-dokument) och spara den färdiga versionen i en `docs`-commit. Ange Henrik Bygren som ursprunglig författare om källan saknar en annan författarangivelse.
+
+Kör Pandoc från dokumentets katalog. Ersätt `<bildkatalog>` med den relativa sökvägen till bildkatalogen, vanligen `../.img/<momentkatalog>/`. Ange repositoriets rotkatalog som `<repositorium>`.
+
+```sh
+pandoc "<källfil>" -t gfm --wrap=none --extract-media="<bildkatalog>" --lua-filter="<repositorium>/.verktyg/markdown-bilder.lua" -o "<dokument>.md"
+```
+
+Pandoc extraherar bilderna till den angivna katalogen. Filtret [`markdown-bilder.lua`](.verktyg/markdown-bilder.lua) namnger de extraherade bilderna enligt `<källfilens basnamn>-<nummer>.<filändelse>` och skriver bildreferenser i Markdown.
+
+Vid migration av en publicerad kursplanering sparar du källfilen som `<kurs>/planering.html`. Kör konverteringen från kursroten med `--extract-media=.img/planering` och `-o planering.md`. Ersätt länkar till material som har migrerats med relativa länkar. Behåll källans länkar till material som fortfarande ligger utanför repositoriet.
