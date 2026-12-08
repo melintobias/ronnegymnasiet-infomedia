@@ -1,0 +1,20 @@
+#largeImg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 2px solid gray;
+}
+
+ul#thumbs {
+  padding: 0;
+}
+
+ul#thumbs li {
+  list-style-type: none;
+  display: inline-block;
+  border: 2px solid gray;
+}
+
+ul#thumbs li img {
+  display: block; /* Tar bort utrymmet under bilden */
+}

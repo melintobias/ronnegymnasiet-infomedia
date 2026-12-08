@@ -1,626 +1,468 @@
-**DOM** är en förkortning av Dokument Objekt Modellen och definierar objekt och egenskaper för alla html element. DOM är standardiserat av [<u>W3C</u>](https://www.w3.org/).
+---
+titel: DOM och JavaScript
+kurs: webbutveckling-1
+moment: 06-javascript
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [javascript, dom, händelser, formulär]
+---
 
-När webbläsaren läser in en html-sida så skapar den en dokumentobjektmodell av sidan i form av en trädstruktur.
+# DOM och JavaScript
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 45%" />
-<col style="width: 51%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em>&lt;!DOCTYPE html&gt;</em></p>
-<p><strong>&lt;html&gt;</strong></p>
-<p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;title&gt;</strong></p>
-<p>JavaScript och DOM</p>
-<p><strong>&lt;/title&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;h1&gt;</strong>Rubrik 1<strong>&lt;/h1&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Lite text i ett stycke<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;p&gt;</strong>Lite mer text<strong>&lt;/p&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-<p><strong>&lt;/html&gt;</strong></p></td>
-<td><p><img src="../.img/06-javascript/dom-och-javascript-1.png" /></p></td>
-</tr>
-</tbody>
-</table>
+_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**\
-JavaScript** är ett klientskriptspråk, detta innebär att webbläsaren exekverar programmet. Med JavaScript kan man dynamiskt påverka dokumentobjektens olika egenskaper samt avläsa händelse som “musklick”. JavaScript är en dialekt av det standardiserade språket ***ECMAScript**.* <span class="mark"></span>
+Momentet ger en orientering om hur JavaScript fungerar och kan användas på en webbsida. Filmen [JavaScript och DOM, introduktion](https://youtu.be/BuRAzVTySSs) ger en överblick.
 
-<span class="mark">Se filmen "[<u>JavaScript och DOM Introduktion</u>](https://youtu.be/BuRAzVTySSs)".</span>
+## DOM
 
-***<span class="mark">Syftet med detta moment är endast att ge en orientering på hur JavaScript kan användas och fungerar.</span>***
+**DOM** (*Document Object Model*, dokumentobjektmodellen) beskriver ett HTML-dokument som objekt med egenskaper och metoder. När webbläsaren läser in en sida bygger den ett träd av noder där varje element är en nod. DOM standardiseras av WHATWG.[^w3c] [DOM-standarden](https://dom.spec.whatwg.org/) och [MDN om DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
 
-# 1 Funktioner/Metoder [![](../.img/06-javascript/dom-och-javascript-2.png)](https://youtu.be/cGwtrT4RTlE)
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <title>JavaScript och DOM</title>
+  </head>
+  <body>
+    <h1>Rubrik 1</h1>
+    <p>Lite text i ett stycke</p>
+    <p>Lite mer text</p>
+  </body>
+</html>
+```
 
-I JavaScript används funktioner, ***function***. Funktioners motsvarighet i Java heter ***metoder*** och fungerar på samma sätt. Kod som skrivs inuti en funktion körs endast då den anropas. Funktioner kan även ta emot parametrar och returnera värden.
+Sidan ovan ger följande träd. Mellanrum mellan taggarna blir också textnoder, men de är utelämnade här.
 
-Nedan följer 3 exempel med funktioner och hur dessa anropas. För att se hur dessa funktioner implementeras i praktiken kan ni se i filmen "[<u>Praktisk JavaScript 1</u>](https://youtu.be/cGwtrT4RTlE)" i planeringen.
+```text
+document
+└── html
+    ├── head
+    │   ├── meta
+    │   └── title
+    │       └── "JavaScript och DOM"
+    └── body
+        ├── h1
+        │   └── "Rubrik 1"
+        ├── p
+        │   └── "Lite text i ett stycke"
+        └── p
+            └── "Lite mer text"
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><em>/**</em></p>
-<p><em>* funktion som skriver ut ett namn</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>printMyName</em>(){</p>
-<p><em><strong>document</strong></em>.write(<strong>"Henrik Bygren"</strong>);</p>
-<p>}</p>
-<p><em>printMyName</em>(); <em>// funktionen printName anropas</em></p></td>
-</tr>
-</tbody>
-</table>
+## JavaScript
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><em>/**</em></p>
-<p><em>* funktion som skriver ut ett namn</em></p>
-<p><em>* tar emot parametern name</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>printName</em>(name){</p>
-<p><em><strong>document</strong></em>.write(name + <strong>"&lt;br&gt;"</strong>);</p>
-<p>}</p>
-<p><em>printName</em>(<strong>"Lisa Larsson"</strong>); <em>// funktionen printName anropas</em></p></td>
-</tr>
-</tbody>
-</table>
+**JavaScript** är ett programspråk som webbläsaren kör. Med JavaScript kan du läsa och ändra objekten i DOM och reagera på händelser, till exempel när någon klickar på ett element. JavaScript följer standarden **ECMAScript** (ECMA-262).[^klient] [ECMAScript-specifikationen](https://tc39.es/ecma262/) och [MDN om JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><em>/**</em></p>
-<p><em>* funktion som adderar två tal och returnerar summan</em></p>
-<p><em>* tar emot parametrarna t1 och t2.</em></p>
-<p><em>* Dessa summeras och returneras</em></p>
-<p><em>*/</em></p>
-<p><strong>function</strong> <em>add</em>(t1, t2){</p>
-<p><strong>let</strong> sum = t1 + t2;</p>
-<p><strong>return</strong> sum;</p>
-<p>}</p>
-<p><em>// anropar funktionen add med talen 4 och 3</em></p>
-<p><em>// resultatet sparas i variabeln summa.</em></p>
-<p><strong>let <em>summa </em></strong>= <em>add</em>(4, 3);</p>
-<p><em><strong>document</strong></em>.write(<em><strong>summa</strong></em>); <em>// skriver ut summan av talen 4 och 3.</em></p></td>
-</tr>
-</tbody>
-</table>
+## Funktioner
 
-# 2 JavaScript som påverkar DOM-objekt [![](../.img/06-javascript/dom-och-javascript-2.png)](https://youtu.be/Q_q3p4p-Ywg)
+En **funktion** är ett namngivet kodblock som körs först när den anropas. Den kan ta emot **parametrar** och lämna tillbaka ett värde med `return`.[^java] Filmen [Praktisk JavaScript 1, Funktioner](https://youtu.be/cGwtrT4RTlE) visar exemplen i praktiken. `console.log()` skriver till konsolen i webbläsarens utvecklarverktyg, som du oftast öppnar med F12.[^write] [MDN om funktioner](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions).
 
-JavaScript kan infogas på samma sätt som css i ett html-dokument. Bäst är liksom *css* att läsa in koden från en separat fil i *head-taggen*.
+```js
+/**
+ * Skriver ut ett namn.
+ */
+function printMyName() {
+  console.log("Henrik Bygren");
+}
 
-Skapa ett nytt projekt eller katalog där du gör tester. Skapa en fil ***index.html***, om fantasin tryter så kopiera koden från färstasidan med följande tillägg i *head*. Se dock till att ha minst två p-element.
+printMyName(); // Anropar funktionen printMyName
+```
 
-|                                               |
-|:----------------------------------------------|
-| **\<script** src="script.js"**\>\</script\>** |
+```js
+/**
+ * Skriver ut namnet som skickas med i parametern name.
+ */
+function printName(name) {
+  console.log(name);
+}
 
-## 2.1 Ändra ett elements innehåll
+printName("Lisa Larsson"); // Anropar funktionen printName
+```
 
-Skapa nu filen ***script.js*** med följande innehåll
+```js
+/**
+ * Adderar talen t1 och t2 och returnerar summan.
+ */
+function add(t1, t2) {
+  const sum = t1 + t2;
+  return sum;
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>function</strong> init<strong>(){</strong></p>
-<p>document<strong>.</strong>getElementsByTagName<strong>(</strong>'p'<strong>)[0].</strong>innerHTML <strong>=</strong>"Punkt saknades..."<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p>window<strong>.</strong>onload <strong>=</strong> init<strong>;</strong></p></td>
-</tr>
-</tbody>
-</table>
+// Anropar add med talen 4 och 3 och sparar resultatet i summa
+const summa = add(4, 3);
+console.log(summa); // Skriver ut 7
+```
 
-Först skapar vi en funktion med namnet ***init***. Sista raden är viktig, då den ser till att anropa funktionen *init* då hela sidan är laddad av webbläsaren. Detta är viktigt eftersom vi inte kan påverka sidan innan alla html-element är inlästa (laddade).
+Deklarera variabler med `const` när de behåller sitt värde och med `let` när de ska få nya värden. [MDN om const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) och [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
 
-I funktionen init skriver vi
+## JavaScript som påverkar DOM
 
-|  |
-|----|
-| document**.**getElementsByTagName**(**'p'**)\[0\].**innerHTML **=**"Punkt saknades..."**;** |
+Filmen [Praktisk JavaScript 2, DOM](https://youtu.be/Q_q3p4p-Ywg) visar avsnittet i praktiken.
 
-Denna rad hämtar alla p-element och ändrar 1:a p-elementets innehåll till “Punkt saknades…". Där av **\[0\]** som talar om att det är det första p-elementet.
+Precis som CSS kan JavaScript läsas in från en separat fil. Skapa en mapp för dina tester och en fil `index.html`. Använd gärna sidan i [avsnittet om DOM](#dom) och se till att den har minst två `p`-element. Lägg till följande rad i `head`:
 
-Ändra till **\[1\]** på samma rad. Vad händer, och varför?
+```html
+<script src="script.js" defer></script>
+```
 
-Vanligt är att man ger de element man vill påverka ett index, ***id***. Sätt ett *id* på valfritt element. Jag väljer första p-taggen och sätter *id = “p1”*.
+`defer` gör att skriptet körs först när webbläsaren har läst in hela HTML-dokumentet. Annars skulle skriptet köras innan elementen i `body` finns.[^onload] [MDN om script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script).
 
-|                                                         |
-|:--------------------------------------------------------|
-| **\<p** id = 'p1'**\>**Lite text i ett stycke**\</p\>** |
+### Ändra ett elements innehåll
 
-För att ändra innehållet på p-elementet med *id=p1* skriver vi
+Skapa filen `script.js` med följande innehåll:
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>function</strong> init<strong>(){</strong></p>
-<p>document<strong>.</strong>getElementById<strong>(</strong>'p1'<strong>).</strong>innerHTML <strong>=</strong>"Punkt saknades..."<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p>window<strong>.</strong>onload <strong>=</strong> init<strong>;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```js
+document.querySelectorAll("p")[0].textContent = "Punkt saknades...";
+```
 
-I och med att ett ***id*** endast kan förekomma en gång till endast ett element så returneras objektet direkt och inte i en array.
+`querySelectorAll("p")` hämtar alla `p`-element med en CSS-väljare. Resultatet är en lista där `[0]` är det första elementet. Raden ändrar alltså texten i det första stycket till ”Punkt saknades...”.[^gebtn] `textContent` ändrar elementets text. [MDN om querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll) och [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent).
 
-## 2.2 Ändra ett elements stilmall
+Ändra till `[1]` på samma rad. Vad händer, och varför?
 
-Det är möjligt att ändra ett elements stilmall m.h.a. JavaScript.
+Det är vanligt att ge det element du vill påverka ett `id`. Sätt `id="p1"` på det första stycket:
 
-Skriv in följande i funktionen *init*
+```html
+<p id="p1">Lite text i ett stycke</p>
+```
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>document<strong>.</strong>getElementById<strong>(</strong>"p1"<strong>).</strong>style<strong>.</strong>color <strong>=</strong> "Red"<strong>;</strong></p>
-<p>document<strong>.</strong>getElementById<strong>(</strong>"p1"<strong>).</strong>style<strong>.</strong>background <strong>=</strong> "Green"<strong>;</strong></p>
-<p>document<strong>.</strong>getElementById<strong>(</strong>"p1"<strong>).</strong>style<strong>.</strong>fontFamily <strong>=</strong> "Arial"<strong>;</strong></p>
-<p>document<strong>.</strong>getElementsByTagName<strong>(</strong>"h1"<strong>)[0].</strong>style<strong>.</strong>fontSize <strong>=</strong> "small" <strong>;</strong></p></td>
-</tr>
-</tbody>
-</table>
+Hämta sedan elementet med `#` före namnet, som i CSS:
 
-och testa sidan.
+```js
+document.querySelector("#p1").textContent = "Punkt saknades...";
+```
 
-För att slippa skriva ***document.getElementById("p1")*** flera gånger kan man referera till elementet med en variabel.
+Ett `id` får bara förekomma en gång på sidan. `querySelector()` returnerar därför ett enda element och inte en lista. Metoden `document.getElementById("p1")` ger samma resultat.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>let</strong> element <strong>=</strong> document<strong>.</strong>getElementById<strong>(</strong>"p1"<strong>);<br />
-</strong></p>
-<p>element<strong>.</strong>style<strong>.</strong>color <strong>=</strong> "Red"<strong>;</strong></p>
-<p>element<strong>.</strong>style<strong>.</strong>background <strong>=</strong> "Green"<strong>;</strong></p>
-<p>element<strong>.</strong>style<strong>.</strong>fontFamily <strong>=</strong> "Arial"<strong>;</strong></p></td>
-</tr>
-</tbody>
-</table>
+`innerHTML` tolkar texten som HTML. Använd `textContent` när du bara vill visa text. Om texten kommer från en användare kan `innerHTML` göra det möjligt att föra in skadlig kod.[^xss] [MDN om innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML).
 
-# 3 Händelselyssnare till DOM-objekt [![](../.img/06-javascript/dom-och-javascript-2.png)](https://youtu.be/7TFl8qlUtuE)
+### Ändra ett elements stil
 
-Till alla DOM-objekt går det att trigga händelse som utlöses beroende på vad som sker. Fram tills nu har vi kunnat utlösa en händelse, vid klick på länk, då en ny sida visas.
+JavaScript kan ändra ett elements stil med egenskapen `style`. Skriv in följande i `script.js` och testa sidan:
 
-## 3.1 Olika typer av händelser
+```js
+document.querySelector("#p1").style.color = "red";
+document.querySelector("#p1").style.backgroundColor = "green";
+document.querySelector("#p1").style.fontFamily = "Arial, sans-serif";
+document.querySelector("h1").style.fontSize = "small";
+```
 
-Nedan beskrivs några händelser
+CSS-egenskaper med bindestreck skrivs utan bindestreck och med stor bokstav, till exempel `background-color` som `backgroundColor`. Du slipper hämta elementet flera gånger om du sparar det i en variabel:
 
-|              |                                |
-|--------------|--------------------------------|
-| **Attribut** | **Händelse**                   |
-| click        | Musklick                       |
-| dblclick     | Dubbelklick med musen          |
-| keydown      | En knapp trycks ned            |
-| keyup        | En knapp släpps upp            |
-| submit       | När ett formulär skall skickas |
-| mouseover    | Muspekaren går över objektet   |
-| mouseleave   | Muspekaren lämnar objektet     |
-| load         | Objektet har laddats           |
+```js
+const element = document.querySelector("#p1");
+element.style.color = "red";
+element.style.backgroundColor = "green";
+element.style.fontFamily = "Arial, sans-serif";
+```
 
-## 3.2 Skapa en händelsehanterare
+[MDN om style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style). Exemplen i avsnittet finns samlade i [dom-exempel](kod/dom-exempel/index.html).
 
-Jag visar detta med några enkla exempel.
+## Händelselyssnare
 
-### 3.2.1 Händelsen onclick
+Filmen [Praktisk JavaScript 3, Händelselyssnare](https://youtu.be/7TFl8qlUtuE) visar avsnittet i praktiken.
 
-Jag skapar ett program som ändrar textfärgen på elementet med id=’p1’ när man klickar på rubriken (id=’h1’). Lägg till *id=’h1’* på rubriken som skall utlösa händelsen.
+När något sker på sidan, till exempel ett klick, utlöser webbläsaren en **händelse** (*event*). Med en **händelselyssnare** kan du låta en funktion köras när händelsen inträffar. Hittills har du bara använt händelser i form av länkar som visar en ny sida.
 
-**script.js**
+### Vanliga händelser
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p><strong>function</strong> init<strong>(){</strong></p>
-<p>document<strong>.</strong>getElementById<strong>(</strong>"h1"<strong>).</strong>onclick <strong>=</strong> click<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function</strong> click<strong>(){</strong></p>
-<p>document<strong>.</strong>getElementById<strong>(</strong>"p1"<strong>).</strong>style<strong>.</strong>color <strong>=</strong> "Red"<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p>window<strong>.</strong>onload <strong>=</strong> init<strong>;</strong></p></td>
-</tr>
-</tbody>
-</table>
+| Händelse | Inträffar när |
+| --- | --- |
+| `click` | någon klickar på elementet |
+| `dblclick` | någon dubbelklickar på elementet |
+| `keydown` | en tangent trycks ned |
+| `keyup` | en tangent släpps upp |
+| `input` | värdet i ett formulärfält ändras |
+| `change` | ett ändrat värde bekräftas, till exempel ett nytt val i en lista |
+| `submit` | ett formulär skickas |
+| `mouseover` | muspekaren förs in över elementet |
+| `mouseleave` | muspekaren lämnar elementet |
+| `load` | sidan eller objektet har laddats klart |
 
-Längst ner hittar vi, window**.**onload **=** init, som också är en händelselyssnare. Här anges att funktionen *init* skall “köras” när sidan laddats klart (DOM-trädet).
+[MDN:s introduktion till händelser](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events).
 
-I funktionen *init* skapar vi sedan händelsehanteraren för rubriken med id=’h1’ när händelsen “onclick” inträffar. Här anges också att funktionen “click” skall anropas vid klick-händelser.
+### Reagera på ett klick
 
-### 3.2.2 Dynamisk meny
+Programmet nedan ändrar textfärgen på elementet med `id="p1"` när någon klickar på rubriken. Ge rubriken `id="h1"`.
 
-I momentet “Responsiv Webbdesign” skapade vi en meny som doldes för skärmar med låg upplösning. För att visa menyn “hovrade” man musen över en knapp. Detta skapade vi med hjälp av en lösning med *hover* i *css*.
+```js
+function click() {
+  document.querySelector("#p1").style.color = "blue";
+}
 
-Jag kommer visa en avskalad variant där en meny blir synlig då man klickar på en knapp och döljs nästa gång man klickar på knappen.
+document.querySelector("#h1").addEventListener("click", click);
+```
+
+`addEventListener()` tar emot händelsens namn och den funktion som ska anropas. Skriv funktionens namn utan parenteser, eftersom funktionen ska anropas först när händelsen inträffar.[^onclick] [MDN om addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener).
+
+### Dynamisk meny
+
+I [momentet om responsiv webbdesign](../04-responsiv-webbdesign/responsiv-webbdesign.md#menyn) byggde du en meny med HTML-attributet `popover`. Här är en avskalad variant med JavaScript, där menyn visas när någon klickar på en knapp och döljs vid nästa klick. Hela exemplet finns i [dynamisk-meny](kod/dynamisk-meny/index.html).
 
 **index.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em>&lt;!DOCTYPE html&gt;</em></p>
-<p><strong>&lt;html&gt;</strong></p>
-<p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;title&gt;</strong></p>
-<p>JavaScript och DOM</p>
-<p><strong>&lt;/title&gt;</strong></p>
-<p><strong>&lt;link</strong> rel="stylesheet" href="css/styleSheet.css"<strong>&gt;</strong></p>
-<p><strong>&lt;script</strong> src="script.js"<strong>&gt;&lt;/script&gt;</strong></p>
-<p><strong>&lt;meta</strong> charset="utf-8"<strong>&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;header&gt;</strong></p>
-<p><strong>&lt;h1&gt;</strong>Dynamisk meny<strong>&lt;/h1&gt;</strong></p>
-<p><strong>&lt;h2&gt;</strong>Exempel 1<strong>&lt;/h2&gt;</strong></p>
-<p><strong>&lt;nav&gt;</strong></p>
-<p><strong>&lt;a</strong> id="topMenuButton" href="#"<strong>&gt;</strong>☰<strong>&lt;/a&gt;</strong></p>
-<p><strong>&lt;ul</strong> id="topMenu"<strong>&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Hem<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>HTML<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>CSS<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Responsiv Webbdesign<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Mobile First<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Desktop First<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;a</strong> href="#"<strong>&gt;</strong>Kontakt<strong>&lt;/a&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;/ul&gt;</strong></p>
-<p><strong>&lt;/nav&gt;</strong></p>
-<p><strong>&lt;/header&gt;</strong></p>
-<p><strong>&lt;main&gt;</strong></p>
-<p><strong>&lt;section&gt;</strong></p>
-<p><strong>&lt;img</strong> src="maskin.png" id = "largeImg" alt="Porträtt Henrik"<strong>&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p>
-<p><strong>&lt;/main&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-<p><strong>&lt;/html&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dynamisk meny</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Dynamisk meny</h1>
+      <nav aria-label="Huvudmeny">
+        <button
+          id="topMenuButton"
+          type="button"
+          aria-label="Meny"
+          aria-controls="topMenu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <ul id="topMenu">
+          <li><a href="#">Hem</a></li>
+          <li><a href="#">HTML</a></li>
+          <li><a href="#">CSS</a></li>
+          <li><a href="#">Responsiv webbdesign</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <p>Klicka på knappen för att visa eller dölja menyn.</p>
+    </main>
+  </body>
+</html>
+```
 
-**css/styleSheet.css**
+**css/style.css**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>html</strong> <strong>{</strong></p>
-<p><strong>font-size:</strong> <strong>62.5%;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>body{</strong></p>
-<p><strong>font-size:</strong> <strong>1.2</strong>rem<strong>;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>header</strong> <strong>nav</strong> <strong>ul{</strong></p>
-<p><strong>display:</strong> <strong>none;</strong></p>
-<p><strong>position:</strong> <strong>absolute;</strong></p>
-<p><strong>padding:</strong> <strong>0;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>header</strong> <strong>nav</strong> <strong>ul</strong> <strong>li{</strong></p>
-<p><strong>list-style-type:</strong> <strong>none;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+header nav ul {
+  display: none;
+  position: absolute;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background-color: white;
+  border: 1px solid gray;
+}
+
+header nav ul li {
+  list-style-type: none;
+}
+```
 
 **script.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>let showMenue = true;</strong></p>
-<p><strong>function init(){</strong></p>
-<p><strong>document.getElementById('topMenuButton').onclick = showHideMenu</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function showHideMenu(e){</strong></p>
-<p><strong>let element = document.getElementById('topMenu');</strong></p>
-<p><strong>if(showMenue){</strong></p>
-<p><strong>element.style.display ="block";</strong></p>
-<p><strong>}else{</strong></p>
-<p><strong>element.style.display ="none";</strong></p>
-<p><strong>}</strong></p>
-<p><strong>showMenue = !showMenue; <em>// byter tillstånd</em></strong></p>
-<p><strong>}</strong></p>
-<p><strong>window.onload = init;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```js
+let showMenu = true; // Ska menyn visas vid nästa klick?
 
-I css-filen är *ul* satt till att inte visas(**display:** **none**). Övrigt i css- och index-filen kommenterar jag inte, utan går direkt in på JavaScript-filen.
+const button = document.querySelector("#topMenuButton");
+const menu = document.querySelector("#topMenu");
 
-Överst deklareras en variabel ***showMenue*** med värdet *true*. Denna variabel håller koll på om menyn skall visas eller döljas.
+function showHideMenu() {
+  if (showMenu) {
+    menu.style.display = "block";
+  } else {
+    menu.style.display = "none";
+  }
+  button.setAttribute("aria-expanded", showMenu);
+  showMenu = !showMenu; // Byter tillstånd
+}
 
-|                           |
-|---------------------------|
-| **let showMenue = true;** |
+button.addEventListener("click", showHideMenu);
+```
 
-Längst ner anges att funktionen ***init*** skall anropas när sidan har lästs in av webbläsaren.
+I CSS-filen är listan dold med `display: none`. Menyknappen är ett `button`-element, eftersom den utför en handling på sidan i stället för att leda till en ny sida.[^knapp]
 
-|                           |
-|---------------------------|
-| **window.onload = init;** |
+Överst i skriptet deklareras variabeln `showMenu` med värdet `true`. Den håller reda på om menyn ska visas eller döljas vid nästa klick. Konstanterna `button` och `menu` refererar till knappen och listan. Sista raden registrerar en händelselyssnare som anropar `showHideMenu` när någon klickar på knappen.
 
-Funktionen *init* skapar en händelselyssnare till “knappen” med ***id=”topMenuButton”***. Här anges att funktionen ***showHideMenu*** skall anropas då man klickar på “knappen”.
+I `showHideMenu` kontrollerar `if`-satsen om `showMenu` är `true` eller `false` och visar eller döljer listan därefter. `aria-expanded` berättar för skärmläsare om menyn är öppen. Sist byter `showMenu` värde med `!`, som betyder *inte*. [MDN om aria-expanded](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded).
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function init(){</strong></p>
-<p><strong>document.getElementById('topMenuButton').onclick = showHideMenu</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+### Bildvisare
 
-Vad händer då i funktionen ***showHideMenu***? Jo, här skapar vi en referens till vår lista (*ul*) med variabeln *element*. I *if-satsen* kontrollerar vi om variabeln ***showMenue*** är *true* eller *false*. Därefter bestäms om vår *ul* skall visas eller inte. Sist så byter ***showMenue*** sitt värde.
+Filmen [Praktisk JavaScript 3, Bildvisare](https://youtu.be/GZfYuJ4o-n0) visar exemplet i praktiken.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function showHideMenu(e){</strong></p>
-<p><strong>let element = document.getElementById('topMenu');</strong></p>
-<p><strong>if(showMenue){</strong></p>
-<p><strong>element.style.display ="block";</strong></p>
-<p><strong>}else{</strong></p>
-<p><strong>element.style.display ="none";</strong></p>
-<p><strong>}</strong></p>
-<p><strong>showMenue = !showMenue; <em>// byter tillstånd</em></strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+Bildvisaren visar en stor bild. När muspekaren förs över en av de små bilderna under den visas motsvarande bild i stort format. Varje liten bild har samma namn som den stora men slutar på `_thumb.png`, till exempel `sol.png` och `sol_thumb.png`. Hela exemplet med bilder finns i [bildvisare](kod/bildvisare/index.html).
 
-### 3.2.3 Bildvisare\* [![](../.img/06-javascript/dom-och-javascript-2.png)](https://youtu.be/GZfYuJ4o-n0)
-
-Här visar jag en enkel bildvisare. När musen “hovrar” över de små bilderna (thumbs) visas dessa i bildvisaren ovanför. Skapa png-bilder med unika namn. De små bilderna skall ha samma namn som de stora men avslutas med “\_thumb.png”.
-
-![](../.img/06-javascript/dom-och-javascript-1.png)
+![Bildvisaren visar en stor bild av en sol över en grön äng. Under den finns två små bilder, en av solen och en av två berg.](../.img/06-javascript/dom-och-javascript-bildvisare.png)
 
 **index.html**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><em><strong>&lt;!DOCTYPE html&gt;</strong></em></p>
-<p><strong>&lt;html&gt;</strong></p>
-<p><strong>&lt;head&gt;</strong></p>
-<p><strong>&lt;meta charset="utf-8"&gt;</strong></p>
-<p><strong>&lt;title&gt;Bildvisare&lt;/title&gt;</strong></p>
-<p><strong>&lt;script src="script.js"&gt;&lt;/script&gt;</strong></p>
-<p><strong>&lt;link rel="stylesheet" href="css/styleSheet.css"&gt;</strong></p>
-<p><strong>&lt;/head&gt;</strong></p>
-<p><strong>&lt;body&gt;</strong></p>
-<p><strong>&lt;header&gt;</strong></p>
-<p><strong>&lt;h1&gt;Bildvisare&lt;/h1&gt;</strong></p>
-<p><strong>&lt;/header&gt;</strong></p>
-<p><strong>&lt;main&gt;</strong></p>
-<p><strong>&lt;section id="imgViewer"&gt;</strong></p>
-<p><strong>&lt;img src="images/maskin.png" id="largeImg" alt="Bildbehållare för bilderna i galleriet"&gt;</strong></p>
-<p><strong>&lt;ul id="thumbs"&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;img src="images/maskin_thumb.png" alt="Turingmaskinen"&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;li&gt;&lt;img src="images/HenrikBygren_thumb.png" alt="Bild på Henrik Bygren"&gt;&lt;/li&gt;</strong></p>
-<p><strong>&lt;/ul&gt;</strong></p>
-<p><strong>&lt;/section&gt;</strong></p>
-<p><strong>&lt;/main&gt;</strong></p>
-<p><strong>&lt;/body&gt;</strong></p>
-<p><strong>&lt;/html&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bildvisare</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Bildvisare</h1>
+    </header>
+    <main>
+      <div id="imgViewer">
+        <img
+          src="images/sol.png"
+          id="largeImg"
+          alt="En sol på en blå himmel ovanför en grön äng"
+          width="400"
+          height="400"
+        />
+        <ul id="thumbs">
+          <li>
+            <img
+              src="images/sol_thumb.png"
+              alt="En sol på en blå himmel ovanför en grön äng"
+              width="100"
+              height="100"
+            />
+          </li>
+          <li>
+            <img
+              src="images/berg_thumb.png"
+              alt="Två grå berg, det högra med snö på toppen"
+              width="100"
+              height="100"
+            />
+          </li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>
+```
 
-**\
-css/styleSheet.css**
+**css/style.css**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>ul#thumbs{</strong></p>
-<p><strong>padding: 0;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>ul#thumbs li{</strong></p>
-<p><strong>list-style-type: none;</strong></p>
-<p><strong>display: inline-block;</strong></p>
-<p><strong>border: 2px solid grey;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>ul#thumbs li img{</strong></p>
-<p><strong>display:block; <em>/** tar bort utrymmet i botten på bilden */</em></strong></p>
-<p><strong>}</strong></p>
-<p><strong>#largeImg{</strong></p>
-<p><strong>border: 2px solid grey;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
+```css
+#largeImg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 2px solid gray;
+}
 
-**\**
+ul#thumbs {
+  padding: 0;
+}
 
-**script.js**
+ul#thumbs li {
+  list-style-type: none;
+  display: inline-block;
+  border: 2px solid gray;
+}
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function init(){</strong></p>
-<p><strong>let element = document.getElementById('thumbs');</strong></p>
-<p><strong>let imgList = element.getElementsByTagName('img');</strong></p>
-<p><strong>for(let i = 0; i &lt;imgList.length; i++){</strong></p>
-<p><strong>imgList[i].onmouseover = overImg;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function overImg(e){</strong></p>
-<p><strong>let element = document.getElementById('largeImg');</strong></p>
-<p><strong>let imgName = e.target.src.split("_")[0] + ".png";</strong></p>
-<p><strong>element.src = imgName;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>window.onload = init;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Vi studerar filen ***script.js*** och börjar med funktionen ***init***.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function init(){</strong></p>
-<p><strong>let element = document.getElementById('thumbs');</strong></p>
-<p><strong>let imgList = element.getElementsByTagName('img');</strong></p>
-<p><strong>for(let i = 0; i &lt;imgList.length; i++){</strong></p>
-<p><strong>imgList[i].onmouseover = overImg;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Först skapas en referens, *element*, till DOM-objektet med id=”thumbs”. Detta är ett *ul*-element som. innehåller två listobjekt med varsin bild. ![](../.img/06-javascript/dom-och-javascript-1.png)
-
-På den andra raden skapas en array, *imgList*, med alla bilder som finns i vår *ul* med *id=”thumbs”*.
-
-Eftersom vi endast letar efter bilder i vår *ul* med *id=”thumbs”* så kan vi ha andra bilder på webbsidan utan att dessa läses in.
-
-I for-loopen tilldelas varje bild en *händeselyssnare* för “*hover*”, då kommer funktionen ***overImg*** att anropas.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function overImg(e){</strong></p>
-<p><strong>let element = document.getElementById('largeImg');</strong></p>
-<p><strong>let imgName = e.target.src.split("_")[0] + ".png";</strong></p>
-<p><strong>element.src = imgName;</strong></p>
-<p><strong>}</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-I funktionen ***overImg*** skapas en referens, ***element***, till vår stora bild med *id=”largeImg”*.
-
-Rad två är lite mer komplicerad. Funktionens inparameter ***e*** kan vi använda för att få tag på det objekt som aktiverade händelsen, ***e.target***. Med **e.target.src.split("\_")\[0\]** delar vi upp namnet på sökvägen till bilden där “\_” är delaren. Första delen, position 0, blir då “images/maskin”. Därefter lägger vi till “.png”. Nu har vi sökvägen till motsvarande stor bild.
-
-På sista raden byter vi till den nya bilden (largeImg) med informationen vi plockade fram ovan.
-
-# 4 Formulär och JavaScript [![](../.img/06-javascript/dom-och-javascript-2.png)](https://youtu.be/fVACfq265L4)
-
-Formulär används i html för att låta en användare mata in uppgifter. Förmågan att hantera uppgifter från formulär ligger utanför denna kurs. Detta kommer behandlas i kurserna Webbserverprogrammering 1 och Webbutveckling 2. Men, som Webbutvecklare bör man dock kunna skapa formulär med html och css.
-
-## 4.1 Enkel kalkylator
-
-### 4.1.1 Formuläret
-
-Ett formulär avgränsas med taggarna
-
-|                            |
-|----------------------------|
-| **\<form\> och \</form\>** |
-
-Inuti formuläret kan man ha ett antal olika inmatningsrutor. Dessa är för tal. Finns även för text (**type="text"**).
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;input type="number" id="x"&gt;</strong></p>
-<p><strong>&lt;input type="number" id="y"&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Ett antal inmatningsrutor som hör ihop i ett formulär kan grupperas med elementet ***fieldset***. Här kan man även ange en rubrik för dessa med elementet ***legend***. Dessa element kan utelämnas.
-
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>&lt;form id = "calcForm"&gt;</strong></p>
-<p><strong>&lt;fieldset&gt;</strong></p>
-<p><strong>&lt;legend&gt;Kalkylator&lt;/legend&gt;</strong></p>
-<p><strong>&lt;input type="number" id="x"&gt; +</strong></p>
-<p><strong>&lt;input type="number" id="y"&gt; =</strong></p>
-<p><strong>&lt;output id="sum"&gt;&lt;/output&gt;</strong></p>
-<p><strong>&lt;/fieldset&gt;</strong></p>
-<p><strong>&lt;/form&gt;</strong></p></td>
-</tr>
-</tbody>
-</table>
-
-Här representerar elementet ***output*** resultatet av en beräkning.
-
-### 4.1.2 JavaScript till vårt formulär
-
-Vi kommer skapa en händelse för när något skrivs in i formulärets inmatningsrutor. Detta gör att beräkningen sker så fort något nytt börjar skrivas in i något av formulärets inmatningsrutor. Vi kommer endast beräkna summan av de två talen som skrivs in.
+ul#thumbs li img {
+  display: block; /* Tar bort utrymmet under bilden */
+}
+```
 
 **script.js**
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>function init(){</strong></p>
-<p><strong>document.getElementById('calcForm').oninput = calc;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>function calc(){</strong></p>
-<p><strong>let x = document.getElementById('x').value;</strong></p>
-<p><strong>let y = document.getElementById('y').value;</strong></p>
-<p><strong>let sum = x + y;</strong></p>
-<p><strong>document.getElementById('sum').value = sum;</strong></p>
-<p><strong>}</strong></p>
-<p><strong>window.onload = init;</strong></p></td>
-</tr>
-</tbody>
-</table>
+```js
+const largeImg = document.querySelector("#largeImg");
+const thumbs = document.querySelectorAll("#thumbs img");
+
+function overImg(e) {
+  const thumb = e.target;
+  // images/berg_thumb.png blir images/berg.png
+  largeImg.src = thumb.getAttribute("src").replace("_thumb.png", ".png");
+  largeImg.alt = thumb.alt;
+}
+
+for (const thumb of thumbs) {
+  thumb.addEventListener("mouseover", overImg);
+}
+```
+
+Först sparas en referens till den stora bilden i `largeImg`. `querySelectorAll("#thumbs img")` hämtar sedan alla bilder i listan med `id="thumbs"`. Andra bilder på sidan kommer alltså inte med. Loopen `for...of` går igenom bilderna och ger var och en en händelselyssnare för `mouseover`, som anropar `overImg`.[^hover]
+
+Funktionen `overImg` tar emot händelsen i parametern `e`. `e.target` är elementet som utlöste händelsen, alltså den lilla bild som muspekaren är över. `getAttribute("src")` ger sökvägen som den står i HTML-koden, till exempel `images/berg_thumb.png`. `replace()` byter `_thumb.png` mot `.png`, så att sökvägen leder till den stora bilden.[^split] Till sist får den stora bilden den nya sökvägen och den lilla bildens alternativtext. [MDN om Event.target](https://developer.mozilla.org/en-US/docs/Web/API/Event/target) och [String.replace](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace).
+
+## Formulär och JavaScript
+
+Filmen [Praktisk JavaScript 4, Formulär](https://youtu.be/fVACfq265L4) visar avsnittet i praktiken.
+
+Med formulär kan användaren mata in uppgifter. Att ta emot och behandla uppgifterna på en server ingår inte i kursen. Det tas upp i Webbserverprogrammering 1 och Webbutveckling 2. Som webbutvecklare behöver du ändå kunna skapa formulär med HTML och CSS.
+
+### Formuläret
+
+Ett formulär avgränsas med `<form>` och `</form>`. Inuti formuläret kan du ha olika fält för inmatning. `type="number"` ger ett fält för tal och `type="text"` ett fält för text.
+
+```html
+<input type="number" id="x" aria-label="Första talet" />
+<input type="number" id="y" aria-label="Andra talet" />
+```
+
+Varje fält behöver ett namn som skärmläsare kan läsa upp. Här saknas synliga etiketter, så `aria-label` ger fälten ett namn.[^label] Fält som hör ihop kan grupperas med `fieldset`, som får en rubrik med `legend`. Båda elementen kan utelämnas.
+
+```html
+<form id="calcForm">
+  <fieldset>
+    <legend>Kalkylator</legend>
+    <input type="number" id="x" aria-label="Första talet" /> +
+    <input type="number" id="y" aria-label="Andra talet" /> =
+    <output id="sum" for="x y"></output>
+  </fieldset>
+</form>
+```
+
+Elementet `output` visar resultatet av en beräkning. `for` anger vilka fält resultatet bygger på. [MDN om output](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output).
+
+### JavaScript till formuläret
+
+Skriptet lyssnar efter händelsen `input` på formuläret. Händelsen inträffar varje gång värdet i något av fälten ändras, så beräkningen görs direkt. Skriptet beräknar summan av de två talen.
+
+**script.js**
+
+```js
+function calc() {
+  const x = document.querySelector("#x").value;
+  const y = document.querySelector("#y").value;
+  const sum = x + y;
+  document.querySelector("#sum").value = sum;
+}
+
+document.querySelector("#calcForm").addEventListener("input", calc);
+```
+
+Prova kalkylatorn med talen 2 och 3. Resultatet visar att något är fel, och det rättar du i [uppgift 6](uppgifter.md#uppgift-6-kalkylator-med-felsökning). Exemplet finns i [kalkylator-formular](kod/kalkylator-formular/index.html).
+
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
+
+- [MDN:s introduktion till JavaScript](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript) förklarar vad JavaScript kan göra på en webbsida.
+- [MDN om webbläsarens utvecklarverktyg](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools) visar hur du öppnar konsolen och granskar DOM-trädet.
+
+[^w3c]: DOM standardiserades tidigare av W3C. Sedan 2019 utvecklas DOM och HTML av WHATWG enligt ett avtal med W3C; se [avtalet mellan W3C och WHATWG](https://www.w3.org/2019/04/WHATWG-W3C-MOU.html).
+[^klient]: JavaScript beskrevs tidigare ofta som ett klientskriptspråk, alltså ett språk som bara körs i webbläsaren. I dag körs JavaScript även på servrar, till exempel med Node.js.
+[^java]: Originalet jämförde funktioner med metoder i Java. I Java hör metoder alltid till en klass. I JavaScript kan en funktion stå för sig själv, och en funktion som hör till ett objekt kallas metod, till exempel `console.log()`.
+[^write]: Originalet skrev ut med `document.write()`. MDN avråder från metoden, eftersom den kan skriva över hela sidan och ge oväntade resultat; se [MDN om document.write](https://developer.mozilla.org/en-US/docs/Web/API/Document/write). Använd `console.log()` för tester och `textContent` för att visa text på sidan.
+[^onload]: Originalet lade skriptet i `head` utan `defer` och samlade koden i en funktion `init` som kördes med `window.onload = init;` när sidan hade laddats. Det fungerar fortfarande, men `defer` kör skriptet tidigare, så fort HTML-dokumentet är inläst. Skript med `type="module"` skjuts också upp på samma sätt, men moduler kan inte läsas in när sidan öppnas direkt som en fil från datorn; se [MDN om moduler](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+[^gebtn]: Originalet använde `document.getElementsByTagName("p")[0].innerHTML`. `getElementsByTagName()` fungerar fortfarande men returnerar en levande `HTMLCollection`, som uppdateras när dokumentet ändras. Det är alltså ingen array; se [MDN om getElementsByTagName](https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByTagName).
+[^xss]: Angreppet kallas *cross-site scripting* (XSS); se [MDN om XSS](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS).
+[^onclick]: Originalet skrev `document.getElementById("h1").onclick = click;`. En sådan egenskap kan bara ha en funktion åt gången, medan `addEventListener()` kan registrera flera. Äldre kod sätter också ofta attribut som `onclick="click()"` direkt i HTML. Det blandar HTML och JavaScript och bör undvikas.
+[^knapp]: Originalet använde en länk med `href="#"` som knapp. En sådan länk går inte att aktivera med mellanslagstangenten och presenteras som en länk för skärmläsare.
+[^hover]: Händelsen `mouseover` kräver en mus eller pekskärm. För att bildvisaren även ska gå att använda med tangentbordet kan varje liten bild ligga i ett `button`-element som lyssnar efter `click`; se [WCAG om tangentbordsåtkomst](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
+[^split]: Originalet använde `e.target.src.split("_")[0] + ".png"`. `src` ger hela adressen, och `split("_")` ger fel resultat om adressen innehåller fler understreck, till exempel i ett mappnamn.
+[^label]: Ett synligt `label`-element är ofta bättre, eftersom det hjälper alla användare; se [MDN om label](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
