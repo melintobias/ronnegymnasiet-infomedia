@@ -171,6 +171,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `diagramteknik-och-generiska-klasser` | `diagram` |
 | `docker` | `docker` |
 | `egytalk` | `egytalk` |
+| `formular-och-express` | `formexp` |
 | `formular-och-php` | `form` |
 | `frontend` | `front` |
 | `git` | `git` |
@@ -187,9 +188,11 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `manjaro-linux` | `manjaro` |
 | `mallar-och-sessioner` | `sess` |
 | `mer-om-php` | `php` |
+| `mer-om-nodejs` | `node` |
 | `metoder` | `metod` |
 | `miniprojekt-1` | `mini1` |
 | `mvc-och-separation-av-logik` | `mvc` |
+| `nodejs-och-mariadb` | `nodedb` |
 | `objektorienterad-programmering-del-1` | `oop1` |
 | `objektorienterad-programmering-del-2` | `oop2` |
 | `ovrigt` | `ovrigt` |
