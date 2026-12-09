@@ -158,60 +158,14 @@
         {
           "id": "extra/java/line-following",
           "titel": "line-following",
-          "typ": "Kod och filer",
-          "läge": "i-repot",
-          "repofil": "extra/java/kod/line-following/README.md",
-          "källor": [
-            {
-              "titel": "Ärende #82",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/82"
-            }
-          ]
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/07-klasser-och-objekt/line-following"
         },
         {
           "id": "extra/java/line-following-med-lego-mindstorms",
           "titel": "Line following med Lego Mindstorms",
-          "typ": "Genomgång",
-          "läge": "i-repot",
-          "repofil": "extra/java/line-following.md",
-          "barn": [
-            {
-              "id": "extra/java/line-following-med-lego-mindstorms/linefollowingev3-java",
-              "titel": "`LineFollowingEV3.java`",
-              "typ": "Hänvisning",
-              "hänvisning": "extra/java/line-following"
-            },
-            {
-              "id": "extra/java/line-following-med-lego-mindstorms/ett-jas-39-gripen-kraschar",
-              "titel": "ett JAS 39 Gripen kraschar",
-              "typ": "Resurs",
-              "läge": "länkad",
-              "källor": [
-                {
-                  "titel": "Källa",
-                  "url": "https://www.youtube.com/watch?v=k6yVU_yYtEc"
-                },
-                {
-                  "titel": "Hänvisning i materialet",
-                  "fil": "extra/java/line-following.md"
-                },
-                {
-                  "titel": "Hänvisning i materialet",
-                  "fil": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md"
-                }
-              ]
-            }
-          ],
-          "källor": [
-            {
-              "titel": "Original",
-              "url": "https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit"
-            },
-            {
-              "titel": "Ärende #82",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/82"
-            }
-          ]
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1"
         },
         {
           "id": "extra/java/java-i-komprimerat-format",

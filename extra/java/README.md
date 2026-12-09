@@ -4,7 +4,7 @@ _Extra · Java_
 
 ## Innehåll
 
-- [Line following med Lego Mindstorms](line-following.md) (genomgång)
+- [Miniprojekt 3.1](../../programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md) (uppgift i Programmering 1) går igenom linjeföljning med en PID-regulator för LEGO Mindstorms EV3.
 
 ## Läs mer
 
@@ -20,5 +20,5 @@ _Extra · Java_
 
 ### Kod och filer
 
-- [line-following](kod/line-following/): Programmet till Line following med Lego Mindstorms.
+- [line-following](../../programmering-1/07-klasser-och-objekt/kod/line-following/): Programmet till Miniprojekt 3.1 i Programmering 1.
 - [Grafik- och spelbibliotek](../../programmering-2/02-spelprogrammering-del-1/kod/graphics/README.md) samlar dokumentation, bildfiler och exempel från Programmering 2.

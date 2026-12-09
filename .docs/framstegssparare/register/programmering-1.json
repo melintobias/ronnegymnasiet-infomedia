@@ -1753,6 +1753,13 @@
           ]
         },
         {
+          "id": "programmering-1/07-klasser-och-objekt/line-following",
+          "titel": "line-following",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "programmering-1/07-klasser-och-objekt/kod/line-following/README.md"
+        },
+        {
           "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1",
           "titel": "Miniprojekt 3.1",
           "typ": "Uppgift",
@@ -1762,6 +1769,10 @@
             {
               "titel": "Original: Miniprojekt 3.1",
               "url": "https://docs.google.com/document/d/1roeY69iNJXyB3zJUwda9dzYzWu6SHIIWkIjRWNjASNE/edit?usp=sharing"
+            },
+            {
+              "titel": "Original: LineFollowing",
+              "url": "https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit"
             },
             {
               "titel": "Ärende #82",
@@ -1784,8 +1795,24 @@
             {
               "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1/jas-39-gripen-kraschade-1989",
               "titel": "JAS 39 Gripen kraschade 1989",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://www.youtube.com/watch?v=k6yVU_yYtEc"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md"
+                }
+              ]
+            },
+            {
+              "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1/linefollowingev3-java",
+              "titel": "`LineFollowingEV3.java`",
               "typ": "Hänvisning",
-              "hänvisning": "extra/java/line-following-med-lego-mindstorms/ett-jas-39-gripen-kraschar"
+              "hänvisning": "programmering-1/07-klasser-och-objekt/line-following"
             }
           ]
         },
