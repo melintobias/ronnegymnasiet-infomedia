@@ -502,15 +502,11 @@
           "läge": "kvar",
           "källor": [
             {
-              "titel": "Ändring 49aac03",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/49aac03"
-            },
-            {
               "titel": "Ärende #11",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/11"
             }
           ],
-          "anteckning": "Bearbetningen finns på en separat gren. leJOS-adressen för Eclipse ger 404. Beslut om plattform och provkörning på en robot återstår.",
+          "anteckning": "Bearbetningen finns på den lokala grenen `robotik-lego-mindstorms` (0d3ed1c), som inte är pushad. leJOS-adressen för Eclipse ger 404. Beslut om plattform och provkörning på en robot återstår.",
           "avvikelse": {
             "bedömning": "Bedömning återstår",
             "tidpunkt": "Tidpunkt ej belagd"
@@ -567,8 +563,8 @@
               "url": "https://data.egyweb.se/graphics/alien.png"
             },
             {
-              "titel": "Ändring 89184c3",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/89184c3"
+              "titel": "Ändring b42a92f",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/b42a92f"
             },
             {
               "titel": "Ärende #13",

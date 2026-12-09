@@ -21,8 +21,8 @@
           "url": "https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         }
       ]
     },
@@ -295,8 +295,8 @@
               "url": "https://docs.google.com/document/d/1OKpwG7IzeA79owG1PW7AAoxO-lSeKd8LAgAl1EBw7fw/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #47",
@@ -317,8 +317,8 @@
               "url": "https://docs.google.com/document/d/1zDkWMYrLWwBvrtAFZDvY6y3brYG7v_GwJoaZcWnn87o/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #48",
@@ -339,8 +339,8 @@
               "url": "https://docs.google.com/presentation/d/19RnQU-fLNySCA1tLG185p1b0jXSkTcGCyK-wfjur9qA/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #49",
@@ -1251,8 +1251,8 @@
               "url": "https://docs.google.com/document/d/1HiBktcPEEDTMG6lZBFPCWhB2Y66F6OPBByDg4I0qHOw/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #50",
@@ -1273,8 +1273,8 @@
               "url": "https://docs.google.com/document/d/1mwSc79ylMcImfLRD7lXTE9HeibU5VQNbcrRnXouomjs/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #51",
@@ -1671,8 +1671,8 @@
               "url": "https://docs.google.com/presentation/d/1qKIjj0VqEu9vDror0SWm80kSgVNZxt-t9PAUhUDrZ2s/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #52",
@@ -1836,29 +1836,29 @@
           "titel": "kalkylator-formular",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/06-javascript/kod/kalkylator-formular/",
-          "anteckning": "Mallen använder output för resultatfältet. Originalet och filmen visar input disabled. Skillnaden gäller hur resultatfältet återges. Beslut om hur skillnaden ska hanteras återstår.",
-          "källor": [
-            {
-              "titel": "Ärende #10",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/10"
-            },
-            {
-              "titel": "Ändring 9d9909f",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/9d9909f"
-            }
-          ],
-          "avvikelse": {
-            "bedömning": "Övrig",
-            "tidpunkt": "Vid migreringen efter repots skapande"
-          }
+          "repofil": "webbutveckling-1/06-javascript/kod/kalkylator-formular/"
         },
         {
           "id": "webbutveckling-1/06-javascript/wu-1-calculator-app",
           "titel": "wu-1-calculator-app",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/06-javascript/kod/wu-1-calculator-app/README.md"
+          "repofil": "webbutveckling-1/06-javascript/kod/wu-1-calculator-app/README.md",
+          "anteckning": "Mallen använder output för displayen. Originalet och filmen visar input disabled. Skillnaden gäller hur displayen återges. Beslut om hur skillnaden ska hanteras återstår.",
+          "källor": [
+            {
+              "titel": "Ärende #10",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/10"
+            },
+            {
+              "titel": "Ändring 8c055f9",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/commit/8c055f9"
+            }
+          ],
+          "avvikelse": {
+            "bedömning": "Övrig",
+            "tidpunkt": "Vid migreringen efter repots skapande"
+          }
         },
         {
           "id": "webbutveckling-1/06-javascript/miniprojekt-3-kalkylator",
@@ -2173,8 +2173,8 @@
               "url": "https://docs.google.com/document/d/1L21s4LEHUujlMoBrUi6M1P5HYV0Fuxsqbx1MERr0mEY/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #53",
@@ -2195,8 +2195,8 @@
               "url": "https://docs.google.com/document/d/15R43NXwm4kcgawqDhA0Hkl6IFuSmL313W5jatkWZ8fo/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #54",
@@ -2217,8 +2217,8 @@
               "url": "https://docs.google.com/presentation/d/1LvoBDtHHQj3eQCupcWHgAaRDVS9vId_4kSYHyz3RFiU/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #55",
@@ -2312,8 +2312,8 @@
               "url": "https://docs.google.com/document/d/13CuwiC9rZvLYLGK-MxeRyrhQS_zSxvhXt8CT8wcxUbE/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (48895f3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+              "titel": "Sparat original (758cc92)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
             },
             {
               "titel": "Ärende #56",
@@ -2363,8 +2363,8 @@
           "url": "https://docs.google.com/document/d/1YZOtk8_ZcGY07ZnCJE3AKVNywNfOdISlXJdbJ68YRDg/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #57",
@@ -2385,8 +2385,8 @@
           "url": "https://docs.google.com/document/d/1S395jmprZUa3teOx5T44TgI1kEChvvZ0Jq4Em4AYF_A/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #58",
@@ -2407,8 +2407,8 @@
           "url": "https://docs.google.com/document/d/1Weth_sWsRONKMyuyvZqVLl4Iclafr-rei8OWcR1SBOY/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #59",
@@ -2429,8 +2429,8 @@
           "url": "https://docs.google.com/presentation/d/1iLx8sq983D27vL3hOapOML0VeXlVtY0JWF79uXyxc9k/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #60",
@@ -2451,8 +2451,8 @@
           "url": "https://docs.google.com/presentation/d/1CmAUHkvWIN1haJpdr7HHXatSgRcuFHXx4H4EGCvRmpk/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #61",
@@ -2473,8 +2473,8 @@
           "url": "https://docs.google.com/document/d/1YncD6AZt5-abnGG8gtz5bfe21QYZuaerBgitXm7A2s8/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #62",
@@ -2495,8 +2495,8 @@
           "url": "https://docs.google.com/document/d/1XJTOkVd5t2OZrLQpptfEqav0R2Z2XOxUkLGueh9v9jU/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #63",
@@ -2517,8 +2517,8 @@
           "url": "https://docs.google.com/document/d/1uzpAcdlTedl3CKs9JSXj0LPoY3ZMKOT2qRYAFOt3zqk/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Ärende #64",
@@ -2539,8 +2539,8 @@
           "url": "https://github.com/ByHe/wu1-mp-1-mall"
         },
         {
-          "titel": "Sparat original (48895f3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/48895f3/webbutveckling-1/planering.html"
+          "titel": "Sparat original (758cc92)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/758cc92/webbutveckling-1/planering.html"
         },
         {
           "titel": "Hänvisning i materialet",
