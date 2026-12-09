@@ -1,126 +1,118 @@
-Guide för installation, mappstruktur och arbetsflöde med kursens Docker-mall.
+---
+titel: Hantera projektmallen
+kurs: webbserverprogrammering-1
+moment: 00-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, mariadb, docker, vs-code]
+---
 
-## 1. Hämta och packa upp projektmallen
+# Hantera projektmallen
 
-Istället för att konfigurera Node.js, Express och MariaDB manuellt använder vi en färdig Docker-mall för varje moment eller projekt i kursen.
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-1.  Gå till projektmallens sida på GitHub: [**<u>https://github.com/ByHe/docker-node-mysql-basic</u>**](https://github.com/ByHe/docker-node-mysql-basic)
+Guiden beskriver installation, mappstruktur och arbetsflöde med kursens Docker-mall [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) för Node.js, Express, EJS och MariaDB.
 
-2.  Klicka på den gröna knappen **\<\> Code** och välj **Download ZIP**.
+## Hämta och packa upp projektmallen
 
-3.  Packa upp ZIP-filen på lämpligt ställe på din dator (t.ex. i din kursmapp för Webbserverprogrammering 1).
+I stället för att konfigurera Node.js, Express och MariaDB för hand använder vi en färdig Docker-mall för varje moment eller projekt i kursen.
 
-4.  **Byt namn på den uppackade mappen** till det moment eller projekt du arbetar med, exempelvis moment-0, moment-1 eller slutprojekt.
+1. Gå till projektmallens sida på GitHub: [github.com/ByHe/docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic).
+2. Klicka på den gröna knappen **Code** och välj **Download ZIP**.
+3. Packa upp zip-filen på lämpligt ställe på datorn, till exempel i din kursmapp för Webbserverprogrammering 1.
+4. Byt namn på den uppackade mappen till momentet eller projektet du arbetar med, till exempel `moment-0`, `moment-1` eller `slutprojekt`.
+5. Öppna mappen i VS Code med **File → Open Folder…**.
 
-5.  Öppna den omdöpta mappen i **VS Code** (*File → Open Folder...*).
+## Rekommenderade tillägg i VS Code
 
-## 2. Rekommenderade tillägg i VS Code
+Installera tillägget **EJS Beautify** för att få syntaxfärgning, autokomplettering och kodformatering i dina `.ejs`-filer:
 
-För att få syntaxfärgning, autokomplettering och snygg kodformatering i dina .ejs-filer bör du installera tillägget **EJS Beautify**:
+1. Öppna fliken **Extensions** i VS Code med <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>.
+2. Sök efter **EJS Beautify** och klicka på **Install**.
+3. Tryck <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> och välj **Preferences: Open User Settings (JSON)**. Lägg till följande sist i filen `settings.json`, före den avslutande klammerparentesen `}`:[^komma]
 
-1.  Öppna fliken **Extensions** i VS Code (kortkommando Ctrl + Shift + X).
+   ```jsonc
+     "emmet.includeLanguages": {
+       "ejs": "html"
+     },
+     "[html]": {
+       "editor.defaultFormatter": "j69.ejs-beautify"
+     }
+   }
+   ```
 
-2.  Sök efter **EJS Beautify** och klicka på **Install**.
+[EJS Beautify](https://marketplace.visualstudio.com/items?itemName=j69.ejs-beautify) och [VS Code om användarinställningar](https://code.visualstudio.com/docs/configure/settings).
 
-3.  Lägg till följande längst ner, före avslutande klammer "}", i settings.json (user). Tryck Ctrl+shift+P och skriv in settings.json (user)
-
-<table style="width:93%;">
-<colgroup>
-<col style="width: 93%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>"emmet.includeLanguages": {</p>
-<p>"ejs": "html"</p>
-<p>},</p>
-<p>"[html]": {</p>
-<p>"editor.defaultFormatter": "j69.ejs-beautify"</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
-
-\
--
-
-## 3. Mappstrukturen i projektmallen
+## Mappstrukturen i projektmallen
 
 När du öppnar projektet i VS Code ser du följande filer och mappar:
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p>projektmapp/<br />
-├── docker-compose.yml # Definierar webbservern, databasen och phpMyAdmin<br />
-├── .env # Standardinställningar för portar och databaslösenord<br />
-├── .gitignore # Ignorerar node_modules och lokala databasfiler i Git<br />
-├── README.md # Snabbguide och felsökning<br />
-├── db/ # Här sparas MariaDB-databasens filer lokalt<br />
-└── www/ # Själva webbapplikationen (monteras in i webbservern)<br />
-├── package.json # Projektets paket och inställningar ("type": "module")<br />
-├── nodemon.json # Övervakar filändringar och startar om servern<br />
-| # automatiskt<br />
-├── server.js # Webbserverns huvudfil och rutter (routes)<br />
-├── public/ # Statiska filer som webbläsaren hämtar direkt<br />
-│ ├── css/style.css<br />
-│ └── js/main.js<br />
-└── views/ # EJS-mallar (HTML med inbäddad serverkod)<br />
-└── index.ejs # Startsidan</p>
-</blockquote></td>
-</tr>
-</tbody>
-</table>
+```text
+projektmapp/
+├── docker-compose.yml   # Definierar webbservern, databasen och phpMyAdmin
+├── .env                 # Standardinställningar för portar och databaslösenord
+├── .gitignore           # Ignorerar node_modules och lokala databasfiler i Git
+├── README.md            # Snabbguide och felsökning
+├── db/                  # Här sparas MariaDB-databasens filer lokalt
+└── www/                 # Själva webbapplikationen, som monteras in i webbservern
+    ├── package.json     # Projektets paket och inställningar ("type": "module")
+    ├── nodemon.json     # Övervakar filändringar och startar om servern automatiskt
+    ├── server.js        # Webbserverns huvudfil och routes
+    ├── public/          # Statiska filer som webbläsaren hämtar direkt
+    │   ├── css/style.css
+    │   └── js/main.js
+    └── views/           # EJS-mallar (HTML med inbäddad serverkod)
+        └── index.ejs    # Startsidan
+```
 
-**Filer och mappar som du kommer arbeta med i första hand.**
+Du arbetar i första hand med följande filer och mappar:
 
-| **Mapp / Fil** | **Användningsområde** |
-|----|----|
-| www/server.js | Här tar du emot anrop (routes som app.get och app.post), bearbetar data och bestämmer vilken EJS-sida som ska visas. |
-| www/views/ | Här lägger du alla dina .ejs-mallar. Startsidan index.ejs ligger redan här och kan användas direkt. |
-| www/public/ | Allt i denna mapp nås direkt från webbläsaren. Lägg dina CSS-filer i public/css/ och klient-JS i public/js/. |
-| db/ | Databasens filer lagras här lokalt på din dator. Det gör att din databas följer med när du packar ihop hela projektmappen vid inlämning! |
+| Mapp eller fil | Användning |
+| --- | --- |
+| `www/server.js` | Här tar du emot anrop med routes som `app.get()` och `app.post()`, bearbetar data och bestämmer vilken EJS-sida som visas. |
+| `www/views/` | Här lägger du alla `.ejs`-mallar. Startsidan `index.ejs` ligger redan här och kan användas direkt. |
+| `www/public/` | Allt i mappen nås direkt från webbläsaren. Lägg CSS-filer i `public/css/` och klient-JavaScript i `public/js/`. |
+| `db/` | Databasens filer lagras här, på din dator. Därför följer databasen med när du packar ihop projektmappen vid inlämning. |
 
-\
--
+## Starta, stoppa och felsök webbservern
 
-## 4. Starta, stoppa och felsöka webbservern
+Öppna terminalen i VS Code med <kbd>Ctrl</kbd>+<kbd>Ö</kbd> eller **Terminal → New Terminal**.[^terminal] Kontrollera att du står i projektets rotmapp, där `docker-compose.yml` ligger.
 
-Öppna den inbyggda terminalen i VS Code (Ctrl + Ö eller *Terminal → New Terminal*) och kontrollera att du står i projektets rotmapp (där docker-compose.yml ligger).
+| Åtgärd | Kommando |
+| --- | --- |
+| Starta webbservern, databasen och phpMyAdmin i bakgrunden | `docker compose up -d` |
+| Stoppa och ta bort containrarna | `docker compose down` |
+| Visa serverns logg och felmeddelanden i realtid | `docker compose logs -f node-server` |
 
-| **Åtgärd** | **Kommando i terminalen** |
-|----|----|
-| Starta webbserver, databas och phpMyAdmin i bakgrunden | docker compose up -d |
-| Stoppa och stäng ner containrarna | docker compose down |
-| Visa serverloggar och felmeddelanden i realtid | docker compose logs -f node-server |
+Adresser i webbläsaren:
 
-### \
-Adresser i webbläsaren
+- Din webbplats: `http://localhost`
+- phpMyAdmin: `http://localhost:8080`. Logga in med användaren `root`, lösenordet `12345` och servern `mariadb`.
 
-- **Din webbplats:** http://localhost
+Se [Webbservermiljön docker-node-mysql-basic](nodejs-och-docker.md#webbservermiljön-docker-node-mysql-basic) för hur du binder portarna till `127.0.0.1`.
 
-- **phpMyAdmin (databashantering):** http://localhost:8080 (Användarnamn: root, Lösenord: 12345, Server: mariadb)
+## Byt mellan moment och projekt
 
-## 5. Viktigt när du byter mellan olika moment/projekt
+Projektmallen använder fasta containernamn (`node-server`, `mariadb` och `pma`) och port 80. Därför kör du ett projekt i taget, och datorn fylls inte med gamla Docker-containrar:
 
-Projektmallen använder fasta kontainernamn (node-server, mariadb och pma) och port 80. Det innebär att du kör **ett projekt i taget** och slipper att datorn fylls med gamla Docker-containrar:
+1. Stäng först det pågående projektet med `docker compose down` i dess terminal.
+2. Ladda ned en ny zip-fil från GitHub, packa upp den och döp mappen efter nästa moment, till exempel `moment-2`.
+3. Öppna den nya mappen i VS Code och kör `docker compose up -d`. Containrarna använder nu den nya mappen.
 
-1.  Stäng först ner ditt pågående projekt genom att köra docker compose down i dess terminal.
+## Lämna in uppgifter
 
-2.  Ladda ner en ny ZIP-fil från GitHub, packa upp och döp mappen till nästa moment (t.ex. moment-2).
+Både koden i `www/` och databasen i `db/` sparas i projektmappen. Därför kan du lämna in eller redovisa hela arbetet:
 
-3.  Öppna den nya mappen i VS Code och kör docker compose up -d. Containrarna pekar nu automatiskt om till den nya mappen!
+1. Stoppa servern med `docker compose down`, så att inga databasfiler är låsta.
+2. Ta bort mappen `www/node_modules` om du vill göra filen mycket mindre. Den återskapas automatiskt nästa gång du kör `docker compose up -d`.
+3. Packa hela projektmappen som en zip-fil och lämna in den.
 
-## 6. Inlämning av uppgifter
+[^komma]: Raden före det du klistrar in måste sluta med ett kommatecken, annars blir filen ogiltig.
 
-Eftersom både din kod (www/) och din databas (db/) sparas inuti projektmappen kan du enkelt lämna in eller redovisa hela ditt arbete:
-
-1.  Stoppa servern med docker compose down så att inga databasfiler är låsta.
-
-2.  Ta bort mappen www/node_modules om du vill göra filen mycket mindre (den återskapas automatiskt nästa gång man kör docker compose up -d).
-
-3.  Packa hela projektmappen som en **ZIP-fil** och lämna in.
+[^terminal]: <kbd>Ctrl</kbd>+<kbd>Ö</kbd> gäller svensk tangentbordslayout. Med engelsk layout är kortkommandot <kbd>Ctrl</kbd>+<kbd>`</kbd>.

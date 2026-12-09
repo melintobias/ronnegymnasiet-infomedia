@@ -5,11 +5,10 @@ _Webbserverprogrammering 1 · Node.js · Moment 0 · Introduktion_
 ## Innehåll
 
 - [Introduktion till Node.js och Docker](nodejs-och-docker.md) (genomgång)
+- [Hantera projektmallen](projektmallen.md) (genomgång)
 - [Konfigurera din webbserver](../../php/00-introduktion/webbserver-konfiguration.md) (genomgång, TE3INF)
 - [VPN-åtkomst till EDT-nätet](../../php/00-introduktion/vpn-klient.md) (genomgång, TE3INF)
 - [Uppgifter i introduktionen med Node.js](uppgifter.md) (uppgift)
-
-Guiden till projektmallen läggs till här när den är bearbetad. Tills dess finns de i [planeringen](../planering.md).
 
 ## Läs mer
 
