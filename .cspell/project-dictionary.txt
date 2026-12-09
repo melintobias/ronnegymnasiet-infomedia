@@ -61,6 +61,7 @@ flertrådad
 flertrådade
 flyttalsliteraler
 formulärdatan
+formulärvy
 forwarda
 frontendbygge
 frontendutveckling
@@ -136,6 +137,7 @@ linjeföljning
 listkod
 literaler
 loopa
+loopade
 Lucidchart
 lösenfras
 lösenfrasen
@@ -204,6 +206,7 @@ repositoriets
 repot
 repots
 resolvern
+resultatvy
 resweb
 ritbibliotek
 ritbuffertar
