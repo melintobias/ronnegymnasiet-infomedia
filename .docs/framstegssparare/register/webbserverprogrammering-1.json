@@ -53,6 +53,105 @@
           ]
         },
         {
+          "id": "webbserverprogrammering-1/node-js/00-introduktion",
+          "titel": "0 · Introduktion",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/00-introduktion/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 0",
+              "url": "https://drive.google.com/drive/folders/1HYPSf81-H0ES6a0Lh7QpRaUEY5fjG9u-"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/00-introduktion/nodejs-och-docker",
+              "titel": "M0 Teori med Docker (Node.js & EJS)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/00-introduktion/nodejs-och-docker.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/15USJhyW7f3nMEFEgT4h-5-qnf-QWnGR2Il7axaXH7V0/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (741590e)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/741590e/webbserverprogrammering-1/nodejs/00-introduktion/nodejs-och-docker.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/00-introduktion/projektmallen",
+              "titel": "Hantera projektmallen (Node.js, Express, EJS & MariaDB)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/00-introduktion/projektmallen.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1c1UL6hJPBzGeUoVfBHlBviAoKjlq_WvHV9TanEiU1ow/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (873eb3a)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/873eb3a/webbserverprogrammering-1/nodejs/00-introduktion/projektmallen.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/00-introduktion/uppgifter",
+              "titel": "M0 Uppgifter (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/00-introduktion/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1nlTH36UXTRV6c1zluq-SIS1UVjozrjpDy4k2UiZRMV8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (eeb318f)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/eeb318f/webbserverprogrammering-1/nodejs/00-introduktion/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/00-introduktion/docker-node-mysql-basic",
+              "titel": "docker-node-mysql-basic",
+              "typ": "Resurs",
+              "läge": "externt",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/docker-node-mysql-basic"
+                }
+              ],
+              "anteckning": "Webbservermiljön för Node.js-spåret är, liksom docker-lemp-v-2.x, ett separat repo hos Bygren."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/00-introduktion/presentationer",
+              "titel": "Presentationer i moment 0",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "M0 Presentation",
+                  "url": "https://docs.google.com/presentation/d/1CZ3zO2OwYyGZlFpIPDlEwtiUhFLLxkDh4c36zLGqwy0/edit?usp=sharing"
+                },
+                {
+                  "titel": "Projek-flöden",
+                  "url": "https://docs.google.com/presentation/d/1hQAGLFlrVP5-oo3hWRXFPUaMBWmgRclm28nCsgJyAfc/edit?usp=sharing"
+                },
+                {
+                  "titel": "Dagens lektion målsättning",
+                  "url": "https://docs.google.com/presentation/d/1VozPsJcre34rOpJcj8zc_q5fURlvCgEz8RADjthwmPU/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09."
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
