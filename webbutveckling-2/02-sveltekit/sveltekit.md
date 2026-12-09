@@ -1346,7 +1346,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^svelte-head]: Svelte, [`<svelte:head>`](https://svelte.dev/docs/svelte/svelte-head).
 
-[^bild-lib]: Bilden visar SvelteKit 2, där filerna importeras med `$lib` i stället för `#lib`.
+[^bild-lib]: Den tidigare bilden visade importer med `$lib`. Exemplet använder `#lib`.
 
 [^meny-ul]: Tidigare låg `onclick` på `ul` tillsammans med `role="none"` för att slippa Sveltes varning. `role="none"` tar dock bort listans betydelse för skärmläsare, och en `ul` går inte att använda med tangentbordet. Därför ligger `onclick` nu på länkarna.
 
