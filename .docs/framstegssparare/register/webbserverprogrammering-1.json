@@ -181,7 +181,9 @@
               "id": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-att-redovisa",
               "titel": "Uppgifter att redovisa",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/uppgifter.md",
+              "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/uppgifter-i-api-med-express",
               "källor": [
                 {
                   "titel": "Källa",
