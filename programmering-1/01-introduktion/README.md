@@ -15,6 +15,7 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
 - [Git med Eclipse](git-med-eclipse.md) (genomgång)
 - [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md) (genomgång, äldre material)
+- [Installera leJOS på EV3 med Mac](installera-lejos-pa-ev3.md) (genomgång, äldre material)
 
 ## Läs mer
 
