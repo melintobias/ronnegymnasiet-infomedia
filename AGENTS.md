@@ -17,4 +17,4 @@ Följ [CONTRIBUTING.md](CONTRIBUTING.md). Bearbeta uppladdade dokument ett i tag
 - Efter varje dokument: rebasa grenen på `main` och fast-forwarda `main` i huvudkatalogen (`git -C <huvudkatalog> merge --ff-only <gren>`). Pusha sedan `main` (`git -C <huvudkatalog> push origin main`).
 
 ## Push
-- Kör [kontrollerna före push](CONTRIBUTING.md#kontroller-före-push) lokalt före varje push, även direkt till `main`. Pusha aldrig när någon kontroll misslyckas, och kringgå dem aldrig med `--no-verify` eller liknande. Rätta felet eller fråga användaren.
+- Kör [kontrollerna före push](CONTRIBUTING.md#kontroller-före-push) lokalt före varje push och före varje merge till `main`, även direkt till `main`. Rätta alla CSpell-fel först: felstavningar rättas, och korrekta ord läggs i ordlistan. Pusha aldrig när någon kontroll misslyckas, och kringgå dem aldrig med `--no-verify` eller liknande. Rätta felet eller fråga användaren.

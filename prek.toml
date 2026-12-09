@@ -1,4 +1,4 @@
-default_install_hook_types = ["pre-commit", "commit-msg"]
+default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
 
 [[repos]]
 repo = "https://github.com/qoomon/git-conventional-commits"
@@ -13,7 +13,7 @@ rev = "v10.5.0"
 
 [[repos.hooks]]
 id = "cspell"
-stages = ["pre-commit"]
+stages = ["pre-commit", "pre-push"]
 # Only Markdown prose; code and vendored files are not spell-checked.
 files = '\.md$'
 additional_dependencies = ["@cspell/dict-sv@2.3.4"]
