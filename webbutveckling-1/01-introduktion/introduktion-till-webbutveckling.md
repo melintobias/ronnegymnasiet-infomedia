@@ -148,7 +148,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 ### Dokument
 
 - [Centralt innehåll](centralt-innehall.md) ger en översikt över kursens innehåll enligt planeringen.
-- [Betygskriterier](https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit) är planeringens underlag om bedömning.
+- [Betygskriterier](betygskriterier.md) är planeringens underlag om bedömning.
 - [Terminologi och begrepp](https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit) samlar begrepp för repetition.
 
 ### Externa resurser

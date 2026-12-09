@@ -9,6 +9,7 @@ _Webbutveckling 1 · Moment 1 · Introduktion_
 - [Förmågor och innehåll för introduktionen](formagor-och-innehall.md) (bedömningsstöd)
 - [Kursens upplägg och webbens grunder](introduktion-bildspel.md) (genomgång)
 - [Centralt innehåll för kursen](centralt-innehall.md) (bedömningsstöd)
+- [Betygskriterier för kursen](betygskriterier.md) (bedömningsstöd)
 
 ## Läs mer
 

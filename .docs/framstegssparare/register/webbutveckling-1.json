@@ -143,8 +143,9 @@
         {
           "id": "webbutveckling-1/01-introduktion/betygskriterier-for-kursen",
           "titel": "Betygskriterier för kursen",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "reprofil": "webbutveckling-1/01-introduktion/betygskriterier.md",
           "källor": [
             {
               "titel": "Källa",

@@ -1,37 +1,35 @@
-### Betygskriterier
+---
+titel: Betygskriterier för kursen
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [gy25, bedömning]
+---
 
-#### *Betyget E*
+# Betygskriterier för kursen
 
-Eleven visar **godtagbara** kunskaper om webbens betydelse och funktion.
+_Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Eleven skapar webblösningar med **viss** anpassning till syfte, användare och tillgänglighet.
+Läraren gör en sammantagen bedömning av dina kunskaper på nivå 1 med stöd av kriterierna för ämnet webbutveckling. För ett godkänt betyg måste alla kriterier för E vara uppfyllda. [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
-Eleven planerar och genomför webbutvecklingsprojekt med **viss säkerhet**. Eleven utvärderar process och resultat med **enkla** omdömen.
+| Område | E | C | A |
+| --- | --- | --- | --- |
+| Webbens betydelse och funktion | Godtagbara kunskaper | Goda kunskaper | Mycket goda kunskaper |
+| Webblösningar anpassade till syfte, användare och tillgänglighet | Viss anpassning | God anpassning | Mycket god anpassning |
+| Planering och genomförande av webbprojekt | Viss säkerhet | Säkerhet | God säkerhet |
+| Utvärdering av arbetsprocess och resultat | Enkla omdömen | Utvecklade omdömen | Välutvecklade omdömen |
+| Etiska överväganden | Viss säkerhet | Säkerhet | God säkerhet |
+| Lagar och andra bestämmelser inom webbutveckling | Arbetar enligt bestämmelserna | Arbetar enligt bestämmelserna | Arbetar enligt bestämmelserna |
 
-Eleven gör med **viss säkerhet** etiska överväganden samt arbetar i enlighet med lagar och andra bestämmelser inom webbutveckling.
+Betyget D innebär att kunskaperna sammantaget ligger mellan C och E. För B ligger de sammantaget mellan A och C.
 
-#### *Betyget D*
+## Läs mer
 
-Elevens kunskaper bedöms sammantaget vara mellan C och E.
-
-#### *Betyget C*
-
-Eleven visar **goda** kunskaper om webbens betydelse och funktion.
-
-Eleven skapar webblösningar med **god** anpassning till syfte, användare och tillgänglighet.
-
-Eleven planerar och genomför webbutvecklingsprojekt med **säkerhet**. Eleven utvärderar process och resultat med **utvecklade** omdömen.
-
-Eleven gör med **säkerhet** etiska överväganden samt arbetar i enlighet med lagar och andra bestämmelser inom webbutveckling.
-
-#### *Betyget B*
-
-Elevens kunskaper bedöms sammantaget vara mellan A och C.
-
-#### *Betyget A*
-
-Eleven visar **mycket goda** kunskaper om webbens betydelse och funktion.
-
-Eleven skapar webblösningar med **mycket god** anpassning till syfte, användare och tillgänglighet.
-
-Eleven planerar och genomför webbutvecklingsprojekt med **god säkerhet**. Eleven utvärderar process och resultat med **välutvecklade** omdömen.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
