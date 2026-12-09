@@ -12,7 +12,7 @@
     <text x="220" y="40" fill="#a22119">Sökväg</text>
     <text x="405" y="40" fill="#1942ae">Middleware-funktion</text>
     <text x="326" y="194">Förfrågningsobjekt</text>
-    <text x="463" y="194">Svarsobjekt</text>
+    <text x="468" y="194">Svarsobjekt</text>
     <text x="598" y="190">Referens till nästa<tspan x="598" dy="19">middleware-funktion</tspan></text>
   </g>
   <g fill="none" stroke="#52525b" stroke-width="1.5" marker-end="url(#arrow)">
@@ -20,7 +20,7 @@
     <path d="M220 50 V67 H197 V102"/>
     <path d="M405 50 V67 H337 V102"/>
     <path d="M326 175 V156 H411 V136"/>
-    <path d="M463 175 V162 H468 V136"/>
+    <path d="M468 175 V136"/>
     <path d="M605 175 V156 H529 V136"/>
   </g>
   <text x="40" y="126" font-family="Consolas, Menlo, monospace" font-size="21" fill="#161619" xml:space="preserve">app.get(<tspan fill="#a22119">'/api/users'</tspan>, <tspan fill="#1942ae">function</tspan>(req, res, next) { })</text>
