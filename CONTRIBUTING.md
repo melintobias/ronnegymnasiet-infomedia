@@ -213,7 +213,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 
 Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. Pusha inte när någon av dem misslyckas. Lägg till nya kontroller i listan.
 
-- `uvx prek run --all-files` stavningskontrollerar prosan i Markdown-filerna med cspell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
+- `uvx prek run --all-files` stavningskontrollerar prosan i Markdown-filerna med CSpell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
 
 GitHub Actions kör samma kontroller för varje push och pull request.
 
