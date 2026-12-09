@@ -6,6 +6,7 @@ _Webbserverprogrammering 1 · Node.js · Moment 3 · Mallar, sessioner och filha
 
 - [Mallar, sessioner och filhantering](mallar-och-sessioner.md) (genomgång)
 - [Uppgifter i mallar, sessioner och filhantering](uppgifter.md) (uppgift)
+- [Förmågor och innehåll i mallar, sessioner och filhantering](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 
