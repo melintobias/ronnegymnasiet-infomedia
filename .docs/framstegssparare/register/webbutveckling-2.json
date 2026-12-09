@@ -248,7 +248,22 @@
           "titel": "app-1",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/02-sveltekit/kod/app-1/README.md"
+          "repofil": "webbutveckling-2/02-sveltekit/kod/app-1/README.md",
+          "källor": [
+            {
+              "titel": "Original: Fullständig kod till SvelteKit",
+              "url": "https://docs.google.com/document/d/1sgDXUIJ3_rT2KORr0VpYPHB9re25xuwRWi2g467AaOI/edit"
+            },
+            {
+              "titel": "Sparat original (bc19ed7)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/bc19ed7/webbutveckling-2/sveltekit/kod/app-1/fullstandig-kod.docx"
+            },
+            {
+              "titel": "Äldre version med Svelte 4-syntax",
+              "url": "https://docs.google.com/document/d/1YLDmLfbW8HZDulj5o8unlDOidjpVpBXg2j_VTfBuyx0/edit"
+            }
+          ],
+          "anteckning": "Den äldre versionen använder Svelte 4-syntax, till exempel on:click och vidarebefordrade händelser. Skillnaden beskrivs i en fotnot i teorin om SvelteKit."
         },
         {
           "id": "webbutveckling-2/02-sveltekit/komponenter-och-navigering-i-sveltekit",
@@ -1551,6 +1566,48 @@
               "fil": "webbutveckling-2/03-javascript/uppgifter.md"
             }
           ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/moment-3-aldre-version",
+          "titel": "Moment 3 (äldre version)",
+          "typ": "Resurs",
+          "läge": "kvar",
+          "källor": [
+            {
+              "titel": "Original: Moment 3",
+              "url": "https://docs.google.com/document/d/1pOoAiX4ILZ6Sa1gQjaO6maeEBeCVVExCXv2FhwMYKmc/edit"
+            },
+            {
+              "titel": "Ärende #67",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/67"
+            }
+          ],
+          "anteckning": "Länkas från teorin om SvelteKit. Innehåller sådant som saknas i dagens material: JSON jämfört med XML, nästlade JSON-objekt, API med PHP och MySQL, anrop från andra domäner, synkrona och asynkrona anrop, celsiusToFahrenheit med GET och POST, getCountry och en valutaomvandlare med ett externt API. Beslut om hur det unika innehållet ska bevaras återstår.",
+          "barn": [
+            {
+              "id": "webbutveckling-2/03-javascript/moment-3-aldre-version/php-och-mysql",
+              "titel": "PHP och MySQL",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-2/03-javascript/dom-och-javascript-aldre-version",
+          "titel": "DOM och JavaScript (äldre version)",
+          "typ": "Resurs",
+          "läge": "kvar",
+          "källor": [
+            {
+              "titel": "Original: DOM och JavaScript",
+              "url": "https://docs.google.com/document/d/1FUs6-Hs8lweHVFuIe0EV8_HBCQtxDc9PhQ4BJzQO-2c/edit"
+            },
+            {
+              "titel": "Ärende #67",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/67"
+            }
+          ],
+          "anteckning": "Föregångare till Grunder i JavaScript och Fördjupning i JavaScript. Ungefär 84 procent av raderna finns i de sparade originalen. Unikt är främst exemplet där fetch hämtar inlägg och kommentarer från ett eget PHP-API, getposts.php, och bygger upp dem i DOM. Beslut om hur det unika innehållet ska bevaras återstår."
         }
       ],
       "källor": [
@@ -1874,7 +1931,17 @@
           "titel": "api-world",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/05-sveltekit-api/kod/api-world/README.md"
+          "repofil": "webbutveckling-2/05-sveltekit-api/kod/api-world/README.md",
+          "källor": [
+            {
+              "titel": "Original: Fullständig kod till SvelteKit",
+              "url": "https://docs.google.com/document/d/1sgDXUIJ3_rT2KORr0VpYPHB9re25xuwRWi2g467AaOI/edit"
+            },
+            {
+              "titel": "Sparat original (455bd5b)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/455bd5b/webbutveckling-2/05-sveltekit-api/api-world-kod.docx"
+            }
+          ]
         },
         {
           "id": "webbutveckling-2/05-sveltekit-api/logikblock-i-svelte",

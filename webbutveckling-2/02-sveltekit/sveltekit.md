@@ -1370,4 +1370,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^bindable]: Svelte, [$bindable](https://svelte.dev/docs/svelte/$bindable).
 
-[^callback]: I Svelte 4 skickades händelser vidare med `createEventDispatcher`. I Svelte 5 skickar föräldern i stället in en funktion som prop. Se Svelte, [Svelte 5 migration guide: Event changes](https://svelte.dev/docs/svelte/v5-migration-guide#Event-changes).
+[^callback]: I Svelte 4 skrevs händelsehanterare med direktivet `on:click`. Ett `on:click` utan värde, till exempel `<button value="7" on:click>`, skickade klicket vidare till föräldern. Egna händelser skickades med `createEventDispatcher`. I Svelte 5 skickar föräldern i stället in en funktion som prop. Se Svelte, [Svelte 5 migration guide: Event changes](https://svelte.dev/docs/svelte/v5-migration-guide#Event-changes).
