@@ -1736,6 +1736,23 @@
           ]
         },
         {
+          "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-med-spelprogrammering",
+          "titel": "Klasser och objekt med spelprogrammering",
+          "typ": "Genomgång",
+          "läge": "okontrollerat",
+          "anteckning": "Äldre variant av genomgången om klasser och objekt, länkad från den äldre kurssidan (1hUUmarEd0E5ZQ-XyxXs2G9X-rc6PS3GICCkOH-ep3R4). Avsnitt 1–4, 6 och 7 motsvarar programmering-1/07-klasser-och-objekt/klasser-och-objekt.md. Avsnitt 5 om spelprogrammering saknar motsvarighet i Programmering 1 och delvis i Programmering 2. Hanteringen väntar på beslut.",
+          "källor": [
+            {
+              "titel": "Original: Klasser och objekt (spelvariant)",
+              "url": "https://docs.google.com/document/d/1wShcwJan92AWsOoG0uClglAlmOLiA73pFLkp_d0p790/edit?usp=sharing"
+            },
+            {
+              "titel": "Ärende #84",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/84"
+            }
+          ]
+        },
+        {
           "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1",
           "titel": "Miniprojekt 3.1",
           "typ": "Uppgift",
