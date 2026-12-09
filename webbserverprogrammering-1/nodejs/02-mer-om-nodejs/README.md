@@ -5,6 +5,7 @@ _Webbserverprogrammering 1 · Node.js · Moment 2 · Mer om Node.js_
 ## Innehåll
 
 - [Mer om Node.js](mer-om-nodejs.md) (genomgång)
+- [Uppgifter i Mer om Node.js](uppgifter.md) (uppgift)
 
 ## Läs mer
 
