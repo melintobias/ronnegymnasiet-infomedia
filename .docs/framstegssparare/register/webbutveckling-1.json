@@ -2611,8 +2611,9 @@
           "id": "webbutveckling-1/planering-ht21-vt22/installation-av-phpstorm",
           "titel": "Installation av PHPStorm (avancerad IDE)",
           "typ": "Dokument",
-          "läge": "kvar",
-          "anteckning": "Tillgängligt. Placeringen behöver avgöras: kursen använder VS Code och saknar PHP, och guiden förutsätter XAMPP-guiden som är borttagen.",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/installation-av-phpstorm.md",
+          "anteckning": "PhpStorm är ett alternativ till Visual Studio Code i introduktionsmomentet. Hänvisningen till den borttagna XAMPP-guiden finns kvar.",
           "källor": [
             {
               "titel": "Original",
