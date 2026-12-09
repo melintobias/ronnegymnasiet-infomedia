@@ -1,681 +1,547 @@
-# Teckenkodning
+---
+titel: Mer om Node.js
+kurs: webbserverprogrammering-1
+moment: 02-mer-om-nodejs
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, teckenkodning, utf-8, loopar, villkor, funktioner, moduler, arrayer, objekt, json, xss]
+---
 
-En dator förstår inte tecken utan tal. Därför har varje tecken och bokstav en egen sifferkod. Det finns olika teckentabeller att känna till som programmerare. Nedan presenteras de viktigaste.
+# Mer om Node.js
 
-## ASCII
+_Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-En gammal teckenkodning (7 bitar) som endast klarar 127 tecken. Här finns inte svenska tecken som å, ä och ö med.
+## Teckenkodning
 
-## ISO-8859-1
+En dator förstår inte tecken, bara tal. Därför har varje tecken en egen sifferkod. Som programmerare behöver du känna till flera teckentabeller. Här beskrivs de viktigaste.
 
-Kallas även Latin 1 (1 byte) och klarar 191 tecken. Det finns vissa nackdelar då inte alla symboler, som €-tecknet, finns med.
+### ASCII
 
-## Windows-1252
+ASCII är en gammal teckenkodning med 7 bitar och 128 koder (0–127).[^ascii] Svenska tecken som å, ä och ö saknas.
 
-Detta är en utökning av ISO-8859-1. Det är vanligt att sidor och filer gjorda i äldre Windowsverktyg använder denna teckenkodning, men felaktigt anger att det är ISO-8859-1.
+### ISO-8859-1
 
-## UTF-8
+ISO-8859-1 kallas även Latin 1. Den använder 1 byte per tecken och har 191 skrivbara tecken. Vissa symboler saknas, till exempel eurotecknet (€).
 
-UTF-8 är den globala standarden och rymmer i dagsläget mer än 100 000 tecken. Tecken i UTF-8 lagras dynamiskt i 1 till 4 bytes, medan de äldre teckenkodningarna ovan alltid lagrar sina tecken i 1 byte.
+### Windows-1252
 
-- De koder som finns i ASCII-tabellen lagras även i UTF-8 som 1 byte, vilket ger full bakåtkompatibilitet.
+Windows-1252 är en utökning av ISO-8859-1. Sidor och filer från äldre Windowsverktyg använder ofta Windows-1252 men anger felaktigt att de använder ISO-8859-1.
 
-- Tecken som å, ä och ö lagras däremot som 2 bytes i UTF-8. Om en sida eller fil tolkas med fel teckentabell (t.ex. ISO-8859-1 i stället för UTF-8) visas två ”konstiga” tecken (t.ex. Ã¥, Ã¤, Ã¶) för dessa bokstäver.
+### UTF-8
 
-Eftersom UTF-8 är den moderna standarden med alla kända tecken använder vi alltid den. Samtidigt behöver vi känna till de övriga för att kunna hantera eventuella konflikter mellan olika system.
+UTF-8 är den globala standarden. Den kan koda alla tecken i Unicode, som i dag omfattar över 150 000 tecken.[^unicode] UTF-8 lagrar varje tecken i 1–4 byte, medan de äldre teckenkodningarna ovan alltid lagrar ett tecken i 1 byte.
 
-## Node.js, Express och teckenkodning
+- Tecknen i ASCII lagras med samma byte i UTF-8. Därför är UTF-8 bakåtkompatibel med ASCII.
+- Tecken som å, ä och ö lagras som 2 byte i UTF-8. Om en sida eller fil tolkas med fel teckentabell, till exempel ISO-8859-1 i stället för UTF-8, visas två konstiga tecken för varje bokstav, till exempel `Ã¥`, `Ã¤` och `Ã¶`.
 
-Till skillnad från äldre serverspråk som PHP (som skapades innan UTF-8 och därför behövde särskilda mb\_-funktioner) är JavaScript och Node.js byggda för Unicode och UTF-8 i grunden.
+UTF-8 är den moderna standarden och rymmer alla kända tecken, så vi använder alltid den. Vi behöver ändå känna till de andra för att kunna lösa konflikter mellan olika system.
 
-> const ord = "ööö";\
-> console.log(ord.length); // Ger utskriften 3 (rätt direkt!)
+### Node.js, Express och teckenkodning
 
-När du renderar HTML-sidor i Express med res.render() eller res.send() skickas HTTP-headern Content-Type: text/html; charset=utf-8 automatiskt till webbläsaren.
+Äldre serverspråk som PHP skapades före UTF-8 och behöver därför särskilda `mb_`-funktioner för att räkna tecken. JavaScript hanterar däremot text som Unicode från grunden, och Node.js läser och skriver UTF-8.[^utf16]
+
+```js
+const ord = 'ööö';
+console.log(ord.length); // Skriver ut 3
+```
+
+När Express skickar en HTML-sida med `res.render()` eller `res.send()` får HTTP-svaret automatiskt fältet `Content-Type: text/html; charset=utf-8` i sitt huvud.
 
 ### Tips för att slippa de vanligaste felen
 
-1.  Ha alltid med teckenkodning i \<head\> i dina .ejs-mallar:
+1. Ange alltid teckenkodningen i `<head>` i dina `.ejs`-mallar:
 
-<table style="width:58%;">
-<colgroup>
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;head&gt;<br />
-&lt;meta charset="UTF-8"&gt;<br />
-&lt;title&gt;Min sida&lt;/title&gt;<br />
-&lt;/head&gt;</td>
-</tr>
-</tbody>
-</table>
+   ```html
+   <head>
+     <meta charset="utf-8">
+     <title>Min sida</title>
+   </head>
+   ```
 
-2.  Se till att din IDE (VS Code) är inställd på **UTF-8** längst ned i statusfältet när du kodar.
+2. Kontrollera att VS Code visar UTF-8 längst ned i statusfältet när du kodar.
+3. Ange alltid `'utf-8'` som teckenkodning när du läser eller skriver filer med Node.js (`fs/promises`).
+4. Ange `charset: 'utf8mb4'` när du ansluter till databasen (MariaDB i senare moment).
 
-3.  När du läser eller skriver filer med Node.js (fs/promises) anger du alltid 'utf-8' som teckenkodning.
+## JavaScript på servern med Node.js och EJS
 
-4.  När du kopplar upp mot databasen (MariaDB i senare moment) anger du charset: 'utf8mb4'.
+Precis som i [moment 1](../01-formular-och-express/formular-och-express.md) tar `www/server.js` emot indata från `req.body` eller `req.query` och skickar vidare datan med `res.render('vy', { ... })`. Beräkningar, loopar och villkor kan vi skriva direkt i `.ejs`-filerna med `<% ... %>` och `<%= ... %>`. Mer om hur vi använder `req.body` och `req.query` kommer senare.
 
-\
-=
+### Testa din kod i projektmallen
 
-# JavaScript på servern (Node.js & EJS)
+För att testa JavaScript-kod skapar du en enkel EJS-vy i projektmallen och kopplar den till en route i `www/server.js`.
 
-Precis som i Moment 1 låter vi www/server.js ta emot indata från req.body eller req.query och skicka vidare datan till res.render('vy', { ... }). Beräkningar, loopar och villkor kan vi skriva direkt i .ejs-filerna med \<% ... %\> och \<%= ... %\>. Mer om hur vi använder req.body och req.query kommer senare.
+1. Skapa vyn `www/views/test.ejs`:
 
-## Testa din kod i projektmallen
+   ```html
+   <!doctype html>
+   <html lang="sv">
+     <head>
+       <meta charset="utf-8">
+       <title>Testsida</title>
+     </head>
+     <body>
+       <h1>TEST</h1>
+     </body>
+   </html>
+   ```
 
-För att testa JavaScript-kod så skapar du i projektmallen en enkel EJS-vy och kopplar den till en route i **www/server.js**.
+2. Skapa routen i `www/server.js`:
 
-1.  Skapa vy (www/views/test.ejs)
+   ```js
+   app.get('/test', (req, res) => {
+     res.render('test');
+   });
+   ```
 
-<table style="width:58%;">
-<colgroup>
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>&lt;!DOCTYPE html&gt;</strong><br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="utf-8"&gt;<br />
-&lt;title&gt;Test sida&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;h1&gt;TEST&lt;/h1&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</td>
-</tr>
-</tbody>
-</table>
+Starta servern med `docker compose up -d` och gå till `http://localhost/test` i webbläsaren för att se resultatet.
 
-2.  Skapa route (www/[<u>server.js</u>](http://server.js))
+### EJS-taggar
 
-<table style="width:58%;">
-<colgroup>
-<col style="width: 58%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">app.get('/test', (req, res) =&gt; {<br />
-res.render('test');<br />
-});</td>
-</tr>
-</tbody>
-</table>
+I EJS-mallar skriver du JavaScript direkt i HTML-strukturen med särskilda taggar:
 
-Starta servern, **docker compose up -d**, och gå till **http://localhost/test** i webbläsaren för att se resultatet.
-
-## EJS-taggar (\<% ... %\> och \<%= ... %\>)
-
-När vi skapar mallar med EJS använder vi särskilda taggar för att skriva JavaScript-kod direkt i HTML-strukturen:
-
-- **\<% ... %\> (Scriptlet tag):** Används för att exekvera JavaScript-kod som inte ska skriva ut något direkt i HTML-koden. Det används till exempel för villkorssatser (if/else), repetitionssatser (for/while) och variabeldeklarationer.
-
-- **\<%= ... %\> (Outputs value tag):** Används när du vill utvärdera ett uttryck eller en variabel och skriva ut resultatet i HTML-koden. Värdet HTML-escapas automatiskt vilket skyddar mot XSS-attacker.
+- `<% ... %>` (_scriptlet tag_) kör JavaScript-kod utan att skriva ut något i HTML-koden. Den används till exempel för villkorssatser (`if`/`else`), loopar (`for`/`while`) och variabeldeklarationer.
+- `<%= ... %>` (_output tag_) räknar ut ett uttryck eller en variabel och skriver ut resultatet i HTML-koden. Värdet HTML-kodas automatiskt, vilket skyddar mot XSS-attacker.
 
 ### Bryta kod och blanda EJS med HTML
 
-När du skriver EJS-mallar behöver du inte skriva hela block av HTML eller JavaScript åt gången. Du kan bryta JavaScript-koden med skript-taggar (**\<% ... %\>**) mitt i strukturen och placera vanlig HTML eller utskriftstaggar (**\<%= ... %\>**) däremellan.
+Du behöver inte skriva hela block av HTML eller JavaScript i taget. Du kan bryta JavaScript-koden med `<% ... %>` mitt i strukturen och placera vanlig HTML eller utskriftstaggar (`<%= ... %>`) däremellan.
 
-Detta gör det enkelt att dynamiskt rendera HTML-element baserat på villkor eller i loopar utan att behöva bygga stora textsträngar i JavaScript:
+Då blir det enkelt att visa HTML-element utifrån villkor eller i loopar, utan att bygga stora textsträngar i JavaScript:
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;%<br />
-<strong>let</strong> anvandare = true; <em>// Växla mellan true och false</em><br />
-<strong>let</strong> namn = "Eva";<br />
-<br />
-<strong>if</strong> (anvandare) { %&gt;<br />
-&lt;p&gt;Välkommen tillbaka, &lt;strong&gt;&lt;%= namn %&gt;&lt;/strong&gt;!&lt;/p&gt;<br />
-&lt;% } else { %&gt;<br />
-&lt;p&gt;Du är inte inloggad.&lt;/p&gt;<br />
-&lt;% } %&gt;</td>
-</tr>
-</tbody>
-</table>
+```ejs
+<%
+let anvandare = true; // Växla mellan true och false
+let namn = 'Eva';
+if (anvandare) { %>
+  <p>Välkommen tillbaka, <strong><%= namn %></strong>!</p>
+<% } else { %>
+  <p>Du är inte inloggad.</p>
+<% } %>
+```
 
-Testa koden i **test.ejs**!
+Testa koden i `test.ejs`!
 
-## Repetitionssatser
+## Loopar
 
-Repetitionssatserna i JavaScript fungerar på samma sätt som i Java och flertalet andra språk.
+Looparna i JavaScript fungerar som i Java och de flesta andra språk.
 
-### For-loop (i EJS)
+### for-loop i EJS
 
-När man skriver villkors- eller repetitionssatser i EJS är det vanligt att man stänger scriptlet-taggen **\<% ... %\>** för att kunna skriva vanliga HTML-element direkt i koden. Därefter använder man output-taggen **\<%= ... %\>** för att skriva ut variabelvärden, innan man öppnar en ny scriptlet-tagg för att stänga måsvingen (**}**):
+När du skriver villkor eller loopar i EJS stänger du ofta `<% ... %>` för att kunna skriva vanliga HTML-element. Sedan skriver du ut värden med `<%= ... %>` och öppnar en ny `<% ... %>` för att stänga måsvingen (`}`):[^for]
 
-### While-loop (i EJS)
+```ejs
+<p>
+<% for (let i = 0; i < 10; i++) { %>
+  <%= i %><br>
+<% } %>
+</p>
+```
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td>&lt;p&gt;<br />
-&lt;% let i = 0;<br />
-while (i &lt; 10) { %&gt;<br />
-&lt;%= i %&gt;&lt;br&gt;<br />
-&lt;% i++;<br />
-} %&gt;<br />
-&lt;/p&gt;</td>
-</tr>
-</tbody>
-</table>
+### while-loop i EJS
 
-## Funktioner och ES-moduler (import / export)
+```ejs
+<p>
+<% let i = 0;
+while (i < 10) { %>
+  <%= i %><br>
+<% i++;
+} %>
+</p>
+```
 
-En funktion i JavaScript fungerar på samma sätt som Javas metoder. Eftersom vår projektmall använder ES Modules ("type": "module" i www/package.json) delar vi upp återanvändbara funktioner i separata filer med export och hämtar in dem med import (använd aldrig require()).
+## Funktioner och ES-moduler
 
-Skapa en separat underkatalog i www/ för hjälpfunktioner, till exempel www/utils/.
+En funktion i JavaScript fungerar som en metod i Java. Projektmallen använder ES-moduler (`"type": "module"` i `www/package.json`). Därför delar vi upp återanvändbara funktioner i separata filer med `export` och hämtar dem med `import`. Använd inte `require()`.[^require]
 
-Oftast sker beräkningar i server.js för att skicka vidare resultatet till .ejs filen.
+Skapa en egen mapp i `www/` för hjälpfunktioner, till exempel `www/utils/`.
 
-**Filen www/utils/math.js**
+Oftast görs beräkningarna i `server.js`, som skickar resultatet vidare till `.ejs`-filen.
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">export function sum(t1, t2) {<br />
-return t1 + t2;<br />
-}<br />
-<br />
-export function multiply(t1, t2) {<br />
-return t1 * t2;<br />
-}</td>
-</tr>
-</tbody>
-</table>
+`www/utils/math.js`:
 
-**Filen www/server.js (utdrag)**
+```js
+export function sum(t1, t2) {
+  return t1 + t2;
+}
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>import</strong> express <strong>from</strong> 'express';<br />
-<strong>import</strong> path <strong>from</strong> 'path';<br />
-<strong>import</strong> { sum, multiply } <strong>from</strong> './utils/math.js';<br />
-<strong>const</strong> app = express();<br />
-app.set('view engine', 'ejs');<br />
-app.set('views', path.join(<strong>import</strong>.meta.dirname, 'views'));<br />
-<br />
-<em>// Med flera funktioner...</em><br />
-<br />
-app.get('/matte', (req, res) =&gt; {<br />
-<strong>const</strong> summa = <mark>sum(2, 5)</mark>;<br />
-<strong>const</strong> prod = <mark>multiply(2, 5)</mark>;<br />
-res.render('matte', { summa, prod });<br />
-});</td>
-</tr>
-</tbody>
-</table>
+export function multiply(t1, t2) {
+  return t1 * t2;
+}
+```
 
-**Filen www/views/matte.ejs**
+`www/server.js` (utdrag):
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;p&gt;Summan av 2 och 5 är &lt;%= summa %&gt;&lt;/p&gt;<br />
-&lt;p&gt;Produkten av 2 och 5 är &lt;%= prod %&gt;&lt;/p&gt;</td>
-</tr>
-</tbody>
-</table>
+```js
+import express from 'express';
+import path from 'path';
+import { sum, multiply } from './utils/math.js';
 
-## 
+const app = express();
+app.set('view engine', 'ejs');
+app.set('views', path.join(import.meta.dirname, 'views'));
 
-## Arrayer och Objekt
+// Med flera funktioner ...
+app.get('/matte', (req, res) => {
+  const summa = sum(2, 5);
+  const prod = multiply(2, 5);
+  res.render('matte', { summa, prod });
+});
+```
 
-En array eller ett objekt är en datastruktur som kan innehålla flera värden kopplade till ett index eller en nyckel.
+`www/views/matte.ejs`:
+
+```ejs
+<p>Summan av 2 och 5 är <%= summa %></p>
+<p>Produkten av 2 och 5 är <%= prod %></p>
+```
+
+## Arrayer och objekt
+
+En array eller ett objekt är en datastruktur som kan innehålla flera värden. Varje värde hör till ett index eller en nyckel.
 
 ### Indexerad array
 
-Varje värde får ett index med början på 0. Resultatet skrivs ut i **konsolen**. I webbläsaren väljer du **Inspektera** och därefter fliken **Console** (Chrome/Chromium).
+Varje värde får ett index som börjar på 0. Exemplet skriver ut resultatet med `console.log()`. Kod i en EJS-mall körs på servern, så utskriften hamnar i serverns logg och inte i webbläsarens konsol. Visa loggen med `docker compose logs -f node-server`.[^konsol]
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>&lt;%<br />
-<strong>const</strong> names = ["Henrik", "Gabriella", "Hans Erik"];<br />
-console.log("Namn i array: " + names[0] + ", " + names[1] + ", " + names[2]);<br />
-<br />
-// Lägg till ett värde i slutet av arrayen<br />
-names.push("Pia"); // Får index 3<br />
-console.log(names.length); // Skriver ut 4<br />
-%&gt;</em></td>
-</tr>
-</tbody>
-</table>
+```ejs
+<%
+const names = ['Henrik', 'Gabriella', 'Hans Erik'];
+console.log('Namn i array: ' + names[0] + ', ' + names[1] + ', ' + names[2]);
 
-För att loopa igenom en indexerad array i EJS kan man använda en vanlig for-loop eller en for...of-loop:
+// Lägg till ett värde sist i arrayen
+names.push('Pia'); // Får index 3
+console.log(names.length); // Skriver ut 4
+%>
+```
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>&lt;ul&gt;<br />
-&lt;% <em><strong>const</strong> names = ["Henrik", "Gabriella", "Hans Erik"];</em></p>
-<p>for (const name of names) { %&gt;<br />
-&lt;li&gt;&lt;%= name %&gt;&lt;/li&gt;<br />
-&lt;% } %&gt;<br />
-&lt;/ul&gt;</p></td>
-</tr>
-</tbody>
-</table>
+En indexerad array kan du loopa igenom i EJS med en vanlig `for`-loop eller en `for...of`-loop:
 
-### Objekt (motsvarar associativa arrayer / HashMap)
+```ejs
+<ul>
+<% const names = ['Henrik', 'Gabriella', 'Hans Erik'];
+for (const name of names) { %>
+  <li><%= name %></li>
+<% } %>
+</ul>
+```
 
-I JavaScript använder vi objekt ({ nyckel: värde }) för att koppla värden till namngivna nycklar. Det liknar HashMap i Java.
+### Objekt
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>const</strong> property = {<br />
-name: "Gabriella",<br />
-age: 18,<br />
-phone: "090 12 12 12"<br />
-};<br />
-<br />
-<em>// Lägg till en ny egenskap i objektet</em><br />
-property.password = "qwerty";<br />
-<em>// eller</em><br />
-property["password"] = "qwerty";</td>
-</tr>
-</tbody>
-</table>
+I JavaScript kopplar ett objekt (`{ nyckel: värde }`) värden till namngivna nycklar. Objekt motsvarar associativa arrayer i PHP och liknar `HashMap` i Java.
 
-#### \
-Loopa igenom nycklar och värden (Object.entries)
+```js
+const property = {
+  name: 'Gabriella',
+  age: 18,
+  phone: '090 12 12 12',
+};
 
-Om du vill loopa igenom och skriva ut objektets olika värden
+// Lägg till en ny egenskap i objektet
+property.password = 'qwerty';
+// eller
+property['password'] = 'qwerty';
+```
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;ul&gt;<br />
-&lt;% for (const value of property) { %&gt;<br />
-&lt;li&gt;Värdet: &lt;%= value %&gt;&lt;/li&gt;<br />
-&lt;% } %&gt;<br />
-&lt;/ul&gt;</td>
-</tr>
-</tbody>
-</table>
+### Loopa igenom nycklar och värden
 
-Om du vill skriva ut både nyckel och värde i en EJS-vy kan du loopa med Object.entries():
+Använd `Object.values()` om du vill loopa igenom och skriva ut objektets värden:[^values]
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;ul&gt;<br />
-&lt;% for (const [key, value] of Object.entries(property)) { %&gt;<br />
-&lt;li&gt;&lt;%= key %&gt;: &lt;%= value %&gt;&lt;/li&gt;<br />
-&lt;% } %&gt;<br />
-&lt;/ul&gt;</td>
-</tr>
-</tbody>
-</table>
+```ejs
+<ul>
+<% for (const value of Object.values(property)) { %>
+  <li>Värdet: <%= value %></li>
+<% } %>
+</ul>
+```
 
-## Villkorssatser
+Använd `Object.entries()` om du vill skriva ut både nyckel och värde i en EJS-vy:
 
-Tänk på att vid jämförelse i JavaScript finns en variant med tre likhetstecken (===) för att testa strikt likhet.
+```ejs
+<ul>
+<% for (const [key, value] of Object.entries(property)) { %>
+  <li><%= key %>: <%= value %></li>
+<% } %>
+</ul>
+```
+
+## Villkor
+
+I JavaScript finns en jämförelse med tre likhetstecken (`===`) som testar strikt likhet.
 
 ### if-satsen
 
-Använd alltid trippelt likhetstecken (===), som kontrollerar att både värdet och datatypen är lika.
+Använd alltid `===`. Det kontrollerar att både värdet och datatypen är lika.[^likhet]
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;%<br />
-<strong>const</strong> talEtt = "5";<br />
-<strong>const</strong> talTva = 5;<br />
-<br />
-<strong>if</strong> (talEtt === talTva) {<br />
-console.log("Likhet");<br />
-} <strong>else</strong> {<br />
-console.log("Olikhet"); <em>// Ger utskriften "Olikhet" eftersom datatyperna skiljer sig åt</em><br />
-}<br />
-%&gt;</td>
-</tr>
-</tbody>
-</table>
+```ejs
+<%
+const talEtt = '5';
+const talTva = 5;
+if (talEtt === talTva) {
+  console.log('Likhet');
+} else {
+  console.log('Olikhet'); // Skriver ut Olikhet eftersom datatyperna skiljer sig åt
+}
+%>
+```
 
 ### switch-satsen
 
-Fungerar på samma sätt som i Java.
+`switch` fungerar som i Java.
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;%<br />
-<strong>const</strong> name = "Kalle";<br />
-<br />
-<strong>switch</strong> (name) {<br />
-<strong>case</strong> "Johan":<br />
-console.log("Hej Johan");<br />
-<strong>break</strong>;<br />
-<strong>case</strong> "Kalle":<br />
-console.log("Hej Kalle");<br />
-<strong>break</strong>;<br />
-<strong>case</strong> "Lisa":<br />
-console.log("Hej Lisa");<br />
-<strong>break</strong>;<br />
-<strong>default</strong>:<br />
-console.log("FEL!!!");<br />
-}<br />
-%&gt;</td>
-</tr>
-</tbody>
-</table>
+```ejs
+<%
+const name = 'Kalle';
+switch (name) {
+  case 'Johan':
+    console.log('Hej Johan');
+    break;
+  case 'Kalle':
+    console.log('Hej Kalle');
+    break;
+  case 'Lisa':
+    console.log('Hej Lisa');
+    break;
+  default:
+    console.log('FEL!!!');
+}
+%>
+```
 
-\
-=
+## Säkerhet och validering
 
-# Säkerhet och validering
+Det finns mycket att tänka på när man bygger en säker webbplats. Data från användare via formulär (`req.body`) eller länkar (`req.query`) är alltid en risk. Kontrollera den innan du använder eller sparar den.
 
-Det finns mycket att tänka på för att bygga en säker webbplats. Data som kommer från användare via formulär (req.body) eller länkar (req.query) bör alltid betraktas som en risk och kontrolleras innan den används eller sparas.
+### Filtrera bort skadlig kod (XSS)
 
-### Filtrera bort eventuell skadlig kod (XSS)
+En användare kan skriva in skadlig HTML eller JavaScript i ett formulär, till exempel `<script>...</script>`. Den typen av attack kallas XSS (_cross-site scripting_).
 
-När man fyller i ett formulär kan en användare skriva in skadlig HTML eller JavaScript (t.ex. \<script\>...\</script\>). Denna typ av attack kallas för **XSS (Cross-Site Scripting)**.
+- **Säker utskrift i EJS:** `<%= variabel %>` omvandlar farliga tecken till HTML-entiteter, till exempel blir `<` till `&lt;`. Koden syns som vanlig text på skärmen och körs inte. Använd aldrig `<%- variabel %>` för data från användare!
+- **Ta bort taggar och tecken på servern:** Du kan också rensa strängar i JavaScript. `.trim()` tar bort blanksteg i början och slutet, och `.replace()` kan ta bort omvända snedstreck (`\`) eller HTML-taggar.[^rensa]
 
-- **Säker utskrift i EJS:** När du använder \<%= variabel %\> i EJS omvandlas farliga tecken automatiskt till HTML-entiteter (\< blir \<). Koden syns som vanlig text på skärmen men är helt ofarlig. Använd aldrig \<%- variabel %\> på användardata!
+```js
+// Tar bort blanksteg i början och slutet
+data = data.trim();
+// Tar bort alla omvända snedstreck (\)
+data = data.replace(/\\/g, '');
+// Tar bort HTML-taggar
+data = data.replace(/<[^>]*>/g, '');
+```
 
-- **Ta bort taggar och tecken på servern:** Du kan även rensa strängar i JavaScript med .trim() (tar bort mellanslag i början och slutet) och .replace() (tar bort backslash \\ eller HTML-taggar).
+### Kontrollera indata och omdirigera med res.redirect
 
-<table style="width:93%;">
-<colgroup>
-<col style="width: 93%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>// Tar bort mellanslag i början/slutet</em><br />
-data = data.trim();<br />
-<br />
-<em>// Tar bort eventuella backslash-tecken (\)</em><br />
-data = data.replace(/\\/g, '');<br />
-<br />
-<em>// Tar bort eventuella HTML-taggar helt</em><br />
-data = data.replace(/&lt;[^&gt;]*&gt;/g, '');</td>
-</tr>
-</tbody>
-</table>
-
-### Kontrollera indata och omdirigera (res.redirect)
-
-När en route i www/server.js tar emot data från ett formulär bör vi kontrollera att fältet faktiskt finns och inte är tomt. Om något saknas kan vi omdirigera besökaren tillbaka till formuläret med res.redirect('/').
+När en route i `www/server.js` tar emot data från ett formulär bör den kontrollera att fältet finns och inte är tomt. Om något saknas kan routen skicka besökaren tillbaka till formuläret med `res.redirect('/')`.
 
 ### Exempel
 
-Här visas ett exempel med en formulärvy (index.ejs), en mottagande route i server.js och en resultatvy (resultat.ejs).
+Exemplet består av en formulärvy (`index.ejs`), en mottagande route i `server.js` och en resultatvy (`resultat.ejs`).
 
-**\
-www/views/index.ejs**
+`www/views/index.ejs`:
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>&lt;!DOCTYPE html&gt;</strong><br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8"&gt;<br />
-&lt;title&gt;Test Express&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;form action="/test" method="post"&gt;<br />
-&lt;label&gt;Mata in text&lt;/label&gt;&lt;br&gt;<br />
-&lt;textarea rows="10" cols="80" name="text"&gt;&lt;/textarea&gt;&lt;br&gt;<br />
-&lt;input type="submit" value="Kör"&gt;<br />
-&lt;/form&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</td>
-</tr>
-</tbody>
-</table>
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Test Express</title>
+  </head>
+  <body>
+    <form action="/test" method="post">
+      <label for="text">Mata in text</label><br>
+      <textarea id="text" rows="10" cols="80" name="text"></textarea><br>
+      <input type="submit" value="Kör">
+    </form>
+  </body>
+</html>
+```
 
-**www/server.js (utdrag)**
+`www/server.js` (utdrag):
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">app.get('/', (req, res) =&gt; {<br />
-res.render('index');<br />
-});<br />
-<br />
-<mark>app.post('/test', (req, res) =&gt; {<br />
-<strong>let</strong> data = req.body.text;<br />
-<br />
-<em>// Kontrollera att fältet inte är tomt</em><br />
-<strong>if</strong> (!data || data.trim() === '') {<br />
-<strong>return</strong> res.redirect('/');<br />
-}<br />
-<br />
-<em>// Rensa mellanslag och backslash</em><br />
-data = data.trim().replace(/\\/g, '');<br />
-<br />
-res.render('resultat', { text: data });<br />
-});</mark></td>
-</tr>
-</tbody>
-</table>
+```js
+app.get('/', (req, res) => {
+  res.render('index');
+});
 
-**www/views/resultat.ejs**
+app.post('/test', (req, res) => {
+  let data = req.body.text;
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;!DOCTYPE html&gt;<br />
-&lt;html lang="sv"&gt;<br />
-&lt;head&gt;<br />
-&lt;meta charset="UTF-8"&gt;<br />
-&lt;title&gt;Resultat&lt;/title&gt;<br />
-&lt;/head&gt;<br />
-&lt;body&gt;<br />
-&lt;h1&gt;Inskickad text&lt;/h1&gt;<br />
-&lt;p&gt;&lt;%= text %&gt;&lt;/p&gt;<br />
-&lt;/body&gt;<br />
-&lt;/html&gt;</td>
-</tr>
-</tbody>
-</table>
+  // Kontrollera att fältet inte är tomt
+  if (!data || data.trim() === '') {
+    return res.redirect('/');
+  }
 
-\
-=
+  // Ta bort blanksteg och omvända snedstreck
+  data = data.trim().replace(/\\/g, '');
+  res.render('resultat', { text: data });
+});
+```
 
-# \*Objekt och filhantering (JSON) i Node.js
+`www/views/resultat.ejs`:
 
-I JavaScript arbetar vi ofta med vanliga objekt ({ nyckel: värde }) och listor (arrayer) med objekt för att samla och strukturera data, till exempel uppgifter om användare.
+```ejs
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Resultat</title>
+  </head>
+  <body>
+    <h1>Inskickad text</h1>
+    <p><%= text %></p>
+  </body>
+</html>
+```
 
-## Skapa och arbeta med vanliga JavaScript-objekt
+## Objekt och filhantering med JSON i Node.js (fördjupning)
 
-Ett objekt skapas direkt med måsvingar { } där varje egenskap består av ett nyckel-värde-par. Vi kommer åt eller ändrar värdena med punktnotation (person.firstName).
+I JavaScript samlar och strukturerar vi ofta data i vanliga objekt (`{ nyckel: värde }`) och arrayer med objekt, till exempel uppgifter om användare.
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>const</strong> person = {<br />
-firstName: "Henrik",<br />
-surName: "Bygren",<br />
-userName: "ByHe",<br />
-passWord: "12345"<br />
-};<br />
-console.log(person.firstName + " " + person.surName); <em>// Henrik Bygren</em></td>
-</tr>
-</tbody>
-</table>
+### Skapa och arbeta med JavaScript-objekt
 
-Vi kan också lägga flera objekt i en array för att hantera en hel lista med användare:
+Ett objekt skapas med måsvingar (`{ }`). Varje egenskap är ett par med nyckel och värde. Med punktnotation (`person.firstName`) läser eller ändrar du ett värde.
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>const</strong> personArray = [<br />
-{ firstName: "Kalle", surName: "Nilsson", userName: "NiKa", passWord: "1234523" },<br />
-{ firstName: "Henrik", surName: "Bygren", userName: "ByHe", passWord: "2222223" },<br />
-{ firstName: "Eva", surName: "Jansson", userName: "JaEv", passWord: "33333343" }<br />
-];<br />
-<br />
-<em>// Hämta förnamnet på första personen i arrayen</em><br />
-console.log(personArray[0].firstName); <em>// Kalle</em></td>
-</tr>
-</tbody>
-</table>
+```js
+const person = {
+  firstName: 'Henrik',
+  surName: 'Bygren',
+  userName: 'ByHe',
+  passWord: '12345',
+};
+console.log(person.firstName + ' ' + person.surName); // Henrik Bygren
+```
 
-## Vad är JSON?
+Flera objekt kan läggas i en array, till exempel en hel lista med användare:[^losenord]
 
-**JSON (JavaScript Object Notation)** är ett textbaserat dataformat som bygger på hur objekt och arrayer skrivs i JavaScript. JSON används överallt på webben för att lagra data i filer och skicka information mellan server och klient.
+```js
+const personArray = [
+  { firstName: 'Kalle', surName: 'Nilsson', userName: 'NiKa', passWord: '1234523' },
+  { firstName: 'Henrik', surName: 'Bygren', userName: 'ByHe', passWord: '2222223' },
+  { firstName: 'Eva', surName: 'Jansson', userName: 'JaEv', passWord: '33333343' },
+];
 
-Skillnaden mot vanliga JavaScript-objekt i kod är att i en JSON-fil måste **alla nycklar stå inom dubbla citattecken** ("firstName") och filen får inte innehålla kommentarer eller funktioner.
+// Hämta förnamnet på den första personen i arrayen
+console.log(personArray[0].firstName); // Kalle
+```
 
-**Exempel på innehållet i www/data/persons.json**
+### Vad är JSON?
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">[<br />
-{<br />
-"firstName": "Kalle",<br />
-"surName": "Nilsson",<br />
-"userName": "NiKa",<br />
-"passWord": "1234523"<br />
-},<br />
-{<br />
-"firstName": "Henrik",<br />
-"surName": "Bygren",<br />
-"userName": "ByHe",<br />
-"passWord": "2222223"<br />
-}<br />
-]</td>
-</tr>
-</tbody>
-</table>
+JSON (_JavaScript Object Notation_) är ett textbaserat dataformat som bygger på hur objekt och arrayer skrivs i JavaScript. JSON används överallt på webben för att lagra data i filer och skicka information mellan server och klient. [JSON på MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON).
 
-## Spara och läsa array med objekt till JSON-fil
+Till skillnad från JavaScript-objekt i kod måste alla nycklar i JSON stå inom dubbla citattecken (`"firstName"`). JSON får inte heller innehålla kommentarer eller funktioner.
 
-I Node.js använder vi den inbyggda modulen fs/promises tillsammans med två inbyggda JSON-metoder:
+Exempel på innehållet i `www/data/persons.json`:
 
-- **JSON.stringify(data, null, 2)** – Omvandlar ett JavaScript-objekt eller en array till en formaterad JSON-textsträng som kan sparas i en fil (2 ger snygg indentering med två mellanslag).
+```json
+[
+  {
+    "firstName": "Kalle",
+    "surName": "Nilsson",
+    "userName": "NiKa",
+    "passWord": "1234523"
+  },
+  {
+    "firstName": "Henrik",
+    "surName": "Bygren",
+    "userName": "ByHe",
+    "passWord": "2222223"
+  }
+]
+```
 
-- **JSON.parse(text)** – Omvandlar en JSON-textsträng från en fil tillbaka till vanliga JavaScript-objekt och arrayer som vi kan loopa igenom och arbeta med i koden.
+### Spara och läsa en array med objekt i en JSON-fil
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><strong>import</strong> fs <strong>from</strong> 'fs/promises';<br />
-<strong>import</strong> path <strong>from</strong> 'path';<br />
-<br />
-<strong>const</strong> filePath = path.join(<strong>import</strong>.meta.dirname, 'data', 'persons.json');<br />
-<br />
-<em>// 1. Skapa en array med vanliga objekt och spara till JSON-fil</em><br />
-<strong>const</strong> personArray = [<br />
-{ firstName: "Kalle", surName: "Nilsson", userName: "NiKa", passWord: "1234523" },<br />
-{ firstName: "Henrik", surName: "Bygren", userName: "ByHe", passWord: "2222223" },<br />
-{ firstName: "Eva", surName: "Jansson", userName: "JaEv", passWord: "33333343" }<br />
-];<br />
-<br />
-<strong>await</strong> fs.writeFile(filePath, JSON.stringify(personArray, null, 2), 'utf-8');<br />
-<br />
-<em>// 2. Läsa in JSON-filen och omvandla tillbaka till JavaScript-array med objekt</em><br />
-<strong>const</strong> rawData = <strong>await</strong> fs.readFile(filePath, 'utf-8');<br />
-<strong>const</strong> loadedPersons = JSON.parse(rawData);<br />
-<br />
-<em>// Nu kan vi använda objekten precis som vanligt:</em><br />
-console.log(loadedPersons[1].firstName); <em>// Henri</em>k</td>
-</tr>
-</tbody>
-</table>
+I Node.js använder vi den inbyggda modulen `fs/promises` tillsammans med två inbyggda JSON-metoder:
 
-## Öppna en fil, lägga till ett nytt objekt och spara ner
+- `JSON.stringify(data, null, 2)` omvandlar ett JavaScript-objekt eller en array till en formaterad JSON-sträng som kan sparas i en fil. Talet 2 ger indrag med två blanksteg.
+- `JSON.parse(text)` omvandlar en JSON-sträng från en fil tillbaka till JavaScript-objekt och arrayer som vi kan loopa igenom och arbeta med i koden.
 
-När vi vill lägga till en ny användare i en befintlig JSON-fil utan att skriva över de gamla användarna följer vi tre steg:
+```js
+import fs from 'fs/promises';
+import path from 'path';
 
-1.  **Läs in** filen med fs.readFile() och omvandla JSON-texten till en JavaScript-array med JSON.parse().
+const filePath = path.join(import.meta.dirname, 'data', 'persons.json');
 
-2.  **Lägg till** det nya objektet sist i arrayen med .push().
+// 1. Skapa en array med objekt och spara den i en JSON-fil
+const personArray = [
+  { firstName: 'Kalle', surName: 'Nilsson', userName: 'NiKa', passWord: '1234523' },
+  { firstName: 'Henrik', surName: 'Bygren', userName: 'ByHe', passWord: '2222223' },
+  { firstName: 'Eva', surName: 'Jansson', userName: 'JaEv', passWord: '33333343' },
+];
+await fs.writeFile(filePath, JSON.stringify(personArray, null, 2), 'utf-8');
 
-3.  **Spara ner** hela den uppdaterade arrayen till filen igen med JSON.stringify() och fs.writeFile().
+// 2. Läs JSON-filen och omvandla den tillbaka till en array med objekt
+const rawData = await fs.readFile(filePath, 'utf-8');
+const loadedPersons = JSON.parse(rawData);
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>import</strong> fs <strong>from</strong> 'fs/promises';<br />
-<strong>import</strong> path <strong>from</strong> 'path';<br />
-<br />
-<strong>const</strong> filePath = path.join(<strong>import</strong>.meta.dirname, 'data', 'persons.json');<br />
-<br />
-<em>// 1. Läs in befintlig fil och omvandla till en JavaScript-array</em><br />
-<strong>const</strong> rawData = <strong>await</strong> fs.readFile(filePath, 'utf-8');<br />
-<strong>const</strong> personArray = JSON.parse(rawData);<br />
-<br />
-<em>// 2. Skapa ett nytt objekt och lägg till det i arrayen</em><br />
-<strong>const</strong> nyPerson = {<br />
-firstName: "Sara",<br />
-surName: "Lind",<br />
-userName: "LiSa",<br />
-passWord: "hemligt123"<br />
-};<br />
-personArray.push(nyPerson);<br />
-<br />
-<em>// 3. Spara tillbaka den uppdaterade arrayen till samma JSON-fil</em><br />
-<strong>await</strong> fs.writeFile(filePath, JSON.stringify(personArray, null, 2), 'utf-8');</td>
-</tr>
-</tbody>
-</table>
+// Nu kan vi använda objekten som vanligt
+console.log(loadedPersons[1].firstName); // Henrik
+```
+
+Exemplet använder `await` direkt i modulen, utanför en funktion. Det fungerar i ES-moduler.[^await] Mappen `www/data/` måste finnas innan filen sparas.
+
+### Öppna en fil, lägga till ett objekt och spara
+
+När vi lägger till en användare i en befintlig JSON-fil utan att skriva över de gamla följer vi tre steg:
+
+1. Läs filen med `fs.readFile()` och omvandla JSON-texten till en JavaScript-array med `JSON.parse()`.
+2. Lägg till det nya objektet sist i arrayen med `.push()`.
+3. Spara hela den uppdaterade arrayen i filen med `JSON.stringify()` och `fs.writeFile()`.
+
+```js
+import fs from 'fs/promises';
+import path from 'path';
+
+const filePath = path.join(import.meta.dirname, 'data', 'persons.json');
+
+// 1. Läs den befintliga filen och omvandla den till en array
+const rawData = await fs.readFile(filePath, 'utf-8');
+const personArray = JSON.parse(rawData);
+
+// 2. Skapa ett nytt objekt och lägg till det i arrayen
+const nyPerson = {
+  firstName: 'Sara',
+  surName: 'Lind',
+  userName: 'LiSa',
+  passWord: 'hemligt123',
+};
+personArray.push(nyPerson);
+
+// 3. Spara den uppdaterade arrayen i samma JSON-fil
+await fs.writeFile(filePath, JSON.stringify(personArray, null, 2), 'utf-8');
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+- [Character encodings for beginners](https://www.w3.org/International/questions/qa-what-is-encoding) förklarar teckenkodning hos W3C.
+- [Loopar och iteration på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration) beskriver `for`, `while` och `for...of`.
+- [JavaScript-moduler på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) beskriver `import` och `export`.
+- [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api) beskriver hur du läser och skriver filer.
+
+[^ascii]: Originalet angav 127 tecken. Med 7 bitar finns 2⁷ = 128 koder, 0–127, varav 33 är styrtecken.
+
+[^unicode]: Originalet angav mer än 100 000 tecken. Unicode 17.0 från 2025 omfattar drygt 159 000 tecken. Se [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/).
+
+[^utf16]: JavaScript lagrar strängar internt som UTF-16, och `length` räknar UTF-16-enheter. Det ger rätt antal för å, ä och ö, men till exempel en emoji räknas som 2. Node.js använder UTF-8 när text läses och skrivs. Se [`String.length` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).
+
+[^for]: Exemplet med `for`-loopen saknades i originalet och är tillagt här.
+
+[^require]: `require()` hör till det äldre modulsystemet CommonJS. Se [Modules: ECMAScript modules](https://nodejs.org/api/esm.html).
+
+[^konsol]: Originalet hänvisade till fliken Console under Inspektera i webbläsaren. Där syns bara utskrifter från JavaScript som körs i webbläsaren.
+
+[^values]: Originalet loopade direkt över objektet med `for (const value of property)`. Vanliga objekt går inte att loopa igenom med `for...of`, och koden ger felet `property is not iterable`. Se [`Object.values()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values).
+
+[^likhet]: `==` omvandlar datatyperna innan jämförelsen, så `'5' == 5` är sant. Se [Equality comparisons and sameness på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness).
+
+[^rensa]: Att ta bort taggar räcker inte som enda skydd mot XSS. Skriv alltid ut användardata med `<%= %>`. Se [OWASP:s vägledning om XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+
+[^losenord]: Exemplen sparar lösenord i klartext för att visa hur objekt och filer fungerar. I riktiga applikationer sparas bara hashade lösenord. Det tas upp i moment 4.
+
+[^await]: Se [top-level `await` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await).

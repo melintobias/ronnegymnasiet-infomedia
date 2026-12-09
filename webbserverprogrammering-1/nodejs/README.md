@@ -6,6 +6,7 @@ Kursen kan läsas med Node.js, Express och EJS i stället för PHP. Veckor, mate
 
 - [0 Introduktion](00-introduktion/README.md)
 - [1 Formulär och Express](01-formular-och-express/README.md)
+- [2 Mer om Node.js](02-mer-om-nodejs/README.md)
 
 [API med Express](06-api-med-express/README.md) är det tidigare Node.js-alternativet i moment 6. Databasexemplen bygger på [Databashantering i moment 5](../php/05-databashantering/README.md).
 
