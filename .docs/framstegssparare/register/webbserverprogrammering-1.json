@@ -1996,7 +1996,9 @@
               "id": "webbserverprogrammering-1/php/05-databashantering/m5-databashantering",
               "titel": "M5 Databashantering",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/05-databashantering/databashantering.md",
+              "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering",
               "källor": [
                 {
                   "titel": "Källa",
