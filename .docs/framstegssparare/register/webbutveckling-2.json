@@ -197,7 +197,7 @@
           "id": "webbutveckling-2/01-sass/sass-scss",
           "titel": "SASS/SCSS",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -206,18 +206,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #65",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/65"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/01-sass/sass-scss.md",
+          "hänvisning": "webbutveckling-2/01-sass/sass-och-scss"
         },
         {
           "id": "webbutveckling-2/01-sass/kunskapskrav-och-innehall",
           "titel": "Kunskapskrav och innehåll",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -226,12 +224,10 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #66",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/66"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/01-sass/kunskapskrav-och-innehall.md",
+          "hänvisning": "webbutveckling-2/01-sass/kunskapskrav-och-centralt-innehall-i-sass"
         }
       ],
       "källor": [
@@ -731,7 +727,7 @@
           "id": "webbutveckling-2/02-sveltekit/sveltekit-teori-kap-1-2",
           "titel": "SvelteKit (Teori kap. 1+2)",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -740,18 +736,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #67",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/67"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/02-sveltekit/sveltekit.md",
+          "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/sveltekit-och-api-fr-o-m-kap-3",
           "titel": "SvelteKit och API, fr.o.m. kap 3",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -760,18 +754,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #67",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/67"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/05-sveltekit-api/sveltekit-api.md",
+          "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/uppgifter-att-redovisa",
           "titel": "Uppgifter att redovisa",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -780,18 +772,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #68",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/68"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/05-sveltekit-api/uppgifter.md",
+          "hänvisning": "webbutveckling-2/05-sveltekit-api/praktiska-uppgifter-i-sveltekit-och-api"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/projektmall-pa-github",
           "titel": "Projektmall på GitHub",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -800,18 +790,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #69",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/69"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/07-egytalk/kod/egytalk-mall/README.md",
+          "hänvisning": "webbutveckling-2/07-egytalk/egytalk-mall"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/presentation-back-end-fran-filmen",
           "titel": "Presentation, Back-End (från filmen)",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -820,18 +808,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #70",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/70"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/07-egytalk/egytalk-backend.md",
+          "hänvisning": "webbutveckling-2/07-egytalk/backend-i-egy-talk"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/presentation-front-end-fran-filmen",
           "titel": "Presentation, Front-End (från filmen)",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -840,12 +826,10 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #71",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/71"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/07-egytalk/egytalk-frontend.md",
+          "hänvisning": "webbutveckling-2/07-egytalk/frontend-i-egy-talk"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/snabbguide",
@@ -1464,7 +1448,7 @@
           "id": "webbutveckling-2/03-javascript/javascript-grunder",
           "titel": "JavaScript Grunder",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1473,18 +1457,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #72",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/72"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/03-javascript/js-grunder.md",
+          "hänvisning": "webbutveckling-2/03-javascript/grunder-i-javascript"
         },
         {
           "id": "webbutveckling-2/03-javascript/javascript-fordjupning",
           "titel": "JavaScript Fördjupning",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1493,18 +1475,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #73",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/73"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/03-javascript/js-fordjupning.md",
+          "hänvisning": "webbutveckling-2/03-javascript/fordjupning-i-javascript"
         },
         {
           "id": "webbutveckling-2/03-javascript/json-ett-utbytesformat-2",
           "titel": "JSON - Ett utbytesformat",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1513,18 +1493,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #74",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/74"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/03-javascript/json.md",
+          "hänvisning": "webbutveckling-2/03-javascript/json-som-utbytesformat"
         },
         {
           "id": "webbutveckling-2/03-javascript/api-och-javascript",
           "titel": "API och JavaScript",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1533,12 +1511,10 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #75",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/75"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/03-javascript/api-och-javascript.md",
+          "hänvisning": "webbutveckling-2/03-javascript/api-anrop-med-javascript"
         },
         {
           "id": "webbutveckling-2/03-javascript/for-of-map-och-foreach-2",
@@ -1811,7 +1787,7 @@
           "id": "webbutveckling-2/04-interaktiv-grafik/kod-till-film-4-1",
           "titel": "Kod till film 4.1",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1820,18 +1796,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #76",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/76"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/film-41/",
+          "hänvisning": "webbutveckling-2/04-interaktiv-grafik/film-41"
         },
         {
           "id": "webbutveckling-2/04-interaktiv-grafik/kod-till-film-4-2",
           "titel": "Kod till film 4.2",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1840,18 +1814,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #77",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/77"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/film-42/",
+          "hänvisning": "webbutveckling-2/04-interaktiv-grafik/film-42"
         },
         {
           "id": "webbutveckling-2/04-interaktiv-grafik/kod-till-film-4-3",
           "titel": "Kod till film 4.3",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1860,18 +1832,16 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #78",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/78"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/film-43/",
+          "hänvisning": "webbutveckling-2/04-interaktiv-grafik/film-43"
         },
         {
           "id": "webbutveckling-2/04-interaktiv-grafik/kodmall-till-alienattack",
           "titel": "Kodmall till AlienAttack",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1880,12 +1850,10 @@
             {
               "titel": "Sparat original (4554c51)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4554c51/webbutveckling-2/planering.html"
-            },
-            {
-              "titel": "Ärende #80",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/80"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/alienattack/",
+          "hänvisning": "webbutveckling-2/04-interaktiv-grafik/alienattack"
         }
       ],
       "källor": [
