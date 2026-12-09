@@ -26,7 +26,22 @@ Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teo
 3. Rita ett klassdiagram över klasserna i figuren. Utgå från spelprojektet i moment 6 och visa var bibliotekets `GameScreen` passar in. Förklara varför du valt varje relation.
 4. Vad är en generisk klass? Ge ett exempel och förklara vad klassens typparameter används till.
 
-![Klasserna GameMain, JFrame, Canvas, Entity, ShipEntity, AlienEntity och Image.](../.img/07-diagramteknik-och-generiska-klasser/uppgifter-klasspar.png)
+```mermaid
+classDiagram
+    class GameMain
+    class JFrame
+    class Canvas {
+        <<abstract>>
+    }
+    class Entity {
+        <<abstract>>
+    }
+    class ShipEntity
+    class AlienEntity
+    class Image {
+        <<abstract>>
+    }
+```
 
 ## Praktiska uppgifter
 
