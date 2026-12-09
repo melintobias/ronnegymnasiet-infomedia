@@ -790,7 +790,10 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/webbserver-config-te3inf",
               "titel": "Webbserver - config (TE3inf)",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/webbserver-konfiguration.md",
+              "hänvisning": "webbserverprogrammering-1/php/00-introduktion/konfigurera-din-webbserver",
+              "anteckning": "Google-dokumentet stämmer med originalet i 8d5cad0, förutom elevtabellen med namn, konton och IP-adresser, som togs bort med avsikt.",
               "källor": [
                 {
                   "titel": "Källa",
