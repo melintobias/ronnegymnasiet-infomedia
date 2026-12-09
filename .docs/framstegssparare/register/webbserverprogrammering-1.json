@@ -712,7 +712,7 @@
                   "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/git-med-github",
                   "titel": "Git med GitHub",
                   "typ": "Hänvisning",
-                  "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+                  "hänvisning": "extra/git/git-med-github"
                 },
                 {
                   "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/docker-lemp-v-2-x",
@@ -821,7 +821,7 @@
                   "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/git-med-github",
                   "titel": "Git med GitHub",
                   "typ": "Hänvisning",
-                  "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+                  "hänvisning": "extra/git/git-med-github"
                 },
                 {
                   "id": "webbserverprogrammering-1/php/00-introduktion/uppgifter-i-introduktionen/anslut-till-webbservern-med-ssh",
@@ -1028,7 +1028,7 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/git-med-github",
               "titel": "Git med GitHub",
               "typ": "Hänvisning",
-              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+              "hänvisning": "extra/git/git-med-github"
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/git-projekt-floden",
@@ -1254,8 +1254,8 @@
               "titel": "Git med",
               "typ": "Resurs",
               "läge": "i-repot",
-              "repofil": "webbutveckling-1/05-versionshantering/git-med-github.md",
-              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github",
+              "repofil": "extra/git/git-med-github.md",
+              "hänvisning": "extra/git/git-med-github",
               "anteckning": "Google-dokumentet stämmer med Webbutveckling 1:s original i c388cf8. Enligt Bygren hör Git-materialet till Webbutveckling 1, så planeringen hänvisar till kursplaneringen för Webbutveckling 1 i stället för till genomgången.",
               "källor": [
                 {

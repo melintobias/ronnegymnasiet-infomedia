@@ -16,7 +16,7 @@ Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/m
 
 ### Extra
 
-Använd `extra/<grupp>/` enbart för resurser som saknas på andra ställen i repositoriet. Ge gruppen samma katalogstruktur som ett moment och använd gruppens namn som katalognamn, utan nummerprefix. Länka relativt till resurser som redan finns i repositoriet.
+Använd `extra/<grupp>/` för kursöverskridande material som kurserna länkar till, till exempel generiska guider om Git eller Linux. Ge gruppen samma katalogstruktur som ett moment och använd gruppens namn som katalognamn, utan nummerprefix. Material som är knutet till en kurs eller ett verktyg, som kursens uppgifter, stannar i kursen och länkar relativt till `extra/`. Flytta material till `extra/` med `git mv`, så att historiken följer med, och uppdatera alla länkar dit.
 
 ### Ny kurs
 

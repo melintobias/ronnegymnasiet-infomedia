@@ -92,7 +92,7 @@ När du ska uppdatera den publika webbplatsen gör du så här:
 5. Kontrollera att allt fungerar genom att besöka webbplatsen med webbläsaren.
 6. Gå tillbaka till `dev` med `git switch dev`.
 
-Läs om hur Git fungerar i [Git med GitHub](../../../webbutveckling-1/05-versionshantering/git-med-github.md).[^git-switch]
+Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).[^git-switch]
 
 [^include]: `include` är en språkkonstruktion, inte en funktion, så parenteser behövs inte. Använd `require` om sidan inte fungerar utan filen: då avbryts körningen om filen saknas. Se [include](https://www.php.net/manual/en/function.include.php) och [require](https://www.php.net/manual/en/function.require.php).
 

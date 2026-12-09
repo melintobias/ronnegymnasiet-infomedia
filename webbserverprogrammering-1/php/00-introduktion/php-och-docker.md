@@ -499,7 +499,7 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 - [Kunskapskrav för kursen](https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub): Kunskapskraven för betygen E, C och A i Webbserverprogrammering 1, ordnade efter förmåga.
 - [Centralt innehåll](https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub): Det centrala innehåll som undervisningen i Webbserverprogrammering 1 ska behandla.
 - [Webbutveckling 1](../../../webbutveckling-1/planering.md): Planeringen för Webbutveckling 1, kursen som Webbserverprogrammering 1 bygger på.
-- [Git med GitHub](../../../webbutveckling-1/05-versionshantering/git-med-github.md): Hur Git fungerar och hur du arbetar med repon på GitHub.
+- [Git med GitHub](../../../extra/git/git-med-github.md): Hur Git fungerar och hur du arbetar med repon på GitHub.
 
 ### Kod och filer
 

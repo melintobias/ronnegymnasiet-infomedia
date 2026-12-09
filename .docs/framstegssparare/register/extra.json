@@ -110,20 +110,222 @@
         {
           "id": "extra/git/git-med-github",
           "titel": "Git med GitHub",
-          "typ": "Hänvisning",
-          "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/git/git-med-github.md",
+          "barn": [
+            {
+              "id": "extra/git/git-med-github/github-med-ssh-nycklar",
+              "titel": "GitHub med SSH-nycklar",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/git/github-med-ssh-nycklar"
+            },
+            {
+              "id": "extra/git/git-med-github/github-om-git-och-github",
+              "titel": "GitHub om Git och GitHub",
+              "typ": "Hänvisning",
+              "hänvisning": "webbutveckling-1/05-versionshantering/versionshantering-med-git/github-om-git-och-github"
+            },
+            {
+              "id": "extra/git/git-med-github/github-om-att-skapa-ett-repo",
+              "titel": "GitHub om att skapa ett repo",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/git-med-github.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "webbutveckling-1/06-javascript/miniprojekt-3.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/git-med-github/github-om-fjarrepon",
+              "titel": "GitHub om fjärrepon",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/git-med-github.md"
+                }
+              ]
+            }
+          ],
+          "anteckning": "Kursversionen finns i repot och Extra hänvisar dit. Kontrollera om det öppna placeringsärendet kan avslutas.",
           "källor": [
             {
-              "titel": "Original: Grunderna i Git",
-              "url": "https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit"
+              "titel": "Ärende #4",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/4"
+            },
+            {
+              "titel": "Bygrens resursindex",
+              "url": "https://data.egyweb.se/resurser.html"
             }
           ]
         },
         {
           "id": "extra/git/github-med-ssh-nycklar",
           "titel": "GitHub med SSH-nycklar",
-          "typ": "Hänvisning",
-          "hänvisning": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar"
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/git/github-med-ssh-nycklar.md",
+          "källor": [
+            {
+              "titel": "Original: GitHub med SSH-nycklar",
+              "url": "https://docs.google.com/document/d/1ZmG_fXETq_7SO5wK_1lHttNHxvAcqCV1cKNaamHZsdE/edit?usp=sharing"
+            },
+            {
+              "titel": "Ärende #4",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/4"
+            },
+            {
+              "titel": "Bygrens resursindex",
+              "url": "https://data.egyweb.se/resurser.html"
+            }
+          ],
+          "barn": [
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-ssh",
+              "titel": "GitHub om SSH",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-att-skapa-en-ssh-nyckel",
+              "titel": "GitHub om att skapa en SSH-nyckel",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-att-lagga-till-en-ssh-nyckel",
+              "titel": "GitHub om att lägga till en SSH-nyckel",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/githubs-fingeravtryck",
+              "titel": "GitHubs fingeravtryck",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-att-testa-anslutningen",
+              "titel": "GitHub om att testa anslutningen",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-att-lagga-till-ett-lokalt-projekt",
+              "titel": "GitHub om att lägga till ett lokalt projekt",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-ssh-felsokning",
+              "titel": "GitHub om SSH-felsökning",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/troubleshooting-ssh"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/git/github-med-ssh-nycklar/github-om-losenfraser",
+              "titel": "GitHub om lösenfraser",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/git/github-med-ssh-nycklar.md"
+                }
+              ]
+            }
+          ],
+          "anteckning": "Kursversionen finns i repot och Extra hänvisar dit. Kontrollera om det öppna placeringsärendet kan avslutas."
         },
         {
           "id": "extra/git/git-med-ssh-film",

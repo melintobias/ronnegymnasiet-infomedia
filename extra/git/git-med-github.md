@@ -1,7 +1,7 @@
 ---
 titel: Git med GitHub
-kurs: webbutveckling-1
-moment: 05-versionshantering
+kurs: extra
+moment: git
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [git, github, versionshantering, terminal, ssh]
 
 # Git med GitHub
 
-_Webbutveckling 1 · Moment 5 · Versionshantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
 

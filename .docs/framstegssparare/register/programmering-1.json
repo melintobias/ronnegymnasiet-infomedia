@@ -104,13 +104,13 @@
               "id": "programmering-1/01-introduktion/git-med-eclipse/git-med-github",
               "titel": "Git med GitHub",
               "typ": "Hänvisning",
-              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+              "hänvisning": "extra/git/git-med-github"
             },
             {
               "id": "programmering-1/01-introduktion/git-med-eclipse/github-med-ssh-nycklar",
               "titel": "GitHub med SSH-nycklar",
               "typ": "Hänvisning",
-              "hänvisning": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar"
+              "hänvisning": "extra/git/github-med-ssh-nycklar"
             },
             {
               "id": "programmering-1/01-introduktion/git-med-eclipse/git-med-eclipse",

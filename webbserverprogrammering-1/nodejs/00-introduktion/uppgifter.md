@@ -79,6 +79,6 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
    - Ladda upp ändringarna till GitHub med `git push`.
    - Hämta den nya versionen till webbservern med `git pull` och kontrollera i webbläsaren att ändringarna syns.
 
-Läs om hur Git fungerar i [Git med GitHub](../../../webbutveckling-1/05-versionshantering/git-med-github.md).
+Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).
 
 [^escape]: `<%= namn %>` HTML-kodar namnet, så att HTML eller JavaScript som någon skriver i fältet visas som text i stället för att köras. `<%- %>` skriver ut värdet utan HTML-kodning och ska bara användas för innehåll du litar på, som mallar med `include()`. Se [EJS-taggar](https://ejs.co/#docs).

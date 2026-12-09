@@ -19,7 +19,7 @@ _Webbutveckling 1 · Moment 5 · Versionshantering · Uppgift · [Henrik Bygren]
 
 ## Teori
 
-Använd genomgången [Git med GitHub](git-med-github.md) och svara med egna ord.
+Använd genomgången [Git med GitHub](../../extra/git/git-med-github.md) och svara med egna ord.
 
 1. Vad är Git?
 2. Vad är Gitea och GitHub?

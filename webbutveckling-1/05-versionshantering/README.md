@@ -4,10 +4,10 @@ _Webbutveckling 1 · Moment 5 · Versionshantering_
 
 ## Innehåll
 
-- [Git med GitHub](git-med-github.md) (genomgång)
+- [Git med GitHub](../../extra/git/git-med-github.md) (genomgång)
 - [Uppgifter om versionshantering](uppgifter.md) (uppgift)
 - [Versionshantering med Git](git-bildspel.md) (genomgång)
-- [GitHub med SSH-nycklar](github-med-ssh-nycklar.md) (genomgång)
+- [GitHub med SSH-nycklar](../../extra/git/github-med-ssh-nycklar.md) (genomgång)
 
 ## Läs mer
 

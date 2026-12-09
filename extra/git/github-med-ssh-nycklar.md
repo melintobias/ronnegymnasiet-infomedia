@@ -1,7 +1,7 @@
 ---
 titel: GitHub med SSH-nycklar
-kurs: webbutveckling-1
-moment: 05-versionshantering
+kurs: extra
+moment: git
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [git, github, ssh]
 
 # GitHub med SSH-nycklar
 
-_Webbutveckling 1 · Moment 5 · Versionshantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Med en SSH-nyckel kan datorn ansluta till GitHub utan att du loggar in varje gång. Du skapar ett nyckelpar: en privat nyckel som stannar på datorn och en publik nyckel som du lägger in på GitHub. Gör stegen en gång för varje dator du använder. [GitHub om SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh).
 
@@ -87,7 +87,7 @@ Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att
 4. Skriv i **Title** vilken dator nyckeln hör till, till exempel *Bärbar skoldator*. Låt **Key type** vara *Authentication Key* och klistra in nyckeln i **Key**.
 5. Klicka på **Add SSH key**. GitHub kan be dig bekräfta med ditt lösenord.
 
-   ![GitHubs formulär Add new SSH Key med titeln Bärbar skoldator, nyckeltypen Authentication Key och en publik ed25519-nyckel i fältet Key.](../.img/05-versionshantering/github-med-ssh-nycklar-ny-nyckel.png)
+   ![GitHubs formulär Add new SSH Key med titeln Bärbar skoldator, nyckeltypen Authentication Key och en publik ed25519-nyckel i fältet Key.](../.img/git/github-med-ssh-nycklar-ny-nyckel.png)
 
 [GitHub om att lägga till en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
@@ -110,7 +110,7 @@ Hi användarnamn! You've successfully authenticated, but GitHub does not provide
 1. Skapa ett nytt, tomt repo på GitHub. Lägg inte till README, `.gitignore` eller licens.
 2. Välj **SSH** på sidan *Quick setup* och kopiera repots adress.
 
-   ![Sidan Quick setup på GitHub där SSH är valt och adressen git@github.com:ByHe/xxx.git visas bredvid en kopieringsknapp.](../.img/05-versionshantering/github-med-ssh-nycklar-ssh-adress.png)
+   ![Sidan Quick setup på GitHub där SSH är valt och adressen git@github.com:ByHe/xxx.git visas bredvid en kopieringsknapp.](../.img/git/github-med-ssh-nycklar-ssh-adress.png)
 
 3. Öppna terminalen i projektets katalog och skriv kommandona nedan. Byt ut adressen mot den du kopierade.
 
