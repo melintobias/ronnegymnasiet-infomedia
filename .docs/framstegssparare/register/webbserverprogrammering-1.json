@@ -1051,7 +1051,9 @@
               "id": "webbserverprogrammering-1/php/01-formular-och-php/m1-formular-och-php",
               "titel": "M1 Formulär och PHP",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php.md",
+              "hänvisning": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php",
               "källor": [
                 {
                   "titel": "Källa",
