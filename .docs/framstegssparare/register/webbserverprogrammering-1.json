@@ -835,7 +835,10 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/webbutveckling-1",
               "titel": "Webbutveckling 1",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-1/planering.md",
+              "hänvisning": "webbutveckling-1/kursplanering",
+              "anteckning": "Google-dokumentet är den äldre planeringen HT21–VT22. Kursen länkar relativt till Webbutveckling 1:s nuvarande planering. Dokument som bara länkas från den äldre planeringen följs upp i #83.",
               "källor": [
                 {
                   "titel": "Källa",
