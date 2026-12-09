@@ -231,6 +231,85 @@
           ]
         },
         {
+          "id": "webbserverprogrammering-1/node-js/02-mer-om-nodejs",
+          "titel": "2 · Mer om Node.js",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/02-mer-om-nodejs/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 2",
+              "url": "https://drive.google.com/drive/folders/1Tz6iY7jjC5qCQRDfhoqz9nHQJ6cQeuqG"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/02-mer-om-nodejs/mer-om-nodejs",
+              "titel": "M2 Mer om NodeJS, Express och EJS",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/02-mer-om-nodejs/mer-om-nodejs.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1_Ek96ekwGbLcZDaS38kJJLO2M91vlED_OAIefxrP6m8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (b1fec9f)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/b1fec9f/webbserverprogrammering-1/nodejs/02-mer-om-nodejs/mer-om-nodejs.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/02-mer-om-nodejs/uppgifter",
+              "titel": "M2 Uppgifter (Node.js, Express & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/02-mer-om-nodejs/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1IuzGIGTQvKnlbAi-ay3h2mzkLZN_W6oqEakHyEcEh9E/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (d61046d)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/d61046d/webbserverprogrammering-1/nodejs/02-mer-om-nodejs/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/02-mer-om-nodejs/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M2 (Node.js & EJS)",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/02-mer-om-nodejs/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1CQHr92RZc0R8wg0kQWP_aFSlh5xwtDHY_R_O_0B_3Fs/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (12fe65f)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/12fe65f/webbserverprogrammering-1/nodejs/02-mer-om-nodejs/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09: betygstabellen E/C/A ersätts med en länk till Skolverket."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/02-mer-om-nodejs/presentationer",
+              "titel": "Presentationer i moment 2",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Teckenkoder",
+                  "url": "https://docs.google.com/presentation/d/11Di8d_Ux7sg5h59kzW7DdUHGNfMZGcXu6EtFdod-DPs/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09."
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
