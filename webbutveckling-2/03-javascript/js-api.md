@@ -65,6 +65,50 @@ Arbetsgången är:
 2. API:et svarar med data i formatet JSON.
 3. JavaScript-koden uppdaterar sidan med datan från API:et.
 
+### Ett eget API i PHP
+
+Ett enkelt API behöver bara en PHP-fil som skriver ut ett svar med `echo`. Adressen till filen är API:ets endpoint. Du kan öppna den i webbläsaren eller anropa den med JavaScript. Svaret bör vara JSON, och huvudet `Content-Type` talar om det för den som anropar.
+
+**api/getName.php**
+
+```php
+<?php
+header('Content-Type: application/json; charset=utf-8');
+echo '{"name": "Henrik Bygren"}';
+```
+
+Ett API som alltid svarar samma sak är inte så användbart. Med metoden GET kan du skicka med data i adressen. Skriv ett frågetecken efter adressen och sedan nyckel och värde. Flera par skiljs åt med `&`. Testa länkarna:
+
+- <https://data.egyweb.se/api/getName.php?name=Henrik>
+- <https://data.egyweb.se/api/getName.php?name=Lisa&city=Ängelholm>
+
+I PHP läser du värdena med `$_GET`, och med metoden POST hamnar de i `$_POST`. API:et nedan räknar om grader Celsius till Fahrenheit och tar emot temperaturen med båda metoderna. `json_encode()` gör om en PHP-array till JSON.[^nan]
+
+**api/celsiusToFahrenheit.php**
+
+```php
+<?php
+$temp = $_POST['temp'] ?? $_GET['temp'] ?? null;
+$fahrenheit = is_numeric($temp) ? 1.8 * $temp + 32 : null;
+
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode(['fahrenheit' => $fahrenheit]);
+```
+
+Anropa ditt eget API med till exempel `api/celsiusToFahrenheit.php?temp=20`. Sökvägen beror på var filen ligger på din server.
+
+Ett riktigt API hämtar oftast data från en databas. Kursens API <https://data.egyweb.se/api/getCountry.php?name=Sw> söker till exempel efter länder i databasen `world`. Hur du hämtar data från MySQL med PHP och gör om resultatet till JSON finns i [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) i kursen Webbserverprogrammering 1.
+
+### Anrop från andra domäner (CORS)
+
+Webbläsaren låter som standard inte JavaScript läsa svar från en annan domän än sidans egen. Ett API som ska gå att anropa från andra domäner måste tillåta det med HTTP-huvudet `Access-Control-Allow-Origin`. I PHP lägger du raden före `echo`:
+
+```php
+header('Access-Control-Allow-Origin: *');
+```
+
+`*` tillåter alla domäner. Det är för frikostigt för de flesta API:er. Ange hellre den domän som får anropa API:et, till exempel `https://www.example.com`. Kursens test-API:er på data.egyweb.se skickar `*`, och därför fungerar exemplen från vilken sida som helst.[^cors]
+
 ## JSON (JavaScript Object Notation)
 
 JSON är ett lättläst textformat för att skicka och ta emot data, till exempel i REST API:er. Det är i dag det vanligaste formatet för datautbyte på webben, och svaret från ett API är oftast JSON. Därför är det viktigt att kunna hantera JSON med JavaScript.
@@ -372,6 +416,8 @@ Dokumentationen för kundregistret: <https://data.egyweb.se/api/company/doc.html
 ### fetch
 
 I JavaScript anropar du ett API (en endpoint) med funktionen `fetch`. Anropet kan använda metoderna GET, POST, PUT, PATCH och DELETE. GET är standard, och det är den metoden webbläsaren har använt i de tidigare exemplen.
+
+Vid ett synkront anrop stannar programmet och väntar på resultatet. Om anropet tar tid verkar sidan ha hängt sig. Vid ett asynkront anrop fortsätter programmet medan svaret hämtas, och svaret tas om hand när det kommer. Tidigare angav man en _callback-funktion_ som tog emot svaret. I dag används promise tillsammans med `async` och `await`. Tekniken kallades länge AJAX (_Asynchronous JavaScript and XML_). Namnet används ibland fortfarande, trots att svaret i dag nästan alltid är JSON.[^async]
 
 `fetch` är asynkron och returnerar ett promise. Med `await` väntar den aktuella funktionen på svaret innan den fortsätter. Använd `await` i en `async`-funktion eller på toppnivån i en JavaScript-modul. Se [Fördjupning i JavaScript](js-fordjupning.md#async-och-await).
 
@@ -862,6 +908,315 @@ const response = await fetch(url, {
 });
 ```
 
+## Fler exempel med egna API:er
+
+Exemplen använder API:erna från avsnittet [Ett eget API i PHP](#ett-eget-api-i-php).
+
+#### Exempel 10 🛠️
+
+Sidan skickar en temperatur i Celsius till `celsiusToFahrenheit.php` med GET och visar svaret. `URL` och `searchParams` bygger adressen och kodar värdet rätt, även om det innehåller specialtecken.[^url]
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Celsius till Fahrenheit</title>
+  </head>
+  <body>
+    <h1>Celsius till Fahrenheit</h1>
+    <form id="tempForm">
+      <label for="temp">Grader Celsius</label>
+      <input type="number" id="temp" name="temp" step="any" required />
+      <button type="submit">Räkna om</button>
+    </form>
+    <p id="result">Här visas resultatet av anropet.</p>
+    <script>
+      const form = document.getElementById("tempForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const url = new URL("https://data.egyweb.se/api/celsiusToFahrenheit.php");
+        url.searchParams.set("temp", document.getElementById("temp").value);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        document.getElementById("result").textContent = data.fahrenheit + " °F";
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### Exempel 11 🛠️
+
+Samma sida kan skicka temperaturen med POST i stället. `FormData` hämtar fälten i formuläret, och nycklarna blir fältens `name`, inte deras `id`. Kursens API tar bara emot GET, så anropa ditt eget `celsiusToFahrenheit.php`. Ersätt händelselyssnaren i exempel 10 med koden nedan.
+
+```js
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const response = await fetch("api/celsiusToFahrenheit.php", {
+    method: "POST",
+    body: new FormData(form),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  document.getElementById("result").textContent = data.fahrenheit + " °F";
+});
+```
+
+#### Exempel 12 🛠️
+
+`getCountry.php` svarar med en array. En sökning på `Sw` ger till exempel:
+
+```json
+[
+  { "Name": "Swaziland", "Population": 1008000 },
+  { "Name": "Sweden", "Population": 8861400 },
+  { "Name": "Switzerland", "Population": 7160400 }
+]
+```
+
+Om svaret finns i variabeln `countries` når du Sverige med `countries[1].Name` och `countries[1].Population`. Sidan nedan visar sökresultatet i en tabell. Funktionen `createTable()` skapar en ny tabell för varje sökning och ersätter den förra med `replaceChildren()`.[^replace]
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Länder</title>
+  </head>
+  <body>
+    <h1>Sök länder</h1>
+    <form id="countryForm">
+      <label for="country">Landets namn börjar på</label>
+      <input type="text" id="country" name="name" required />
+      <button type="submit">Sök</button>
+    </form>
+    <div id="result"></div>
+    <script>
+      const form = document.getElementById("countryForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const url = new URL("https://data.egyweb.se/api/getCountry.php");
+        url.searchParams.set("name", document.getElementById("country").value);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const countries = await response.json();
+        createTable(countries);
+      });
+
+      function createTable(countries) {
+        const result = document.getElementById("result");
+        if (countries.length === 0) {
+          result.textContent = "Inga länder hittades.";
+          return;
+        }
+        const table = document.createElement("table");
+        for (const country of countries) {
+          const tr = document.createElement("tr");
+          for (const value of [country.Name, country.Population]) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+        result.replaceChildren(table);
+      }
+    </script>
+  </body>
+</html>
+```
+
+#### Exempel 13 🛠️
+
+Ett API kan också svara med färdig data, utan databas. Det är ett enkelt sätt att testa `fetch`. Filen `getposts.php` svarar med inläggen från exempel 3 i [Nästlade JSON-objekt](#nästlade-json-objekt).
+
+**api/getposts.php**
+
+```php
+<?php
+$posts = '[{"pid":2,"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","post_txt":"Hej node","date":"2022-10-21 06:23:20","firstname":"Henrik","surname":"Bygren","comments":[{"comment_txt":"Funkar","date":"2022-10-21 06:26:08","uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Lisa","surname":"Johansson"},{"comment_txt":"Kul att det fungerar även för dig","date":"2022-10-18 03:01:15","uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Henrik","surname":"Bygren"}]},{"pid":7,"uid":"faffa3ed-da9d-4c31-a655-5dd1ee1e47e9","post_txt":"I kväll skall jag på fest!","date":"2022-10-18 02:50:22","firstname":"Henrik","surname":"Bygren","comments":[{"comment_txt":"Intressant!","date":"2022-10-18 03:01:15","uid":"caada3ed-da9d-4c31-a655-5dd1ee1e47e9","firstname":"Lisa","surname":"Johansson"}]}]';
+
+header('Access-Control-Allow-Origin: *');
+header('Content-Type: application/json; charset=utf-8');
+echo $posts;
+```
+
+Sidan hämtar inläggen och bygger upp ett `article`-element per inlägg, med kommentarerna i ett eget `article`-element. Lägg `index.html` i katalogen ovanför `api`. Sökvägen i `fetch` utgår från sidans adress.
+
+**index.html**
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inlägg</title>
+  </head>
+  <body>
+    <h1>Inlägg</h1>
+    <main>
+      <section id="posts"></section>
+    </main>
+    <script>
+      function createText(tag, text) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        return element;
+      }
+
+      async function getPosts() {
+        const response = await fetch("api/getposts.php");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const posts = await response.json();
+        createPosts(posts);
+      }
+
+      function createPosts(posts) {
+        const section = document.getElementById("posts");
+        for (const post of posts) {
+          const article = document.createElement("article");
+          article.append(
+            createText("h2", post.firstname + " " + post.surname + ", " + post.date),
+            createText("p", post.post_txt),
+          );
+          if (post.comments.length > 0) {
+            article.appendChild(createText("h3", "Kommentarer"));
+          }
+          for (const comment of post.comments) {
+            const commentArticle = document.createElement("article");
+            commentArticle.append(
+              createText("p", comment.comment_txt),
+              createText("p", "Av: " + comment.firstname + " " + comment.surname),
+            );
+            article.appendChild(commentArticle);
+          }
+          section.appendChild(article);
+        }
+      }
+
+      getPosts().catch((error) => {
+        document.getElementById("posts").textContent = "Kunde inte läsa inläggen.";
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>
+```
+
+## Externa API:er
+
+Med ett externt API behöver du inte skapa något eget API. Svårigheten är i stället att förstå hur svaret är uppbyggt. Ofta krävs dessutom en API-nyckel.[^nyckel]
+
+### Valutaomvandlare
+
+Sidan räknar om ett belopp i en utländsk valuta till svenska kronor. Valutakurserna kommer från [Open Exchange Rates](https://openexchangerates.org/signup/free). Med ett gratiskonto får du 1 000 anrop i månaden och ett _App ID_ som är API-nyckeln.
+
+Svaret ser ut ungefär så här, förkortat till några valutor. Kurserna anges i förhållande till amerikanska dollar (`base`).
+
+```json
+{
+  "disclaimer": "Usage subject to terms: https://openexchangerates.org/terms",
+  "license": "https://openexchangerates.org/license",
+  "timestamp": 1580115600,
+  "base": "USD",
+  "rates": {
+    "AED": 3.67296,
+    "AFN": 76.97292,
+    "ALL": 110.515479,
+    "AMD": 478.509821,
+    "ZMW": 14.47749,
+    "ZWL": 322.000001
+  }
+}
+```
+
+Alla valutor ligger i objektet `rates`. Armeniens valuta når du med `data.rates.AMD`. När valutakoden finns i en variabel använder du hakparenteser i stället, till exempel `data.rates[key]`. Se [Nästlade värden](json.md#nästlade-värden).
+
+Valutorna i `rates` ligger inte i en array utan är nycklar i ett objekt. Med `for...in` går du igenom nycklarna:[^for-in]
+
+```js
+for (const key in data.rates) {
+  console.log(key + " = " + data.rates[key]);
+}
+```
+
+#### Exempel 14 🛠️
+
+Fältet för valuta är kopplat till en `datalist` med attributet `list`. Listan är tom från början. JavaScript fyller den med ett `option`-element per valuta när kurserna har laddats.
+
+**index.html**
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valutaomvandlare</title>
+    <script type="module" src="js/currency.js"></script>
+  </head>
+  <body>
+    <h1>Valutaomvandlare</h1>
+    <form id="currencyForm">
+      <label for="amount">Belopp</label>
+      <input type="number" id="amount" min="0" step="any" required />
+      <label for="currency">Valuta</label>
+      <input type="text" id="currency" list="currencyList" required />
+      <datalist id="currencyList"></datalist>
+      <button type="submit">Räkna om till kronor</button>
+    </form>
+    <p id="result">Beräknat belopp</p>
+  </body>
+</html>
+```
+
+**js/currency.js**
+
+```js
+const appId = "DITT-APP-ID";
+const url = "https://openexchangerates.org/api/latest.json?app_id=" + appId;
+let rates = {};
+
+async function loadRates() {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  rates = data.rates;
+  createListItems();
+}
+
+function createListItems() {
+  const dataList = document.getElementById("currencyList");
+  for (const key in rates) {
+    const option = document.createElement("option");
+    option.value = key;
+    dataList.appendChild(option);
+  }
+}
+
+function calculate(e) {
+  e.preventDefault();
+  const key = document.getElementById("currency").value.toUpperCase();
+  const amount = Number(document.getElementById("amount").value);
+  const result = document.getElementById("result");
+  if (!(key in rates)) {
+    result.textContent = "Okänd valuta.";
+    return;
+  }
+  const amountInSEK = (rates.SEK / rates[key]) * amount;
+  result.textContent = amountInSEK.toFixed(2) + " kr";
+}
+
+document.getElementById("currencyForm").addEventListener("submit", calculate);
+loadRates().catch((error) => {
+  document.getElementById("result").textContent = "Kunde inte läsa valutakurserna.";
+  console.error(error);
+});
+```
+
+Beloppet i kronor blir kursen för SEK delad med kursen för den valda valutan, gånger beloppet. Båda kurserna anges i förhållande till dollar.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
@@ -879,5 +1234,17 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^await-block]: Svelte, [{#await ...}](https://svelte.dev/docs/svelte/await). I SvelteKit hämtar man oftast data i en `load`-funktion i stället, vilket du lär dig i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
 [^nyckel]: En nyckel i JavaScript-kod som körs i webbläsaren är alltid synlig för den som besöker sidan. Riktiga API-nycklar ska därför ligga på servern. Lägg heller aldrig `apiKey.js` i ett publikt Git-repo, utan lägg till filen i `.gitignore`.
+
+[^nan]: Kursens API svarar med texten `"NaN"` när temperaturen saknas eller inte är ett tal. JSON har inget värde för NaN, så exemplet svarar med `null` i stället. Se PHP-manualen för [json_encode](https://www.php.net/manual/en/function.json-encode.php) och [is_numeric](https://www.php.net/manual/en/function.is-numeric.php).
+
+[^cors]: MDN, [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) och [Access-Control-Allow-Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin).
+
+[^async]: Promise standardiserades i ES2015, och `fetch` kom i webbläsarna samma år. `async` och `await` kom med ES2017. MDN, [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) och [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function). Se även MDN, [AJAX](https://developer.mozilla.org/en-US/docs/Glossary/AJAX).
+
+[^url]: MDN, [URL: searchParams](https://developer.mozilla.org/en-US/docs/Web/API/URL/searchParams). Tidigare byggdes adressen med `+`, till exempel `"api/celsiusToFahrenheit.php?temp=" + value`. Det fungerar för tal, men text med till exempel `&` eller mellanslag måste kodas.
+
+[^replace]: MDN, [Element: replaceChildren()](https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren). Tidigare tog exemplet bort den gamla tabellen med `removeChild()` innan den nya lades till.
+
+[^for-in]: MDN, [for...in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in). `Object.keys(data.rates)` ger samma nycklar som en array, som du kan gå igenom med `for...of` eller `forEach`.
 
 [^credentials]: MDN, [RequestInit: credentials](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#credentials). När API:et ligger på en annan domän måste servern även tillåta det med CORS-huvudet `Access-Control-Allow-Credentials`.
