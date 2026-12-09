@@ -310,6 +310,102 @@
           ]
         },
         {
+          "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner",
+          "titel": "3 · Mallar, sessioner och filhantering",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 3",
+              "url": "https://drive.google.com/drive/folders/1yxj6bZDRNq6eCdGwKQa4fZTUp3-o2Uwa"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner/mallar-och-sessioner",
+              "titel": "M3 Mallar, Sessioner och Filhantering (Node.js & EJS)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/mallar-och-sessioner.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1GSIwlWEQ6V6mbezwaMDAedZnA4UcAoZtwHNJr_pzjk4/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (4e24e4b)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4e24e4b/webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/mallar-och-sessioner.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner/uppgifter",
+              "titel": "M3 Uppgifter (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1sOn02efQXGTzy886BA77iQZXAysRO5-3m49kZWWq6Qc/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (ebe0bfd)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/ebe0bfd/webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M3 (Node.js & EJS)",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1ZOlRg0HmuCnIHa7wMkzJieIo8d7xcU28m5bo4P-i40g/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (c042816)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/c042816/webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09: betygstabellen E/C/A ersätts med en länk till Skolverket."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner/nodejs-moment_3-mall",
+              "titel": "nodejs-moment_3-mall",
+              "typ": "Resurs",
+              "läge": "externt",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/nodejs-moment_3-mall"
+                }
+              ],
+              "anteckning": "Projektmallen är en hel Docker-miljö och länkas externt, liksom docker-node-mysql-basic."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner/presentationer",
+              "titel": "Presentationer i moment 3",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Mallar & Routing med Node.js, Express och EJS",
+                  "url": "https://docs.google.com/presentation/d/1rvbGYu3X539rD8OZcQoCA4gMOJ298amvwDBSRqpS6IE/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sessioner med PHP",
+                  "url": "https://docs.google.com/presentation/d/1JYB5E40YeRSGz27QLuh-kKZKctOdx8Pa9deTVv_06ZI/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. Den andra heter Sessioner med PHP i Drive men Sessioner med Express i planeringen."
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
