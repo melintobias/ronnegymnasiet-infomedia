@@ -1637,7 +1637,7 @@
           "typ": "Kod och filer",
           "läge": "i-repot",
           "repofil": "webbutveckling-1/06-javascript/kod/wu-1-calculator-app/README.md",
-          "anteckning": "Mallen använder output för displayen. Originalet och filmen visar input disabled. Skillnaden gäller hur displayen återges. Beslut om hur skillnaden ska hanteras återstår.",
+          "anteckning": "Enligt beslut behålls output för displayen. Originalet och filmen visar input disabled. En notis om skillnaden finns vid filmlänken i miniprojekt-3.md (baf10a5). Ärende #10 är avslutat.",
           "källor": [
             {
               "titel": "Ärende #10",

@@ -1018,7 +1018,7 @@
                   "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/7"
                 }
               ],
-              "anteckning": "Avsiktligt externt repo. Ett belagt fel i konfigurationen väntar på rapportering till Bygren.",
+              "anteckning": "Avsiktligt externt repo. Konfigurationsfelet är rapporterat med rättning i https://github.com/ByHe/docker-lemp-v-2.x/pull/1 (8f00781). Rapporteringen i ärende #7 är avslutad; rättningen inväntar merge uppströms.",
               "avvikelse": {
                 "bedömning": "Bedömning återstår",
                 "tidpunkt": "Tidpunkt ej belagd"
