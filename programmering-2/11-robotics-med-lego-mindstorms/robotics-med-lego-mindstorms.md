@@ -1,3 +1,6 @@
+<!-- cspell:ignore Weel ultraljudsensorn sensoren -->
+<!-- Stavfelen ovan kommer från originalet och rättas i bearbetningen. -->
+
 # 1 Robotik vad är det![](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-1.png)
 
 Ordet robotik (robotics) myntades första gången i en av science fiction-författaren Isaac Asimov böcker år 1941.

@@ -178,6 +178,7 @@ nästlingen
 oallokerat
 objektliteral
 siddelar
+Tacho
 Óliver
 omritning
 operationskoder

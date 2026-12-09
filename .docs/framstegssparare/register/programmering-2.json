@@ -474,7 +474,8 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/11"
             }
           ],
-          "anteckning": "Bearbetningen finns på den lokala grenen `robotik-lego-mindstorms` (0d3ed1c), som inte är pushad. leJOS-adressen för Eclipse ger 404. Beslut om plattform och provkörning på en robot återstår.",
+          "repofil": "programmering-2/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms.md",
+          "anteckning": "Original och råkonvertering finns i repot. Bearbetningen återstår och väntar på beslutet om plattform i #11. leJOS-adressen för Eclipse ger 404.",
           "avvikelse": {
             "bedömning": "Bedömning återstår",
             "tidpunkt": "Tidpunkt ej belagd"
