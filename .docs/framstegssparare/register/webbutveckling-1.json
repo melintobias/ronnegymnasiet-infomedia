@@ -286,7 +286,9 @@
           "id": "webbutveckling-1/01-introduktion/teori-introduktion-till-webbutveckling-1",
           "titel": "Teori, Introduktion till WebbUtveckling 1",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md",
+          "hänvisning": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling",
           "källor": [
             {
               "titel": "Källa",
@@ -306,7 +308,9 @@
           "id": "webbutveckling-1/01-introduktion/centralt-innehall-2",
           "titel": "Centralt innehåll",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/formagor-och-innehall.md",
+          "hänvisning": "webbutveckling-1/01-introduktion/formagor-och-innehall-for-introduktionen",
           "källor": [
             {
               "titel": "Källa",
@@ -326,7 +330,9 @@
           "id": "webbutveckling-1/01-introduktion/introduktion-presentation",
           "titel": "Introduktion (presentation)",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/introduktion-bildspel.md",
+          "hänvisning": "webbutveckling-1/01-introduktion/kursens-upplagg-och-webbens-grunder",
           "källor": [
             {
               "titel": "Källa",
@@ -1236,7 +1242,9 @@
           "id": "webbutveckling-1/04-responsiv-webbdesign/teori-responsiv-webbdesign",
           "titel": "Teori, Responsiv Webbdesign",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign.md",
+          "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign",
           "källor": [
             {
               "titel": "Källa",
@@ -1256,7 +1264,9 @@
           "id": "webbutveckling-1/04-responsiv-webbdesign/centralt",
           "titel": "Centralt",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/formagor-och-innehall.md",
+          "hänvisning": "webbutveckling-1/04-responsiv-webbdesign/formagor-och-innehall-for-responsiv-webbdesign",
           "källor": [
             {
               "titel": "Källa",
@@ -1652,7 +1662,9 @@
           "id": "webbutveckling-1/05-versionshantering/presentation",
           "titel": "Presentation",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/05-versionshantering/git-bildspel.md",
+          "hänvisning": "webbutveckling-1/05-versionshantering/versionshantering-med-git",
           "källor": [
             {
               "titel": "Källa",
@@ -2152,7 +2164,9 @@
           "id": "webbutveckling-1/06-javascript/teori-dom-och-javascript",
           "titel": "Teori, DOM och JavaScript",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/dom-och-javascript.md",
+          "hänvisning": "webbutveckling-1/06-javascript/dom-och-javascript",
           "källor": [
             {
               "titel": "Källa",
@@ -2172,7 +2186,9 @@
           "id": "webbutveckling-1/06-javascript/centralt-innehall",
           "titel": "Centralt innehåll",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/formagor-och-innehall.md",
+          "hänvisning": "webbutveckling-1/06-javascript/formagor-och-innehall-for-dom-och-javascript",
           "källor": [
             {
               "titel": "Källa",
@@ -2192,7 +2208,9 @@
           "id": "webbutveckling-1/06-javascript/javascript-bildspel",
           "titel": "JavaScript, bildspel",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/06-javascript/javascript-bildspel.md",
+          "hänvisning": "webbutveckling-1/06-javascript/javascript-fran-dom-till-handelser",
           "källor": [
             {
               "titel": "Källa",
@@ -2285,7 +2303,9 @@
           "id": "webbutveckling-1/07-lagar-och-bestammelser/centralt-innehall",
           "titel": "Centralt innehåll",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/formagor-och-innehall.md",
+          "hänvisning": "webbutveckling-1/07-lagar-och-bestammelser/formagor-och-innehall-for-lagar-och-bestammelser",
           "källor": [
             {
               "titel": "Källa",
@@ -2313,7 +2333,9 @@
       "id": "webbutveckling-1/teori-grunderna-i-html5",
       "titel": "Teori, Grunderna i HTML5",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/02-html-grunder/html-grunder.md",
+      "hänvisning": "webbutveckling-1/02-html-grunder/grunderna-i-html",
       "källor": [
         {
           "titel": "Källa",
@@ -2333,7 +2355,9 @@
       "id": "webbutveckling-1/uppgifter",
       "titel": "Uppgifter",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/02-html-grunder/uppgifter.md",
+      "hänvisning": "webbutveckling-1/02-html-grunder/uppgifter-om-grunderna-i-html",
       "källor": [
         {
           "titel": "Källa",
@@ -2353,7 +2377,9 @@
       "id": "webbutveckling-1/centralt",
       "titel": "Centralt",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/02-html-grunder/formagor-och-innehall.md",
+      "hänvisning": "webbutveckling-1/02-html-grunder/formagor-och-innehall-for-html-grunder",
       "källor": [
         {
           "titel": "Källa",
@@ -2373,7 +2399,9 @@
       "id": "webbutveckling-1/teckentabeller",
       "titel": "Teckentabeller",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/02-html-grunder/teckenkodning.md",
+      "hänvisning": "webbutveckling-1/02-html-grunder/teckenkodning-pa-webben",
       "källor": [
         {
           "titel": "Källa",
@@ -2393,7 +2421,9 @@
       "id": "webbutveckling-1/genomgang-html",
       "titel": "Genomgång HTML",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/02-html-grunder/html-bildspel.md",
+      "hänvisning": "webbutveckling-1/02-html-grunder/html-fran-grundstomme-till-sidstruktur",
       "källor": [
         {
           "titel": "Källa",
@@ -2413,7 +2443,9 @@
       "id": "webbutveckling-1/teori-grunderna-i-css-3",
       "titel": "Teori, Grunderna i CSS 3",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/03-css-grunder/css-grunder.md",
+      "hänvisning": "webbutveckling-1/03-css-grunder/grunderna-i-css",
       "källor": [
         {
           "titel": "Källa",
@@ -2433,7 +2465,9 @@
       "id": "webbutveckling-1/uppgifter-2",
       "titel": "Uppgifter",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/03-css-grunder/uppgifter.md",
+      "hänvisning": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css",
       "källor": [
         {
           "titel": "Källa",
@@ -2453,7 +2487,9 @@
       "id": "webbutveckling-1/centralt-2",
       "titel": "Centralt",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/03-css-grunder/formagor-och-innehall.md",
+      "hänvisning": "webbutveckling-1/03-css-grunder/formagor-och-innehall-for-css-grunder",
       "källor": [
         {
           "titel": "Källa",
@@ -2473,7 +2509,9 @@
       "id": "webbutveckling-1/koder-till-miniprojekt-1",
       "titel": "Koder till MiniProjekt 1",
       "typ": "Resurs",
-      "läge": "länkad",
+      "läge": "i-repot",
+      "repofil": "webbutveckling-1/03-css-grunder/kod/miniprojekt-1-mall/",
+      "hänvisning": "webbutveckling-1/03-css-grunder/miniprojekt-1-mall",
       "källor": [
         {
           "titel": "Källa",
