@@ -185,6 +185,10 @@ nästling
 nästlingen
 oallokerat
 objektliteral
+ohanterat
+routens
+routeparameter
+routeparametrar
 siddelar
 Tacho
 Óliver
