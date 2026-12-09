@@ -29,6 +29,7 @@ Skriv avbrott och andra notiser som inte hör till momenten i kursöversikter oc
 ## Material
 
 - Repositoriet är den kanoniska källan för kursmaterialet. Här ingår materialet i kursplaneringen och det som behövs för att använda det, till exempel tillhörande kod.
+- Bildspel ska inte finnas i repositoriet. Granska befintliga bildspel och för över väsentlig information till lämpliga kursdokument innan bildspelen tas bort. Uppdatera länkar och framstegsspåraren så att de hänvisar till det bevarade innehållet.
 - Bearbeta alla länkade Google-dokument rekursivt under migrationen, även Google-dokument som länkas från andra Google-dokument. Kontrollera först om innehållet redan finns i repot och återanvänd i så fall den lokala motsvarigheten. Påbörja saknad migration autonomt när nästa åtgärd är tydlig. Avsiktligt externa beroenden omfattas av undantaget för `externt` i [framstegsspåraren](#framstegsspårare).
 - Länka till fördjupning under [`Läs mer`](#läs-mer).
 - Lägg kod i `<momentkatalog>/kod/<namn>/` och gör den körbar när det går.
@@ -83,10 +84,9 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 Länka till momentets egna dokument under `Läs mer` endast när länken pekar på ett visst avsnitt. Dokumenten listas redan i momentets `README.md`. Gruppera länkarna under rubriker på nivå tre i följande ordning. Utelämna tomma grupper.
 
 1. `Filmer`
-2. `Presentationer`
-3. `Dokument`
-4. `Kod och filer`
-5. `Externa resurser`
+2. `Dokument`
+3. `Kod och filer`
+4. `Externa resurser`
 
 ```markdown
 ## Läs mer
@@ -126,7 +126,7 @@ Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migre
 | `läge` | Betydelse |
 |---------|-----------|
 | `i-repot` | Den kanoniska filen eller koden finns på `main`. Ange sökvägen och verifiera att innehållet motsvarar posten. En uppföljning kan fortfarande behövas. |
-| `länkad` | Kursmaterialet använder en extern länk för resursen, till exempel en kursfilm eller fördjupning. Instruktioner, bildspel och kod som behövs i kursen ska finnas i repot. |
+| `länkad` | Kursmaterialet använder en extern länk för resursen, till exempel en kursfilm eller fördjupning. Instruktioner och kod som behövs i kursen ska finnas i repot. Väsentlig information från bildspel ska ingå i kursdokumenten. |
 | `okontrollerat` | Det återstår att kontrollera källans innehåll, dess roll i kursen eller om motsvarande material redan finns i repot. Ange vad som behöver jämföras. |
 | `kvar` | Nästa åtgärd är känd, till exempel att lägga till en saknad bilaga, hämta ett original med behörighet eller slutföra en migrering som ännu ligger på en separat gren. |
 | `externt` | Kursen använder avsiktligt ett separat repo som källa för ett beroende. Dokumentera beslutet i ett ärende, en wiki eller motsvarande och ange källrepot i registret. |
