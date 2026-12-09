@@ -406,6 +406,107 @@
           ]
         },
         {
+          "id": "webbserverprogrammering-1/node-js/04-sakerhet",
+          "titel": "4 · Mer säkerhet",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/04-sakerhet/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 4",
+              "url": "https://drive.google.com/drive/folders/14kL3hYT6kU6kf5nAeK79DNZRBAuJOFXV"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/04-sakerhet/sakerhet",
+              "titel": "M4 Mer säkerhet (Node.js & EJS)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1KhTJ4YmyZr6bRRLEoiiPux-KpgSiug98k7BbOzU1siA/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (c83be9f)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/c83be9f/webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.docx"
+                }
+              ],
+              "anteckning": "Angreppsexemplen publiceras med motåtgärder enligt användarens beslut 2026-12-09 i #87."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/04-sakerhet/uppgifter",
+              "titel": "M4 Uppgifter (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/04-sakerhet/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1jzYZXtmwx4QOxrQIOIeufn1Jcm_xWpe5pycZYGDhD6Q/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (aa99b74)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/aa99b74/webbserverprogrammering-1/nodejs/04-sakerhet/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/04-sakerhet/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M4 (Node.js & EJS)",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/04-sakerhet/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1Ktx1y_c1YEqvFO9dWip23RNqApfjEL1SzhBlChENakk/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (ab91243)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/ab91243/webbserverprogrammering-1/nodejs/04-sakerhet/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09: betygstabellen E/C/A ersätts med en länk till Skolverket."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/04-sakerhet/kopia-av-m4-sakerhet",
+              "titel": "Kopia av M4 Säkerhet",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1TtFri6KzTbDRK1mVPw-7Nu929CorR6l1Du6o9RCCKEo/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Texten är identisk med PHP-originalet till Mer säkerhet, som redan finns i repot."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/04-sakerhet/presentationer",
+              "titel": "Presentationer i moment 4",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källmapp Moment 4",
+                  "url": "https://drive.google.com/drive/folders/14kL3hYT6kU6kf5nAeK79DNZRBAuJOFXV"
+                },
+                {
+                  "titel": "Presentation 1FlXK9T0",
+                  "url": "https://docs.google.com/presentation/d/1FlXK9T0vFKAWswAcX8l8A9LuGvWSEyc4DyHctjlPT30/edit?usp=sharing"
+                },
+                {
+                  "titel": "Presentation 1KEu95y6",
+                  "url": "https://docs.google.com/presentation/d/1KEu95y6RsnAARbBoQ-pIaaG1XD27seXIZ737yt92lnw/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Mappen innehåller kopior av presentationerna CSRF, LFI och Säkerhet (delvis som pptx). Planeringen länkar inga presentationer för moment 4, så de länkas inte från momentets README."
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
