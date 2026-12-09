@@ -37,7 +37,21 @@ En `Set` håller reda på de piltangenter som är nedtryckta. Händelsen `keydow
 2. `render()` rensar den föregående bildrutan med `clearRect()` och ritar fågeln på den nya positionen med `drawImage()`.
 3. `gameLoop()` begär nästa bildruta med `requestAnimationFrame()`.
 
-![Översikt från originalet över hur initiering, tangentbordshändelser, uppdatering och rendering samverkar.](../.img/04-interaktiv-grafik/interaktiv-grafik-spelloop.png)
+```mermaid
+flowchart TD
+    start["Initiera rityta, fågel och händelselyssnare"] --> laddning{"Läs in fågelbilden"}
+    laddning -->|error| fel["Visa felmeddelande"]
+    laddning -->|load| begar["requestAnimationFrame(gameLoop)"]
+    begar --> tid{"Finns en föregående tidsstämpel?"}
+    tid -->|Ja| delta["Beräkna tidssteget, högst 0,1 sekunder"]
+    delta --> uppdatera["update(): flytta fågeln inom ritytan"]
+    tid -->|Nej| spara["Spara tidsstämpeln"]
+    uppdatera --> spara
+    spara --> rita["render(): rensa ritytan och rita fågeln"]
+    rita --> begar
+    tangenter["keydown lägger till, keyup tar bort<br/>blur tömmer mängden"] --> keys["Nedtryckta piltangenter"]
+    keys -.-> uppdatera
+```
 
 ## Kommentarer till filmerna
 
