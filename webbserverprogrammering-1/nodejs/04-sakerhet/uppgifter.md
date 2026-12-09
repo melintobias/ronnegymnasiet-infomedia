@@ -1,106 +1,113 @@
+---
+titel: Uppgifter i Mer säkerhet med Node.js
+kurs: webbserverprogrammering-1
+moment: 04-sakerhet
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, säkerhet, bcrypt, sessioner, xss, csrf, path-traversal]
+---
+
+# Uppgifter i Mer säkerhet med Node.js
+
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Uppgifter markerade med ↗ eller ↑ är svårare. Testa attackerna bara mot din egen lokala miljö.
+
 ## Teoriuppgifter
 
-*Lämnas in dessa uppgifter i Fronter.\*
+Lämna in svaren enligt lärarens instruktioner.[^inlamning]
 
-1.  Vad är en XSS-attack och hur motverkar EJS detta automatiskt när du använder \<%= ... %\>?
-
-2.  Varför ska känsliga filer (som .env, JSON-filer och EJS-mallar) placeras utanför mappen www/public/?
-
-3.  Varför ska man alltid validera och kontrollera indata från formulär (req.body) och länkar (req.query) på serversidan, även om det redan finns kontroll i HTML-formuläret?
-
-4.  Hur fungerar lösenordshashning med bcrypt.hash() och bcrypt.compare() i Node.js, och varför är ett unikt salt viktigt?
-
-5.  Ge exempel på hur man kan försvåra sessionskapning i Express med hjälp av express-session.
-
-6.  Vad är TLS (och vad var SSL), och varför räcker inte lösenordshashning på servern om kommunikationen sker över vanlig HTTP?
-
-7.  Beskriv kortfattat följande attackmetoder och hur de förhindras i Node.js/Express/EJS:
-
-    1.  XSS (Cross-Site Scripting)
-
-    2.  CSRF (Cross-Site Request Forgery)
-
-    3.  Path Traversal (motsvarigheten till LFI i PHP).
+1. Vad är en XSS-attack, och hur motverkar EJS den automatiskt när du använder `<%= ... %>`?
+2. Varför ska känsliga filer, som `.env`, JSON-filer och EJS-mallar, ligga utanför mappen `www/public/`?
+3. Varför ska man alltid validera och kontrollera indata från formulär (`req.body`) och länkar (`req.query`) på servern, även om HTML-formuläret redan kontrollerar den?
+4. Hur fungerar lösenordshashning med `bcrypt.hash()` och `bcrypt.compare()` i Node.js, och varför är ett unikt salt viktigt?
+5. Ge exempel på hur man kan försvåra sessionskapning i Express med express-session.
+6. Vad är TLS, och vad var SSL? Varför räcker det inte att hasha lösenorden på servern om kommunikationen sker över vanlig HTTP?
+7. Beskriv kort följande attackmetoder och hur de förhindras i Node.js, Express och EJS:
+   1. XSS (_Cross-Site Scripting_)
+   2. CSRF (_Cross-Site Request Forgery_)
+   3. path traversal, som motsvarar LFI i PHP.
 
 ## Praktiska uppgifter
 
-När du är färdig med uppgifterna skall dessa redovisas för din lärare. Se till att du blir markerad som färdig i fronter.
+Redovisa uppgifterna för din lärare när du är klar och se till att du blir markerad som klar.
 
-### Uppgift 1
+### Uppgift 1 · Inloggning med hashat lösenord
 
-**Inloggning med krypterat lösenord**
+Använd bcrypt för att hasha ett lösenord. Lägg hashen i en separat ES-modul utanför `www/public/`, till exempel `www/config/auth.js`:
 
-### Använd bcrypt för att "kryptera" ett lösenord. Placera hashkoden i en separat ES-modul utanför www/public/, t.ex. www/config/auth.js (export const adminHash = '$`2b`$<!-- -->10\$...';)
+```js
+export const adminHash = '$2b$10$...';
+```
 
-### Importera den i www/server.js och verifiera med await bcrypt.compare(req.body.password, adminHash).
+Importera den i `www/server.js` och kontrollera lösenordet med `await bcrypt.compare(req.body.password, adminHash)`.[^hash]
 
-### \
+### Uppgift 2 · Validera indata och försvåra sessionskapning
 
-### Uppgift 2
+Utgå från en tidigare uppgift med formulär och sessioner (express-session). Bygg vidare med kodexemplen i [genomgången](sakerhet.md):
 
-**Indatavalidering och skydd mot sessionskapning**
+- **Validera indata i `POST`-routes:** Utgå från exemplet `app.post('/registrera', ...)` i avsnittet [Validera och sanera indata](sakerhet.md#validera-och-sanera-indata). Använd `.trim()`, reguljära uttryck och typkontroller för att se till att obligatoriska fält inte är tomma och att formatet stämmer.
+- **Skydda mot XSS i EJS:** Skriv ut all användardata med `<%= ... %>` i dina EJS-vyer. Se skillnaden mellan `<%= ... %>` och `<%- ... %>` i avsnittet [XSS](sakerhet.md#1-xss-cross-site-scripting).
+- **Försvåra sessionskapning:** Utgå från exemplen `app.post('/login', ...)` och `app.post('/logout', ...)` i avsnittet [Sessionskapning](sakerhet.md#sessionskapning). Förnya sessions-id:t vid inloggning med `req.session.regenerate()`. Förstör sessionen vid utloggning med `req.session.destroy()` och rensa cookien med `res.clearCookie('connect.sid')`. Ställ också in sessionscookien med `httpOnly: true` och `sameSite: 'lax'`.
 
-Utgå från en tidigare uppgift med formulär och sessioner (express-session) och bygg vidare utifrån kodexemplen i teoridokumentet (*M4 Mer säkerhet*):
+### Uppgift 3 ↗ · Skydda klotterplanket mot CSRF
 
-- **Validera indata i POST-routes:** Utgå från exemplet app.post('/registrera', ...) under avsnittet *Validera och sanera indata* (med .trim(), reguljära uttryck och typkontroller) för att säkerställa att obligatoriska fält inte är tomma och att formatet stämmer.
+Skapa en slumpad token med `crypto.randomBytes(32).toString('hex')` och spara den i `req.session.csrfToken`. Skicka den i EJS-formuläret som
 
-- **Skydda mot XSS i EJS:** Skriv ut all användardata med \<%= ... %\> i dina EJS-vyer (se skillnaden mellan \<%= ... %\> och \<%- ... %\> under avsnittet *1. XSS (Cross-Site Scripting)*).
+```ejs
+<input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+```
 
-- **Försvåra sessionskapning:** Utgå från exemplen app.post('/login', ...) och app.post('/logout', ...) under avsnittet *Sessionskapning* för att förnya sessions-ID vid inloggning med req.session.regenerate(), förstöra sessionen vid utloggning med req.session.destroy() och rensa cookien med res.clearCookie('connect.sid'). Konfigurera även session-cookien med httpOnly: true och sameSite: 'lax'.
+och kontrollera den i `app.post(...)` innan inlägget sparas. Ändra värdet i det dolda fältet med webbläsarens utvecklarverktyg och kontrollera att servern svarar med status 403.
 
-### ↗Uppgift 3
+### Uppgift 4 ↑ · Flera användare i en modul utanför webbroten
 
-**Skydda klotterplanket mot CSRF-attacker**
+Skapa ett objekt i `www/config/users.js`, utanför `www/public/`. Värdena är bcrypt-hashar av användarnas lösenord:
 
-Generera en slumpad token via crypto.randomBytes(32).toString('hex') i req.session.csrfToken,
-
-skicka den som
-
-\<input type="hidden" name="csrfToken" value="\<%= csrfToken %\>"\>
-
-i EJS-formuläret och verifiera i app.post(...) innan inlägget sparas. Testa i DevTools att servern svarar med status 403 om värdet manipuleras.
-
-### 🠝Uppgift 4
-
-**Flera användare i modul utanför webbroten**
-
-**\**
-Skapa ett objekt
-
+```js
 export const users = { admin: '...', hank: '...', elev: '...' };
+```
 
-i www/config/users.js (utanför www/public/).
+Kontrollera om användaren finns med `Object.hasOwn(users, usr)` och kontrollera lösenordet med `await bcrypt.compare(pwd, users[usr])`.
 
-Kontrollera om användaren finns med Object.hasOwn(users, usr) och verifiera med await bcrypt.compare(pwd, users\[usr\]).
+Fyll i de tomma delarna i skissen nedan:[^skiss]
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>import</strong> bcrypt <strong>from</strong> 'bcrypt';<br />
-<strong>import</strong> { users } <strong>from</strong> './config/users.js';<br />
-<br />
-app.post('/login', <strong>async</strong> (req, res) =&gt; {<br />
-<strong>const</strong> { usr, pwd } = req.body;<br />
-<br />
-<em>// 1. Kontrollera att användaren finns och att lösenordet stämmer</em><br />
-<strong>if</strong> (...) {<br />
-<em>// 2. Förnya sessions-ID för att förhindra sessionskapning</em><br />
-<br />
-} <strong>else</strong> {<br />
-<em>// 3. Felaktigt användarnamn eller lösenord</em><br />
-});<br />
-<br />
-app.get('/', (req, res) =&gt; {<br />
-res.render('index', {<br />
-inloggad: req.session.inloggad || false,<br />
-user: req.session.user || null<br />
-});<br />
-});</td>
-</tr>
-</tbody>
-</table>
+```js
+import bcrypt from 'bcrypt';
+import { users } from './config/users.js';
 
-Skriv ut den inloggades användarnamn i EJS-mallen med \<%= user %\>.
+app.post('/login', async (req, res) => {
+  const { usr, pwd } = req.body;
+  // 1. Kontrollera att användaren finns och att lösenordet stämmer
+  if (false /* Ersätt false med villkoret */) {
+    // 2. Förnya sessions-id:t för att förhindra sessionskapning
+  } else {
+    // 3. Felaktigt användarnamn eller lösenord
+  }
+});
+
+app.get('/', (req, res) => {
+  res.render('index', {
+    inloggad: req.session.inloggad || false,
+    user: req.session.user || null,
+  });
+});
+```
+
+Skriv ut den inloggades användarnamn i EJS-mallen med `<%= user %>`.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+[^inlamning]: Originalet angav att svaren lämnas in i Fronter.
+
+[^hash]: I originalet saknades det inledande `$` i hashen. En bcrypt-hash börjar med `$2b$`.
+
+[^skiss]: I originalet saknades måsvingen som avslutar `else`-blocket. Villkoret är tillfälligt `false`, så att skissen är giltig JavaScript innan du fyller i den.

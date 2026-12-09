@@ -7,6 +7,7 @@ Momentet behövs för att nå C och A på förmågan att identifiera hot.
 ## Innehåll
 
 - [Mer säkerhet med Node.js](sakerhet.md) (genomgång)
+- [Uppgifter i Mer säkerhet med Node.js](uppgifter.md) (uppgift)
 
 ## Läs mer
 
