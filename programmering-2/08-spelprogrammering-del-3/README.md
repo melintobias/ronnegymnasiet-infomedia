@@ -12,11 +12,20 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 
 ## Läs mer
 
+### Filmer
+
+- [TileMap](https://youtu.be/Bdelwb6Yon8) visar hur du bygger en spelkarta av rutor med spelbibliotekets `TileMap`.
+
+### Presentationer
+
+- [TileMap, spelprogrammering](https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit) beskriver kartfiler, rutornas värden och metoder som `getTileFromPx` och `setTile`.
+
 ### Dokument
 
 - [Spelprogrammering del 2](../06-spelprogrammering-del-2/README.md) innehåller spelets startkod.
 
 ### Kod och filer
 
+- [TileMap-exemplen](../02-spelprogrammering-del-1/kod/graphics/examples/tilemap/) visar kartor med färger och bilder.
 - [missile.png](../02-spelprogrammering-del-1/kod/graphics/missile.png) är bildresursen för projektilen.
 - [Atkinson Hyperlegible Regular](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf) är typsnittet i textexemplet.

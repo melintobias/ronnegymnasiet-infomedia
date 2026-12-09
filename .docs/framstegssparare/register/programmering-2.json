@@ -335,38 +335,6 @@
           ]
         },
         {
-          "id": "programmering-2/01-repetition-av-java/tilemap-spelprogrammering",
-          "titel": "TileMap, Spelprogrammering",
-          "typ": "Resurs",
-          "läge": "länkad",
-          "källor": [
-            {
-              "titel": "Källa",
-              "url": "https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit?usp=sharing"
-            },
-            {
-              "titel": "Kursplanering i repot",
-              "fil": "programmering-2/planering.md"
-            }
-          ]
-        },
-        {
-          "id": "programmering-2/01-repetition-av-java/tilemap-spelprogrammering-2",
-          "titel": "TileMap, Spelprogrammering",
-          "typ": "Resurs",
-          "läge": "länkad",
-          "källor": [
-            {
-              "titel": "Källa",
-              "url": "https://youtu.be/Bdelwb6Yon8"
-            },
-            {
-              "titel": "Kursplanering i repot",
-              "fil": "programmering-2/planering.md"
-            }
-          ]
-        },
-        {
           "id": "programmering-2/01-repetition-av-java/kursplanering-for-programmering-1",
           "titel": "Kursplanering för Programmering 1",
           "typ": "Hänvisning",
@@ -1695,15 +1663,42 @@
           "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
         },
         {
-          "id": "programmering-2/08-spelprogrammering-del-3/placering-av-tilemap-presentationen-och-fordjupningsfilmen",
-          "titel": "Placering av TileMap-presentationen och fördjupningsfilmen",
-          "typ": "Uppföljning",
-          "läge": "kvar",
-          "anteckning": "Placeringen behöver avgöras.",
+          "id": "programmering-2/08-spelprogrammering-del-3/tilemap-spelprogrammering",
+          "titel": "TileMap, Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
           "källor": [
             {
-              "titel": "Ärende #12",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/12"
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit?usp=sharing"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/08-spelprogrammering-del-3/README.md"
+            }
+          ]
+        },
+        {
+          "id": "programmering-2/08-spelprogrammering-del-3/tilemap-spelprogrammering-2",
+          "titel": "TileMap, Spelprogrammering",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/Bdelwb6Yon8"
+            },
+            {
+              "titel": "Kursplanering i repot",
+              "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/08-spelprogrammering-del-3/README.md"
             }
           ]
         }
