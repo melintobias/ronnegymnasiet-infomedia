@@ -8,6 +8,7 @@ arrayerna
 arrowfunktioner
 autokomplettering
 Avahi
+bakåtfnuttar
 bcdedit
 begäranden
 bindbar
@@ -220,6 +221,7 @@ routas
 routefunktion
 routefunktioner
 routefunktionerna
+routen
 routerna
 routning
 rubrikmetadata
@@ -244,6 +246,7 @@ serialisering
 serverkod
 serverkoden
 sess
+sidkälla
 sidinnehåll
 sidkomponenten
 sidkomponenterna
