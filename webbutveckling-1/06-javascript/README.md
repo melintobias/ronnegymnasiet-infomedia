@@ -8,7 +8,6 @@ _Webbutveckling 1 · Moment 6 · DOM och JavaScript_
 - [Uppgifter om DOM och JavaScript](uppgifter.md) (uppgift)
 - [Extrauppgifter om DOM och JavaScript](extrauppgifter.md) (uppgift)
 - [Förmågor och innehåll för DOM och JavaScript](formagor-och-innehall.md) (bedömningsstöd)
-- [JavaScript från DOM till händelser](javascript-bildspel.md) (genomgång)
 - [Miniprojekt 3: Kalkylator](miniprojekt-3.md) (uppgift)
 
 ## Läs mer

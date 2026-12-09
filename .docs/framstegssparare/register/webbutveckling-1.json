@@ -44,7 +44,7 @@
           "titel": "Kursens upplägg och webbens grunder",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/01-introduktion/introduktion-bildspel.md"
+          "repofil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
         },
         {
           "id": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling",
@@ -331,7 +331,7 @@
           "titel": "Introduktion (presentation)",
           "typ": "Resurs",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/01-introduktion/introduktion-bildspel.md",
+          "repofil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md",
           "hänvisning": "webbutveckling-1/01-introduktion/kursens-upplagg-och-webbens-grunder",
           "källor": [
             {
@@ -380,7 +380,7 @@
           "titel": "HTML från grundstomme till sidstruktur",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/02-html-grunder/html-bildspel.md"
+          "repofil": "webbutveckling-1/02-html-grunder/html-grunder.md"
         },
         {
           "id": "webbutveckling-1/02-html-grunder/grunderna-i-html",
@@ -457,7 +457,7 @@
           "titel": "Teckenkodning på webben",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/02-html-grunder/teckenkodning.md"
+          "repofil": "webbutveckling-1/02-html-grunder/html-grunder.md"
         },
         {
           "id": "webbutveckling-1/02-html-grunder/uppgifter-om-grunderna-i-html",
@@ -786,7 +786,7 @@
           "titel": "Mer om display och positionering",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/03-css-grunder/positionering-bildspel.md",
+          "repofil": "webbutveckling-1/03-css-grunder/css-grunder.md",
           "källor": [
             {
               "titel": "Original: Mer om positionering",
@@ -1062,7 +1062,7 @@
           "titel": "Responsiv design med rutnät och media queries",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/04-responsiv-webbdesign/responsiv-design-bildspel.md",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/responsiv-webbdesign.md",
           "källor": [
             {
               "titel": "Original: Responsiv design, bildspel",
@@ -1604,7 +1604,7 @@
           "titel": "JavaScript från DOM till händelser",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/06-javascript/javascript-bildspel.md"
+          "repofil": "webbutveckling-1/06-javascript/dom-och-javascript.md"
         },
         {
           "id": "webbutveckling-1/06-javascript/bildvisare",
@@ -2005,7 +2005,7 @@
           "titel": "JavaScript, bildspel",
           "typ": "Resurs",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/06-javascript/javascript-bildspel.md",
+          "repofil": "webbutveckling-1/06-javascript/dom-och-javascript.md",
           "hänvisning": "webbutveckling-1/06-javascript/javascript-fran-dom-till-handelser",
           "källor": [
             {
@@ -2213,7 +2213,7 @@
       "titel": "Teckentabeller",
       "typ": "Resurs",
       "läge": "i-repot",
-      "repofil": "webbutveckling-1/02-html-grunder/teckenkodning.md",
+      "repofil": "webbutveckling-1/02-html-grunder/html-grunder.md",
       "hänvisning": "webbutveckling-1/02-html-grunder/teckenkodning-pa-webben",
       "källor": [
         {
@@ -2235,7 +2235,7 @@
       "titel": "Genomgång HTML",
       "typ": "Resurs",
       "läge": "i-repot",
-      "repofil": "webbutveckling-1/02-html-grunder/html-bildspel.md",
+      "repofil": "webbutveckling-1/02-html-grunder/html-grunder.md",
       "hänvisning": "webbutveckling-1/02-html-grunder/html-fran-grundstomme-till-sidstruktur",
       "källor": [
         {

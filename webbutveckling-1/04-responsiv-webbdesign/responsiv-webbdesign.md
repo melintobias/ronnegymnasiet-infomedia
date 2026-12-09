@@ -54,6 +54,10 @@ Med desktop first utgår du från datorskärmen. Alla anser inte att mobile firs
 
 När du planerar en ny webbplats kan du utgå från 12, 16 eller 24 kolumner. Arbeta med papper och penna eller ett ritprogram med ett rutnät som har lika många kolumner som webbplatsens design. Det finns många mallar på nätet. Momentet har två enkla mallar med 12 kolumner som går att skriva ut: [dator](kod/rutnatsmallar/dator-12-kolumner.pdf) och [surfplatta och mobil](kod/rutnatsmallar/surfplatta-och-mobil-12-kolumner.pdf).
 
+Skissa på hur många kolumner varje del ska ta upp på olika skärmbredder. På en smal skärm kan du behöva fördela en rad med flera bilder över flera rader.
+
+![Handritad skiss på ett rutnät med tolv kolumner. Överst finns ett brett textfält med en bild och en mindre ruta. Därunder ligger sex lika stora bildrutor bredvid varandra. Längst ned finns en stor bild, ett textfält och två mindre rutor med text och bild.](../.img/04-responsiv-webbdesign/responsiv-webbdesign-skiss.jpg)
+
 ### CSS Grid
 
 **CSS Grid** delar in en sida eller en del av en sida i rader och kolumner. Tekniken räcker till mycket mer än det här momentet visar. Här används den för att bygga ett flytande rutnät.[^float] [CSS Grid Layout Module](https://www.w3.org/TR/css-grid-1/) och [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout).
@@ -351,7 +355,7 @@ Selektorn `[class*="col-t-"]` väljer alla element vars `class`-attribut innehå
 
 ### Designa för datorn
 
-Skriv regler för skärmar som är minst 980 pixlar breda:
+Skriv regler för skärmar som är minst 980 pixlar breda.[^datorbredd]
 
 ```css
 @media (min-width: 980px) {
@@ -506,3 +510,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^gap]: Tidiga versioner av specifikationen kallade egenskapen `grid-gap`. Webbläsarna godtar fortfarande `grid-gap` som alias för `gap`. [MDN om gap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap).
 [^hover]: Originalet visade listan med `nav:hover ul` när muspekaren var över menyn och använde en länk med `href="#"` som knapp. En pekskärm har ingen muspekare och tangentbordet kan inte styra `:hover`, så menyn var svår att använda för många besökare. `popover` stöds av alla moderna webbläsare sedan april 2024. En webbläsare utan stöd visar listan hela tiden.
 [^brytpunkter]: Originalet listade brytpunkter med `max-width` (320, 575, 768, 992 och 1200 pixlar), vilket passar desktop first. Med `max-width` skrivs reglerna för små skärmar i stället över reglerna för större skärmar.
+[^datorbredd]: En äldre variant av exemplet började tillämpa datorreglerna vid 1280 pixlar. Här används 980 pixlar för att stämma med exempelkoden.

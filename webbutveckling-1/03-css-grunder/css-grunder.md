@@ -553,6 +553,14 @@ Om en behållare i stället ska omsluta sina flytande element kan du ge behålla
 
 Egenskapen `display` avgör hur ett element placeras i förhållande till andra element. Webbläsarens standardstilmall ger de flesta HTML-element antingen `display: block` eller `display: inline`. Du behöver känna till skillnaden för att kunna bygga en bra layout. [MDN om blocknivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Block-level_content) och [inlinenivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Inline-level_content).
 
+| `display` | Placering | Bredd och höjd | Marginaler som påverkar placeringen |
+| --- | --- | --- | --- |
+| `block` | Börjar på en ny rad. | Kan anges. | Alla sidor. |
+| `inline` | Följer textraden. | Påverkar inte vanliga inlineelement. Bilder är ett undantag. | Vänster och höger i horisontell text. |
+| `inline-block` | Följer textraden. | Kan anges. | Alla sidor. |
+
+[MDN om display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display) och [marginaler](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin).
+
 ### Blockelement
 
 Ett blockelement börjar på en ny rad och följs av en ny rad. Flera blockelement efter varandra staplas alltså lodrätt. Om inget annat anges tar elementet upp hela den tillgängliga bredden. Du kan ange bredd och höjd.
@@ -935,11 +943,35 @@ Egenskapen `position` anger hur ett element placeras på sidan. Standardvärdet 
 | --- | --- |
 | `static` | Elementet placeras i det vanliga flödet. `top`, `right`, `bottom`, `left` och `z-index` har ingen effekt. |
 | `relative` | Elementet placeras i flödet och flyttas sedan med `top`, `right`, `bottom` och `left`. Platsen det hade upptagit lämnas tom. |
-| `absolute` | Elementet tas ur flödet. Det placeras med `top`, `right`, `bottom` och `left` i förhållande till närmaste förfader som har ett annat `position`-värde än `static`, annars i förhållande till sidan. |
-| `fixed` | Elementet tas ur flödet och placeras i förhållande till webbläsarfönstret. Det står kvar när besökaren rullar sidan. |
-| `sticky` | Elementet följer flödet när sidan rullas tills det når en angiven position, till exempel `top: 0`, och stannar där. |
+| `absolute` | Elementet tas ur flödet. I vanliga fall placeras det i förhållande till närmaste förfader med ett annat `position`-värde än `static`. |
+| `fixed` | Elementet tas ur flödet och placeras normalt i förhållande till webbläsarfönstret. Det står då kvar när besökaren rullar sidan. |
+| `sticky` | Elementet följer flödet tills det når en angiven gräns i rullningsområdet, till exempel `top: 0`. Det stannar där så länge det ryms i sitt innehållande block. |
 
-[Bildspelet om display och position](positionering-bildspel.md) sammanfattar värdena. Filmen [CSS position](https://youtu.be/kIDIATE3--w) visar hur de påverkar elementens placering.
+`absolute` och `fixed` utgår från ett **innehållande block** (*containing block*). Även en egenskap som `transform` kan göra en förfader till innehållande block. Om ingen förfader skapar ett sådant block använder `absolute` dokumentets ursprungliga innehållande block. [MDN om innehållande block](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Containing_block).
+
+Ett vanligt mönster är att ge en behållare `position: relative` och använda `position: absolute` för ett barn. Då placeras barnet inom behållaren. Lägg till följande regler för att sätta en etikett i kortets övre högra hörn.
+
+```css
+.kort {
+  position: relative;
+}
+
+.kort .etikett {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+```
+
+```html
+<article class="kort">
+  <h2>Kommande träff</h2>
+  <p>Vi går igenom grunderna i CSS.</p>
+  <span class="etikett">Ny</span>
+</article>
+```
+
+Filmen [CSS position](https://youtu.be/kIDIATE3--w) visar hur värdena påverkar elementens placering.
 
 Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

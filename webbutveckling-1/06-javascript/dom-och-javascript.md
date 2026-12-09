@@ -56,9 +56,82 @@ flowchart TD
     p2 --- t4(["#quot;Lite mer text#quot;"])
 ```
 
+I webbläsaren representerar `window` fönstret och ger tillgång till `document`. DOM beskriver dokumentet oberoende av vilket programspråk som använder modellen. Ett skript kan läsa noder, ändra dem, lägga till nya och ta bort befintliga.
+
+### Så blir en HTML-tabell till DOM-noder
+
+När webbläsaren läser en tabell kan DOM-trädet innehålla element som inte står i källkoden. I det här exemplet skrivs raderna direkt i `table`.
+
+```html
+<table>
+  <tr>
+    <td>A</td>
+    <td>B</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>D</td>
+  </tr>
+</table>
+```
+
+Webbläsaren placerar raderna i ett automatiskt skapat `tbody`. Diagrammet visar element och text utan noderna för mellanrum. [HTML-standarden om tabellens rader](https://html.spec.whatwg.org/multipage/tables.html#the-tbody-element).
+
+```mermaid
+flowchart TD
+    table --- tbody
+    tbody --- rad1[tr] & rad2[tr]
+    rad1 --- cell1[td] & cell2[td]
+    rad2 --- cell3[td] & cell4[td]
+    cell1 --- A
+    cell2 --- B
+    cell3 --- C
+    cell4 --- D
+```
+
 ## JavaScript
 
 **JavaScript** är ett programspråk som webbläsaren kör. Med JavaScript kan du läsa och ändra objekten i DOM och reagera på händelser, till exempel när någon klickar på ett element. JavaScript följer standarden **ECMAScript** (ECMA-262).[^klient] [ECMAScript-specifikationen](https://tc39.es/ecma262/) och [MDN om JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
+
+HTML beskriver innehållet, CSS styr utseendet och JavaScript ger sidan beteende. [Introduktionen till webbteknikerna](../01-introduktion/introduktion-till-webbutveckling.md#så-hänger-webbteknikerna-ihop) visar hur språken samverkar.
+
+### Villkor och loopar
+
+Använd `===` när både värde och datatyp ska stämma. Uttrycket `0 === "0"` är falskt eftersom det jämför ett tal med en sträng. `0 == "0"` är sant eftersom operatorn först omvandlar strängen till ett tal. [MDN om strikt likhet](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality).
+
+```js
+const antal = 5;
+
+if (antal === 5) {
+  console.log("Antalet är fem.");
+} else {
+  console.log("Antalet är något annat.");
+}
+
+for (let i = 0; i < antal; i++) {
+  console.log(i);
+}
+```
+
+### Arrayer
+
+En array kan börja tom med `[]` och växa när du lägger till värden med `push()`.[^array] Positionerna börjar på noll. Du kan läsa och ändra ett värde via dess position eller gå igenom alla värden med `for...of`. `const` hindrar dig från att tilldela variabeln en annan array. Innehållet i arrayen kan fortfarande ändras. [MDN om Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
+
+```js
+const ord = ["Hej", "webben"];
+ord.push("!");
+ord[0] = "Hallå";
+
+// Använd en räknare när du också behöver positionen.
+for (let i = 0; i < ord.length; i++) {
+  console.log(i, ord[i]);
+}
+
+// Använd for...of när du bara behöver värdet.
+for (const ordDel of ord) {
+  console.log(ordDel);
+}
+```
 
 ## Funktioner
 
@@ -100,7 +173,17 @@ const summa = add(4, 3);
 console.log(summa); // Skriver ut 7
 ```
 
-Deklarera variabler med `const` när de behåller sitt värde och med `let` när de ska få nya värden. [MDN om const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) och [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
+Deklarera variabler med `const` när de behåller sitt värde och med `let` när de ska få nya värden.[^var] [MDN om const](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const) och [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
+
+### Visa resultat
+
+| Sätt | När det passar |
+| --- | --- |
+| `console.log()` | Visa testvärden i utvecklarverktygens konsol utan att ändra innehållet på sidan. |
+| `alert("Meddelande")` | Visa ett kort meddelande i en dialogruta som behöver stängas. |
+| `textContent` | Visa resultatet för besökaren i ett element på sidan. |
+
+Högerklicka på sidan och välj **Inspektera** och sedan **Konsol** för att se meddelanden från `console.log()`.
 
 ## JavaScript som påverkar DOM
 
@@ -112,7 +195,28 @@ Precis som CSS kan JavaScript läsas in från en separat fil. Skapa en mapp för
 <script src="script.js" defer></script>
 ```
 
-`defer` gör att skriptet körs först när webbläsaren har läst in hela HTML-dokumentet. Annars skulle skriptet köras innan elementen i `body` finns.[^onload] [MDN om script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script).
+`defer` gör att skriptet körs först när webbläsaren har läst in hela HTML-dokumentet. Annars skulle skriptet köras innan elementen i `body` finns.[^onload] Webbläsaren tolkar skriptet som JavaScript även om du utelämnar `type="text/javascript"`. [MDN om script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script).
+
+### Skript direkt i HTML
+
+Ett kort skript kan ligga direkt i `body`. Placera det efter de element det ska hämta.
+
+```html
+<p id="resultat"></p>
+<script>
+  document.querySelector("#resultat").textContent = "Hej JavaScript";
+</script>
+```
+
+Ett skript inuti `head` kan i stället vänta på `DOMContentLoaded` innan det söker efter element i `body`. Använd ett `script`-element med koden nedan i `head` tillsammans med stycket från föregående exempel.
+
+```html
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector("#resultat").textContent = "Hej JavaScript";
+  });
+</script>
+```
 
 ### Ändra ett elements innehåll
 
@@ -182,6 +286,7 @@ När något sker på sidan, till exempel ett klick, utlöser webbläsaren en **h
 | `change` | ett ändrat värde bekräftas, till exempel ett nytt val i en lista |
 | `submit` | ett formulär skickas |
 | `mouseover` | muspekaren förs in över elementet |
+| `mouseout` | muspekaren lämnar elementet eller går in över ett barnelement |
 | `mouseleave` | muspekaren lämnar elementet |
 | `load` | sidan eller objektet har laddats klart |
 
@@ -200,6 +305,24 @@ document.querySelector("#h1").addEventListener("click", click);
 ```
 
 `addEventListener()` tar emot händelsens namn och den funktion som ska anropas. Skriv funktionens namn utan parenteser, eftersom funktionen ska anropas först när händelsen inträffar.[^onclick] [MDN om addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener).
+
+### Använd händelseobjektet
+
+Webbläsaren skickar ett händelseobjekt till funktionen. `event.currentTarget` är elementet som lyssnaren sitter på. `event.target` är elementet där händelsen började och kan till exempel vara en länk eller en bild inuti det.[^capture] [MDN om currentTarget](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget).
+
+Prova att lägga till koden i `script.js` från [DOM-exemplet](kod/dom-exempel/index.html). Rubrikens bakgrund ändras när muspekaren går in över den och återställs när pekaren lämnar hela rubriken.
+
+```js
+const rubrik = document.querySelector("#h1");
+
+rubrik.addEventListener("mouseenter", (event) => {
+  event.currentTarget.style.backgroundColor = "yellow";
+});
+
+rubrik.addEventListener("mouseleave", (event) => {
+  event.currentTarget.style.backgroundColor = "";
+});
+```
 
 ### Dynamisk meny
 
@@ -456,12 +579,15 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^w3c]: DOM standardiserades tidigare av W3C. Sedan 2019 utvecklas DOM och HTML av WHATWG enligt ett avtal med W3C; se [avtalet mellan W3C och WHATWG](https://www.w3.org/2019/04/WHATWG-W3C-MOU.html).
 [^klient]: JavaScript beskrevs tidigare ofta som ett klientskriptspråk, alltså ett språk som bara körs i webbläsaren. I dag körs JavaScript även på servrar, till exempel med Node.js.
+[^array]: Äldre exempel skapade också tomma arrayer med `new Array()`. Syntaxen `[]` är kortare.
 [^java]: Originalet jämförde funktioner med metoder i Java. I Java hör metoder alltid till en klass. I JavaScript kan en funktion stå för sig själv, och en funktion som hör till ett objekt kallas metod, till exempel `console.log()`.
+[^var]: Äldre exempel använde `var`, som har funktionsräckvidd. Variabler deklarerade med `let` och `const` har blockräckvidd. En tilldelning till en odeklarerad variabel ger `ReferenceError` i strikt läge. [MDN om var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var).
 [^write]: Originalet skrev ut med `document.write()`. MDN avråder från metoden, eftersom den kan skriva över hela sidan och ge oväntade resultat; se [MDN om document.write](https://developer.mozilla.org/en-US/docs/Web/API/Document/write). Använd `console.log()` för tester och `textContent` för att visa text på sidan.
-[^onload]: Originalet lade skriptet i `head` utan `defer` och samlade koden i en funktion `init` som kördes med `window.onload = init;` när sidan hade laddats. Det fungerar fortfarande, men `defer` kör skriptet tidigare, så fort HTML-dokumentet är inläst. Skript med `type="module"` skjuts också upp på samma sätt, men moduler kan inte läsas in när sidan öppnas direkt som en fil från datorn; se [MDN om moduler](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+[^onload]: Äldre exempel samlade koden i en funktion `init` och använde `window.onload = init` eller `window.addEventListener("load", init)`. Händelsen `load` väntar också på resurser som bilder och stilmallar. Skript med `defer` körs när HTML-dokumentet är inläst. Skript med `type="module"` skjuts också upp, men moduler kan inte läsas in när sidan öppnas direkt som en fil från datorn. [MDN om moduler](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
 [^gebtn]: Originalet använde `document.getElementsByTagName("p")[0].innerHTML`. `getElementsByTagName()` fungerar fortfarande men returnerar en levande `HTMLCollection`, som uppdateras när dokumentet ändras. Det är alltså ingen array; se [MDN om getElementsByTagName](https://developer.mozilla.org/en-US/docs/Web/API/Element/getElementsByTagName).
 [^xss]: Angreppet kallas *cross-site scripting* (XSS); se [MDN om XSS](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS).
 [^onclick]: Originalet skrev `document.getElementById("h1").onclick = click;`. En sådan egenskap kan bara ha en funktion åt gången, medan `addEventListener()` kan registrera flera. Äldre kod sätter också ofta attribut som `onclick="click()"` direkt i HTML. Det blandar HTML och JavaScript och bör undvikas.
+[^capture]: I äldre exempel anges ibland `false` som tredje argument till `addEventListener()`. Det betyder att lyssnaren inte anropas i fångstfasen. `false` är standardvärdet. [MDN om addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener).
 [^knapp]: Originalet använde en länk med `href="#"` som knapp. En sådan länk går inte att aktivera med mellanslagstangenten och presenteras som en länk för skärmläsare.
 [^hover]: Händelsen `mouseover` kräver en mus eller pekskärm. För att bildvisaren även ska gå att använda med tangentbordet kan varje liten bild ligga i ett `button`-element som lyssnar efter `click`; se [WCAG om tangentbordsåtkomst](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 [^split]: Originalet använde `e.target.src.split("_")[0] + ".png"`. `src` ger hela adressen, och `split("_")` ger fel resultat om adressen innehåller fler understreck, till exempel i ett mappnamn.

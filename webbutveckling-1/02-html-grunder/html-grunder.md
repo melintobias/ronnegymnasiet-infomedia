@@ -29,7 +29,7 @@ Attribut anges i starttaggen. I `<a href="https://www.dn.se/">Dagens Nyheter</a>
 
 Börja dokumentet med `<!doctype html>`. Deklarationen får webbläsaren att använda standardläget.[^doctype] Ange sidans språk i `html`. Lägg titel och andra uppgifter om dokumentet i `head` och sidans innehåll i `body`.
 
-Ange `<meta charset="utf-8">` tidigt i `head` och spara filen som UTF-8. UTF-8 använder en till fyra byte per Unicode-kodpunkt. Fel teckenkodning kan göra att exempelvis Å, Ä eller Ö visas som flera felaktiga tecken.[^kodning] [HTML-standarden om kodning](https://html.spec.whatwg.org/multipage/semantics.html#charset) och [Encoding Standard](https://encoding.spec.whatwg.org/).
+Ange `<meta charset="utf-8">` tidigt i `head` och spara filen som UTF-8. Läs mer i [Teckenkodning](#teckenkodning). [HTML-standarden om kodning](https://html.spec.whatwg.org/multipage/semantics.html#charset).
 
 Öppna [exempelsidan](kod/semantisk-webbsida/index.html) i webbläsaren. Här är sidans HTML.
 
@@ -87,6 +87,28 @@ Ange `<meta charset="utf-8">` tidigt i `head` och spara filen som UTF-8. UTF-8 a
 
 Spara HTML-filer med ändelsen `.html`. Det är vanligt att döpa startsidan till `index.html`. Webbserverns inställningar avgör vilken fil som öppnas automatiskt. Välj korta, beskrivande filnamn som `om-klubben.html`.
 
+## Teckenkodning
+
+En teckenkodning anger hur text representeras som byte. I UTF-8 kodas bokstaven **Z** som en byte. Samma byte kan skrivas `01011010` med binära siffror, `5A` hexadecimalt eller `90` decimalt.
+
+| Kodning | Egenskaper |
+| --- | --- |
+| ASCII | 128 möjliga värden med sju bitar, bland annat engelska bokstäver, siffror och styrtecken. Å, Ä och Ö saknas. |
+| ISO-8859-1 | En byte per kodposition. Innehåller västeuropeiska bokstäver som Å, Ä och Ö. Eurotecknet saknas. |
+| Windows-1252 | En byte per kodposition. Många värden motsvarar ISO-8859-1. Vissa byte står för andra tecken, exempelvis `85` hexadecimalt för ellipstecknet. |
+| UTF-8 | En till fyra byte per Unicode-kodpunkt. Värdena för ASCII är desamma som i UTF-8. |
+
+### När fel kodning används
+
+| Tecken | UTF-8 i hexadecimala byte | Samma byte lästa som Windows-1252 |
+| --- | --- | --- |
+| Z | `5A` | Z |
+| Ä | `C3 84` | Ã„ |
+| Å | `C3 85` | Ã… |
+| € | `E2 82 AC` | â‚¬ |
+
+Om en sida visar **Ã…** där du väntar dig **Å** kan programmet ha läst UTF-8 som Windows-1252. Kontrollera filens sparade kodning och vad servern och HTML-dokumentet anger.[^kodning] [WHATWG:s kodningsstandard](https://encoding.spec.whatwg.org/).
+
 ## Vanliga element
 
 - **Rubriker.** Använd `h1` för sidans huvudrubrik och `h2` till `h6` för undernivåer. Välj nivå efter innehållets struktur.
@@ -124,6 +146,8 @@ En `section` grupperar innehåll under ett tema och har normalt en rubrik. En `a
 
 ![En sidospalt innehåller navigering och kompletterande innehåll. Huvudinnehållet innehåller en artikel med två sektioner.](../.img/02-html-grunder/html-grunder-sidospalt.svg)
 
+Använd CSS för placering, mellanrum, färg och typografi.[^aldre] Använd indrag för att visa vilka element som ligger inuti andra.
+
 ## Ljud, video och grafik
 
 | Element | Användning |
@@ -159,9 +183,11 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 ### Externa resurser
 
 - [W3Schools HTML-handledning](https://www.w3schools.com/html/default.asp) innehåller exempel på vanliga element och attribut.
+- [WHATWG:s elementindex](https://html.spec.whatwg.org/multipage/indices.html#elements-3) listar aktuella HTML-element och länkar till deras definitioner.
 - [W3C:s CSS-validering](https://jigsaw.w3.org/css-validator/) kontrollerar syntaxen i en stilmall.
 
 [^xhtml]: XHTML följde XML-syntax och skrev exempelvis `<br />`. I HTML är snedstrecket tillåtet på tomma HTML-element men har ingen funktion där.
 [^doctype]: Äldre HTML-versioner använde längre deklarationer som kunde hänvisa till en dokumenttypsdefinition. Saknad eller olämplig deklaration kan få webbläsaren att använda ett kompatibilitetsläge.
-[^kodning]: ASCII saknar Å, Ä och Ö. Äldre västeuropeiska sidor kan använda exempelvis Windows-1252 eller ange ISO-8859-1, som webbläsare behandlar som etikett för Windows-1252.
+[^kodning]: Äldre västeuropeiska sidor kan använda Windows-1252 eller ange ISO-8859-1. Webbläsare behandlar etiketten `iso-8859-1` som Windows-1252 av kompatibilitetsskäl. [Etiketter i WHATWG:s kodningsstandard](https://encoding.spec.whatwg.org/#names-and-labels).
+[^aldre]: Äldre HTML använde exempelvis `center` och `font` för formgivning. De är föråldrade. Använd en stilmall för motsvarande presentation.
 [^flash]: Äldre sidor använde bland annat `embed` för Flash. Flash är utfasat och vanlig video spelas i dag upp med `video`.

@@ -19,6 +19,13 @@ _Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](h
 
 I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se hur en webbläsare hämtar en sida, hur webbplatsens olika delar samarbetar och hur du sparar ändringar med Git.
 
+## Så arbetar du med kursens moment
+
+1. Läs teorin och se filmerna som hör till momentet.
+2. Gör teoriuppgifterna för att träna på att förklara begreppen med egna ord.
+3. Gör och redovisa de praktiska uppgifterna. Använd responsen för att förbättra arbetet.
+4. Följ [kursplaneringen](../planering.md) för projekt, redovisningar och begreppsprov.
+
 ## Från webbserver till webbläsare
 
 Webbläsaren är en **klient**. När du öppnar en webbadress skickar den en HTTP-begäran till webbservern. Servern skickar tillbaka ett svar med en statuskod och ofta innehåll, till exempel HTML. När webbläsaren läser HTML-filen kan den behöva hämta fler resurser som bilder och stilmallar. En server kan leverera en sparad fil eller skapa svaret när begäran kommer in. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
@@ -29,7 +36,9 @@ En IP-adress används för att leda nätverkstrafik till rätt mottagare. IPv4 a
 
 En URL anger hur en resurs nås. Adressen `https://www.example.org:8443/kurser/` har schemat `https`, värdnamnet `www.example.org`, porten `8443` och sökvägen `/kurser/`. [URL-standarden](https://url.spec.whatwg.org/).
 
-Domännamn ordnas i en hierarki. `org` är en toppdomän. `example.org` är en domän under den och `www.example.org` är en subdomän till `example.org`. DNS kan översätta ett värdnamn till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare. Vid en fullständig uppslagning kan en rotnamnserver hänvisa resolvern till namnservrarna för toppdomänen. [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034).
+Domännamn ordnas i en hierarki. `org` är en toppdomän. `example.org` är en domän under den och `www.example.org` är en subdomän till `example.org`. DNS kan översätta ett värdnamn till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare. Vid en fullständig uppslagning kan en rotnamnserver hänvisa resolvern till namnservrarna för toppdomänen, som i sin tur kan hänvisa till domänens namnservrar. DNS-roten använder 13 namngivna rotserveridentiteter med många instanser runt om i världen. I DNS kan ett fullständigt domännamn skrivas med en avslutande punkt, till exempel `www.example.org.`. Punkten kan normalt utelämnas i webbläsaren. [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) och [rotserveroperatörernas karta](https://root-servers.org/).
+
+Privata IPv4-adresser kan återanvändas i olika lokala nät. Två datorer kan till exempel ha adressen `192.168.1.2` i varsitt hemnät. [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918).
 
 Om webbadressen saknar portnummer används normalt port 80 för HTTP och 443 för HTTPS. Portnumret hjälper mottagaren att skilja mellan tjänster på samma IP-adress. En webbadress som slutar med `/` kan leda till en standardfil som `index.html` om servern är inställd för det. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) och [Apaches dokumentation om DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex).
 
@@ -38,6 +47,8 @@ Om webbadressen saknar portnummer används normalt port 80 för HTTP och 443 fö
 HTTPS skyddar HTTP-trafiken med TLS. Webbläsaren kontrollerar serverns identitet med hjälp av ett certifikat. TLS skyddar också trafiken mot avlyssning och ändring under överföringen.[^ssl] [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
 
 FTP används för att överföra filer. FTPS är FTP med TLS-skydd och kan användas om webbhotellet erbjuder det. [RFC 4217](https://www.rfc-editor.org/rfc/rfc4217).
+
+SSH ger åtkomst till exempelvis en fjärrterminal, vanligen på port 22. SFTP överför filer över SSH. [OpenSSHs dokumentation](https://www.openssh.org/manual.html).
 
 ## Din första webbsida
 
