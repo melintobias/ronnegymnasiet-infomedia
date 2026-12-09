@@ -8,7 +8,6 @@ Du delar upp ett spel i modell, vy och styrenhet och bygger en egen vy med dubbe
 
 - [MVC och separation av logik](mvc-och-separation-av-logik.md) (genomgång)
 - [Uppgifter i MVC och separation av logik](uppgifter.md) (uppgift)
-- [MVC i korthet](mvc-bildspel.md) (genomgång)
 - [Förmågor och innehåll i MVC och separation av logik](formagor-och-innehall.md) (bedömningsstöd)
 - [Praktiskt prov i objektorienterad spelprogrammering med MVC](praktiskt-prov.md) (uppgift)
 

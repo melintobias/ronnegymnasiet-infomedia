@@ -558,7 +558,7 @@
           "titel": "Spelprogrammering i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-bildspel.md",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering.md",
           "barn": [
             {
               "id": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-i-korthet/genomgangen",
@@ -687,7 +687,7 @@
               "fil": "programmering-2/02-spelprogrammering-del-1/README.md"
             }
           ],
-          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-bildspel.md",
+          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering.md",
           "hänvisning": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-i-korthet"
         },
         {
@@ -706,7 +706,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-bildspel.md"
+              "fil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1768,7 +1768,7 @@
           "titel": "MVC i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-bildspel.md",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik.md",
           "barn": [
             {
               "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-i-korthet/bygg-en-egen-vy",
@@ -1912,7 +1912,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/29"
             }
           ],
-          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-bildspel.md",
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-och-separation-av-logik.md",
           "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-i-korthet"
         },
         {

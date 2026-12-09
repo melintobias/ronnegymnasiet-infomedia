@@ -9,7 +9,6 @@ Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning. Par
 - [Grunderna i spelprogrammering del 1](spelprogrammering.md) (genomgång)
 - [Uppgifter i spelprogrammering del 1](uppgifter.md) (uppgift)
 - [Förmågor och innehåll i spelprogrammering del 1](formagor-och-innehall.md) (bedömningsstöd)
-- [Spelprogrammering i korthet](spelprogrammering-bildspel.md) (genomgång)
 
 ## Läs mer
 

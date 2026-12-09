@@ -35,6 +35,10 @@ Du använder ett grafikbibliotek, `se.egy.graphics`, som är framtaget för kurs
 
 6. Välj jar-filen som du laddade ner.
 
+![Ett Eclipseprojekt med mappen src med paketet se.egy.game och filen Game.java, mappen resources med playerImg.png och spelbiblioteket under Referenced Libraries.](../.img/02-spelprogrammering-del-1/spelprogrammering-bildspel-projekt.png)
+
+Bilden visar en äldre version av biblioteket och Java. Använd de senaste versionerna.
+
 ### Testa biblioteket i projektet
 
 Här behöver du inte förstå all kod. Syftet är att testa att projektet fungerar. Fråga en kamrat eller läraren om det inte fungerar.
@@ -321,6 +325,119 @@ public void update() {
 
 Nu kan du köra programmet och flytta bilden åt vänster och höger med piltangenterna. I uppgifterna bygger du vidare på spelet.
 
+## Spelet utan spelbiblioteket
+
+Samma spel kan också skrivas utan spelbiblioteket, med en `Canvas` i ett `JFrame`. Spelfiguren placeras mitt på fönstrets nedre kant och styrs med vänster- och högerpilen. Programmet nedan visar en komplett klass. Lägg bilden `ship.png` i mappen `resources`.[^canvas]
+
+```java
+import java.awt.Canvas;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.awt.image.BufferStrategy;
+import java.util.HashMap;
+
+import javax.swing.ImageIcon;
+import javax.swing.JFrame;
+
+public class CanvasGame extends JFrame implements KeyListener {
+    private Image ship;
+    private Canvas gameCanvas;
+    private BufferStrategy buffer;
+    private int x, y;
+    private boolean gameRunning = true;
+    private HashMap<String, Boolean> keyDown = new HashMap<>();
+
+    public CanvasGame() {
+        ship = new ImageIcon(getClass().getResource("/ship.png")).getImage();
+        keyDown.put("left", false);
+        keyDown.put("right", false);
+        createWindow();
+
+        x = gameCanvas.getWidth() / 2 - ship.getWidth(null) / 2;
+        y = gameCanvas.getHeight() - ship.getHeight(null);
+    }
+
+    public void createWindow() {
+        gameCanvas = new Canvas();
+        gameCanvas.setSize(800, 600);
+        gameCanvas.setFocusable(false);
+        gameCanvas.setIgnoreRepaint(true);
+
+        add(gameCanvas);
+        pack();
+        setResizable(false);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        addKeyListener(this);
+        setVisible(true);
+
+        gameCanvas.createBufferStrategy(2);
+        buffer = gameCanvas.getBufferStrategy();
+    }
+
+    public void update() {
+        if (keyDown.get("right")) {
+            x += 5;
+        }
+        if (keyDown.get("left")) {
+            x -= 5;
+        }
+    }
+
+    public void render() {
+        Graphics2D g = (Graphics2D) buffer.getDrawGraphics();
+        g.setColor(Color.BLACK);
+        g.fillRect(0, 0, gameCanvas.getWidth(), gameCanvas.getHeight());
+        g.drawImage(ship, x, y, null);
+        g.dispose();
+        buffer.show();
+    }
+
+    public void gameLoop() {
+        while (gameRunning) {
+            update();
+            render();
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                gameRunning = false;
+            }
+        }
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_LEFT) {
+            keyDown.put("left", true);
+        } else if (key == KeyEvent.VK_RIGHT) {
+            keyDown.put("right", true);
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_LEFT) {
+            keyDown.put("left", false);
+        } else if (key == KeyEvent.VK_RIGHT) {
+            keyDown.put("right", false);
+        }
+    }
+
+    public static void main(String[] args) {
+        new CanvasGame().gameLoop();
+    }
+}
+```
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
@@ -330,3 +447,5 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^sleep]: Originalet fångade `InterruptedException` utan att göra något. Här avbryts loopen i stället, och trådens avbrottsflagga återställs med `Thread.currentThread().interrupt()`, vilket är det rekommenderade sättet. [Oracles handledning om avbrott](https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html). I `GameTest` kastas undantaget vidare från `main` med `throws InterruptedException`.
 
 [^tradar]: Tangenthändelserna hanteras i Swings händelsetråd, medan spelloopen körs i huvudtråden. Två trådar delar alltså `keyDown`. Det fungerar i praktiken här, men en trådsäker samling som `ConcurrentHashMap` är säkrare. Trådar tas upp i moment 10.
+
+[^canvas]: Presentationen ritade direkt med `gameCanvas.getGraphics()` och läste bilden med en relativ filsökväg, `"images/ship.png"`. Att rita direkt på `Canvas` ger flimmer. Här används i stället dubbelbuffring med [`BufferStrategy`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/image/BufferStrategy.html), och bilden läses som resurs från klassvägen, precis som spelbiblioteket gör. Presentationen hade dessutom `GameScreen` i helskärmsläge (`true`) i skelettet. Genomgången använder fönsterläge (`false`), vilket är enklare vid testkörning.
