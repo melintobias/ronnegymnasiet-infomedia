@@ -53,6 +53,7 @@ endpointen
 Escapa
 fefe
 Fellert
+filrättigheter
 filsökväg
 firstname
 fjärrrepo
@@ -249,10 +250,11 @@ serialisering
 serverkod
 serverkoden
 sess
-sidkälla
+sidblock
 sidinnehåll
 sidkomponenten
 sidkomponenterna
+sidkälla
 SKOLFS
 socketar
 spriteklass
