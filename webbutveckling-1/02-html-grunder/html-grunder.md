@@ -118,11 +118,11 @@ Exportera bilden i en lämplig storlek och jämför filstorlek och kvalitet. [MD
 
 En `section` grupperar innehåll under ett tema och har normalt en rubrik. En `article` är ett självständigt innehåll, till exempel ett inlägg. En `aside` innehåller något som hör till omgivningen men ligger vid sidan av huvudämnet, till exempel en faktaruta. `figure` samlar exempelvis en bild och dess bildtext, som skrivs i `figcaption`. [HTML-standarden om avsnitt](https://html.spec.whatwg.org/multipage/sections.html) och [figure](https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element).
 
-![Sidhuvud, navigation och sidfot ramar in ett huvudinnehåll med två artiklar. En faktaruta ingår i den första artikeln.](../.img/02-html-grunder/html-grunder-artiklar.png)
+![Sidhuvud, navigation och sidfot ramar in ett huvudinnehåll med två artiklar. En faktaruta ingår i den första artikeln.](../.img/02-html-grunder/html-grunder-artiklar.svg)
 
-![Huvudinnehållet har två sektioner och en faktaruta. Den första sektionen innehåller två artiklar.](../.img/02-html-grunder/html-grunder-sektioner.png)
+![Huvudinnehållet har två sektioner och en faktaruta. Den första sektionen innehåller två artiklar.](../.img/02-html-grunder/html-grunder-sektioner.svg)
 
-![En sidospalt innehåller navigering och kompletterande innehåll. Huvudinnehållet innehåller en artikel med två sektioner.](../.img/02-html-grunder/html-grunder-sidospalt.png)
+![En sidospalt innehåller navigering och kompletterande innehåll. Huvudinnehållet innehåller en artikel med två sektioner.](../.img/02-html-grunder/html-grunder-sidospalt.svg)
 
 ## Ljud, video och grafik
 

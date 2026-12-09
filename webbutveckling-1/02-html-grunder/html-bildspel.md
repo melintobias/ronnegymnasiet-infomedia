@@ -29,7 +29,7 @@ Attribut står i starttaggen och beskriver exempelvis vart en länk går. I `<a 
 
 Använd `h1` för huvudrubriken och `h2` till `h6` för underrubriker efter nivå. Lägg centrala navigeringslänkar i `nav`, huvudinnehållet i `main` och sidfoten i `footer`. `div` kan gruppera innehåll när ett mer specifikt element saknas. [HTML-standarden om avsnitt](https://html.spec.whatwg.org/multipage/sections.html).
 
-![Sidan har sidhuvud, navigering, huvudinnehåll och sidfot. Huvudinnehållet består av två artiklar och den första artikeln har en faktaruta.](../.img/02-html-grunder/html-grunder-artiklar.png)
+![Sidan har sidhuvud, navigering, huvudinnehåll och sidfot. Huvudinnehållet består av två artiklar och den första artikeln har en faktaruta.](../.img/02-html-grunder/html-grunder-artiklar.svg)
 
 Använd CSS för placering, mellanrum, färg och typografi.[^aldre] Döp filer och mappar efter innehållet, till exempel `sidor/om-klubben.html` och `bilder/klubblogotyp.png`. Använd indrag för att visa vilka element som ligger inuti andra.
 
