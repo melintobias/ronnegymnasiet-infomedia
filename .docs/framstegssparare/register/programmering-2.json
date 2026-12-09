@@ -412,6 +412,10 @@
             {
               "titel": "Kursplanering i repot",
               "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/11-robotics-med-lego-mindstorms/README.md"
             }
           ]
         },
@@ -428,6 +432,10 @@
             {
               "titel": "Kursplanering i repot",
               "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/11-robotics-med-lego-mindstorms/README.md"
             }
           ]
         },
@@ -444,6 +452,10 @@
             {
               "titel": "Kursplanering i repot",
               "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/11-robotics-med-lego-mindstorms/README.md"
             }
           ]
         },
@@ -460,6 +472,10 @@
             {
               "titel": "Kursplanering i repot",
               "fil": "programmering-2/planering.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "programmering-2/11-robotics-med-lego-mindstorms/README.md"
             }
           ]
         },
@@ -467,19 +483,14 @@
           "id": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel",
           "titel": "Robotikhandledning och leJOS-exempel",
           "typ": "Genomgång",
-          "läge": "kvar",
+          "läge": "i-repot",
           "källor": [
             {
-              "titel": "Ärende #11",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/11"
+              "titel": "Original: Robotics med Lego MindStorms",
+              "url": "https://docs.google.com/document/d/1152JdrwcKbyQBgnITLdvxkyWwrIz7salt4gx9b5ba4A/edit?usp=sharing"
             }
           ],
-          "repofil": "programmering-2/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms.md",
-          "anteckning": "Original och råkonvertering finns i repot. Bearbetningen återstår och väntar på beslutet om plattform i #11. leJOS-adressen för Eclipse ger 404.",
-          "avvikelse": {
-            "bedömning": "Bedömning återstår",
-            "tidpunkt": "Tidpunkt ej belagd"
-          }
+          "repofil": "programmering-2/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms.md"
         }
       ],
       "källor": [
