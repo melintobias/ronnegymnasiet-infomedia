@@ -29,6 +29,7 @@ Skriv avbrott och andra notiser som inte hör till momenten i kursöversikter oc
 ## Material
 
 - Repositoriet är den kanoniska källan för kursmaterialet. Här ingår materialet i kursplaneringen och det som behövs för att använda det, till exempel tillhörande kod.
+- Bearbeta alla länkade Google-dokument rekursivt under migrationen, även Google-dokument som länkas från andra Google-dokument. Kontrollera först om innehållet redan finns i repot och återanvänd i så fall den lokala motsvarigheten. Påbörja saknad migration autonomt när nästa åtgärd är tydlig. Avsiktligt externa beroenden omfattas av undantaget för `externt` i [framstegsspåraren](#framstegsspårare).
 - Länka till fördjupning under [`Läs mer`](#läs-mer).
 - Lägg kod i `<momentkatalog>/kod/<namn>/` och gör den körbar när det går.
 
