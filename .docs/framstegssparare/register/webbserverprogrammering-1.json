@@ -866,6 +866,98 @@
               ]
             }
           ]
+        },
+        {
+          "id": "webbserverprogrammering-1/node-js/06-nodejs-och-mariadb",
+          "titel": "6 · Node.js, Express och MariaDB",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 6",
+              "url": "https://drive.google.com/drive/folders/1gtJ520OJCMi2STV987bwYViDDVFarrpd"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/06-nodejs-och-mariadb/nodejs-och-mariadb",
+              "titel": "M6 Node.js, Express, EJS och MariaDB (Teori)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/nodejs-och-mariadb.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1XPl0xVTXaHeXWhxYYUodCsEwARPsZoCuYcZn7FXi8o8/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (2219191)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/2219191/webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/nodejs-och-mariadb.docx"
+                }
+              ],
+              "anteckning": "Figurerna (REST-anrop och MVC) är ritningar i Google Docs som saknas i docx-exporten. De återges som Mermaid-diagram."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-nodejs-och-mariadb/uppgifter",
+              "titel": "M6 Uppgifter (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1x4ZrzGtt1Fk2oATUEi5voVN4qwgZRgXrOOcnK9500nQ/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (67972c3)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/67972c3/webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-nodejs-och-mariadb/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M6 (Node.js & EJS)",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/18Z0vT095z0GoKsrOKClqGl4l6domLddwD8apakBu6L0/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (834593f)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/834593f/webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09: betygstabellen E/C/A ersätts med en länk till Skolverket."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/06-nodejs-och-mariadb/presentationer",
+              "titel": "Presentationer i moment 6",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Express och API, grunder",
+                  "url": "https://docs.google.com/presentation/d/1neiIoBPgM0MxwbeoB_HlG4qQdIri10Epc-IzoFXxUHE/edit?usp=sharing"
+                },
+                {
+                  "titel": "API:er med Express (Express och API, fördjupning)",
+                  "url": "https://docs.google.com/presentation/d/1qYC4sYR_rEPcpb7RyaqSW5U1y1gstecHAJhCaGAKOvk/edit?usp=sharing"
+                },
+                {
+                  "titel": "MVC",
+                  "url": "https://docs.google.com/presentation/d/143jwlcK3pK-eM0pePcCr-sVeOKU-AC-1pRR_g-eT1vg/edit?usp=sharing"
+                },
+                {
+                  "titel": "NodeJs och MySql, Grunder (pptx)",
+                  "url": "https://docs.google.com/presentation/d/1D0YiP1k_EgIB98BbdwhdSVajVUCeGoc8yBDQl0LvHqo/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. MVC och NodeJs och MySql, Grunder finns bara i Drive-mappen och länkas inte från planeringen. Express och API, grunder länkas från planeringen men ligger inte i mappen."
+            }
+          ]
         }
       ]
     },
