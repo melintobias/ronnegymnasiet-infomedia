@@ -19,13 +19,14 @@ _Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.
 
 Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
 
-GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. Git fungerar på samma sätt mot båda. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
+GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. [GitLab](https://about.gitlab.com/) och [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
 
 ## Varför Git?
 
 - **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
 - **Säkrare utveckling.** Du kan prova idéer i en gren utan att riskera den fungerande koden, och du kan gå tillbaka till en tidigare version.
 - **Samarbete.** Med ett gemensamt fjärr-repo har gruppen en gemensam kodbas.
+- **Extra kopia.** Ett fjärr-repo kan fungera som en extra kopia av de commits som har laddats upp.
 - **Öppen källkod.** Vem som helst kan granska och vidareutveckla Git, och programmet är gratis.
 
 ## Begrepp
@@ -227,6 +228,23 @@ git branch -M main
 git remote add origin git@github.com:användarnamn/repo.git
 git push -u origin main
 ```
+
+När du sparar och laddar upp följer ändringarna kedjan nedan.
+
+```mermaid
+flowchart LR
+    A[Arbetskatalog] -- add --> S[Staging area]
+    S -- commit --> L[Lokalt repo]
+    L -- push --> R[Fjärr-repo]
+```
+
+```mermaid
+flowchart LR
+    R[Fjärr-repo] -- fetch --> L[Fjärrspårningsgren i lokalt repo]
+    L -- "merge eller rebase" --> A[Aktuell lokal gren]
+```
+
+`git fetch` hämtar versioner utan att ändra den aktuella lokala grenen. `git pull` hämtar versionerna och integrerar dem därefter med sammanslagning eller rebasering. Med inställningen `pull.rebase true` använder `git pull` rebasering. [git pull](https://git-scm.com/docs/git-pull).
 
 ### Arbetsgång
 
@@ -507,6 +525,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 ### Externa resurser
 
 - [Pro Git](https://git-scm.com/book/sv/v2) är en fri bok om Git som finns översatt till svenska.
+- [Learn Git Branching](https://learngitbranching.js.org/) låter dig öva på grenar och sammanslagningar interaktivt i webbläsaren.
 - [GitHubs mallar för .gitignore](https://github.com/github/gitignore) innehåller färdiga `.gitignore`-filer för olika språk och verktyg.
 - [Git i Eclipse](https://www.vogella.com/tutorials/EclipseGit/article.html) beskriver hur du använder Git med tillägget EGit i Eclipse.
 
