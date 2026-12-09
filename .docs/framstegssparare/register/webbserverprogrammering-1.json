@@ -1538,7 +1538,9 @@
               "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m3-mallar-sessioner-och-filhantering",
               "titel": "M3 Mallar, Sessioner och Filhantering",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-och-sessioner.md",
+              "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-sessioner-och-filhantering",
               "källor": [
                 {
                   "titel": "Källa",
