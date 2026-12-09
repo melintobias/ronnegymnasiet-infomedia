@@ -970,12 +970,9 @@
                 {
                   "titel": "Källa",
                   "url": "https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing"
-                },
-                {
-                  "titel": "Hänvisning i materialet",
-                  "fil": "webbutveckling-2/03-javascript/js-api.md"
                 }
-              ]
+              ],
+              "anteckning": "Dokumentet kräver inloggning. Enligt originalförfattaren i ärende #81 får eleverna nyckeln av sin lärare, och materialet säger det i stället för att länka hit."
             }
           ]
         },

@@ -552,7 +552,7 @@ const response = await fetch(url, {
 
 Övriga endpoints kräver dessutom en API-nyckel, en så kallad _token_, för att skydda API:et mot obehörig användning. Det finns många sätt att autentisera sig mot ett API. Ett vanligt sätt är att skicka nyckeln i HTTP-huvudet `Authorization` (_headers_), som nedan.
 
-**API-nyckel:** Nyckeln till kund-API:et finns i [ett separat dokument](https://docs.google.com/document/d/11J6drwNrXKpwUTb_6kK3nO4l8x5yg6xd1VUMok3Zu0U/edit?usp=sharing). I exemplen står `DIN-API-NYCKEL` där nyckeln ska skrivas in.
+**API-nyckel:** Fråga din lärare efter nyckeln till kund-API:et. I exemplen står `DIN-API-NYCKEL` där nyckeln ska skrivas in.
 
 **fetch med POST och formulär**
 
