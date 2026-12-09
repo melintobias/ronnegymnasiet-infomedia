@@ -1,4 +1,5 @@
 AHCI
+Ajna
 aliaset
 anroparen
 applikationskod
@@ -106,6 +107,7 @@ Inno
 installerbar
 instansieras
 itslearning
+jepp
 katalogtraversering
 klassökvägen
 kodavsnitt
