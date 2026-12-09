@@ -1305,7 +1305,8 @@
           "titel": "Versionshantering med Git",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/05-versionshantering/git-bildspel.md",
+          "repofil": "extra/git/git-med-github.md",
+          "hänvisning": "extra/git/git-med-github",
           "barn": [
             {
               "id": "webbutveckling-1/05-versionshantering/versionshantering-med-git/github-om-git-och-github",
@@ -1316,10 +1317,6 @@
                 {
                   "titel": "Källa",
                   "url": "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git"
-                },
-                {
-                  "titel": "Hänvisning i materialet",
-                  "fil": "webbutveckling-1/05-versionshantering/git-bildspel.md"
                 },
                 {
                   "titel": "Hänvisning i materialet",
@@ -1459,8 +1456,8 @@
           "titel": "Presentation",
           "typ": "Resurs",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/05-versionshantering/git-bildspel.md",
-          "hänvisning": "webbutveckling-1/05-versionshantering/versionshantering-med-git",
+          "repofil": "extra/git/git-med-github.md",
+          "hänvisning": "extra/git/git-med-github",
           "källor": [
             {
               "titel": "Källa",
