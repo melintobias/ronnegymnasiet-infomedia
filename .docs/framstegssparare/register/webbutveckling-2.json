@@ -1568,18 +1568,14 @@
           "id": "webbutveckling-2/03-javascript/moment-3-aldre-version",
           "titel": "Moment 3 (äldre version)",
           "typ": "Resurs",
-          "läge": "kvar",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Original: Moment 3",
               "url": "https://docs.google.com/document/d/1pOoAiX4ILZ6Sa1gQjaO6maeEBeCVVExCXv2FhwMYKmc/edit"
-            },
-            {
-              "titel": "Ärende #67",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/67"
             }
           ],
-          "anteckning": "Länkas från teorin om SvelteKit. Innehåller sådant som saknas i dagens material: JSON jämfört med XML, nästlade JSON-objekt, API med PHP och MySQL, anrop från andra domäner, synkrona och asynkrona anrop, celsiusToFahrenheit med GET och POST, getCountry och en valutaomvandlare med ett externt API. Beslut om hur det unika innehållet ska bevaras återstår.",
+          "anteckning": "Länkas från teorin om SvelteKit. Det unika innehållet finns nu i JavaScript och API (eget API i PHP, GET-parametrar, CORS, synkrona och asynkrona anrop och exempel 10–14 med celsiusToFahrenheit, getCountry och valutaomvandlaren) och i JSON som utbytesformat (JSON jämfört med XML och det nästlade munkexemplet). Övrigt fanns redan i repot. PHP och MySQL hänvisas till Webbserverprogrammering 1. Ritningarna om synkrona och asynkrona anrop ersätts av text.",
           "barn": [
             {
               "id": "webbutveckling-2/03-javascript/moment-3-aldre-version/php-och-mysql",
@@ -1587,24 +1583,24 @@
               "typ": "Hänvisning",
               "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/03-javascript/js-api.md",
+          "hänvisning": "webbutveckling-2/03-javascript/javascript-och-api"
         },
         {
           "id": "webbutveckling-2/03-javascript/dom-och-javascript-aldre-version",
           "titel": "DOM och JavaScript (äldre version)",
           "typ": "Resurs",
-          "läge": "kvar",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Original: DOM och JavaScript",
               "url": "https://docs.google.com/document/d/1FUs6-Hs8lweHVFuIe0EV8_HBCQtxDc9PhQ4BJzQO-2c/edit"
-            },
-            {
-              "titel": "Ärende #67",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/67"
             }
           ],
-          "anteckning": "Föregångare till Grunder i JavaScript och Fördjupning i JavaScript. Ungefär 84 procent av raderna finns i de sparade originalen. Unikt är främst exemplet där fetch hämtar inlägg och kommentarer från ett eget PHP-API, getposts.php, och bygger upp dem i DOM. Beslut om hur det unika innehållet ska bevaras återstår."
+          "anteckning": "Föregångare till Grunder i JavaScript, Fördjupning i JavaScript och JavaScript och API. Det unika exemplet med getposts.php, som bygger upp inlägg och kommentarer i DOM, finns nu som exempel 13 i JavaScript och API. Övrigt fanns redan i repot.",
+          "repofil": "webbutveckling-2/03-javascript/js-api.md",
+          "hänvisning": "webbutveckling-2/03-javascript/javascript-och-api"
         }
       ],
       "källor": [
