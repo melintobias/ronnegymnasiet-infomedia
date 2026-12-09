@@ -161,7 +161,10 @@
               "id": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-expressjs-mongodb-mariadb",
               "titel": "API med ExpressJS, MongoDB, MariaDB",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-api-med-express/api-med-express.md",
+              "hänvisning": "webbserverprogrammering-1/node-js/06-api-med-express/api-med-express",
+              "anteckning": "Google-dokumentet stämmer med originalet i cb77277. Det länkade dokumentet med hela koden motsvaras av kod/crud.",
               "källor": [
                 {
                   "titel": "Källa",
