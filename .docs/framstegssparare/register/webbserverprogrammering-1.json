@@ -805,7 +805,9 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/vpn-klient-konfiguration",
               "titel": "VPN-klient konfiguration",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/vpn-klient.md",
+              "hänvisning": "webbserverprogrammering-1/php/00-introduktion/vpn-atkomst-till-edt-natet",
               "källor": [
                 {
                   "titel": "Källa",
