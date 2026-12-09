@@ -876,7 +876,10 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/git-med",
               "titel": "Git med",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-1/05-versionshantering/git-med-github.md",
+              "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github",
+              "anteckning": "Google-dokumentet stämmer med Webbutveckling 1:s original i c388cf8. Kursen länkar relativt till genomgången där.",
               "källor": [
                 {
                   "titel": "Källa",
