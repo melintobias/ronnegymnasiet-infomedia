@@ -8,6 +8,7 @@ _Webbutveckling 1 · Moment 1 · Introduktion_
 - [Introduktionsuppgifter i webbutveckling](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen](formagor-och-innehall.md) (bedömningsstöd)
 - [Kursens upplägg och webbens grunder](introduktion-bildspel.md) (genomgång)
+- [Centralt innehåll för kursen](centralt-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 

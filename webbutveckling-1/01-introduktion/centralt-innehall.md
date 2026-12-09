@@ -1,49 +1,55 @@
-### **Centralt innehåll**
+---
+titel: Centralt innehåll för kursen
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [gy25, kursinnehåll]
+---
 
-Undervisningen i ämnet webbutveckling på nivå 1 ska behandla följande centrala innehåll:
+# Centralt innehåll för kursen
 
-*Webbens betydelse och funktion*
+_Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Webben som plattform och dess samhällspåverkan.
+Här sammanfattas det centrala innehållet för Webbutveckling nivå 1 (WEBB1000X). [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=2).
 
-- Teknisk orientering om webbens protokoll, adresser och samspelet mellan klient och server.
+## Webbens betydelse och funktion
 
-- Grundläggande terminologi inom området webbutveckling.
+- Webben som plattform och dess betydelse för samhället.
+- Webbens protokoll, adresser och samspelet mellan klient och server.
+- Grundläggande terminologi för webbutveckling.
 
-*Webbsidor*
+## Webbsidor
 
-- Märkspråk och deras inbördes roller, syntax och semantik med fokus på standarderna för HTML (hypertext markup language) och CSS (cascading style sheets).
+- HTML och CSS: deras roller, syntax, semantik och standarder.
+- Skapande av webbsidor med HTML och CSS samt alternativa sätt att skapa och redigera sidor.
+- Grunderna i responsiv design, typografi, färgscheman och layout.
+- Bild- och medieformat som lämpar sig för webben.
+- Funktionskontroll och kodvalidering.
+- Begrepp, standarder och arbetssätt för teckenkodning.
+- Introduktion till JavaScript och dokumentobjektsmodellen (DOM).
 
-- Skapande av webbsidor med HTML och CSS.
+## Tillgänglighet och interoperabilitet
 
-- Introduktion till responsiv design.
+- Riktlinjer för god praxis och tillgänglighet.
+- Grundläggande anpassning av kod, bilder och medier för tillgänglighet.
+- Standarder och testning med olika användaragenter för att få sidor att fungera i flera miljöer.
 
-- Översikt av alternativa metoder för att skapa och redigera webbsidor.
+## Webbutvecklingsprocessen
 
-- Användning av bilder och media i lämpliga format för webben.
+- Ett mindre projekt där du sätter mål, planerar och beskriver struktur och design, kodar, kontrollerar funktionen och dokumenterar arbetet.
 
-- Kvalitetssäkring av webblösningars funktion och validering av koders kvalitet.
+## Lagar och andra bestämmelser
 
-- Teckenkodning, begrepp, standarder och handhavande.
+- Regler för digital information, bland annat upphovsrätt och hantering av personuppgifter.
+- Etiska överväganden vid webbutveckling.
 
-- Introduktion till typsnitt, färgscheman och principer för layout av gränssnitt.
+## Läs mer
 
-- Orientering om javascript och DOM (dokumentobjektsmodellen).
-
-*Tillgänglighet*
-
-- Riktlinjer för god praxis och tillgänglighet inom webbutveckling.
-
-- Introduktion till hantering och anpassning av kod, bilder och media för att uppnå tillgänglighet.
-
-- Interoperabilitet genom standarder och testning på olika användaragenter.
-
-*Webbutvecklingsprocessen*
-
-- Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design. Kodning och verifiering av funktion och dokumentation.
-
-*Lagar och andra bestämmelser*
-
-- Riktlinjer, lagar och andra bestämmelser som styr hantering av digital information, till exempel upphovsrätt och bestämmelser som gäller hantering av personuppgifter.
-
-- Etiska överväganden i samband med webbutveckling.
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
