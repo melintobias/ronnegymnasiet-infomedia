@@ -2287,7 +2287,9 @@
               "id": "webbserverprogrammering-1/php/06-php-och-mysql/m6-php-och-mysql",
               "titel": "M6 PHP och MySQL",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md",
+              "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql",
               "källor": [
                 {
                   "titel": "Källa",
