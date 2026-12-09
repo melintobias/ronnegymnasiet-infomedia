@@ -2320,6 +2320,27 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/56"
             }
           ]
+        },
+        {
+          "id": "webbutveckling-1/07-lagar-och-bestammelser/planering-av-momentet",
+          "titel": "Planering av momentet lagar och bestämmelser",
+          "typ": "Planering",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/planering-av-momentet.md",
+          "källor": [
+            {
+              "titel": "Original: Planering av momentet",
+              "url": "https://docs.google.com/document/d/1Wvpgzj5kEYHQsUQapTfoHnIhRMD9NeyBfA9WU7EBeGg/edit"
+            },
+            {
+              "titel": "Sparat original (caeb772)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/caeb772/webbutveckling-1/07-lagar-och-bestammelser/planering-av-momentet.docx"
+            },
+            {
+              "titel": "Ärende #83",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
+            }
+          ]
         }
       ],
       "källor": [
@@ -2556,6 +2577,99 @@
         {
           "titel": "Ärende #6",
           "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/6"
+        }
+      ]
+    },
+    {
+      "id": "webbutveckling-1/planering-ht21-vt22",
+      "titel": "Planering WebbUtveckling HT21–VT22",
+      "typ": "Planering",
+      "läge": "kvar",
+      "anteckning": "Äldre planering som Webbserverprogrammering 1 länkade till. Originalet ger HTTP 401 utan behörighet. Länkarna är inventerade i #83.",
+      "källor": [
+        {
+          "titel": "Original",
+          "url": "https://docs.google.com/document/d/1oFbpIGvoqQsW28a_VG4HMFJ9iwBaEfaQuLm_P5-sY_4/edit"
+        },
+        {
+          "titel": "Ärende #83",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
+        }
+      ],
+      "barn": [
+        {
+          "id": "webbutveckling-1/planering-ht21-vt22/planering-av-momentet",
+          "titel": "Planering av momentet",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/07-lagar-och-bestammelser/planering-av-momentet"
+        },
+        {
+          "id": "webbutveckling-1/planering-ht21-vt22/installation-av-phpstorm",
+          "titel": "Installation av PHPStorm (avancerad IDE)",
+          "typ": "Dokument",
+          "läge": "kvar",
+          "anteckning": "Tillgängligt. Placeringen behöver avgöras: kursen använder VS Code och saknar PHP, och guiden förutsätter XAMPP-guiden som är borttagen.",
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1HOC4Jgd-Xp6eyDwFXsdgfrTwFzp_WxFzDJW7JezOtvI/edit"
+            },
+            {
+              "titel": "Ärende #83",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/planering-ht21-vt22/installation-av-xampp-och-wordpress",
+          "titel": "Installation av XAMPP och Wordpress",
+          "typ": "Dokument",
+          "läge": "kvar",
+          "anteckning": "Borttaget (HTTP 410). Kräver en kopia från upphovspersonen.",
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1esWlfgWHkL1CuGbSwbPQYudpjMRwSarJMPQSQ0HRHF8/edit"
+            },
+            {
+              "titel": "Ärende #83",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/planering-ht21-vt22/todo",
+          "titel": "ToDo",
+          "typ": "Dokument",
+          "läge": "kvar",
+          "anteckning": "Borttaget (HTTP 410). Kräver en kopia från upphovspersonen.",
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1QFl3_UH5c29PrVVIoVZ4yOCm_MD6ZavPg_AqQDomKA4/edit"
+            },
+            {
+              "titel": "Ärende #83",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
+            }
+          ]
+        },
+        {
+          "id": "webbutveckling-1/planering-ht21-vt22/samarbetsverktyg",
+          "titel": "Samarbetsverktyg",
+          "typ": "Dokument",
+          "läge": "kvar",
+          "anteckning": "Borttaget (HTTP 410). Kräver en kopia från upphovspersonen.",
+          "källor": [
+            {
+              "titel": "Original",
+              "url": "https://docs.google.com/document/d/1XgHOE1Q1l163PB5qRXtbnOdgyQAhTw0rVR8FB36OpqQ/edit"
+            },
+            {
+              "titel": "Ärende #83",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
+            }
+          ]
         }
       ]
     }
