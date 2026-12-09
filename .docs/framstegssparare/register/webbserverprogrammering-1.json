@@ -1300,7 +1300,9 @@
               "id": "webbserverprogrammering-1/php/02-mer-om-php/m2-mer-om-php",
               "titel": "M2 Mer om PHP",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php.md",
+              "hänvisning": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php",
               "källor": [
                 {
                   "titel": "Källa",
