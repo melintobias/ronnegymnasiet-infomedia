@@ -87,6 +87,7 @@ hasharna
 hashas
 hashat
 hashen
+hashkoden
 Hashning
 hashningen
 HHVM
@@ -95,6 +96,7 @@ huvudfil
 Hyperlegible
 ihopslagna
 ikonlänk
+indatavalidering
 inlineelement
 inlinenivåinnehåll
 inloggades
