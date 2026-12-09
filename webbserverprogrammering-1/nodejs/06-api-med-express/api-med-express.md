@@ -230,6 +230,10 @@ app.use(function (req, res, next) {
    next() // Går vidare till nästa middleware-funktion
 })
 
+app.get('/', function (req, res) {
+   res.json({ data: null })
+})
+
 app.get('/api/users', function (req, res) {
    res.json(users)
 })
@@ -289,6 +293,14 @@ app.use(function (req, res, next) {
 ```
 
 Funktionen skriver ut ”Hello Express Server” i serverns terminal vid varje anrop. Den måste avslutas med `next()`. Annars körs inga fler middleware-funktioner.
+
+```js
+app.get('/', function (req, res) {
+   res.json({ data: null })
+})
+```
+
+Funktionen körs vid `GET` till `http://localhost:5000/`. Den svarar med ett JSON-objekt utan data.
 
 ```js
 app.get('/api/users', function (req, res) {
@@ -567,6 +579,10 @@ import express from 'express'
 import users from '../data.mjs'
 
 const router = express.Router()
+
+router.get('/', async function (req, res) {
+   res.json({ data: null })
+})
 
 router.get('/api/users', async function (req, res) {
    res.json(users)

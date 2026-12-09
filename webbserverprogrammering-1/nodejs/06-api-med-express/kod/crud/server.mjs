@@ -19,6 +19,11 @@ function findUser(uid) {
    return users.find(user => user.uid === Number(uid))
 }
 
+// Startsidan svarar utan data
+app.get('/', function (req, res) {
+   res.json({ data: null })
+})
+
 // Read: alla användare
 app.get('/api/users', function (req, res) {
    res.json(users)
