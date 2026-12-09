@@ -331,7 +331,9 @@
           "id": "programmering-1/01-introduktion/uppgifter",
           "titel": "Uppgifter",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/uppgifter.md",
+          "hänvisning": "programmering-1/01-introduktion/uppgifter-i-introduktionen",
           "källor": [
             {
               "titel": "Källa",
@@ -371,7 +373,9 @@
           "id": "programmering-1/01-introduktion/kunskapskrav-for-kursen",
           "titel": "Kunskapskrav för kursen",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/betygskriterier.md",
+          "hänvisning": "programmering-1/01-introduktion/betygskriterier-for-kursen",
           "källor": [
             {
               "titel": "Källa",
@@ -391,7 +395,9 @@
           "id": "programmering-1/01-introduktion/bedomningsmall-praktisk-programmering",
           "titel": "Bedömningsmall praktisk programmering",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/bedomningsmall.md",
+          "hänvisning": "programmering-1/01-introduktion/bedomningsmall-for-praktisk-programmering",
           "källor": [
             {
               "titel": "Källa",
@@ -411,7 +417,9 @@
           "id": "programmering-1/01-introduktion/java-i-zip-format-en-sammanfattning-av-grunderna-i-java",
           "titel": "Java i zip-format, en sammanfattning av grunderna i Java",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/java-i-komprimerat-format.md",
+          "hänvisning": "programmering-1/01-introduktion/java-i-komprimerat-format",
           "källor": [
             {
               "titel": "Källa",
@@ -431,7 +439,9 @@
           "id": "programmering-1/01-introduktion/git-med-eclipse-3",
           "titel": "Git med Eclipse",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/git-med-eclipse.md",
+          "hänvisning": "programmering-1/01-introduktion/git-med-eclipse",
           "källor": [
             {
               "titel": "Källa",
@@ -451,7 +461,9 @@
           "id": "programmering-1/01-introduktion/uppgifter-2",
           "titel": "Uppgifter",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/uppgifter.md",
+          "hänvisning": "programmering-1/02-introduktion-till-java/uppgifter-i-introduktionen-till-java",
           "källor": [
             {
               "titel": "Källa",
@@ -471,7 +483,9 @@
           "id": "programmering-1/01-introduktion/formagor-och-innehal",
           "titel": "Förmågor och innehål",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/02-introduktion-till-java/formagor-och-innehall.md",
+          "hänvisning": "programmering-1/02-introduktion-till-java/formagor-och-innehall-for-introduktionen-till-java",
           "källor": [
             {
               "titel": "Källa",
@@ -1078,7 +1092,9 @@
           "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt",
           "titel": "Miniprojekt",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
+          "repofil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2.md",
+          "hänvisning": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2",
           "källor": [
             {
               "titel": "Källa",
