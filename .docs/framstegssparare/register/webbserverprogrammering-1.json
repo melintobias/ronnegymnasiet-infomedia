@@ -958,6 +958,81 @@
               "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. MVC och NodeJs och MySql, Grunder finns bara i Drive-mappen och länkas inte från planeringen. Express och API, grunder länkas från planeringen men ligger inte i mappen."
             }
           ]
+        },
+        {
+          "id": "webbserverprogrammering-1/node-js/07-slutprojekt",
+          "titel": "7 · Slutprojekt",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/07-slutprojekt/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 7",
+              "url": "https://drive.google.com/drive/folders/1JYVhF8fvAAtheWKYnd_aaI_nh_2dSgRe"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/07-slutprojekt/slutprojekt",
+              "titel": "M7 Slutprojekt (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/07-slutprojekt/slutprojekt.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1yui1vA4GtcZAoCi4GADNxgiSZJZh3BjaqbBL-Uvy9Qs/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (cde6f59)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/cde6f59/webbserverprogrammering-1/nodejs/07-slutprojekt/slutprojekt.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/07-slutprojekt/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M7",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/07-slutprojekt/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1W9qfZ6OIq8UdCz_eksbI6qugxF5FuJYUuvYm3C2chq0/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (cda7893)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/cda7893/webbserverprogrammering-1/nodejs/07-slutprojekt/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09. Originalplaneringen länkar till förmågorna för PHP (1luKcL28…), som har samma text som dokumentet i Drive-mappen."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/07-slutprojekt/beskrivning-till-film-om-projektet",
+              "titel": "Beskrivning till film om projektet",
+              "typ": "Dokument",
+              "läge": "okontrollerat",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1GUZFUbjfmBvu21PZPQObPD3LIvusTeoGMvr8WSk6pik/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Dokumentet ligger i Drive-mappen men kräver inloggning och kunde inte läsas 2026-12-10. Planeringen länkar inte till det."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/07-slutprojekt/egytalk-templet-nodejs",
+              "titel": "egytalk-templet-nodejs",
+              "typ": "Resurs",
+              "läge": "externt",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://github.com/ByHe/egytalk-templet-nodejs"
+                }
+              ],
+              "anteckning": "Projektmallen till EGY Talk med Node.js. Länkas från planeringen och momentets README."
+            }
+          ]
         }
       ]
     },
