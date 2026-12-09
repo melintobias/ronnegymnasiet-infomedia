@@ -160,7 +160,13 @@
           "titel": "line-following",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "extra/java/kod/line-following/README.md"
+          "repofil": "extra/java/kod/line-following/README.md",
+          "källor": [
+            {
+              "titel": "Ärende #82",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/82"
+            }
+          ]
         },
         {
           "id": "extra/java/line-following-med-lego-mindstorms",
@@ -200,6 +206,10 @@
             {
               "titel": "Original",
               "url": "https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit"
+            },
+            {
+              "titel": "Ärende #82",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/82"
             }
           ]
         },
