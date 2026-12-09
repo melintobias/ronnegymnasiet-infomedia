@@ -173,7 +173,7 @@ Du registrerar middleware-funktioner med `app.use()`, `app.get()`, `app.post()`,
 | `app.get('/api/users', function (req, res, next) { })` | vid `GET` till `/api/users`, till exempel `http://localhost:5000/api/users` |
 | `app.post('/api/users', function (req, res, next) { })` | vid `POST` till `/api/users` |
 
-![app.get('/api/users', function(req, res, next) med förklaringar: get är metoden, '/api/users' är sökvägen och funktionen är middleware-funktionen med request-objektet, response-objektet och referensen till nästa middleware-funktion.](../../.img/06-api-med-express/api-med-express-middleware-funktion.png)
+![app.get('/api/users', function(req, res, next) med förklaringar: get är metoden, '/api/users' är sökvägen och funktionen är middleware-funktionen med request-objektet, response-objektet och referensen till nästa middleware-funktion.](../../.img/06-api-med-express/api-med-express-middleware-funktion.svg)
 
 ## Ett enkelt REST API
 
