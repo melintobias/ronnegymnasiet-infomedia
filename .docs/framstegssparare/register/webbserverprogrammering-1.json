@@ -507,6 +507,90 @@
           ]
         },
         {
+          "id": "webbserverprogrammering-1/node-js/05-databashantering",
+          "titel": "5 · Databashantering",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/05-databashantering/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 5",
+              "url": "https://drive.google.com/drive/folders/1Dk85bFblWH1BMQ2VGSPMkgZoqToT9yWe"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/05-databashantering/databashantering",
+              "titel": "M5 Grundläggande databashantering (Node.js & EJS)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/05-databashantering/databashantering.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1onWn27l3hwuIZI8OEzPKh0VM9MUdnvZzFTUOz14_64Y/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (0eea7ac)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/0eea7ac/webbserverprogrammering-1/nodejs/05-databashantering/databashantering.docx"
+                }
+              ],
+              "anteckning": "Skärmbilderna är identiska med PHP-originalets och ersätts på samma sätt som i PHP-versionen."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/05-databashantering/uppgifter",
+              "titel": "M5 Uppgifter (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/05-databashantering/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/116qa8W3Cn-cXB7BZe4Qat7d0ZIP1TwjZTt56niXjnTQ/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (131b01a)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/131b01a/webbserverprogrammering-1/nodejs/05-databashantering/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/05-databashantering/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M5 (Node.js & EJS)",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/05-databashantering/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1v6_G59uIaKmTh9gZECh3gmZ6h_Ne0Z8ZZRTCCj7--Dw/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (54f883f)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/54f883f/webbserverprogrammering-1/nodejs/05-databashantering/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09: betygstabellen E/C/A ersätts med en länk till Skolverket."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/05-databashantering/presentationer",
+              "titel": "Presentationer i moment 5",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Databashantering, grunder",
+                  "url": "https://docs.google.com/presentation/d/17Oc_9Y2isRbk99-qnpAE-gnQSzTSGEnMCx1SNTOyniI/edit?usp=sharing"
+                },
+                {
+                  "titel": "SQL, fördjupning",
+                  "url": "https://docs.google.com/presentation/d/1l6p-Pacr6G0s33-jTJ5gHPEJt5Yn1S65JekpU-m5wRQ/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. SQL, fördjupning (pptx) finns bara i Drive-mappen och länkas inte från planeringen."
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
