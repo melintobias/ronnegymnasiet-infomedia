@@ -8,6 +8,7 @@ Momentet avslutas med provet Grundläggande SQL.
 
 - [Databashantering med Node.js](databashantering.md) (genomgång)
 - [Uppgifter i Databashantering med Node.js](uppgifter.md) (uppgift)
+- [Förmågor och innehåll i Databashantering med Node.js](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 

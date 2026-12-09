@@ -1,39 +1,50 @@
-# Förmågor och innehåll M5 – Databashantering (Node.js & EJS)
+---
+titel: Förmågor och innehåll i Databashantering med Node.js
+kurs: webbserverprogrammering-1
+moment: 05-databashantering
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, databaser, sql, mariadb, bedömning, gy11]
+---
 
-## Centralt innehåll som momentet behandlar
+# Förmågor och innehåll i Databashantering med Node.js
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+_Webbserverprogrammering 1 · Moment 5 · Databashantering · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.
+Bedömningsstödet kopplar [genomgången](databashantering.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-3.  Dokumentation av utvecklingsprocess och färdig produkt.
+## Centralt innehåll i momentet
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv varför dynamiska webbplatser lagrar data i en databas och ge exempel på olika databashanterare. |
+| Grundfunktioner i ett programspråk | Skriv SQL-frågor med `SELECT`, `INSERT`, `UPDATE` och `DELETE`, och skapa lösenordshashar med Node.js och bcrypt. |
+| HTTP och samspel mellan klient och server | Förklara hur Express, Node.js och databashanteraren samarbetar när en sida hämtar data. |
+| Datalagring i relationsdatabas | Skapa databaser och tabeller med primärnycklar, främmande nycklar och referensintegritet i phpMyAdmin i Docker. |
+| Teckenkodning | Välj teckenkodningen `utf8mb4` och kollationeringen `utf8mb4_swedish_ci` så att å, ä och ö lagras och sorteras rätt. |
+| Kodpraxis | Ge databaser, tabeller och fält tydliga och konsekventa namn och välj lämpliga datatyper. |
+| Grundläggande säkerhet | Skapa en databasanvändare med bara de rättigheter som behövs och lagra lösenord som hashar. |
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+## Förmågor som du tränar
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet (databasanvändare och rättigheter) samt samspelet mellan klient och server.
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Förklara hur primärnycklar och främmande nycklar kopplar ihop tabeller. |
+| Planera och utvärdera | Planera vilka tabeller och fält en webbapplikation behöver innan du skapar dem. |
+| Separera logik | Lagra innehållet i databasen i stället för direkt i koden eller i filer. |
+| Strukturera och skriva kod | Skriv läsbara SQL-frågor med en sats per rad och tabellnamn framför fältnamn vid `JOIN`. |
+| Lagra data mellan sidvisningar | Lagra användare, inlägg och kommentarer permanent i databasen `egytalk`. |
+| Identifiera hot | Beskriv vad som kan hända om en databasanvändare har för många rättigheter. |
+| Använda fackspråk | Använd begrepp som post, fält, primärnyckel, främmande nyckel, index och referensintegritet när du redovisar. |
 
-7.  Datalagring i relationsdatabas (MariaDB med SQL, tabeller, nycklar, index och referensintegritet).
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur utförligt du förklarar tekniken, hur avancerad lösning du har för permanent datalagring och vilka sårbarheter du identifierar.
 
-8.  Teckenkodning (UTF-8 och kollationering utf8mb4_swedish_ci). Begrepp, standarder och handhavande.
+## Läs mer
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
-
-10. Applikationsarkitektur och separation av olika slags logik.
-
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
-
-12. Grundläggande säkerhet och sätt att identifiera hot och sårbarheter (rättighetsstyrning i databasen) samt hur attacker kan motverkas genom effektiva åtgärder.
-
-## Förmågor som tränas på momentet
-
-| Förmåga/Kunskap | Betyg E | Betyg C | Betyg A |
-|----|----|----|----|
-| **Teknik och betydelse** | Eleven beskriver **översiktligt** tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben. | Eleven beskriver **utförligt** tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben. | Eleven beskriver **utförligt och nyanserat** tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben. |
-| **Planering, dokumentation och utvärdering** | Eleven gör en **enkel** projektplan för en tänkt webbapplikation. I projektplanen beskriver eleven **översiktligt** applikationens funktion. När arbetet är utfört gör eleven en **enkel** dokumentation av de moment som har utförts samt utvärderar med **enkla** omdömen sitt arbete och resultat. | Eleven gör en **genomarbetad** projektplan för en tänkt webbapplikation. I projektplanen beskriver eleven **utförligt** applikationens funktion och arkitektur. När arbetet är utfört gör eleven en **noggrann** dokumentation av de moment som har utförts samt utvärderar med **nyanserade** omdömen sitt arbete och resultat. | Eleven gör en **genomarbetad** projektplan för en tänkt webbapplikation. **Vid behov reviderar eleven planen.** I projektplanen beskriver eleven **utförligt och nyanserat** applikationens funktion, arkitektur och mjukvarugränssnitt. När arbetet är utfört gör eleven en **noggrann och utförlig** dokumentation av de moment som har utförts samt utvärderar med **nyanserade** omdömen sitt arbete och resultat **samt ger förslag på hur arbetet kan förbättras**. |
-| **Applikationsarkitektur, separation av logik** | Utifrån projektplanen utvecklar eleven **i samråd** med handledare applikationen där presentationslogiken **i begränsad utsträckning** är skild från applikationens övriga logik. | Utifrån projektplanen utvecklar eleven **efter samråd** med handledare applikationen där presentationslogiken är skild från applikationens övriga logik. | Utifrån projektplanen utvecklar eleven **efter samråd** med handledare applikationen där presentationslogiken är skild från applikationens övriga logik. |
-| **Utveckla applikationer enligt standarder och riktlinjer för god praxis** | I arbetet utvecklar eleven kod som **i begränsad utsträckning** är läsbar och **översiktligt** kommenterad. Produkten är av **tillfredsställande** kvalitet och följer etablerad god praxis. | I arbetet utvecklar eleven kod som följer en given kodningsstandard och är **översiktligt** kommenterad. Produkten är av **tillfredsställande** kvalitet och följer etablerad god praxis. **Detta kontrollerar eleven med hjälp av några tester.** | I arbetet utvecklar eleven kod som följer en given kodningsstandard och är **utförligt** kommenterad. Produkten är av **god** kvalitet och följer etablerad god praxis. **Detta kontrollerar eleven med hjälp av flera tester, även manuella.** |
-| **Applikationslogik för såväl server- som klientsidan** | Applikationen uppvisar **enkel** funktionalitet med ett språk för webbserverprogrammering och tillhandahåller en **enkel** lösning för datapersistens mellan sidvisningar. | Applikationen uppvisar funktionalitet med ett språk för webbserverprogrammering och tillhandahåller en **enkel** lösning för permanent datalagring. | Applikationen uppvisar funktionalitet med ett språk för webbserverprogrammering för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt och tillhandahåller en lösning **med viss komplexitet** för permanent datalagring. |
-| **Identifiera och motarbeta attacker genom effektiva åtgärder** | Eleven identifierar **ett fåtal** sårbarheter eller hot och vidtar **enkla** åtgärder för att förhindra att produkten utnyttjas. | Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas. | Eleven identifierar **flera** sårbarheter eller hot och vidtar **avancerade** åtgärder för att förhindra att produkten utnyttjas. |
-| **Kommunikation** | När eleven kommunicerar med andra använder hon eller han **med viss säkerhet enkel** terminologi. | När eleven kommunicerar med andra använder hon eller han **med viss säkerhet** terminologi. | När eleven kommunicerar med andra använder hon eller han **med säkerhet** terminologi. |
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
