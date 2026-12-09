@@ -718,11 +718,15 @@
               "typ": "Beroende",
               "läge": "i-repot",
               "repofil": "webbutveckling-1/03-css-grunder/kod/miniprojekt-1-mall/img/bg-header.jpg",
-              "anteckning": "Bilden finns i repot. Licensen är ännu inte styrkt.",
+              "anteckning": "Originalbildens licens gick inte att fastställa. Bilden är utbytt mot ett utsnitt av ett foto från National Park Service, som är allmän egendom.",
               "källor": [
                 {
                   "titel": "Ärende #2",
                   "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/2"
+                },
+                {
+                  "titel": "Fog and Mountains Panorama (Wikimedia Commons)",
+                  "url": "https://commons.wikimedia.org/wiki/File:Fog_and_Mountains_Panorama_(30024633995).jpg"
                 }
               ]
             }
