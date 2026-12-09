@@ -1,0 +1,74 @@
+version: "0.2"
+# Swedish prose quotes English terms, so both languages apply.
+language: en,sv
+import:
+  - "@cspell/dict-sv/cspell-ext.json"
+useGitignore: true
+enableGlobDot: true
+# Words from the tooling's own files. Project words go in the dictionary.
+words:
+  - commondir
+  - EDITMSG
+  - gitdir
+  - prek
+dictionaries:
+  - project-dictionary
+dictionaryDefinitions:
+  - name: project-dictionary
+    path: ./.cspell/project-dictionary.txt
+    addWords: true
+ignorePaths:
+  # Everything in .git except COMMIT_EDITMSG, which the commit-msg hook checks,
+  # also when it belongs to a worktree.
+  - .git/{hooks,info,logs,objects,refs}/**
+  - .git/{HEAD,ORIG_HEAD,FETCH_HEAD,config,description,index,packed-refs}
+  - .git/worktrees/*/{logs,refs}/**
+  - .git/worktrees/*/{HEAD,ORIG_HEAD,FETCH_HEAD,commondir,gitdir,index}
+  - .git/modules/**/{hooks,info,logs,objects,refs}/**
+  - .git/modules/**/{HEAD,ORIG_HEAD,FETCH_HEAD,config,description,index,packed-refs}
+# Config, code and commit types are written in English.
+overrides:
+  - filename:
+      - "**/*.{toml,yaml,yml,json,js,mjs,cjs,ts,py,sh}"
+      - "**/.editorconfig"
+      - "**/.gitignore"
+      - "**/{COMMIT_EDITMSG,MERGE_MSG}"
+    language: en,sv
+patterns:
+  # Markdown parts that aren't prose.
+  - name: md-fenced-code
+    pattern: /^\s*(`{3,}|~{3,})[\s\S]*?^\s*\1/gm
+  - name: md-inline-code
+    pattern: /`[^`\n]+`/g
+  - name: md-front-matter
+    pattern: /^---\r?\n[\s\S]*?\r?\n---\r?$/m
+  - name: md-link-target
+    pattern: /\]\([^)]*\)/g
+  - name: md-footnote-label
+    pattern: /\[\^[^\]]+\]/g
+  - name: html-tag
+    pattern: /<[^>\n]+>/g
+  - name: domain-name
+    pattern: /\b(?:[\w-]+\.)+(?:se|com|org|net|io|dev|app)\b/g
+  # Skolverket course codes such as WEUWEB01.
+  - name: course-code
+    pattern: /\b[A-Z]{6}\d{2}\w*/g
+  - name: git-commit-comment-lines
+    pattern: /^#.*/gm
+  - name: git-commit-scissors-and-below
+    pattern: /^# -+ >8 -+$[\s\S]*/gm
+ignoreRegExpList:
+  - md-fenced-code
+  - md-inline-code
+  - md-front-matter
+  - md-link-target
+  - md-footnote-label
+  - html-tag
+  - domain-name
+  - course-code
+  - Urls
+languageSettings:
+  - languageId: git-commit,commit-msg
+    ignoreRegExpList:
+      - git-commit-comment-lines
+      - git-commit-scissors-and-below

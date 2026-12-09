@@ -1,0 +1,28 @@
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
+[[repos]]
+repo = "https://github.com/qoomon/git-conventional-commits"
+rev = "v2.9.0"
+
+[[repos.hooks]]
+id = "conventional-commits"
+
+[[repos]]
+repo = "https://github.com/streetsidesoftware/cspell-cli"
+rev = "v10.5.0"
+
+[[repos.hooks]]
+id = "cspell"
+stages = ["pre-commit"]
+# Only Markdown prose; code and vendored files are not spell-checked.
+files = '\.md$'
+additional_dependencies = ["@cspell/dict-sv@2.3.4"]
+
+[[repos.hooks]]
+id = "cspell"
+name = "cspell commit message"
+# prek adds the path of the message file after --files.
+args = ["--no-progress", "--no-summary", "--files"]
+stages = ["commit-msg"]
+always_run = true
+additional_dependencies = ["@cspell/dict-sv@2.3.4"]
