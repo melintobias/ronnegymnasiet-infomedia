@@ -36,6 +36,7 @@ debuggern
 debugläget
 decimaldelen
 dekoratorn
+destrukturering
 dialogkoden
 Digg
 Diggs
@@ -90,6 +91,7 @@ hashen
 hashkoden
 Hashning
 hashningen
+headern
 HHVM
 htmlspecialchars
 huvudfil
@@ -123,6 +125,7 @@ kodstandard
 kodstandarder
 kodstil
 kodvalidering
+kolumnmetadata
 konstruktorfunktion
 konstruktorfunktionerna
 konstruktorn
