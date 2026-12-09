@@ -7,6 +7,7 @@ _Webbutveckling 1 · Moment 7 · Lagar och bestämmelser_
 - [Lagar, bestämmelser och etik](lagar-och-bestammelser.md) (genomgång)
 - [Uppgifter om lagar, bestämmelser och etik](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för lagar och bestämmelser](formagor-och-innehall.md) (bedömningsstöd)
+- [Planering av momentet lagar och bestämmelser](planering-av-momentet.md) (planering)
 
 ## Läs mer
 
