@@ -124,7 +124,7 @@
           "titel": "Centralt innehåll",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "reprofil": "webbutveckling-1/01-introduktion/centralt-innehall.md",
+          "repofil": "webbutveckling-1/01-introduktion/centralt-innehall.md",
           "källor": [
             {
               "titel": "Källa",
@@ -145,7 +145,7 @@
           "titel": "Betygskriterier för kursen",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "reprofil": "webbutveckling-1/01-introduktion/betygskriterier.md",
+          "repofil": "webbutveckling-1/01-introduktion/betygskriterier.md",
           "källor": [
             {
               "titel": "Källa",
