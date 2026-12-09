@@ -2,23 +2,25 @@
 
 _Webbserverprogrammering 1 · Planering_
 
-Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med PHP och MariaDB i webbservermiljön docker-lemp-v-2.x. I moment 6 kan du också välja [Node.js med Express](nodejs/README.md) eller [Python med Flask](python/README.md).
+Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md). I moment 6 kan du också välja [Python med Flask](python/README.md).
 
 ## Moment
 
-Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md).
+Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md) med PHP och [planeringen med Node.js](nodejs/planering.md).
 
-| Vecka | Moment | Prov |
-| --- | --- | --- |
-| 34–35 | [0 Introduktion](php/00-introduktion/README.md) | |
-| 35–36 | [1 Formulär och PHP](php/01-formular-och-php/README.md) | |
-| 37–40 | [2 Mer om PHP](php/02-mer-om-php/README.md) | |
-| 41–46 | [3 Mallar, sessioner och filhantering](php/03-mallar-och-sessioner/README.md) | Begrepp och grundläggande PHP |
-| 45–46 | [4 Mer säkerhet](php/04-sakerhet/README.md)[^m4] | |
-| 47–49 | [5 Databashantering](php/05-databashantering/README.md) | Grundläggande SQL |
-| 50–03 | [6 PHP och MySQL](php/06-php-och-mysql/README.md)[^m6] | |
-| 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | |
-| 09–22 | *Betyg och bedömning* | |
+| Vecka | PHP | Node.js | Prov |
+| --- | --- | --- | --- |
+| 34–35 | [0 Introduktion](php/00-introduktion/README.md) | 0 Introduktion | |
+| 35–36 | [1 Formulär och PHP](php/01-formular-och-php/README.md) | 1 Formulär och Express | |
+| 37–40 | [2 Mer om PHP](php/02-mer-om-php/README.md) | 2 Mer om Node.js | |
+| 41–46 | [3 Mallar, sessioner och filhantering](php/03-mallar-och-sessioner/README.md) | 3 Mallar, sessioner och filhantering | Begrepp och grundläggande PHP |
+| 45–46 | [4 Mer säkerhet](php/04-sakerhet/README.md)[^m4] | 4 Mer säkerhet[^m4] | |
+| 47–49 | [5 Databashantering](php/05-databashantering/README.md) | 5 Databashantering | Grundläggande SQL |
+| 50–03 | [6 PHP och MySQL](php/06-php-och-mysql/README.md)[^m6] | 6 Node.js, Express och MariaDB[^m6] | |
+| 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | 7 Slutprojekt | |
+| 09–22 | *Betyg och bedömning* | | |
+
+Momenten med Node.js länkas här när de är bearbetade.
 
 *Höstlovet är vecka 44. Jullovet infaller under moment 6. Sportlovet är vecka 8.*
 
