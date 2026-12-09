@@ -32,6 +32,27 @@
       "typ": "Kursdel",
       "barn": [
         {
+          "id": "webbserverprogrammering-1/node-js/kursplanering",
+          "titel": "Planering Webbserverprogrammering Nodejs TE3inf",
+          "typ": "Planering",
+          "läge": "i-repot",
+          "repofil": "webbserverprogrammering-1/nodejs/planering.md",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1igD9td3rR-PJYnzxyTGfwXieHNM8ni-d6PYd37swIAE/edit?usp=sharing"
+            },
+            {
+              "titel": "Källmapp Moment-nodejs-2027",
+              "url": "https://drive.google.com/drive/folders/1Q2sFRqx_WUiT7Zl5BDyI-8Nt9VdJIbhL"
+            },
+            {
+              "titel": "Sparat original (143d67a)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/143d67a/webbserverprogrammering-1/nodejs/planering.html"
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
