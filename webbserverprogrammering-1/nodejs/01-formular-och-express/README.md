@@ -6,6 +6,7 @@ _Webbserverprogrammering 1 · Node.js · Moment 1 · Formulär och Express_
 
 - [Formulär och Express](formular-och-express.md) (genomgång)
 - [Uppgifter i formulär och Express](uppgifter.md) (uppgift)
+- [Förmågor och innehåll i formulär och Express](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 

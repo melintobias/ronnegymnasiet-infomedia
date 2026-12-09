@@ -1,44 +1,47 @@
-# 
+---
+titel: Förmågor och innehåll i formulär och Express
+kurs: webbserverprogrammering-1
+moment: 01-formular-och-express
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, formulär, bedömning, gy11]
+---
 
-**Webbserverprogrammering 1\
-Moment 1: Formulär, Node.js, Express och EJS**
+# Förmågor och innehåll i formulär och Express
 
-## Centralt innehåll som momentet behandlar
+_Webbserverprogrammering 1 · Moment 1 · Formulär och Express · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+Bedömningsstödet kopplar [genomgången](formular-och-express.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
-2.  Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.
+## Centralt innehåll i momentet
 
-3.  Dokumentation av utvecklingsprocess och färdig produkt.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Beskriv hur Express tar emot ett anrop, hur EJS skapar HTML och vad webbläsaren till slut får. |
+| Utvecklingsprocess och kvalitetssäkring | Bygg ett formulär med ett tydligt syfte. Prova vad som händer med giltiga värden och med utelämnade fält. |
+| Grundläggande JavaScript på servern | Använd `const`, `let`, beräkningar och villkor när du behandlar inskickade värden. |
+| HTTP och samspel mellan klient och server | Jämför hur en länk och ett formulär skickar värden med `GET` respektive `POST`, och hur Express läser dem med `req.query` och `req.body`. |
+| Teckenkodning | Ange UTF-8 i HTML och kontrollera att svenska tecken visas korrekt. |
+| Kodpraxis och separation av logik | Ge formulärfält tydliga namn. Lägg mottagningen i routen i `server.js` och presentationen i EJS-vyn. |
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+## Förmågor som du tränar
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Följ ett formulärvärde från HTML-fältet via routen i Express till EJS-vyn och tillbaka till webbläsaren. |
+| Planera och utvärdera | Bestäm vilka uppgifter quizet ska samla in. Prova olika svar och jämför poängen med det förväntade resultatet. |
+| Strukturera och skriva kod | Håll frågorna i formuläret och rättningen på servern. Ge fält och variabler namn som visar vad de innehåller. |
+| Hantera indata | Omvandla tal med `Number()` före en beräkning och skriv ut användarens text med `<%= %>`, så att den visas som text i HTML. |
+| Använda fackspråk | Förklara skillnaden mellan klient, server, route, anrop och svar när du redovisar. |
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+Kursens betygskriterier gäller hela kursen. Skolverkets kriterier beskriver bland annat hur utförligt du förklarar tekniken, hur du strukturerar och testar koden samt hur säkert du använder fackspråk.
 
-7.  Datalagring i relationsdatabas eller med annan teknik.
+## Läs mer
 
-8.  Teckenkodning. Begrepp, standarder och handhavande.
-
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
-
-10. Applikationsarkitektur och separation av olika slags logik.
-
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
-
-12. Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.
-
-## Förmågor som tränas på momentet
-
-| Förmåga/Kunskap | Betyg E | Betyg C | Betyg A |
-|----|----|----|----|
-| **Teknik och betydelse** | Eleven beskriver översiktligt tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben. | Eleven beskriver utförligt tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben. | Eleven beskriver utförligt och nyanserat tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben. |
-| **Planering, dokumentation och utvärdering** | Eleven gör en enkel projektplan för en tänkt webbapplikation. I projektplanen beskriver eleven översiktligt applikationens funktion. När arbetet är utfört gör eleven en enkel dokumentation av de moment som har utförts samt utvärderar med enkla omdömen sitt arbete och resultat. | Eleven gör en genomarbetad projektplan för en tänkt webbapplikation. I projektplanen beskriver eleven utförligt applikationens funktion och arkitektur. När arbetet är utfört gör eleven en noggrann dokumentation av de moment som har utförts samt utvärderar med nyanserade omdömen sitt arbete och resultat. | Eleven gör en genomarbetad projektplan för en tänkt webbapplikation. Vid behov reviderar eleven planen. I projektplanen beskriver eleven utförligt och nyanserat applikationens funktion, arkitektur och mjukvarugränssnitt. När arbetet är utfört gör eleven en noggrann och utförlig dokumentation av de moment som har utförts samt utvärderar med nyanserade omdömen sitt arbete och resultat samt ger förslag på hur arbetet kan förbättras. |
-| **Applikationsarkitektur, separation av logik** | Utifrån projektplanen utvecklar eleven i samråd med handledare applikationen där presentationslogiken i begränsad utsträckning är skild från applikationens övriga logik. | Utifrån projektplanen utvecklar eleven efter samråd med handledare applikationen där presentationslogiken är skild från applikationens övriga logik. | Utifrån projektplanen utvecklar eleven efter samråd med handledare applikationen där presentationslogiken är skild från applikationens övriga logik. |
-| **Utveckla applikationer enligt standarder och riktlinjer för god praxis** | I arbetet utvecklar eleven kod som i begränsad utsträckning är läsbar och översiktligt kommenterad. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. | I arbetet utvecklar eleven kod som följer en given kodningsstandard och är översiktligt kommenterad. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. Detta kontrollerar eleven med hjälp av några tester. | I arbetet utvecklar eleven kod som följer en given kodningsstandard och är utförligt kommenterad. Produkten är av god kvalitet och följer etablerad god praxis. Detta kontrollerar eleven med hjälp av flera tester, även manuella. |
-| **Applikationslogik för såväl server- som klientsidan** | Applikationen uppvisar enkel funktionalitet med ett språk för webbserverprogrammering och tillhandahåller en enkel lösning för datapersistens mellan sidvisningar. | Applikationen uppvisar funktionalitet med ett språk för webbserverprogrammering och tillhandahåller en enkel lösning för permanent datalagring. | Applikationen uppvisar funktionalitet med ett språk för webbserverprogrammering för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt och tillhandahåller en lösning med viss komplexitet för permanent datalagring. |
-| **Identifiera och motarbeta attacker genom effektiva åtgärder** | Eleven identifierar ett fåtal sårbarheter eller hot och vidtar enkla åtgärder för att förhindra att produkten utnyttjas. | Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas. | Eleven identifierar flera sårbarheter eller hot och vidtar avancerade åtgärder för att förhindra att produkten utnyttjas. |
-| **Kommunikation** | När eleven kommunicerar med andra använder hon eller han med viss säkerhet enkel terminologi. | När eleven kommunicerar med andra använder hon eller han med viss säkerhet terminologi. | När eleven kommunicerar med andra använder hon eller han med säkerhet terminologi. |
-
- 
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
