@@ -62,6 +62,8 @@ Bygg en miniräknare som i första hand är anpassad för mobilen. Den ska även
 
 När kalkylatorn är klar publicerar du den med GitHub Pages och installerar den som en app i mobilen. Filmen [Kalkylator som app](https://youtu.be/5euEH5anvP8) visar hur. Startmallens [README](kod/wu-1-calculator-app/README.md#publicera-som-pwa) beskriver stegen.[^android]
 
+*Skillnad mot filmen: startmallen använder `<output>` för kalkylatorns display. Filmen använder `<input disabled>`. Behåll mallens `<output>`.*
+
 ## Projekt 2: Kontaktkort
 
 Bygg ett digitalt kontaktkort för mobilen.
