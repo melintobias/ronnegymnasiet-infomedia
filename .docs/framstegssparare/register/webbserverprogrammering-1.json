@@ -1757,7 +1757,9 @@
               "id": "webbserverprogrammering-1/php/04-sakerhet/m4-mer-sakerhet",
               "titel": "M4 Mer säkerhet",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/04-sakerhet/sakerhet.md",
+              "hänvisning": "webbserverprogrammering-1/php/04-sakerhet/mer-sakerhet",
               "källor": [
                 {
                   "titel": "Källa",
