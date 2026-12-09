@@ -152,6 +152,85 @@
           ]
         },
         {
+          "id": "webbserverprogrammering-1/node-js/01-formular-och-express",
+          "titel": "1 · Formulär och Express",
+          "typ": "Moment",
+          "repofil": "webbserverprogrammering-1/nodejs/01-formular-och-express/README.md",
+          "källor": [
+            {
+              "titel": "Källmapp Moment 1",
+              "url": "https://drive.google.com/drive/folders/1io4N0ficMflAbBzocx-KbyySWhz8arZ6"
+            }
+          ],
+          "barn": [
+            {
+              "id": "webbserverprogrammering-1/node-js/01-formular-och-express/formular-och-express",
+              "titel": "M1 Formulär, Node.js, Express och EJS (Node.js & EJS)",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/01-formular-och-express/formular-och-express.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/15bFLPoXbuNGwPCzkNZcaREbPvbWNrEy-yj3XGXNt6ug/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (11e2a56)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/11e2a56/webbserverprogrammering-1/nodejs/01-formular-och-express/formular-och-express.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/01-formular-och-express/uppgifter",
+              "titel": "M1 Uppgifter (Node.js & EJS)",
+              "typ": "Uppgift",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/01-formular-och-express/uppgifter.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/13fFD4DDc-5BekXH4m3e3uBivYJC5x5OGXMr-OQK8dfo/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (0e2bcd3)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/0e2bcd3/webbserverprogrammering-1/nodejs/01-formular-och-express/uppgifter.docx"
+                }
+              ]
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/01-formular-och-express/formagor-och-innehall",
+              "titel": "Förmågor och innehåll M1 (Node.js & EJS)",
+              "typ": "Bedömningsstöd",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/01-formular-och-express/formagor-och-innehall.md",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://docs.google.com/document/d/1FKwdeFiGu_hOE8z0nOxwFSw-shiYBjcdUTJTWd9IEaQ/edit?usp=sharing"
+                },
+                {
+                  "titel": "Sparat original (a7925d0)",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/a7925d0/webbserverprogrammering-1/nodejs/01-formular-och-express/formagor-och-innehall.docx"
+                }
+              ],
+              "anteckning": "Planeringen länkade till förmågorna för PHP (1XcF6FoT…). Versionen i Node.js-mappen används. Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09: betygstabellen E/C/A ersätts med en länk till Skolverket."
+            },
+            {
+              "id": "webbserverprogrammering-1/node-js/01-formular-och-express/presentationer",
+              "titel": "Presentationer i moment 1",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Formulär → Express & EJS",
+                  "url": "https://docs.google.com/presentation/d/1LXCSOsqHN6a0YmSdR67yhN4D1GBJeUmILl7AUl_dgWo/edit?usp=sharing"
+                }
+              ],
+              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09."
+            }
+          ]
+        },
+        {
           "id": "webbserverprogrammering-1/node-js/06-api-med-express",
           "titel": "6 · API med Express",
           "typ": "Moment",
