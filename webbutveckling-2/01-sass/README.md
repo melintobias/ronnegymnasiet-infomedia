@@ -10,6 +10,8 @@ _Webbutveckling 2 · Moment 1 · Sass_
 
 - [Betygskriterier för Webbutveckling 2](betygskriterier-for-kursen.md) (bedömningsstöd)
 
+- [Centralt innehåll i Webbutveckling 2](centralt-innehall.md) (bedömningsstöd)
+
 ## Läs mer
 
 ### Filmer
@@ -23,7 +25,7 @@ _Webbutveckling 2 · Moment 1 · Sass_
 ### Dokument
 
 - [Kunskapskrav för kursen](betygskriterier-for-kursen.md): Kunskapskraven för betygen E, C och A i Webbutveckling 2, ordnade efter förmåga.
-- [Centralt innehåll](https://docs.google.com/document/d/17lzIzgmZsEw_irerYTL9Sw_8LcSF2Yi2iqKCTJMSYQs/edit?usp=sharing): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
+- [Centralt innehåll](centralt-innehall.md): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
 
 ### Externa resurser
 

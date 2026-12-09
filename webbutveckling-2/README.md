@@ -23,4 +23,4 @@ Veckorna och proven följer [kursplaneringen för TE3INF 2026–2027](planering.
 ### Dokument
 
 - [Betygskriterier](01-sass/betygskriterier-for-kursen.md) beskriver vad som bedöms i kursen.
-- [Centralt innehåll](https://docs.google.com/document/d/17lzIzgmZsEw_irerYTL9Sw_8LcSF2Yi2iqKCTJMSYQs/edit?usp=sharing) beskriver vad kursen tar upp.
+- [Centralt innehåll](01-sass/centralt-innehall.md) beskriver vad kursen tar upp.
