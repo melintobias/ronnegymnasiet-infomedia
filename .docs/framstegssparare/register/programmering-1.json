@@ -125,15 +125,8 @@
           "titel": "Introduktion till programmering i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/introduktion-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/01-introduktion/introduktion-till-programmering-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
-            }
-          ]
+          "repofil": "programmering-1/01-introduktion/introduktion-till-programmering.md",
+          "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
         },
         {
           "id": "programmering-1/01-introduktion/introduktion-till-programmering-1",
@@ -372,7 +365,7 @@
           "id": "programmering-1/01-introduktion/introduktion",
           "titel": "Introduktion",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -381,12 +374,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/01-introduktion/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/01-introduktion/introduktion-till-programmering.md",
+          "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
         },
         {
           "id": "programmering-1/01-introduktion/kunskapskrav-for-kursen",
@@ -524,7 +515,7 @@
           "id": "programmering-1/01-introduktion/presentation",
           "titel": "Presentation",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -533,12 +524,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java.md",
+          "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
         }
       ],
       "källor": [
@@ -587,21 +576,16 @@
           "titel": "Programmering i Java i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java-bildspel.md",
+          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java.md",
           "barn": [
-            {
-              "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
-            },
             {
               "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet/introduktion-till-programmering-1",
               "titel": "Introduktion till Programmering 1",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/introduktion-till-programmering-1"
             }
-          ]
+          ],
+          "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
         },
         {
           "id": "programmering-1/02-introduktion-till-java/introduktion-till-java",
@@ -920,15 +904,8 @@
           "titel": "Villkorssatser i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/03-selektioner-och-felhantering/villkorssatser-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
-            }
-          ]
+          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md",
+          "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
         },
         {
           "id": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering",
@@ -1119,7 +1096,7 @@
           "id": "programmering-1/03-selektioner-och-felhantering/selektioner-presentation-genomgangar",
           "titel": "Selektioner, presentation genomgångar",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1128,12 +1105,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md",
+          "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
         }
       ],
       "källor": [
@@ -1154,15 +1129,8 @@
           "titel": "Arrayer i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/04-arrayer/arrayer-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/04-arrayer/arrayer-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/04-arrayer/arrayer"
-            }
-          ]
+          "repofil": "programmering-1/04-arrayer/arrayer.md",
+          "hänvisning": "programmering-1/04-arrayer/arrayer"
         },
         {
           "id": "programmering-1/04-arrayer/arrayer",
@@ -1275,7 +1243,7 @@
           "id": "programmering-1/04-arrayer/arrayer-presentation-genomgang",
           "titel": "Arrayer, presentation genomgång",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1284,12 +1252,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/04-arrayer/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/04-arrayer/arrayer.md",
+          "hänvisning": "programmering-1/04-arrayer/arrayer"
         }
       ],
       "källor": [
@@ -1323,15 +1289,8 @@
           "titel": "Repetitionssatser i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/05-repetitionssatser/repetitionssatser-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
-            }
-          ]
+          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser.md",
+          "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
         },
         {
           "id": "programmering-1/05-repetitionssatser/repetitionssatser",
@@ -1439,7 +1398,7 @@
           "id": "programmering-1/05-repetitionssatser/repetitionssatser-presentation-genomgang",
           "titel": "Repetitionssatser, presentation genomgång",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1448,12 +1407,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/05-repetitionssatser/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser.md",
+          "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
         }
       ],
       "källor": [
@@ -1487,15 +1444,8 @@
           "titel": "Metoder i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/06-metoder/metoder-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/06-metoder/metoder-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/06-metoder/metoder"
-            }
-          ]
+          "repofil": "programmering-1/06-metoder/metoder.md",
+          "hänvisning": "programmering-1/06-metoder/metoder"
         },
         {
           "id": "programmering-1/06-metoder/metoder",
@@ -1635,7 +1585,7 @@
           "id": "programmering-1/06-metoder/metoder-presentation-genomgang",
           "titel": "Metoder, presentation genomgång",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1644,12 +1594,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/06-metoder/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/06-metoder/metoder.md",
+          "hänvisning": "programmering-1/06-metoder/metoder"
         }
       ],
       "källor": [
@@ -1683,15 +1631,8 @@
           "titel": "Klasser och objekt i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
-            }
-          ]
+          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+          "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
         },
         {
           "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt",
@@ -1897,7 +1838,7 @@
           "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-presentation",
           "titel": "Klasser och objekt, presentation",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -1906,12 +1847,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/07-klasser-och-objekt/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+          "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
         }
       ],
       "källor": [
@@ -1945,15 +1884,8 @@
           "titel": "GUI med Java i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/08-grafiskt-anvandargranssnitt/gui-med-java-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
-            }
-          ]
+          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
+          "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
         },
         {
           "id": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt",
@@ -2045,7 +1977,7 @@
           "id": "programmering-1/08-grafiskt-anvandargranssnitt/gui-med-java-presentation",
           "titel": "GUI med java, presentation",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -2054,12 +1986,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
+          "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
         }
       ],
       "källor": [
@@ -2080,15 +2010,8 @@
           "titel": "Datastrukturer i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/09-datastrukturer/datastrukturer-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/09-datastrukturer/datastrukturer-i-korthet/genomgangen",
-              "titel": "genomgången",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
-            }
-          ]
+          "repofil": "programmering-1/09-datastrukturer/datastrukturer.md",
+          "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
         },
         {
           "id": "programmering-1/09-datastrukturer/datastrukturer",
@@ -2215,7 +2138,7 @@
           "id": "programmering-1/09-datastrukturer/datastrukturer-presentation",
           "titel": "Datastrukturer, presentation",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -2224,12 +2147,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/09-datastrukturer/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/09-datastrukturer/datastrukturer.md",
+          "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
         }
       ],
       "källor": [
@@ -2250,15 +2171,8 @@
           "titel": "Algoritmer i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/10-algoritmer/algoritmer-bildspel.md",
-          "barn": [
-            {
-              "id": "programmering-1/10-algoritmer/algoritmer-i-korthet/exemplet-med-medelvarde",
-              "titel": "exemplet med medelvärde",
-              "typ": "Hänvisning",
-              "hänvisning": "programmering-1/10-algoritmer/algoritmer"
-            }
-          ]
+          "repofil": "programmering-1/10-algoritmer/algoritmer.md",
+          "hänvisning": "programmering-1/10-algoritmer/algoritmer"
         },
         {
           "id": "programmering-1/10-algoritmer/algoritmer",
@@ -2362,7 +2276,7 @@
           "id": "programmering-1/10-algoritmer/algoritmer-presentation",
           "titel": "Algoritmer, presentation",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -2371,12 +2285,10 @@
             {
               "titel": "Sparat original (988c028)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/10-algoritmer/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-1/10-algoritmer/algoritmer.md",
+          "hänvisning": "programmering-1/10-algoritmer/algoritmer"
         }
       ],
       "källor": [

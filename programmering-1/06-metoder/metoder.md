@@ -539,6 +539,30 @@ public class AverageTest {
 
 Dokumentationen skapar du med ***Project › Generate Javadoc*** i Eclipse. Följ anvisningarna och spara. Resultatet blir webbsidor där klassen och metoderna beskrivs utifrån kommentarerna.[^javadoc]
 
+## Fördjupning om rekursion
+
+En rekursiv metod anropar sig själv. Fakulteten av 4 är 4 · 3 · 2 · 1 = 24. Varje anrop i exemplet multiplicerar sitt tal med resultatet för talet närmast under. Vid 0 eller 1 ger metoden 1 direkt. Det är basfallet som avslutar kedjan.
+
+~~~java
+public class Factorial {
+    public static int factorial(int number) {
+        if (number < 0 || number > 12) {
+            throw new IllegalArgumentException("Ange ett tal från 0 till 12.");
+        }
+        if (number <= 1) {
+            return 1;
+        }
+        return number * factorial(number - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Fakulteten av 4 = " + factorial(4));
+    }
+}
+~~~
+
+För 4 blir anropen `factorial(4)`, `factorial(3)`, `factorial(2)` och `factorial(1)`. Resultaten kommer tillbaka i omvänd ordning. Intervallet 0–12 gör att resultatet ryms i en `int`. Utan ett basfall som nås kan anropen överskrida utrymmet för metodanrop och ge `StackOverflowError`.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

@@ -33,7 +33,7 @@ Algoritmer beskrivs ofta med **pseudokod**, så att beskrivningen blir oberoende
 
 #### Exempel: medelvärde
 
-Algoritmen beräknar medelvärdet av talen i en array.
+Algoritmen utgår från en array med minst ett tal. I arrayen `[2, 4, 9]` är summan 15 och medelvärdet 5.
 
 **Pseudokod**
 
@@ -180,7 +180,7 @@ public static int binarySearch(int value, int[] array) {
 }
 ```
 
-`(vp + hp) / 2` fungerar för alla arrayer du skriver i kursen, men kan bli fel för mycket stora arrayer.[^overflow] Javas egen metod `Arrays.binarySearch` gör samma sak.
+`(vp + hp) / 2` fungerar för alla arrayer du skriver i kursen, men kan bli fel för mycket stora arrayer.[^overflow] Javas `Arrays.binarySearch` söker också i en sorterad array. Om värdet saknas returnerar metoden `-insättningspunkt - 1`, där insättningspunkten anger var värdet skulle höra hemma.
 
 ## Sorteringsalgoritmer
 
@@ -380,6 +380,7 @@ Valet av algoritm kan få stora följder för både tid och pengar.
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
+- [Algoritm i IT-ord](https://it-ord.computersweden.se/ord/algoritm/) beskriver begreppet med exempel.
 - [API-dokumentationen för Arrays](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html) beskriver bland annat `sort` och `binarySearch`.
 
 [^netcraft]: [Netcraft, November 2026 Web Server Survey](https://www.netcraft.com/blog/november-2026-web-server-survey): ”we received responses from 1,546,204,128 sites”. Originalet angav drygt 1 miljard webbplatser enligt Internet Live Stats.

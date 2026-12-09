@@ -78,6 +78,10 @@ De tio vanligaste språken i december 2026 enligt TIOBE-index: [TIOBE](https://w
 
 Det är nästan omöjligt att rangordna programmeringsspråk. TIOBE redovisar tydligt hur de mäter, men andra undersökningar mäter på andra sätt och kan få andra resultat. Språken i listan brukar ändå finnas med i de flesta undersökningar. [Så beräknas TIOBE-index](https://www.tiobe.com/tiobe-index/programminglanguages_definition/).
 
+### Inmatning, utmatning och återanvändning
+
+Inmatning ger programmet uppgifter från exempelvis ett tangentbord, en sensor eller en fil. Utmatningen kan vara text på en skärm eller en signal som startar en motor. Instruktioner som behövs på flera ställen kan samlas i en namngiven metod och anropas där de behövs.
+
 ### Flödesschema och pseudokod
 
 För att beskriva hur ett program ska lösa ett problem används ofta ett flödesschema (aktivitetsdiagram) eller pseudokod. Litteratur om problemlösning och algoritmer använder dem för att inte vara bunden till ett visst programmeringsspråk.

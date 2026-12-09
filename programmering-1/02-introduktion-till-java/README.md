@@ -8,7 +8,6 @@ _Programmering 1 · Moment 2 · Introduktion till Java_
 - [Uppgifter i introduktionen till Java](uppgifter.md) (uppgift)
 - [Extrauppgifter i introduktionen till Java](extrauppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen till Java](formagor-och-innehall.md) (bedömningsstöd)
-- [Programmering i Java i korthet](introduktion-till-java-bildspel.md) (genomgång)
 - [Miniprojekt 1.1](miniprojekt-1-1.md) (uppgift)
 
 ## Läs mer
@@ -22,7 +21,3 @@ _Programmering 1 · Moment 2 · Introduktion till Java_
 - [M 2.5 Praktisk programmering](https://youtu.be/foGBQ_XVUlY) visar hur delarna i momentet används i praktiken.
 - [M 2.6 Aritmetiska operatorer](https://youtu.be/VLVwxpdvEGo) går igenom räknesätten i Java.
 - [M 2.7 Tilldelningsoperatorer](https://youtu.be/jojTCbQxb-A) visar hur du tilldelar och uppdaterar variabler.
-
-### Presentationer
-
-- [Introduktion till Java](https://docs.google.com/presentation/d/1hvNMskB62v-kwm_BtoyGTcw7sr0Tl7KCEc2nyVr4FMc/edit) är momentets presentation.

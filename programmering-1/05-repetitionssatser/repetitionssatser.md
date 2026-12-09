@@ -465,6 +465,39 @@ public class WhileSum {
 }
 ```
 
+#### Exempel: läs in och summera en array
+
+När användaren först anger antalet heltal kan programmet skapa en array med rätt längd. Den första slingan fyller arrayen och den andra summerar värdena.
+
+~~~java
+import java.util.Scanner;
+
+public class InputSum {
+    public static void main(String[] args) {
+        try (Scanner input = new Scanner(System.in)) {
+            System.out.print("Hur många heltal vill du mata in? ");
+            int count = input.nextInt();
+            if (count < 0) {
+                System.out.println("Ange ett antal som är minst noll.");
+                return;
+            }
+
+            int[] numbers = new int[count];
+            for (int i = 0; i < numbers.length; i++) {
+                System.out.print("Tal " + (i + 1) + ": ");
+                numbers[i] = input.nextInt();
+            }
+
+            long sum = 0;
+            for (int number : numbers) {
+                sum += number;
+            }
+            System.out.println("Summan = " + sum);
+        }
+    }
+}
+~~~
+
 ### Nästlade for-satser
 
 Ibland används en `for`-sats inuti en annan `for`-sats. De kallas då *nästlade*.

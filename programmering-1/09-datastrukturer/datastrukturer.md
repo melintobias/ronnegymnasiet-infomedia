@@ -80,6 +80,8 @@ Så lägger du till en sträng i listan:
 arrayList.add("Text");
 ```
 
+Med två argument anger du också en plats. Efter `names.add(1, "Ulf")` i listan `[Lisa, Jan, Eva]` är ordningen `[Lisa, Ulf, Jan, Eva]`. Element från och med index 1 flyttas ett steg åt höger.
+
 Så kan du skriva ut alla element i listan:
 
 ```java

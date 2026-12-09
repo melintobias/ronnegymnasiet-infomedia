@@ -75,12 +75,12 @@ En deklaration anger typ och namn. `int age;` deklarerar en lokal variabel. `int
 
 | Typ | Värden |
 | --- | --- |
-| `boolean` | `true` eller `false` |
+| `boolean` | `true` eller `false`. Java anger ingen fast storlek i bitar för typen. |
 | `byte`, `short`, `int`, `long` | Heltal med 8, 16, 32 respektive 64 bitar. `int` rymmer −2³¹ till 2³¹ − 1. |
 | `float`, `double` | Flyttal med 32 respektive 64 bitar. För flyttalsliteraler kan du skriva till exempel `2.5F` och `2.5`. |
 | `char` | En kodningsenhet i UTF-16, från 0 till 65 535. `'B'` och `66` kan båda användas för att initiera en `char`. |
 
-I källkoden skrivs decimaltal med punkt. Flyttal har begränsad precision. Se [språkspecifikationen för primitiva typer](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.2).
+Största ändliga beloppet är ungefär 3,4 · 10³⁸ för `float` och 1,8 · 10³⁰⁸ för `double`. I källkoden skrivs decimaltal med punkt. Flyttal har begränsad precision. Se [språkspecifikationen för primitiva typer](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.2).
 
 ### Strängar
 
@@ -162,6 +162,32 @@ Tabellen utgår på varje rad från `int number = 5;`.
 | `number %= 2;` | 1 | Sparar resten vid division med 2 |
 | `number++;` | 6 | Ökar med 1 |
 | `number--;` | 4 | Minskar med 1 |
+
+### Exempel: heltalskvot och rest
+
+Mata in två heltal, till exempel 8 och 3. Programmet visar kvoten 2 och resten 2. Den första inmatningen är täljaren och den andra är nämnaren.
+
+~~~java
+import java.util.Scanner;
+
+public class IntegerArithmetic {
+    public static void main(String[] args) {
+        try (Scanner input = new Scanner(System.in)) {
+            System.out.print("Ange täljare och nämnare: ");
+            int numerator = input.nextInt();
+            int denominator = input.nextInt();
+
+            if (denominator == 0) {
+                System.out.println("Nämnaren får inte vara noll.");
+                return;
+            }
+
+            System.out.println("Kvot: " + numerator / denominator);
+            System.out.println("Rest: " + numerator % denominator);
+        }
+    }
+}
+~~~
 
 ## Läsbar kod
 
