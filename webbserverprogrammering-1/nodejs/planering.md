@@ -32,10 +32,12 @@ Planeringen gäller TE3INF läsåret 2026–2027 och beskriver kursen med Node.j
 | 02–03 | **Moment 6 · Node.js, Express och MariaDB**<br>Se planering före jullovet |  |
 | 02–03 | **Moment 6 · API med Express (Node.js)**<br>[API med Express, MongoDB och MariaDB](06-api-med-express/api-med-express.md)<br>[Uppgifter att redovisa](06-api-med-express/uppgifter.md) | [Introduktion till Node.js och npm](https://youtu.be/6eTTKQsctCw)<br>[Kom igång med Express](https://youtu.be/qpKSDLJTJCE)<br>[Middleware med Express](https://youtu.be/lNx4mnoaV_A)<br>[REST-API med CRUD](https://youtu.be/i2YJcW23Wb4)<br>[Docker-miljö till REST-API med MongoDB och MariaDB](https://youtu.be/30hCaU8qcKY)<br>[REST-API med Databaser](https://youtu.be/JNHZYFddnkw)<br>[Autentisering I (Projektbeskrivning)](https://youtu.be/mvILLACZgJo)<br>[Autentisering II (Kod + Teori)](https://youtu.be/dm8Om4vQkZc) |
 | 02–03 | **Moment 6 · API med Flask (Python)**<br>Uppgifter och mallar aviseras i originalplaneringen.<br>[API med Flask och MariaDB](../python/06-api-med-flask/api-med-flask.md) |  |
-| 04–07 | **Moment 7 · Slutprojekt**<br>[M7 Slutprojekt](https://docs.google.com/document/d/1yui1vA4GtcZAoCi4GADNxgiSZJZh3BjaqbBL-Uvy9Qs/edit?usp=sharing)<br>[Förmågor och innehåll](https://docs.google.com/document/d/1luKcL284dHqKRZnMnjAT_DC-c7L4XrUcxMz2521fzhM/edit?usp=sharing)<br>[Mall till EGY Talk](https://github.com/ByHe/egytalk-templet-nodejs) | [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
+| 04–07 | **Moment 7 · Slutprojekt**<br>[M7 Slutprojekt](07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](07-slutprojekt/formagor-och-innehall.md)[^m7-formagor]<br>[Mall till EGY Talk](https://github.com/ByHe/egytalk-templet-nodejs) | [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* |  |
 | 09–22 | *Betyg och bedömning* |  |
 
 [^m1-formagor]: Originalplaneringen länkade med ett frågetecken till förmågorna för momentet med PHP. Länken går nu till versionen för Node.js.
+
+[^m7-formagor]: Originalplaneringen länkade till förmågorna för slutprojektet med PHP. Länken går nu till versionen för Node.js i momentets mapp.
 
 [^prov-php]: Provets namn står så i originalplaneringen, som i övrigt beskriver Node.js. Filmerna är också desamma som i planeringen med PHP.

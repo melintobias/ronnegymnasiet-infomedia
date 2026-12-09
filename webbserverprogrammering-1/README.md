@@ -17,7 +17,7 @@ Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md) med
 | 45–46 | [4 Mer säkerhet](php/04-sakerhet/README.md)[^m4] | [4 Mer säkerhet](nodejs/04-sakerhet/README.md)[^m4] | |
 | 47–49 | [5 Databashantering](php/05-databashantering/README.md) | [5 Databashantering](nodejs/05-databashantering/README.md) | Grundläggande SQL |
 | 50–03 | [6 PHP och MySQL](php/06-php-och-mysql/README.md)[^m6] | [6 Node.js, Express och MariaDB](nodejs/06-nodejs-och-mariadb/README.md)[^m6] | |
-| 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | 7 Slutprojekt | |
+| 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | [7 Slutprojekt](nodejs/07-slutprojekt/README.md) | |
 | 09–22 | *Betyg och bedömning* | | |
 
 Momenten med Node.js länkas här när de är bearbetade.

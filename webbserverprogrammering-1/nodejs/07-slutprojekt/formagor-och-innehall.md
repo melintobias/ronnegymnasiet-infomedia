@@ -1,129 +1,63 @@
-Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i Slutprojekt med Node.js
+kurs: webbserverprogrammering-1
+moment: 07-slutprojekt
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, mariadb, projekt, bedömning, gy11]
+---
 
-1.  Webbserverns och dynamiska webbplatsers funktionalitet.
+# Förmågor och innehåll i Slutprojekt med Node.js
 
-2.  Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, krav, begränsningar, planering och uppföljning. Specifikation av struktur och design, kodning, testning samt driftsättning.
+_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-3.  Dokumentation av utvecklingsprocess och färdig produkt.
+Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. Slutprojektet täcker hela kursens centrala innehåll. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller kursens centrala innehåll och betygskriterier.
 
-4.  En översikt över olika lösningar eller språk som finns för att skapa dynamiska webbplatser.
+## Centralt innehåll i momentet
 
-5.  Grundfunktionen i ett programspråk för dynamiska webbplatser.
+| Område | Så arbetar du med det |
+| --- | --- |
+| Dynamiska webbplatser och val av teknik | Förklara hur webbservern bygger sidorna dynamiskt och motivera ditt val av språk och databashanterare. |
+| Utvecklingsprocess | Gör en projektplan med mål, krav och begränsningar, och följ upp den medan du kodar, testar och driftsätter. |
+| Dokumentation | Dokumentera hur arbetet gick och hur den färdiga webbplatsen fungerar. |
+| Grundfunktioner i ett programspråk | Använd variabler, villkor, loopar, funktioner, formulär och sessioner i Node.js med Express och EJS. |
+| HTTP och samspel mellan klient och server | Förklara hur webbläsaren och servern utbyter data med GET, POST, cookies och sessioner. |
+| Datalagring i relationsdatabas | Lagra webbplatsens innehåll i en databas med minst två tabeller som hör ihop. |
+| Teckenkodning | Använd UTF-8 i sidorna och `utf8mb4` i databasen och i mysql2, så att å, ä, ö och andra tecken visas rätt. |
+| Kodpraxis och separation av logik | Följ en kodstandard och kommentera koden. Lägg databaskoden i en modell skild från routes och EJS-vyer enligt MVC. |
+| Kvalitetssäkring | Testa webbplatsens funktioner, säkerhet och kodkvalitet, både med tester och för hand. |
+| Grundläggande säkerhet | Hitta hot som SQL-injektion, XSS och sessionskapning och skydda webbplatsen mot dem. |
 
-6.  Teknisk orientering om webbens protokoll, adresser, säkerhet samt samspelet mellan klient och server.
+## Förmågor som du tränar
 
-7.  Datalagring i relationsdatabas eller med annan teknik.
+| Förmåga | Exempel från momentet |
+| --- | --- |
+| Förklara tekniken | Förklara vid redovisningen hur din webbplats fungerar och hur den samspelar med webbläsaren och databasen. |
+| Planera och utvärdera | Gör en projektplan och revidera den vid behov. Utvärdera arbetet och resultatet med förslag på förbättringar. |
+| Separera logik | Håll presentationen skild från övrig logik, som med `www/models/egytalkModel.js` och `www/routes/` i mallen. |
+| Strukturera och skriva kod | Skriv läsbar kod som följer en kodstandard och kommentera den utförligt. |
+| Lagra data mellan sidvisningar | Spara inloggningen i en session och användare, inlägg och kommentarer permanent i databasen. |
+| Identifiera hot | Beskriv sårbarheter i webbplatsen och vilka åtgärder du har vidtagit mot dem. |
+| Använda fackspråk | Använd begrepp som session, förberedd fråga, hash, teckenkodning, REST API och MVC när du redovisar. |
 
-8.  Teckenkodning. Begrepp, standarder och handhavande.
+## Betygskriterier
 
-9.  Kodning och dokumentation enligt vedertagen praxis för vald teknik.
+Betyget på kursens praktiska delar grundar sig på slutprojektet. Skolverkets kriterier skiljer mellan nivåerna så här:
 
-10. Applikationsarkitektur och separation av olika slags logik.
+- **Förklara tekniken:** E beskriver översiktligt. C beskriver utförligt. A beskriver utförligt och nyanserat.
+- **Planera och utvärdera:** E gör en enkel projektplan, en enkel dokumentation och en enkel utvärdering. C gör en genomarbetad plan som beskriver även arkitekturen, en noggrann dokumentation och en nyanserad utvärdering. A reviderar dessutom planen vid behov och beskriver mjukvarugränssnitten. A dokumenterar även utförligt och föreslår förbättringar.
+- **Separera logik:** E skiljer presentationslogiken från övrig logik i begränsad utsträckning och utvecklar i samråd med handledaren. C och A skiljer logiken åt och utvecklar efter samråd.
+- **Strukturera och skriva kod:** E skriver delvis läsbar, översiktligt kommenterad kod. C följer en given kodstandard och kontrollerar kvaliteten med några tester. A kommenterar utförligt och håller god kvalitet. Kvaliteten kontrolleras med flera tester, även manuella.
+- **Lagra data:** E lagrar data mellan sidvisningar på ett enkelt sätt. C lagrar data permanent på ett enkelt sätt. A driver en helt databaserad webbplats eller en jämförbart avancerad produkt med en datalagring av viss komplexitet.
+- **Identifiera hot:** E identifierar ett fåtal hot och vidtar enkla åtgärder. C identifierar hot och vidtar åtgärder. A identifierar flera hot och vidtar avancerade åtgärder.
+- **Använda fackspråk:** E använder enkel terminologi med viss säkerhet. C använder terminologi med viss säkerhet. A använder terminologi med säkerhet.
 
-11. Kvalitetssäkring av dynamiska webbapplikationers funktionalitet, säkerhet och kodkvalitet.
+## Läs mer
 
-12. Grundläggande säkerhet och sätt att identifiera hot och sårbarheter samt hur attacker kan motverkas genom effektiva åtgärder.
-
-Förmågor som tränas på momentet
-
-<table>
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 27%" />
-<col style="width: 28%" />
-<col style="width: 26%" />
-</colgroup>
-<tbody>
-<tr>
-<td><blockquote>
-<p><strong>Förmåga/Kunskap</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg E</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg C</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Betyg A</strong></p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p><strong>Teknik och betydelse</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>översiktligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven beskriver <strong>utförligt och nyanserat</strong> tekniken bakom dynamiska webbplatser och hur de samspelar med olika tekniker på webben.</p>
-</blockquote></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Planering, dokumentation och utvärdering</p>
-</blockquote></td>
-<td><blockquote>
-<p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>översiktligt</strong> applikationens funktion.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation.</p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> applikationens funktion <strong>och arkitektur</strong>.</p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p></td>
-<td><blockquote>
-<p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt webbapplikation. <strong>Vid behov reviderar eleven planen.</strong></p>
-<p>I projektplanen beskriver eleven <strong>utförligt</strong> och nyanserat applikationens funktion, <strong>arkitektur och mjukvarugränssnitt.</strong></p>
-</blockquote>
-<p>När arbetet är utfört gör eleven en <strong>noggrann och utförlig</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat <strong>samt ger förslag på hur arbetet kan förbättras</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationsarkitektur, separation av logik</p>
-</blockquote></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare applikationen där presentations­logiken <strong>i begränsad utsträckning</strong> är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-<td><p>Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare applikationen där presentations­logiken är skild från applikationens övriga logik.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Utveckla applikationer enligt standarder och riktlinjer för god praxis</p>
-</blockquote></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>i begränsad utsträckning</strong> är <strong>läsbar</strong> och <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis.</p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>översiktligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>tillfredsställande</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>några tester.</strong></p></td>
-<td><p>I arbetet utvecklar eleven kod som <strong>följer en given kodningsstandard</strong> och är <strong>utförligt</strong> kommenterad.</p>
-<p>Produkten är av <strong>god</strong> kvalitet och följer etablerad god praxis. <strong>Detta kontrollerar eleven med hjälp av</strong> <strong>flera tester,</strong> <strong>även manuella.</strong></p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Applikationslogik för såväl server- som klientsidan</p>
-</blockquote></td>
-<td><p>Applikationen uppvisar <strong>enkel</strong> funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>datapersistens mellan sidvisningar</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering och tillhandahåller en <strong>enkel</strong> lösning för <strong>permanent datalagring</strong>.</p></td>
-<td><p>Applikationen uppvisar funktionalitet med ett språk för webbserver­programmering <strong>för att driva en helt databaserad webbplats eller en jämförbart avancerad produkt</strong> och tillhandahåller en lösning <strong>med viss komplexitet</strong> för <strong>permanent datalagring</strong>.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Identifiera och motarbeta attacker genom effektiva åtgärder.</p>
-</blockquote></td>
-<td><p>Eleven identifierar ett <strong>fåtal</strong> sårbarheter eller hot och vidtar <strong>enkla</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar sårbarheter eller hot och vidtar åtgärder för att förhindra att produkten utnyttjas.</p></td>
-<td><p>Eleven identifierar <strong>flera</strong> sårbarheter eller hot och vidtar <strong>avancerade</strong> åtgärder för att förhindra att produkten utnyttjas.</p></td>
-</tr>
-<tr>
-<td><blockquote>
-<p>Kommunikation</p>
-</blockquote></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet enkel</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med viss säkerhet</strong> terminologi.</p></td>
-<td><p>När eleven kommunicerar med andra använder hon eller han <strong>med säkerhet</strong> terminologi.</p></td>
-</tr>
-</tbody>
-</table>
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).

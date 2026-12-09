@@ -11,6 +11,7 @@ Kursen kan läsas med Node.js, Express och EJS i stället för PHP. Veckor, mate
 - [4 Mer säkerhet](04-sakerhet/README.md)
 - [5 Databashantering](05-databashantering/README.md)
 - [6 Node.js, Express och MariaDB](06-nodejs-och-mariadb/README.md)
+- [7 Slutprojekt](07-slutprojekt/README.md)
 
 [API med Express](06-api-med-express/README.md) är det tidigare Node.js-alternativet i moment 6. Databasexemplen bygger på [Databashantering i moment 5](../php/05-databashantering/README.md).
 
