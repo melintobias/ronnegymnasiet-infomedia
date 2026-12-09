@@ -49,13 +49,42 @@ Skapa ett formulär med ett textfält och två lösenordsfält. Kontrollera vid 
 
 Skapa en sida enligt DOM-trädet. Bygg noder med heldragen kant i HTML. Lägg till noder med prickad kant med JavaScript och ge varje nytt element textinnehåll. Använd gärna `prepend()` för `h2`-elementet. Se [Skapa HTML-element dynamiskt med JavaScript](js-grunder.md#skapa-html-element-dynamiskt-med-javascript).
 
-![DOM-trä för uppgift 6. Heldragna rutor visar HTML-element och prickade rutor visar element som läggs till med JavaScript.](../.img/03-javascript/uppgifter-dom-trad.png)
+```mermaid
+flowchart TD
+    html --- head
+    html --- body
+    body --- header
+    body --- main
+    body --- footer
+    main --- h2
+    main --- s1[section]
+    main --- s2[section]
+    main --- s3[section]
+    classDef prickad stroke-dasharray:2 2
+    class h2,s2,s3 prickad
+```
 
 ### Uppgift 7
 
 Bygg sidan enligt det andra DOM-trädet. Skapa noder med heldragen kant i HTML och noder med prickad kant med JavaScript. Ge alla nya element textinnehåll och lägg till dem först när användaren klickar på ett element på sidan.
 
-![DOM-trä för uppgift 7. Heldragna rutor visar HTML-element och prickade rutor visar element som läggs till vid klick.](../.img/03-javascript/uppgifter-dom-trad-klick.png)
+```mermaid
+flowchart TD
+    html --- head
+    html --- body
+    body --- header
+    body --- main
+    body --- footer
+    main --- h2
+    main --- s1[section]
+    main --- s2[section]
+    main --- s3[section]
+    s2 --- h3
+    s2 --- p1[p]
+    s2 --- p2[p]
+    classDef prickad stroke-dasharray:2 2
+    class h2,s2,s3,h3,p1,p2 prickad
+```
 
 ### Uppgift 8
 
