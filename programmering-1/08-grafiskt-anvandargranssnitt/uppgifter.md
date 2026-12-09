@@ -57,7 +57,7 @@ Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-
 
 Genomgången visar metoden `addDigit`, som tar emot siffran som text. Skriv i stället en metod som tar emot siffran som ett heltal och visar den i displayen:
 
-```text
+```java
 public void digitToDisplay(int digit) {
     // Din kod här
 }
@@ -65,7 +65,7 @@ public void digitToDisplay(int digit) {
 
 Sifferknapparnas händelselyssnare ska bara anropa den nya metoden. Så här ser det ut för knappen 7:
 
-```text
+```java
 buttonPanel.getB_7().addActionListener(e -> digitToDisplay(7));
 ```
 
@@ -97,7 +97,7 @@ Kopiera klassen `Person` till projektet från uppgift 5.
 
 Skapa en array med plats för 100 objekt av klassen `Person` och en variabel som håller reda på nästa lediga index. Deklarera dem som instansvariabler i fönsterklassen:
 
-```text
+```java
 private Person[] personArray = new Person[100];
 private int lastPos = 0;
 ```

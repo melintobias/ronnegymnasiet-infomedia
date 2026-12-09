@@ -116,13 +116,13 @@ Roboten ska
 
 I exemplet är motorerna kopplade till portarna B och C på EV3:an. När du skapar ett motorobjekt anger du vilken port motorn är kopplad till:
 
-```text
+```java
 RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
 ```
 
 Motorerna börjar rotera när du anropar `forward()`:
 
-```text
+```java
 rightMotor.forward();
 leftMotor.forward();
 ```
@@ -135,7 +135,7 @@ Delay.msDelay(tid i ms);
 
 Hela programmet:[^lejos]
 
-```text
+```java
 import lejos.hardware.motor.EV3LargeRegulatedMotor;
 import lejos.hardware.port.MotorPort;
 import lejos.robotics.RegulatedMotor;
@@ -269,7 +269,7 @@ flowchart LR
 
 När du skapade ett motorobjekt i [exemplet med roboten](#exempel-kör-och-sväng) skickade du med vilken port motorn är kopplad till. Det du skickar med går till klassens konstruktor.
 
-```text
+```java
 RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
 ```
 
@@ -277,7 +277,7 @@ RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
 
 En konstruktor har samma namn som klassen och ingen returtyp, inte ens `void`. Om klassen saknar konstruktor skapar Java en tom konstruktor utan parametrar. För klassen `Person` ser den ut så här, men den syns inte i koden:
 
-```text
+```java
 public Person() { }
 ```
 
@@ -363,14 +363,14 @@ public class Person {
 
 Eftersom `age` är `private` går det inte längre att skriva:
 
-```text
+```java
 person1.age = 52;
 System.out.println(person1.age);
 ```
 
 I stället skriver du:
 
-```text
+```java
 person1.setAge(33);
 System.out.println(person1.getAge());
 ```
@@ -388,13 +388,13 @@ Två frågor återstår:
 
 En klass är en ritning till ett objekt, så det borde inte gå. Med klassen `Person` går det inte heller. Men i [exemplet med roboten](#exempel-kör-och-sväng) skrev vi
 
-```text
+```java
 Delay.msDelay(3000);
 ```
 
 för att pausa programmet. `Delay` är en klass och `msDelay` en metod i klassen. I API-dokumentationen för leJOS deklareras metoden så här:
 
-```text
+```java
 public static void msDelay(long period)
 ```
 

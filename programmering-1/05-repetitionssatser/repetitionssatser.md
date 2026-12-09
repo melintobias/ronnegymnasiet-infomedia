@@ -182,7 +182,7 @@ Programmet har tre delar:
 
 Inläsningen, där användaren väljer om hen ska fortsätta eller avsluta, kan se ut så här:
 
-```text
+```java
 do {
     ...
     System.out.print("\nVill du fortsätta (j/n)? ");

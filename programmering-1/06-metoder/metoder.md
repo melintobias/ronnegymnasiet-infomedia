@@ -412,7 +412,7 @@ Ett alternativ, men sämre, är att göra `length` till en klassvariabel som är
 
 En förkortad version visar ändringarna:
 
-```text
+```java
 public class AverageInput {
     /** Klassvariabel, synlig i hela klassen */
     static int length = 0;

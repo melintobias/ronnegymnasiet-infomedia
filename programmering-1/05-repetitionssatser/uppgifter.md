@@ -66,7 +66,7 @@ Gör klart programmet nedan så att det skriver ut innehållet i arrayen
 1. i ordning, `array[0]`, `array[1]` och så vidare.
 2. i omvänd ordning, med det sista talet först.
 
-```text
+```java
 public class ReverseArray {
 
     public static void main(String[] args) {
