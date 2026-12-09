@@ -164,8 +164,9 @@
         {
           "id": "webbutveckling-1/01-introduktion/terminologi-och-begrepp-i-kursen",
           "titel": "Terminologi och begrepp i kursen",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "typ": "Instuderingsfrågor",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/01-introduktion/terminologi-och-begrepp.md",
           "källor": [
             {
               "titel": "Källa",

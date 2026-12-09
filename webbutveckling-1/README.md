@@ -29,6 +29,6 @@ Veckorna och proven följer [kursplaneringen för HT 2026–VT 2027](planering.m
 ### Dokument
 
 - [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) innehåller kursens centrala innehåll och betygskriterier.
-- [Terminologi och begrepp](https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit) samlar de begrepp som proven tar upp.
+- [Terminologi och begrepp](01-introduktion/terminologi-och-begrepp.md) samlar de begrepp som proven tar upp.
 
 [^mp1]: Miniprojekt 1 lämnas in vecka 47.

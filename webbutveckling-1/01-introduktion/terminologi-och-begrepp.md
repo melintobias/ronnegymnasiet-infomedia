@@ -1,125 +1,71 @@
-## Moment 1, Introduktion
+---
+titel: Terminologi och begrepp i kursen
+kurs: webbutveckling-1
+moment: 01-introduktion
+typ: instuderingsfrågor
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [terminologi, repetition]
+---
 
-- Klient/Server (hårdvara, mjukvar)
+# Terminologi och begrepp i kursen
 
-- IP-adress
+_Webbutveckling 1 · Moment 1 · Introduktion · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Domännamn, toppdomän. subdomän
+Använd listan för att repetera. Försök förklara varje begrepp med egna ord och ge ett exempel.
 
-- DNS, dnsserver + rotdnsserver
+## Moment 1 · Introduktion
 
-- Kommunikationsprotokollen\
-  http, https, ftp, ftps
+- Klient och server som både maskinvara och programvara.
+- IP-adress, port, domännamn, toppdomän, subdomän, DNS, DNS-server och rotnamnserver.
+- HTTP, HTTPS, FTP och FTPS.
+- Integrerad utvecklingsmiljö (IDE), HTML och CSS.
+- Dokumentobjektsmodellen (DOM) och sambandet mellan föräldra- och barnelement.
+- Klientskript, serverskript, JavaScript, AJAX, API och JSON.
+- Git, lokalt repo, fjärr-repo, gren, sammanslagning, `git push`, `git pull`, GitHub och Gitea.
 
-- Portar
+## Moment 2 · HTML-grunder
 
-- IDE
+- Sökmotoroptimering (SEO), semantisk HTML, element, taggar och attribut.
+- Dokumenttypsdefinition (DTD), kompatibilitetsläge (*quirks mode*) och teckenkodningarna ASCII, ISO-8859-1, Windows-1252 och UTF-8.
+- W3C.
+- Vilket slags innehåll de vanliga HTML-elementen representerar. Ljud, video och grafikelement ingår inte i den här repetitionen.
 
-- HTML
+## Moment 3 · CSS-grunder
 
-- CSS
+- Progressiv förbättring, lådmodellen och pseudoklasser.
+- Typsnittsfamiljerna serif och sans-serif.
+- Textelement som ligger på samma rad (*inline*) och element som bildar block (*block*).
 
-- DOM, förälder barn
+## Moment 4 · Responsiv webbdesign
 
-- Klientskript/Serverskript, JavaScript
+- Responsiv webbdesign, flytande rutnät (*fluid grid*), *mobile first* och *desktop first*.
+- Marginalkollaps (*margin collapse*) och beräkning av rutors bredd i ett flytande rutnät.
 
-- AJAX
+## Moment 5 · Versionshantering[^ordning]
 
-- API
+- Git, lokalt repo, fjärr-repo, gren och sammanslagning.
+- `git push`, `git pull`, GitHub och Gitea.
 
-- JSON
+## Moment 6 · DOM och JavaScript
 
-- Git
+- DOM och sambandet mellan föräldra- och barnelement.
+- Klientskript, ECMAScript och JavaScript.
+- Händelselyssnare och formulär.
 
-- Lokalt repository
+## Moment 7 · Lagar och bestämmelser
 
-- Remote repository
+Begrepp för momentet finns i [genomgången](../07-lagar-och-bestammelser/lagar-och-bestammelser.md).
 
-- branch
+Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-- merge
+## Läs mer
 
-- push
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-- pull
-
-- GitHub
-
-- Gitea
-
-## Moment 2, Grunderna i HTML 5
-
-- SEO
-
-- Semantisk html
-
-- Element/tagg
-
-- Attribut
-
-- DTD, quirks mode
-
-- Teckenkodning: ASCII, ISO-8859-1, Windows-1252, UTF-8
-
-- W3C
-
-- Förstå vilket innehåll de vanligaste html-elementen representerar.\
-  (Ej media- och grafikelement, kap 3.3)
-
-## Moment 3, Grunderna i CSS 3
-
-- Progressiv förbättring
-
-- Lådmodellen
-
-- Typsnittsfamiljerna serif och sans-serif
-
-- Pseudoklass
-
-- Inline- och block-element
-
-## Moment 4, Responsiv Webbdesign
-
-- Responsiv webbdesign
-
-- Fluid-grid
-
-- Mobile-First
-
-- Desktop-first
-
-- Margin-collapse
-
-- Beräkning av box-bredd i fluid-grid-system.
-
-## Moment 5, JavaScript och DOM
-
-- DOM, förälder barn
-
-- Klientskript, EcmaScript/JavaScript
-
-- händelselyssnare
-
-- Formulär
-
-## Moment 6, Versionshantering
-
-- Git
-
-- Lokalt repository
-
-- Remote repository
-
-- branch
-
-- merge
-
-- push
-
-- pull
-
-- GitHub
-
-- Gitea
-
-## Moment 7, Lagar och bestämmelser
+[^ordning]: Originalet hade JavaScript och DOM som moment 5 och versionshantering som moment 6. Begreppen följer här kursens nuvarande ordning.
