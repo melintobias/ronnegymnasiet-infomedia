@@ -759,7 +759,9 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/m0-teori-med-docker",
               "titel": "M0 Teori med Docker",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md",
+              "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker",
               "källor": [
                 {
                   "titel": "Källa",
