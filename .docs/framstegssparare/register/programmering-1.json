@@ -1001,23 +1001,9 @@
         {
           "id": "programmering-1/03-selektioner-och-felhantering/koder-till-filmen-m-3-1-selektioner",
           "titel": "Koder till filmen “M 3.1 Selektioner”",
-          "typ": "Resurs",
-          "läge": "kvar",
-          "källor": [
-            {
-              "titel": "Källa",
-              "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNX05UZGdIaUJzMUk/view?usp=sharing"
-            },
-            {
-              "titel": "Kursplanering i repot",
-              "fil": "programmering-1/planering.md"
-            },
-            {
-              "titel": "Ärende #5",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/5"
-            }
-          ],
-          "anteckning": "Originalet kräver inloggning. Hämta koden med behörighet och jämför den med det migrerade materialet."
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-1/03-selektioner-och-felhantering/m-3-1-selektioner",
+          "anteckning": "Drive-filen 0BwuO1EwfSGcNX05UZGdIaUJzMUk är samma film som M 3.1 Selektioner och innehåller ingen kod."
         },
         {
           "id": "programmering-1/03-selektioner-och-felhantering/m-3-2-jamfora-strangar",
