@@ -1,276 +1,318 @@
-**Node.js** är en exekveringsmiljö (runtime environment) som gör det möjligt att köra JavaScript utanför webbläsaren, direkt på en webbserver. Skillnaden mot vanlig klient-JavaScript, som körs i besökarens webbläsare, är att serverkoden körs på webbservern innan sidan skickas iväg. När en webbsida laddas in av webbläsaren har serverkoden redan körts och genererat färdig HTML som sedan levereras till klienten.
+---
+titel: Introduktion till Node.js och Docker
+kurs: webbserverprogrammering-1
+moment: 00-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, docker, docker-compose, webbserver, klient-server]
+---
 
-Tillsammans med ramverket **Express** (som hanterar webbanrop och adresser) och mallverktyget **EJS** (Embedded JavaScript, som låter oss bädda in variabler och logik i HTML-sidor) bygger vi dynamiska webbapplikationer.
+# Introduktion till Node.js och Docker
 
-Detta avsnitt är endast tänkt som en orientering i vad serverprogrammering är och hur det fungerar.
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-## 1. Installation av webbserver på datorn
+**Node.js** är en exekveringsmiljö[^exekveringsmiljo] som kör JavaScript utanför webbläsaren, till exempel på en webbserver. Klient-JavaScript körs i besökarens webbläsare. Serverkoden körs i stället på webbservern innan sidan skickas. När webbläsaren tar emot sidan har serverkoden redan skapat färdig HTML. [Om Node.js](https://nodejs.org/en/about).
 
-Eftersom serverskript körs på en webbserver behöver vi ha en webbserver lokalt på den egna datorn. Med den kan vi enkelt testa vår kod lokalt innan den publiceras.
+Tillsammans med ramverket **Express**, som tar emot anrop och styr adresserna, och mallverktyget **EJS** (_Embedded JavaScript_), som bäddar in variabler och logik i HTML-sidor, bygger vi dynamiska webbapplikationer. [Express](https://expressjs.com/) och [EJS](https://ejs.co/).
 
-### 1.1 Installera Docker och Docker-Compose
+Genomgången ger en översikt över vad serverprogrammering är och hur det fungerar.
 
-Om ni kopplar upp er med OpenVPN mot skolans interna nätverk krockar tyvärr de interna IP-adresserna med Dockers interna IP-nätverk. Detta åtgärdas under konfigureringen nedan.
+## Installera en webbserver på datorn
 
-**Linux, Manjaro:**
+Serverskript körs på en webbserver. Med en webbserver på den egna datorn kan du testa koden lokalt innan den publiceras.
 
-1.  Öppna terminalen och installera Docker samt Docker-Compose:\
-    sudo pacman -S docker docker-compose
+### Installera Docker och Docker Compose
 
-2.  Aktivera Docker-tjänsten:\
-    sudo systemctl enable --now docker
+Ansluter du till skolans nät med OpenVPN kan skolans interna IP-adresser krocka med Dockers interna nät. Det åtgärdas i steg 4 nedan.
 
-3.  Lägg till din användare i docker-gruppen så att du slipper skriva sudo (byt ut \<user\> mot ditt användarnamn):\
-    sudo gpasswd -a \<user\> docker\
-    newgrp docker
+På Linux (Manjaro):
 
-4.  Byt Dockers interna IP-nät i /etc/docker/daemon.json till 172.30.0.0/16:\
-    {\
-    "default-address-pools":\
-    \[ { "base": "172.30.0.0/16", "size": 24 } \]\
-    }\
-    och starta om Docker:\
-    sudo systemctl restart docker
+1. Öppna terminalen och installera Docker och Docker Compose:
 
-### 1.2 Vad är Docker och Docker-Compose?
+   ```sh
+   sudo pacman -S docker docker-compose
+   ```
 
-- **Docker:** Gör det möjligt att köra program och applikationer i en isolerad container, oberoende av vilket operativsystem du har på datorn.
+2. Starta Docker och låt det starta automatiskt med datorn:
 
-- **Docker-Compose:** Gör det möjligt att starta och koppla samman flera olika containrar samtidigt i ett internt nätverk med hjälp av en konfigurationsfil (docker-compose.yml).
+   ```sh
+   sudo systemctl enable --now docker
+   ```
 
-### 1.3 Webbserver med Docker-Compose
+3. Lägg till ditt användarkonto i gruppen `docker`, så slipper du skriva `sudo`.[^docker-grupp] `$USER` ersätts automatiskt med ditt användarnamn:
 
-Vår utvecklingsmiljö bygger på färdiga containrar som samverkar:
+   ```sh
+   sudo gpasswd -a $USER docker
+   newgrp docker
+   ```
 
-- **Node.js + Express + EJS:** Själva webbservern och vår applikationskod.
+4. Byt Dockers interna nät till `172.30.0.0/16` i `/etc/docker/daemon.json`. Behåll filens övriga inställningar:
 
-- **Nodemon:** Övervakar våra filer och startar automatiskt om servern varje gång vi sparar en ändring.
+   ```json
+   {
+     "default-address-pools": [{ "base": "172.30.0.0/16", "size": 24 }]
+   }
+   ```
 
-- **MariaDB:** Databashanterare (används i senare moment).
+   Starta sedan om Docker:
 
-- **phpMyAdmin:** Webbgränssnitt för att administrera databasen (nås på localhost:8080).
+   ```sh
+   sudo systemctl restart docker
+   ```
 
-- 
+   Hur du kontrollerar att adresserna inte krockar beskrivs i [Byt Dockers interna nät](../../php/00-introduktion/php-och-docker.md#byt-dockers-interna-nät).
 
-**Mappstrukturen i projektet:**
+På Windows och macOS installerar du [Docker Desktop](https://docs.docker.com/desktop/), där Docker Compose ingår.
 
-Hämta docker-miljön från [**<u>github.com/ByHe/docker-node-mysql-basic</u>**](http://github.com/ByHe/docker-node-mysql-basic) som en zip-fil. Packa upp och byt namn. Öppna mappen i VS Code. Inuti mappen www/ finns följande viktiga delar:
+### Docker och Docker Compose
 
-- server.js – Huvudfilen där webbservern och våra adresser (routes) styrs.
+- **Docker** kör program i en avskild _container_, oberoende av datorns operativsystem.
+- **Docker Compose** startar flera containrar samtidigt och kopplar ihop dem i ett internt nät. Inställningarna står i filen `docker-compose.yml`.
 
-- views/ – Här ligger våra EJS-mallar (HTML-sidor med inbäddad serverkod).
+### Webbservermiljön docker-node-mysql-basic
 
-- public/ – Publik mapp för statiska filer som webbläsaren hämtar direkt (CSS-filer, bilder och klient-JavaScript).
+Vår utvecklingsmiljö består av färdiga containrar som samverkar:
 
-**Starta och stoppa webbservern:**
+- **Node.js med Express och EJS:** webbservern och vår applikationskod.
+- **Nodemon:** övervakar filerna och startar om servern varje gång du sparar en ändring.
+- **MariaDB:** databashanteraren, som används i senare moment.
+- **phpMyAdmin:** webbgränssnitt för att administrera databasen. Du når det på `localhost:8080`.
 
-1.  Öppna terminalen i projektmappen och kör:\
-    docker compose up -d
+Hämta [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) från GitHub som en zip-fil, till exempel med **Code → Download ZIP**. Packa upp den och byt namn på mappen, till exempel till `webbserver-1`. Öppna mappen i VS Code. I mappen `www` finns:
 
-2.  Gå till webbläsaren och skriv in localhost i adressfältet.
+- **`server.js`:** huvudfilen, där webbservern och adresserna (_routes_) styrs.
+- **`views/`:** EJS-mallarna, alltså HTML-sidor med inbäddad serverkod.
+- **`public/`:** statiska filer som webbläsaren hämtar direkt, till exempel CSS-filer, bilder och klient-JavaScript.
 
-3.  För att stoppa webbservern när du är klar:\
-    docker compose down
+Portarna och databaslösenorden står i filen `.env` i projektmappen. För lokal utveckling bör du binda portarna till `127.0.0.1`, så att bara din egen dator når webbservern och phpMyAdmin:[^env]
 
-### 1.4 Testa egna sidor med serverskript
+```dotenv
+PORT=127.0.0.1:80
+PMA_PORT=127.0.0.1:8080
+```
 
-I Express styr vi i server.js vilken EJS-mall som ska visas när besökaren går till en viss adress (route).
+### Starta och stoppa webbservern
 
-1.  Skapa filen www/views/test.ejs med följande innehåll:\
-    \<!doctype html\>\
-    \<html lang="sv"\>\
-    \<head\>\
-    \<meta charset="utf-8"\>\
-    \<title\>Node.js - TEST\</title\>\
-    \</head\>\
-    \<body\>\
-    \<h1\>Node.js & EJS - TEST\</h1\>\
-    \<h2\>Hello Node \<%= version %\>\</h2\>\
-    \</body\>\
-    \</html\>
+1. Öppna terminalen i projektmappen och starta webbservern:
+
+   ```sh
+   docker compose up -d
+   ```
+
+   Första gången laddas containrarna ned och npm-paketen installeras, vilket tar en stund.
 
-2.  Lägg till en route i www/server.js som lyssnar på /test:\
-    app.get('/test', (req, res) =\> {\
-    res.render('test', { version: process.version });\
-    });
+2. Skriv `localhost` i webbläsarens adressfält.
+3. Stoppa webbservern när du är klar:
 
-3.  Öppna webbläsaren och gå till localhost/test. Välj sedan *Visa sidkälla* i webbläsaren. Lägg märke till att du inte ser någon EJS- eller serverkod – bara den färdiga HTML-koden!
-
-## 2. Grunderna i Node.js, Express och EJS
-
-### 2.1 Skillnader mellan klient- och serverprogrammering
-
-Eftersom vi använder JavaScript både i webbläsaren (klienten) och i Node.js (servern) är syntaxen densamma, men hur koden körs och levereras skiljer sig åt:
-
-- På servern har vi inte tillgång till document.getElementById() eller window, eftersom det inte finns någon webbläsare på servern.
-
-- Istället tar Express emot en förfrågan (req = request) och skickar tillbaka ett svar (res = response).
-
-- I EJS-filer (.ejs) skriver vi vanlig HTML och bäddar in data med \<%= variabel %\> (skriver ut värdet) eller \<% kod %\> (kör JavaScript-logik som if-satser och loopar).
-
-**Exempel i server.js:**
-
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>app.get('/', (req, res) =&gt; {</p>
-<p>res.render('index');</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-**Exempel i views/index.ejs:**
-
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang="sv"&gt;&lt;meta charset="utf-8"&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Node-test&lt;/h1&gt;</p>
-<p>&lt;p&gt;</p>
-<p>&lt;% // Logik</p>
-<p>const tal1 = 5;</p>
-<p>const tal2 = 10;</p>
-<p>const sum = tal1 + tal2;</p>
-<p>%&gt;</p>
-<p>&lt;!-- Utskrift --&gt;</p>
-<p>&lt;%= tal1 %&gt; + &lt;%= tal2 %&gt; = &lt;%= sum %&gt;</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-### \
-2.2 Processen
-
-1.  En webbläsare (klienten) anropar adressen localhost/ på servern.
-
-2.  Express tar emot anropet i sin route, utför beräkningen (5 + 3 = 8) och ber EJS rendera mallen index.ejs.
-
-3.  EJS byter ut alla \<%= ... %\>-taggar mot deras värden och skapar ett rent HTML-dokument: \<p\>5 + 3 = 8\</p\>.
-
-4.  HTML-dokumentet skickas tillbaka till webbläsaren. Själva beräkningen och koden förblir helt osynlig för besökaren.
-
-### 2.3 Formulär med Express och EJS
-
-I Webbutveckling 1 kopplade vi formulär till klient-JavaScript. Nu skickar vi istället formulärdata till servern via HTTP-metoden POST.
-
-**Formuläret (views/quiz.ejs):**
-
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!doctype html&gt;</p>
-<p>&lt;html lang="sv"&gt;</p>
-<p>&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Matematik-test&lt;/h1&gt;</p>
-<p>&lt;form action="/evaluate" method="post"&gt;</p>
-<p>&lt;fieldset&gt;</p>
-<p>&lt;legend&gt;Frågor&lt;/legend&gt;</p>
-<p>&lt;label&gt;4 + 5 = &lt;/label&gt; &lt;input type="text" name="q1"&gt;&lt;br&gt;</p>
-<p>&lt;label&gt;3 x 5 = &lt;/label&gt; &lt;input type="text" name="q2"&gt;&lt;br&gt;</p>
-<p>&lt;input type="submit" value="Rätta"&gt;</p>
-<p>&lt;/fieldset&gt;</p>
-<p>&lt;/form&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-**Mottagande route i server.js:**
-
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>app.post('/evaluate', (req, res) =&gt; {</p>
-<p>res.render('evaluate',{</p>
-<p>q1: req.body.q1,</p>
-<p>q2: req.body.q2</p>
-<p>});</p>
-<p>});</p></td>
-</tr>
-</tbody>
-</table>
-
-**Resultatsidan (views/evaluate.ejs):**
-
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p>&lt;!doctype html&gt;</p>
-<p>&lt;html&gt;</p>
-<p>&lt;head lang="sv"&gt;&lt;/head&gt;</p>
-<p>&lt;body&gt;</p>
-<p>&lt;h1&gt;Matematiktest&lt;/h1&gt;</p>
-<p>&lt;h2&gt;Resultat&lt;/h2&gt;</p>
-<p>&lt;%</p>
-<p>const ans1 = q1; // Se server.js</p>
-<p>const ans2 = q2; // Se server.js</p>
-<p>let points = 0;</p>
-<p>if(ans1 == 9)</p>
-<p>points++;</p>
-<p>if(ans2 == 15)</p>
-<p>points++;</p>
-<p>%&gt;</p>
-<p>&lt;p&gt;</p>
-<p>Du fick &lt;%= points %&gt; av 2 poäng.</p>
-<p>&lt;/p&gt;</p>
-<p>&lt;/body&gt;</p>
-<p>&lt;/html&gt;</p></td>
-</tr>
-</tbody>
-</table>
-
-Fördelen med att rätta testet på servern i Node.js istället för i klient-JavaScript är att användaren inte kan öppna webbläsarens utvecklarverktyg och tjuvkika på de rätta svaren.
-
-## 3. Hur används serverskript?
-
-Ofta används serverskript tillsammans med en databashanterare för att hämta och spara information och bygga upp personliga webbsidor – exempelvis i ett socialt nätverk:
-
-- **Inloggning:** Användaren skickar användarnamn och lösenord via ett formulär (POST) till en route på servern. Servern kontrollerar uppgifterna mot databasen, skapar en session/cookie som minns vem du är, och renderar ditt personliga flöde.
-
-- **Statusuppdatering:** Texten skickas till servern, som kombinerar inlägget med ditt användar-ID från sessionen och sparar allt i databasen innan startsidan laddas om med det nya inlägget.
-
-- **Kommentarer:** Kommentaren skickas tillsammans med ett dolt fält (hidden) eller URL-parameter som talar om vilket inlägg som kommenteras, så att databasen kan koppla ihop kommentar, inlägg och författare.
-
-## 
-
-## 4. Exekveringsmiljö (Klient vs. Server)
-
-Exekveringsmiljö (runtime environment) handlar om *var* din kod körs. Eftersom vi nu skriver JavaScript både i webbläsaren och på servern är det extra viktigt att skilja på miljöerna:
-
-| **Klient-JavaScript (Webbläsaren / Front-end)** | **Server-JavaScript (Node.js / Back-end)** |
-|----|----|
-| Avlastar servern eftersom koden körs på användarens dator. | Avlastar svaga klienter (t.ex. mobiler eller Chromebooks). |
-| Kan uppdatera sidan dynamiskt utan att ladda om den. | Resultatet är oberoende av användarens webbläsare. |
-| Koden är synlig för alla i webbläsaren. | Koden och databasanslutningar är dolda på servern (säkerhet). |
-
-\
-5. Back-end och Front-end
--------------------------
-
-- **Front-end:** Utveckling mot klientsidan – det användaren ser och interagerar med i webbläsaren (HTML, CSS och klient-JavaScript).
-
-- **Back-end:** Utveckling på serversidan med Node.js, Express, EJS och databashanterare (MariaDB), inklusive servermiljö och säkerhet.
+   ```sh
+   docker compose down
+   ```
+
+Mallens README beskriver hur du ser serverns logg och byter port om en port redan används. Fler tips finns i [När Docker krånglar](../../php/00-introduktion/php-och-docker.md#när-docker-krånglar).
+
+### Testa egna sidor med serverskript
+
+I `server.js` bestämmer du vilken EJS-mall som visas när besökaren går till en viss adress (_route_).
+
+1. Skapa filen `www/views/test.ejs` med följande innehåll:
+
+   ```ejs
+   <!doctype html>
+   <html lang="sv">
+     <head>
+       <meta charset="utf-8">
+       <title>Node.js-test</title>
+     </head>
+     <body>
+       <h1>Node.js-test</h1>
+       <h2>Hej Node.js <%= version %></h2>
+     </body>
+   </html>
+   ```
+
+2. Lägg till en route i `www/server.js`, före raden `app.listen`, som lyssnar på `/test`:
+
+   ```js
+   app.get('/test', (req, res) => {
+     res.render('test', { version: process.version })
+   })
+   ```
+
+3. Gå till `localhost/test` i webbläsaren. Nodemon har redan startat om servern.
+4. Visa sidans källkod. Du ser ingen EJS- eller serverkod, bara den färdiga HTML-koden.
+
+## Grunderna i Node.js, Express och EJS
+
+### Skillnader mellan klient- och serverprogrammering
+
+Vi använder JavaScript både i webbläsaren (klienten) och i Node.js (servern). Syntaxen är densamma, men koden körs och levereras på olika sätt:
+
+- På servern finns ingen webbläsare. Därför finns inte `document.getElementById()` eller `window`.
+- Express tar i stället emot en förfrågan (`req`, _request_) och skickar tillbaka ett svar (`res`, _response_).
+- I EJS-filer (`.ejs`) skriver du vanlig HTML och bäddar in data med `<%= variabel %>`, som skriver ut värdet, eller `<% kod %>`, som kör JavaScript-logik som villkor och loopar. [EJS-taggar](https://ejs.co/#docs).
+
+Exempel i `server.js`:
+
+```js
+app.get('/summa', (req, res) => {
+  res.render('summa')
+})
+```
+
+Exempel i `views/summa.ejs`:[^summa]
+
+```ejs
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Node.js-test</title>
+  </head>
+  <body>
+    <h1>Node.js-test</h1>
+    <%
+    const tal1 = 5
+    const tal2 = 3
+    const summa = tal1 + tal2
+    %>
+    <p><%= tal1 %> + <%= tal2 %> = <%= summa %></p>
+  </body>
+</html>
+```
+
+### Från EJS-mall till HTML
+
+```mermaid
+sequenceDiagram
+    participant K as Webbläsare (klient)
+    participant S as Express med EJS
+    K->>S: Begär /summa
+    S->>S: Renderar summa.ejs
+    S-->>K: Skickar resultatet (bara HTML)
+```
+
+1. Webbläsaren (klienten) anropar adressen `localhost/summa` på servern.
+2. Express tar emot anropet i sin route och ber EJS rendera mallen `summa.ejs`. Beräkningen 5 + 3 = 8 görs i mallen.
+3. EJS byter ut alla `<%= … %>`-taggar mot deras värden och skapar ett rent HTML-dokument med raden `<p>5 + 3 = 8</p>`.
+4. HTML-dokumentet skickas tillbaka till webbläsaren. Beräkningen och koden syns aldrig för besökaren.
+
+### Formulär med Express och EJS
+
+I Webbutveckling 1 kopplade vi formulär till klient-JavaScript. Nu skickar vi i stället formulärdata till servern med HTTP-metoden `POST`.
+
+Formuläret i `views/quiz.ejs`:
+
+```html
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Matematiktest</title>
+  </head>
+  <body>
+    <h1>Matematiktest</h1>
+    <form action="/evaluate" method="post">
+      <fieldset>
+        <legend>Frågor</legend>
+        <label>4 + 5 = <input type="text" name="q1" inputmode="numeric"></label>
+        <br>
+        <label>3 × 5 = <input type="text" name="q2" inputmode="numeric"></label>
+        <br>
+        <input type="submit" value="Rätta">
+      </fieldset>
+    </form>
+  </body>
+</html>
+```
+
+Routerna i `server.js` visar formuläret och tar emot svaren:
+
+```js
+app.get('/quiz', (req, res) => {
+  res.render('quiz')
+})
+
+app.post('/evaluate', (req, res) => {
+  res.render('evaluate', {
+    svar1: req.body?.q1 ?? '',
+    svar2: req.body?.q2 ?? ''
+  })
+})
+```
+
+`req.body` innehåller formulärets fält med namnen `q1` och `q2`. Mallens `server.js` tolkar formulärdata med `express.urlencoded()`. `?.` och `??` ger en tom sträng om värdet saknas, till exempel om någon anropar `/evaluate` utan formuläret.[^body]
+
+Resultatsidan `views/evaluate.ejs`:
+
+```ejs
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <title>Matematiktest</title>
+  </head>
+  <body>
+    <h1>Matematiktest</h1>
+    <h2>Resultat</h2>
+    <%
+    let poang = 0
+    if (svar1 == 9) {
+      poang++
+    }
+    if (svar2 == 15) {
+      poang++
+    }
+    %>
+    <p>Du fick <%= poang %> av 2 möjliga.</p>
+  </body>
+</html>
+```
+
+Gå till `localhost/quiz` och testa. Fördelen med att rätta testet på servern är att användaren inte kan öppna webbläsarens utvecklarverktyg och se de rätta svaren.
+
+## Hur serverskript används
+
+Serverskript används ofta tillsammans med en databashanterare. Skripten hämtar och sparar information och bygger upp personliga webbsidor, till exempel i ett socialt nätverk:
+
+- **Inloggning:** Användaren skickar användarnamn och lösenord med ett formulär (`POST`) till en route på servern. Servern kontrollerar uppgifterna mot databasen, skapar en session med en cookie som minns vem du är och renderar ditt personliga flöde.
+- **Statusuppdatering:** Texten skickas till servern, som kopplar inlägget till ditt användar-id från sessionen och sparar det i databasen. Därefter laddas startsidan om med det nya inlägget.
+- **Kommentarer:** Kommentaren skickas tillsammans med ett dolt fält (`<input type="hidden">`) eller en URL-parameter som anger vilket inlägg som kommenteras. Då kan databasen koppla ihop kommentaren, inlägget och författaren.
+
+## Exekveringsmiljö
+
+Exekveringsmiljön är den plats där koden körs. När vi skriver JavaScript både i webbläsaren och på servern är det extra viktigt att hålla isär miljöerna.
+
+| Klient-JavaScript (webbläsaren, frontend) | Server-JavaScript (Node.js, backend) |
+| --- | --- |
+| Avlastar servern eftersom koden körs på användarens dator. | Avlastar klienter med begränsade resurser, till exempel mobiler och Chromebooks. |
+| Kan uppdatera sidan utan att ladda om den. | Resultatet är oberoende av användarens webbläsare. |
+| Koden syns för alla i webbläsaren. | Koden och databasanslutningarna stannar på servern, vilket ger bättre säkerhet. |
+
+## Backend och frontend
+
+- **Frontend** är utveckling för klientsidan, det användaren ser och använder i webbläsaren: HTML, CSS och klient-JavaScript.
+- **Backend** är utveckling på serversidan med Node.js, Express, EJS och databashanterare som MariaDB. Hit hör också servermiljön och säkerheten.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Kod och filer
+
+- [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic): Webbservermiljön med Node.js, Express, EJS, MariaDB och phpMyAdmin som används i kursen.
+
+[^exekveringsmiljo]: Kallas även körtidsmiljö, på engelska _runtime environment_.
+
+[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
+
+[^env]: `PORT` sätts in i raden `"${PORT:-80}:3000"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:3000"`. Med bara `PORT=80` kan även andra datorer i nätet nå webbservern. Mallen skickar med `.env` för att du ska komma igång snabbt. I riktiga projekt innehåller `.env` hemliga uppgifter och ska stå i `.gitignore`. Se [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+
+[^summa]: Tidigare hette mallen `index.ejs` och ersatte mallens startsida. I koden var `tal2` 10, medan förklaringen räknade med 5 + 3.
+
+[^body]: Mallen använder Express 4. I Express 5 är `req.body` `undefined` när anropet saknar data, och då behövs `?.`. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
