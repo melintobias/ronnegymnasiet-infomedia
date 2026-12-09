@@ -37,7 +37,19 @@
           "id": "extra/docker/installera-och-kom-igang-med-docker",
           "titel": "Installera och kom igång med Docker",
           "typ": "Hänvisning",
-          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/m0-teori-med-docker"
+          "hänvisning": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker",
+          "källor": [
+            {
+              "titel": "Original: Installera och kom igång med Docker",
+              "url": "https://docs.google.com/document/d/1V-AfeGh0ucq3Txcpkdz3sowElHufOwQyTVptnWo_9g8/edit"
+            }
+          ]
+        },
+        {
+          "id": "extra/docker/docker-mall-for-sveltekit-och-php",
+          "titel": "Docker-mall för SvelteKit och PHP",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-2/05-sveltekit-api/docker-mall-for-sveltekit-och-php"
         }
       ]
     },
@@ -51,7 +63,13 @@
           "id": "extra/frontend/sveltekit",
           "titel": "SvelteKit",
           "typ": "Hänvisning",
-          "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit"
+          "hänvisning": "webbutveckling-2/02-sveltekit/sveltekit",
+          "källor": [
+            {
+              "titel": "Original: SvelteKit Tutorial",
+              "url": "https://docs.google.com/document/d/12fEBUlL6htgr6S-dGB-hNfkRM8jqnkbz9GmpCwy7c8c/edit"
+            }
+          ]
         },
         {
           "id": "extra/frontend/sveltekit-och-api",
@@ -93,13 +111,25 @@
           "id": "extra/git/git-med-github",
           "titel": "Git med GitHub",
           "typ": "Hänvisning",
-          "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github"
+          "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github",
+          "källor": [
+            {
+              "titel": "Original: Grunderna i Git",
+              "url": "https://docs.google.com/document/d/1jdhyROUtcaYYGk1E2GffG3wxErGFN3dWE1WqskRp6JU/edit"
+            }
+          ]
         },
         {
           "id": "extra/git/github-med-ssh-nycklar",
           "titel": "GitHub med SSH-nycklar",
           "typ": "Hänvisning",
           "hänvisning": "webbutveckling-1/05-versionshantering/github-med-ssh-nycklar"
+        },
+        {
+          "id": "extra/git/git-med-ssh-film",
+          "titel": "Git med SSH-nyckel",
+          "typ": "Hänvisning",
+          "hänvisning": "webbutveckling-1/05-versionshantering/git-5-gitea-och-github-med-ssh-nycklar"
         },
         {
           "id": "extra/git/skolans-gitea",
@@ -190,6 +220,18 @@
           "titel": "Grafteori",
           "typ": "Hänvisning",
           "hänvisning": "programmering-2/01-repetition-av-java/grafteori"
+        },
+        {
+          "id": "extra/java/filmer-om-lankade-listor-och-grafteori",
+          "titel": "Filmer om länkade listor och grafteori",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/01-repetition-av-java/fordjupning-grafteori"
+        },
+        {
+          "id": "extra/java/grafik-och-spelbibliotek",
+          "titel": "Grafik- och spelbibliotek",
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/graphics"
         }
       ]
     },

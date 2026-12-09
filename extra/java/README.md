@@ -21,4 +21,4 @@ _Extra · Java_
 ### Kod och filer
 
 - [line-following](kod/line-following/): Programmet till Line following med Lego Mindstorms.
-- [Grafik- och spelbibliotek](../../programmering-2/02-spelprogrammering-del-1/README.md#kod-och-filer) finns i momentet om spelprogrammering i Programmering 2.
+- [Grafik- och spelbibliotek](../../programmering-2/02-spelprogrammering-del-1/kod/graphics/README.md) samlar dokumentation, bildfiler och exempel från Programmering 2.
