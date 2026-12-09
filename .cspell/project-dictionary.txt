@@ -102,6 +102,7 @@ Inno
 installerbar
 instansieras
 itslearning
+katalogtraversering
 klassökvägen
 kodavsnitt
 kodenhet
@@ -148,6 +149,7 @@ lösenordshashar
 lösenordshashen
 lösenordshashning
 maju
+malldelar
 mallfilerna
 Mallis
 Manjaros
