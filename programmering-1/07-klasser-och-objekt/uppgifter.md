@@ -155,7 +155,7 @@ Mät först vad sensorn ger för olika underlag. Använd rödljusläget, som i a
 
 **I korthet**
 
-```text
+```java
 EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
 SampleProvider red = colorSensor.getRedMode();
 float[] colorSample = new float[red.sampleSize()];

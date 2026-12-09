@@ -215,14 +215,14 @@ Så här kan algoritmen bli ett program.
 
 1. Skapa metoden `selectionSort`:
 
-   ```text
+   ```java
    public static void selectionSort(int[] array) {
    }
    ```
 
 2. Punkt 1, 2, 5 och 6 kan sammanfattas i en `for`-sats:
 
-   ```text
+   ```java
    public static void selectionSort(int[] array) {
        for (int pos = 0; pos < array.length - 1; pos++) {
        }

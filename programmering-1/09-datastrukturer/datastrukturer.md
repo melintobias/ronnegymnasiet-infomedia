@@ -301,7 +301,7 @@ Programmet har ett grafiskt användargränssnitt. Se [Grafiskt användargränssn
 
 3. Klicka på fliken ***Source*** och skapa en `HashMap` överst i klassen:
 
-   ```text
+   ```java
    public class CustomerRegister extends JFrame {
        private HashMap<String, String> customerMap = new HashMap<>();
        ...
@@ -309,7 +309,7 @@ Programmet har ett grafiskt användargränssnitt. Se [Grafiskt användargränssn
 
 4. Skapa en händelselyssnare för knappen ***Lägg till***:
 
-   ```text
+   ```java
    btnAdd.addActionListener(e -> {
        String key = tfSsn.getText();
        String value = tfName.getText();
@@ -322,7 +322,7 @@ Programmet har ett grafiskt användargränssnitt. Se [Grafiskt användargränssn
 
 5. Skapa en metod som tömmer textytan `txtCustomer` och skriver ut allt i `customerMap`. Placera den ovanför `main`.
 
-   ```text
+   ```java
    private void printCustomerList() {
        txtCustomer.setText("");
        for (String key : customerMap.keySet()) {
@@ -334,7 +334,7 @@ Programmet har ett grafiskt användargränssnitt. Se [Grafiskt användargränssn
 
 6. Skapa en händelselyssnare för knappen ***Ta bort***:
 
-   ```text
+   ```java
    btnDelete.addActionListener(e -> {
        String key = JOptionPane.showInputDialog(null,
                "Ange personnumret för kunden som ska tas bort.");
@@ -353,7 +353,7 @@ Så sparar du `customerMap` i filen `customer.dat`:[^resurser]
 
 **Spara**
 
-```text
+```java
 try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("customer.dat"))) {
     oos.writeObject(customerMap);
 } catch (IOException ex) {
@@ -367,7 +367,7 @@ Så läser du in filen till `customerMap`:[^unchecked]
 
 **Läsa in**
 
-```text
+```java
 try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("customer.dat"))) {
     @SuppressWarnings("unchecked")
     HashMap<String, String> saved = (HashMap<String, String>) ois.readObject();
@@ -412,7 +412,7 @@ classDiagram
 
 1. Lägg till klassen `Person` i projektet och skriv `implements Serializable` efter klassnamnet:
 
-   ```text
+   ```java
    public class Person implements Serializable {
        private static final long serialVersionUID = 1L;
    ```
@@ -425,7 +425,7 @@ classDiagram
 
 3. Klicka på fliken ***Source*** och ändra `HashMap` överst i klassen:
 
-   ```text
+   ```java
    public class CustomerRegister extends JFrame {
        private HashMap<String, Person> customerMap = new HashMap<>();
        ...
@@ -435,7 +435,7 @@ classDiagram
 
 4. Ändra händelselyssnaren för ***Lägg till***:
 
-   ```text
+   ```java
    btnAdd.addActionListener(e -> {
        String key = tfSsn.getText();
        Person customer = new Person(tfName.getText(), tfSsn.getText(), tfPhone.getText());
@@ -451,7 +451,7 @@ classDiagram
 5. Händelselyssnaren för ***Ta bort*** är densamma som förut.
 6. Ändra metoden `printCustomerList`:
 
-   ```text
+   ```java
    private void printCustomerList() {
        txtCustomer.setText("");
        for (String key : customerMap.keySet()) {

@@ -105,7 +105,7 @@ Högerklicka på knappen och välj ***Add event handler › action › actionPer
 
 Eclipse byter till fliken ***Source***. Koden för händelsen skriver du i metoden `actionPerformed`:
 
-```text
+```java
 JButton btnGo = new JButton("Kör");
 btnGo.addActionListener(new ActionListener() {
     public void actionPerformed(ActionEvent e) {
@@ -116,7 +116,7 @@ btnGo.addActionListener(new ActionListener() {
 
 WindowBuilder skriver händelselyssnaren som en anonym klass. Samma sak kan skrivas kortare med ett lambdauttryck:[^lambda]
 
-```text
+```java
 btnGo.addActionListener(e -> {
     // Din kod här
 });
@@ -139,7 +139,7 @@ När användaren klickar på ***Kör*** ska programmet hämta texten i textfält
 
 Komponenterna måste ha rätt namn (***Variable***). Knappen heter `btnGo`. Etiketten heter `lblOutput` och textfältet heter `txtName`. Namnen används som variabler i koden.
 
-```text
+```java
 btnGo.addActionListener(e -> {
     String name = txtName.getText();
     lblOutput.setText("Hej " + name);
@@ -158,7 +158,7 @@ Exemplet repeterar också typomvandling från text till tal. Allt som läses fr�
 
 1. Skapa metoden `celsiusToFahrenheit` i klassen:
 
-   ```text
+   ```java
    public double celsiusToFahrenheit(double celsius) {
        return 1.8 * celsius + 32;
    }
@@ -172,7 +172,7 @@ Exemplet repeterar också typomvandling från text till tal. Allt som läses fr�
 
 3. Ändra knappens händelselyssnare:
 
-   ```text
+   ```java
    btnGo.addActionListener(e -> {
        String celsiusTxt = txtCelsius.getText();
        double celsius = Double.parseDouble(celsiusTxt);
@@ -337,7 +337,7 @@ När användaren klickar på en siffra finns det två fall. Visar displayen `0` 
 
 Skriv en metod som lägger till en siffra, så slipper du upprepa samma kod för tio knappar:[^siffra]
 
-```text
+```java
 private void addDigit(String digit) {
     String displayTxt = jtfDisplay.getText();
     if (displayTxt.equals("0")) {
@@ -354,19 +354,19 @@ private void addDigit(String digit) {
 
 2. Anropa `addDigit` med rätt siffra för varje knapp:
 
-   ```text
+   ```java
    buttonPanel.getB_8().addActionListener(e -> addDigit("8"));
    ```
 
 3. Decimaltecknet läggs till sist i displayens text. Använd punkt, eftersom `Double.parseDouble` kräver det:[^punkt]
 
-   ```text
+   ```java
    jtfDisplay.setText(jtfDisplay.getText() + ".");
    ```
 
 4. Teckenknappen, **+/−**, tar bort minustecknet om texten börjar med ett. Annars sätter den ett minustecken först.
 
-   ```text
+   ```java
    String displayTxt = jtfDisplay.getText();
    if (displayTxt.startsWith("-")) {
        jtfDisplay.setText(displayTxt.substring(1));
@@ -377,7 +377,7 @@ private void addDigit(String digit) {
 
 5. För de fyra räknesätten är koden nästan likadan. Skapa först två instansvariabler överst i klassen. `mem` sparar värdet i displayen, och `operator` vilket räknesätt som ska användas (`'+'`, `'-'`, `'x'` eller `'/'`).
 
-   ```text
+   ```java
    public class Calculator extends JFrame {
        private double mem = 0.0;
        private char operator = '+';
@@ -385,7 +385,7 @@ private void addDigit(String digit) {
 
 6. Händelselyssnaren för addition:
 
-   ```text
+   ```java
    mem = Double.parseDouble(jtfDisplay.getText()); // Samma för alla räknesätt
    operator = '+';                                 // Ändras för varje räknesätt
    jtfDisplay.setText("0");                        // Samma för alla räknesätt
@@ -394,14 +394,14 @@ private void addDigit(String digit) {
 7. Gör likadant för −, x och /. Ändra bara raden med `operator`.
 8. Knappen **AC** skriver en nolla i displayen och nollställer `mem`:
 
-   ```text
+   ```java
    jtfDisplay.setText("0");
    mem = 0;
    ```
 
 9. Likhetstecknet, **=**, räknar ut resultatet beroende på `operator`:
 
-   ```text
+   ```java
    double displayValue = Double.parseDouble(jtfDisplay.getText());
    switch (operator) {
        case '+' -> mem += displayValue;

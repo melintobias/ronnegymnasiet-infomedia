@@ -45,7 +45,7 @@ Klassen har två motorer, en färgsensor och en `SampleProvider`, som läser mä
 
 `offset` ska lagra sensorns idealvärde, alltså värdet när sensorn står precis på linjens kant och ser hälften vitt och hälften svart.
 
-```text
+```java
 private final EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);
 private final SampleProvider light = lightSensor.getRedMode();
 private final UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);
@@ -59,7 +59,7 @@ private float offset;
 
 Först tänds sensorns röda lampa. Sensorn mäter sedan hur mycket av ljuset som reflekteras. Metoden `calibrate()` mäter svart och vitt underlag, och sist startar `drive()` roboten.[^konstruktor]
 
-```text
+```java
 public void run() {
     lightSensor.setFloodlight(Color.RED); // Tänder lampan
     calibrate();
@@ -71,7 +71,7 @@ public void run() {
 
 Mäter underlagets reflektion när sensorn står över vitt och sedan över svart underlag. Idealvärdet `offset` beräknas som medelvärdet av vitt och svart. Metoden använder `getAvgLightValue()` och `waitForUser()`.
 
-```text
+```java
 private void calibrate() {
     waitForUser("Calibrate WHITE!");
     float white = getAvgLightValue();
@@ -89,7 +89,7 @@ private void calibrate() {
 
 Läser fem värden från sensorn och returnerar medelvärdet. Det minskar påverkan av enstaka felavläsningar.
 
-```text
+```java
 private float getAvgLightValue() {
     final int NUMBER_OF_SAMPLES = 5;
     float[] sample = new float[light.sampleSize()];
@@ -107,7 +107,7 @@ private float getAvgLightValue() {
 
 Skriver ut meddelandet på skärmen, piper och väntar tills användaren trycker på Enter-knappen.
 
-```text
+```java
 private void waitForUser(String message) {
     if (message != null) {
         LCD.clear(1);
@@ -135,7 +135,7 @@ Sedan startar slingan, som avbryts när du håller in Escape-knappen. Effekten b
 
 Tänk på att `kp`, `ki` och `kd` måste trimmas in. Hur det går till står i nästa avsnitt.
 
-```text
+```java
 private void drive() {
     // Trimma de här värdena!
     float kp = 1f;
@@ -175,7 +175,7 @@ private static int limit(float power) {
 
 **main()**
 
-```text
+```java
 public static void main(String[] args) {
     new LineFollowingEV3().run();
 }
@@ -196,7 +196,7 @@ Originalets kommentar föreslår att börja kring `kp = 2.2`, `ki = 0.07` och `k
 
 Programmet kräver leJOS-biblioteket och kan bara köras på en EV3.[^lejos]
 
-```text
+```java
 import lejos.hardware.Button;
 import lejos.hardware.Sound;
 import lejos.hardware.lcd.LCD;
