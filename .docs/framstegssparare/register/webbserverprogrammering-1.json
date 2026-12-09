@@ -1578,7 +1578,10 @@
               "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/fardig-dockermiljo-till",
               "titel": "Färdig Dockermiljö till",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/kod/pagecontroller/README.md",
+              "hänvisning": "webbserverprogrammering-1/php/03-mallar-och-sessioner/pagecontroller",
+              "anteckning": "ByHe/pagecontroller (2ad1491) stämmer med den uppackade kopian i 6c20299. Den moderniserade mallen ligger i kod/pagecontroller.",
               "källor": [
                 {
                   "titel": "Källa",
