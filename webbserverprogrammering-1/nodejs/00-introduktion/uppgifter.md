@@ -1,79 +1,84 @@
-# 
+---
+titel: Uppgifter i introduktionen med Node.js
+kurs: webbserverprogrammering-1
+moment: 00-introduktion
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, docker, include, git]
+---
+
+# Uppgifter i introduktionen med Node.js
+
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introduktion till Node.js och Docker](nodejs-och-docker.md) innan du börjar.
 
 ## Teoriuppgifter
 
-1.  Varför behöver vi tillgång till en webbserver (Node.js + Express) när vi arbetar med serverskript?
-
-2.  Förklara hela processen när en webbläsare anropar en route i Express som renderar en EJS-sida.
-
-3.  Varför måste vi anropa våra webbsidor via adresserna ***127.0.0.1*** eller ***localhost*** istället för att öppna ***.ejs***-filerna direkt från datorns filutforskare?
-
-4.  Kan en enskild EJS-mall sparas på valfritt ställe på datorn? Om inte, var ska den i så fall sparas i vår projektstruktur och varför?
-
-5.  Varför döper vi våra mallfiler med filändelsen .ejs istället för .html?
-
-6.  Nämn några viktiga skillnader mellan klient-JavaScript (i webbläsaren) och server-JavaScript (i Node.js).
-
-7.  Varför är begreppet exekveringsmiljö (runtime environment) viktigt att förstå vid webbutveckling?
-
-8.  Redogör kortfattat för begreppen **front-end** och **back-end**.
-
-9.  Ge exempel på två olika serverskriptspråk/ramverk för back-end.
-
-10. Ge ett exempel på ett klientskriptspråk, front-end.
+1. Varför behöver du en webbserver med Node.js och Express när du arbetar med serverskript?
+2. Förklara hela processen när en webbläsare anropar en route i Express som renderar en EJS-sida.
+3. Varför måste du öppna dina sidor via `localhost` eller `127.0.0.1` i stället för att öppna `.ejs`-filerna direkt från datorns filhanterare?
+4. Kan en EJS-mall sparas var som helst på datorn? Om inte, var i projektet ska den sparas och varför?
+5. Varför har mallfilerna ändelsen `.ejs` i stället för `.html`?
+6. Nämn några viktiga skillnader mellan klient-JavaScript i webbläsaren och server-JavaScript i Node.js.
+7. Varför är det viktigt att förstå begreppet _exekveringsmiljö_ vid webbutveckling?
+8. Redogör kortfattat för begreppen frontend och backend.
+9. Ge exempel på två serverskriptspråk eller ramverk för backend.
+10. Ge exempel på ett klientskriptspråk för frontend.
 
 ## Praktiska uppgifter
 
-### Uppgift 0 – Installation
+### Uppgift 0: Installation
 
-Installera VS Code (eller valfri IDE) samt Docker och Docker-Compose. Klona eller ladda ner startmallen från **github.com/ByHe/docker-node-mysql-basic** och starta miljön med docker compose up -d.
+Installera VS Code eller en annan utvecklingsmiljö samt Docker och Docker Compose. Klona eller ladda ned startmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) och starta miljön med `docker compose up -d`. Se [Installera Docker och Docker Compose](nodejs-och-docker.md#installera-docker-och-docker-compose).
 
-### Uppgift 1 – Utöka matematiktestet
+### Uppgift 1: Utöka matematiktestet
 
-Utvidga matematiktestet från teoridokumentet (quiz.ejs, server.js och evaluate.ejs) så att det fungerar med **5 frågor**.
+Utvidga [matematiktestet](nodejs-och-docker.md#formulär-med-express-och-ejs) i genomgången, alltså `quiz.ejs`, `server.js` och `evaluate.ejs`, så att det har fem frågor.
 
-### Uppgift 2 – Personligt resultat
+### Uppgift 2: Personligt resultat
 
-Lägg till ett textfält i formuläret så att testdeltagaren kan mata in sitt namn. När testet är utfört ska både deltagarens namn och poängresultat skrivas ut på resultatsidan.
+Lägg till ett textfält i formuläret där deltagaren skriver in sitt namn. När testet är rättat ska både namnet och resultatet skrivas ut på resultatsidan.[^escape]
 
-### Uppgift 3 – Återanvänd siddelar med EJS include()
+### Uppgift 3: Återanvänd siddelar med EJS `include()`
 
-I EJS kan vi länka in återkommande delar av en webbsida med hjälp av funktionen include(). På webbplatser är innehållet i header, footer och nav ofta likadant på alla sidor. Istället för att kopiera samma HTML-kod till varje sida lägger vi dem i separata mallar.
+I EJS kan du länka in återkommande delar av en webbsida med funktionen `include()`. På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma på alla sidor. I stället för att kopiera samma HTML-kod till varje sida lägger du delarna i separata mallar. [EJS om include](https://github.com/mde/ejs#includes).
 
-1.  Skapa en undermapp i www/views/ som heter templates/.
+1. Skapa mappen `templates` i `www/views/`.
+2. Välj en webbsida, till exempel startsidan eller matematiktestet.
+3. Klipp ut elementen `header`, `footer` och `nav` och spara dem i varsin fil i `www/views/templates/`: `header.ejs`, `footer.ejs` och `nav.ejs`. Ligger `nav` inuti `header` behöver du ingen `nav.ejs`.
+4. Skriv följande där du klippte ut `header` i sidans mall:
 
-2.  Välj ut en valfri webbsida (t.ex. din startsida eller matematiktestet).
+   ```ejs
+   <%- include('templates/header') %>
+   ```
 
-3.  Klipp ut header, footer och nav och spara dessa i separata EJS-filer inuti www/views/templates/ (om din nav ligger inuti header behövs inte nav.ejs):
+5. Gör likadant med `footer` och `nav`. Kontrollera i webbläsaren att sidan ser likadan ut som tidigare.
 
-    - header.ejs
+### Uppgift 4: Git, GitHub och produktionsflöde (TE)
 
-    - footer.ejs
+1. Skapa ett repo på GitHub med namnet `wsp_m0`.
+2. Skapa ett lokalt Git-repo i VS Code för ditt Docker-projekt, baserat på [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic), och koppla det till `wsp_m0`.
+3. Klona projektet till din webbserver. Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
+4. Skapa en utvecklingsgren med namnet `dev`:
 
-    - nav.ejs
+   ```sh
+   git switch -c dev
+   ```
 
-4.  Där du klippte ut header-koden i din huvudmall skriver du nu istället:\
-    \<%- include('templates/header') %\>
+   All vidareutveckling sker nu i grenen `dev`. Ladda upp grenen till GitHub med `git push -u origin dev`.
 
-5.  Fortsätt på samma sätt med footer och nav och kontrollera i webbläsaren att sidan ser likadan ut som tidigare.
+5. När du vill uppdatera den publika webbplatsen:
+   - Byt tillbaka till `main` med `git switch main` och slå samman med `dev` med `git merge dev`.
+   - Ladda upp ändringarna till GitHub med `git push`.
+   - Hämta den nya versionen till webbservern med `git pull` och kontrollera i webbläsaren att ändringarna syns.
 
-### Uppgift 4 – Git, GitHub och produktionsflöde (Endast TE)
+Läs om hur Git fungerar i [Git med GitHub](../../../webbutveckling-1/05-versionshantering/git-med-github.md).
 
-1.  Skapa ett repository på GitHub med namnet wsp_m0.
-
-2.  Skapa ett lokalt Git-repository i VS Code för ditt Docker-projekt (baserat på **github.com/ByHe/docker-node-mysql-basic**) och koppla det till wsp_m0.
-
-3.  Klona projektet till din webbserver. Starta Docker-miljön med docker compose up -d (kan ta en stund första gången) och kontrollera att du kan besöka din webbplats på servern via webbläsaren.
-
-4.  Skapa en ny utvecklingsgren (branch) med namnet dev:\
-    git switch -c dev
-
-    All vidareutveckling sker nu i grenen dev. Ladda upp grenen till GitHub med git push -u origin dev.
-
-5.  När du är redo att uppdatera den publika webbplatsen:
-
-    - Byt tillbaka till main (git switch main) och slå samman med dev (git merge dev).
-
-    - Ladda upp ändringarna till GitHub (git push).
-
-    - Hämta ner den nya versionen till din webbserver (git pull) och kontrollera i webbläsaren att ändringarna syns.
+[^escape]: `<%= namn %>` HTML-kodar namnet, så att HTML eller JavaScript som någon skriver i fältet visas som text i stället för att köras. `<%- %>` skriver ut värdet utan HTML-kodning och ska bara användas för innehåll du litar på, som mallar med `include()`. Se [EJS-taggar](https://ejs.co/#docs).
