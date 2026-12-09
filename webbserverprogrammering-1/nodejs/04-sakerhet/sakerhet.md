@@ -1,281 +1,249 @@
+---
+titel: Mer säkerhet med Node.js
+kurs: webbserverprogrammering-1
+moment: 04-sakerhet
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [nodejs, express, ejs, säkerhet, validering, bcrypt, sessioner, tls, xss, csrf, path-traversal]
+---
+
+# Mer säkerhet med Node.js
+
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
 ## Säkerhet allmänt
 
-Att säkra en webbapplikation handlar inte enbart om att skydda sig mot olika former av riktade attacker. Minst lika viktigt är att applikationen fungerar stabilt och inte kraschar på grund av felaktig inmatning eller oväntat handhavande från en användare.
+Att säkra en webbapplikation handlar inte bara om att skydda sig mot riktade attacker. Minst lika viktigt är att applikationen fungerar stabilt och inte kraschar av felaktig inmatning eller oväntat handhavande.
 
-|  |
-|----|
-| **Tänk alltid enligt principen: vad får skickas och i vilket format till vår webbplats i stället för att försöka lista allt som inte får komma in.** |
+> Tänk alltid: vad får skickas till vår webbplats, och i vilket format? Försök inte lista allt som inte får komma in.
 
-\
-Placera filer utanför webbroten (public/)
------------------------------------------
+### Placera filer utanför webbroten (public/)
 
-I vår projektmall (docker-node-mysql-basic) är det endast mappen www/public/ som delas ut direkt till webbläsaren via express.static(path.join(import.meta.dirname, 'public')). All serverkod, konfigurationsfiler (som .env), JSON-filer med data och EJS-mallar i www/views/ ligger utanför webbroten.
+I projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) lämnas bara mappen `www/public/` ut direkt till webbläsaren, via `express.static(path.join(import.meta.dirname, 'public'))`. All serverkod, konfigurationsfiler som `.env`, JSON-filer med data och EJS-mallarna i `www/views/` ligger utanför webbroten.
 
-Det innebär att en besökare inte kan surfa direkt till exempelvis http://localhost/users.json eller http://localhost/views/admin.ejs. Dessa resurser blir enbart tillgängliga via de routes och kontroller som vi själva definierar i Express.
+En besökare kan alltså inte surfa direkt till till exempel `http://localhost/users.json` eller `http://localhost/views/admin.ejs`. Resurserna nås bara via de routes och kontroller som vi själva skriver i Express.
 
-## Validera och sanera indata
+### Validera och sanera indata
 
-All data som kommer från användaren via formulär (req.body) eller länkar/URL-parametrar (req.query och req.params) måste betraktas som opålitlig. När man säkrar indata bör man i första hand **validera** att datan har rätt format och typ – till exempel att en e-postadress verkligen ser ut som en e-postadress eller att ett åldersfält är ett heltal.
+All data från användaren via formulär (`req.body`) eller länkar och URL-parametrar (`req.query` och `req.params`) är opålitlig. Kontrollera i första hand att datan har rätt format och typ, till exempel att en e-postadress ser ut som en e-postadress eller att ett åldersfält innehåller ett heltal.
 
-I Node.js använder vi inbyggda JavaScript-metoder eller bibliotek som validator för att kontrollera och rensa indata innan den sparas eller behandlas vidare:
+I Node.js kontrollerar och rensar vi indata med inbyggda JavaScript-metoder eller med bibliotek som [validator](https://www.npmjs.com/package/validator) innan datan sparas eller behandlas vidare:
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>// Exempel på validering i en Express-route (server.js)</em><br />
-app.post('/registrera', (req, res) =&gt; {<br />
-<strong>const</strong> epost = req.body.epost?.trim();<br />
-<strong>const</strong> alder = Number(req.body.alder);<br />
-<br />
-<em>// Enkel validering med reguljärt uttryck och typkontroll</em><br />
-<strong>const</strong> epostRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;<br />
-<strong>if</strong> (!epost || !epostRegex.test(epost)) {<br />
-<strong>return</strong> res.status(400).render('registrera', { fel: 'Ogiltig e-postadress.' });<br />
-}<br />
-<br />
-<strong>if</strong> (!Number.isInteger(alder) || alder &lt; 0 || alder &gt; 120) {<br />
-<strong>return</strong> res.status(400).render('registrera', { fel: 'Ogiltig ålder.' });<br />
-}<br />
-<br />
-<em>// Datan är godkänd och kan behandlas vidare</em><br />
-res.render('kvitto', { epost, alder });<br />
-});</td>
-</tr>
-</tbody>
-</table>
+```js
+// Exempel på validering i en Express-route (server.js)
+app.post('/registrera', (req, res) => {
+  const epost = req.body.epost?.trim();
+  const alder = Number(req.body.alder);
 
-## Kryptera (hasha) lösenord med bcrypt
+  // Enkel validering med reguljärt uttryck och typkontroll
+  const epostRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!epost || !epostRegex.test(epost)) {
+    return res.status(400).render('registrera', { fel: 'Ogiltig e-postadress.' });
+  }
+  if (!Number.isInteger(alder) || alder < 0 || alder > 120) {
+    return res.status(400).render('registrera', { fel: 'Ogiltig ålder.' });
+  }
 
-Lösenord får aldrig sparas i klartext. I Node.js använder vi paketet bcrypt (eller bcryptjs), som använder samma beprövade kryptografiska algoritm (bcrypt) och automatiskt lägger till ett unikt salt för varje lösenord.
+  // Datan är godkänd och kan behandlas vidare
+  res.render('kvitto', { epost, alder });
+});
+```
 
-I ES Modules importerar vi bcrypt och skapar en hash asynkront med en så kallad *saltRounds*-kostnadsfaktor (vanligtvis 10 eller 12):
+### Hasha lösenord med bcrypt
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>import</strong> bcrypt <strong>from</strong> 'bcrypt';<br />
-<br />
-<em>// Skapa en hash av lösenordet "12345"</em><br />
-<strong>const</strong> hashCode = <strong>await</strong> bcrypt.hash('12345', 10);<br />
-console.log(hashCode);<br />
-<em>// Exempel på utdata: 2b10$YcT3gCMi2H9KZcFQHw0kfOzG.FdWeQqkcjr9mPsWAKxVNTZRWJZWy</em></td>
-</tr>
-</tbody>
-</table>
+Lösenord får aldrig sparas i klartext. I Node.js använder vi paketet [bcrypt](https://www.npmjs.com/package/bcrypt) eller [bcryptjs](https://www.npmjs.com/package/bcryptjs). Båda använder den beprövade algoritmen bcrypt och lägger automatiskt till ett unikt salt för varje lösenord.
 
-När en användare loggar in jämför vi det inmatade lösenordet med den lagrade hashkoden med hjälp av bcrypt.compare():
+Paketet ingår inte i projektmallen. Installera det i containern från projektmappen:[^installera]
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>import</strong> bcrypt <strong>from</strong> 'bcrypt';<br />
-<br />
-<strong>const</strong> hashCode = '2b10$YcT3gCMi2H9KZcFQHw0kfOzG.FdWeQqkcjr9mPsWAKxVNTZRWJZWy';<br />
-<strong>const</strong> matchar = <strong>await</strong> bcrypt.compare('12345', hashCode);<br />
-<br />
-<strong>if</strong> (matchar) {<br />
-console.log('Rätt lösenord');<br />
-}</td>
-</tr>
-</tbody>
-</table>
+```sh
+docker compose exec node-server npm install bcrypt
+```
 
-## Sessionskapning (Session Hijacking)
+Med ES-moduler importerar vi bcrypt och skapar en hash asynkront med en kostnadsfaktor (_salt rounds_), vanligtvis 10 eller 12:
 
-Sessionskapning bygger på att en obehörig person lyckas komma över det sessions-ID (sparat i en cookie, t.ex. connect.sid) som servern använder för att känna igen en inloggad användare. För att försvåra detta bör vi alltid generera ett nytt sessions-ID vid inloggning med req.session.regenerate() samt skydda session-cookien med httpOnly: true och sameSite: 'lax'.
+```js
+import bcrypt from 'bcrypt';
 
-**Inloggning med förnyat sessions-ID:\**
+// Skapa en hash av lösenordet "12345"
+const hashCode = await bcrypt.hash('12345', 10);
+console.log(hashCode);
+// Exempel på utdata: $2b$10$YcT3gCMi2H9KZcFQHw0kfOzG.FdWeQqkcjr9mPsWAKxVNTZRWJZWy
+```
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">app.post('/login', <strong>async</strong> (req, res) =&gt; {<br />
-<strong>const</strong> { username, password } = req.body;<br />
-<br />
-<strong>if</strong> (username === 'admin' &amp;&amp; <strong>await</strong> bcrypt.compare(password, hashCode)) {<br />
-<em>// Förnya sessions-ID för att motverka session fixation/kapning</em><br />
-req.session.regenerate((err) =&gt; {<br />
-<strong>if</strong> (err) <strong>return</strong> res.status(500).send('Sessionsfel');<br />
-<br />
-req.session.inloggad = true;<br />
-req.session.user = username;<br />
-res.redirect('/profil');<br />
-});<br />
-} <strong>else</strong> {<br />
-res.render('login', { fel: 'Fel användarnamn eller lösenord' });<br />
-}<br />
-});</td>
-</tr>
-</tbody>
-</table>
+När en användare loggar in jämför vi det inmatade lösenordet med den sparade hashen med `bcrypt.compare()`:[^hash]
 
-**Utloggning och förstöring av session:\**
+```js
+import bcrypt from 'bcrypt';
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">app.post('/logout', (req, res) =&gt; {<br />
-req.session.destroy((err) =&gt; {<br />
-res.clearCookie('connect.sid');<br />
-res.redirect('/');<br />
-});<br />
-});</td>
-</tr>
-</tbody>
-</table>
+const hashCode = '$2b$10$YcT3gCMi2H9KZcFQHw0kfOzG.FdWeQqkcjr9mPsWAKxVNTZRWJZWy';
+const matchar = await bcrypt.compare('12345', hashCode);
+if (matchar) {
+  console.log('Rätt lösenord');
+}
+```
 
-## Krypterad kommunikation (TLS / HTTPS)
+### Sessionskapning
 
-När en användare skickar ett lösenord i ett formulär över vanlig HTTP skickas datan i klartext över nätverket. För att förhindra avlyssning krävs krypterad kommunikation med protokollet **TLS (Transport Layer Security)**, som i dagligt tal ofta fortfarande kallas vid sin föregångares namn, **SSL**.
+Vid sessionskapning (_session hijacking_) kommer en obehörig person över det sessions-id som servern använder för att känna igen en inloggad användare. Sessions-id:t sparas i en cookie, till exempel `connect.sid`. För att försvåra kapning skapar vi alltid ett nytt sessions-id vid inloggning med `req.session.regenerate()`. Vi skyddar också sessionscookien med `httpOnly: true` och `sameSite: 'lax'`:[^cookie]
 
-I produktion hanteras TLS-certifikat vanligtvis av en reverse proxy (som Nginx eller Caddy) framför Node.js-servern. När anslutningen är krypterad syns https:// i webbläsarens adressfält, och då kan vi även aktivera cookie: { secure: true } i express-session.
+```js
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'utvecklingsnyckel-byt-mig',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 },
+}));
+```
 
-\
-=
+Inloggning med nytt sessions-id:
 
-# Vanliga attackmetoder och motåtgärder
+```js
+app.post('/login', async (req, res) => {
+  const { username, password } = req.body;
+  if (username === 'admin' && await bcrypt.compare(password, hashCode)) {
+    // Förnya sessions-id:t för att motverka sessionsfixering och kapning
+    req.session.regenerate((err) => {
+      if (err) return res.status(500).send('Sessionsfel');
+      req.session.inloggad = true;
+      req.session.user = username;
+      res.redirect('/profil');
+    });
+  } else {
+    res.render('login', { fel: 'Fel användarnamn eller lösenord' });
+  }
+});
+```
 
-## 1. XSS (Cross-Site Scripting)
+Utloggning som förstör sessionen:
 
-En XSS-attack innebär att en angripare lyckas injicera skadlig JavaScript-kod i en webbsida, till exempel via ett inlägg i ett klotterplank. När andra användare besöker sidan körs skriptet i deras webbläsare och kan stjäla cookies, ändra sidans innehåll eller skicka vidare besökaren till en skadlig webbplats.
+```js
+app.post('/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie('connect.sid');
+    res.redirect('/');
+  });
+});
+```
 
-**Åtgärd i EJS:** I EJS finns två olika taggar för att skriva ut variabler:
+### Krypterad kommunikation med TLS och HTTPS
 
-- \<%= variabel %\> – **Escapad utdata (Standard):** Omvandlar specialtecken som \<, \> och " till säkra HTML-entiteter (\<, \>). Koden visas som vanlig text och körs aldrig som JavaScript.
+När en användare skickar ett lösenord i ett formulär över vanlig HTTP skickas datan i klartext över nätet. För att förhindra avlyssning krävs krypterad kommunikation med protokollet TLS (_Transport Layer Security_). TLS kallas ofta fortfarande vid föregångarens namn, SSL.
 
-- \<%- variabel %\> – **Oescapad rå HTML:** Skriver ut innehållet exakt som det är. Används endast för säkra malldelar som \<%- include('partials/header') %\>, aldrig för användardata!
+I produktion hanteras TLS-certifikaten oftast av en omvänd proxy (_reverse proxy_), till exempel Nginx eller Caddy, framför Node.js-servern. När anslutningen är krypterad syns `https://` i webbläsarens adressfält. Då kan vi även sätta `cookie: { secure: true }` i express-session.[^proxy]
 
-<table style="width:94%;">
-<colgroup>
-<col style="width: 94%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>&lt;!-- SÄKERT: Om inlagg.text innehåller &lt;script&gt;alert('XSS')&lt;/script&gt; körs det inte --&gt;</em><br />
-&lt;p&gt;&lt;%= inlagg.text %&gt;&lt;/p&gt;<br />
-<br />
-<em>&lt;!-- FARLIGT: Kör skadlig kod i besökarens webbläsare! --&gt;</em><br />
-&lt;p&gt;&lt;%- inlagg.text %&gt;&lt;/p&gt;</td>
-</tr>
-</tbody>
-</table>
+## Vanliga attackmetoder och motåtgärder
 
-## 2. CSRF (Cross-Site Request Forgery)
+> Testa attackerna bara mot din egen lokala miljö, till exempel `http://localhost`. Att angripa andras webbplatser eller servrar utan tillstånd är olagligt, även som test.[^lag]
 
-En CSRF-attack utnyttjar att en användare redan är inloggad med en aktiv session på en webbplats (t.ex. vårt klotterplank). Om användaren lockas att besöka en annan, skadlig webbplats kan den webbplatsen skicka ett dolt POST-formulär till klotterplanket i bakgrunden. Eftersom webbläsaren automatiskt skickar med sessions-cookien tror servern att begäran kommer från användaren själv.
+Varje exempel på en attack följs av motåtgärden i Express och EJS.
+
+### 1. XSS (Cross-Site Scripting)
+
+Vid en XSS-attack lyckas en angripare föra in skadlig JavaScript-kod i en webbsida, till exempel via ett inlägg i ett klotterplank. När andra användare besöker sidan körs skriptet i deras webbläsare. Skriptet kan stjäla cookies, ändra sidans innehåll eller skicka besökaren vidare till en skadlig webbplats.
+
+**Åtgärd i EJS:** EJS har två taggar för att skriva ut variabler:
+
+- `<%= variabel %>` HTML-kodar utdata och är standardvalet. Den omvandlar specialtecken som `<`, `>` och `"` till HTML-entiteter (`&lt;`, `&gt;` och `&#34;`). Koden visas som vanlig text och körs aldrig som JavaScript.
+- `<%- variabel %>` skriver ut rå HTML exakt som den är. Använd den bara för säkra malldelar som `<%- include('partials/header') %>`, aldrig för användardata!
+
+```ejs
+<!-- SÄKERT: Om inlagg.text innehåller <script>alert('XSS')</script> körs det inte -->
+<p><%= inlagg.text %></p>
+
+<!-- FARLIGT: Kör skadlig kod i besökarens webbläsare! -->
+<p><%- inlagg.text %></p>
+```
+
+### 2. CSRF (Cross-Site Request Forgery)
+
+En CSRF-attack utnyttjar att en användare redan är inloggad med en aktiv session på en webbplats, till exempel vårt klotterplank. Om användaren lockas till en annan, skadlig webbplats kan den webbplatsen skicka ett dolt `POST`-formulär till klotterplanket i bakgrunden. Webbläsaren skickar automatiskt med sessionscookien, så servern tror att förfrågan kommer från användaren själv.
 
 **Åtgärd med CSRF-token och SameSite-cookie:**
 
-Förutom att sätta sameSite: 'lax' på sessions-cookien skyddar vi känsliga formulär med en slumpad **CSRF-token** som lagras i sessionen via Node.js inbyggda crypto-modul:
+Förutom `sameSite: 'lax'` på sessionscookien skyddar vi känsliga formulär med en slumpad CSRF-token. Den skapas med den inbyggda modulen `crypto` i Node.js och sparas i sessionen:
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>import</strong> crypto <strong>from</strong> 'node:crypto';<br />
-<br />
-<em>// GET-route som visar formuläret och skapar en CSRF-token i sessionen</em><br />
-app.get('/klotterplank', (req, res) =&gt; {<br />
-<strong>if</strong> (!req.session.csrfToken) {<br />
-req.session.csrfToken = crypto.randomBytes(32).toString('hex');<br />
-}<br />
-res.render('klotterplank', { csrfToken: req.session.csrfToken });<br />
-});</td>
-</tr>
-</tbody>
-</table>
+```js
+import crypto from 'node:crypto';
 
-I EJS-formuläret lägger vi till ett dolt fält som innehåller denna token:
+// GET-route som visar formuläret och skapar en CSRF-token i sessionen
+app.get('/klotterplank', (req, res) => {
+  if (!req.session.csrfToken) {
+    req.session.csrfToken = crypto.randomBytes(32).toString('hex');
+  }
+  res.render('klotterplank', { csrfToken: req.session.csrfToken });
+});
+```
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">&lt;form action="/klotterplank" method="POST"&gt;<br />
-&lt;input type="hidden" name="csrfToken" value="&lt;%= csrfToken %&gt;"&gt;<br />
-&lt;textarea name="meddelande" required&gt;&lt;/textarea&gt;<br />
-&lt;button type="submit"&gt;Skicka inlägg&lt;/button&gt;<br />
-&lt;/form&gt;</td>
-</tr>
-</tbody>
-</table>
+I EJS-formuläret lägger vi till ett dolt fält med token:
 
-När formuläret postas kontrollerar servern att värdet i formuläret stämmer överens med värdet i sessionen:
+```ejs
+<form action="/klotterplank" method="post">
+  <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+  <textarea name="meddelande" aria-label="Meddelande" required></textarea>
+  <button type="submit">Skicka inlägg</button>
+</form>
+```
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;">app.post('/klotterplank', (req, res) =&gt; {<br />
-<strong>if</strong> (!req.body.csrfToken || req.body.csrfToken !== req.session.csrfToken) {<br />
-<strong>return</strong> res.status(403).send('Ogiltig CSRF-token! Begäran nekades.');<br />
-}<br />
-<br />
-<em>// Spara inlägget och förnya token vid behov</em><br />
-res.redirect('/klotterplank');<br />
-});</td>
-</tr>
-</tbody>
-</table>
+När formuläret skickas kontrollerar servern att värdet i formuläret stämmer med värdet i sessionen:
 
-## 3. Path Traversal
+```js
+app.post('/klotterplank', (req, res) => {
+  if (!req.body.csrfToken || req.body.csrfToken !== req.session.csrfToken) {
+    return res.status(403).send('Ogiltig CSRF-token! Förfrågan nekades.');
+  }
+  // Spara inlägget och förnya token vid behov
+  res.redirect('/klotterplank');
+});
+```
 
-I Node.js och Express finns en sårbarhet, **Path Traversal** (katalogtraversering).
+### 3. Path traversal
 
-Om vi bygger en route som läser in en vy eller en fil direkt från en query-parameter utan kontroll kan en angripare använda ../ för att klättra uppåt i filträdet och läsa känsliga filer på servern, såsom .env eller /etc/passwd:
+Path traversal (katalogtraversering) är en sårbarhet som även finns i Node.js och Express. Den motsvarar LFI i PHP.
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><em>// SÅRBART EXEMPEL - GÖR ALDRIG SÅ HÄR!</em><br />
-<em>// Anrop: GET /sida?vy=../../.env</em><br />
-app.get('/sida', (req, res) =&gt; {<br />
-<strong>const</strong> vy = req.query.vy || 'start';<br />
-res.render(vy); <em>// Angriparen styr sökvägen direkt!</em><br />
-});</td>
-</tr>
-</tbody>
-</table>
+Om en route läser in en vy eller fil direkt från en frågeparameter utan kontroll kan en angripare använda `../` för att klättra uppåt i filträdet och komma åt filer som inte är tänkta att visas:[^traversal]
 
-**Åtgärd med Allowlist:** Använd separata, tydliga routes i Express (app.get('/om', ...)) eller kontrollera parametern mot en godkänd lista över tillåtna sidor:
+```js
+// SÅRBART EXEMPEL – GÖR ALDRIG SÅ HÄR!
+// Anrop: GET /sida?vy=../../hemlig
+app.get('/sida', (req, res) => {
+  const vy = req.query.vy || 'start';
+  res.render(vy); // Angriparen styr sökvägen direkt!
+});
+```
 
-<table style="width:98%;">
-<colgroup>
-<col style="width: 98%" />
-</colgroup>
-<tbody>
-<tr>
-<td><em>// SÄKERT EXEMPEL MED VITLISTA</em><br />
-app.get('/sida', (req, res) =&gt; {<br />
-<strong>const</strong> tillatnaSidor = ['start', 'om', 'kontakt'];<br />
-<strong>const</strong> vy = tillatnaSidor.includes(req.query.vy) ? req.query.vy : 'start';<br />
-res.render(vy);<br />
-});</td>
-</tr>
-</tbody>
-</table>
+**Åtgärd med vitlista:** Använd separata, tydliga routes i Express (`app.get('/om', ...)`) eller kontrollera parametern mot en lista med tillåtna sidor:
+
+```js
+// SÄKERT EXEMPEL MED VITLISTA
+app.get('/sida', (req, res) => {
+  const tillatnaSidor = ['start', 'om', 'kontakt'];
+  const vy = tillatnaSidor.includes(req.query.vy) ? req.query.vy : 'start';
+  res.render(vy);
+});
+```
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) listar de vanligaste säkerhetsriskerna i webbapplikationer.
+- [Express: Security best practices](https://expressjs.com/en/advanced/best-practice-security.html) beskriver säkerhet i Express.
+- [OWASP:s vägledning om lösenordslagring](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) jämför bcrypt med andra algoritmer.
+
+[^installera]: `npm install` lägger till paketet i `www/package.json`. Containern kör `npm install` vid varje start, så paketet följer med projektet. bcrypt har färdigbyggda versioner för Alpine Linux, som containern `node:lts-alpine` bygger på.
+
+[^hash]: I originalet saknades tecknen `$` i hashen. En bcrypt-hash börjar med `$2b$` följt av kostnadsfaktorn, här `10$`, och är 60 tecken lång.
+
+[^cookie]: express-session sätter `httpOnly: true` som standard, medan `sameSite` saknas om du inte anger det. Exemplet med inställningarna är tillagt här. Se [express-session: cookie](https://github.com/expressjs/session#cookie).
+
+[^proxy]: Bakom en omvänd proxy behöver Express också `app.set('trust proxy', 1)` för att skicka cookies med `secure: true`. Se [Express behind proxies](https://expressjs.com/en/guide/behind-proxies.html).
+
+[^traversal]: Originalet visade anropet `?vy=../../.env`. `res.render()` lägger till `.ejs` när filnamnet saknar ändelse och kan därför bara visa `.ejs`-filer, till exempel `hemlig.ejs` utanför `views/`. En route som läser filer med `fs.readFile()` eller `res.sendFile()` utifrån parametern kan däremot lämna ut `.env` eller `/etc/passwd`.
+
+[^lag]: Dataintrång är ett brott enligt 4 kap. 9 c § brottsbalken. Se [brottsbalken på riksdagen.se](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/).
