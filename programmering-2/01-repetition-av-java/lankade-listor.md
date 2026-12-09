@@ -17,7 +17,7 @@ taggar: [java, datastrukturer, länkad lista, generiska klasser, javadoc]
 
 _Programmering 2 · Moment 1 · Repetition av Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Förkunskaper:** [Generiska klasser i Java](https://docs.google.com/document/d/1m-YiVdhYvwC0E2B7PzFNFANHDM025EAjD3j8HP4QhTM/edit) och [Oracles introduktion till generiska typer](https://dev.java/learn/generics/intro/).
+**Förkunskaper:** [Generiska klasser i Java](../07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser.md#generiska-klasser) och [Oracles introduktion till generiska typer](https://dev.java/learn/generics/intro/).
 
 ## Referenser och noder
 

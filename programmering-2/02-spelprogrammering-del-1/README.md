@@ -18,10 +18,6 @@ Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning. Par
 - [Spelprogrammering del 1.1](https://youtu.be/Soob30hQjPM) är första delen av genomgången på film.
 - [Spelprogrammering del 1.2](https://youtu.be/KcZxNMaxOFc) är andra delen av genomgången på film.
 
-### Presentationer
-
-- [Spelprogrammering 1](https://docs.google.com/presentation/d/1XF9lmSSXCDfZGOE5qeEquRietZstnYiiS-wr6_zmW-4/edit) är originalpresentationen om spelets grundstruktur, spelbiblioteket och rendering med `Canvas`.
-
 ### Kod och filer
 
 - [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) är det kompilerade spelbiblioteket.

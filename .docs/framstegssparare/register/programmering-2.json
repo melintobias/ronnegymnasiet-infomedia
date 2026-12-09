@@ -21,8 +21,8 @@
           "url": "https://docs.google.com/document/d/e/2PACX-1vRXzteHdu0Qgdk5UJQBDMXTGKmAGqoOyH71RmmUhVj1yMKS8hsAWGGFJ9GsyeL0x6oUWv0G805M3Mu7/pub"
         },
         {
-          "titel": "Sparat original (f7742b3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+          "titel": "Sparat original (87d7d2f)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
         }
       ]
     },
@@ -163,7 +163,7 @@
               "id": "programmering-2/01-repetition-av-java/lankade-listor/generiska-klasser-i-java",
               "titel": "Generiska klasser i Java",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
               "källor": [
                 {
                   "titel": "Källa",
@@ -173,7 +173,9 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "programmering-2/01-repetition-av-java/lankade-listor.md"
                 }
-              ]
+              ],
+              "repofil": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser.md",
+              "hänvisning": "programmering-2/07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser"
             },
             {
               "id": "programmering-2/01-repetition-av-java/lankade-listor/lankade-listor-i-praktiken",
@@ -694,21 +696,23 @@
           "id": "programmering-2/02-spelprogrammering-del-1/presentation",
           "titel": "Presentation",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/1XF9lmSSXCDfZGOE5qeEquRietZstnYiiS-wr6_zmW-4/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Hänvisning i materialet",
               "fil": "programmering-2/02-spelprogrammering-del-1/README.md"
             }
-          ]
+          ],
+          "repofil": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-bildspel.md",
+          "hänvisning": "programmering-2/02-spelprogrammering-del-1/spelprogrammering-i-korthet"
         },
         {
           "id": "programmering-2/02-spelprogrammering-del-1/se-egy-graphics-v7-6-4-jar",
@@ -846,7 +850,7 @@
               "id": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1/grundlaggande-objektorienterad-programmering-fran-programmering-1",
               "titel": "grundläggande objektorienterad programmering från Programmering 1",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
               "källor": [
                 {
                   "titel": "Källa",
@@ -856,7 +860,9 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering.md"
                 }
-              ]
+              ],
+              "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+              "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
             },
             {
               "id": "programmering-2/03-objektorienterad-programmering-del-1/objektorienterad-programmering-del-1/se-egy-graphics-v7-6-4-jar",
@@ -977,41 +983,45 @@
           "id": "programmering-2/03-objektorienterad-programmering-del-1/presentation-oop",
           "titel": "Presentation OOP",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/1XSxPH36q7v2nPJvJOk_6vkwLggftQe0yEGPr6RihInE/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Ärende #24",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/24"
             }
-          ]
+          ],
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt.md",
+          "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/fran-klass-till-objekt"
         },
         {
           "id": "programmering-2/03-objektorienterad-programmering-del-1/presentation-granssnitt-spelet",
           "titel": "Presentation Gränssnitt, spelet",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/1ZWoEbJ8AA10NLngz7favrOaAyicjQwcsGCBIMwJ1eHw/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Ärende #25",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/25"
             }
-          ]
+          ],
+          "repofil": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet.md",
+          "hänvisning": "programmering-2/03-objektorienterad-programmering-del-1/granssnitt-i-spelet"
         },
         {
           "id": "programmering-2/03-objektorienterad-programmering-del-1/se-egy-graphics-v7-6-4-jar",
@@ -1050,61 +1060,67 @@
           "id": "programmering-2/04-miniprojekt-1/grunderna-i-spelprogrammering-2",
           "titel": "Grunderna i spelprogrammering 2",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1FhzNLZECuqD3OWbF8mliteDqC9hnZF58cDNWVqIt4kI/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Ärende #26",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/26"
             }
-          ]
+          ],
+          "repofil": "programmering-2/06-spelprogrammering-del-2/spelprogrammering.md",
+          "hänvisning": "programmering-2/06-spelprogrammering-del-2/grunderna-i-spelprogrammering-del-2"
         },
         {
           "id": "programmering-2/04-miniprojekt-1/uppgifter",
           "titel": "Uppgifter",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1Q5aKM1jcnNzbyvivLu1dtABCWCd4266qtrI9wKn4rdI/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Ärende #27",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/27"
             }
-          ]
+          ],
+          "repofil": "programmering-2/06-spelprogrammering-del-2/uppgifter.md",
+          "hänvisning": "programmering-2/06-spelprogrammering-del-2/uppgifter-i-spelprogrammering-del-2"
         },
         {
           "id": "programmering-2/04-miniprojekt-1/formagor-och-innehall",
           "titel": "Förmågor och innehåll",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1cer3sca_xFrIlR34dp_RMdwtUZ1b6CNLDm3igYG9KZ8/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Ärende #28",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/28"
             }
-          ]
+          ],
+          "repofil": "programmering-2/06-spelprogrammering-del-2/formagor-och-innehall.md",
+          "hänvisning": "programmering-2/06-spelprogrammering-del-2/formagor-och-innehall-i-spelprogrammering-del-2"
         },
         {
           "id": "programmering-2/04-miniprojekt-1/grunderna-i-spelprogrammering-del-1",
@@ -1878,21 +1894,23 @@
           "id": "programmering-2/09-mvc-och-separation-av-logik/mvc-presentation-fran-filmerna",
           "titel": "MVC Presentation från filmerna",
           "typ": "Resurs",
-          "läge": "okontrollerat",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/1yJWQuNSkxpbb7LvRfXZBHeF-C_73l-sSDcSw4htmFMU/edit?usp=sharing"
             },
             {
-              "titel": "Sparat original (f7742b3)",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+              "titel": "Sparat original (87d7d2f)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
             },
             {
               "titel": "Ärende #29",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/29"
             }
-          ]
+          ],
+          "repofil": "programmering-2/09-mvc-och-separation-av-logik/mvc-bildspel.md",
+          "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-i-korthet"
         },
         {
           "id": "programmering-2/09-mvc-och-separation-av-logik/fortydligande-kring-spelet-och-projektet",
@@ -2376,61 +2394,71 @@
       "id": "programmering-2/uppgifter",
       "titel": "Uppgifter",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
       "källor": [
         {
           "titel": "Källa",
           "url": "https://docs.google.com/document/d/1OLzr_QGHgcpDyOCjhk6YMJt1eHewwNP1tXqMXFBAvKQ/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (f7742b3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+          "titel": "Sparat original (87d7d2f)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
         },
         {
           "titel": "Ärende #30",
           "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/30"
         }
-      ]
+      ],
+      "repofil": "programmering-2/01-repetition-av-java/uppgifter.md",
+      "hänvisning": "programmering-2/01-repetition-av-java/uppgifter-i-repetitionen-av-java"
     },
     {
       "id": "programmering-2/uppgifter-och-bedomning",
       "titel": "Uppgifter och Bedömning",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
       "källor": [
         {
           "titel": "Källa",
           "url": "https://docs.google.com/document/d/1mIbocuRPr4N_ZVhN-c3AGMo3nPTdYpuzLOwyOySW7vg/edit?usp=sharing"
         },
         {
-          "titel": "Sparat original (f7742b3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+          "titel": "Sparat original (87d7d2f)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
         },
         {
           "titel": "Ärende #31",
           "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/31"
         }
-      ]
+      ],
+      "repofil": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov.md",
+      "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/praktiskt-prov-i-objektorienterad-spelprogrammering-med-mvc"
     },
     {
       "id": "programmering-2/projektet",
       "titel": "Projektet",
       "typ": "Resurs",
-      "läge": "okontrollerat",
+      "läge": "i-repot",
       "källor": [
         {
-          "titel": "Källa",
+          "titel": "Ursprunglig arkivlänk (HTTP 404)",
           "url": "https://data.egyweb.se/mvc/MVC-OOP-Uppgift-2024.zip"
         },
         {
-          "titel": "Sparat original (f7742b3)",
-          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/f7742b3/programmering-2/planering.html"
+          "titel": "Ersättningsarkiv: MVC-OOP-Prov-2024.zip",
+          "url": "https://data.egyweb.se/mvc/MVC-OOP-Prov-2024.zip"
+        },
+        {
+          "titel": "Sparat original (87d7d2f)",
+          "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/87d7d2f/programmering-2/planering.html"
         },
         {
           "titel": "Ärende #32",
           "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/32"
         }
-      ]
+      ],
+      "repofil": "programmering-2/09-mvc-och-separation-av-logik/kod/mvc-prov/",
+      "hänvisning": "programmering-2/09-mvc-och-separation-av-logik/mvc-prov"
     },
     {
       "id": "programmering-2/betygskriterier",
