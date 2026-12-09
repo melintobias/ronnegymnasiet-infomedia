@@ -33,7 +33,7 @@ Koppla vänster drivmotor till **B** och höger drivmotor till **C**. Exemplen a
 
 ## Förbered Eclipse för leJOS
 
-1. Hämta [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) för din dator. Packa upp arkivet på macOS eller Linux. Om roboten behöver ett leJOS-kort följer du [projektets installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) för att förbereda ett microSD-kort med leJOS och en Java-miljö för EV3.
+1. Hämta [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) för din dator. Packa upp arkivet på macOS eller Linux. Om roboten behöver ett leJOS-kort följer du [Installera leJOS på EV3 med Mac](installera-lejos-pa-ev3.md) eller [projektets installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) för att förbereda ett microSD-kort med leJOS och en Java-miljö för EV3.
 2. Installera Eclipse-tillägget enligt [leJOS instruktioner för Eclipse](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/). Där används **Help → Install New Software**.
 3. Öppna inställningarna för **leJOS EV3** i Eclipse och ställ in `EV3_HOME` på den uppackade leJOS-katalogen. Välj Java 8 som projektets kompilatornivå och kontrollera att robotens Java-miljö kan köra Java 8-program.
 4. Starta roboten med sitt leJOS-kort och anslut EV3-enhetens PC-port till datorn med USB-kabeln. Använd robotens faktiska IP-adress om du behöver ange den i Eclipse. I originalets USB-konfiguration var adressen `10.0.1.1`.

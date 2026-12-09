@@ -199,6 +199,19 @@
           "repofil": "programmering-1/01-introduktion/kod/lejos-ev3/"
         },
         {
+          "id": "programmering-1/01-introduktion/installera-lejos-pa-ev3",
+          "titel": "Installera leJOS på EV3 med Mac",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/installera-lejos-pa-ev3.md",
+          "källor": [
+            {
+              "titel": "Original: Installera leJOS och Mindstorms",
+              "url": "https://docs.google.com/document/d/1HIOJOrcwsAHCg3oZlksXq-cV3jRVYq3U1UfdgZK1XiI/edit"
+            }
+          ]
+        },
+        {
           "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3",
           "titel": "leJOS med LEGO Mindstorms EV3",
           "typ": "Genomgång",
@@ -226,6 +239,12 @@
                   "fil": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md"
                 }
               ]
+            },
+            {
+              "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/installera-lejos-pa-ev3",
+              "titel": "Installera leJOS på EV3 med Mac",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/installera-lejos-pa-ev3"
             }
           ],
           "anteckning": "Exemplen kompilerar. Provkörning på en fysisk EV3 återstår.",
@@ -1706,6 +1725,13 @@
               "titel": "leJOS med LEGO Mindstorms EV3",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
+            },
+            {
+              "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt/bygg-en-modifierad-track3r",
+              "titel": "Bygg en modifierad TRACK3R",
+              "typ": "Hänvisning",
+              "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3",
+              "anteckning": "Originalet, Google-dokumentet 1CwVOL7YlTuJfqk_h3lufXlHA2nht8_izHA76QS1dDhk, motsvaras av avsnittet om att bygga en modifierad TRACK3R i leJOS-guiden."
             }
           ]
         },

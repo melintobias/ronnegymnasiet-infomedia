@@ -1,234 +1,161 @@
-**Denna guide förutsätter att du har en Mac där Eclipse redan är installerad. Eftersom leJOS körs från SD-kortet så fungerar EV3 som vanligt när det plockas ut.**
+---
+titel: Installera leJOS på EV3 med Mac
+kurs: programmering-1
+moment: 01-introduktion
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, lejos, lego-mindstorms, ev3, eclipse, macos]
+---
 
-## 1. Installera leJOS på EV3 (med Mac)
+# Installera leJOS på EV3 med Mac
 
-Om din EV3 redan har leJOS installerad hoppar du vidare till del 2.
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-1.  Införskaffa ett micro SD-kort på 2 - 32 GB. SDXC fungerar inte till EV3.
+**Äldre material.** Guiden beskriver hur du installerar leJOS på en LEGO Mindstorms EV3 och förbereder Eclipse på en Mac. Den förutsätter att Eclipse redan är installerat. leJOS körs från ett microSD-kort, så EV3-enheten fungerar som vanligt när kortet tas ut. Hur du kör program på roboten beskrivs i [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md).
 
-2.  Radera och formatera SD-kortet med en FAT32 partition. Använd Skivverktyget, MS-DOS (FAT)!
+## Installera leJOS på EV3
 
-3.  Gå till [<u>http://sourceforge.net/projects/ev3.lejos.p/files/</u>](http://sourceforge.net/projects/ev3.lejos.p/files/)\
-    och hämta följande fil\
-    [<u>leJOS_EV3_0.9.0-beta.tar.gz</u>](http://sourceforge.net/projects/ev3.lejos.p/files/0.9.0-beta/leJOS_EV3_0.9.0-beta.tar.gz/download)\
-    Alternativt väljer du den version som är mest aktuell.
+Har din EV3 redan leJOS installerat går du vidare till [Parkoppla datorn med EV3](#parkoppla-datorn-med-ev3).
 
-4.  Packa upp filen på lämpligt ställe på din dator: Eclipse behöver sökvägen dit senare.
+1. Skaffa ett microSD-kort på 2–32 GB. EV3 kan inte använda SDXC-kort.[^sd]
+2. Radera kortet och formatera det med en FAT32-partition. På en Mac använder du Skivverktyg och formatet **MS-DOS (FAT)**.
+3. Hämta leJOS för macOS, `leJOS_EV3_0.9.1-beta.tar.gz`, från [leJOS-projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/).[^version]
+4. Packa upp arkivet på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
+5. Packa sedan upp `lejosimage.zip`, som ligger i den uppackade katalogen.
 
-5.  Packa därefter upp lejosimage.zip\
-    ![](../.img/01-introduktion/installera-lejos-pa-ev3-1.png)
+   ![Finder visar katalogen leJOS_EV3_0.9.0-beta med lejosimage.zip och den uppackade katalogen lejosimage. Den innehåller filerna boot.scr, lejos, lejosimage.bz2, rootfs.cpio.gz, uImage och version.](../.img/01-introduktion/installera-lejos-pa-ev3-lejosimage.png)
 
-6.  Kopiera alla filer i lejoimage (markerad på bilden ovan) till SD-kortets rot.
+6. Kopiera alla filer i katalogen `lejosimage`, som är markerade på bilden, till microSD-kortets rot.
+7. Hämta Oracles Java-miljö för EV3 från [Oracle Java för LEGO Mindstorms EV3](https://java.com/legomindstorms). Du behöver ett gratis Oracle-konto. Originalet använde filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz` eller en senare version. Välj inte en fil som börjar med `ejdk-8`.[^java8]
+8. Kopiera filen du hämtade till microSD-kortets rot. Packa inte upp den.
+9. Sätt in kortet i EV3-enheten och starta den. Efter ungefär åtta minuter är installationen klar.[^start]
 
-7.  Gå till [<u>http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html</u>](http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html)\
-    och hämta följande fil eller senare version (man måste tyvärr registrera dig)\
-    [<span class="mark"><u>ejre-7u60-b19-ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz</u></span>](http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html)\
-    Välj dock inte ejdk-8-...[^1]
+## Parkoppla datorn med EV3
 
-8.  Kopiera filen du hämtade ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.gz\
-    till SD-kortets rot.
+Parkopplingen gör att du kan föra över program trådlöst med Bluetooth till EV3.
 
-9.  Sätt in SD-kortet i EV3 och starta. Efter ca 8 minuter är allt klart.
+1. Öppna Bluetooth-inställningarna på datorn.
 
-## 2. Parkoppla datorn med EV3
+   ![Bluetooth-inställningarna på en Mac med EV3 i listan över enheter och knappen Parkoppla.](../.img/01-introduktion/installera-lejos-pa-ev3-bluetooth.png)
 
-Vi gör detta för att kunna skicka över våra program trådlöst med blåtand till EV3.**\**
+2. Klicka på **Parkoppla** vid EV3.
+3. Högerklicka sedan på EV3 och välj **Anslut till nätverk**.
 
-- Öppna BlueTooth-inställningar\
-  ![](../.img/01-introduktion/installera-lejos-pa-ev3-2.png)
+## Installera leJOS-tillägget i Eclipse
 
-- Klicka på knappen “Parkoppla”.
+1. Öppna **Eclipse Marketplace** under menyn **Help**.
+2. Skriv `lejos` i sökrutan och klicka på **Go**.
 
-- Högerklicka sedan och välj “Anslut till nätverk”.
+   ![Eclipse Marketplace med sökordet lejos och tilläggen leJOS EV3 Plug-In och leJOS NXJ Plug-In.](../.img/01-introduktion/installera-lejos-pa-ev3-marketplace.png)
 
-## 3. Installera leJOS plug-In till Eclipse
+3. Välj **leJOS EV3 Plug-In** och installera det.[^tillagg]
+4. Öppna Eclipse-inställningarna under menyn **Eclipse** och välj **leJOS EV3** i den vänstra rutan.[^installningar]
 
-1.  Öppna “Eclipse Marketplace”, som ligger under menyn “Help”.
+   ![Inställningarna för leJOS EV3 i Eclipse med fälten EV3_HOME och Name samt kryssrutorna Run Tools in separate JVM, Connect to named brick och Run program after upload.](../.img/01-introduktion/installera-lejos-pa-ev3-installningar.png)
 
-2.  Skriv “lejos” i sökrutan och klicka på “Go”.\
-    ![](../.img/01-introduktion/installera-lejos-pa-ev3-3.png)
+5. Klicka på **Browse** bredvid fältet **EV3_HOME** och välj katalogen som du packade upp i punkt 4 under [Installera leJOS på EV3](#installera-lejos-på-ev3). Markera kryssrutorna och skriv `10.0.1.1` i fältet **Name**, som bilderna visar.
 
-3.  Välj “leJOS EV3 Plug-In” och installera.
+   ![Finder med den uppackade katalogen leJOS_EV3_0.9.1-beta markerad i katalogen Dokument.](../.img/01-introduktion/installera-lejos-pa-ev3-ev3-home.png)
 
-4.  Öppna inställningar i Eclipse som ligger under menyn “Eclipse”.Välj alternativet leJOS i det vänstra fönstret.\
-    ![](../.img/01-introduktion/installera-lejos-pa-ev3-4.png)
+## Kom igång med programmering av EV3
 
-5.  Klicka på knappen “Browse” bredvid rutan för “EV3_HOME”. Sök därefter upp katalogen som du packade upp under punkt 4 i föregående beskrivning. Se bilden nedan och ovan. Markera check-rutorna och fyll i “10.0.1.1” som bilden ovan visar.\
-    \
-    ![](../.img/01-introduktion/installera-lejos-pa-ev3-5.png)
+Avsnittet visar hur motorer, sensorer och annat kan hanteras. Börja med [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md) om du ska lära dig programmera roboten.
 
-## 4. Kom igång med programmering av EV3
+Programmet i originalet kör roboten framåt och reagerar på ultraljudssensorn, färgsensorn och trycksensorn. Det finns i en uppdaterad version som [Sensorer.java](kod/lejos-ev3/Sensorer.java).[^program] Sensorerna och motorerna kan vara anslutna till andra portar än i koden.
 
-**Detta avsnitt är endast tänkt som en guide för att hantera motorer, sensorer med mera. För att komma igång med programmeringen, gå till [<u>Programmera Mindstorms med leJOS</u>](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit?usp=sharing).**
+1. Skapa ett nytt **leJOS EV3 Project**.
+2. Skapa en ny klass och klistra in koden.
+3. Anslut datorn till EV3 med Bluetooth.
+4. Välj **Run As → leJOS EV3 Program**. Fungerar inte det kan du välja **Run Configurations…** Be läraren eller en kamrat om hjälp med inställningarna.
 
-Programmet nedan beskriver hur olika sensorer och motorer kan hanteras, samt lite annat smått och gott. Tänk på att sensorer och motorer kan vara inkopplade på andra portar än vad som är i koden.
+Originalprogrammet läste också av en gyrosensor och skrev ut vinkeln. [Gyro.java](kod/lejos-ev3/Gyro.java) visar vinkeln från en gyrosensor på **S2** på displayen tills du trycker på mittknappen.
 
-1.  Skapa ett nytt LeJOS projekt
+Några fler tips från originalet:
 
-2.  Skapa en ny klass, i mitt fall LeJosTest.java. Kopiera in koden nedan.
+- `getTachoCount()` returnerar hur många grader motorn har roterat. Det är användbart för att avgöra hur långt roboten har kört.
+- `Sound.playSample(file, 100)` spelar upp en ljudfil i WAV-format som har förts över till roboten.
 
-3.  Se till att koppla upp datorn mot EV3 med bluetooth.
+### Uppgift
 
-4.  Välj “Run As” och sedan “LeJOS EV3 Program”. Om detta inte fungerar kan man välja “Run Configurations …”. Be din lärare eller kamrat om hjälp för rätt inställningar.
+Skriv ett program som först skriver ut texten ”Hej EV3” på displayen. Sedan ska roboten köra framåt och mäta avståndet till hinder med ultraljudssensorn. När roboten är 0,2 meter från ett hinder ska den stanna, backa snett bakåt och sedan köra rakt fram igen. Programmet avslutas när du trycker på mittknappen på EV3-enheten.
 
-<table style="width:96%;">
-<colgroup>
-<col style="width: 96%" />
-</colgroup>
-<tbody>
-<tr>
-<td style="text-align: left;"><p>import lejos.hardware.*;</p>
-<p>import lejos.hardware.ev3.EV3;</p>
-<p>import lejos.hardware.motor.EV3LargeRegulatedMotor;</p>
-<p>import lejos.hardware.port.*;</p>
-<p>import lejos.hardware.sensor.*;</p>
-<p>import lejos.hardware.Button;</p>
-<p>import lejos.robotics.RegulatedMotor;</p>
-<p>import lejos.utility.Delay;</p>
-<p>public class LeJosTest {</p>
-<p>public static void main(String[] args) {</p>
-<p>/** Här lagras mätvärden från olika sensorer */</p>
-<p>float[] colorSample = new float[3];</p>
-<p>float[] distanceSample = new float[3];</p>
-<p>float[] touchSample = new float[3];</p>
-<p>float[] gyroSample = new float[3];</p>
-<p>/** Skapar ett EV3 objekt */</p>
-<p>EV3 ev3 = (EV3) BrickFinder.getLocal();</p>
-<p>/** För att avbryta körningen i while-loopen */</p>
-<p>Key key = ev3.getKey("Enter");</p>
-<p>/** Läser in ljudfil */</p>
-<p>//final File soundFile = new File("gab_sound.wav");</p>
-<p>/** Motorerna till hjulen */</p>
-<p>RegulatedMotor leftWeel = new EV3LargeRegulatedMotor(MotorPort.B);</p>
-<p>RegulatedMotor rightWeel = new EV3LargeRegulatedMotor(MotorPort.C);</p>
-<p>/** Färgsensorn, finns flera olika lägen. Valde Ambient då den är enkel med ett</p>
-<p>sensorvärde */</p>
-<p>EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);</p>
-<p>colorSensor.setCurrentMode("Ambient");</p>
-<p>/** Ultraljudsensorn, används för att bestämma avstånd till hinder. Enhet meter! */</p>
-<p>EV3UltrasonicSensor distanceSensor = new EV3UltrasonicSensor(SensorPort.S4);</p>
-<p>distanceSensor.setCurrentMode("Distance");</p>
-<p>/** Krocksensorn, 0 eller 1 */</p>
-<p>EV3TouchSensor touchSensor = new EV3TouchSensor(SensorPort.S1);</p>
-<p>touchSensor.setCurrentMode("Touch"); // touchSensor.getTouchMode(); fungerar oxå!</p>
-<p>/** Gyrot i grader */</p>
-<p>EV3GyroSensor gyroSensor = new EV3GyroSensor(SensorPort.S2);</p>
-<p>gyroSensor.getAngleMode();</p>
-<p>/** Läser in underlaget för att kunna jämföra med */</p>
-<p>colorSensor.fetchSample(colorSample, 0);</p>
-<p>float lastCol = colorSample[0];</p>
-<p>/** Kör framåt */</p>
-<p>leftWeel.forward();</p>
-<p>rightWeel.forward();</p>
-<p>/**</p>
-<p>* Huvudlopp</p>
-<p>* Pågår tills man trycker på mittentangenten</p>
-<p>*/</p>
-<p>while(key.isUp()) {</p>
-<p>/** Avläser avstånd till ev hinder */</p>
-<p>distanceSensor.fetchSample(distanceSample, 0);</p>
-<p>if(distanceSample[0] &lt; 0.2){</p>
-<p>Sound.buzz();</p>
-<p>Button.LEDPattern(1);</p>
-<p>rightWeel.stop();</p>
-<p>leftWeel.stop();</p>
-<p>leftWeel.rotate(360);</p>
-<p>leftWeel.forward();</p>
-<p>rightWeel.forward();</p>
-<p>Button.LEDPattern(0);</p>
-<p>}</p>
-<p>/** Kontrollerar att vi inte är utanför området, annan färg */</p>
-<p>colorSensor.fetchSample(colorSample, 0);</p>
-<p>/** Byter underlag */</p>
-<p>if(Math.abs(lastCol - colorSample[0]) &gt;= 0.02){</p>
-<p>Sound.buzz();</p>
-<p>Button.LEDPattern(2);</p>
-<p>rightWeel.stop();</p>
-<p>leftWeel.stop();</p>
-<p>leftWeel.backward();</p>
-<p>rightWeel.backward();</p>
-<p>Delay.msDelay(800);</p>
-<p>leftWeel.flt();</p>
-<p>rightWeel.flt();</p>
-<p>leftWeel.forward();</p>
-<p>rightWeel.forward();</p>
-<p>Button.LEDPattern(0);</p>
-<p>}</p>
-<p>/** kontrollerar om krock */</p>
-<p>touchSensor.fetchSample(touchSample, 0);</p>
-<p>if(touchSample[0] == 1){</p>
-<p>// Spelar upp ljudfilen</p>
-<p>// Sound.playSample(soundFile, 100);</p>
-<p>Sound.buzz();</p>
-<p>rightWeel.stop();</p>
-<p>leftWeel.stop();</p>
-<p>rightWeel.rotate(360);</p>
-<p>leftWeel.forward();</p>
-<p>rightWeel.forward();</p>
-<p>Button.LEDPattern(0);</p>
-<p>}</p>
-<p>/** getTachoCount() är bra att använda för att avgöra hur långt roboten kommit */</p>
-<p>//System.out.println(leftWeel.getTachoCount());</p>
-<p>/** Gyrot */</p>
-<p>gyroSensor.fetchSample(gyroSample, 0);</p>
-<p>System.out.println(gyroSample[0]);</p>
-<p>}</p>
-<p>colorSensor.close();</p>
-<p>distanceSensor.close();</p>
-<p>}</p>
-<p>}</p></td>
-</tr>
-</tbody>
-</table>
+Flödesschemat visar hur programmet ska fungera.[^flode]
 
-**Uppgift**
+```mermaid
+flowchart TD
+    start([Start]) --> init[Initiera EV3, motorer, ultraljudssensor och mittknappen]
+    init --> hej[/Skriv ut ”Hej EV3”/]
+    hej --> knapp{Är mittknappen uppe?}
+    knapp -- Nej --> stopp([Stopp])
+    knapp -- Ja --> fram[Kör framåt]
+    fram --> mat[/"sample[0] = värde från sensorn"/]
+    mat --> hinder{"sample[0] < 0,2?"}
+    hinder -- Nej --> knapp
+    hinder -- Ja --> stanna[Stanna]
+    stanna --> backa[Backa]
+    backa --> paus[Pausa 500 ms]
+    paus --> vrid["leftWheel.rotate(90)"]
+    vrid --> knapp
+```
 
-Programmet kommer först skriva ut en texten “Hej EV3” på displayen, köra roboten samt avläsa avstånd till ett hinder med hjälp av ultraljudssensorn. När roboten är 0,2 m från ett hinder stannar den, backar snett bakåt, för att sedan köra rakt fram igen. Programmet avslutas genom att trycka på enter-knappen (knappen i mitten) på EV3’s panel.
+## Bilaga: installera leJOS på EV3 med Java 8
 
-Flödesschemat visar hur programmet är tänkt att fungera.
+Med Java 8 behöver du skapa Java-miljön för EV3 själv.[^java8]
 
-![](../.img/01-introduktion/installera-lejos-pa-ev3-1.png)
+1. Skaffa ett microSD-kort på 2–32 GB. EV3 kan inte använda SDXC-kort.
+2. Radera kortet och formatera det med en FAT32-partition. På en Mac använder du Skivverktyg och formatet **MS-DOS (FAT)**.
+3. Hämta leJOS för macOS, `leJOS_EV3_0.9.1-beta.tar.gz`, från [leJOS-projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/).
+4. Packa upp arkivet på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
+5. Packa sedan upp `lejosimage.zip`. Se bilden under [Installera leJOS på EV3](#installera-lejos-på-ev3).
+6. Kopiera alla filer i katalogen `lejosimage` till microSD-kortets rot.
+7. Hämta `ejdk-8-fcs-b132-linux-arm-sflt-03_mar_2014.tar.gz` eller en senare version från Oracle. Du behöver ett Oracle-konto.
+8. Kommandona nedan utgår från att filen ligger i katalogen Dokument. Skriv dem i Terminal:[^anvandare]
 
-# Appendix
+   ```sh
+   cd ~/Documents
+   gunzip ejdk-8-fcs-b132-linux-arm-sflt-03_mar_2014.tar.gz
+   tar xvf ejdk-8-fcs-b132-linux-arm-sflt-03_mar_2014.tar
+   cd ejdk1.8.0/bin
+   export JAVA_HOME=/usr
+   ./jrecreate.sh --dest ../../ejre-8u1-linux-arm-15_nov_2015 --profile compact2 --vm client
+   # Här kan felmeddelanden visas. Bry dig inte om dem.
+   cd ../..
+   tar cvf ejre-8u1-linux-arm-15_nov_2015.tar ejre-8u1-linux-arm-15_nov_2015
+   gzip ejre-8u1-linux-arm-15_nov_2015.tar
+   ```
 
-## Installera leJOS på EV3 med Java 8
+9. Nu finns filen `ejre-8u1-linux-arm-15_nov_2015.tar.gz` i katalogen Dokument. Kopiera den till microSD-kortets rot.
+10. Sätt in kortet i EV3-enheten och starta den. Efter ungefär åtta minuter är installationen klar.
 
-1.  Införskaffa ett micro SD-kort på 2 - 32 GB. SDXC fungerar inte till EV3.
+## Läs mer
 
-2.  Radera och formatera SD-kortet med en FAT32 partition. Använd Skivverktyget, MS-DOS (FAT)!
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-3.  Gå till [<u>http://sourceforge.net/projects/ev3.lejos.p/files/</u>](http://sourceforge.net/projects/ev3.lejos.p/files/)\
-    och hämta följande fil\
-    [<u>leJOS_EV3_0.9.0-beta.tar.gz</u>](http://sourceforge.net/projects/ev3.lejos.p/files/0.9.0-beta/leJOS_EV3_0.9.0-beta.tar.gz/download)\
-    Alternativt väljer du den version som är mest aktuell.
+### Externa resurser
 
-4.  Packa upp filen på lämpligt ställe på din dator: Eclipse behöver sökvägen dit senare.
+- [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) beskriver hur microSD-kortet förbereds.
+- [leJOS guide för Eclipse-tillägget](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/) beskriver installationen av tillägget.
 
-5.  Packa därefter upp lejosimage.zip\
-    ![](../.img/01-introduktion/installera-lejos-pa-ev3-1.png)
+[^sd]: [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/): ”a blank SD card of at least 2GB and no more than 32GB. SDXC cards are not supported by the EV3 hardware.”
 
-6.  Kopiera alla filer i lejoimage (markerad på bilden ovan) till SD-kortets rot.
+[^version]: Originalet hänvisade till `leJOS_EV3_0.9.0-beta.tar.gz` eller den senaste versionen. Version 0.9.1-beta från november 2015 är den senaste på [projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/). Bilden av `lejosimage` visar version 0.9.0-beta.
 
-7.  Gå till [<u>http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html</u>](http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html)\
-    och hämta följande fil eller senare version (man måste tyvärr registrera dig)\
-    [<u>ejdk-8-fcs-b132-linux-arm-sflt-03_mar_2014.tar.gz</u>](http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html)
+[^java8]: I originalet stod det att det var lite krångligare att installera stöd för Java 8, men att det gick enligt bilagan eller [Setting up leJOS-0.9 with Java 8](http://gjf2a.blogspot.com/2015/05/setting-up-lejos-09-with-java-8.html). Enligt Oracle, som citeras i samma blogginlägg, finns inga färdiga Java-miljöer för inbyggda system från och med Java SE Embedded 8. Därför skapas miljön med `jrecreate`. Originalet länkade till Oracles nedladdningssida för Java SE Embedded. [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) hänvisar till [java.com/legomindstorms](https://java.com/legomindstorms).
 
-8.  Jag har sparat filen ovan i Dokument och har användarnamnet henrikbygren. Skriv i terminalen.\
-    \>cd /Users/henrikbygren/Documents/\
-    \>gunzip ejdk-8-fcs-b132-linux-arm-sflt-03_mar_2014.tar.gz\
-    \>tar xvf ejdk-8-fcs-b132-linux-arm-sflt-03_mar_2014.tar\
-    \>cd ejdk1.8.0/bin\
-    \>export JAVA_HOME=/usr\
-    \>./jrecreate.sh --dest ../../ejre-8u1-linux-arm-15_nov_2015 --profile compact2 --vm client\
-    // HÄR KAN FELMEDDELANDEN VISAS, IGNORERA DESSA!\
-    \>cd ../..\
-    \>tar cvf ejre-8u1-linux-arm-15_nov_2015.tar ejre-8u1-linux-arm-15_nov_2015\
-    \>gzip ejre-8u1-linux-arm-15_nov_2015.tar
+[^start]: Vid första starten delar leJOS upp kortet i nya partitioner. Det tar ungefär åtta minuter enligt [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/).
 
-9.  Nu har det skapats en fil (ligger i mitt fall i Dokument) som heter\
-    ejre-8u1-linux-arm-15_nov_2015.tar.gz\
-    Kopiera den till SD-kortets root.
+[^tillagg]: Du kan också installera tillägget via **Help → Install New Software** med adressen `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3`, enligt [leJOS guide för Eclipse-tillägget](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/).
 
-10. Sätt in SD-kortet i EV3 och starta. Efter ca 8 minuter är allt klart.
+[^installningar]: På Windows och Linux finns inställningarna under **Window → Preferences**.
 
-[^1]: I nuläget är det lite bökigare att installera stödet för Java 8. Men det går, se [<u>http://gjf2a.blogspot.se/2015/05/setting-up-lejos-09-with-java-8.html</u>](http://gjf2a.blogspot.se/2015/05/setting-up-lejos-09-with-java-8.html) eller sista delen i denna guide.
+[^program]: Originalet visade hela programmet, `LeJosTest.java`, i guiden. `Sensorer.java` är samma program utan gyrosensorn. Det använder färgsensorns rödljusläge i stället för läget för omgivande ljus och stänger motorer och sensorer när programmet avslutas. Gränsvärdet för ändrad reflektion är 0,05 i stället för originalets 0,02. Se [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md#sensorer). Originalet hämtade dessutom gyrosensorns vinkelläge utan att använda det, så programmet skrev ut vinkelhastigheten i stället för vinkeln. `Gyro.java` läser vinkelläget.
+
+[^flode]: Originalets flödesschema använde `key->isUp`, `sensor[0]` och `leftWeel`. Här används samma namn som i texten och koden.
+
+[^anvandare]: Originalet visade sökvägen till författarens egen hemkatalog. `~` står för den egna hemkatalogen.
