@@ -882,7 +882,7 @@
               "läge": "i-repot",
               "repofil": "webbutveckling-1/05-versionshantering/git-med-github.md",
               "hänvisning": "webbutveckling-1/05-versionshantering/git-med-github",
-              "anteckning": "Google-dokumentet stämmer med Webbutveckling 1:s original i c388cf8. Kursen länkar relativt till genomgången där.",
+              "anteckning": "Google-dokumentet stämmer med Webbutveckling 1:s original i c388cf8. Enligt Bygren hör Git-materialet till Webbutveckling 1, så planeringen hänvisar till kursplaneringen för Webbutveckling 1 i stället för till genomgången.",
               "källor": [
                 {
                   "titel": "Källa",
@@ -899,6 +899,10 @@
                 {
                   "titel": "Ärende #4",
                   "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/4"
+                },
+                {
+                  "titel": "Bygrens beslut i ärende #4",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/4#issuecomment-7544910433"
                 }
               ]
             }
