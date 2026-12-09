@@ -130,6 +130,7 @@ Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migre
 | `okontrollerat` | Det återstår att kontrollera källans innehåll, dess roll i kursen eller om motsvarande material redan finns i repot. Ange vad som behöver jämföras. |
 | `kvar` | Nästa åtgärd är känd, till exempel att lägga till en saknad bilaga, hämta ett original med behörighet eller slutföra en migrering som ännu ligger på en separat gren. |
 | `externt` | Kursen använder avsiktligt ett separat repo som källa för ett beroende. Dokumentera beslutet i ett ärende, en wiki eller motsvarande och ange källrepot i registret. |
+| `utgår` | Materialet ska enligt beslut inte migreras. Förklara beslutet i `anteckning` och ange källan till beslutet i `källor`. |
 
 För `kvar` och `okontrollerat`, länka till ett GitHub-ärende i `källor`. Återanvänd ärendet när flera poster gäller samma arbete. Beskriv uppföljning och konsekvens i `anteckning`. Ett sakfel i ett externt beroende kan ha ett eget ärende.
 

@@ -14,6 +14,7 @@
   --kvar: light-dark(#cf222e, #f85149);
   --externt: light-dark(#8250df, #ab7df8);
   --none: light-dark(#8c959f, #6e7681);
+  --utgår: var(--none);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   background: var(--page);
   color: var(--ink);

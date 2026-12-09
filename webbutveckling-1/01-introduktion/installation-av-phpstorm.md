@@ -42,4 +42,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^kurs]: Kursen använder Visual Studio Code i undervisningen. PhpStorm är ett alternativ. Kursens HTML-, CSS- och JavaScript-uppgifter kräver ingen XAMPP-installation.
 [^ansokan]: I originalet hette ansökningsknappen **Apply Now**. Först bekräftade du ansökan via **Confirm Request** i ett e-postmeddelande och godkände sedan villkoren på webbplatsen. När nästa meddelande kom valde du **Activate Educational License**, fyllde i e-postadress och lösenord och klickade på **Submit**. Därefter valde du PhpStorm i produktlistan, hämtade programmet och installerade det.
-[^xampp]: Den länkade XAMPP-guiden är borttagen från Google Docs (HTTP 410). Hänvisningen finns kvar i väntan på att guiden återställs. [Ärende #83](https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83).
+[^xampp]: Den länkade XAMPP-guiden är borttagen från Google Docs (HTTP 410). Hänvisningen beskriver det äldre kursupplägget.

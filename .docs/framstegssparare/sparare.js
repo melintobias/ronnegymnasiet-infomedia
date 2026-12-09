@@ -14,6 +14,7 @@ const labels = {
   okontrollerat: 'Ej kontrollerat',
   kvar: 'Återstår',
   externt: 'Externt',
+  utgår: 'Utgår',
 };
 const descriptions = {
   'i-repot': 'Den kanoniska filen eller koden finns på main. Uppföljning kan fortfarande behövas.',
@@ -21,6 +22,7 @@ const descriptions = {
   okontrollerat: 'Källan, dess roll i kursen eller dess motsvarighet i repot behöver kontrolleras.',
   kvar: 'Nästa åtgärd är känd, till exempel att lägga till en saknad bilaga.',
   externt: 'Kursen använder avsiktligt ett separat repo som källa för ett beroende.',
+  utgår: 'Materialet ska enligt beslut inte migreras.',
 };
 const repository = 'https://github.com/melintobias/ronnegymnasiet-infomedia';
 const form = document.getElementById('filter');

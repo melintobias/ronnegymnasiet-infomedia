@@ -2339,10 +2339,6 @@
             {
               "titel": "Sparat original (caeb772)",
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/caeb772/webbutveckling-1/07-lagar-och-bestammelser/planering-av-momentet.docx"
-            },
-            {
-              "titel": "Ärende #83",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
             }
           ]
         }
@@ -2588,8 +2584,8 @@
       "id": "webbutveckling-1/planering-ht21-vt22",
       "titel": "Planering WebbUtveckling HT21–VT22",
       "typ": "Planering",
-      "läge": "kvar",
-      "anteckning": "Äldre planering som Webbserverprogrammering 1 länkade till. Originalet ger HTTP 401 utan behörighet. Länkarna är inventerade i #83.",
+      "läge": "utgår",
+      "anteckning": "Den äldre planeringen behövs inte och migreras inte enligt beslutet i #83.",
       "källor": [
         {
           "titel": "Original",
@@ -2618,10 +2614,6 @@
             {
               "titel": "Original",
               "url": "https://docs.google.com/document/d/1HOC4Jgd-Xp6eyDwFXsdgfrTwFzp_WxFzDJW7JezOtvI/edit"
-            },
-            {
-              "titel": "Ärende #83",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/83"
             }
           ]
         },
@@ -2629,8 +2621,8 @@
           "id": "webbutveckling-1/planering-ht21-vt22/installation-av-xampp-och-wordpress",
           "titel": "Installation av XAMPP och Wordpress",
           "typ": "Dokument",
-          "läge": "kvar",
-          "anteckning": "Borttaget (HTTP 410). Kräver en kopia från upphovspersonen.",
+          "läge": "utgår",
+          "anteckning": "Originalet är borttaget (HTTP 410). Dokumentet migreras inte enligt beslutet i #83.",
           "källor": [
             {
               "titel": "Original",
@@ -2646,8 +2638,8 @@
           "id": "webbutveckling-1/planering-ht21-vt22/todo",
           "titel": "ToDo",
           "typ": "Dokument",
-          "läge": "kvar",
-          "anteckning": "Borttaget (HTTP 410). Kräver en kopia från upphovspersonen.",
+          "läge": "utgår",
+          "anteckning": "Originalet är borttaget (HTTP 410). Dokumentet migreras inte enligt beslutet i #83.",
           "källor": [
             {
               "titel": "Original",
@@ -2663,8 +2655,8 @@
           "id": "webbutveckling-1/planering-ht21-vt22/samarbetsverktyg",
           "titel": "Samarbetsverktyg",
           "typ": "Dokument",
-          "läge": "kvar",
-          "anteckning": "Borttaget (HTTP 410). Kräver en kopia från upphovspersonen.",
+          "läge": "utgår",
+          "anteckning": "Originalet är borttaget (HTTP 410). Dokumentet migreras inte enligt beslutet i #83.",
           "källor": [
             {
               "titel": "Original",
