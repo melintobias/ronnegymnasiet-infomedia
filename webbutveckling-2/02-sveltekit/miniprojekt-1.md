@@ -43,7 +43,7 @@ Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling
 
 ## Kunskapskrav
 
-Kunskapskraven för kursen finns i dokumentet [Kunskapskrav för kursen](https://docs.google.com/document/d/1FB0uuxoBtRWVdWQrlGW7H2Tkj6VDEsxjRQA_2dH_jbU/edit?usp=sharing).
+Kunskapskraven för kursen finns i dokumentet [Kunskapskrav för kursen](../01-sass/betygskriterier-for-kursen.md).
 
 ## Läs mer
 

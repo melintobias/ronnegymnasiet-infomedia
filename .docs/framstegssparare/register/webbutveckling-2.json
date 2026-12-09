@@ -86,8 +86,8 @@
         {
           "id": "webbutveckling-2/01-sass/betygskriterier-for-kursen",
           "titel": "Betygskriterier för kursen",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
           "källor": [
             {
               "titel": "Källa",
@@ -109,7 +109,8 @@
               "titel": "Hänvisning i materialet",
               "fil": "webbutveckling-2/README.md"
             }
-          ]
+          ],
+          "repofil": "webbutveckling-2/01-sass/betygskriterier-for-kursen.md"
         },
         {
           "id": "webbutveckling-2/01-sass/centralt-innehall",
