@@ -2423,7 +2423,10 @@
               "id": "webbserverprogrammering-1/php/07-slutprojekt/mall-till-egytalk",
               "titel": "Mall till egytalk",
               "typ": "Resurs",
-              "läge": "okontrollerat",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/07-slutprojekt/kod/egytalk-template/README.md",
+              "hänvisning": "webbserverprogrammering-1/php/07-slutprojekt/egytalk-template",
+              "anteckning": "ByHe/egytalk-template (10de52b) stämmer med den uppackade kopian i ca72a3c. Den moderniserade mallen ligger i kod/egytalk-template.",
               "källor": [
                 {
                   "titel": "Källa",
