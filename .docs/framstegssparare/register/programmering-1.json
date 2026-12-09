@@ -1739,18 +1739,16 @@
           "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt-med-spelprogrammering",
           "titel": "Klasser och objekt med spelprogrammering",
           "typ": "Genomgång",
-          "läge": "okontrollerat",
-          "anteckning": "Äldre variant av genomgången om klasser och objekt, länkad från den äldre kurssidan (1hUUmarEd0E5ZQ-XyxXs2G9X-rc6PS3GICCkOH-ep3R4). Avsnitt 1–4, 6 och 7 motsvarar programmering-1/07-klasser-och-objekt/klasser-och-objekt.md. Avsnitt 5 om spelprogrammering saknar motsvarighet i Programmering 1 och delvis i Programmering 2. Hanteringen väntar på beslut.",
+          "läge": "i-repot",
+          "anteckning": "Äldre variant av genomgången om klasser och objekt, länkad från den äldre kurssidan (1hUUmarEd0E5ZQ-XyxXs2G9X-rc6PS3GICCkOH-ep3R4). Avsnitt 1–4, 6 och 7 motsvarar programmering-1/07-klasser-och-objekt/klasser-och-objekt.md. Avsnitt 5 om spelprogrammering täcks av Programmering 2 (moment 2, 3, 6 och 8). Den andra förekomsten av 5.7 (Förbättringar av spelet) och 5.8 (Utveckla ett spel) finns i programmering-2/08-spelprogrammering-del-3/spelprogrammering.md.",
           "källor": [
             {
               "titel": "Original: Klasser och objekt (spelvariant)",
               "url": "https://docs.google.com/document/d/1wShcwJan92AWsOoG0uClglAlmOLiA73pFLkp_d0p790/edit?usp=sharing"
-            },
-            {
-              "titel": "Ärende #84",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/84"
             }
-          ]
+          ],
+          "repofil": "programmering-2/08-spelprogrammering-del-3/spelprogrammering.md",
+          "hänvisning": "programmering-2/08-spelprogrammering-del-3/grunderna-i-spelprogrammering-del-3"
         },
         {
           "id": "programmering-1/07-klasser-och-objekt/line-following",

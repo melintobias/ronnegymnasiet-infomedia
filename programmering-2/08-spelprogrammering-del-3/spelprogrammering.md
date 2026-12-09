@@ -88,6 +88,15 @@ Gör kollisionskontrollen efter att figurerna förflyttats. Här är ordningen f
 
 Prova att flytta två figurer så att deras rektanglar först är åtskilda, sedan delar en kant och slutligen överlappar. Det sista fallet ska ge en träff.
 
+### Förbättringar av spelet
+
+Filmen [Objektorienterad spelprogrammering, del 8](https://youtu.be/AoYw5kXX7qY) visar två förbättringar av spelet:
+
+- en `ArrayList` i stället för en vanlig array för spelfigurerna
+- kollisionshanteringen flyttas till klassen för spelfigurer.
+
+Båda förbättringarna finns redan i spelet. Listan `spriteList` från moment 6 är en `ArrayList`, och metoden `collision` ligger i `Entity`.[^entity]
+
 ## Rita text på spelplanen
 
 Ladda [Atkinson Hyperlegible Regular](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf) och lägg filen i resursmappen under `/spel3/AtkinsonHyperlegible-Regular.ttf`. Läs typsnittet en gång när spelet startar.[^typsnitt]
@@ -119,6 +128,10 @@ private void render() {
 
 `beginRender` förbereder nästa bild. Anropen till `openRender` ritar figurerna och sedan texten till samma buffert. `show` presenterar den färdiga bilden. Om du vill animera texten kan du ändra objektets koordinater i `update`.
 
+## Utveckla ett spel
+
+Nu har du verktygen för att göra enklare spel. Fortsättningen arbetar du med själv. Allt beror på hur du vill att ditt spel ska fungera.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
@@ -131,3 +144,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^rektangel]: En snabb figur kan passera en annan mellan två uppdateringar utan att rektanglarna överlappar vid de tidpunkter du testar. Prova små förflyttningar när du först testar kollisionslogiken.
 [^position]: Originalet lagrade rektangeln i ett fält och flyttade den inför varje kontroll. Det här exemplet beräknar rektangeln när den behövs.
 [^typsnitt]: Atkinson Hyperlegible ersätter originalets Droid Lover. Ersättaren har en dokumenterad [SIL Open Font License](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/OFL.txt). Inläsning via ström fungerar även när typsnittet ligger i en JAR-fil.
+[^entity]: Filmen kommer från en äldre version av materialet där spelfigurerna hette `Sprite` och låg i en vanlig array. Där var `collision` först en metod i `GameMain` som jämförde två figurer och flyttades sedan till `Sprite`. I Programmering 2 heter klassen `Entity`, och metoden jämför den egna figuren med en annan.
