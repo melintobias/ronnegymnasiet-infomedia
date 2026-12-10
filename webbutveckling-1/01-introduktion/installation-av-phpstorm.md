@@ -21,7 +21,7 @@ PhpStorm är en integrerad utvecklingsmiljö för PHP. Den kan även användas f
 
 ## Ansök om utbildningslicens och installera
 
-1. Öppna 🌐 [JetBrains ansökan om utbildningslicens](https://www.jetbrains.com/student/), välj att ansöka och ange din e-postadress från skolan om du verifierar dig med den.
+1. Öppna 🌐 [JetBrains ansökan om utbildningslicens](https://www.jetbrains.com/academy/student-pack/), välj att ansöka och ange din e-postadress från skolan om du verifierar dig med den.
 2. Följ anvisningarna från JetBrains för att bekräfta ansökan, godkänna villkoren och aktivera licensen på ditt JetBrains-konto.[^ansokan]
 3. Välj PhpStorm i produktlistan. Hämta installationsprogrammet för ditt operativsystem och kör installationen. 🌐 [JetBrains installationsguide](https://www.jetbrains.com/help/phpstorm/installation-guide.html).
 4. Starta PhpStorm och logga in med det JetBrains-konto som har licensen. 🌐 [JetBrains guide för att aktivera PhpStorm](https://www.jetbrains.com/help/phpstorm/register.html).
