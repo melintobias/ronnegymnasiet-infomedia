@@ -20,7 +20,7 @@ Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md) med
 | 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | [7 Slutprojekt](nodejs/07-slutprojekt/README.md) | |
 | 09–22 | *Betyg och bedömning* | | |
 
-I vecka 50–03 kan du i stället göra moment 6 med Node.js i [API med Express](../extra/api-med-express/README.md) eller med Python i [API med Flask](python/06-api-med-flask/README.md).
+I vecka 50–03 kan du i stället göra moment 6 med Node.js i [API med Express](../extra/api-med-express/README.md) eller med Python i [API med Flask](../extra/api-med-flask/README.md).
 
 *Höstlovet är vecka 44. Jullovet infaller under moment 6. Sportlovet är vecka 8.*
 

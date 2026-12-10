@@ -31,7 +31,7 @@ Planeringen gäller TE3INF läsåret 2026–2027. [Publicerad originalplanering]
 |  | *Jullov* |  |
 | 02–03 | **Moment 6 · PHP och MySQL**<br>Se planering före jullovet |  |
 | 50–03 | **Moment 6 · API med Express (Node.js)**<br>[API med Express, MongoDB och MariaDB](../extra/api-med-express/api-med-express.md)<br>[Uppgifter att redovisa](../extra/api-med-express/uppgifter.md) | [Introduktion till Node.js och npm](https://youtu.be/6eTTKQsctCw)<br>[Kom igång med Express](https://youtu.be/qpKSDLJTJCE)<br>[Middleware med Express](https://youtu.be/lNx4mnoaV_A)<br>[REST-API med CRUD](https://youtu.be/i2YJcW23Wb4)<br>[Docker-miljö till REST-API med MongoDB och MariaDB](https://youtu.be/30hCaU8qcKY)<br>[REST-API med Databaser](https://youtu.be/JNHZYFddnkw)<br>[Autentisering I (Projektbeskrivning)](https://youtu.be/mvILLACZgJo)<br>[Autentisering II (Kod + Teori)](https://youtu.be/dm8Om4vQkZc) |
-| 50–03 | **Moment 6 · API med Flask (Python)**<br>Uppgifter och mallar aviseras i originalplaneringen.<br>[API med Flask och MariaDB](python/06-api-med-flask/api-med-flask.md) |  |
+| 50–03 | **Moment 6 · API med Flask (Python)**<br>Uppgifter och mallar aviseras i originalplaneringen.<br>[API med Flask och MariaDB](../extra/api-med-flask/api-med-flask.md) |  |
 | 04–07 | **Moment 7 · Slutprojekt**<br>[Uppgift att redovisa](php/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](php/07-slutprojekt/formagor-och-innehall.md)<br>[Startmall för EGY Talk](php/07-slutprojekt/kod/egytalk-template/README.md) | [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* |  |
 | 09–22 | *Betyg och bedömning* |  |

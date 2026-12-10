@@ -5,6 +5,7 @@ Kursöverskridande material som flera kurser länkar till. Material som är knut
 ## Grupper
 
 - [API med Express](api-med-express/README.md)
+- [API med Flask](api-med-flask/README.md)
 - [Docker Compose](docker/README.md)
 - [Frontend](frontend/README.md)
 - [Git, Gitea och GitHub](git/README.md)

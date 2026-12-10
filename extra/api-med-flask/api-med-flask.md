@@ -1,7 +1,7 @@
 ---
 titel: API med Flask
-kurs: webbserverprogrammering-1
-moment: 06-api-med-flask
+kurs: extra
+moment: api-med-flask
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,9 +15,9 @@ taggar: [python, flask, rest-api, crud, mariadb, mongodb, bcrypt, jwt, cookie]
 
 # API med Flask
 
-_Webbserverprogrammering 1 · Moment 6 · API med Flask · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Extra · API med Flask · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Det här momentet är ett alternativ till [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) och [API med Express](../../../extra/api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
+Det här är en valfri fördjupning till moment 6 i Webbserverprogrammering 1, [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) eller [Node.js, Express och MariaDB](../../webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/nodejs-och-mariadb.md). Samma innehåll finns med JavaScript i [API med Express](../api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
 
 - köra Python-program och installera paket
 - skapa en webbserver med Flask och förstå routefunktioner
@@ -162,7 +162,7 @@ Ett praktiskt exempel visar bäst hur routefunktioner fungerar. Installera förs
 sudo pacman -S python-flask-cors
 ```
 
-Installera även paketen som används senare i momentet:
+Installera även paketen som används senare i genomgången:
 
 ```bash
 sudo pacman -S python-mysql-connector python-bcrypt python-dotenv python-pyjwt python-pymongo
@@ -566,7 +566,7 @@ if __name__ == "__main__":
 
 ## REST API med databaser
 
-Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../../php/05-databashantering/databashantering.md).
+Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaDB och MongoDB. Båda använder exempeldatabasen `world`, som du känner igen från [moment 5](../../webbserverprogrammering-1/php/05-databashantering/databashantering.md).
 
 Du behöver:
 
@@ -634,7 +634,7 @@ Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` 
 
 ### Frågor i MongoDB
 
-I [moment 5](../../php/05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet, som använder JavaScript. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
+I [moment 5](../../webbserverprogrammering-1/php/05-databashantering/databashantering.md#sql-med-en-tabell) ställde du SQL-frågor till databasen `world`. Här är samma frågor i MongoDB. Välj databasen `world` i Compass och öppna **MongoDB Shell** (`>_`). Skriv frågorna i skalet, som använder JavaScript. Varje SQL-fråga står som en kommentar ovanför motsvarande fråga i MongoDB.
 
 ```js
 // SELECT * FROM city
@@ -929,7 +929,7 @@ Starta miljön med `docker compose up -d` och testa API:et i webbläsaren, till 
 
 ## Autentisering med bcrypt, JWT och cookie
 
-I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../../php/05-databashantering/databashantering.md). API:et ska kunna
+I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../../webbserverprogrammering-1/php/05-databashantering/databashantering.md). API:et ska kunna
 
 - lägga till användare
 - logga in användare och skapa en JWT i en cookie
@@ -1244,7 +1244,7 @@ JWT:n i sig gäller fortfarande tills den går ut. Därför är det viktigt att 
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar finns i [README](README.md#läs-mer).
 
 ### Externa resurser
 
@@ -1285,9 +1285,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^objectid]: Tidigare gjordes svaren om till JSON med `bson.json_util.dumps`, som skriver `_id` som `{"$oid": "..."}`. Landskoderna jämfördes med ett reguljärt uttryck byggt av texten i sökvägen. Då kan besökaren skicka egna reguljära uttryck till databasen.
 
-[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../../../extra/api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
+[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
 
-[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
 [^jwt]: Se [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) och [PyJWT](https://pyjwt.readthedocs.io/).
 
