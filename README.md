@@ -2,8 +2,6 @@
 
 Kursmaterial för informations- och medieinriktningen vid Rönnegymnasiet. Repot är den kanoniska platsen för materialet.
 
-<h2 align="center">Kurser</h2>
-
 <h3 align="center">
   <a href="programmering-1/README.md">Programmering&nbsp;1</a> ·
   <a href="programmering-2/README.md">Programmering&nbsp;2</a>
