@@ -13,6 +13,9 @@ Kursen kan läsas med Node.js, Express och EJS i stället för PHP. Veckor, mate
 - [6 Node.js, Express och MariaDB](06-nodejs-och-mariadb/README.md)
 - [7 Slutprojekt](07-slutprojekt/README.md)
 
-[API med Express](06-api-med-express/README.md) är det tidigare Node.js-alternativet i moment 6. Databasexemplen bygger på [Databashantering i moment 5](../php/05-databashantering/README.md).
+Moment 6 finns i två varianter:
+
+- [Node.js, Express och MariaDB](06-nodejs-och-mariadb/README.md) är moment 6 för dig som läser Node.js-spåret. Det bygger vidare på moment 0–5 med Node.js och använder projektmallen docker-node-mysql-basic, EJS och sessioner.
+- [API med Express](06-api-med-express/README.md) börjar från grunden med npm och Express och kräver inte moment 0–5 med Node.js. Du kan välja det som spårbyte i moment 6 om du har läst kursen med PHP. För Node.js-spåret är det en fördjupning med MongoDB och autentisering med JWT och cookie. Databasexemplen bygger på [Databashantering i moment 5](../php/05-databashantering/README.md).
 
 Se [kursens README](../README.md) för veckor och övriga moment.
