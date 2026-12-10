@@ -175,7 +175,7 @@ Visa upp roboten och förklara hur PID-regleringen fungerar.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^square]: Originalet ställde in fönstret och anropade `test()` i konstruktorn och saknade `super.paint(g)`. Utan `super.paint(g)` raderas inte de gamla kvadraterna, och då kunde fyra kvadrater synas samtidigt.
 

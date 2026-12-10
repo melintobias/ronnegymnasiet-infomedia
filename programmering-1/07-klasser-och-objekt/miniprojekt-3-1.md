@@ -218,7 +218,7 @@ Originalets kommentar föreslår att börja kring `kp = 2.2`, `ki = 0.07` och `k
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Kod och filer
 
