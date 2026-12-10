@@ -127,7 +127,7 @@ Genomgången beskriver inte `if`-satsen, men den fungerar som i Java med `if`, `
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^aria-label]: Fälten saknade etiketter i originalet. `aria-label` ger varje fält ett namn som skärmläsare läser upp, utan att formulärets utseende ändras. Se 📖 [`aria-label` på MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
 

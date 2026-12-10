@@ -395,7 +395,7 @@ h1 {
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025.
 

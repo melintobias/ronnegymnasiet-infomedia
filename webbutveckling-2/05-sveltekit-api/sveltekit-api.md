@@ -164,7 +164,7 @@ Om PHP-endpointen kräver en inloggningssession måste anropet få rätt session
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Kod och filer
 

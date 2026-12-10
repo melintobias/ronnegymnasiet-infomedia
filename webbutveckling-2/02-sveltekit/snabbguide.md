@@ -159,7 +159,7 @@ import Nav from "#components/Nav.svelte";
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^versioner]: Filmen visar SvelteKit 2, där aliaset hette `$lib` och konfigurationen låg i `svelte.config.js`. Se 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 

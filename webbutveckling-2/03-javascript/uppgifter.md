@@ -210,7 +210,7 @@ Kör exemplet under [Inloggning med POST](js-api.md#inloggning-med-post) i teori
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^mouse]: `mouseover` bubblar och kan utlösas när pekaren rör sig mellan underordnade element. Se 📖 [MDN:s jämförelse av mushändelser](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event#usage_notes).
 

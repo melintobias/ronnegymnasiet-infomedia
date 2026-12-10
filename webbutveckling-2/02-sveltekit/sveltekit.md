@@ -1314,7 +1314,7 @@ För att använda `KeyBoard.svelte` i `Reactive.svelte` behöver du:
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^versioner]: Filmerna spelades in med SvelteKit 2. I SvelteKit 3 importeras filer i `src/lib` med `#lib` i stället för `$lib`, och konfigurationen ligger i `vite.config.js` i stället för i `svelte.config.js`. Se 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 

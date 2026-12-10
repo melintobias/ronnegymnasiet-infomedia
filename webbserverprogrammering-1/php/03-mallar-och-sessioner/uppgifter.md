@@ -73,7 +73,7 @@ Använd det du lärde dig om klasser och filer i [Klasser och objekt](../02-mer-
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^lagar]: Utgå till exempel från lagen om elektronisk kommunikation (2022:482) och dataskyddsförordningen (GDPR). 🌐 [Post- och telestyrelsen](https://pts.se/internet-och-telefoni/kakor-cookies/) och 🌐 [Integritetsskyddsmyndigheten](https://www.imy.se/) har vägledning.
 

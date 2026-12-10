@@ -407,7 +407,7 @@ Meddelandena sparas som de skrevs och kodas med `htmlspecialchars()` först när
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^dir]: Se 📖 [Magic constants](https://www.php.net/manual/en/language.constants.magic.php). Tidigare skrevs sökvägarna utan `__DIR__`, till exempel `include('inc/header.php')`. Det fungerar så länge sidan anropas från samma mapp.
 

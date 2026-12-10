@@ -56,6 +56,6 @@ Du redovisar projektet muntligt.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^kodstandard]: PHP-FIG:s 📖 [PER Coding Style](https://www.php-fig.org/per/coding-style/) är en vanlig kodstandard för PHP. Den ersätter PSR-12.

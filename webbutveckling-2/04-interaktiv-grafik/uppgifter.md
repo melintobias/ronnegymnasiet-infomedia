@@ -72,7 +72,7 @@ Ge `Sprite` de publika egenskaperna `dx` och `dy` i konstruktorn. De anger röre
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Kod och filer
 

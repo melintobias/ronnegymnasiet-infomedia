@@ -28,7 +28,7 @@ Om du kör exemplen från en annan origin måste kund-API:et godkänna webbläsa
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Kod och filer
 

@@ -119,7 +119,7 @@ Här får du stor frihet i hur du löser uppgiften.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^flyttal]: Datorn lagrar decimaltal binärt, så 0.1 kan inte lagras exakt. Om du lägger ihop 0.1 flera gånger kan du till exempel få 1.2000000000000002. Se 📖 [`toFixed()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 

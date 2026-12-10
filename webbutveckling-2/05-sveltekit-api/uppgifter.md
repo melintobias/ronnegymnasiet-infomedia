@@ -36,7 +36,7 @@ Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som l
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 

@@ -229,7 +229,7 @@ Exemplet skriver över JSON-filen varje gång det körs. För en separat övning
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^tecken]: Ett synligt tecken kan bestå av flera Unicode-kodpunkter. Använd 📖 [`grapheme_strlen()`](https://www.php.net/manual/en/function.grapheme-strlen.php) om du behöver räkna sådana grupper.
 [^indata]: Se 📖 [`mb_check_encoding()`](https://www.php.net/manual/en/function.mb-check-encoding.php) och 📖 [`htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php) i PHP:s dokumentation. Originalet använde också `strip_tags()`. PHP:s dokumentation om 📖 [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) hänvisar till kontextanpassad kodning för skydd mot XSS.

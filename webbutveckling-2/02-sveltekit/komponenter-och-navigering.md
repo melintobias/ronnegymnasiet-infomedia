@@ -36,7 +36,7 @@ Följ flödet från 💻 [app.html](kod/app-1/src/app.html) via 💻 [layouten](
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Kod och filer
 

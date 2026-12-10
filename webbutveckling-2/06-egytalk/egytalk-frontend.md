@@ -30,4 +30,4 @@ I `+layout.svelte` kan `Header.svelte` och `Footer.svelte` återanvändas mellan
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
