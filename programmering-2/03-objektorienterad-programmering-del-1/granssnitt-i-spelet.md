@@ -52,10 +52,10 @@ Variabeln `player` har typen `Drawable`. Vid körning använder objektet sin ege
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 
 - [Exemplet med rektanglar](objektorienterad-programmering.md#praktiskt-exempel-med-gränssnitt) visar hur en egen klass implementerar `Drawable` och hur flera objekt kan ritas tillsammans.
 
-[^overlagring]: Reglerna för överlagring finns i 📖 [Java Language Specification, §8.4.9](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9).
+[^overlagring]: Reglerna för överlagring finns i 📖 [Java Language Specification, §8.4.9](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.4.9).
