@@ -17,7 +17,7 @@ taggar: [json, javascript, dataformat]
 
 _Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-JSON är ett textformat för strukturerade värden. En tabell med personer kan också uttryckas i till exempel XML eller YAML. JSON använder klamrar för objekt och hakparenteser för arrayer. Objektnamn och textvärden skrivs med dubbla citattecken. Värden kan också vara tal, `true`, `false`, `null`, objekt eller arrayer. Se 📖 [JSON-standarden RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).
+JSON är ett textformat för strukturerade värden. En tabell med personer kan också uttryckas i till exempel XML eller YAML. JSON använder klamrar för objekt och hakparenteser för arrayer. Objektnamn och textvärden skrivs med dubbla citattecken. Värden kan också vara tal, `true`, `false`, `null`, objekt eller arrayer. Se 📖 [JSON-standarden RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html).
 
 ```json
 [
