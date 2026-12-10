@@ -30,8 +30,8 @@ En tabell kallas också relation. Där lagras själva datan.
 - En rad kallas post (_record_ eller _row_).
 - En kolumn kallas fält (_field_ eller _column_).
 - Varje fält har ett namn, en datatyp och ibland en längd.
-- Det första fältet i tabellen bör vara en _primärnyckel_ (_primary key_), ett fält med ett unikt värde för varje post. Det kan till exempel vara en räknare som automatiskt ger varje ny post ett nummer (`AUTO_INCREMENT`) eller ett unikt id, ett _UUID_ (`CHAR(36)`).
-- En _främmande nyckel_ (_foreign key_) kopplar en tabell till en annan genom att innehålla värden från den andra tabellens primärnyckel.
+- En _primärnyckel_ (_primary key_) identifierar varje post med ett unikt värde eller en unik kombination av värden. I exemplen nedan står primärnyckeln först i tabellen. Den består av ett fält, till exempel ett nummer som tilldelas automatiskt (`AUTO_INCREMENT`) eller ett unikt id, ett _UUID_ (`CHAR(36)`).
+- En _främmande nyckel_ (_foreign key_) kan koppla två tabeller genom att hänvisa till den andra tabellens primärnyckel, som i exemplen nedan.[^fk]
 - Ett fält kan få ett _index_, som gör sökningar på fältet snabbare. Fler index gör databasen större och gör det långsammare att skriva till den. Indexera därför bara fält som ofta används i sökningar och kopplingar.
 
 Tabellen `user` innehåller användare. Fältet `uid` är primärnyckel. Id:na och hasharna är förkortade här.
@@ -141,21 +141,21 @@ Databasen `egytalk` används resten av kursen.
 
 2. Klicka på `egytalk` i listan till vänster. Skriv `user` som tabellnamn under **Skapa tabell** (_Create table_). Välj 5 kolumner och klicka på **Kör**.
 3. Fyll i fälten enligt strukturen i [Tabeller](#tabeller). Välj `PRIMARY` som index för `uid` och `UNIQUE` för `username`. Klicka på **Spara** (_Save_). Du kan ändra strukturen i efterhand under fliken **Struktur** (_Structure_).
-4. Lägg till några testanvändare under fliken **Lägg till** (_Insert_). Välj `UUID` under **Funktion** för `uid` och lämna värdet tomt. MariaDB skapar då ett unikt id när posten sparas.[^uuid]
-
-   ![Formuläret Lägg till med funktionen UUID för uid, namnet Henrik Bygren, användarnamnet byhe och en lösenordshash.](../../.img/05-databashantering/databashantering-lagg-till-post.png)
-
-5. Skapa hashen till kolumnen `password` med Node.js och bcrypt. Kör kommandot i projektmappen, så att det körs i containern `node-server`:[^bcrypt]
+4. Skapa en lösenordshash för varje testanvändare med Node.js och bcrypt. Kör kommandot i projektmappen, så att det körs i containern `node-server`:[^bcrypt]
 
    ```sh
    docker compose exec node-server node -e "import('bcrypt').then(async ({ default: b }) => console.log(await b.hash('12345', 10)))"
    ```
 
-   Byt `12345` mot lösenordet du vill hasha och klistra in hashen i fältet `password`.
+   Byt `12345` mot lösenordet du vill hasha.
+
+5. Lägg till testanvändarna under fliken **Lägg till** (_Insert_). Klistra in respektive hash i fältet `password`. Välj `UUID` under **Funktion** för `uid` och lämna värdet tomt. MariaDB skapar då ett unikt id när posten sparas.[^uuid]
+
+   ![Formuläret Lägg till med funktionen UUID för uid, namnet Henrik Bygren, användarnamnet byhe och en lösenordshash.](../../.img/05-databashantering/databashantering-lagg-till-post.png)
 
 ### Referensintegritet
 
-Gör de två första punkterna i uppgift 2 i [uppgifterna](uppgifter.md) innan du läser vidare. Det krävs två tabeller för att skapa referensintegritet.
+Skapa tabellerna `user` och `post` enligt [uppgift 2](uppgifter.md#uppgift-2--skapa-databasen-egytalk-och-tabellerna-user-och-post) innan du skapar sambandet mellan dem.
 
 Med _referensintegritet_ håller databashanteraren reda på sambanden mellan tabellerna. Den hindrar till exempel att ett inlägg saknar en giltig ägare.[^fk]
 
