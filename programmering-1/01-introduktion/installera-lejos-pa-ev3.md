@@ -32,7 +32,7 @@ Har din EV3 redan leJOS installerat går du vidare till [Parkoppla datorn med EV
    ![Finder visar katalogen leJOS_EV3_0.9.0-beta med lejosimage.zip och den uppackade katalogen lejosimage. Den innehåller filerna boot.scr, lejos, lejosimage.bz2, rootfs.cpio.gz, uImage och version.](../.img/01-introduktion/installera-lejos-pa-ev3-lejosimage.png)
 
 6. Kopiera alla filer i katalogen `lejosimage`, som är markerade på bilden, till microSD-kortets rot.
-7. Hämta Oracles Java-miljö för EV3 från 🌐 [Oracle Java för LEGO Mindstorms EV3](https://java.com/legomindstorms). Du behöver ett gratis Oracle-konto. Originalet använde filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz` eller en senare version. Välj inte en fil som börjar med `ejdk-8`.[^java8]
+7. Hämta Oracles Java-miljö för EV3. Du behöver ett gratis Oracle-konto. Oracles sida för Java på EV3 finns inte längre, men en 🌐 [arkiverad version av sidan](https://web.archive.org/web/20141114183336/http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html) visar vilken fil som behövs.[^oracle] Originalet använde filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz` eller en senare version. Välj inte en fil som börjar med `ejdk-8`.[^java8]
 8. Kopiera filen du hämtade till microSD-kortets rot. Packa inte upp den.
 9. Sätt in kortet i EV3-enheten och starta den. Efter ungefär åtta minuter är installationen klar.[^start]
 
@@ -135,7 +135,7 @@ Med Java 8 behöver du skapa Java-miljön för EV3 själv.[^java8]
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
@@ -146,7 +146,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^version]: Originalet hänvisade till `leJOS_EV3_0.9.0-beta.tar.gz` eller den senaste versionen. Version 0.9.1-beta från november 2015 är den senaste på 💻 [projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/). Bilden av `lejosimage` visar version 0.9.0-beta.
 
-[^java8]: I originalet stod det att det var lite krångligare att installera stöd för Java 8, men att det gick enligt bilagan eller 🌐 [Setting up leJOS-0.9 with Java 8](http://gjf2a.blogspot.com/2015/05/setting-up-lejos-09-with-java-8.html). Enligt Oracle, som citeras i samma blogginlägg, finns inga färdiga Java-miljöer för inbyggda system från och med Java SE Embedded 8. Därför skapas miljön med `jrecreate`. Originalet länkade till Oracles nedladdningssida för Java SE Embedded. 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) hänvisar till 🌐 [java.com/legomindstorms](https://java.com/legomindstorms).
+[^java8]: I originalet stod det att det var lite krångligare att installera stöd för Java 8, men att det gick enligt bilagan eller 🌐 [Setting up leJOS-0.9 with Java 8](http://gjf2a.blogspot.com/2015/05/setting-up-lejos-09-with-java-8.html). Enligt Oracle, som citeras i samma blogginlägg, finns inga färdiga Java-miljöer för inbyggda system från och med Java SE Embedded 8. Därför skapas miljön med `jrecreate`. Originalet länkade till Oracles nedladdningssida för Java SE Embedded. 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) hänvisar till `java.com/legomindstorms`.
+
+[^oracle]: Originalet länkade till `java.com/legomindstorms`, som inte längre finns. Den arkiverade sidan från november 2014 heter ”Java for LEGO Mindstorms EV3” och länkar till filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz`. Det är oklart om Oracle fortfarande erbjuder filen.
 
 [^start]: Vid första starten delar leJOS upp kortet i nya partitioner. Det tar ungefär åtta minuter enligt 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/).
 
