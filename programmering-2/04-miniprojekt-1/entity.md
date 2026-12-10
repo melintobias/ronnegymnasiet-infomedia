@@ -76,11 +76,11 @@ Visa var i din kod du använder instansfält, konstruktor, `this` och åtkomstme
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- 📖 [Class.getResource](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)) beskriver hur Java hittar en resurs och vad ett inledande snedstreck betyder.
-- 📖 [ImageIO.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/imageio/ImageIO.html#read(java.net.URL)) beskriver hur du läser in en bild och hanterar läsfel.
+- 📖 [Class.getResource](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)) beskriver hur Java hittar en resurs och vad ett inledande snedstreck betyder.
+- 📖 [ImageIO.read](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/imageio/ImageIO.html#read(java.net.URL)) beskriver hur du läser in en bild och hanterar läsfel.
 
 [^bild]: Originalet läste in bilden med `ImageIcon`. Exemplet använder `ImageIO` för att kunna ge ett tydligt felmeddelande om bildfilen saknas, har okänt format eller inte kan läsas.
