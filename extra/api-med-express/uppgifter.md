@@ -281,4 +281,4 @@ Se till att ändpunkternas inlägg och kommentarer sorteras efter datum.
 
 [^getuserfromuid]: Tidigare bad uppgiften dig att refaktorisera funktionerna `getUserFromCookie` och `getUserFromUid`, men `getUserFromUid` finns inte i projektet.
 
-[^router-use]: Tidigare föreslog uppgiften `router.get('/*', ...)`. Express 5 kräver att jokertecken har ett namn, och `router.get()` gäller bara anrop med metoden `GET`. `router.use()` gäller alla metoder. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^router-use]: Tidigare föreslog uppgiften `router.get('/*', ...)`. Express 5 kräver att jokertecken har ett namn, och `router.get()` gäller bara anrop med metoden `GET`. `router.use()` gäller alla metoder. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5/).
