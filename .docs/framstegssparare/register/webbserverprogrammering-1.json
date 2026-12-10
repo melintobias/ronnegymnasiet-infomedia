@@ -730,19 +730,6 @@
               "anteckning": "Bearbetad som PHP-versionerna enligt användarens beslut 2026-12-09. Originalplaneringen länkar till förmågorna för PHP (1luKcL28…), som har samma text som dokumentet i Drive-mappen."
             },
             {
-              "id": "webbserverprogrammering-1/node-js/07-slutprojekt/beskrivning-till-film-om-projektet",
-              "titel": "Beskrivning till film om projektet",
-              "typ": "Dokument",
-              "läge": "okontrollerat",
-              "källor": [
-                {
-                  "titel": "Källa",
-                  "url": "https://docs.google.com/document/d/1GUZFUbjfmBvu21PZPQObPD3LIvusTeoGMvr8WSk6pik/edit?usp=sharing"
-                }
-              ],
-              "anteckning": "Dokumentet ligger i Drive-mappen men kräver inloggning och kunde inte läsas 2026-12-10. Planeringen länkar inte till det."
-            },
-            {
               "id": "webbserverprogrammering-1/node-js/07-slutprojekt/egytalk-templet-nodejs",
               "titel": "egytalk-templet-nodejs",
               "typ": "Resurs",

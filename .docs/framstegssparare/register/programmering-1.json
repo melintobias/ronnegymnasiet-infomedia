@@ -865,22 +865,6 @@
               "titel": "Miniprojekt 1.1",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/02-introduktion-till-java/miniprojekt-1-1"
-            },
-            {
-              "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2-2/miniprojekt-2-2-release",
-              "titel": "Miniprojekt 2.2 Release",
-              "typ": "Resurs",
-              "läge": "länkad",
-              "källor": [
-                {
-                  "titel": "Källa",
-                  "url": "https://drive.google.com/file/d/0BwuO1EwfSGcNcjlwR0E2eG02Nmc/view?usp=sharing"
-                },
-                {
-                  "titel": "Hänvisning i materialet",
-                  "fil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2.md"
-                }
-              ]
             }
           ]
         },
