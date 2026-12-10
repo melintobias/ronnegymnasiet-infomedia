@@ -21,4 +21,4 @@ _Webbserverprogrammering 1 · Moment 2 · Mer om PHP_
 
 ### Presentationer
 
-- 💻 [Teckenkodning](https://drive.google.com/open?id=1gmzcPTs4kku6X8W771ITPu7vG-leqaZpffmkyc5BGcw) går igenom kodningar och hur de används.
+- 📊 [Teckenkodning](https://drive.google.com/open?id=1gmzcPTs4kku6X8W771ITPu7vG-leqaZpffmkyc5BGcw) går igenom kodningar och hur de används.
