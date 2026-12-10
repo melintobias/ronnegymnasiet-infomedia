@@ -68,11 +68,11 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- 🌐 [IMY om att publicera bilder, filmer och ljud på internet](https://www.imy.se/verksamhet/dataskydd/vi-guidar-dig/publicera-bilder-filmer-och-ljud-pa-internet/) ger exempel på hur GDPR gäller vid publicering.
+- 🌐 [IMY om att publicera bilder, filmer och ljud på internet](https://www.imy.se/verksamhet/dataskydd/vi-guidar-dig/nar-du-arbetar-med-att-publicera-bilder-filmer-och-ljudinspelningar-pa-internet/) ger exempel på hur GDPR gäller vid publicering.
 - 📖 [OWASP om externa JavaScript-bibliotek](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html) beskriver risker med tredjepartsskript.
 
 [^pul]: 🌐 [Personuppgiftslagen (1998:204)](https://data.riksdagen.se/dokument/sfs-1998-204.html) upphävdes den 25 maj 2018, då GDPR började tillämpas.
