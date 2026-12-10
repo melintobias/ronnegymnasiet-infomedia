@@ -50,12 +50,12 @@ Den verkliga bildfrekvensen kan bli lägre om ritningen tar tid eller om operati
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
 - 🌐 [Kev Glass handledning om Java 2D](https://www.cokeandcode.com/info/tut2d.html) är originalmaterialets inspirationskälla för spelloopen och indelningen i spelfigurer.
-- 📖 [System.nanoTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()) beskriver tidskällan för att mäta förfluten tid.
+- 📖 [System.nanoTime](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#nanoTime()) beskriver tidskällan för att mäta förfluten tid.
 
-[^trad]: Originalet delade tangentstatus i en `HashMap` mellan trådarna. Här används separata `volatile`-fält för de enskilda flaggorna. Se 📖 [Java Language Specification, §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5).
-[^vantan]: Originalet kontrollerade tiden i en loop utan paus. Här väntar programmet med 📖 [TimeUnit.NANOSECONDS.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/TimeUnit.html#sleep(long)) under den återstående delen av varje bildintervall.
+[^trad]: Originalet delade tangentstatus i en `HashMap` mellan trådarna. Här används separata `volatile`-fält för de enskilda flaggorna. Se 📖 [Java Language Specification, §17.4.5](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5).
+[^vantan]: Originalet kontrollerade tiden i en loop utan paus. Här väntar programmet med 📖 [TimeUnit.NANOSECONDS.sleep](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html#sleep(long)) under den återstående delen av varje bildintervall.
