@@ -31,7 +31,7 @@ I stället för att konfigurera Node.js, Express och MariaDB för hand använder
 
 ## Rekommenderade tillägg i VS Code
 
-Installera tillägget **EJS Beautify** för att få syntaxfärgning, autokomplettering och kodformatering i dina `.ejs`-filer:
+Installera tillägget **EJS Beautify** för att formatera dina `.ejs`-filer. Inställningen `emmet.includeLanguages` nedan gör dessutom att VS Code:s Emmet-förkortningar för HTML fungerar i `.ejs`-filerna:
 
 1. Öppna fliken **Extensions** i VS Code med <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>.
 2. Sök efter **EJS Beautify** och klicka på **Install**.
