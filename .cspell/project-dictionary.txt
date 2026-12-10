@@ -63,6 +63,7 @@ fjärrrepon
 flertrådad
 flertrådade
 flyttalsliteraler
+formexp
 formulärdatan
 formulärvy
 forwarda
