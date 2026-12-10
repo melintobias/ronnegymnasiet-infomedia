@@ -29,6 +29,6 @@ Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Betygskriterierna gä
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^gy11]: Originaldokumentet återgav kunskapskraven för kursen Programmering 1 (PRRPRR01) i Gy11, uppdelade per förmåga. Gy11-ämnet upphävdes 2026-01-01 och gäller som längst till 2030-06-30 för elever som började enligt Gy11. 🌐 [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).
