@@ -523,7 +523,7 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 
 [^mariadb-losenord]: MariaDB läser `MYSQL_ROOT_PASSWORD` bara när datakatalogen är tom. Se 💻 [MariaDB:s Docker-avbildning](https://hub.docker.com/_/mariadb). Tömmer du `db` försvinner alla databaser.
 
-[^docker-compose]: Mallens README skriver `docker-compose`, som är kommandot i den äldre Compose v1. Docker Desktop och nyare installationer använder `docker compose`. Se 📖 [Migrate to Compose v2](https://docs.docker.com/compose/releases/migrate/).
+[^docker-compose]: Mallens README skriver `docker-compose`, som är kommandot i den äldre Compose v1. Docker Desktop och nyare installationer använder `docker compose`. Se 📖 [History and development of Docker Compose](https://docs.docker.com/compose/intro/history/).
 
 [^sluttagg]: Innehåller filen bara PHP-kod bör du utelämna `?>` i slutet. Då kan inga oavsiktliga blanksteg efter taggen skickas till webbläsaren. Se 📖 [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
 
