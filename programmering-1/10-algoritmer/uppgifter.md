@@ -111,6 +111,6 @@ Jämför tidskomplexiteten för urvalssortering och bubbelsortering. Utgå från
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^original]: I originalet hette klassen `Algoritms` på ett ställe, och `findMin` saknade `static`. Då går metoden inte att anropa från `selectionSort` utan ett objekt. Både `swap` och `findMin` är här `private`, eftersom de bara används inuti klassen.
