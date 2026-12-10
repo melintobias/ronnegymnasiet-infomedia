@@ -152,7 +152,7 @@ Tips: `(int) vikt` ger antalet hela kg. Multiplicera resten med 1 000 för att f
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^format]: `String.format` använder datorns språkinställning, så med svenska inställningar blir resultatet `30,00`. 📖 [API-dokumentationen för String.format](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)).
 

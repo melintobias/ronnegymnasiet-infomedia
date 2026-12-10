@@ -109,8 +109,8 @@ Vilken typ av fel var vanligast när du gjorde uppgift 1–6: syntaxfel, exekver
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^celsius]: Originalet använde faktorn 0,56, som är en avrundning av 5/9 ≈ 0,5556.
 
-[^valorer]: Uppgiften använder ett urval av valörerna. Sverige har i dag sedlarna 20, 50, 100, 200, 500 och 1 000 kr och mynten 1, 2, 5 och 10 kr. 🌐 [Riksbanken om sedlar](https://www.riksbank.se/sv/sedlar-och-mynt/sedlar/) och 🌐 [om mynt](https://www.riksbank.se/sv/sedlar-och-mynt/mynt/).
+[^valorer]: Uppgiften använder ett urval av valörerna. Sverige har i dag sedlarna 20, 50, 100, 200, 500 och 1 000 kr och mynten 1, 2, 5 och 10 kr. 🌐 [Riksbanken om sedlar](https://www.riksbank.se/sv/betalningar--kontanter/sedlar--mynt/sedlar/) och 🌐 [om mynt](https://www.riksbank.se/sv/betalningar--kontanter/sedlar--mynt/mynt/).

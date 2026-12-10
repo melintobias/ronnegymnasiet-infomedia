@@ -47,7 +47,7 @@ Se 📖 [språkspecifikationen för literaler och escape-sekvenser](https://docs
 
 ## Inmatning i terminalen
 
-`Scanner` finns i paketet `java.util`. Importen gör att vi kan skriva det korta klassnamnet. `System.in` är programmets standardindata, som normalt kommer från terminalen eller körfönstret i Eclipse.
+`Scanner` finns i paketet `java.util`. Importen gör att vi kan skriva det korta klassnamnet. `System.in` är programmets standardindata, som normalt kommer från terminalen eller körfönstret i Eclipse.[^scanner]
 
 ~~~java
 import java.util.Scanner;
@@ -67,7 +67,7 @@ public class PersonInfo {
 }
 ~~~
 
-`nextLine()` läser en hel rad. `nextInt()` läser nästa heltal. Skriv ett giltigt heltal när programmet frågar efter ålder. Om du senare läser en rad direkt efter `nextInt()` kan första anropet till `nextLine()` ge en tom sträng eftersom det läser resten av talets rad.[^scanner] 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+`nextLine()` läser en hel rad. `nextInt()` läser nästa heltal. Skriv ett giltigt heltal när programmet frågar efter ålder. Om du senare läser en rad direkt efter `nextInt()` kan första anropet till `nextLine()` ge en tom sträng eftersom det läser resten av talets rad. 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
 ## Variabler och datatyper
 
@@ -197,7 +197,7 @@ public class IntegerArithmetic {
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 
