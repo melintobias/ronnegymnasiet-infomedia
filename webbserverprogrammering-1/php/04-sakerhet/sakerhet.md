@@ -139,7 +139,7 @@ Du kan också göra sessionscookien svårare att komma åt genom att ange instä
 <?php
 session_start([
     'cookie_httponly' => true,  // JavaScript kan inte läsa cookien
-    'cookie_samesite' => 'Lax', // Cookien skickas inte med formulär från andra webbplatser
+    'cookie_samesite' => 'Lax', // Cookien skickas inte med POST-anrop från andra webbplatser
     'use_strict_mode' => true,  // Servern godtar bara sessions-id som den själv har skapat
 ]);
 ```
@@ -286,4 +286,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^favicon]: Tidigare skapades en ny token vid varje sidvisning. Då kunde webbläsarens automatiska anrop efter `favicon.ico` byta token i bakgrunden, så att kontrollen misslyckades. En token per session, som ovan, undviker problemet. OWASP anser att en token per session räcker för de flesta webbplatser.
 
-[^lfi]: Se 🌐 [OWASP: Testing for File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion).
+[^lfi]: Se 🌐 [OWASP: Testing for Local File Inclusion](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion/).
