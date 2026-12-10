@@ -232,6 +232,8 @@ app.get('/sida', (req, res) => {
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
+### Externa resurser
+
 - 🌐 [OWASP Top 10](https://owasp.org/www-project-top-ten/) listar de vanligaste säkerhetsriskerna i webbapplikationer.
 - 📖 [Express: Security best practices](https://expressjs.com/en/advanced/best-practice-security.html) beskriver säkerhet i Express.
 - 📖 [OWASP:s vägledning om lösenordslagring](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) jämför bcrypt med andra algoritmer.
