@@ -377,6 +377,8 @@ En fördel med gränssnitt är att de kan användas som parametertyp i metoder. 
 Spelbiblioteket innehåller gränssnittet `Drawable`:
 
 ```java
+import java.awt.Graphics2D;
+
 public interface Drawable {
     /**
      * Renderar figuren eller bilden.
@@ -505,7 +507,7 @@ Alla metoder som ska gå att använda måste då vara `static`.
 
 ### Exempel med en fysikklass
 
-Exemplet visar också hur du skriver kommentarer enligt 📖 [Javadoc-standarden](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
+Exemplet visar också hur du skriver kommentarer enligt 📖 [Javadoc-standarden](https://docs.oracle.com/en/java/javase/25/docs/specs/javadoc/doc-comment-spec.html).
 
 ```java
 /**
@@ -557,8 +559,8 @@ public final class Physics {
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^protected]: `protected` ger också åtkomst för klasser i samma paket. Utan nyckelord blir synligheten _paketsynlig_ (package-private). 📖 [Oracles handledning om åtkomstnivåer](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).
 
-[^interface]: Originalet skrev `public` framför metoderna i gränssnitten. Det är tillåtet men överflödigt, och 📖 [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.4) avråder från det.
+[^interface]: Originalet skrev `public` framför metoderna i gränssnitten. Det är tillåtet men överflödigt, och 📖 [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4) avråder från det.

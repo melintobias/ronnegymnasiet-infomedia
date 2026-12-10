@@ -98,7 +98,7 @@ Ett gränssnitt anger vilka metoder anropande kod kan använda. `AddXY` kan exem
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 
@@ -107,6 +107,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- 📖 [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) beskriver klasser, fält, metoder och konstruktorer.
+- 📖 [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html) beskriver klasser, fält, metoder och konstruktorer.
 
-[^swing]: Originalet skapade fönstret direkt i `main`. Med 📖 [SwingUtilities.invokeLater](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) körs fönsterkoden på Swings händelsetråd.
+[^swing]: Originalet skapade fönstret direkt i `main`. Med 📖 [SwingUtilities.invokeLater](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) körs fönsterkoden på Swings händelsetråd.

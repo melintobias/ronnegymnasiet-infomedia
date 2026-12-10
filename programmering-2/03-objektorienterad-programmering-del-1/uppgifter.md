@@ -87,12 +87,12 @@ Använd `Thread.sleep(2_000)` i programmets huvudtråd. Lägg till `throws Inter
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- 📖 [Kommandot javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html) beskriver hur du genererar API-dokumentation från Java-källkod.
-- 📖 [Graphics.fillOval](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Graphics.html#fillOval(int,int,int,int)) visar hur du anger ovalens begränsningsrektangel.
-- 📖 [Thread.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)) beskriver paustiden i millisekunder och när metoden kastar `InterruptedException`.
+- 📖 [Kommandot javadoc](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javadoc.html) beskriver hur du genererar API-dokumentation från Java-källkod.
+- 📖 [Graphics.fillOval](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Graphics.html#fillOval(int,int,int,int)) visar hur du anger ovalens begränsningsrektangel.
+- 📖 [Thread.sleep](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html#sleep(long)) beskriver paustiden i millisekunder och när metoden kastar `InterruptedException`.
 
 [^avbrott]: Originalet fångade alla undantag med ett tomt `catch`-block och tappade därmed information om att pausen avbröts.
