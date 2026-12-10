@@ -68,7 +68,7 @@ Host github.com
   IdentitiesOnly yes
 ```
 
-Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att SSH bara använder den angivna nyckeln mot GitHub. Det behövs särskilt om du har flera nycklar eller har gett nyckeln ett eget namn. 🌐 [ssh_config](https://man.openbsd.org/ssh_config).
+Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att SSH bara använder den angivna nyckeln mot GitHub. Det behövs särskilt om du har flera nycklar eller har gett nyckeln ett eget namn. 📖 [ssh_config](https://man.openbsd.org/ssh_config).
 
 ## Lägg in nyckeln på GitHub
 
@@ -129,12 +129,12 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
 - 📖 [GitHub om SSH-felsökning](https://docs.github.com/en/authentication/troubleshooting-ssh) går igenom vanliga fel, till exempel *Permission denied (publickey)*.
 
 [^agent]: Med lösenfras behöver du skriva den när nyckeln används. En ssh-agent kan komma ihåg lösenfrasen så att du bara anger den en gång per inloggning; se 📖 [GitHub om lösenfraser](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases).
-[^rsa]: Äldre guider skapar RSA-nycklar med `ssh-keygen -t rsa`. Ed25519 ger korta nycklar och är förstahandsvalet i GitHubs guide, som anger `-t rsa -b 4096` för äldre system utan stöd för Ed25519.
+[^rsa]: Äldre guider skapar RSA-nycklar med `ssh-keygen -t rsa`. GitHubs guide anger numera ECDSA-nycklar med `ssh-keygen -t ecdsa -b 384` och `-t rsa -b 4096` för system utan stöd för ECDSA. GitHub tar fortfarande emot Ed25519-nycklar, som ger korta nycklar. Se 📖 [GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) och 📖 [GitHub om befintliga SSH-nycklar](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys).
 [^main]: Git döper fortfarande den första grenen till `master` om inget annat är inställt, medan GitHub använder `main` för nya repon sedan oktober 2020. Se 📖 [git init](https://git-scm.com/docs/git-init) och 🌐 [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/).
