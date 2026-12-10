@@ -36,4 +36,4 @@ Momenten med Node.js länkas här när de är bearbetade.
 
 [^m4]: Moment 4 behövs för att nå C och A på förmågan att identifiera hot.
 
-[^m6]: I vecka 02–03 kan du i stället göra moment 6 med Node.js i [API med Express](nodejs/06-api-med-express/README.md) eller med Python i [API med Flask](python/06-api-med-flask/README.md).
+[^m6]: I vecka 50–03 kan du i stället göra moment 6 med Node.js i [API med Express](nodejs/06-api-med-express/README.md) eller med Python i [API med Flask](python/06-api-med-flask/README.md).
