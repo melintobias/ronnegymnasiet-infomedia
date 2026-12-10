@@ -134,12 +134,12 @@ Nu har du verktygen för att göra enklare spel. Fortsättningen arbetar du med 
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- 📖 [Rectangle.intersects](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Rectangle.html#intersects(java.awt.Rectangle)) beskriver när två rektanglar har en gemensam yta.
-- 📖 [Font.createFont](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Font.html#createFont(int,java.io.InputStream)) beskriver hur Java läser in en typsnittsfil från en ström.
+- 📖 [Rectangle.intersects](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Rectangle.html#intersects(java.awt.Rectangle)) beskriver när två rektanglar har en gemensam yta.
+- 📖 [Font.createFont](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Font.html#createFont(int,java.io.InputStream)) beskriver hur Java läser in en typsnittsfil från en ström.
 
 [^rektangel]: En snabb figur kan passera en annan mellan två uppdateringar utan att rektanglarna överlappar vid de tidpunkter du testar. Prova små förflyttningar när du först testar kollisionslogiken.
 [^position]: Originalet lagrade rektangeln i ett fält och flyttade den inför varje kontroll. Det här exemplet beräknar rektangeln när den behövs.
