@@ -106,7 +106,6 @@ inloggades
 Inno
 installerbar
 instansieras
-itslearning
 jepp
 katalogtraversering
 klassökvägen

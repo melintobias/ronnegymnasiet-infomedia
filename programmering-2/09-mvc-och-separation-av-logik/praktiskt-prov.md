@@ -19,7 +19,7 @@ _Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henri
 
 ## Praktiskt prov
 
-Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet. Läraren meddelar datum för provet.[^original]
+Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet enligt lärarens instruktioner. Läraren meddelar datum för provet.[^original]
 
 För betyg B–A arbetar du även i en egen `GameView`-klass. Se [MVC och separation av logik](mvc-och-separation-av-logik.md).
 
@@ -31,7 +31,7 @@ Under provet ska du
 
 Du har inte tillgång till internet under provet.
 
-Exportera projektet som en zip-fil när allt är klart och lämna in det.
+Exportera projektet som en zip-fil när allt är klart och lämna in det enligt lärarens instruktioner.
 
 ## Uppgifter inför provet
 
@@ -107,7 +107,7 @@ Läraren bedömer hur lösningarna är gjorda. Två fungerande spel kan bedömas
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^original]: Originalet angav provdatum och inlämning i lärplattformen itslearning och utgick från ett Eclipse-projekt som skulle importeras, döpas om med Refactor och exporteras som Archive File.
+[^original]: Originalet angav provdatum och utgick från ett Eclipse-projekt som skulle importeras, döpas om med Refactor och exporteras som Archive File.
 
 [^stomme]: Startprojektet kompilerar inte förrän du har gjort uppgift 2 och 4, eftersom `Entity` och fälten i `GameController` är ofullständiga. Paketen heter `game`, `game.model` och `game.controller` i stället för originalets `se.egy.game`. Spelloopen sover en millisekund mellan bilderna i stället för att belasta processorn till 100 procent. Originalets oanvända typsnitt och bild ingår inte.
 
