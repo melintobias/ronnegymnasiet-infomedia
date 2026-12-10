@@ -44,7 +44,7 @@ UTF-8 är den moderna standarden och rymmer alla kända tecken, så vi använder
 
 ### Node.js, Express och teckenkodning
 
-Äldre serverspråk som PHP skapades före UTF-8 och behöver därför särskilda `mb_`-funktioner för att räkna tecken. JavaScript hanterar däremot text som Unicode från grunden, och Node.js läser och skriver UTF-8.[^utf16]
+I PHP räknar strängfunktioner som `strlen()` byte, så PHP behöver särskilda `mb_`-funktioner för att räkna tecken.[^php-byte] JavaScript hanterar däremot text som Unicode från grunden, och Node.js läser och skriver UTF-8.[^utf16]
 
 ```js
 const ord = 'ööö';
@@ -519,6 +519,8 @@ await fs.writeFile(filePath, JSON.stringify(personArray, null, 2), 'utf-8');
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
+### Externa resurser
+
 - 📖 [Character encodings for beginners](https://www.w3.org/International/questions/qa-what-is-encoding) förklarar teckenkodning hos W3C.
 - 📖 [Loopar och iteration på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration) beskriver `for`, `while` och `for...of`.
 - 📖 [JavaScript-moduler på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) beskriver `import` och `export`.
@@ -529,6 +531,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^unicode]: Originalet angav mer än 100 000 tecken. Unicode 17.0 från 2025 omfattar drygt 159 000 tecken. Se 📖 [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/).
 
 [^utf16]: JavaScript lagrar strängar internt som UTF-16, och `length` räknar UTF-16-enheter. Det ger rätt antal för å, ä och ö, men till exempel en emoji räknas som 2. Node.js använder UTF-8 när text läses och skrivs. Se 📖 [`String.length` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).
+
+[^php-byte]: Tidigare stod det att PHP skapades före UTF-8. UTF-8 togs fram 1992 och PHP 1994, men PHP:s strängfunktioner räknar byte. Se 📖 [`strlen()`](https://www.php.net/manual/en/function.strlen.php), 📖 [History of PHP](https://www.php.net/manual/en/history.php.php) och 📖 [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629).
 
 [^for]: Exemplet med `for`-loopen saknades i originalet och är tillagt här.
 
