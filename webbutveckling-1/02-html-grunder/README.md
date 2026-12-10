@@ -12,4 +12,4 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder_
 
 ### Kod och filer
 
-- [Webbklubbens exempelsida](kod/semantisk-webbsida/index.html) visar dokumentets grundstomme, navigering och huvudinnehåll.
+- 💻 [Webbklubbens exempelsida](kod/semantisk-webbsida/index.html) visar dokumentets grundstomme, navigering och huvudinnehåll.

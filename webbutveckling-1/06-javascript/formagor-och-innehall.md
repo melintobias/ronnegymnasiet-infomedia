@@ -41,7 +41,7 @@ Momentet bygger också vidare på:
 - Interoperabilitet genom standarder och testning i olika webbläsare och på olika enheter.
 - Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design, kodning, verifiering av funktion och dokumentation.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -49,4 +49,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
+- 🌐 [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.

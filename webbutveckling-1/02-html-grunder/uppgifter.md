@@ -34,10 +34,10 @@ Bygg en webbplats om ett ämne du väljer. Börja med en skiss som visar varje s
 - Skapa en startsida och minst tre undersidor med en enhetlig struktur.
 - Lägg till sidhuvud, huvudinnehåll, sidfot och navigering på varje sida. Menyn ska leda till undersidorna och tillbaka till startsidan.
 - Använd flera av momenten i genomgången, exempelvis rubriker, listor, länkar, bilder och tabeller där de passar innehållet. Ljud, video och grafikelement är frivilliga.
-- Kontrollera alla sidor med [Nu Html Checker](https://validator.w3.org/nu/) och rätta de fel som verktyget hittar.
+- Kontrollera alla sidor med 🌐 [Nu Html Checker](https://validator.w3.org/nu/) och rätta de fel som verktyget hittar.
 - Prova att öppna sidorna i mer än en webbläsare. Kontrollera att navigeringen fungerar och att innehållet går att läsa. Prova också med mobil eller surfplatta, eller genomför ett eller flera automatiserade tester.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -45,4 +45,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [WHATWG om HTML-dokumentets syntax](https://html.spec.whatwg.org/multipage/syntax.html) beskriver hur dokumenttypsdeklaration, taggar och attribut ska skrivas.
+- 📖 [WHATWG om HTML-dokumentets syntax](https://html.spec.whatwg.org/multipage/syntax.html) beskriver hur dokumenttypsdeklaration, taggar och attribut ska skrivas.

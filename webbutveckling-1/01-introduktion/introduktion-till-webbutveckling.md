@@ -28,36 +28,36 @@ I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se h
 
 ## Från webbserver till webbläsare
 
-Webbläsaren är en **klient**. När du öppnar en webbadress skickar den en HTTP-begäran till webbservern. Servern skickar tillbaka ett svar med en statuskod och ofta innehåll, till exempel HTML. När webbläsaren läser HTML-filen kan den behöva hämta fler resurser som bilder och stilmallar. En server kan leverera en sparad fil eller skapa svaret när begäran kommer in. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
+Webbläsaren är en **klient**. När du öppnar en webbadress skickar den en HTTP-begäran till webbservern. Servern skickar tillbaka ett svar med en statuskod och ofta innehåll, till exempel HTML. När webbläsaren läser HTML-filen kan den behöva hämta fler resurser som bilder och stilmallar. En server kan leverera en sparad fil eller skapa svaret när begäran kommer in. 📖 [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
 
 ### IP-adresser, DNS och webbadresser
 
-En IP-adress används för att leda nätverkstrafik till rätt mottagare. IPv4 använder 32 bitar och IPv6 använder 128 bitar. Trafiken från flera enheter i ett hemnät kan dela en publik IPv4-adress genom adressöversättning i routern. [RFC 791](https://www.rfc-editor.org/rfc/rfc791), [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) och [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022).
+En IP-adress används för att leda nätverkstrafik till rätt mottagare. IPv4 använder 32 bitar och IPv6 använder 128 bitar. Trafiken från flera enheter i ett hemnät kan dela en publik IPv4-adress genom adressöversättning i routern. 📖 [RFC 791](https://www.rfc-editor.org/rfc/rfc791), 📖 [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) och 📖 [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022).
 
-En URL anger hur en resurs nås. Adressen `https://www.example.org:8443/kurser/` har schemat `https`, värdnamnet `www.example.org`, porten `8443` och sökvägen `/kurser/`. [URL-standarden](https://url.spec.whatwg.org/).
+En URL anger hur en resurs nås. Adressen `https://www.example.org:8443/kurser/` har schemat `https`, värdnamnet `www.example.org`, porten `8443` och sökvägen `/kurser/`. 📖 [URL-standarden](https://url.spec.whatwg.org/).
 
-Domännamn ordnas i en hierarki. `org` är en toppdomän. `example.org` är en domän under den och `www.example.org` är en subdomän till `example.org`. DNS kan översätta ett värdnamn till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare. Vid en fullständig uppslagning kan en rotnamnserver hänvisa resolvern till namnservrarna för toppdomänen, som i sin tur kan hänvisa till domänens namnservrar. DNS-roten använder 13 namngivna rotserveridentiteter med många instanser runt om i världen. I DNS kan ett fullständigt domännamn skrivas med en avslutande punkt, till exempel `www.example.org.`. Punkten kan normalt utelämnas i webbläsaren. [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) och [rotserveroperatörernas karta](https://root-servers.org/).
+Domännamn ordnas i en hierarki. `org` är en toppdomän. `example.org` är en domän under den och `www.example.org` är en subdomän till `example.org`. DNS kan översätta ett värdnamn till en IP-adress. En DNS-resolver kan återanvända sparade svar eller fråga vidare. Vid en fullständig uppslagning kan en rotnamnserver hänvisa resolvern till namnservrarna för toppdomänen, som i sin tur kan hänvisa till domänens namnservrar. DNS-roten använder 13 namngivna rotserveridentiteter med många instanser runt om i världen. I DNS kan ett fullständigt domännamn skrivas med en avslutande punkt, till exempel `www.example.org.`. Punkten kan normalt utelämnas i webbläsaren. 📖 [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) och 🌐 [rotserveroperatörernas karta](https://root-servers.org/).
 
-Privata IPv4-adresser kan återanvändas i olika lokala nät. Två datorer kan till exempel ha adressen `192.168.1.2` i varsitt hemnät. [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918).
+Privata IPv4-adresser kan återanvändas i olika lokala nät. Två datorer kan till exempel ha adressen `192.168.1.2` i varsitt hemnät. 📖 [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918).
 
-Om webbadressen saknar portnummer används normalt port 80 för HTTP och 443 för HTTPS. Portnumret hjälper mottagaren att skilja mellan tjänster på samma IP-adress. En webbadress som slutar med `/` kan leda till en standardfil som `index.html` om servern är inställd för det. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) och [Apaches dokumentation om DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex).
+Om webbadressen saknar portnummer används normalt port 80 för HTTP och 443 för HTTPS. Portnumret hjälper mottagaren att skilja mellan tjänster på samma IP-adress. En webbadress som slutar med `/` kan leda till en standardfil som `index.html` om servern är inställd för det. 📖 [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) och 📖 [Apaches dokumentation om DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex).
 
 ### HTTPS och filöverföring
 
-HTTPS skyddar HTTP-trafiken med TLS. Webbläsaren kontrollerar serverns identitet med hjälp av ett certifikat. TLS skyddar också trafiken mot avlyssning och ändring under överföringen.[^ssl] [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
+HTTPS skyddar HTTP-trafiken med TLS. Webbläsaren kontrollerar serverns identitet med hjälp av ett certifikat. TLS skyddar också trafiken mot avlyssning och ändring under överföringen.[^ssl] 📖 [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html).
 
-FTP används för att överföra filer. FTPS är FTP med TLS-skydd och kan användas om webbhotellet erbjuder det. [RFC 4217](https://www.rfc-editor.org/rfc/rfc4217).
+FTP används för att överföra filer. FTPS är FTP med TLS-skydd och kan användas om webbhotellet erbjuder det. 📖 [RFC 4217](https://www.rfc-editor.org/rfc/rfc4217).
 
-SSH ger åtkomst till exempelvis en fjärrterminal, vanligen på port 22. SFTP överför filer över SSH. [OpenSSHs dokumentation](https://www.openssh.org/manual.html).
+SSH ger åtkomst till exempelvis en fjärrterminal, vanligen på port 22. SFTP överför filer över SSH. 🌐 [OpenSSHs dokumentation](https://www.openssh.org/manual.html).
 
 ## Din första webbsida
 
-En integrerad utvecklingsmiljö (IDE) samlar verktyg för att skriva, köra och felsöka kod. I det här exemplet räcker en kodredigerare och en webbläsare. [IBM om utvecklingsmiljöer](https://www.ibm.com/think/topics/integrated-development-environment).
+En integrerad utvecklingsmiljö (IDE) samlar verktyg för att skriva, köra och felsöka kod. I det här exemplet räcker en kodredigerare och en webbläsare. 🌐 [IBM om utvecklingsmiljöer](https://www.ibm.com/think/topics/integrated-development-environment).
 
-1. Installera [Visual Studio Code](https://code.visualstudio.com/download) eller [VSCodium](https://vscodium.com/). På Manjaro kan du även söka efter ”Code – OSS” i **Lägg till/Ta bort programvara**.
+1. Installera 📖 [Visual Studio Code](https://code.visualstudio.com/download) eller 🌐 [VSCodium](https://vscodium.com/). På Manjaro kan du även söka efter ”Code – OSS” i **Lägg till/Ta bort programvara**.
 2. Skapa en mapp för ditt första webbprojekt och öppna den med **File → Open Folder** i redigeraren.
 3. Skapa filen `index.html` i mappen. Skriv av koden nedan och spara filen.
-4. Öppna filen i webbläsaren. Ändra texten i ett stycke, spara och uppdatera sidan. Du kan också öppna [exempelfilen](kod/forsta-webbsidan/index.html) direkt.
+4. Öppna filen i webbläsaren. Ändra texten i ett stycke, spara och uppdatera sidan. Du kan också öppna 💻 [exempelfilen](kod/forsta-webbsidan/index.html) direkt.
 
 ```html
 <!doctype html>
@@ -75,9 +75,9 @@ En integrerad utvecklingsmiljö (IDE) samlar verktyg för att skriva, köra och 
 </html>
 ```
 
-`lang="sv"` anger sidans språk. UTF-8 gör att sidan kan innehålla bland annat Å, Ä och Ö. Inställningen för visningsområdet hjälper sidan att anpassas till mobilens skärmbredd. [HTML-standarden](https://html.spec.whatwg.org/multipage/semantics.html) och [MDN om visningsområdet](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
+`lang="sv"` anger sidans språk. UTF-8 gör att sidan kan innehålla bland annat Å, Ä och Ö. Inställningen för visningsområdet hjälper sidan att anpassas till mobilens skärmbredd. 📖 [HTML-standarden](https://html.spec.whatwg.org/multipage/semantics.html) och 📖 [MDN om visningsområdet](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
 
-Om du vill förhandsgranska sidan via en lokal webbserver kan du installera [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer). Högerklicka sedan på `index.html` och välj **Open with Live Server**. Tillägget uppdaterar sidan när du sparar ändringar.
+Om du vill förhandsgranska sidan via en lokal webbserver kan du installera 🌐 [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer). Högerklicka sedan på `index.html` och välj **Open with Live Server**. Tillägget uppdaterar sidan när du sparar ändringar.
 
 ## Så hänger webbteknikerna ihop
 
@@ -91,11 +91,11 @@ Om du vill förhandsgranska sidan via en lokal webbserver kan du installera [Liv
 | Databas | Lagrar uppgifter, till exempel butikens produkter. En relationsdatabas kan sökas med SQL. |
 | Webb-API | Anger hur program kan begära och utbyta data, ofta i JSON-format. |
 
-[HTML-standarden](https://html.spec.whatwg.org/), [W3C:s översikt över CSS](https://www.w3.org/TR/css/), [DOM-standarden](https://dom.spec.whatwg.org/) och [RFC 8259 om JSON](https://www.rfc-editor.org/rfc/rfc8259).[^html5]
+📖 [HTML-standarden](https://html.spec.whatwg.org/), 📖 [W3C:s översikt över CSS](https://www.w3.org/TR/css/), 📖 [DOM-standarden](https://dom.spec.whatwg.org/) och 📖 [RFC 8259 om JSON](https://www.rfc-editor.org/rfc/rfc8259).[^html5]
 
 I exempelsidan är elementet `html` förälder till `head` och `body`. Rubriken och styckena är barn till `body`. Ett element kan själv vara både förälder och barn. Stycket runt länken är till exempel barn till `body` och förälder till `a`.
 
-När någon söker efter en jacka i en webbutik kan JavaScript skicka sökordet till butikens API med `fetch()`. Serverkoden kan söka i databasen och svara med en lista över produkter i JSON-format. JavaScript läser svaret och uppdaterar resultatlistan utan att hela sidan laddas om.[^ajax] [Fetch-standarden](https://fetch.spec.whatwg.org/).
+När någon söker efter en jacka i en webbutik kan JavaScript skicka sökordet till butikens API med `fetch()`. Serverkoden kan söka i databasen och svara med en lista över produkter i JSON-format. JavaScript läser svaret och uppdaterar resultatlistan utan att hela sidan laddas om.[^ajax] 📖 [Fetch-standarden](https://fetch.spec.whatwg.org/).
 
 ```json
 {
@@ -131,7 +131,7 @@ gitGraph
 
 I diagrammet heter huvudgrenen `master`. Numera heter den oftast `main`, som är standard för nya repon på GitHub.[^main]
 
-Ditt lokala repo finns på din dator. Ett fjärr-repo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärr-repon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. [Pro Git](https://git-scm.com/book/en/v2).
+Ditt lokala repo finns på din dator. Ett fjärr-repo kan finnas på exempelvis GitHub eller GitLab. Med `git push` överför du commits till fjärr-repon. Med `git pull` hämtar du ändringar och integrerar dem i den aktuella lokala grenen. 📖 [Pro Git](https://git-scm.com/book/en/v2).
 
 ```mermaid
 flowchart TB
@@ -144,9 +144,9 @@ flowchart TB
 
 ## Öppen källkod
 
-En licens för öppen källkod ger rätt att använda, granska, ändra och dela koden enligt licensens villkor. MIT, Apache 2.0 och GPL är exempel på sådana licenser. Proprietär programvara har en licens som kan begränsa åtkomst till källkoden eller rätten att ändra och dela den. [Open Source Initiative](https://opensource.org/osd).
+En licens för öppen källkod ger rätt att använda, granska, ändra och dela koden enligt licensens villkor. MIT, Apache 2.0 och GPL är exempel på sådana licenser. Proprietär programvara har en licens som kan begränsa åtkomst till källkoden eller rätten att ändra och dela den. 🌐 [Open Source Initiative](https://opensource.org/osd).
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -154,7 +154,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Filmer
 
-- [Linux, filsystemet och terminalen](https://youtu.be/wU3zzmmATBM) introducerar mappar och terminalarbete i Linux.
+- 🎞️ [Linux, filsystemet och terminalen](https://youtu.be/wU3zzmmATBM) introducerar mappar och terminalarbete i Linux.
 
 ### Dokument
 
@@ -164,11 +164,11 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Referens över HTML-element](https://www.w3schools.com/tags/ref_byfunc.asp) grupperar elementen efter funktion.
-- [Guide till CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) visar hur ett rutnät kan styra sidans layout.
-- [Optimera bilder för webben](https://seo.se/optimera-bilder-for-webben/) tar upp filstorlek och bildformat.
+- 🌐 [Referens över HTML-element](https://www.w3schools.com/tags/ref_byfunc.asp) grupperar elementen efter funktion.
+- 🌐 [Guide till CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) visar hur ett rutnät kan styra sidans layout.
+- 🌐 [Optimera bilder för webben](https://seo.se/optimera-bilder-for-webben/) tar upp filstorlek och bildformat.
 
 [^ssl]: Äldre material talar ofta om SSL. TLS ersatte SSL, även om uttrycket ”SSL-certifikat” fortfarande används.
 [^html5]: HTML5 var namnet på en tidigare version av standarden. WHATWG underhåller i dag HTML som en löpande uppdaterad standard.
 [^ajax]: AJAX står för Asynchronous JavaScript and XML. Tekniken omfattar även svar i andra format, till exempel JSON.
-[^main]: GitHub bytte standardnamnet för nya repon från `master` till `main` i oktober 2020. Se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Git väljer namnet med inställningen `init.defaultBranch`; se [git init](https://git-scm.com/docs/git-init).
+[^main]: GitHub bytte standardnamnet för nya repon från `master` till `main` i oktober 2020. Se 🌐 [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Git väljer namnet med inställningen `init.defaultBranch`; se 📖 [git init](https://git-scm.com/docs/git-init).

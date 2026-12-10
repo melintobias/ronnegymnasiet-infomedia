@@ -13,4 +13,4 @@ _Webbutveckling 1 · Moment 7 · Lagar och bestämmelser_
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
+- 🌐 [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.

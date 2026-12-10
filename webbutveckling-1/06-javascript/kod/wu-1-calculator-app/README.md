@@ -1,12 +1,12 @@
 # wu-1-calculator-app – startmall
 
-Startmall till kalkylatorn i [Miniprojekt 3](../../miniprojekt-3.md). Mallen bygger på [Henrik Bygrens wu-1-calculator-app](https://github.com/ByHe/wu-1-calculator-app/tree/923b00889e8b648e9ea44472fd94e8b856b42054).
+Startmall till kalkylatorn i [Miniprojekt 3](../../miniprojekt-3.md). Mallen bygger på 💻 [Henrik Bygrens wu-1-calculator-app](https://github.com/ByHe/wu-1-calculator-app/tree/923b00889e8b648e9ea44472fd94e8b856b42054).
 
 Du skriver din kod i `js/script.js` och `css/style.css`. Ändra inte `index.html`. Övriga filer behövs när kalkylatorn ska bli en installerbar webbapp (PWA).
 
 ## Kör mallen
 
-Öppna mappen i VS Code och starta en lokal webbserver, till exempel med tillägget Live Server. Du kan också öppna `index.html` direkt i webbläsaren, men då fungerar inte service workern. Den kräver HTTPS eller `localhost`. [MDN om service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API).
+Öppna mappen i VS Code och starta en lokal webbserver, till exempel med tillägget Live Server. Du kan också öppna `index.html` direkt i webbläsaren, men då fungerar inte service workern. Den kräver HTTPS eller `localhost`. 📖 [MDN om service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API).
 
 ## Filer
 
@@ -16,12 +16,12 @@ Du skriver din kod i `js/script.js` och `css/style.css`. Ändra inte `index.html
 - `manifest.json` beskriver appen för webbläsaren: namn, ikoner, färger och startadress.
 - `sw.js` är en service worker som sparar appens filer i webbläsarens cache, så att appen fungerar utan nätverk. Byt värdet på `cacheKey` när du lägger till eller tar bort filer i listan.
 - `icons/` och `favicon.ico` är appens ikoner. `img/screenShot-1.png` visar appen i installationsdialogen.
-- `font/` innehåller punktmatristypsnittet [Doto](https://fonts.google.com/specimen/Doto) av Óliver Lalan. Det har licensen SIL Open Font License 1.1, som tillåter att typsnittet används, ändras och delas vidare; se `font/OFL.txt`.
+- `font/` innehåller punktmatristypsnittet 🌐 [Doto](https://fonts.google.com/specimen/Doto) av Óliver Lalan. Det har licensen SIL Open Font License 1.1, som tillåter att typsnittet används, ändras och delas vidare; se `font/OFL.txt`.
 
 ## Publicera som PWA
 
 1. Lägg upp projektet i ett repo på GitHub.
-2. Aktivera GitHub Pages för repot. Sidan får adressen `https://<användarnamn>.github.io/<repo>/`, eller `https://<användarnamn>.github.io/` om repot heter `<användarnamn>.github.io`. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+2. Aktivera GitHub Pages för repot. Sidan får adressen `https://<användarnamn>.github.io/<repo>/`, eller `https://<användarnamn>.github.io/` om repot heter `<användarnamn>.github.io`. 📖 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
 3. Öppna sidan i mobilen och välj att installera appen eller lägga till den på hemskärmen.
 
 Sökvägarna i mallen är relativa, så appen fungerar med båda adresserna.

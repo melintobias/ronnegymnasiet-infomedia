@@ -17,7 +17,7 @@ taggar: [css, responsiv-design, css-grid, media-queries, mobile-first]
 
 _Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Responsiv webbdesign** innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. Begreppet myntades av Ethan Marcotte 2010 och bygger på flexibla rutnät, flexibla bilder och media queries. [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
+**Responsiv webbdesign** innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. Begreppet myntades av Ethan Marcotte 2010 och bygger på flexibla rutnät, flexibla bilder och media queries. 📖 [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
 
 ## Responsiva tekniker
 
@@ -41,7 +41,7 @@ Dela in sidan i ett antal lika breda kolumner, ofta 12. Varje del av sidan tar u
 
 Med mobile first börjar du designarbetet med mobilen. Därefter anpassar du designen till större skärmar.
 
-En liten skärm tvingar dig att bestämma vad som är viktigast och var fokus ska ligga. Det leder ofta till en renare och mer användbar design. Det är också lättare att bygga ut en mobil design till en större skärm än att krympa en design för datorn till en mobil. I CSS betyder mobile first att reglerna för mobilen är grundläget och att media queries med `min-width` lägger till regler för bredare skärmar. [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
+En liten skärm tvingar dig att bestämma vad som är viktigast och var fokus ska ligga. Det leder ofta till en renare och mer användbar design. Det är också lättare att bygga ut en mobil design till en större skärm än att krympa en design för datorn till en mobil. I CSS betyder mobile first att reglerna för mobilen är grundläget och att media queries med `min-width` lägger till regler för bredare skärmar. 📖 [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
 
 ### Desktop first
 
@@ -52,7 +52,7 @@ Med desktop first utgår du från datorskärmen. Alla anser inte att mobile firs
 
 ### Designa för olika enheter
 
-När du planerar en ny webbplats kan du utgå från 12, 16 eller 24 kolumner. Arbeta med papper och penna eller ett ritprogram med ett rutnät som har lika många kolumner som webbplatsens design. Det finns många mallar på nätet. Momentet har två enkla mallar med 12 kolumner som går att skriva ut: [dator](kod/rutnatsmallar/dator-12-kolumner.pdf) och [surfplatta och mobil](kod/rutnatsmallar/surfplatta-och-mobil-12-kolumner.pdf).
+När du planerar en ny webbplats kan du utgå från 12, 16 eller 24 kolumner. Arbeta med papper och penna eller ett ritprogram med ett rutnät som har lika många kolumner som webbplatsens design. Det finns många mallar på nätet. Momentet har två enkla mallar med 12 kolumner som går att skriva ut: 💻 [dator](kod/rutnatsmallar/dator-12-kolumner.pdf) och 💻 [surfplatta och mobil](kod/rutnatsmallar/surfplatta-och-mobil-12-kolumner.pdf).
 
 Skissa på hur många kolumner varje del ska ta upp på olika skärmbredder. På en smal skärm kan du behöva fördela en rad med flera bilder över flera rader.
 
@@ -60,11 +60,11 @@ Skissa på hur många kolumner varje del ska ta upp på olika skärmbredder. På
 
 ### CSS Grid
 
-**CSS Grid** delar in en sida eller en del av en sida i rader och kolumner. Tekniken räcker till mycket mer än det här momentet visar. Här används den för att bygga ett flytande rutnät.[^float] [CSS Grid Layout Module](https://www.w3.org/TR/css-grid-1/) och [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout).
+**CSS Grid** delar in en sida eller en del av en sida i rader och kolumner. Tekniken räcker till mycket mer än det här momentet visar. Här används den för att bygga ett flytande rutnät.[^float] 📖 [CSS Grid Layout Module](https://www.w3.org/TR/css-grid-1/) och 📖 [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout).
 
 ## Responsiv design genom ett exempel
 
-Exemplet visar mobile first och ett flytande rutnät. Utgå från [startkoden](kod/responsiv-exempel/startkod/index.html) och jämför med det [färdiga exemplet](kod/responsiv-exempel/fardig/index.html).
+Exemplet visar mobile first och ett flytande rutnät. Utgå från 💻 [startkoden](kod/responsiv-exempel/startkod/index.html) och jämför med det 💻 [färdiga exemplet](kod/responsiv-exempel/fardig/index.html).
 
 All CSS som gäller rutnätet skrivs i en separat fil, `gridCSS.css`. Övrig formgivning ligger i `styleSheet.css`. Uppdelningen gör koden lättare att överblicka.
 
@@ -88,7 +88,7 @@ Utan särskild instruktion visar många mobiler sidan i ett virtuellt fönster s
 </head>
 ```
 
-`width=device-width` gör fönstret lika brett som enheten och `initial-scale=1` visar sidan i 100 procents storlek. Prova sidan i mobilläget med och utan taggen. Hindra inte besökaren från att zooma med `user-scalable=no`, eftersom det försämrar tillgängligheten. [MDN om viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
+`width=device-width` gör fönstret lika brett som enheten och `initial-scale=1` visar sidan i 100 procents storlek. Prova sidan i mobilläget med och utan taggen. Hindra inte besökaren från att zooma med `user-scalable=no`, eftersom det försämrar tillgängligheten. 📖 [MDN om viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport).
 
 ### Kolumner för mobilen
 
@@ -113,7 +113,7 @@ main {
 }
 ```
 
-Enheten `fr` delar upp det lediga utrymmet, så `repeat(6, 1fr)` ger sex lika breda kolumner. `gap` anger mellanrummet.[^gap] [MDN om grundläggande grid-layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids).
+Enheten `fr` delar upp det lediga utrymmet, så `repeat(6, 1fr)` ger sex lika breda kolumner. `gap` anger mellanrummet.[^gap] 📖 [MDN om grundläggande grid-layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids).
 
 #### Klasser för kolumnbredder
 
@@ -173,7 +173,7 @@ main section {
 }
 ```
 
-Nu behöver sektioner som ska ta upp alla 6 kolumner på mobilen ingen kolumnklass. En klass som `.col-3` vinner ändå över `main section`, eftersom en klass väger tyngre än två elementnamn. [MDN om specificitet](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity).
+Nu behöver sektioner som ska ta upp alla 6 kolumner på mobilen ingen kolumnklass. En klass som `.col-3` vinner ändå över `main section`, eftersom en klass väger tyngre än två elementnamn. 📖 [MDN om specificitet](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity).
 
 ### Menyn
 
@@ -194,7 +194,7 @@ På mobilen visas menyn som en knapp med symbolen ☰. När besökaren trycker p
 </nav>
 ```
 
-Ett element med `popover` är dolt tills en knapp med `popovertarget` visar det. Listan döljs igen när besökaren trycker på knappen, trycker utanför menyn eller trycker på Esc. Knappen fungerar med mus, pekskärm och tangentbord. `aria-label="Meny"` ger knappen ett namn som skärmläsare kan läsa upp. [MDN om popover](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover).
+Ett element med `popover` är dolt tills en knapp med `popovertarget` visar det. Listan döljs igen när besökaren trycker på knappen, trycker utanför menyn eller trycker på Esc. Knappen fungerar med mus, pekskärm och tangentbord. `aria-label="Meny"` ger knappen ett namn som skärmläsare kan läsa upp. 📖 [MDN om popover](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover).
 
 Lägg till reglerna nedan i `styleSheet.css`, eftersom de inte hör till rutnätet.
 
@@ -281,7 +281,7 @@ Regeln `@media` låter dig skriva regler som bara gäller för vissa skärmar. F
 }
 ```
 
-Skriv de nya reglerna inuti `@media`-blocket och placera blocket sist i CSS-filen. När två regler har samma specificitet vinner den som står sist, så reglerna för större skärmar skriver över reglerna för mobilen. [MDN om media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using).
+Skriv de nya reglerna inuti `@media`-blocket och placera blocket sist i CSS-filen. När två regler har samma specificitet vinner den som står sist, så reglerna för större skärmar skriver över reglerna för mobilen. 📖 [MDN om media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using).
 
 #### Menyn på surfplattan
 
@@ -318,7 +318,7 @@ På surfplattan visas menyn vågrätt under sidans rubrik. Dölj knappen, åters
 }
 ```
 
-`display: flex` lägger menyvalen på en rad och `flex-wrap: wrap` låter dem fortsätta på nästa rad när utrymmet tar slut. [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox). Anpassa sedan menyn så att den passar din sida.
+`display: flex` lägger menyvalen på en rad och `flex-wrap: wrap` låter dem fortsätta på nästa rad när utrymmet tar slut. 📖 [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox). Anpassa sedan menyn så att den passar din sida.
 
 #### Sektioner, kolumner och rader
 
@@ -408,7 +408,7 @@ Det här var ett enkelt exempel på responsiv webbdesign. Svårigheten ökar int
 
 ### Brytpunkter
 
-En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter efter var innehållet behöver en ny layout, inte efter en viss enhet. Med mobile first skrivs brytpunkterna med `min-width`, från den minsta till den största. Värdena nedan är samma som i ramverket Bootstrap 5.3.[^brytpunkter] [Bootstraps brytpunkter](https://getbootstrap.com/docs/5.3/layout/breakpoints/).
+En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter efter var innehållet behöver en ny layout, inte efter en viss enhet. Med mobile first skrivs brytpunkterna med `min-width`, från den minsta till den största. Värdena nedan är samma som i ramverket Bootstrap 5.3.[^brytpunkter] 📖 [Bootstraps brytpunkter](https://getbootstrap.com/docs/5.3/layout/breakpoints/).
 
 ```css
 /* Grundläge utan media query: mobiler under 576 px */
@@ -436,15 +436,15 @@ En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter eft
 
 ### CSS Grid
 
-Exemplet använder CSS Grid för ett flytande rutnät, men tekniken kan mycket mer. Med `grid-template-areas` kan du namnge sidans delar och flytta dem i en media query. Med `repeat(auto-fit, minmax(15rem, 1fr))` får du ett rutnät som själv väljer antalet kolumner efter tillgänglig bredd, utan media queries. [MDN om grid-template-areas](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-areas) och [MDN om repeat()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat).
+Exemplet använder CSS Grid för ett flytande rutnät, men tekniken kan mycket mer. Med `grid-template-areas` kan du namnge sidans delar och flytta dem i en media query. Med `repeat(auto-fit, minmax(15rem, 1fr))` får du ett rutnät som själv väljer antalet kolumner efter tillgänglig bredd, utan media queries. 📖 [MDN om grid-template-areas](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-areas) och 📖 [MDN om repeat()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat).
 
 ### Flexbox
 
-Flexbox ordnar element längs en rad eller en kolumn och stöds av alla moderna webbläsare. Använd flexbox när innehållet ska fördelas i en riktning, som menyn i exemplet. Använd grid när du styr både rader och kolumner. [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox).
+Flexbox ordnar element längs en rad eller en kolumn och stöds av alla moderna webbläsare. Använd flexbox när innehållet ska fördelas i en riktning, som menyn i exemplet. Använd grid när du styr både rader och kolumner. 📖 [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox).
 
 ### Container queries
 
-En media query utgår från fönstrets bredd. En **container query** utgår i stället från bredden på det element som innehåller komponenten. Samma kort kan då ha en layout i en smal sidospalt och en annan i huvudinnehållet. Container queries stöds av alla moderna webbläsare sedan februari 2023. [MDN om container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries).
+En media query utgår från fönstrets bredd. En **container query** utgår i stället från bredden på det element som innehåller komponenten. Samma kort kan då ha en layout i en smal sidospalt och en annan i huvudinnehållet. Container queries stöds av alla moderna webbläsare sedan februari 2023. 📖 [MDN om container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries).
 
 ```css
 .kort-yta {
@@ -461,7 +461,7 @@ En media query utgår från fönstrets bredd. En **container query** utgår i st
 
 ### Bootstrap
 
-Bootstrap är ett ramverk för responsiva sidor med färdiga klasser för bland annat rutnät och komponenter. Mark Otto och Jacob Thornton skapade Bootstrap på Twitter, och ramverket publicerades som öppen källkod i augusti 2011. [Om Bootstrap](https://getbootstrap.com/docs/5.3/about/overview/).
+Bootstrap är ett ramverk för responsiva sidor med färdiga klasser för bland annat rutnät och komponenter. Mark Otto och Jacob Thornton skapade Bootstrap på Twitter, och ramverket publicerades som öppen källkod i augusti 2011. 📖 [Om Bootstrap](https://getbootstrap.com/docs/5.3/about/overview/).
 
 I den här kursen arbetar vi inte med Bootstrap. Målet är att du lär dig skriva korrekt kod själv i stället för att sätta ihop färdig kod. En snickare lär sig först att bygga ett hus från grunden. I arbetet kan snickaren sedan sätta ihop färdiga moduler när det är mer ekonomiskt, men kan ändå lösa problem och göra anpassningar som kunden vill ha. I senare kurser kan ett ramverk vara en fördel.
 
@@ -476,7 +476,7 @@ img {
 }
 ```
 
-Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att webbläsaren hämtar en mindre fil till en liten skärm. Med `picture` kan du visa olika beskärningar av en bild beroende på skärmens bredd. [MDN om responsiva bilder](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images).
+Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att webbläsaren hämtar en mindre fil till en liten skärm. Med `picture` kan du visa olika beskärningar av en bild beroende på skärmens bredd. 📖 [MDN om responsiva bilder](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images).
 
 ```html
 <img
@@ -495,7 +495,7 @@ Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att we
 
 Fundera på vad som är viktigast att få med på varje enhet. Besökare har ofta olika syften beroende på vilken enhet de använder.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -503,11 +503,11 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [CSS-Tricks guide till CSS Grid](https://css-tricks.com/complete-guide-css-grid-layout/) sammanfattar egenskaperna för rutnätet och elementen i det med illustrationer.
-- [MDN om media queries för responsiv design](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) visar syntaxen för `@media`, inklusive det kortare skrivsättet `(width >= 768px)`.
+- 🌐 [CSS-Tricks guide till CSS Grid](https://css-tricks.com/complete-guide-css-grid-layout/) sammanfattar egenskaperna för rutnätet och elementen i det med illustrationer.
+- 📖 [MDN om media queries för responsiv design](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) visar syntaxen för `@media`, inklusive det kortare skrivsättet `(width >= 768px)`.
 
 [^float]: Före CSS Grid och flexbox byggdes kolumner ofta med `float` och procentbredder, bland annat i äldre versioner av Bootstrap. `float` är i dag avsett för att låta text flyta runt exempelvis en bild.
-[^gap]: Tidiga versioner av specifikationen kallade egenskapen `grid-gap`. Webbläsarna godtar fortfarande `grid-gap` som alias för `gap`. [MDN om gap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap).
+[^gap]: Tidiga versioner av specifikationen kallade egenskapen `grid-gap`. Webbläsarna godtar fortfarande `grid-gap` som alias för `gap`. 📖 [MDN om gap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap).
 [^hover]: Originalet visade listan med `nav:hover ul` när muspekaren var över menyn och använde en länk med `href="#"` som knapp. En pekskärm har ingen muspekare och tangentbordet kan inte styra `:hover`, så menyn var svår att använda för många besökare. `popover` stöds av alla moderna webbläsare sedan april 2024. En webbläsare utan stöd visar listan hela tiden.
 [^brytpunkter]: Originalet listade brytpunkter med `max-width` (320, 575, 768, 992 och 1200 pixlar), vilket passar desktop first. Med `max-width` skrivs reglerna för små skärmar i stället över reglerna för större skärmar.
 [^datorbredd]: En äldre variant av exemplet började tillämpa datorreglerna vid 1280 pixlar. Här används 980 pixlar för att stämma med exempelkoden.

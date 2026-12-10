@@ -62,7 +62,7 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 
 Begrepp för momentet finns i [genomgången](../07-lagar-och-bestammelser/lagar-och-bestammelser.md).
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

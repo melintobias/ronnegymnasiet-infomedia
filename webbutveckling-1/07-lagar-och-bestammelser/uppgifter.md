@@ -30,7 +30,7 @@ Frågorna om GDPR i originalet togs fram av Alvin och Isac.
 6. Jämför samma personuppgift i en databastabell och i fritext. Hur påverkar lagringssättet möjligheten att hitta, rätta och radera uppgiften?
 7. När kan GDPR gälla även för en verksamhet utanför EU? Undersök också hur reglerna kan påverkas om en webbpublicering har ett journalistiskt ändamål.
 
-[GDPR, särskilt artiklarna 3–6, 12–17, 25, 32–34, 58 och 85](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv) och [IMY om undantag från GDPR](https://www.imy.se/privatperson/dataskydd/introduktion-till-gdpr/nar-gdpr-inte-galler/).
+🌐 [GDPR, särskilt artiklarna 3–6, 12–17, 25, 32–34, 58 och 85](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv) och 🌐 [IMY om undantag från GDPR](https://www.imy.se/privatperson/dataskydd/introduktion-till-gdpr/nar-gdpr-inte-galler/).
 
 ## IPRED och fildelning
 
@@ -42,7 +42,7 @@ Originalfrågorna togs fram av Saleh och Theodor.
 4. Förklara vilka följder olovlig kopiering eller publicering kan få. Skilj på ersättning, straff och ett informationsföreläggande.
 5. Undersök vilket intresse en rättighetshavare och en privatperson kan ha när en rättighetshavare begär ut uppgifter om ett internetabonnemang. Hur kan domstolen väga intressena mot varandra?
 
-[Direktiv 2004/48/EG](https://eur-lex.europa.eu/eli/dir/2004/48/oj?locale=sv) och [upphovsrättslagen, 2, 12, 53–54 §§ samt 53 c–f §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
+🌐 [Direktiv 2004/48/EG](https://eur-lex.europa.eu/eli/dir/2004/48/oj?locale=sv) och 🌐 [upphovsrättslagen, 2, 12, 53–54 §§ samt 53 c–f §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
 ## Upphovsrätt på webben
 
@@ -54,7 +54,7 @@ Originalfrågorna togs fram av Omar och Otto.
 4. Tänk dig att du vill göra en webbplats med samma funktioner som en befintlig sida. Jämför att skriva funktionerna själv med att kopiera sidans kod, bilder eller texter. Vilka rättigheter eller tillstånd behöver du undersöka?
 5. Ge två exempel på hur ett upphovsrättsskyddat verk lagligen kan vara tillgängligt för allmänheten. Förklara vilka villkor som kan gälla om någon vill publicera det igen.
 
-[Upphovsrättslagen, 1–3, 22, 40 a och 49 a §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
+🌐 [Upphovsrättslagen, 1–3, 22, 40 a och 49 a §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
 ## Öppen källkod, tredjepartskod och medier
 
@@ -62,9 +62,9 @@ Originalfrågorna togs fram av Omar och Otto.
 2. Vad skiljer programvara med öppen källkod från proprietär programvara? Jämför två licenser för öppen källkod. Förklara varför det spelar roll vilken licens en kodfil har även om filen kan läsas på nätet.
 3. En webbutik vill lägga till ett externt bibliotek för sitt bildgalleri. Vilka fördelar kan biblioteket ge och vilka risker bör utvecklaren bedöma? Ta upp licens, underhåll och vilka uppgifter besökarna kan lämna till leverantören om skriptet laddas från deras server.
 
-[Creative Commons licenser](https://creativecommons.org/cc-licenses/) och [Open Source Initiatives definition av öppen källkod](https://opensource.org/osd).
+🌐 [Creative Commons licenser](https://creativecommons.org/cc-licenses/) och 🌐 [Open Source Initiatives definition av öppen källkod](https://opensource.org/osd).
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -72,7 +72,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [IMY om att publicera bilder, filmer och ljud på internet](https://www.imy.se/verksamhet/dataskydd/vi-guidar-dig/publicera-bilder-filmer-och-ljud-pa-internet/) ger exempel på hur GDPR gäller vid publicering.
-- [OWASP om externa JavaScript-bibliotek](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html) beskriver risker med tredjepartsskript.
+- 🌐 [IMY om att publicera bilder, filmer och ljud på internet](https://www.imy.se/verksamhet/dataskydd/vi-guidar-dig/publicera-bilder-filmer-och-ljud-pa-internet/) ger exempel på hur GDPR gäller vid publicering.
+- 📖 [OWASP om externa JavaScript-bibliotek](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html) beskriver risker med tredjepartsskript.
 
-[^pul]: [Personuppgiftslagen (1998:204)](https://data.riksdagen.se/dokument/sfs-1998-204.html) upphävdes den 25 maj 2018, då GDPR började tillämpas.
+[^pul]: 🌐 [Personuppgiftslagen (1998:204)](https://data.riksdagen.se/dokument/sfs-1998-204.html) upphävdes den 25 maj 2018, då GDPR började tillämpas.

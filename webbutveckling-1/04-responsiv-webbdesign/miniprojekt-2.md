@@ -69,10 +69,10 @@ Bedömningen utgår från kunskapskraven för Webbutveckling 1 i den äldre ämn
 
 Eleven bygger en webbplats där design och layout huvudsakligen styrs med stilmallar. Kravet är detsamma för E, C och A och ingår i bedömningen av tekniker för att bygga webbplatser.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^gy11]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 1 (WEUWEB01). Matrisen följer den äldre ämnesplanen. Delarna om webbens historia och påverkan på samhället bedöms inte i miniprojektet. Ämnesplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället nivån Webbutveckling 1 (WEBB1000X) och bedöms mot betygskriterierna i [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
+[^gy11]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 1 (WEUWEB01). Matrisen följer den äldre ämnesplanen. Delarna om webbens historia och påverkan på samhället bedöms inte i miniprojektet. Ämnesplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället nivån Webbutveckling 1 (WEBB1000X) och bedöms mot betygskriterierna i 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
