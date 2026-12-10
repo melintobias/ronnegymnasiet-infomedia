@@ -12,6 +12,6 @@ _Programmering 1 · Moment 5 · Repetitionssatser_
 
 ### Filmer
 
-- [M 5.1 For-satsen](https://youtu.be/NEBUQ0r8qSA) går igenom `for`-satsen.
-- [M 5.2 While-satsen](https://youtu.be/FfDPaXMujZo) går igenom `while`-satsen.
-- [M 5.3 Do-While-satsen](https://youtu.be/7NjguJ0gZ4w) går igenom `do-while`-satsen.
+- 🎞️ [M 5.1 For-satsen](https://youtu.be/NEBUQ0r8qSA) går igenom `for`-satsen.
+- 🎞️ [M 5.2 While-satsen](https://youtu.be/FfDPaXMujZo) går igenom `while`-satsen.
+- 🎞️ [M 5.3 Do-While-satsen](https://youtu.be/7NjguJ0gZ4w) går igenom `do-while`-satsen.

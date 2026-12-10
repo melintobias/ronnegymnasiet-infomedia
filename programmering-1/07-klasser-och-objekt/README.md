@@ -13,6 +13,6 @@ _Programmering 1 · Moment 7 · Klasser och objekt_
 
 ### Filmer
 
-- [M 7.1–7.2 Klasser och objekt, introduktion](https://youtu.be/ixCgetfZ9Ww) introducerar klasser och objekt.
-- [M 7.3 Egna klasser](https://youtu.be/nBvhdqaSGn8) visar hur du skapar egna klasser.
-- [M 7.4 och 7.6 Klassmetoder och klassdiagram](https://youtu.be/2p8aLvI6yHo) går igenom klassmetoder och klassdiagram.
+- 🎞️ [M 7.1–7.2 Klasser och objekt, introduktion](https://youtu.be/ixCgetfZ9Ww) introducerar klasser och objekt.
+- 🎞️ [M 7.3 Egna klasser](https://youtu.be/nBvhdqaSGn8) visar hur du skapar egna klasser.
+- 🎞️ [M 7.4 och 7.6 Klassmetoder och klassdiagram](https://youtu.be/2p8aLvI6yHo) går igenom klassmetoder och klassdiagram.

@@ -534,7 +534,7 @@ public class HashMapTest {
 }
 ```
 
-En `HashMap` garanterar ingen ordning, så paren kan skrivas ut i en annan ordning än de lades till. [HashMap, Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html).
+En `HashMap` garanterar ingen ordning, så paren kan skrivas ut i en annan ordning än de lades till. 📖 [HashMap, Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html).
 
 ## Datatyper
 
@@ -546,7 +546,7 @@ En `HashMap` garanterar ingen ordning, så paren kan skrivas ut i en annan ordni
 | Decimaltal | `double` | `double length = 1.78;` | Punkt som decimaltecken i koden. |
 | Sanningsvärde | `boolean` | `boolean done = false;` | `true` eller `false`. |
 
-`String` är en klass och skrivs med stor bokstav. Övriga typer i tabellen är primitiva typer. [Primitive Data Types, The Java Tutorials](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
+`String` är en klass och skrivs med stor bokstav. Övriga typer i tabellen är primitiva typer. 📖 [Primitive Data Types, The Java Tutorials](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
 
 ## Operatorer
 
@@ -596,7 +596,7 @@ I exemplen är `a = true` och `b = false`.
 
 ## Bli en bättre programmerare
 
-En bra programmerare kan använda programmering för att lösa problem. Förmågan kallas *computational thinking* eller *datalogiskt tänkande*, en strategi för problemlösning som kommer från datavetenskapen. Den brukar beskrivas med fyra delar: [BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1).
+En bra programmerare kan använda programmering för att lösa problem. Förmågan kallas *computational thinking* eller *datalogiskt tänkande*, en strategi för problemlösning som kommer från datavetenskapen. Den brukar beskrivas med fyra delar: 🌐 [BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1).
 
 - **Nedbrytning:** dela upp ett komplext problem i mindre delar som går att hantera.
 - **Mönsterigenkänning:** leta efter likheter mellan och inom problem.
@@ -609,10 +609,10 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [The Java Tutorials: Language Basics](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html): Oracles genomgång av variabler, operatorer och styrsatser i Java.
+- 📖 [The Java Tutorials: Language Basics](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html): Oracles genomgång av variabler, operatorer och styrsatser i Java.
 
-[^main]: Sedan Java 25 kan ett enkelt program skrivas utan klass, med `void main()` och `IO.println`. [JEP 512](https://openjdk.org/jeps/512). Kursen använder den klassiska formen, som krävs när programmet har flera klasser.
+[^main]: Sedan Java 25 kan ett enkelt program skrivas utan klass, med `void main()` och `IO.println`. 📖 [JEP 512](https://openjdk.org/jeps/512). Kursen använder den klassiska formen, som krävs när programmet har flera klasser.
 
-[^locale]: `Scanner` tolkar tal enligt datorns språkinställning. Med `input.useLocale(java.util.Locale.ROOT)` gäller punkt som decimaltecken oavsett inställning. [Scanner, Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+[^locale]: `Scanner` tolkar tal enligt datorns språkinställning. Med `input.useLocale(java.util.Locale.ROOT)` gäller punkt som decimaltecken oavsett inställning. 📖 [Scanner, Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
-[^switch]: Pilsyntaxen och `switch` som uttryck finns sedan Java 14. [JEP 361](https://openjdk.org/jeps/361). Tidigare skrevs varje fall som `case 1: weekDay = "Måndag"; break;`. Utan `break` fortsätter körningen in i nästa fall.
+[^switch]: Pilsyntaxen och `switch` som uttryck finns sedan Java 14. 📖 [JEP 361](https://openjdk.org/jeps/361). Tidigare skrevs varje fall som `case 1: weekDay = "Måndag"; break;`. Utan `break` fortsätter körningen in i nästa fall.

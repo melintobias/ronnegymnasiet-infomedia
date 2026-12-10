@@ -569,13 +569,13 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [The Java Tutorials: Defining Methods](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html): Oracles genomgång av metoder.
-- [How to Write Doc Comments for the Javadoc Tool](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html): Oracles riktlinjer för Javadoc-kommentarer.
+- 📖 [The Java Tutorials: Defining Methods](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html): Oracles genomgång av metoder.
+- 🌐 [How to Write Doc Comments for the Javadoc Tool](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html): Oracles riktlinjer för Javadoc-kommentarer.
 
-[^referens]: Java skickar alltid argument som värden. För en array är värdet en referens. Metoden kan därför ändra arrayens element, men inte få variabeln i `main` att peka på en annan array. [The Java Tutorials: Passing Information to a Method or a Constructor](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html).
+[^referens]: Java skickar alltid argument som värden. För en array är värdet en referens. Metoden kan därför ändra arrayens element, men inte få variabeln i `main` att peka på en annan array. 📖 [The Java Tutorials: Passing Information to a Method or a Constructor](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html).
 
-[^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du decimalkomma, till exempel `2,5`. [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+[^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du decimalkomma, till exempel `2,5`. 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
 [^global]: En variabel som alla metoder kan ändra gör det svårare att se var ett värde ändras och att återanvända metoden. Parametrar visar tydligt vad metoden behöver.
 
-[^javadoc]: Du kan också skapa dokumentationen i en terminal med kommandot `javadoc -d doc AverageTest.java`. [Javadoc-verktyget, Oracle](https://docs.oracle.com/en/java/javase/25/javadoc/javadoc.html).
+[^javadoc]: Du kan också skapa dokumentationen i en terminal med kommandot `javadoc -d doc AverageTest.java`. 📖 [Javadoc-verktyget, Oracle](https://docs.oracle.com/en/java/javase/25/javadoc/javadoc.html).

@@ -72,7 +72,7 @@ Några av klassens metoder:
 | `remove(object)` | Tar bort objektet ur listan. |
 | `size()` | Returnerar antalet element i listan. |
 
-Fler metoder finns i [API-dokumentationen för ArrayList](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html).
+Fler metoder finns i 📖 [API-dokumentationen för ArrayList](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html).
 
 Så lägger du till en sträng i listan:
 
@@ -268,7 +268,7 @@ Några av metoderna i `HashMap`:
 | `remove(key)` | Tar bort elementet med nyckeln `key`. |
 | `size()` | Returnerar antalet element. |
 
-Fler metoder finns i [API-dokumentationen för HashMap](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html).
+Fler metoder finns i 📖 [API-dokumentationen för HashMap](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html).
 
 Så lägger du till en sträng med en sträng som nyckel:
 
@@ -470,14 +470,14 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [The Java Tutorials: Collections](https://docs.oracle.com/javase/tutorial/collections/index.html): Oracles genomgång av Javas samlingsklasser.
+- 📖 [The Java Tutorials: Collections](https://docs.oracle.com/javase/tutorial/collections/index.html): Oracles genomgång av Javas samlingsklasser.
 
 [^diamant]: Sedan Java 7 kan typen utelämnas efter `new`, så kallad diamantoperator (`<>`). Originalet skrev typen två gånger, till exempel `new ArrayList<String>()`.
 
-[^stack]: Javas API-dokumentation rekommenderar gränssnittet `Deque`, till exempel `ArrayDeque`, framför den äldre klassen `Stack`. `ArrayDeque` har metoderna `push`, `pop` och `peek`. [API-dokumentationen för Stack](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Stack.html).
+[^stack]: Javas API-dokumentation rekommenderar gränssnittet `Deque`, till exempel `ArrayDeque`, framför den äldre klassen `Stack`. `ArrayDeque` har metoderna `push`, `pop` och `peek`. 📖 [API-dokumentationen för Stack](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Stack.html).
 
-[^foreach]: [The Java Tutorials: The for Statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html) beskriver for-each-slingan, som där kallas enhanced for.
+[^foreach]: 📖 [The Java Tutorials: The for Statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html) beskriver for-each-slingan, som där kallas enhanced for.
 
-[^resurser]: `try` med resurser inom parentes stänger filen automatiskt, även om ett fel uppstår. Det finns sedan Java 7. Originalet stängde strömmen med `close()` i `try`-blocket och fångade `Exception`. [The Java Tutorials: The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
+[^resurser]: `try` med resurser inom parentes stänger filen automatiskt, även om ett fel uppstår. Det finns sedan Java 7. Originalet stängde strömmen med `close()` i `try`-blocket och fångade `Exception`. 📖 [The Java Tutorials: The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
 
 [^unchecked]: `readObject` returnerar `Object`, så resultatet måste typomvandlas. Kompilatorn kan inte kontrollera typen inuti `HashMap` och varnar för det. `@SuppressWarnings("unchecked")` tar bort varningen. Originalet typomvandlade till `HashMap` utan typparametrar.

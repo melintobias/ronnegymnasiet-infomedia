@@ -43,7 +43,7 @@ public class Hello {
 | `\t` | Tabulator |
 | `\u0042` | Unicode-notation för `B`, som tolkas när Java läser källkoden |
 
-Se [språkspecifikationen för literaler och escape-sekvenser](https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.10).
+Se 📖 [språkspecifikationen för literaler och escape-sekvenser](https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.10).
 
 ## Inmatning i terminalen
 
@@ -67,7 +67,7 @@ public class PersonInfo {
 }
 ~~~
 
-`nextLine()` läser en hel rad. `nextInt()` läser nästa heltal. Skriv ett giltigt heltal när programmet frågar efter ålder. Om du senare läser en rad direkt efter `nextInt()` kan första anropet till `nextLine()` ge en tom sträng eftersom det läser resten av talets rad.[^scanner] [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+`nextLine()` läser en hel rad. `nextInt()` läser nästa heltal. Skriv ett giltigt heltal när programmet frågar efter ålder. Om du senare läser en rad direkt efter `nextInt()` kan första anropet till `nextLine()` ge en tom sträng eftersom det läser resten av talets rad.[^scanner] 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
 ## Variabler och datatyper
 
@@ -80,15 +80,15 @@ En deklaration anger typ och namn. `int age;` deklarerar en lokal variabel. `int
 | `float`, `double` | Flyttal med 32 respektive 64 bitar. För flyttalsliteraler kan du skriva till exempel `2.5F` och `2.5`. |
 | `char` | En kodningsenhet i UTF-16, från 0 till 65 535. `'B'` och `66` kan båda användas för att initiera en `char`. |
 
-Största ändliga beloppet är ungefär 3,4 · 10³⁸ för `float` och 1,8 · 10³⁰⁸ för `double`. I källkoden skrivs decimaltal med punkt. Flyttal har begränsad precision. Se [språkspecifikationen för primitiva typer](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.2).
+Största ändliga beloppet är ungefär 3,4 · 10³⁸ för `float` och 1,8 · 10³⁰⁸ för `double`. I källkoden skrivs decimaltal med punkt. Flyttal har begränsad precision. Se 📖 [språkspecifikationen för primitiva typer](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.2).
 
 ### Strängar
 
-`String` är en klass för text. En sträng är oföränderlig, men en variabel av typen `String` kan få en referens till en annan sträng genom tilldelning. `+` kan sätta samman strängar och även ta med tal. `charAt(2)` hämtar kodningsenheten med index 2 eftersom index börjar vid 0. Till exempel får du `'n'` ur `"Henrik".charAt(2)`. Ett tecken som 😀 består av två kodningsenheter, så `charAt` kan ge en del av ett tecken. [Språkspecifikationen om Unicode och UTF-16](https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.1).
+`String` är en klass för text. En sträng är oföränderlig, men en variabel av typen `String` kan få en referens till en annan sträng genom tilldelning. `+` kan sätta samman strängar och även ta med tal. `charAt(2)` hämtar kodningsenheten med index 2 eftersom index börjar vid 0. Till exempel får du `'n'` ur `"Henrik".charAt(2)`. Ett tecken som 😀 består av två kodningsenheter, så `charAt` kan ge en del av ett tecken. 📖 [Språkspecifikationen om Unicode och UTF-16](https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.1).
 
 ## Dialogrutor och typomvandling
 
-`JOptionPane.showInputDialog` läser in en sträng och returnerar `null` om användaren avbryter. `showMessageDialog` visar ett meddelande. Exemplet sätter samman för- och efternamnet när båda rutorna har besvarats.[^swing] [API-dokumentationen för JOptionPane](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JOptionPane.html).
+`JOptionPane.showInputDialog` läser in en sträng och returnerar `null` om användaren avbryter. `showMessageDialog` visar ett meddelande. Exemplet sätter samman för- och efternamnet när båda rutorna har besvarats.[^swing] 📖 [API-dokumentationen för JOptionPane](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JOptionPane.html).
 
 ~~~java
 import javax.swing.JOptionPane;
@@ -113,7 +113,7 @@ public class NameDialog {
 }
 ~~~
 
-Använd `Integer.parseInt("12")` för att läsa ett heltal ur en sträng och `Double.parseDouble("13.2")` för ett flyttal. Båda metoderna kan ge `NumberFormatException` om texten har fel format. Ett `int` kan omvandlas direkt till `double` med bibehållet värde. När ett vanligt flyttal inom `int`-typens intervall omvandlas med `(int)` kapas decimaldelen mot noll. För avrundning till närmaste heltal använder du `Math.round`, som ger ett `long` för ett `double` och avrundar halva steg mot det större heltalet.[^avrundning] [Språkspecifikationen om typomvandlingar](https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1) och [API-dokumentationen för Math.round](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#round(double)).
+Använd `Integer.parseInt("12")` för att läsa ett heltal ur en sträng och `Double.parseDouble("13.2")` för ett flyttal. Båda metoderna kan ge `NumberFormatException` om texten har fel format. Ett `int` kan omvandlas direkt till `double` med bibehållet värde. När ett vanligt flyttal inom `int`-typens intervall omvandlas med `(int)` kapas decimaldelen mot noll. För avrundning till närmaste heltal använder du `Math.round`, som ger ett `long` för ett `double` och avrundar halva steg mot det större heltalet.[^avrundning] 📖 [Språkspecifikationen om typomvandlingar](https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1) och 📖 [API-dokumentationen för Math.round](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#round(double)).
 
 ~~~java
 public class PricePerKilo {
@@ -133,7 +133,7 @@ public class PricePerKilo {
 
 `+`, `-`, `*` och `/` betyder addition, subtraktion, multiplikation och division. Multiplikation och division har högre prioritet än addition och subtraktion. Använd parenteser när en annan beräkningsordning behövs.
 
-När båda operanderna är heltal ger `/` ett heltal, avrundat mot noll. `double result = 5 / 3;` ger därför `1.0`. Använd `(double) 5 / 3` eller `5.0 / 3` för flyttalsdivision. Operatorn `%` ger divisionens rest. `8 / 3` är `2` och `8 % 3` är `2`. Vid heltalsdivision med noll uppstår `ArithmeticException`. [Språkspecifikationen för aritmetiska uttryck](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17).
+När båda operanderna är heltal ger `/` ett heltal, avrundat mot noll. `double result = 5 / 3;` ger därför `1.0`. Använd `(double) 5 / 3` eller `5.0 / 3` för flyttalsdivision. Operatorn `%` ger divisionens rest. `8 / 3` är `2` och `8 % 3` är `2`. Vid heltalsdivision med noll uppstår `ArithmeticException`. 📖 [Språkspecifikationen för aritmetiska uttryck](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17).
 
 Programmet använder division och rest för att dela upp 3 725 sekunder i timmar, minuter och sekunder. Byt antalet och testa till exempel 59, 60 och 3 600 sekunder.
 
@@ -193,7 +193,7 @@ public class IntegerArithmetic {
 
 - Ge variabler namn som förklarar vad de innehåller, till exempel `totalSeconds`. Klassnamn börjar normalt med versal, som `TimeParts`. Variabel- och metodnamn börjar normalt med gemen, som `pricePerKilo`. Sammanfogade ord markeras med versal.
 - Använd konsekventa indrag. I exemplen har varje nivå fyra mellanslag. Använd en tomrad där koden går över till en ny del av beräkningen.
-- Kommentera varför koden gör något om syftet behöver förklaras. `//` inleder en radkommentar och `/* ... */` avgränsar en blockkommentar. [Språkspecifikationen om kommentarer](https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.7).
+- Kommentera varför koden gör något om syftet behöver förklaras. `//` inleder en radkommentar och `/* ... */` avgränsar en blockkommentar. 📖 [Språkspecifikationen om kommentarer](https://docs.oracle.com/javase/specs/jls/se25/html/jls-3.html#jls-3.7).
 
 ## Läs mer
 
@@ -205,8 +205,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Unicodes teckentabeller](https://www.unicode.org/charts/) visar vilka kodpunkter som motsvarar olika tecken.
+- 📖 [Unicodes teckentabeller](https://www.unicode.org/charts/) visar vilka kodpunkter som motsvarar olika tecken.
 
 [^scanner]: Resurshanteringen med `try (...)` stänger läsaren vid blockets slut. Det passar här eftersom programmet har läst färdigt från standardindata. Kodningen anges uttryckligen enligt API-dokumentationens exempel.
-[^swing]: `SwingUtilities.invokeLater` kör dialogkoden på Swings händelsetråd. [Oracle om händelsetråden](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html).
+[^swing]: `SwingUtilities.invokeLater` kör dialogkoden på Swings händelsetråd. 📖 [Oracle om händelsetråden](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html).
 [^avrundning]: Originalet föreslog att addera 0,5 och omvandla till `int`. Den metoden ger till exempel −12 för −12,78. `Math.round(-12.78)` ger −13.

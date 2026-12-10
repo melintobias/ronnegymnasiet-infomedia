@@ -553,8 +553,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [The Java Tutorials: The while and do-while Statements](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html) och [The for Statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html): Oracles genomgång av repetitionssatserna.
+- 📖 [The Java Tutorials: The while and do-while Statements](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html) och 📖 [The for Statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html): Oracles genomgång av repetitionssatserna.
 
-[^understreck]: Understrecken i `1_000_000` gör stora tal lättare att läsa och påverkar inte värdet. De är tillåtna sedan Java 7. Originalet skrev `1000000`. [The Java Tutorials: Primitive Data Types](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
+[^understreck]: Understrecken i `1_000_000` gör stora tal lättare att läsa och påverkar inte värdet. De är tillåtna sedan Java 7. Originalet skrev `1000000`. 📖 [The Java Tutorials: Primitive Data Types](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html).
 
-[^switch]: Exemplet använder `switch` med pilar, som finns sedan Java 14 ([JEP 361](https://openjdk.org/jeps/361)). Originalet använde den äldre formen med `case 1:` och `break;`. Se [switch-satsen](../03-selektioner-och-felhantering/selektioner-och-felhantering.md#switch-satsen).
+[^switch]: Exemplet använder `switch` med pilar, som finns sedan Java 14 (📖 [JEP 361](https://openjdk.org/jeps/361)). Originalet använde den äldre formen med `case 1:` och `break;`. Se [switch-satsen](../03-selektioner-och-felhantering/selektioner-och-felhantering.md#switch-satsen).

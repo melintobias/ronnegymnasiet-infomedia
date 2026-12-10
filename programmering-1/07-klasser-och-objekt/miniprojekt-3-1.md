@@ -25,7 +25,7 @@ Projektet kräver en LEGO Mindstorms EV3 med leJOS och en färgsensor. Se [leJOS
 
 Robotens två motorer styrs av en så kallad PID-regulator, så att roboten följer linjen mjukt utan störande svängningar.
 
-PID-regulatorn får värden från färgsensorn. Ju längre från linjens kant sensorn är, desto mer vitt eller svart ser den. Avvikelsen kompenseras genom att den ena motorn får mer kraft och den andra mindre. En dålig reglering kan få systemet att självsvänga, alltså svänga fram och tillbaka allt kraftigare. Ett exempel är när ett [JAS 39 Gripen kraschade 1989](https://www.youtube.com/watch?v=k6yVU_yYtEc).[^pio]
+PID-regulatorn får värden från färgsensorn. Ju längre från linjens kant sensorn är, desto mer vitt eller svart ser den. Avvikelsen kompenseras genom att den ena motorn får mer kraft och den andra mindre. En dålig reglering kan få systemet att självsvänga, alltså svänga fram och tillbaka allt kraftigare. Ett exempel är när ett 🎞️ [JAS 39 Gripen kraschade 1989](https://www.youtube.com/watch?v=k6yVU_yYtEc).[^pio]
 
 En PID-regulator kompenserar för tre sorters avvikelse:
 
@@ -35,7 +35,7 @@ En PID-regulator kompenserar för tre sorters avvikelse:
 
 ## Programmera EV3:an
 
-Först går vi igenom programmets delar och hur de fungerar. Hela programmet finns i [`LineFollowingEV3.java`](kod/line-following/LineFollowingEV3.java).[^lejos]
+Först går vi igenom programmets delar och hur de fungerar. Hela programmet finns i 💻 [`LineFollowingEV3.java`](kod/line-following/LineFollowingEV3.java).[^lejos]
 
 Skapa en klass med namnet `LineFollowingEV3`.
 
@@ -222,17 +222,17 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [line-following](kod/line-following/) innehåller hela programmet och instruktioner för att köra det.
+- 💻 [line-following](kod/line-following/) innehåller hela programmet och instruktioner för att köra det.
 
 ### Externa resurser
 
-- [A PID Controller For Lego Mindstorms Robots](http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html): J. Slukas förklaring av PID-reglering för LEGO-robotar, som programmet bygger på.
-- [How to create a line following robot using Mindstorms](http://thetechnicgear.com/2014/03/howto-create-line-following-robot-using-mindstorms/): en guide till linjeföljning med LEGO Mindstorms.
+- 🌐 [A PID Controller For Lego Mindstorms Robots](http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html): J. Slukas förklaring av PID-reglering för LEGO-robotar, som programmet bygger på.
+- 🌐 [How to create a line following robot using Mindstorms](http://thetechnicgear.com/2014/03/howto-create-line-following-robot-using-mindstorms/): en guide till linjeföljning med LEGO Mindstorms.
 
 [^konstruktor]: Originalet gjorde detta i konstruktorn. Det fungerar, men en konstruktor bör bara göra objektet klart att använda. Se [Klasser och objekt](klasser-och-objekt.md#varför-kan-ett-program-startas-från-en-klass).
 
-[^effekt]: `setPower` tar en effekt mellan 0 och 100 procent, och riktningen styrs med `forward()` och `backward()`. Se [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html). Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet.
+[^effekt]: `setPower` tar en effekt mellan 0 och 100 procent, och riktningen styrs med `forward()` och `backward()`. Se 📖 [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html). Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet.
 
 [^lejos]: Programmet kräver leJOS-biblioteket och kan bara köras på en EV3. Det har kompilerats mot leJOS EV3 0.9.1-beta men inte provkörts på en EV3 i samband med revisionen. I originalet stod hela programmet sist i dokumentet. Klassen hette `LineFollowigEV3`, och programmet stannade inte motorerna när slingan avbröts.
 
-[^pio]: Kraschen 1989 orsakades av pilotinducerade svängningar: styrsystemet och pilotens korrigeringar förstärkte varandra i stället för att dämpa rörelsen. [Saab JAS 39 Gripen på Wikipedia](https://sv.wikipedia.org/wiki/Saab_39_Gripen).
+[^pio]: Kraschen 1989 orsakades av pilotinducerade svängningar: styrsystemet och pilotens korrigeringar förstärkte varandra i stället för att dämpa rörelsen. 🌐 [Saab JAS 39 Gripen på Wikipedia](https://sv.wikipedia.org/wiki/Saab_39_Gripen).

@@ -80,7 +80,7 @@ Resultatet:
 
 ![Ett tomt fönster, 400 gånger 300 bildpunkter.](../.img/07-klasser-och-objekt/klasser-och-objekt-fonster.png)
 
-Vilka metoder ett objekt har står i [Javas API-dokumentation](https://docs.oracle.com/en/java/javase/25/docs/api/index.html), till exempel för [JFrame](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JFrame.html).
+Vilka metoder ett objekt har står i 📖 [Javas API-dokumentation](https://docs.oracle.com/en/java/javase/25/docs/api/index.html), till exempel för 📖 [JFrame](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JFrame.html).
 
 ### Svart låda
 
@@ -102,7 +102,7 @@ Med gränssnittet `RegulatedMotor` styr du LEGO:s motorer. Några av metoderna:
 | `void stop()` | Stannar motorn. |
 | `void waitComplete()` | Väntar tills den pågående motorrörelsen är klar. |
 
-Fler metoder finns i [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/).
+Fler metoder finns i 📖 [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/).
 
 #### Exempel: kör och sväng
 
@@ -173,7 +173,7 @@ Testa och ändra programmet.
 
 > En **klass** är en beskrivning, som en ritning. Ett **objekt** är det verkliga som har skapats efter ritningen.
 
-LEGO:s [bygginstruktion för TRACK3R](https://www.lego.com/cdn/product-assets/product.bi.additional.extra.pdf/31313_X_TRACK3R.pdf) är ritningen, alltså klassen. Robotarna nedan är byggda efter ritningen. De är objekten.
+LEGO:s 🌐 [bygginstruktion för TRACK3R](https://www.lego.com/cdn/product-assets/product.bi.additional.extra.pdf/31313_X_TRACK3R.pdf) är ritningen, alltså klassen. Robotarna nedan är byggda efter ritningen. De är objekten.
 
 ![Två likadana LEGO-robotar av modellen TRACK3R, byggda efter samma instruktion.](../.img/07-klasser-och-objekt/klasser-och-objekt-robotar.png)
 
@@ -411,7 +411,7 @@ Svaret på den första frågan är alltså att det går när metoden eller varia
 | `Math.abs(-5)` | absolutbeloppet av −5, 5 |
 | `Math.max(3, 7)` | det största av talen, 7 |
 
-Alla metoder i `Math` finns i [API-dokumentationen för Math](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html).
+Alla metoder i `Math` finns i 📖 [API-dokumentationen för Math](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html).
 
 ### Varför kan ett program startas från en klass?
 
@@ -625,12 +625,12 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [The Java Tutorials: Classes and Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html): Oracles genomgång av klasser och objekt.
+- 📖 [The Java Tutorials: Classes and Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html): Oracles genomgång av klasser och objekt.
 
-[^jframe]: Swing-komponenter ska egentligen skapas i Swings händelsetråd med `SwingUtilities.invokeLater`. För så här små program fungerar det ändå. Mer om grafiska gränssnitt kommer i nästa moment. [The Java Tutorials: Initial Threads](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html).
+[^jframe]: Swing-komponenter ska egentligen skapas i Swings händelsetråd med `SwingUtilities.invokeLater`. För så här små program fungerar det ändå. Mer om grafiska gränssnitt kommer i nästa moment. 📖 [The Java Tutorials: Initial Threads](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html).
 
 [^lejos]: Exemplet kräver leJOS-biblioteket och en EV3 och kan inte köras på en vanlig dator. Det har inte provkörts på en EV3 i samband med revisionen. leJOS EV3 är inte längre under aktiv utveckling, och den senaste versionen är 0.9.1-beta.
 
 [^konstruktor]: Originalet lade programmets kod i konstruktorn och skapade objektet med `new SquareCalc();`. Det fungerar, men en konstruktor bör bara göra objektet klart att använda.
 
-[^paint]: Originalet saknade `super.paint(g)` och `@Override` och ställde in fönstret i konstruktorn. I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).
+[^paint]: Originalet saknade `super.paint(g)` och `@Override` och ställde in fönstret i konstruktorn. I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. 📖 [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).

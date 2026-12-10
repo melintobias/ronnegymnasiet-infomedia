@@ -29,4 +29,4 @@ Veckorna och proven följer [kursplaneringen för 2025–2026](planering.md), so
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) innehåller centralt innehåll och betygskriterier för nivå 1.
+- 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) innehåller centralt innehåll och betygskriterier för nivå 1.

@@ -12,5 +12,5 @@ _Programmering 1 · Moment 8 · Grafiskt användargränssnitt_
 
 ### Filmer
 
-- [M 8.1 GUI med Java, grunder](https://youtu.be/NG76qcQvSVA) visar grunderna i grafiska gränssnitt med Swing och WindowBuilder.
-- [M 8.2 Kalkylatorn](https://youtu.be/8IQvKX3eL18) visar hur miniräknaren byggs.
+- 🎞️ [M 8.1 GUI med Java, grunder](https://youtu.be/NG76qcQvSVA) visar grunderna i grafiska gränssnitt med Swing och WindowBuilder.
+- 🎞️ [M 8.2 Kalkylatorn](https://youtu.be/8IQvKX3eL18) visar hur miniräknaren byggs.

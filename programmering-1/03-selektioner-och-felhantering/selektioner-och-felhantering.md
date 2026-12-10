@@ -281,7 +281,7 @@ Resultatet blir detsamma, men programmet prövar alla villkor även när det fö
 
 ### Jämföra strängar
 
-Använd inte `==` för att jämföra strängars innehåll. `==` jämför om två variabler refererar till samma objekt, och två strängar med samma text kan vara olika objekt. Klassen `String` har i stället metoder för jämförelser. [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
+Använd inte `==` för att jämföra strängars innehåll. `==` jämför om två variabler refererar till samma objekt, och två strängar med samma text kan vara olika objekt. Klassen `String` har i stället metoder för jämförelser. 📖 [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
 
 | Metod | Returnerar |
 | --- | --- |
@@ -387,7 +387,7 @@ Det är vanligt att program kraschar under utvecklingen, men felen måste åtgä
 
 ### Eclipses debugger
 
-Med Eclipses debugger kan du köra programmet steg för steg och se variablernas värden. Filmen [M 3.5 Eclipses debugger](https://youtu.be/nEX2e9dcAuw) visar hur den fungerar.
+Med Eclipses debugger kan du köra programmet steg för steg och se variablernas värden. Filmen 🎞️ [M 3.5 Eclipses debugger](https://youtu.be/nEX2e9dcAuw) visar hur den fungerar.
 
 ### try-catch-satsen
 
@@ -472,14 +472,14 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [The Java Tutorials: Control Flow Statements](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/flow.html): Oracles genomgång av `if`, `switch` och andra styrsatser.
+- 📖 [The Java Tutorials: Control Flow Statements](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/flow.html): Oracles genomgång av `if`, `switch` och andra styrsatser.
 
 [^tilldelning]: I språk som C är `if (age = 18)` tillåtet och ger ett logiskt fel som är svårt att hitta. I Java kompilerar det bara när variabeln är av typen `boolean`, till exempel `if (done = true)`.
 
-[^random]: Metoden `nextInt(från, till)` finns sedan Java 17. Originalet använde `(int) (Math.random() * 6) + 1`, som ger samma resultat. [API-dokumentationen för RandomGenerator](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/random/RandomGenerator.html#nextInt(int,int)).
+[^random]: Metoden `nextInt(från, till)` finns sedan Java 17. Originalet använde `(int) (Math.random() * 6) + 1`, som ger samma resultat. 📖 [API-dokumentationen för RandomGenerator](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/random/RandomGenerator.html#nextInt(int,int)).
 
-[^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+[^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
-[^switch]: Pilsyntaxen finns sedan Java 14. [JEP 361](https://openjdk.org/jeps/361). Tidigare skrevs varje fall med kolon och avslutades med `break`, till exempel `case 1: ... break;`. Utan `break` fortsätter körningen in i nästa fall. Den formen finns kvar och visas i filmen [M 3.3 Switch-Case](https://youtu.be/ltKRwNHomcY).
+[^switch]: Pilsyntaxen finns sedan Java 14. 📖 [JEP 361](https://openjdk.org/jeps/361). Tidigare skrevs varje fall med kolon och avslutades med `break`, till exempel `case 1: ... break;`. Utan `break` fortsätter körningen in i nästa fall. Den formen finns kvar och visas i filmen 🎞️ [M 3.3 Switch-Case](https://youtu.be/ltKRwNHomcY).
 
-[^noll]: Heltalsdivision med noll ger däremot undantaget `ArithmeticException`. [Språkspecifikationen om division](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2).
+[^noll]: Heltalsdivision med noll ger däremot undantaget `ArithmeticException`. 📖 [Språkspecifikationen om division](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2).

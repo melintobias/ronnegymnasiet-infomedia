@@ -17,7 +17,7 @@ taggar: [programmering, bedömning, gy25]
 
 _Programmering 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Undervisningen ska behandla följande centrala innehåll.[^gy11] [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
+Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Undervisningen ska behandla följande centrala innehåll.[^gy11] 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
 
 ## System
 
@@ -46,4 +46,4 @@ Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Undervisningen ska be
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^gy11]: Originaldokumentet återgav det centrala innehållet för kursen Programmering 1 (PRRPRR01) i Gy11. Det innehöll bland annat grundläggande datastrukturer och algoritmer samt normer och värden som läsbarhet och testbarhet. [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).
+[^gy11]: Originaldokumentet återgav det centrala innehållet för kursen Programmering 1 (PRRPRR01) i Gy11. Det innehöll bland annat grundläggande datastrukturer och algoritmer samt normer och värden som läsbarhet och testbarhet. 🌐 [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).

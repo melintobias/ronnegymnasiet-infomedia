@@ -40,7 +40,7 @@ Använd [genomgången](metoder.md). Uppgifter markerade med ↗ eller ↑ är sv
 
 Klassen `Math` har många metoder för matematiska beräkningar. Skriv ett program, inte en metod, som läser in ett tal av typen `double` och skriver ut kvadratroten ur talet.
 
-Använd en lämplig metod i klassen `Math`. Läs i [API-dokumentationen för Math](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html).
+Använd en lämplig metod i klassen `Math`. Läs i 📖 [API-dokumentationen för Math](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html).
 
 ### Uppgift 2
 

@@ -146,7 +146,7 @@ btnGo.addActionListener(e -> {
 });
 ```
 
-Fler metoder finns i API-dokumentationen för respektive klass, till exempel [JTextField](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JTextField.html). Många komponenter har likadana metoder.
+Fler metoder finns i API-dokumentationen för respektive klass, till exempel 📖 [JTextField](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JTextField.html). Många komponenter har likadana metoder.
 
 #### Exempel: temperatur
 
@@ -420,13 +420,13 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Eclipse WindowBuilder](https://eclipse.dev/windowbuilder/): projektets webbplats.
-- [The Java Tutorials: Creating a GUI With Swing](https://docs.oracle.com/javase/tutorial/uiswing/index.html): Oracles genomgång av Swing.
-- [The Java Tutorials: A Visual Guide to Layout Managers](https://docs.oracle.com/javase/tutorial/uiswing/layout/visual.html): Oracles översikt över layouthanterarna.
+- 🌐 [Eclipse WindowBuilder](https://eclipse.dev/windowbuilder/): projektets webbplats.
+- 📖 [The Java Tutorials: Creating a GUI With Swing](https://docs.oracle.com/javase/tutorial/uiswing/index.html): Oracles genomgång av Swing.
+- 📖 [The Java Tutorials: A Visual Guide to Layout Managers](https://docs.oracle.com/javase/tutorial/uiswing/layout/visual.html): Oracles översikt över layouthanterarna.
 
 [^trust]: Originalet rådde att markera ***Trust all content*** under ***Window › Preferences › Install/Update › Trust***. Det gör att Eclipse litar på allt osignerat innehåll och bör undvikas.
 
-[^lambda]: Lambdauttryck finns sedan Java 8. `ActionListener` har bara en metod, och då kan ett lambdauttryck ersätta den anonyma klassen. [The Java Tutorials: Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
+[^lambda]: Lambdauttryck finns sedan Java 8. `ActionListener` har bara en metod, och då kan ett lambdauttryck ersätta den anonyma klassen. 📖 [The Java Tutorials: Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
 
 [^siffra]: Originalet skrev samma kod i alla tio händelselyssnare och påpekade själv att en metod vore bättre. Originalet kontrollerade också om displayen visade värdet 0 med en enda siffra, vilket ger samma resultat som `equals("0")`.
 

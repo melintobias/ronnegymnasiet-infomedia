@@ -17,7 +17,7 @@ taggar: [java, spelprogrammering, selektion, kollisionshantering]
 
 _Programmering 1 · Moment 3 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Projektet bygger vidare på [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen [kod/miniprojekt-1](../02-introduktion-till-java/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Uppgifter markerade med ↑ är svårare.
+**Projektet bygger vidare på [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen 💻 [kod/miniprojekt-1](../02-introduktion-till-java/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Uppgifter markerade med ↑ är svårare.
 
 ## Programmet
 
