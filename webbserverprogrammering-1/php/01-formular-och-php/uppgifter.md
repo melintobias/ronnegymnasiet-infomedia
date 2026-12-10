@@ -114,4 +114,4 @@ Lägg till två frågor i quizet från uppgift 5. Använd villkor i PHP för att
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
