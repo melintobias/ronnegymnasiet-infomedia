@@ -2,7 +2,7 @@
 
 _Webbserverprogrammering 1 · Planering_
 
-Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md). I moment 6 kan du också välja [Python med Flask](python/README.md).
+Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 
 ## Moment
 
@@ -20,7 +20,7 @@ Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md) med
 | 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | [7 Slutprojekt](nodejs/07-slutprojekt/README.md) | |
 | 09–22 | *Betyg och bedömning* | | |
 
-I vecka 50–03 kan du i stället göra moment 6 med Node.js i [API med Express](../extra/api-med-express/README.md) eller med Python i [API med Flask](../extra/api-med-flask/README.md).
+I moment 6, vecka 50–03, finns valfria fördjupningar för drivna elever: [API med Express](../extra/api-med-express/README.md) med Node.js eller [API med Flask](../extra/api-med-flask/README.md) med Python. De tar upp REST API:er, MongoDB och autentisering med JWT och kräver inte Node.js- eller Python-spåret.
 
 *Höstlovet är vecka 44. Jullovet infaller under moment 6. Sportlovet är vecka 8.*
 
