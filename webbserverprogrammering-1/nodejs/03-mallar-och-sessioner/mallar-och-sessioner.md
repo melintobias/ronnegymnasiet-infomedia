@@ -19,11 +19,11 @@ _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · 
 
 ## Länka in sidor i en färdig mall
 
-Ladda ner eller klona projektmallen [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med Docker-miljön som avsnittet bygger på. Mallen saknar från början logiken vi bygger här. Du skapar alltså nya vyer (`.ejs`) och routes i `www/server.js`.
+Ladda ner eller klona projektmallen 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med Docker-miljön som avsnittet bygger på. Mallen saknar från början logiken vi bygger här. Du skapar alltså nya vyer (`.ejs`) och routes i `www/server.js`.
 
 I Node.js och Express löser vi det med routes i `server.js` och EJS-partials, det vill säga återanvändbara sidblock som sidhuvud, meny och sidfot.
 
-En partial infogas i en EJS-mall med taggen `<%- include('partials/filnamn') %>`. Lägg märke till bindestrecket i `<%-`. Det gör att EJS skriver ut HTML-koden i partial-filen utan att koda om HTML-taggarna. [EJS-dokumentationen om `include`](https://ejs.co/#docs).
+En partial infogas i en EJS-mall med taggen `<%- include('partials/filnamn') %>`. Lägg märke till bindestrecket i `<%-`. Det gör att EJS skriver ut HTML-koden i partial-filen utan att koda om HTML-taggarna. 📖 [EJS-dokumentationen om `include`](https://ejs.co/#docs).
 
 ### Mappstruktur i www/
 
@@ -156,7 +156,7 @@ När användaren klickar på `<a href="/blog">Blogg</a>` i menyn tar Express emo
 
 ### express-session
 
-För sessioner i Express använder vi paketet [express-session](https://github.com/expressjs/session), som redan är installerat i projektmallen. Vi aktiverar det som middleware i `server.js` före våra routes.
+För sessioner i Express använder vi paketet 💻 [express-session](https://github.com/expressjs/session), som redan är installerat i projektmallen. Vi aktiverar det som middleware i `server.js` före våra routes.
 
 Inställningen `secret` är en hemlig nyckel som signerar sessionscookien (`connect.sid`). Då kan ingen besökare ändra sin cookie och kapa en annan användares session. Hemliga nycklar ska aldrig skrivas direkt i koden och laddas upp till GitHub. Lägg i stället nyckeln i projektets `.env`-fil och läs den med `process.env.SESSION_SECRET`. Nyckeln efter `||` används som reserv om variabeln saknas.[^env]
 
@@ -321,7 +321,7 @@ I Express räcker det att registrera `app.use(session(...))` en gång i `server.
 
 ## Enkel filhantering med fs/promises
 
-Innan vi börjar med databaser i moment 5–6 kan vi spara data mellan serveromstarter genom att läsa och skriva filer på servern. I modern Node.js använder vi den inbyggda modulen `fs/promises` tillsammans med `async`/`await` och `import.meta.dirname` för säkra sökvägar. [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api).
+Innan vi börjar med databaser i moment 5–6 kan vi spara data mellan serveromstarter genom att läsa och skriva filer på servern. I modern Node.js använder vi den inbyggda modulen `fs/promises` tillsammans med `async`/`await` och `import.meta.dirname` för säkra sökvägar. 📖 [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api).
 
 ### Besöksräknare
 
@@ -429,11 +429,11 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall): Projektmallen med Docker-miljön som genomgången och uppgifterna bygger på.
+- 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall): Projektmallen med Docker-miljön som genomgången och uppgifterna bygger på.
 
 [^mallnamn]: Originalet använde `style.css` och routerna `/blogg`, `/bilder` och `/kontakt` med vyerna `blogg.ejs`, `bilder.ejs` och `kontakt.ejs`. Exemplen använder här samma namn som projektmallen, där CSS-filen heter `styleSheet.css` och menyn länkar till `/blog`, `/images` och `/contact`. Originalets lista nämnde dessutom CSS-filen två gånger.
 
 [^env]: Docker Compose läser `.env` och skickar variablerna till containern via `env_file` i `docker-compose.yml`. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
 
-[^rattigheter]: Originalet angav att du slipper problem med filrättigheter eftersom Node.js körs i containern. Det stämmer på Mac och Windows, där Docker Desktop översätter rättigheterna. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).
+[^rattigheter]: Originalet angav att du slipper problem med filrättigheter eftersom Node.js körs i containern. Det stämmer på Mac och Windows, där Docker Desktop översätter rättigheterna. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se 📖 [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).

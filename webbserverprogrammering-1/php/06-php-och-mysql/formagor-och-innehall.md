@@ -17,7 +17,7 @@ taggar: [php, pdo, mariadb, api, mvc, bedömning, gy11]
 
 _Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
+Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller hela kursens centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet
 

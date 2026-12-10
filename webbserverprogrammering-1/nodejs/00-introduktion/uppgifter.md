@@ -36,7 +36,7 @@ Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introdukt
 
 ### Uppgift 0: Installation
 
-Installera VS Code eller en annan utvecklingsmiljö samt Docker och Docker Compose. Klona eller ladda ned startmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) och starta miljön med `docker compose up -d`. Se [Installera Docker och Docker Compose](nodejs-och-docker.md#installera-docker-och-docker-compose).
+Installera VS Code eller en annan utvecklingsmiljö samt Docker och Docker Compose. Klona eller ladda ned startmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) och starta miljön med `docker compose up -d`. Se [Installera Docker och Docker Compose](nodejs-och-docker.md#installera-docker-och-docker-compose).
 
 ### Uppgift 1: Utöka matematiktestet
 
@@ -48,7 +48,7 @@ Lägg till ett textfält i formuläret där deltagaren skriver in sitt namn. Nä
 
 ### Uppgift 3: Återanvänd siddelar med EJS `include()`
 
-I EJS kan du länka in återkommande delar av en webbsida med funktionen `include()`. På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma på alla sidor. I stället för att kopiera samma HTML-kod till varje sida lägger du delarna i separata mallar. [EJS om include](https://github.com/mde/ejs#includes).
+I EJS kan du länka in återkommande delar av en webbsida med funktionen `include()`. På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma på alla sidor. I stället för att kopiera samma HTML-kod till varje sida lägger du delarna i separata mallar. 💻 [EJS om include](https://github.com/mde/ejs#includes).
 
 1. Skapa mappen `templates` i `www/views/`.
 2. Välj en webbsida, till exempel startsidan eller matematiktestet.
@@ -64,7 +64,7 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
 ### Uppgift 4: Git, GitHub och produktionsflöde (TE)
 
 1. Skapa ett repo på GitHub med namnet `wsp_m0`.
-2. Skapa ett lokalt Git-repo i VS Code för ditt Docker-projekt, baserat på [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic), och koppla det till `wsp_m0`.
+2. Skapa ett lokalt Git-repo i VS Code för ditt Docker-projekt, baserat på 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic), och koppla det till `wsp_m0`.
 3. Klona projektet till din webbserver. Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
 4. Skapa en utvecklingsgren med namnet `dev`:
 
@@ -81,4 +81,4 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
 
 Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).
 
-[^escape]: `<%= namn %>` HTML-kodar namnet, så att HTML eller JavaScript som någon skriver i fältet visas som text i stället för att köras. `<%- %>` skriver ut värdet utan HTML-kodning och ska bara användas för innehåll du litar på, som mallar med `include()`. Se [EJS-taggar](https://ejs.co/#docs).
+[^escape]: `<%= namn %>` HTML-kodar namnet, så att HTML eller JavaScript som någon skriver i fältet visas som text i stället för att köras. `<%- %>` skriver ut värdet utan HTML-kodning och ska bara användas för innehåll du litar på, som mallar med `include()`. Se 📖 [EJS-taggar](https://ejs.co/#docs).

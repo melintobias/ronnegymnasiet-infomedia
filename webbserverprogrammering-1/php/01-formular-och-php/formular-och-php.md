@@ -19,11 +19,11 @@ _Webbserverprogrammering 1 · Moment 1 · Formulär och PHP · Genomgång · [He
 
 PHP är ett serverskriptspråk: koden körs på webbservern. PHP kan ta emot och behandla data från formulär, filer och databaser. I det här momentet använder vi PHP för att ta emot och behandla formulärdata.
 
-Du kör PHP-koden i webbservermiljön [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../00-introduktion/php-och-docker.md).[^xampp]
+Du kör PHP-koden i webbservermiljön 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../00-introduktion/php-och-docker.md).[^xampp]
 
 ## Formulär
 
-Ett formulär består oftast av några [inmatningselement](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) och en skicka-knapp.
+Ett formulär består oftast av några 📖 [inmatningselement](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) och en skicka-knapp.
 
 ![Ett formulär med en textruta, en textyta, en kryssruta, två radioknappar och knappen Skicka.](../../.img/01-formular-och-php/formular-och-php-formularelement.png)
 
@@ -89,7 +89,7 @@ Prova att byta metod till `get` och skicka formuläret. Hur skiljer sig adressen
 
 ## PHP
 
-PHP:s syntax påminner om C++ och Java, vilket underlättar om du har programmerat i något av de språken. Dokumentationen finns på [php.net](https://www.php.net/manual/en/).
+PHP:s syntax påminner om C++ och Java, vilket underlättar om du har programmerat i något av de språken. Dokumentationen finns på 📖 [php.net](https://www.php.net/manual/en/).
 
 En PHP-sida fungerar så här:
 
@@ -213,7 +213,7 @@ Formuläret anropar `valkommen.php`. PHP-sidan måste därför heta så och ligg
 </html>
 ```
 
-`$_POST` innehåller fält som PHP läser från POST-formulär med `application/x-www-form-urlencoded` eller `multipart/form-data`. Operatorn `??` ger `null` när ett fält saknas. Kontrollera typen före användning, eftersom ett fält också kan komma in som en array. [PHP:s dokumentation om `$_POST`](https://www.php.net/manual/en/reserved.variables.post.php) och [externa variabler](https://www.php.net/manual/en/language.variables.external.php).
+`$_POST` innehåller fält som PHP läser från POST-formulär med `application/x-www-form-urlencoded` eller `multipart/form-data`. Operatorn `??` ger `null` när ett fält saknas. Kontrollera typen före användning, eftersom ett fält också kan komma in som en array. 📖 [PHP:s dokumentation om `$_POST`](https://www.php.net/manual/en/reserved.variables.post.php) och 📖 [externa variabler](https://www.php.net/manual/en/language.variables.external.php).
 
 Använd `htmlspecialchars()` när du skriver användartext i HTML eller i citerade HTML-attribut. Funktionen kodar till exempel `<` så att tecknet visas som text. Andra sammanhang, som JavaScript eller en webbadress, kräver anpassad hantering.[^xss]
 
@@ -300,7 +300,7 @@ Flera värden skiljs åt med `&`:
 
 Här skickas tre värden: `id`, `namn` och `alder` med värdena `"21"`, `"kalle"` och `"13"`. Alla värden kommer fram som text.[^urlencode]
 
-PHP-sidan hittar frågeparametrarna i `$_GET`. Det gäller värden i URL:en även om anropet använder en annan HTTP-metod. [PHP:s dokumentation om `$_GET`](https://www.php.net/manual/en/reserved.variables.get.php).
+PHP-sidan hittar frågeparametrarna i `$_GET`. Det gäller värden i URL:en även om anropet använder en annan HTTP-metod. 📖 [PHP:s dokumentation om `$_GET`](https://www.php.net/manual/en/reserved.variables.get.php).
 
 `index.php`:
 
@@ -388,14 +388,14 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^xampp]: Tidigare användes programpaketet XAMPP för att köra PHP lokalt.
 
-[^label]: Se [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) på MDN.
+[^label]: Se 📖 [`<label>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) på MDN.
 
-[^get-post]: Se [HTML-standarden om formulärinlämning](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2) och [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
+[^get-post]: Se 📖 [HTML-standarden om formulärinlämning](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-2) och 📖 [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
 
-[^echo]: `echo` och `print` är språkkonstruktioner, inte funktioner, så parenteser behövs inte. Se [echo](https://www.php.net/manual/en/function.echo.php).
+[^echo]: `echo` och `print` är språkkonstruktioner, inte funktioner, så parenteser behövs inte. Se 📖 [echo](https://www.php.net/manual/en/function.echo.php).
 
-[^xss]: Attacken kallas _cross-site scripting_ (XSS) och tas upp i momenten om säkerhet. Se [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php).
+[^xss]: Attacken kallas _cross-site scripting_ (XSS) och tas upp i momenten om säkerhet. Se 📖 [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php).
 
-[^jamforelse]: `==` jämför bara värdet och gör om typerna vid behov. Se [Comparison Operators](https://www.php.net/manual/en/language.operators.comparison.php).
+[^jamforelse]: `==` jämför bara värdet och gör om typerna vid behov. Se 📖 [Comparison Operators](https://www.php.net/manual/en/language.operators.comparison.php).
 
-[^urlencode]: Innehåller ett värde mellanslag, `&` eller andra specialtecken måste det kodas, till exempel med PHP-funktionen [`urlencode()`](https://www.php.net/manual/en/function.urlencode.php).
+[^urlencode]: Innehåller ett värde mellanslag, `&` eller andra specialtecken måste det kodas, till exempel med PHP-funktionen 📖 [`urlencode()`](https://www.php.net/manual/en/function.urlencode.php).

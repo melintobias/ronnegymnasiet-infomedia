@@ -33,7 +33,7 @@ Läs [Mer om PHP](mer-om-php.md) innan du börjar. Lämna in teorisvaren och red
 
 ### Uppgift 1
 
-Visa hur funktionen [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) fungerar när du tillåter vissa taggar. Vilka nackdelar finns det med att tillåta vissa taggar?[^strip-tags]
+Visa hur funktionen 📖 [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) fungerar när du tillåter vissa taggar. Vilka nackdelar finns det med att tillåta vissa taggar?[^strip-tags]
 
 ### Uppgift 2
 
@@ -86,7 +86,7 @@ Tips: Utelämnar du `action` i `form`-taggen skickas formuläret till samma sida
 
 _Gör den här uppgiften om du inte vill göra de svårare uppgifterna 9 och 10._
 
-Bygg exemplet i filmen [Login med PHP](https://youtu.be/w87N5kpxzvQ). Ta bort mellanslag i början och slutet av användarnamnet, och skriv ut det med `htmlspecialchars()`.
+Bygg exemplet i filmen 🎞️ [Login med PHP](https://youtu.be/w87N5kpxzvQ). Ta bort mellanslag i början och slutet av användarnamnet, och skriv ut det med `htmlspecialchars()`.
 
 ### Uppgift 9 (svårare)
 
@@ -97,7 +97,7 @@ Gör samma sida som i uppgift 8, men skapa en klass `User` som lagrar användare
 Här väljer du själv hur du löser uppgiften.
 
 - Använd klassen `Person` från genomgången eller en egen klass. Användarnamn och lösenord ska vara egenskaper.
-- Spara några användare i en JSON-fil; se [Spara och läsa objektens data](mer-om-php.md#spara-och-läsa-objektens-data). Blir det för svårt kan du i stället skapa användarna i en array direkt i PHP-koden, som i filmen [Login med PHP](https://youtu.be/w87N5kpxzvQ).
+- Spara några användare i en JSON-fil; se [Spara och läsa objektens data](mer-om-php.md#spara-och-läsa-objektens-data). Blir det för svårt kan du i stället skapa användarna i en array direkt i PHP-koden, som i filmen 🎞️ [Login med PHP](https://youtu.be/w87N5kpxzvQ).
 - Skapa ett inloggningsformulär med användarnamn och lösenord.
 - Kontrollera uppgifterna mot användarna. Finns användaren och stämmer lösenordet skriver du ut användarens uppgifter, utom lösenordet. Annars skickas användaren tillbaka till formuläret.
 - Tänk på säkerheten.[^hash]
@@ -118,10 +118,10 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^strip-tags]: `strip_tags()` kontrollerar inte attributen i de taggar du tillåter, så till exempel `onclick` följer med. PHP:s dokumentation avråder därför från att använda funktionen som skydd mot XSS. Använd `htmlspecialchars()` när du skriver ut text.
 
-[^flyttal]: Decimaltal lagras inte exakt i datorn. Lägger du till 0.1 upprepade gånger kan värdet bli 4.999999… i stället för 5. Räkna därför med heltal (10 till 50) och dela med 10, eller formatera utskriften med `number_format()`. Se [Floating point numbers](https://www.php.net/manual/en/language.types.float.php).
+[^flyttal]: Decimaltal lagras inte exakt i datorn. Lägger du till 0.1 upprepade gånger kan värdet bli 4.999999… i stället för 5. Räkna därför med heltal (10 till 50) och dela med 10, eller formatera utskriften med `number_format()`. Se 📖 [Floating point numbers](https://www.php.net/manual/en/language.types.float.php).
 
 [^losenord]: Tidigare skulle även lösenordet skrivas ut. Ett lösenord ska aldrig visas eller sparas i klartext.
 
 [^cleandata]: Tidigare tog funktionen även bort bakåtsnedstreck och HTML-taggar. Det förstör giltig text och skyddar inte på rätt ställe. Koda i stället texten med `htmlspecialchars()` när den skrivs ut.
 
-[^hash]: Spara lösenord med [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) och kontrollera dem med [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php), aldrig i klartext. Se [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^hash]: Spara lösenord med 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) och kontrollera dem med 📖 [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php), aldrig i klartext. Se 📖 [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).

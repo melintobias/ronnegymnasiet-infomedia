@@ -17,13 +17,13 @@ taggar: [nodejs, express, ejs, mariadb, docker, vs-code]
 
 _Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Guiden beskriver installation, mappstruktur och arbetsflöde med kursens Docker-mall [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) för Node.js, Express, EJS och MariaDB.
+Guiden beskriver installation, mappstruktur och arbetsflöde med kursens Docker-mall 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) för Node.js, Express, EJS och MariaDB.
 
 ## Hämta och packa upp projektmallen
 
 I stället för att konfigurera Node.js, Express och MariaDB för hand använder vi en färdig Docker-mall för varje moment eller projekt i kursen.
 
-1. Gå till projektmallens sida på GitHub: [github.com/ByHe/docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic).
+1. Gå till projektmallens sida på GitHub: 💻 [github.com/ByHe/docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic).
 2. Klicka på den gröna knappen **Code** och välj **Download ZIP**.
 3. Packa upp zip-filen på lämpligt ställe på datorn, till exempel i din kursmapp för Webbserverprogrammering 1.
 4. Byt namn på den uppackade mappen till momentet eller projektet du arbetar med, till exempel `moment-0`, `moment-1` eller `slutprojekt`.
@@ -47,7 +47,7 @@ Installera tillägget **EJS Beautify** för att få syntaxfärgning, autokomplet
    }
    ```
 
-[EJS Beautify](https://marketplace.visualstudio.com/items?itemName=j69.ejs-beautify) och [VS Code om användarinställningar](https://code.visualstudio.com/docs/configure/settings).
+🌐 [EJS Beautify](https://marketplace.visualstudio.com/items?itemName=j69.ejs-beautify) och 📖 [VS Code om användarinställningar](https://code.visualstudio.com/docs/configure/settings).
 
 ## Mappstrukturen i projektmallen
 

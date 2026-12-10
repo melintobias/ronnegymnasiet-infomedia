@@ -29,7 +29,7 @@ De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL
 
 ## Projektet
 
-Gör klart EGY Talk med [startmallen egytalk-template](kod/egytalk-template/README.md). Du kan också göra en helt egen webblösning, till exempel ditt gymnasiearbete om det handlar om en webbplats. Webblösningen ligger till grund för ditt betyg på kursens praktiska delar.
+Gör klart EGY Talk med 💻 [startmallen egytalk-template](kod/egytalk-template/README.md). Du kan också göra en helt egen webblösning, till exempel ditt gymnasiearbete om det handlar om en webbplats. Webblösningen ligger till grund för ditt betyg på kursens praktiska delar.
 
 Webbplatsen ska ha:
 
@@ -58,4 +58,4 @@ Du redovisar projektet muntligt.
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^kodstandard]: PHP-FIG:s [PER Coding Style](https://www.php-fig.org/per/coding-style/) är en vanlig kodstandard för PHP. Den ersätter PSR-12.
+[^kodstandard]: PHP-FIG:s 📖 [PER Coding Style](https://www.php-fig.org/per/coding-style/) är en vanlig kodstandard för PHP. Den ersätter PSR-12.

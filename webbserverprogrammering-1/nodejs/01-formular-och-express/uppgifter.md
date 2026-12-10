@@ -34,7 +34,7 @@ Lämna in svaren digitalt enligt lärarens instruktioner.
 
 ## Praktiska uppgifter
 
-Utgå från projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
+Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
 
 ### Uppgift 1 · Räkna om dollar till kronor
 
@@ -123,12 +123,12 @@ Lägg till två frågor i quizet från uppgift 5. Låt quizet ge olika beröm be
 | 3–4 | Godkänd. |
 | 5–6 | Bra, du behärskar det mesta. |
 
-Genomgången beskriver inte `if`-satsen, men den fungerar som i Java med `if`, `else if` och `else`. Se [if...else på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else).
+Genomgången beskriver inte `if`-satsen, men den fungerar som i Java med `if`, `else if` och `else`. Se 📖 [if...else på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else).
 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^aria-label]: Fälten saknade etiketter i originalet. `aria-label` ger varje fält ett namn som skärmläsare läser upp, utan att formulärets utseende ändras. Se [`aria-label` på MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
+[^aria-label]: Fälten saknade etiketter i originalet. `aria-label` ger varje fält ett namn som skärmläsare läser upp, utan att formulärets utseende ändras. Se 📖 [`aria-label` på MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
 
 [^alder]: Med bara födelseåret kan servern räkna ut hur gammal du fyller i år, men inte om du redan har fyllt år. Aktuellt år får du med `new Date().getFullYear()`.

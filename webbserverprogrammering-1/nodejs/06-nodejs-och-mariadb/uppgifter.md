@@ -28,7 +28,7 @@ Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner
 
 ## Praktiska uppgifter
 
-Utgå från projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
+Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
 
 ### Uppgift 1: Städer på Z
 
@@ -50,7 +50,7 @@ Utgå från en inloggningsuppgift i moment 3 eller 4, men byt ut den hårdkodade
 
 ### Uppgift 5: Alla länder som JSON
 
-Skapa en API-route, till exempel `GET /api/countries`, som returnerar namn, antal invånare och landskod för alla länder som JSON med `res.json()`. Se [REST API med Express](nodejs-och-mariadb.md#rest-api-med-express-fördjupning).
+Skapa en API-route, till exempel `GET /api/countries`, som returnerar namn, antal invånare och landskod för alla länder som JSON med `res.json()`. Se ⭐ [REST API med Express](nodejs-och-mariadb.md#rest-api-med-express-fördjupning).
 
 ### Uppgift 6: Sök länder med en frågeparameter
 
@@ -72,7 +72,7 @@ http://localhost/api/cities?code=swe
 
 Uppgifterna är användbara i slutprojektet EGY Talk på de högre betygsnivåerna.
 
-Utgå från [MVC](nodejs-och-mariadb.md#renodlad-back-end-med-mvc-fördjupning). Lägg databasfunktionerna i modellen `www/models/egytalkModel.js`. Låt routes eller kontroller i `www/routes/` (eller `www/controllers/`) anropa modellen och svara med JSON via `res.json()`.
+Utgå från ⭐ [MVC](nodejs-och-mariadb.md#renodlad-back-end-med-mvc-fördjupning). Lägg databasfunktionerna i modellen `www/models/egytalkModel.js`. Låt routes eller kontroller i `www/routes/` (eller `www/controllers/`) anropa modellen och svara med JSON via `res.json()`.
 
 ### Uppgift 8: Modellfunktionen getUserFromUid(uid)
 

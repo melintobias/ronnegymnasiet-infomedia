@@ -430,7 +430,7 @@ console.log(personArray[0].firstName); // Kalle
 
 ### Vad är JSON?
 
-JSON (_JavaScript Object Notation_) är ett textbaserat dataformat som bygger på hur objekt och arrayer skrivs i JavaScript. JSON används överallt på webben för att lagra data i filer och skicka information mellan server och klient. [JSON på MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON).
+JSON (_JavaScript Object Notation_) är ett textbaserat dataformat som bygger på hur objekt och arrayer skrivs i JavaScript. JSON används överallt på webben för att lagra data i filer och skicka information mellan server och klient. 📖 [JSON på MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON).
 
 Till skillnad från JavaScript-objekt i kod måste alla nycklar i JSON stå inom dubbla citattecken (`"firstName"`). JSON får inte heller innehålla kommentarer eller funktioner.
 
@@ -519,29 +519,29 @@ await fs.writeFile(filePath, JSON.stringify(personArray, null, 2), 'utf-8');
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-- [Character encodings for beginners](https://www.w3.org/International/questions/qa-what-is-encoding) förklarar teckenkodning hos W3C.
-- [Loopar och iteration på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration) beskriver `for`, `while` och `for...of`.
-- [JavaScript-moduler på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) beskriver `import` och `export`.
-- [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api) beskriver hur du läser och skriver filer.
+- 📖 [Character encodings for beginners](https://www.w3.org/International/questions/qa-what-is-encoding) förklarar teckenkodning hos W3C.
+- 📖 [Loopar och iteration på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration) beskriver `for`, `while` och `for...of`.
+- 📖 [JavaScript-moduler på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) beskriver `import` och `export`.
+- 📖 [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api) beskriver hur du läser och skriver filer.
 
 [^ascii]: Originalet angav 127 tecken. Med 7 bitar finns 2⁷ = 128 koder, 0–127, varav 33 är styrtecken.
 
-[^unicode]: Originalet angav mer än 100 000 tecken. Unicode 17.0 från 2025 omfattar drygt 159 000 tecken. Se [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/).
+[^unicode]: Originalet angav mer än 100 000 tecken. Unicode 17.0 från 2025 omfattar drygt 159 000 tecken. Se 📖 [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/).
 
-[^utf16]: JavaScript lagrar strängar internt som UTF-16, och `length` räknar UTF-16-enheter. Det ger rätt antal för å, ä och ö, men till exempel en emoji räknas som 2. Node.js använder UTF-8 när text läses och skrivs. Se [`String.length` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).
+[^utf16]: JavaScript lagrar strängar internt som UTF-16, och `length` räknar UTF-16-enheter. Det ger rätt antal för å, ä och ö, men till exempel en emoji räknas som 2. Node.js använder UTF-8 när text läses och skrivs. Se 📖 [`String.length` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).
 
 [^for]: Exemplet med `for`-loopen saknades i originalet och är tillagt här.
 
-[^require]: `require()` hör till det äldre modulsystemet CommonJS. Se [Modules: ECMAScript modules](https://nodejs.org/api/esm.html).
+[^require]: `require()` hör till det äldre modulsystemet CommonJS. Se 📖 [Modules: ECMAScript modules](https://nodejs.org/api/esm.html).
 
 [^konsol]: Originalet hänvisade till fliken Console under Inspektera i webbläsaren. Där syns bara utskrifter från JavaScript som körs i webbläsaren.
 
-[^values]: Originalet loopade direkt över objektet med `for (const value of property)`. Vanliga objekt går inte att loopa igenom med `for...of`, och koden ger felet `property is not iterable`. Se [`Object.values()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values).
+[^values]: Originalet loopade direkt över objektet med `for (const value of property)`. Vanliga objekt går inte att loopa igenom med `for...of`, och koden ger felet `property is not iterable`. Se 📖 [`Object.values()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values).
 
-[^likhet]: `==` omvandlar datatyperna innan jämförelsen, så `'5' == 5` är sant. Se [Equality comparisons and sameness på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness).
+[^likhet]: `==` omvandlar datatyperna innan jämförelsen, så `'5' == 5` är sant. Se 📖 [Equality comparisons and sameness på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness).
 
-[^rensa]: Att ta bort taggar räcker inte som enda skydd mot XSS. Skriv alltid ut användardata med `<%= %>`. Se [OWASP:s vägledning om XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+[^rensa]: Att ta bort taggar räcker inte som enda skydd mot XSS. Skriv alltid ut användardata med `<%= %>`. Se 📖 [OWASP:s vägledning om XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
 
 [^losenord]: Exemplen sparar lösenord i klartext för att visa hur objekt och filer fungerar. I riktiga applikationer sparas bara hashade lösenord. Det tas upp i moment 4.
 
-[^await]: Se [top-level `await` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await).
+[^await]: Se 📖 [top-level `await` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await).

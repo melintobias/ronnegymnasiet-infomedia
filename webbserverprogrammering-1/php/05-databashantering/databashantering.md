@@ -17,7 +17,7 @@ taggar: [databaser, sql, mariadb, phpmyadmin, join, referensintegritet]
 
 _Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). MariaDB är en relationsdatabashanterare (RDBMS) och en vidareutveckling av MySQL.[^mariadb]
+En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). MariaDB är en relationsdatabashanterare (RDBMS) och en vidareutveckling av MySQL.[^mariadb]
 
 ## Relationsdatabaser
 
@@ -106,7 +106,7 @@ Du ska kunna
 
 ### Importera en databas
 
-1. Hämta _world database_ (Zip) under **Example Databases** på [MySQL:s dokumentationssida](https://dev.mysql.com/doc/index-other.html). Packa upp filen.
+1. Hämta _world database_ (Zip) under **Example Databases** på 📖 [MySQL:s dokumentationssida](https://dev.mysql.com/doc/index-other.html). Packa upp filen.
 2. Klicka på fliken **Importera** (_Import_) på phpMyAdmins startsida.
 3. Klicka på **Välj fil** och välj filen `world.sql` i den uppackade mappen. Klicka på **Importera** längst ned på sidan.
 
@@ -174,7 +174,7 @@ ALTER TABLE post
 
 ## SQL med en tabell
 
-SQL (_Structured Query Language_) är ett standardiserat [frågespråk](https://sv.wikipedia.org/wiki/SQL) för att hämta och ändra data i en [relationsdatabas](https://sv.wikipedia.org/wiki/Relationsdatabas). Du använder SQL i phpMyAdmin nu och från PHP i nästa moment.
+SQL (_Structured Query Language_) är ett standardiserat 🌐 [frågespråk](https://sv.wikipedia.org/wiki/SQL) för att hämta och ändra data i en 🌐 [relationsdatabas](https://sv.wikipedia.org/wiki/Relationsdatabas). Du använder SQL i phpMyAdmin nu och från PHP i nästa moment.
 
 De fyra vanligaste satserna är
 
@@ -288,21 +288,21 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) beskriver databasen `world`.
-- [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html) i phpMyAdmins dokumentation.
+- 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) beskriver databasen `world`.
+- 📖 [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html) i phpMyAdmins dokumentation.
 
-[^mariadb]: Tidigare användes MySQL i kursen. MariaDB skapades av MySQL:s grundare och fungerar på samma sätt för det du gör i kursen. Se [About MariaDB](https://mariadb.org/about/).
+[^mariadb]: Tidigare användes MySQL i kursen. MariaDB skapades av MySQL:s grundare och fungerar på samma sätt för det du gör i kursen. Se 🌐 [About MariaDB](https://mariadb.org/about/).
 
-[^varchar]: Tidigare var fältet `password` 80 tecken långt. En bcrypt-hash är 60 tecken, men `PASSWORD_DEFAULT` kan byta till en algoritm med längre hashar. PHP rekommenderar därför 255 tecken. Se [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php).
+[^varchar]: Tidigare var fältet `password` 80 tecken långt. En bcrypt-hash är 60 tecken, men `PASSWORD_DEFAULT` kan byta till en algoritm med längre hashar. PHP rekommenderar därför 255 tecken. Se 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php).
 
 [^xampp]: Tidigare beskrevs även XAMPP, där phpMyAdmin nås via `localhost`. I den tidigare miljön docker-lemp nåddes phpMyAdmin via `localhost:8080`. Kursen använder nu docker-lemp-v-2.x; se [PHP och Docker](../00-introduktion/php-och-docker.md).
 
-[^pma-sprak]: docker-lemp-v-2.x låser språket med `$cfg['Lang'] = 'en'` i `config/pma/config.inc.php`, eftersom svenska (`sv_SE`) gav ett fel i MariaDB. Tidigare följde phpMyAdmin webbläsarens språk. Se [phpMyAdmin om `Lang`](https://docs.phpmyadmin.net/en/latest/config.html#cfg_Lang).
+[^pma-sprak]: docker-lemp-v-2.x låser språket med `$cfg['Lang'] = 'en'` i `config/pma/config.inc.php`, eftersom svenska (`sv_SE`) gav ett fel i MariaDB. Tidigare följde phpMyAdmin webbläsarens språk. Se 📖 [phpMyAdmin om `Lang`](https://docs.phpmyadmin.net/en/latest/config.html#cfg_Lang).
 
-[^world]: Tidigare skapade du först en tom databas `world` och importerade filen i den. Den nuvarande filen innehåller `CREATE DATABASE` och skapar databasen själv. phpMyAdmin kan även importera komprimerade filer, men bara om namnet slutar på till exempel `.sql.zip`. Se [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) och [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html).
+[^world]: Tidigare skapade du först en tom databas `world` och importerade filen i den. Den nuvarande filen innehåller `CREATE DATABASE` och skapar databasen själv. phpMyAdmin kan även importera komprimerade filer, men bara om namnet slutar på till exempel `.sql.zip`. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) och 📖 [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html).
 
-[^uuid]: Funktionen `UUID()` skapar ett 36 tecken långt id. Se [UUID](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/miscellaneous-functions/uuid) i MariaDB:s dokumentation.
+[^uuid]: Funktionen `UUID()` skapar ett 36 tecken långt id. Se 📖 [UUID](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/miscellaneous-functions/uuid) i MariaDB:s dokumentation.
 
-[^fk]: Främmande nycklar med referensintegritet kräver lagringsmotorn InnoDB, som är standard i MariaDB. Se [Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys) i MariaDB:s dokumentation.
+[^fk]: Främmande nycklar med referensintegritet kräver lagringsmotorn InnoDB, som är standard i MariaDB. Se 📖 [Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys) i MariaDB:s dokumentation.
 
-[^limit]: Tidigare stod det `LIMIT 0,5` här, vilket ger samma resultat som `LIMIT 5`. Se [LIMIT](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit) i MariaDB:s dokumentation.
+[^limit]: Tidigare stod det `LIMIT 0,5` här, vilket ger samma resultat som `LIMIT 5`. Se 📖 [LIMIT](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit) i MariaDB:s dokumentation.

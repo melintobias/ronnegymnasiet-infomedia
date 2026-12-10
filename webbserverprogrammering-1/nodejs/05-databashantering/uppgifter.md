@@ -32,7 +32,7 @@ Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner
 
 ## Praktiska uppgifter
 
-Starta projektmiljön ([docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic)) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`. Redovisa uppgifterna för din lärare när du är klar.
+Starta projektmiljön (💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic)) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`. Redovisa uppgifterna för din lärare när du är klar.
 
 ### Uppgift 1 · Databasanvändare och rättigheter
 
@@ -86,7 +86,7 @@ Gå igenom avsnittet [SQL med en tabell](databashantering.md#sql-med-en-tabell) 
 
 ### Uppgift 5 · SQL med JOIN i databasen egytalk
 
-Utgå från exemplen i [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning) i genomgången.
+Utgå från exemplen i ⭐ [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning) i genomgången.
 
 1. Skriv en SQL-fråga som hämtar alla statusinlägg från en viss person. Filtrera på ett befintligt `uid` från tabellen `user`.
 2. Skriv en SQL-fråga som hämtar alla kommentarer till ett visst inlägg, till exempel `pid` 3, med för- och efternamn på användaren som skrev varje kommentar.

@@ -44,7 +44,7 @@ Stegen följer skrivbordsmiljön i skärmbilden. Andra skrivbordsmiljöer kan ha
 5. Aktivera VPN-anslutningen i nätverksmenyn i aktivitetsfältet.
 
 ## Windows
-1. Installera [OpenVPN Connect](https://openvpn.net/client/).
+1. Installera 🌐 [OpenVPN Connect](https://openvpn.net/client/).
 2. Starta OpenVPN Connect från Start-menyn. Stäng introduktionen om den visas.
 3. Välj **Upload File** under **Import Profile** och välj din `.ovpn`-fil.[^macos]
 4. Bekräfta importen om klienten ber dig om det.
@@ -55,10 +55,10 @@ Anslut till din server med ssh; se [Anslut till webbservern med ssh](webbserver-
 
 För att testa hemifrån-anslutningen i skolan måste du vara uppkopplad mot ett annat nät än EDT, till exempel genom att dela internet från mobilen. Tänk på att det drar mobildata.
 
-[^ovpn]: Vilka profiler en klient kan använda beror på klienten och profilens inställningar. [OpenVPN Connect om profilimport](https://openvpn.net/connect-docs/import-profile/).
+[^ovpn]: Vilka profiler en klient kan använda beror på klienten och profilens inställningar. 🌐 [OpenVPN Connect om profilimport](https://openvpn.net/connect-docs/import-profile/).
 
-[^nm-openvpn]: Se paketet [networkmanager-openvpn](https://archlinux.org/packages/extra/x86_64/networkmanager-openvpn/). Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^nm-openvpn]: Se paketet 🌐 [networkmanager-openvpn](https://archlinux.org/packages/extra/x86_64/networkmanager-openvpn/). Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖 [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐 [Homebrew](https://brew.sh/) i macOS och 📖 [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐 [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖 [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
 [^macos]: OpenVPN Connect finns även för macOS och fungerar på samma sätt. Programmets knappar kan ha andra namn i olika versioner.
 
-[^fjarrskrivbord]: Tidigare testades anslutningen med appen Microsoft Remote Desktop, som ersatts av [Windows App](https://learn.microsoft.com/en-us/windows-app/overview).
+[^fjarrskrivbord]: Tidigare testades anslutningen med appen Microsoft Remote Desktop, som ersatts av 📖 [Windows App](https://learn.microsoft.com/en-us/windows-app/overview).

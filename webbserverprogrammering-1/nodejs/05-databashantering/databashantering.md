@@ -17,7 +17,7 @@ taggar: [mariadb, phpmyadmin, sql, relationsdatabas, referensintegritet, join, d
 
 _Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). MariaDB är en relationsdatabashanterare (RDBMS) och en öppen vidareutveckling av MySQL.[^mariadb]
+En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). MariaDB är en relationsdatabashanterare (RDBMS) och en öppen vidareutveckling av MySQL.[^mariadb]
 
 ## Relationsdatabaser
 
@@ -110,7 +110,7 @@ Du ska kunna
 
 ### Importera databasen world
 
-1. Hämta _world database_ (Zip) under **Example Databases** på [MySQL:s dokumentationssida](https://dev.mysql.com/doc/index-other.html). Packa upp filen.
+1. Hämta _world database_ (Zip) under **Example Databases** på 📖 [MySQL:s dokumentationssida](https://dev.mysql.com/doc/index-other.html). Packa upp filen.
 2. Öppna phpMyAdmin och klicka på fliken **Importera** (_Import_) på startsidan.
 3. Klicka på **Välj fil** och välj filen `world.sql` i den uppackade mappen. Klicka på **Importera** längst ned på sidan.
 
@@ -297,10 +297,10 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) beskriver databasen `world`.
-- [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html) i phpMyAdmins dokumentation.
+- 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/) beskriver databasen `world`.
+- 📖 [Import and export](https://docs.phpmyadmin.net/en/latest/import_export.html) i phpMyAdmins dokumentation.
 
-[^mariadb]: MariaDB skapades av MySQL:s grundare och fungerar på samma sätt för det du gör i kursen. Se [About MariaDB](https://mariadb.org/about/).
+[^mariadb]: MariaDB skapades av MySQL:s grundare och fungerar på samma sätt för det du gör i kursen. Se 🌐 [About MariaDB](https://mariadb.org/about/).
 
 [^varchar]: Originalet angav 80 tecken för `password`. En bcrypt-hash är 60 tecken, men 255 tecken ger plats om du senare byter till en algoritm med längre hashar. Samma längd används i [Databashantering med PHP](../../php/05-databashantering/databashantering.md#tabeller).
 
@@ -309,12 +309,12 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^pma-port]: `PMA_PORT` i `.env` styr porten. Med `PMA_PORT=127.0.0.1:8080` nås phpMyAdmin bara från den egna datorn. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
 
-[^world]: Originalet skapade först en tom databas `world` och importerade filen i den. Filen innehåller `CREATE DATABASE` och skapar databasen själv. Se [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
+[^world]: Originalet skapade först en tom databas `world` och importerade filen i den. Filen innehåller `CREATE DATABASE` och skapar databasen själv. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
 
-[^uuid]: Funktionen `UUID()` skapar ett 36 tecken långt id. Se [UUID](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/miscellaneous-functions/uuid) i MariaDB:s dokumentation.
+[^uuid]: Funktionen `UUID()` skapar ett 36 tecken långt id. Se 📖 [UUID](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/miscellaneous-functions/uuid) i MariaDB:s dokumentation.
 
 [^bcrypt]: bcrypt installerades i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt). Originalet angav att kommandot kunde köras i mappen `www/` på den egna datorn. Det kräver att Node.js och bcrypt finns installerade utanför containern.
 
-[^fk]: Främmande nycklar med referensintegritet kräver lagringsmotorn InnoDB, som är standard i MariaDB. Se [Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys) i MariaDB:s dokumentation.
+[^fk]: Främmande nycklar med referensintegritet kräver lagringsmotorn InnoDB, som är standard i MariaDB. Se 📖 [Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys) i MariaDB:s dokumentation.
 
-[^limit]: Se [LIMIT](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit) i MariaDB:s dokumentation.
+[^limit]: Se 📖 [LIMIT](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/limit) i MariaDB:s dokumentation.

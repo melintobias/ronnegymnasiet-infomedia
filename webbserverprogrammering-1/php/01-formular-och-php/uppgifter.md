@@ -34,9 +34,9 @@ Läs [Formulär och PHP](formular-och-php.md) innan du börjar. Lämna in teoris
 
 ### Uppgift 1 · Räkna om dollar till kronor
 
-Skapa ett formulär med ett beloppsfält som heter `currency`. Använd `type="number"`, `step="any"`, `min="0"` och `max="1000000"`. Webbläsaren skickar talvärdet med punkt som decimaltecken. Skicka beloppet med POST till `valuta.php`. Använd 9,70 kronor per dollar som fast kurs i övningen. [HTML-standarden om numeriska fält](https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)).
+Skapa ett formulär med ett beloppsfält som heter `currency`. Använd `type="number"`, `step="any"`, `min="0"` och `max="1000000"`. Webbläsaren skickar talvärdet med punkt som decimaltecken. Skicka beloppet med POST till `valuta.php`. Använd 9,70 kronor per dollar som fast kurs i övningen. 📖 [HTML-standarden om numeriska fält](https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)).
 
-Spara följande kod som `valuta.php` i samma mapp som formuläret. [PHP:s filter för tal](https://www.php.net/manual/en/filter.constants.php) används för att kontrollera beloppet innan uträkningen.
+Spara följande kod som `valuta.php` i samma mapp som formuläret. 📖 [PHP:s filter för tal](https://www.php.net/manual/en/filter.constants.php) används för att kontrollera beloppet innan uträkningen.
 
 ```php
 <!doctype html>

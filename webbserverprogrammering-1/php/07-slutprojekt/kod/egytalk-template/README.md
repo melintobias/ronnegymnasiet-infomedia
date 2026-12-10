@@ -1,12 +1,12 @@
 # egytalk-template – startmall
 
-Startmall till [Slutprojekt](../../slutprojekt.md) i moment 7. Mallen bygger på [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
+Startmall till [Slutprojekt](../../slutprojekt.md) i moment 7. Mallen bygger på 💻 [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
 
 EGY Talk är ett litet socialt nätverk. Mallen har layout, inloggningsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
 
 ## Kör mallen
 
-1. Hämta [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
+1. Hämta 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
 2. Kopiera mapparna `inc`, `model` och `public` i `www` här till `www` i docker-lemp-v-2.x. Ersätt den befintliga `www/public/index.php`.
 3. Skapa databasen `egytalk` med tabellerna `user`, `post` och `comment` enligt [uppgifterna i moment 5](../../../05-databashantering/uppgifter.md). Skapa en användare `egytalk` med lösenordet `12345` och rättigheter till databasen, eller ändra uppgifterna i `www/inc/db.inc.php`, `www/model/dbFunctions.php` och `www/model/DbEgyTalk.php`.
 4. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
@@ -34,8 +34,8 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 - Inläggen hämtas med `JOIN ... ON` och sorteras med det senaste först. Tidigare användes `NATURAL JOIN` och äldst först.
 - Klockslaget för ett nytt inlägg sätts av databasen med `NOW()`. Tidigare angav koden timmen med `h`, alltså 1–12 utan fm/em.
 
-[^utf8mb4]: MariaDB:s `utf8` är ett alias för `utf8mb3`, som bara klarar tecken på högst tre byte och därför inte till exempel emojier. Se [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
+[^utf8mb4]: MariaDB:s `utf8` är ett alias för `utf8mb3`, som bara klarar tecken på högst tre byte och därför inte till exempel emojier. Se 📖 [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
 
-[^fixation]: Se [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change) från OWASP.
+[^fixation]: Se 📖 [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change) från OWASP.
 
-[^escape]: Sanering vid inmatning förstör texten. Till exempel blir `<` till `&lt;` i databasen. Saneringen skyddar ändå inte i alla sammanhang. Se [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) från OWASP.
+[^escape]: Sanering vid inmatning förstör texten. Till exempel blir `<` till `&lt;` i databasen. Saneringen skyddar ändå inte i alla sammanhang. Se 📖 [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) från OWASP.

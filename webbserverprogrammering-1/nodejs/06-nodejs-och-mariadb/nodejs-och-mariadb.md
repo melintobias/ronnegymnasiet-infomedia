@@ -19,7 +19,7 @@ _Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomg
 
 I det här momentet kopplar du webbservern i Node.js och Express till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen i början är avskalade så att du kan fokusera på det viktigaste i varje steg. När du bygger en större webbplats, som slutprojektet EGY Talk, delar du upp koden i moduler enligt MVC.
 
-Node.js kommunicerar med MariaDB via npm-paketet [mysql2](https://sidorares.github.io/node-mysql2/docs) och dess promise-gränssnitt `mysql2/promise`.[^pakethanterare] Med det kan du skriva asynkron kod med `async` och `await`. Paketet har också stöd för förberedda frågor (_prepared statements_) med platshållaren `?`, som skyddar mot SQL-injektioner.
+Node.js kommunicerar med MariaDB via npm-paketet 🌐 [mysql2](https://sidorares.github.io/node-mysql2/docs) och dess promise-gränssnitt `mysql2/promise`.[^pakethanterare] Med det kan du skriva asynkron kod med `async` och `await`. Paketet har också stöd för förberedda frågor (_prepared statements_) med platshållaren `?`, som skyddar mot SQL-injektioner.
 
 Du kommer att
 
@@ -30,7 +30,7 @@ Du kommer att
 - skapa REST API:er som svarar med JSON
 - dela upp koden enligt MVC.
 
-Exemplen utgår från projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Den här mappstrukturen rekommenderas:
+Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Den här mappstrukturen rekommenderas:
 
 | Fil eller mapp | Ansvar |
 |---|---|
@@ -501,7 +501,7 @@ Det dolda fältet (`type="hidden"`) `pid` talar om för servern vilket inlägg k
 
 Ett REST API låter program kommunicera med webbens protokoll, alltså med HTTP-anrop som GET och POST. Du kan testa ett GET-API direkt i webbläsaren genom att skriva anropet i adressfältet. Större och publika API:er kräver ibland en API-nyckel för att förhindra otillåten användning.
 
-API:erna i momentet svarar med [JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON). Tanken är att du ska kunna använda dem i kursen Webbutveckling 2.
+API:erna i momentet svarar med 📖 [JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON). Tanken är att du ska kunna använda dem i kursen Webbutveckling 2.
 
 ### Ett API skiljer front-end från back-end
 
@@ -867,7 +867,7 @@ app.use('/api', apiRoutes);
 Routern ersätter routerna för `/api/posts` i `server.js` från avsnittet om CRUD. Ta bort dem därifrån, annars är det de som svarar, eftersom Express använder den route som registrerades först.
 
 > [!NOTE]
-> När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningen `credentials: true`.
+> När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningen `credentials: true`.
 
 Vad skiljer då API:et, alltså kontrollern, från modellen, förutom att kontrollern skickar resultatet som JSON med `res.json()` i stället för `return`? Kontrollern kontrollerar också att inkommande data i `req.query`, `req.params` eller `req.body` är korrekt och att användaren är inloggad. Vid fel svarar den med en lämplig statuskod, till exempel 400 eller 401, och ett felmeddelande som JSON.
 
@@ -1002,26 +1002,26 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Dokumentationen för mysql2](https://sidorares.github.io/node-mysql2/docs) beskriver bland annat anslutningspooler och förberedda frågor.
-- [Routing](https://expressjs.com/en/guide/routing.html) i Express dokumentation beskriver routeparametrar och `express.Router()`.
-- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) beskriver hur du skyddar dig mot SQL-injektioner.
+- 🌐 [Dokumentationen för mysql2](https://sidorares.github.io/node-mysql2/docs) beskriver bland annat anslutningspooler och förberedda frågor.
+- 📖 [Routing](https://expressjs.com/en/guide/routing.html) i Express dokumentation beskriver routeparametrar och `express.Router()`.
+- 📖 [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) beskriver hur du skyddar dig mot SQL-injektioner.
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^npm]: Originalet installerade `mysql2`, `bcrypt` och `express-session` med `npm install`. Mallen har redan `mysql2` och `express-session`. I Docker körs kommandot i containern `node-server`, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt).
 
-[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation. Originalets inloggning läste `const { user, password } = req.body` utan standardvärden.
+[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation. Originalets inloggning läste `const { user, password } = req.body` utan standardvärden.
 
-[^register]: Originalet visade felmeddelandet om upptaget användarnamn för alla databasfel, och ett fält med bara mellanslag godtogs. Nu kontrolleras felkoden `ER_DUP_ENTRY`, och andra fel kastas vidare. Se [Server Error Message Reference](https://dev.mysql.com/doc/mysql-errors/8.0/en/server-error-reference.html) i MySQL:s dokumentation.
+[^register]: Originalet visade felmeddelandet om upptaget användarnamn för alla databasfel, och ett fält med bara mellanslag godtogs. Nu kontrolleras felkoden `ER_DUP_ENTRY`, och andra fel kastas vidare. Se 📖 [Server Error Message Reference](https://dev.mysql.com/doc/mysql-errors/8.0/en/server-error-reference.html) i MySQL:s dokumentation.
 
-[^session]: Originalet angav bara `httpOnly: true` och en fast nyckel. express-session sätter `httpOnly: true` som standard, men inte `sameSite`. Se [express-session: cookie](https://github.com/expressjs/session#cookie).
+[^session]: Originalet angav bara `httpOnly: true` och en fast nyckel. express-session sätter `httpOnly: true` som standard, men inte `sameSite`. Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
 
-[^redirect]: Originalet skickade utloggade användare vidare med `res.status(401).redirect('/login')`. `res.redirect()` sätter själv statuskoden 302, så 401 skrevs över. Se [res.redirect()](https://expressjs.com/en/4x/api.html#res.redirect) i Express dokumentation.
+[^redirect]: Originalet skickade utloggade användare vidare med `res.status(401).redirect('/login')`. `res.redirect()` sätter själv statuskoden 302, så 401 skrevs över. Se 📖 [res.redirect()](https://expressjs.com/en/4x/api.html#res.redirect) i Express dokumentation.
 
-[^date]: Originalet skrev ut datumet direkt med `<%= post.date %>`. Då visas det i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
+[^date]: Originalet skrev ut datumet direkt med `<%= post.date %>`. Då visas det i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se 📖 [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
 
-[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
+[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
 
 [^port]: Originalet nämnde även `http://localhost:3000/test-api.html`. Express lyssnar på port 3000 i containern, men `docker-compose.yml` i mallen kopplar den till port 80 på datorn (`${PORT:-80}:3000`). Port 3000 fungerar bara om du kör Node.js utan Docker.
 
-[^mvc]: Se [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN. I originalets figur stod det att kontrollern och modellen var skrivna i PHP.
+[^mvc]: Se 📖 [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN. I originalets figur stod det att kontrollern och modellen var skrivna i PHP.

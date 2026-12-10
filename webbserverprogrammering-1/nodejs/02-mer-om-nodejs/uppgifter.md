@@ -32,7 +32,7 @@ Lämna in svaren digitalt enligt lärarens instruktioner.
 
 ## Praktiska uppgifter
 
-Utgå från projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
+Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
 
 ### Uppgift 1 · Tal i steg om 0,1
 
@@ -99,7 +99,7 @@ Gör samma inloggning som i uppgiften ovan, men lagra användarens uppgifter i e
 Här får du stor frihet i hur du löser uppgiften.
 
 - Använd vanliga JavaScript-objekt med minst egenskaperna `userName` och `passWord`.
-- Skapa en JSON-fil (`www/data/users.json`) med några användare. Se exemplet i slutet av [genomgången](mer-om-nodejs.md#objekt-och-filhantering-med-json-i-nodejs-fördjupning). Blir det för svårt kan du skapa en array med användarobjekt direkt i koden eller i en separat modul.
+- Skapa en JSON-fil (`www/data/users.json`) med några användare. Se exemplet i slutet av ⭐ [genomgången](mer-om-nodejs.md#objekt-och-filhantering-med-json-i-nodejs-fördjupning). Blir det för svårt kan du skapa en array med användarobjekt direkt i koden eller i en separat modul.
 - Skapa ett formulär där användaren kan logga in med användarnamn och lösenord.
 - Testa användarnamnet och lösenordet från formuläret. Om en användare med rätt lösenord finns i listan eller filen skriver du ut all information om användaren i en EJS-vy. Annars skickar du tillbaka användaren till formuläret.
 - Tänk på säkerheten. Tvätta indata och skriv ut med `<%= ... %>`.
@@ -121,7 +121,7 @@ Här får du stor frihet i hur du löser uppgiften.
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^flyttal]: Datorn lagrar decimaltal binärt, så 0.1 kan inte lagras exakt. Om du lägger ihop 0.1 flera gånger kan du till exempel få 1.2000000000000002. Se [`toFixed()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
+[^flyttal]: Datorn lagrar decimaltal binärt, så 0.1 kan inte lagras exakt. Om du lägger ihop 0.1 flera gånger kan du till exempel få 1.2000000000000002. Se 📖 [`toFixed()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
 [^numrering]: Uppgiften var numrerad som uppgift 1 i originalet.
 
