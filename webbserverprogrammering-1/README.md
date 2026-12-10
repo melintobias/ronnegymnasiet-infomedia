@@ -20,8 +20,6 @@ Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md) med
 | 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | [7 Slutprojekt](nodejs/07-slutprojekt/README.md) | |
 | 09–22 | *Betyg och bedömning* | | |
 
-Momenten med Node.js länkas här när de är bearbetade.
-
 *Höstlovet är vecka 44. Jullovet infaller under moment 6. Sportlovet är vecka 8.*
 
 ## Läs mer
