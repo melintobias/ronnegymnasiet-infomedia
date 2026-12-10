@@ -87,7 +87,7 @@ public class Node<T> {
 
 ## Uppgift
 
-Skriv en klass `LinkedList` som kan hantera objekt på liknande sätt som `ArrayList`.[^namn] Dokumentera alla metoder med 📖 [Javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
+Skriv en klass `LinkedList` som kan hantera objekt på liknande sätt som `ArrayList`.[^namn] Dokumentera alla metoder med 📖 [Javadoc](https://docs.oracle.com/en/java/javase/25/docs/specs/javadoc/doc-comment-spec.html).
 
 Utgå från klassen `Node` ovan och koden nedan. Ersätt kommentarerna `// Egen kod` med din egen kod.
 
@@ -151,13 +151,13 @@ Du redovisar uppgiften muntligt. Det kan också ingå ett praktiskt test där du
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Filmer
 
 - 🎞️ [Länkade listor i praktiken](https://youtu.be/3eLnr1nusss) visar hur teorin om länkade listor blir kod.
 
-[^next]: Fältet `next` är `public` för att koden ska bli kort. I ett riktigt bibliotek är det `private` och klassen `Node` en privat nästlad klass i listan, så att ingen utanför listan kan ändra länkarna. Se till exempel hur 📖 [`java.util.LinkedList`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) döljer sina noder.
+[^next]: Fältet `next` är `public` för att koden ska bli kort. I ett riktigt bibliotek är det `private` och klassen `Node` en privat nästlad klass i listan, så att ingen utanför listan kan ändra länkarna. Se till exempel hur 📖 [`java.util.LinkedList`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html) döljer sina noder.
 
 [^namn]: Javas standardbibliotek har redan en klass med namnet `LinkedList` i paketet `java.util`. Din klass fungerar så länge du inte importerar `java.util.LinkedList` i samma fil.
 
