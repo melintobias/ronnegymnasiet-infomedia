@@ -322,7 +322,7 @@ CRUD står för _Create_, _Read_, _Update_ och _Delete_, de grundläggande opera
 
 Länkar skickar alltid `GET`, och HTML-formulär skickar `GET` eller `POST`. Med JavaScript och `fetch()` kan du skicka alla metoder, så sidorna nedan testar API:et med `fetch()`.
 
-Hela exemplet finns i [kod/crud](kod/crud/), med en [README](kod/crud/README.md) som visar hur du kör det. API:et kontrollerar indata och svarar med HTTP-statuskoder som `201 Created`, `400 Bad Request` och `404 Not Found`.[^status] En routefunktion kan returnera en statuskod efter svaret, till exempel `return jsonify({"success": False}), 404`.
+Hela exemplet finns i 💻 [kod/crud](kod/crud/), med en 💻 [README](kod/crud/README.md) som visar hur du kör det. API:et kontrollerar indata och svarar med HTTP-statuskoder som `201 Created`, `400 Bad Request` och `404 Not Found`.[^status] En routefunktion kan returnera en statuskod efter svaret, till exempel `return jsonify({"success": False}), 404`.
 
 ```python
 def find_user(uid):
@@ -356,7 +356,7 @@ def add_user():
 
 Funktionen svarar nu med ett JSON-objekt i stället för att skicka webbläsaren vidare. `success` talar om att användaren skapades, och `uid` är den nya användarens id. Det nya `uid`:t blir det största befintliga `uid`:t plus 1, så att två användare aldrig får samma id.[^uid] `request.form.get("name", "")` ger en tom sträng om fältet saknas, så att `strip()` inte kraschar.
 
-Sidan [create.html](kod/crud/html/create.html) skickar formulärets data med `fetch()`:
+Sidan 💻 [create.html](kod/crud/html/create.html) skickar formulärets data med `fetch()`:
 
 ```html
 <!DOCTYPE html>
@@ -437,7 +437,7 @@ def get_user_by_uid(uid):
     return jsonify(user)
 ```
 
-Om användaren inte finns svarar API:et med statuskoden 404. Sidan [read.html](kod/crud/html/read.html) fyller en lista med alla användare och visar den användare du väljer:
+Om användaren inte finns svarar API:et med statuskoden 404. Sidan 💻 [read.html](kod/crud/html/read.html) fyller en lista med alla användare och visar den användare du väljer:
 
 ```html
 <!DOCTYPE html>
@@ -508,7 +508,7 @@ def update_user():
     return jsonify({"success": True})
 ```
 
-Sidan [update.html](kod/crud/html/update.html) är en kopia av `create.html` med tre ändringar:
+Sidan 💻 [update.html](kod/crud/html/update.html) är en kopia av `create.html` med tre ändringar:
 
 - Formuläret har ett fält för `uid`.
 - Funktionen heter `updateUser()`.
@@ -531,7 +531,7 @@ def delete_user():
     return jsonify({"success": True})
 ```
 
-Sidan [delete.html](kod/crud/html/delete.html) har bara ett fält för `uid` och skickar metoden `DELETE`.
+Sidan 💻 [delete.html](kod/crud/html/delete.html) har bara ett fält för `uid` och skickar metoden `DELETE`.
 
 ### Blueprints
 
@@ -547,7 +547,7 @@ from data import users  # Importerar listan users
 router = Blueprint("router", __name__)
 ```
 
-Resten av filen innehåller samma funktioner som `server.py`, men med `@router.route()` i stället för `@app.route()`. `server.py` importerar blueprinten och registrerar den med `app.register_blueprint()`. Filen heter `server_router.py` i [kod/crud](kod/crud/):
+Resten av filen innehåller samma funktioner som `server.py`, men med `@router.route()` i stället för `@app.route()`. `server.py` importerar blueprinten och registrerar den med `app.register_blueprint()`. Filen heter `server_router.py` i 💻 [kod/crud](kod/crud/):
 
 ```python
 from flask import Flask
@@ -570,8 +570,8 @@ Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaD
 
 Du behöver:
 
-- Docker-miljön [docker-nginx-python-mysql-mongodb](https://github.com/ByHe/docker-nginx-python-mysql-mongodb), som innehåller nginx, Python, MariaDB, phpMyAdmin och MongoDB.[^miljo]
-- [MongoDB Compass](https://www.mongodb.com/products/tools/compass), som du administrerar MongoDB med.
+- Docker-miljön 💻 [docker-nginx-python-mysql-mongodb](https://github.com/ByHe/docker-nginx-python-mysql-mongodb), som innehåller nginx, Python, MariaDB, phpMyAdmin och MongoDB.[^miljo]
+- 🌐 [MongoDB Compass](https://www.mongodb.com/products/tools/compass), som du administrerar MongoDB med.
 
 ### Docker-miljön
 
@@ -581,6 +581,7 @@ Flask-servern ligger i `www/server` och lyssnar på port 8000. Porten anges i `c
 flowchart LR
     rot["Projektrot"]
     rot --- n0["config/<br/>inställningar för nginx och MariaDB"]
+    rot --- n8["db/<br/>MariaDB:s datafiler"]
     rot --- n1["docker/python/<br/>Dockerfile för Python-containern"]
     rot --- n2["mongodb/<br/>MongoDB:s datafiler"]
     rot --- n3["www/"]
@@ -592,7 +593,7 @@ flowchart LR
 
 ### Installera paket i containern
 
-Flask-servern körs i en container, som har en egen Python-installation. Paketen som containern ska installera står i `www/server/requirements.txt`. Där heter paketen som på [PyPI](https://pypi.org/), inte som i pacman.
+Flask-servern körs i en container, som har en egen Python-installation. Paketen som containern ska installera står i `www/server/requirements.txt`. Där heter paketen som på 💻 [PyPI](https://pypi.org/), inte som i pacman.
 
 **requirements.txt**
 
@@ -610,7 +611,7 @@ Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` 
 
 ### Importera world till MariaDB
 
-1. Hämta [mariadb-world-db.tar.gz](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp filen.
+1. Hämta 💻 [mariadb-world-db.tar.gz](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp filen.
 2. Starta Docker-miljön i VS Codes terminal:
 
    ```bash
@@ -623,7 +624,7 @@ Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` 
 
 ### Importera world till MongoDB
 
-1. Hämta samlingarna `world.city.json`, `world.country.json` och `world.countrylanguage.json` från [data.egyweb.se/db/mongodb](https://data.egyweb.se/db/mongodb/).
+1. Hämta samlingarna `world.city.json`, `world.country.json` och `world.countrylanguage.json` från 💻 [data.egyweb.se/db/mongodb](https://data.egyweb.se/db/mongodb/).
 2. Starta Docker-miljön om den inte redan är igång.
 3. Starta MongoDB Compass och välj **Add new connection**.
 4. Ange `mongodb://localhost:27017` och ett namn på anslutningen.
@@ -721,7 +722,7 @@ flowchart LR
 
 Paketet `python-dotenv` läser in inställningar från filen `.env`. Där lagrar du känsliga uppgifter, som användarnamn och lösenord, utanför koden. Lägg `.env` i `.gitignore` så att filen inte hamnar i ett publikt repo. Skapa filen `.env` i `www/server`:
 
-```ini
+```dotenv
 DB_HOST="mariadb"
 DB_NAME="world"
 DB_USER="world"
@@ -937,7 +938,7 @@ I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../../w
 - hämta alla användare om du är inloggad
 - logga ut.
 
-Projektet [docker-flask-auth-egytalk](kod/docker-flask-auth-egytalk/) innehåller hela koden och en Docker-miljö. [README](kod/docker-flask-auth-egytalk/README.md) visar hur du startar det.[^auth]
+Projektet 💻 [docker-flask-auth-egytalk](kod/docker-flask-auth-egytalk/) innehåller hela koden och en Docker-miljö. 💻 [README](kod/docker-flask-auth-egytalk/README.md) visar hur du startar det.[^auth]
 
 Genomgången fokuserar på filen `www/server/router.py`, som innehåller API:ets ändpunkter. Resten av tekniken har du redan gått igenom. nginx tar bort `/api` från sökvägen, så `http://localhost/api/users` heter `/users` i `router.py`.
 
@@ -1244,55 +1245,55 @@ JWT:n i sig gäller fortfarande tills den går ut. Därför är det viktigt att 
 
 ## Läs mer
 
-Fler filmer och länkar finns i [README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- [Flask](https://flask.palletsprojects.com/) har guider och API-referens.
-- [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) i Flask dokumentation.
-- [Modular Applications with Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) i Flask dokumentation.
-- [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) i MongoDB:s dokumentation.
-- [Introduction to JSON Web Tokens](https://www.jwt.io/introduction) på jwt.io.
-- [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
+- 📖 [Flask](https://flask.palletsprojects.com/) har guider och API-referens.
+- 📖 [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) visar hur du skapar och startar en första Flask-applikation.
+- 📖 [Modular Applications with Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) beskriver hur du delar upp en applikation i blueprints.
+- 📖 [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) går igenom hur du skapar, läser, uppdaterar och tar bort dokument i MongoDB.
+- 🌐 [Introduction to JSON Web Tokens](https://www.jwt.io/introduction) förklarar hur en JWT är uppbyggd och när den används.
+- 📖 [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
 
 [^python3]: I Windows heter kommandot ofta `python` eller `py` i stället för `python3`. Tidigare stod det `node test.py`, vilket kör JavaScript och inte Python.
 
-[^python-paket]: Frivillig fördjupning: [uv](https://docs.astral.sh/uv/) är ett snabbare alternativ till pip som även skapar virtuella miljöer och installerar Python-versioner. [Poetry](https://python-poetry.org/) hanterar ett projekts beroenden och paketering, och [pipx](https://pipx.pypa.io/) installerar Python-program i egna, isolerade miljöer. [conda](https://docs.conda.io/) är vanligt inom datavetenskap och kan även installera paket som inte är skrivna i Python. Materialet använder pip eftersom det är Pythons standardverktyg. Se [Installing Python Modules](https://docs.python.org/3/installing/index.html).
+[^python-paket]: Frivillig fördjupning: 📖⭐ [uv](https://docs.astral.sh/uv/) är ett snabbare alternativ till pip som även skapar virtuella miljöer och installerar Python-versioner. 🌐⭐ [Poetry](https://python-poetry.org/) hanterar ett projekts beroenden och paketering, och 🌐⭐ [pipx](https://pipx.pypa.io/) installerar Python-program i egna, isolerade miljöer. 🌐⭐ [conda](https://docs.conda.io/) är vanligt inom datavetenskap och kan även installera paket som inte är skrivna i Python. Materialet använder pip eftersom det är Pythons standardverktyg. Se 📖⭐ [Installing Python Modules](https://docs.python.org/3/installing/index.html).
 
-[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖⭐ [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐⭐ [Homebrew](https://brew.sh/) i macOS och 📖⭐ [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐⭐ [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖⭐ [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
-[^pip]: I andra system, eller om du vill hålla projektets paket åtskilda, installerar du paketen med pip i en virtuell miljö. Skapa den med `python3 -m venv .venv` och aktivera den med `source .venv/bin/activate` (i Windows `.venv\Scripts\activate`). Installera sedan paketen med `pip install -r requirements.txt`. Andra verktyg är [uv](https://docs.astral.sh/uv/), som skapar miljön och installerar paketen åt dig, och [Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/main), som även installerar Python. Se [venv](https://docs.python.org/3/library/venv.html) i Pythons dokumentation och [PEP 668](https://peps.python.org/pep-0668/), som beskriver varför system som Manjaro stoppar pip utanför virtuella miljöer.
+[^pip]: I andra system, eller om du vill hålla projektets paket åtskilda, installerar du paketen med pip i en virtuell miljö. Skapa den med `python3 -m venv .venv` och aktivera den med `source .venv/bin/activate` (i Windows `.venv\Scripts\activate`). Installera sedan paketen med `pip install -r requirements.txt`. Andra verktyg är 📖 [uv](https://docs.astral.sh/uv/), som skapar miljön och installerar paketen åt dig, och 🌐 [Anaconda](https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda), som även installerar Python. Se 📖 [venv](https://docs.python.org/3/library/venv.html) i Pythons dokumentation och 📖 [PEP 668](https://peps.python.org/pep-0668/), som beskriver varför system som Manjaro stoppar pip utanför virtuella miljöer.
 
-[^debug]: I debugläget kan den som når servern köra Python-kod via felsidorna. Se [Debug Mode](https://flask.palletsprojects.com/en/stable/quickstart/#debug-mode) i Flask dokumentation.
+[^debug]: I debugläget kan den som når servern köra Python-kod via felsidorna. Se 📖 [Debug Mode](https://flask.palletsprojects.com/en/stable/quickstart/#debug-mode) i Flask dokumentation.
 
-[^middleware]: Tidigare kallades avsnittet ”Router-funktioner” och använde även ordet middleware-funktioner. I Flask är middleware något annat: kod som körs runt hela applikationen, till exempel `@app.before_request`. Se [Application Structure and Lifecycle](https://flask.palletsprojects.com/en/stable/lifecycle/).
+[^middleware]: Tidigare kallades avsnittet ”Router-funktioner” och använde även ordet middleware-funktioner. I Flask är middleware något annat: kod som körs runt hela applikationen, till exempel `@app.before_request`. Se 📖 [Application Structure and Lifecycle](https://flask.palletsprojects.com/en/stable/lifecycle/).
 
-[^cors]: Se [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) och [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN. Tidigare stod det att paketet heter `python-cors` i pacman. Det heter `python-flask-cors`.
+[^cors]: Se 📖 [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy) och 📖 [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN. Tidigare stod det att paketet heter `python-cors` i pacman. Det heter `python-flask-cors`.
 
-[^sort-keys]: `jsonify` sorterar nycklarna i bokstavsordning och skriver tecken som Å, Ä och Ö som Unicode-escape-sekvenser, till exempel `\u00c5` för Å. Det är giltig JSON, och webbläsaren visar tecknen som vanligt. Se [JSON](https://flask.palletsprojects.com/en/stable/api/#module-flask.json) i Flask dokumentation.
+[^sort-keys]: `jsonify` sorterar nycklarna i bokstavsordning och skriver tecken som Å, Ä och Ö som Unicode-escape-sekvenser, till exempel `\u00c5` för Å. Det är giltig JSON, och webbläsaren visar tecknen som vanligt. Se 📖 [JSON](https://flask.palletsprojects.com/en/stable/api/#module-flask.json) i Flask dokumentation.
 
-[^status]: Se [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) på MDN.
+[^status]: Se 📖 [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) på MDN.
 
 [^uid]: Tidigare fick nya användare `len(users) + 1` som `uid`, och Read, Update och Delete letade upp användaren på positionen `uid - 1` i listan. När en användare togs bort stämde positionerna inte längre, och två användare kunde få samma `uid`. Nu letar API:et upp användaren med `find_user()`.
 
-[^patch]: Tidigare använde Update metoden `PUT`. `PUT` ersätter hela resursen, medan `PATCH` ändrar delar av den, som här. Se [PATCH](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH) på MDN.
+[^patch]: Tidigare använde Update metoden `PUT`. `PUT` ersätter hela resursen, medan `PATCH` ändrar delar av den, som här. Se 📖 [PATCH](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH) på MDN.
 
 [^miljo]: Tidigare länkade genomgången till Docker-miljön för Node.js, docker-nginx-node-mysql-mongo, som saknar Python.
 
-[^mysql-connector]: Miljöns `requirements.txt` innehåller `mysql-connector`, som är ett gammalt paket som inte längre uppdateras. Byt det mot `mysql-connector-python`, som Oracle underhåller. Se [mysql-connector-python](https://pypi.org/project/mysql-connector-python/) på PyPI. Tidigare stod det även att paketet heter `python-mariadb-connector` i pacman. Det paketet finns inte, och koden använder `python-mysql-connector`.
+[^mysql-connector]: Miljöns `requirements.txt` innehåller `mysql-connector`, som är ett gammalt paket som inte längre uppdateras. Byt det mot `mysql-connector-python`, som Oracle underhåller. Se 💻 [mysql-connector-python](https://pypi.org/project/mysql-connector-python/) på PyPI. Tidigare stod det även att paketet heter `python-mariadb-connector` i pacman. Det paketet finns inte, och koden använder `python-mysql-connector`.
 
-[^regex]: Se [`$regex`](https://www.mongodb.com/docs/manual/reference/operator/query/regex/) i MongoDB:s dokumentation.
+[^regex]: Se 📖 [`$regex`](https://www.mongodb.com/docs/manual/reference/operator/query/regex/) i MongoDB:s dokumentation.
 
-[^dotenv]: Tidigare hette variablerna `HOST`, `DB`, `USER` och `PASSWORD`. `USER` finns redan i Linux och macOS och innehåller användarnamnet på datorn. `load_dotenv()` skriver inte över befintliga variabler, så anslutningen kunde använda fel användare. Se [python-dotenv](https://pypi.org/project/python-dotenv/).
+[^dotenv]: Tidigare hette variablerna `HOST`, `DB`, `USER` och `PASSWORD`. `USER` finns redan i Linux och macOS och innehåller användarnamnet på datorn. `load_dotenv()` skriver inte över befintliga variabler, så anslutningen kunde använda fel användare. Se 💻 [python-dotenv](https://pypi.org/project/python-dotenv/).
 
 [^continent]: Tidigare returnerade `/country/<code>` en lista, och övriga anrop fick statuskoden 200. Tidigare startade servern även på port 8000 utan `debug=True`, så den startade inte om när du sparade.
 
 [^objectid]: Tidigare gjordes svaren om till JSON med `bson.json_util.dumps`, som skriver `_id` som `{"$oid": "..."}`. Landskoderna jämfördes med ett reguljärt uttryck byggt av texten i sökvägen. Då kan besökaren skicka egna reguljära uttryck till databasen.
 
-[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
+[^auth]: Tidigare innehöll avsnittet koden från Express-projektet 💻 [docker-nodejs-auth-egytalk](../api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
 
-[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se 💻 [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s 📖 [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-[^jwt]: Se [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) och [PyJWT](https://pyjwt.readthedocs.io/).
+[^jwt]: Se 📖 [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) och 📖 [PyJWT](https://pyjwt.readthedocs.io/).
 
-[^cookie]: Se [`Response.set_cookie()`](https://flask.palletsprojects.com/en/stable/api/#flask.Response.set_cookie) i Flask dokumentation och [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
+[^cookie]: Se 📖 [`Response.set_cookie()`](https://flask.palletsprojects.com/en/stable/api/#flask.Response.set_cookie) i Flask dokumentation och 📖 [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
