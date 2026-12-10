@@ -514,7 +514,7 @@ Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Filmer
 
@@ -526,7 +526,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^dfs]: I originalet stod den rekursiva pseudokoden under bredden först. Den beskriver djupet först-sökning och står nu där, och bredden först har fått egen pseudokod.
 
-[^dijkstra]: Originalets pseudokod tog bort `from` ur kön i stället för att uppdatera `to`, och satte inte avstånden till oändligheten från början. Här används en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se 📖 [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) och 🌐 [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
+[^dijkstra]: Originalets pseudokod tog bort `from` ur kön i stället för att uppdatera `to`, och satte inte avstånden till oändligheten från början. Här används en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se 📖 [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html) och 🌐 [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
 
 [^astar]: Originalets pseudokod lade heuristiken till själva avståndet. Då summeras uppskattningarna för varje steg och avståndet blir fel. Heuristiken ska bara påverka prioriteten i kön. Se 🌐 [Hart, Nilsson och Raphael, ”A Formal Basis for the Heuristic Determination of Minimum Cost Paths” (1968)](https://doi.org/10.1109/TSSC.1968.300136).
 
