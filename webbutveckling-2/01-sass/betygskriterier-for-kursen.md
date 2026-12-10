@@ -40,7 +40,7 @@ Tabellen återger bedömningsmatrisen för kursen enligt Gy11. De markerade form
 <tr>
 <th scope="row">Planering, dokumentation och utvärdering</th>
 <td><p>Eleven gör en <strong>enkel</strong> projektplan för en tänkt produkt. Utifrån projektplanen utvecklar eleven <strong>i samråd</strong> med handledare produkten.</p>
-<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat</p></td>
+<p>När arbetet är utfört gör eleven en <strong>enkel</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>enkla</strong> omdömen sitt arbete och resultat.</p></td>
 <td><p>Eleven gör en <strong>genomarbetad</strong> projektplan för en tänkt produkt. Utifrån projektplanen utvecklar eleven <strong>efter samråd</strong> med handledare produkten.</p>
 <p>När arbetet är utfört gör eleven en <strong>noggrann</strong> dokumentation av de moment som har utförts samt utvärderar med <strong>nyanserade</strong> omdömen sitt arbete och resultat.</p>
 <p><strong>I utvärderingen resonerar eleven kring eventuella avvikelser samt motiverar översiktligt de val som har gjorts.</strong></p></td>
@@ -68,7 +68,7 @@ Tabellen återger bedömningsmatrisen för kursen enligt Gy11. De markerade form
 </tr>
 <tr>
 <th scope="row">Applikationsarkitektur</th>
-<td><p>Att logiker som styr innehåll, design och beteende <strong>i begränsad utsträckning</strong> är åtskilda</p></td>
+<td><p>Att logiker som styr innehåll, design och beteende <strong>i begränsad utsträckning</strong> är åtskilda.</p></td>
 <td><p>Att logiker som styr innehåll, design och beteende är åtskilda.</p></td>
 <td><p>Att logiker som styr innehåll, design och beteende <strong>i omfattande utsträckning</strong> är åtskilda.</p></td>
 </tr>
@@ -89,6 +89,6 @@ Tabellen återger bedömningsmatrisen för kursen enligt Gy11. De markerade form
 
 ## Läs mer
 
-Fler filmer och länkar finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), kursen Webbutveckling 2 i ämnesplanen för Gy11. Gy25 har en separat 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
