@@ -31,6 +31,6 @@ Vad nivå 2 ska behandla står i [kursens centrala innehåll](centralt-innehall.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^gy11]: Originaldokumentet var en betygsmatris från 2017 med kunskapskraven för kursen Programmering 2 (PRRPRR02) i Gy11, uppdelade per förmåga: planering, begrepp, objektorienterad programmering, analys och klassdiagram, användargränssnitt, kommunikation över internet, felsökning och utvärdering. Kravet på kommunikation över internet examinerades då i Webbserverprogrammering 1 och Webbutveckling 2. Gy11-ämnet upphävdes 2026-01-01 och gäller som längst till 2030-06-30 för elever som började enligt Gy11. 🌐 [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).

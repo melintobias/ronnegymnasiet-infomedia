@@ -127,9 +127,9 @@ Programmet ska sedan fråga efter ett ISBN och skriva ut titeln på boken med de
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^nolldivision]: Heltalsdivision med noll kastar `ArithmeticException`. Med `double` kastas inget undantag. Resultatet blir i stället `Infinity`, `-Infinity` eller `NaN` enligt 📖 [Java Language Specification, avsnitt 15.17.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2).
+[^nolldivision]: Heltalsdivision med noll kastar `ArithmeticException`. Med `double` kastas inget undantag. Resultatet blir i stället `Infinity`, `-Infinity` eller `NaN` enligt 📖 [Java Language Specification, avsnitt 15.17.2](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.17.2).
 
 [^flyttal]: Det fungerar att räkna upp en `double` med 0,5, eftersom 0,5 kan lagras exakt i binär form. Med steg som 0,1 blir det avrundningsfel som gör att loopen kan köras en gång för mycket eller för lite. I sådana fall är det säkrare att loopa med ett heltal och räkna ut värdet, till exempel `i / 10.0`.
 

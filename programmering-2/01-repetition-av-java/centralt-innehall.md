@@ -44,6 +44,6 @@ Kursen motsvarar Programmering nivå 2 (PROG2000X) i Gy25. Nivån bygger på niv
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^gy11]: Originaldokumentet återgav det centrala innehållet för kursen Programmering 2 (PRRPRR02) i Gy11. Det innehöll bland annat stark och svag samt statisk och dynamisk typning, identifierares synlighet och livslängd, och det valda programspråkets kontrollstrukturer. 🌐 [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).
