@@ -146,6 +146,7 @@ listkod
 literaler
 loopa
 loopade
+låsfiler
 Lucidchart
 lösenfras
 lösenfrasen

@@ -101,7 +101,7 @@ Node.js gör det möjligt att köra JavaScript på datorn som ett ”vanligt” 
 
 ### Vad är npm
 
-npm (_Node Package Manager_) hanterar Node.js-paket. Du behöver npm för att skapa, installera och köra SvelteKit-projekt och för att bygga Svelte-koden till en webbapplikation.
+npm (_Node Package Manager_) hanterar Node.js-paket. Du behöver npm för att skapa, installera och köra SvelteKit-projekt och för att bygga Svelte-koden till en webbapplikation.[^pakethanterare]
 
 ### Installera Node.js och npm i Manjaro
 
@@ -1325,6 +1325,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^undersokning]: Stack Overflow, [Developer Survey 2025: Technology](https://survey.stackoverflow.co/2025/technology).
 
 [^rendering]: SvelteKit, [Glossary](https://svelte.dev/docs/kit/glossary). Rich Harris kallar detta för _transitional apps_ i föredraget ovan.
+
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
 
 [^node-version]: SvelteKit, [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 
