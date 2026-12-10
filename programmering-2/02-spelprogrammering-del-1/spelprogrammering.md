@@ -440,7 +440,7 @@ public class CanvasGame extends JFrame implements KeyListener {
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^modul]: Om Eclipse frågar om du vill skapa filen `module-info.java`, välj **Don't Create**. Utan den hamnar biblioteket på klassvägen (classpath) och programmet fungerar som i genomgången. Med en modulfil måste du lägga jar-filen under **Modulepath** och ange `requires` för biblioteket. 📖 [Oracles beskrivning av moduler](https://dev.java/learn/modules/intro/).
 
@@ -448,4 +448,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^tradar]: Tangenthändelserna hanteras i Swings händelsetråd, medan spelloopen körs i huvudtråden. Två trådar delar alltså `keyDown`. Det fungerar i praktiken här, men en trådsäker samling som `ConcurrentHashMap` är säkrare. Trådar tas upp i moment 10.
 
-[^canvas]: Presentationen ritade direkt med `gameCanvas.getGraphics()` och läste bilden med en relativ filsökväg, `"images/ship.png"`. Att rita direkt på `Canvas` ger flimmer. Här används i stället dubbelbuffring med 📖 [`BufferStrategy`](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/image/BufferStrategy.html), och bilden läses som resurs från klassvägen, precis som spelbiblioteket gör. Presentationen hade dessutom `GameScreen` i helskärmsläge (`true`) i skelettet. Genomgången använder fönsterläge (`false`), vilket är enklare vid testkörning.
+[^canvas]: Presentationen ritade direkt med `gameCanvas.getGraphics()` och läste bilden med en relativ filsökväg, `"images/ship.png"`. Att rita direkt på `Canvas` ger flimmer. Här används i stället dubbelbuffring med 📖 [`BufferStrategy`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferStrategy.html), och bilden läses som resurs från klassvägen, precis som spelbiblioteket gör. Presentationen hade dessutom `GameScreen` i helskärmsläge (`true`) i skelettet. Genomgången använder fönsterläge (`false`), vilket är enklare vid testkörning.
