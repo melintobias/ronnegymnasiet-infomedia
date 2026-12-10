@@ -15,7 +15,7 @@ taggar: [javascript, dom, händelser, funktioner, array]
 
 # Grunder i JavaScript
 
-_Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i 🌐 [planeringen för Webbutveckling 1](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).
 
@@ -1324,15 +1324,15 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- 📖 [Introduktion till DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction): MDN:s förklaring av dokumentobjektmodellen.
+- 📖 [Dokumentobjektmodellen (DOM)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model): MDN:s introduktion till dokumentobjektmodellen.
 
-[^dom]: MDN, 📖 [Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).
+[^dom]: MDN, 📖 [Document Object Model (DOM)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
 
 [^global]: 📖 [ECMAScript-standarden om tilldelning](https://tc39.es/ecma262/#sec-putvalue).
 
 [^let]: MDN, 📖 [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let). Tidigare länkade materialet till W3Schools.
 
-[^jamforelse]: MDN, 📖 [Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+[^jamforelse]: MDN, 📖 [Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness).
 
 [^document-write]: Tidigare visade materialet även `document.write()`, som skriver ut där skriptet står. Metoden avråds från eftersom den kan skriva över hela sidan och bryter mot hur moderna sidor laddas. Se MDN, 📖 [Document: write()](https://developer.mozilla.org/en-US/docs/Web/API/Document/write).
 

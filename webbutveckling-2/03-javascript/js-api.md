@@ -15,7 +15,7 @@ taggar: [javascript, api, json, fetch, rest]
 
 # JavaScript och API
 
-_Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Vi kommer att arbeta mycket med formatet JSON i momentet. Firefox visar JSON formaterat och sökbart direkt, och Chromium har en kryssruta för att formatera texten (_Pretty print_). Vill du ha fler funktioner kan du installera ett tillägg, till exempel 🌐 [JSON Formatter](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa) för Chromium.
 

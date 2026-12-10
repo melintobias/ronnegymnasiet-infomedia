@@ -15,7 +15,7 @@ taggar: [javascript, dom, async, fetch, moduler]
 
 # Fördjupning i JavaScript
 
-_Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:
 
