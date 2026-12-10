@@ -60,7 +60,7 @@ Upphovsrätt uppstår automatiskt för ett tillräckligt originellt verk. Ekonom
 
 När du publicerar material som någon annan har skapat behöver du stöd i en licens, ett tillstånd eller ett undantag i lagen. En uppgift om upphovspersonen ersätter i sig inget tillstånd. Organisationer som Stim och SAMI kan förvalta rättigheter kollektivt. 🌐 [Upphovsrättslagen](https://data.riksdagen.se/dokument/sfs-1960-729.html) och 🌐 [lagen om kollektiv förvaltning av upphovsrätt](https://data.riksdagen.se/dokument/sfs-2016-977.html).
 
-EU:s 🌐 [upphovsrättsdirektiv från 2001](https://eur-lex.europa.eu/eli/dir/2001/29/oj?locale=sv) behandlar bland annat kopiering och tillgängliggörande. 🌐 [DSM-direktivet](https://eur-lex.europa.eu/eli/dir/2019/790/oj?locale=sv) innehåller regler för vissa plattformar där användare delar innehåll. 🌐 [Databasdirektivet](https://eur-lex.europa.eu/eli/dir/1996/9/oj?locale=sv) innehåller både regler om upphovsrätt för originella databaser och ett särskilt skydd som kan gälla vid en väsentlig investering. På internationell nivå finns bland annat 🌐 [WIPO:s upphovsrättsfördrag](https://www.wipo.int/treaties/en/ip/wct/) och 🌐 [WIPO:s fördrag om framföranden och fonogram](https://www.wipo.int/treaties/en/ip/wppt/).
+EU:s 🌐 [upphovsrättsdirektiv från 2001](https://eur-lex.europa.eu/eli/dir/2001/29/oj?locale=sv) behandlar bland annat kopiering och tillgängliggörande. 🌐 [DSM-direktivet](https://eur-lex.europa.eu/eli/dir/2019/790/oj?locale=sv) innehåller regler för vissa plattformar där användare delar innehåll. 🌐 [Databasdirektivet](https://eur-lex.europa.eu/eli/dir/1996/9/oj?locale=sv) innehåller både regler om upphovsrätt för originella databaser och ett särskilt skydd som kan gälla vid en väsentlig investering. På internationell nivå finns bland annat 🌐 [WIPO:s upphovsrättsfördrag](https://www.wipo.int/en/web/treaties/ip/wct/index) och 🌐 [WIPO:s fördrag om framföranden och fonogram](https://www.wipo.int/en/web/treaties/ip/wppt/index).
 
 I Sverige kallas 2009 års lagändringar som genomförde EU:s direktiv om civilrättsliga åtgärder mot intrång ofta IPRED. Ett exempel är informationsföreläggande, där en domstol under vissa förutsättningar kan ålägga någon att lämna uppgifter om ursprung och distributionsnät för varor eller tjänster som ett misstänkt intrång gäller. 🌐 [Direktiv 2004/48/EG](https://eur-lex.europa.eu/eli/dir/2004/48/oj?locale=sv) och 🌐 [upphovsrättslagen, 53 c–f §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
@@ -74,7 +74,7 @@ Tredjepartskod är kod från andra utvecklare, till exempel ett bibliotek som in
 | 🌐 [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) | Vid distribution av en bearbetad version av det licensierade programmet gäller bland annat krav på GPL-licensiering och tillgång till motsvarande källkod. |
 | 🌐 [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Licensen innehåller en uttrycklig patentlicens. Vid distribution gäller bland annat krav på att bifoga licenstexten och markera ändrade filer. |
 
-För bilder och video används ofta Creative Commons-licenser. **CC BY** tillåter bland annat kommersiell användning och bearbetning med krav på erkännande. **CC BY-NC** begränsar användningen till icke-kommersiella ändamål. **CC BY-SA** kräver att delade bearbetningar har samma eller en kompatibel licens. Kontrollera villkoren vid originalkällan och ange upphovsperson, licens och eventuella ändringar. 🌐 [Creative Commons licensöversikt](https://creativecommons.org/share-your-work/cclicenses/).
+För bilder och video används ofta Creative Commons-licenser. **CC BY** tillåter bland annat kommersiell användning och bearbetning med krav på erkännande. **CC BY-NC** begränsar användningen till icke-kommersiella ändamål. **CC BY-SA** kräver att delade bearbetningar har samma eller en kompatibel licens. Kontrollera villkoren vid originalkällan och ange upphovsperson, licens och eventuella ändringar. 🌐 [Creative Commons licensöversikt](https://creativecommons.org/cc-licenses/).
 
 ## Koppling till ämnesplanen
 
@@ -84,7 +84,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Filmer
 
@@ -95,6 +95,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 - 📖 [MDN:s ARIA-referens](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) beskriver roller, tillstånd och egenskaper.
 - 🌐 [DigitalA11Y:s ARIA-översikt](https://www.digitala11y.com/wai-aria-1-1-cheat-sheet/) ger en uppslagslista över vanliga roller och attribut.
 - 🌐 [The A11Y Projects checklista](https://www.a11yproject.com/checklist/) hjälper dig att granska en webbplats ur ett tillgänglighetsperspektiv.
-- 🌐 [Europeiska datatillsynsmannen om ePrivacy-direktivet](https://www.edps.europa.eu/data-protection/our-work/subjects/eprivacy-directive_en) beskriver reglerna för integritet i elektronisk kommunikation.
+- 🌐 [Europeiska datatillsynsmannen om ePrivacy-direktivet](https://www.edps.europa.eu/our-work/search-publications/subjects/eprivacy-directive_en) beskriver reglerna för integritet i elektronisk kommunikation.
 
 [^pul]: Personuppgiftslagen (PuL) upphävdes i Sverige när GDPR började tillämpas. 🌐 [Personuppgiftslagen (1998:204)](https://data.riksdagen.se/dokument/sfs-1998-204.html).
