@@ -119,6 +119,8 @@ Följ källorna i denna ordning.
 
 Skriv ut ord och uttryck i löptext. Använd vid behov de förkortningar som rekommenderas i *Myndigheternas skrivregler*. Sätt backticks runt sökvägar och rubriknamn när du hänvisar till dem, även i commitmeddelanden.
 
+Använder materialet ett verktyg med vanliga alternativ, till exempel en pakethanterare, nämner du alternativen i en fotnot som inleds med ”Frivillig fördjupning:”. Lägg fotnoten vid verktygets första omnämnande i dokumentet. Har den platsen redan en fotnot lägger du texten sist i den.
+
 ## Framstegsspårare
 
 Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med titel och antingen repofil eller URL. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`.
