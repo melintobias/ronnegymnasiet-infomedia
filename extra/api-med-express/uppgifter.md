@@ -21,7 +21,9 @@ Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvar
 
 ## Teoriuppgifter
 
-### Moment 0
+De fyra första avsnitten repeterar moment 0–3 i [PHP-spåret i Webbserverprogrammering 1](../../webbserverprogrammering-1/planering.md).
+
+### Serverskript och exekveringsmiljö
 
 1. Varför måste du öppna PHP-sidor via `localhost` eller `127.0.0.1` i stället för att öppna filerna direkt från datorn i webbläsaren?
 2. Ge exempel på två serverskriptspråk.
@@ -29,17 +31,17 @@ Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvar
 4. Varför är det viktigt att förstå begreppet _exekveringsmiljö_ när du utvecklar för webben?
 5. Förklara begreppen _front-end_ och _back-end_.
 
-### Moment 1
+### HTML-formulär
 
 1. Vad är ett HTML-formulär?
 2. Med vilka metoder kan ett HTML-formulär skicka data?
 
-### Moment 2
+### Teckenkodning
 
 1. Beskriv likheter och skillnader mellan UTF-8 och ASCII.
 2. Om du bara ska skriva ut siffror, behöver du då ange teckenkodningen? Motivera ditt svar.
 
-### Moment 3
+### Cookies och sessioner
 
 1. Beskriv likheter och skillnader mellan cookies och sessionsvariabler.
 
