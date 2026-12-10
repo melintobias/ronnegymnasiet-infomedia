@@ -10,6 +10,554 @@
   ],
   "barn": [
     {
+      "id": "extra/api-med-express",
+      "titel": "API med Express",
+      "typ": "Grupp",
+      "repofil": "extra/api-med-express/README.md",
+      "barn": [
+        {
+          "id": "extra/api-med-express/api-med-express",
+          "titel": "API med Express",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-express/api-med-express.md",
+          "barn": [
+            {
+              "id": "extra/api-med-express/api-med-express/php-och-mysql",
+              "titel": "PHP och MySQL",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+            },
+            {
+              "id": "extra/api-med-express/api-med-express/readme",
+              "titel": "README",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/crud"
+            },
+            {
+              "id": "extra/api-med-express/api-med-express/moment-5",
+              "titel": "moment 5",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+            },
+            {
+              "id": "extra/api-med-express/api-med-express/readme-2",
+              "titel": "README",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/docker-nodejs-auth-egytalk"
+            },
+            {
+              "id": "extra/api-med-express/api-med-express/docker-nginx-node-mysql-mongo",
+              "titel": "docker-nginx-node-mysql-mongo",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/docker-nginx-node-mysql-mongo"
+            },
+            {
+              "id": "extra/api-med-express/api-med-express/mariadb-world-db-tar-gz",
+              "titel": "mariadb-world-db.tar.gz",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/api-med-express/api-med-express.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/api-med-flask/api-med-flask.md"
+                }
+              ]
+            },
+            {
+              "id": "extra/api-med-express/api-med-express/data-egyweb-se-db-mongodb",
+              "titel": "data.egyweb.se/db/mongodb",
+              "typ": "Resurs",
+              "läge": "länkad",
+              "källor": [
+                {
+                  "titel": "Källa",
+                  "url": "https://data.egyweb.se/db/mongodb/"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/api-med-express/api-med-express.md"
+                },
+                {
+                  "titel": "Hänvisning i materialet",
+                  "fil": "extra/api-med-flask/api-med-flask.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/crud",
+          "titel": "crud",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-express/kod/crud/README.md"
+        },
+        {
+          "id": "extra/api-med-express/docker-nodejs-auth-egytalk",
+          "titel": "docker-nodejs-auth-egytalk",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-express/kod/docker-nodejs-auth-egytalk/README.md"
+        },
+        {
+          "id": "extra/api-med-express/uppgifter-i-api-med-express",
+          "titel": "Uppgifter i API med Express",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-express/uppgifter.md",
+          "barn": [
+            {
+              "id": "extra/api-med-express/uppgifter-i-api-med-express/api-med-express",
+              "titel": "API med Express",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/api-med-express"
+            },
+            {
+              "id": "extra/api-med-express/uppgifter-i-api-med-express/readme",
+              "titel": "README",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/docker-nodejs-auth-egytalk"
+            },
+            {
+              "id": "extra/api-med-express/uppgifter-i-api-med-express/uppgifterna-i-moment-5",
+              "titel": "uppgifterna i moment 5",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/05-databashantering/uppgifter-i-databashantering"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/api-med-expressjs-mongodb-mariadb",
+          "titel": "API med ExpressJS, MongoDB, MariaDB",
+          "typ": "Resurs",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-express/api-med-express.md",
+          "hänvisning": "extra/api-med-express/api-med-express",
+          "anteckning": "Google-dokumentet stämmer med originalet i cb77277. Det länkade dokumentet med hela koden motsvaras av kod/crud.",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1m8ZbwliKByv54Ne-8oxUTsisuTMsrsSeYvqGGlqgZlk/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (d615d00)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/d615d00/webbserverprogrammering-1/planering.html"
+            },
+            {
+              "titel": "Ärende #33",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/33"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/uppgifter-att-redovisa",
+          "titel": "Uppgifter att redovisa",
+          "typ": "Resurs",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-express/uppgifter.md",
+          "hänvisning": "extra/api-med-express/uppgifter-i-api-med-express",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/document/d/1bm0qeoHmBFmuGRStZ3gYSltnfPKulakcSE1nj8YhhAM/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (d615d00)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/d615d00/webbserverprogrammering-1/planering.html"
+            },
+            {
+              "titel": "Ärende #34",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/34"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/learn-express-js-in-35-minutes",
+          "titel": "Learn Express JS In 35 Minutes",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/SccSCuHhOw0"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/docker-nginx-node-mysql-mongo",
+          "titel": "docker-nginx-node-mysql-mongo",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://github.com/ByHe/docker-nginx-node-mysql-mongo"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/api-med-express.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/databasen-world",
+          "titel": "Databasen world",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://data.egyweb.se/db"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/introduktion-till-node-js-och-npm",
+          "titel": "Introduktion till Node.js och npm",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/6eTTKQsctCw"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/kom-igang-med-express",
+          "titel": "Kom igång med Express",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/qpKSDLJTJCE"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/middleware-med-express",
+          "titel": "Middleware med Express",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/lNx4mnoaV_A"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/rest-api-med-crud",
+          "titel": "REST-API med CRUD",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/i2YJcW23Wb4"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/docker-miljo-till-rest-api-med-mongodb-och-mariadb",
+          "titel": "Docker-miljö till REST-API med MongoDB och MariaDB",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/30hCaU8qcKY"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/rest-api-med-databaser",
+          "titel": "REST-API med Databaser",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/JNHZYFddnkw"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/autentisering-i-projektbeskrivning",
+          "titel": "Autentisering I (Projektbeskrivning)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/mvILLACZgJo"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-express/autentisering-ii-kod-teori",
+          "titel": "Autentisering II (Kod + Teori)",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://youtu.be/dm8Om4vQkZc"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-express/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra/api-med-flask",
+      "titel": "API med Flask",
+      "typ": "Grupp",
+      "repofil": "extra/api-med-flask/README.md",
+      "barn": [
+        {
+          "id": "extra/api-med-flask/api-med-flask",
+          "titel": "API med Flask",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-flask/api-med-flask.md",
+          "källor": [
+            {
+              "titel": "Original: API med Flask och MariaDB",
+              "url": "https://docs.google.com/document/d/1IWPsR7rbOEmp6PbkJZvAuzL0WVYduXITmSz9nwMj-sw/edit?usp=sharing"
+            }
+          ],
+          "barn": [
+            {
+              "id": "extra/api-med-flask/api-med-flask/php-och-mysql",
+              "titel": "PHP och MySQL",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/api-med-express",
+              "titel": "API med Express",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/api-med-express"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/readme",
+              "titel": "README",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-flask/crud"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/moment-5",
+              "titel": "moment 5",
+              "typ": "Hänvisning",
+              "hänvisning": "webbserverprogrammering-1/php/05-databashantering/databashantering"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/readme-2",
+              "titel": "README",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-flask/docker-flask-auth-egytalk"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/docker-nginx-python-mysql-mongodb",
+              "titel": "docker-nginx-python-mysql-mongodb",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-flask/docker-nginx-python-mysql-mongodb"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/mariadb-world-db-tar-gz",
+              "titel": "mariadb-world-db.tar.gz",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/api-med-express/mariadb-world-db-tar-gz"
+            },
+            {
+              "id": "extra/api-med-flask/api-med-flask/data-egyweb-se-db-mongodb",
+              "titel": "data.egyweb.se/db/mongodb",
+              "typ": "Hänvisning",
+              "hänvisning": "extra/api-med-express/api-med-express/data-egyweb-se-db-mongodb"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-flask/crud",
+          "titel": "crud",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-flask/kod/crud/README.md"
+        },
+        {
+          "id": "extra/api-med-flask/docker-flask-auth-egytalk",
+          "titel": "docker-flask-auth-egytalk",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "extra/api-med-flask/kod/docker-flask-auth-egytalk/README.md"
+        },
+        {
+          "id": "extra/api-med-flask/nodejs-och-npm-introduktion",
+          "titel": "NodeJS och npm introduktion",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/introduktion-till-node-js-och-npm"
+        },
+        {
+          "id": "extra/api-med-flask/kom-igang-med-express-js",
+          "titel": "Kom igång med Express JS",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/kom-igang-med-express"
+        },
+        {
+          "id": "extra/api-med-flask/middleware-funktioner-i-express-js",
+          "titel": "Middleware-funktioner i Express JS",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/middleware-med-express"
+        },
+        {
+          "id": "extra/api-med-flask/rest-api-med-crud",
+          "titel": "Rest API med CRUD",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/rest-api-med-crud"
+        },
+        {
+          "id": "extra/api-med-flask/docker-miljo-till-rest-api-med-mongodb-och-mariadb",
+          "titel": "Docker-miljö till Rest API med MongoDB och MariaDB",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/docker-miljo-till-rest-api-med-mongodb-och-mariadb"
+        },
+        {
+          "id": "extra/api-med-flask/rest-api-med-databaser",
+          "titel": "Rest API med databaser",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/rest-api-med-databaser"
+        },
+        {
+          "id": "extra/api-med-flask/autentisering-med-bcrypt-jwt-och-cookie-projektet",
+          "titel": "Autentisering med bcrypt, JWT och cookie (projektet)",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/autentisering-i-projektbeskrivning"
+        },
+        {
+          "id": "extra/api-med-flask/autentisering-med-bcrypt-jwt-och-cookie-kod-och-teori",
+          "titel": "Autentisering med bcrypt, JWT och cookie (kod och teori)",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/autentisering-ii-kod-teori"
+        },
+        {
+          "id": "extra/api-med-flask/docker-nginx-python-mysql-mongodb",
+          "titel": "docker-nginx-python-mysql-mongodb",
+          "typ": "Resurs",
+          "läge": "länkad",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://github.com/ByHe/docker-nginx-python-mysql-mongodb"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/README.md"
+            },
+            {
+              "titel": "Hänvisning i materialet",
+              "fil": "extra/api-med-flask/api-med-flask.md"
+            }
+          ]
+        },
+        {
+          "id": "extra/api-med-flask/databasen-world",
+          "titel": "Databasen world",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/api-med-express/databasen-world"
+        }
+      ]
+    },
+    {
       "id": "extra/docker",
       "titel": "Docker Compose",
       "typ": "Grupp",
