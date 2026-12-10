@@ -219,13 +219,13 @@ Arv passar när subklassen representerar en specialisering av superklassen. När
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- 📖 [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) beskriver arv, abstrakta klasser och åsidosättning av metoder.
-- 📖 [Java Language Specification, §15.12.4.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.12.4.4) beskriver hur Java väljer metodimplementation vid körning.
+- 📖 [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html) beskriver arv, abstrakta klasser och åsidosättning av metoder.
+- 📖 [Java Language Specification, §15.12.4.4](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.4.4) beskriver hur Java väljer metodimplementation vid körning.
 
 [^bibliotek]: Originalet hänvisade till version 6.9.4. Koden här är kontrollerad mot version 7.6.4, som används i moment 2.
-[^synlighet]: För åtkomst från en subklass i ett annat paket gäller särskilda regler för vilken referens åtkomsten får ske genom. Se 📖 [Java Language Specification, §6.6.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.6.2).
+[^synlighet]: För åtkomst från en subklass i ett annat paket gäller särskilda regler för vilken referens åtkomsten får ske genom. Se 📖 [Java Language Specification, §6.6.2](https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6.2).
 [^cirkel]: Originalets heltalsdivision avrundade radien nedåt för udda diametrar, och metodernas returtyp `int` kapade decimalerna i resultatet. Här används `double` för både beräkningar och resultat.
