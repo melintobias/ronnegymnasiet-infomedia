@@ -19,7 +19,7 @@ _Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.
 
 Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. 📖 [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
 
-GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. 📖 [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. 🌐 [GitLab](https://about.gitlab.com/) och 💻 [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. 📖 [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
+GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. 📖 [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. 🌐 [GitLab](https://about.gitlab.com/) och 🌐 [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. 📖 [GitHub om vad GitHub är](https://docs.github.com/en/get-started/start-your-journey/what-is-github).
 
 ## Varför Git?
 
@@ -111,7 +111,7 @@ flowchart LR
 | `nano index.html` | Öppnar filen i textredigeraren nano och skapar den om den saknas. Spara med Ctrl+O och Enter och avsluta med Ctrl+X. |
 | `sudo kommando` | Kör ett kommando som administratör i Linux och macOS. |
 
-🌐 [Bash-manualen](https://www.gnu.org/software/bash/manual/bash.html).[^powershell]
+📖 [Bash-manualen](https://www.gnu.org/software/bash/manual/bash.html).[^powershell]
 
 ## Installera Git
 
@@ -520,7 +520,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
