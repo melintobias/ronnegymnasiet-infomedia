@@ -36,7 +36,7 @@ Svelte och SvelteKit är öppen källkod och skapades av **Rich Harris**. Sedan 
 Det här är de resurser jag själv använder mest och rekommenderar, framför allt när du vill gå vidare och lära dig mer:
 
 - [Svelte-handledningen](https://svelte.dev/tutorial/svelte/welcome-to-svelte) ⭐
-- [SvelteKits dokumentation](https://svelte.dev/docs/kit/introduction)
+- [SvelteKits dokumentation](https://svelte.dev/docs/kit/introduction) ⭐
 
 ### Vad är ett front-end-ramverk
 
