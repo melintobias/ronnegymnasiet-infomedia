@@ -21,7 +21,7 @@ Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar.
 
 ## Teoriuppgifter
 
-Besvara frågorna skriftligt och lämna in svaren i lärplattformen.
+Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner.
 
 1. Vad är en SQL-injektion?
 2. Hur skyddar du dig mot SQL-injektioner i Node.js när du använder `mysql2/promise` och `pool.execute()`?

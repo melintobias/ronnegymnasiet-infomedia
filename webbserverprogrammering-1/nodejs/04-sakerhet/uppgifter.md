@@ -21,7 +21,7 @@ Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Uppgifter marker
 
 ## Teoriuppgifter
 
-Lämna in svaren enligt lärarens instruktioner.[^inlamning]
+Lämna in svaren enligt lärarens instruktioner.
 
 1. Vad är en XSS-attack, och hur motverkar EJS den automatiskt när du använder `<%= ... %>`?
 2. Varför ska känsliga filer, som `.env`, JSON-filer och EJS-mallar, ligga utanför mappen `www/public/`?
@@ -105,8 +105,6 @@ Skriv ut den inloggades användarnamn i EJS-mallen med `<%= user %>`.
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
-
-[^inlamning]: Originalet angav att svaren lämnas in i Fronter.
 
 [^hash]: I originalet saknades det inledande `$` i hashen. En bcrypt-hash börjar med `$2b$`.
 

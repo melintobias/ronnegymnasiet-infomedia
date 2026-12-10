@@ -21,7 +21,7 @@ Läs [Databashantering med Node.js](databashantering.md) innan du börjar.
 
 ## Teoriuppgifter
 
-Besvara frågorna skriftligt och lämna in svaren i lärplattformen.
+Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner.
 
 1. Ge exempel på tre andra relationsdatabashanterare än MariaDB och MySQL.
 2. Vad är en relationsdatabas?
