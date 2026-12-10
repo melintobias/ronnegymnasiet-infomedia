@@ -174,7 +174,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^mount]: Se 📖 [Sveltes dokumentation om onMount](https://svelte.dev/docs/svelte/lifecycle-hooks#onMount).
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^routing]: Se 📖 [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing) och 📖 [referensen för $app/state](https://svelte.dev/docs/kit/$app-state).
 

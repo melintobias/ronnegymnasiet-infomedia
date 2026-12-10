@@ -281,7 +281,7 @@ Lägg till en rad längst ned med din servers IP-adress:
 
 Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Nu kan du skriva `http://calc.test` eller `http://data.test` i webbläsaren i stället för IP-adressen.[^test-doman] Använd påhittade uppgifter över HTTP. Riktiga inloggningsuppgifter kräver HTTPS.
 
-[^systempaket]: Frivillig fördjupning: apt är pakethanteraren i Debian och Ubuntu och installerar program för hela systemet. Andra system har egna pakethanterare, till exempel pacman i Arch Linux och Manjaro, dnf i Fedora, 🌐 [Homebrew](https://brew.sh/) i macOS och 📖 [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. Ubuntu har även 🌐 [Snap](https://snapcraft.io/docs), och 🌐 [Flatpak](https://flatpak.org/) fungerar i de flesta Linuxdistributioner. Se 🌐 [apt i Debian-wikin](https://wiki.debian.org/Apt).
+[^systempaket]: Frivillig fördjupning: apt är pakethanteraren i Debian och Ubuntu och installerar program för hela systemet. Andra system har egna pakethanterare, till exempel pacman i Arch Linux och Manjaro, dnf i Fedora, 🌐⭐ [Homebrew](https://brew.sh/) i macOS och 📖⭐ [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. Ubuntu har även 🌐⭐ [Snap](https://snapcraft.io/docs), och 🌐⭐ [Flatpak](https://flatpak.org/) fungerar i de flesta Linuxdistributioner. Se 🌐⭐ [apt i Debian-wikin](https://wiki.debian.org/Apt).
 
 [^docker-ubuntu]: Ubuntus eget paket är ofta en äldre version. Kommandona följer 📖 [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Tidigare lades nyckeln till med `apt-key`, som numera är avvecklat.
 
@@ -289,7 +289,7 @@ Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd
 
 [^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se 📖 [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^node-version]: Ubuntus paket innehåller ofta en äldre version av Node.js. Behöver du en aktuell LTS-version, se 📖 [Download Node.js](https://nodejs.org/en/download).
 
