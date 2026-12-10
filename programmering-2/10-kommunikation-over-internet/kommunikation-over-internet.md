@@ -1374,7 +1374,7 @@ Nu är det dags att köra spelet. Om något inte fungerar får du användning f�
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
@@ -1387,7 +1387,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^null]: Originalet kontrollerade inte om `readLine` returnerade `null`. Servern fortsatte då att snurra efter att klienten hade kopplat ner. Originalets klient fångade dessutom undantag med tomma `catch`-block, så fel syntes aldrig.
 
-[^virtuella]: I modern Java används ofta en trådpool (`ExecutorService`) eller, sedan Java 21, virtuella trådar med `Thread.startVirtualThread`. De klarar många fler samtidiga anslutningar. Att ärva från `Thread` är det enklaste sättet att förstå hur trådar fungerar. 📖 [Oracles beskrivning av virtuella trådar](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html).
+[^virtuella]: I modern Java används ofta en trådpool (`ExecutorService`) eller, sedan Java 21, virtuella trådar med `Thread.startVirtualThread`. De klarar många fler samtidiga anslutningar. Att ärva från `Thread` är det enklaste sättet att förstå hur trådar fungerar. 📖 [Oracles beskrivning av virtuella trådar](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html).
 
 [^lista]: Ett alternativ är `CopyOnWriteArrayList` i paketet `java.util.concurrent`, som är trådsäker utan egna `synchronized`-block. I originalet var `writeToAllClients` inte synkroniserad, och tråden togs aldrig bort ur listan när klienten kopplade ner.
 
