@@ -407,7 +407,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^variabler]: Sass, 📖 [Variables](https://sass-lang.com/documentation/variables/).
 
-[^nastling]: CSS har numera också inbyggd nästling, som alla stora webbläsare stöder sedan 2023. Se MDN, 📖 [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting).
+[^nastling]: CSS har numera också inbyggd nästling, som alla stora webbläsare stöder sedan 2023. Se MDN, 📖 [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting).
 
 [^import]: Tidigare användes `@import "header";`. Regeln `@import` är föråldrad sedan Dart Sass 1.80.0 (oktober 2024) och kommer att tas bort i Dart Sass 3.0.0. Till skillnad från `@import` läser `@use` in varje fil bara en gång, och variabler och mixins från filen hamnar i en egen namnrymd, till exempel `header.$farg`. Se Sass, 📖 [Breaking Change: `@import` and global built-in functions](https://sass-lang.com/d/import) och 📖 [`@use`](https://sass-lang.com/documentation/at-rules/use/).
 
