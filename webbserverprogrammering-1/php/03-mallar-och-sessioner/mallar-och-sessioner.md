@@ -413,7 +413,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^kort-echo]: Se 📖 [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
 
-[^lfi]: Attacken kallas _local file inclusion_ (LFI) och tas upp i moment 4. Se 🌐 [OWASP: Testing for File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion).
+[^lfi]: Attacken kallas _local file inclusion_ (LFI) och tas upp i moment 4. Se 🌐 [OWASP: Testing for Local File Inclusion](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion/).
 
 [^session]: Se 📖 [Sessions](https://www.php.net/manual/en/book.session.php) i PHP:s dokumentation.
 
