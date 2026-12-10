@@ -150,7 +150,7 @@ Lägg till `'cookie_secure' => true` när webbplatsen använder HTTPS. Då skick
 
 När någon skriver ett lösenord i ett formulär skickas det okrypterat till servern, om inte anslutningen är krypterad. Därför ska webbplatser använda HTTPS, där protokollet TLS (_Transport Layer Security_) krypterar trafiken mellan webbläsaren och servern.[^ssl]
 
-För HTTPS behöver servern ett certifikat. Gratis certifikat finns till exempel från [Let's Encrypt](https://letsencrypt.org/getting-started/). Installationen ligger utanför den här kursen.
+För HTTPS behöver servern ett certifikat. Gratis certifikat finns till exempel från 🌐 [Let's Encrypt](https://letsencrypt.org/getting-started/). Installationen ligger utanför den här kursen.
 
 En sida med krypterad anslutning har en adress som börjar med `https` i stället för `http`.
 
@@ -162,7 +162,7 @@ Vid XSS skriver angriparen in skadlig kod, oftast JavaScript, i till exempel ett
 
 Skydda dig genom att koda all text från användare med `htmlspecialchars()` när den skrivs ut; se [Klotterplank](../03-mallar-och-sessioner/mallar-och-sessioner.md#klotterplank).
 
-Se filmen [XSS i praktiken](https://youtu.be/fkz5Knm9w08).
+Se filmen 🎞️ [XSS i praktiken](https://youtu.be/fkz5Knm9w08).
 
 ### CSRF (cross-site request forgery)
 
@@ -237,7 +237,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </html>
 ```
 
-Se filmen [CSRF i praktiken](https://youtu.be/J-1_ltgLKow).[^favicon]
+Se filmen 🎞️ [CSRF i praktiken](https://youtu.be/J-1_ltgLKow).[^favicon]
 
 ### LFI (local file inclusion)
 
@@ -262,28 +262,28 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Filmer
 
-- [LFI i praktiken](https://youtu.be/o7XnFn-3Um8): Hur en LFI-attack går till och hur du skyddar dig.
+- 🎞️ [LFI i praktiken](https://youtu.be/o7XnFn-3Um8): Hur en LFI-attack går till och hur du skyddar dig.
 
-[^filter]: Se [`filter_input()`](https://www.php.net/manual/en/function.filter-input.php) och [listan över filter](https://www.php.net/manual/en/filter.constants.php).
+[^filter]: Se 📖 [`filter_input()`](https://www.php.net/manual/en/function.filter-input.php) och 📖 [listan över filter](https://www.php.net/manual/en/filter.constants.php).
 
-[^sanitize-string]: Tidigare användes även `FILTER_SANITIZE_STRING`. Filtret är föråldrat sedan PHP 8.1, och PHP rekommenderar `htmlspecialchars()` i stället. Se [PHP 8.1: Deprecated Features](https://www.php.net/manual/en/migration81.deprecated.php).
+[^sanitize-string]: Tidigare användes även `FILTER_SANITIZE_STRING`. Filtret är föråldrat sedan PHP 8.1, och PHP rekommenderar `htmlspecialchars()` i stället. Se 📖 [PHP 8.1: Deprecated Features](https://www.php.net/manual/en/migration81.deprecated.php).
 
-[^hash-kryptering]: Tidigare kallades det att kryptera lösenord. Kryptering går att dekryptera med rätt nyckel, men en hash är envägs. Se [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) och [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^hash-kryptering]: Tidigare kallades det att kryptera lösenord. Kryptering går att dekryptera med rätt nyckel, men en hash är envägs. Se 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) och 📖 [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-[^bcrypt]: Kostnaden höjdes från 10 till 12 i PHP 8.4. Äldre hashar börjar därför ofta med `$2y$10$`. Se [PHP 8.4: Other changes](https://www.php.net/manual/en/migration84.other-changes.php).
+[^bcrypt]: Kostnaden höjdes från 10 till 12 i PHP 8.4. Äldre hashar börjar därför ofta med `$2y$10$`. Se 📖 [PHP 8.4: Other changes](https://www.php.net/manual/en/migration84.other-changes.php).
 
-[^kapning]: Se [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+[^kapning]: Se 📖 [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
-[^regenerate]: Tidigare angavs att `session_regenerate_id(true)` även kör `session_destroy()`. Funktionen raderar den gamla sessionens data men startar en ny, tom session. Vill du avsluta sessionen helt använder du `session_destroy()`; se [moment 3](../03-mallar-och-sessioner/mallar-och-sessioner.md#exempel-2-sidor-för-in--och-utloggning). Se [`session_regenerate_id()`](https://www.php.net/manual/en/function.session-regenerate-id.php).
+[^regenerate]: Tidigare angavs att `session_regenerate_id(true)` även kör `session_destroy()`. Funktionen raderar den gamla sessionens data men startar en ny, tom session. Vill du avsluta sessionen helt använder du `session_destroy()`; se [moment 3](../03-mallar-och-sessioner/mallar-och-sessioner.md#exempel-2-sidor-för-in--och-utloggning). Se 📖 [`session_regenerate_id()`](https://www.php.net/manual/en/function.session-regenerate-id.php).
 
-[^cookie-installningar]: Se [Sessions and Security](https://www.php.net/manual/en/session.security.ini.php) och [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) på MDN.
+[^cookie-installningar]: Se 📖 [Sessions and Security](https://www.php.net/manual/en/session.security.ini.php) och 📖 [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) på MDN.
 
-[^ssl]: TLS ersatte det äldre protokollet SSL, som inte längre anses säkert. Namnet SSL används ändå ofta i dagligt tal. Se [Transport Layer Security](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security) på MDN.
+[^ssl]: TLS ersatte det äldre protokollet SSL, som inte längre anses säkert. Namnet SSL används ändå ofta i dagligt tal. Se 📖 [Transport Layer Security](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security) på MDN.
 
-[^xss]: Tidigare angavs att XSS kan radera filer på servern. Koden körs i besökarens webbläsare, inte på servern. Se [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) och [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+[^xss]: Tidigare angavs att XSS kan radera filer på servern. Koden körs i besökarens webbläsare, inte på servern. Se 🌐 [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) och 📖 [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
 
-[^csrf]: Se [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) och [`hash_equals()`](https://www.php.net/manual/en/function.hash-equals.php).
+[^csrf]: Se 📖 [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) och 📖 [`hash_equals()`](https://www.php.net/manual/en/function.hash-equals.php).
 
 [^favicon]: Tidigare skapades en ny token vid varje sidvisning. Då kunde webbläsarens automatiska anrop efter `favicon.ico` byta token i bakgrunden, så att kontrollen misslyckades. En token per session, som ovan, undviker problemet. OWASP anser att en token per session räcker för de flesta webbplatser.
 
-[^lfi]: Se [OWASP: Testing for File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion).
+[^lfi]: Se 🌐 [OWASP: Testing for File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion).

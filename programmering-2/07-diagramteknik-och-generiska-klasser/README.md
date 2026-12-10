@@ -14,11 +14,11 @@ Du beskriver relationer mellan klasser med UML och skriver Java-kod som kan anv�
 
 ### Filmer
 
-- [Länkade listor](https://youtu.be/3eLnr1nusss) ger ett fördjupande exempel på en datastruktur som kan användas med olika typer.
+- 🎞️ [Länkade listor](https://youtu.be/3eLnr1nusss) ger ett fördjupande exempel på en datastruktur som kan användas med olika typer.
 
 ### Externa resurser
 
-- [draw.io](https://app.diagrams.net/) låter dig rita klassdiagram i webbläsaren.
-- [Lucidchart](https://lucid.co/lucidchart) erbjuder mallar och stöd för UML-diagram.
-- [StarUML](https://staruml.io/) är ett modelleringsverktyg med stöd för klassdiagram.
-- [Umbrello](https://apps.kde.org/umbrello/) är KDE:s modelleringsverktyg för UML.
+- 🌐 [draw.io](https://app.diagrams.net/) låter dig rita klassdiagram i webbläsaren.
+- 🌐 [Lucidchart](https://lucid.co/lucidchart) erbjuder mallar och stöd för UML-diagram.
+- 🌐 [StarUML](https://staruml.io/) är ett modelleringsverktyg med stöd för klassdiagram.
+- 🌐 [Umbrello](https://apps.kde.org/umbrello/) är KDE:s modelleringsverktyg för UML.

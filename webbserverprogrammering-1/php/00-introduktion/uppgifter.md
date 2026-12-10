@@ -44,11 +44,11 @@ Utvidga [matematiktestet](php-och-docker.md#exempel-matematiktest) i genomgånge
 
 ### Uppgift 2
 
-Lägg till ett fält i formuläret där deltagaren skriver in sitt namn. Kontrollera på serversidan att namnet är en sträng. När testet är rättat ska resultatet och det HTML-kodade namnet skrivas ut. [PHP:s dokumentation om `htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php).
+Lägg till ett fält i formuläret där deltagaren skriver in sitt namn. Kontrollera på serversidan att namnet är en sträng. När testet är rättat ska resultatet och det HTML-kodade namnet skrivas ut. 📖 [PHP:s dokumentation om `htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php).
 
 ### Uppgift 3
 
-Med `include` i PHP kan du hämta in innehåll från andra filer. Det är användbart även utan djupare kunskaper i PHP. Titta först på filmen [Klipp och klistra med PHP](https://youtu.be/fVVjUuBy9RA).
+Med `include` i PHP kan du hämta in innehåll från andra filer. Det är användbart även utan djupare kunskaper i PHP. Titta först på filmen 🎞️ [Klipp och klistra med PHP](https://youtu.be/fVVjUuBy9RA).
 
 På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma på alla sidor. Skriver du in samma kod på varje sida måste du ändra på alla ställen när koden ändras. Med `include` räcker det att ändra på ett ställe.
 
@@ -66,8 +66,8 @@ På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma p�
 ### Uppgift 4 (endast TE)
 
 1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
-2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x).
-3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git. Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x).
+3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git. Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. 📖 [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och 📖 [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 4. Skapa grenen `dev` och pusha den till GitHub:
 
    ```sh
@@ -94,8 +94,8 @@ När du ska uppdatera den publika webbplatsen gör du så här:
 
 Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).[^git-switch]
 
-[^include]: `include` är en språkkonstruktion, inte en funktion, så parenteser behövs inte. Använd `require` om sidan inte fungerar utan filen: då avbryts körningen om filen saknas. Se [include](https://www.php.net/manual/en/function.include.php) och [require](https://www.php.net/manual/en/function.require.php).
+[^include]: `include` är en språkkonstruktion, inte en funktion, så parenteser behövs inte. Använd `require` om sidan inte fungerar utan filen: då avbryts körningen om filen saknas. Se 📖 [include](https://www.php.net/manual/en/function.include.php) och 📖 [require](https://www.php.net/manual/en/function.require.php).
 
 [^webbserver]: Hur du ansluter till din webbserver beskrivs i [Anslut till webbservern med ssh](webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).
 
-[^git-switch]: `git switch` ersätter `git checkout` för att byta gren sedan Git 2.23. Se [git-switch](https://git-scm.com/docs/git-switch).
+[^git-switch]: `git switch` ersätter `git checkout` för att byta gren sedan Git 2.23. Se 📖 [git-switch](https://git-scm.com/docs/git-switch).

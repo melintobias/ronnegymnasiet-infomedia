@@ -17,7 +17,7 @@ taggar: [gy25, kursinnehåll]
 
 _Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Här sammanfattas det centrala innehållet för Webbutveckling nivå 1 (WEBB1000X). [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=2).
+Här sammanfattas det centrala innehållet för Webbutveckling nivå 1 (WEBB1000X). 🌐 [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=2).
 
 ## Webbens betydelse och funktion
 

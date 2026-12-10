@@ -49,4 +49,4 @@ Kunskapskraven för kursen finns i dokumentet [Kunskapskrav för kursen](../01-s
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^kursplan]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället ämnesnivåer och bedöms mot betygskriterier enligt [SKOLFS 2024:263](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2024:263/pdf).
+[^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället ämnesnivåer och bedöms mot betygskriterier enligt 🌐 [SKOLFS 2024:263](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2024:263/pdf).

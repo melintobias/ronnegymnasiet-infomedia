@@ -29,7 +29,7 @@ De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL
 
 ## Projektet
 
-Gör klart EGY Talk med projektmallen [egytalk-templet-nodejs](https://github.com/ByHe/egytalk-templet-nodejs). Du kan också göra en helt egen webblösning, till exempel ditt gymnasiearbete om det är en dynamisk webbapplikation. Stäm alltid av en egen projektidé med din lärare innan du börjar. Webblösningen ligger till grund för ditt betyg på kursens praktiska delar.
+Gör klart EGY Talk med projektmallen 💻 [egytalk-templet-nodejs](https://github.com/ByHe/egytalk-templet-nodejs). Du kan också göra en helt egen webblösning, till exempel ditt gymnasiearbete om det är en dynamisk webbapplikation. Stäm alltid av en egen projektidé med din lärare innan du börjar. Webblösningen ligger till grund för ditt betyg på kursens praktiska delar.
 
 Om du bygger vidare på EGY Talk använder du databasen `egytalk` från [moment 5](../05-databashantering/databashantering.md#skapa-en-egen-databas-med-tabeller-egytalk). Exportera den som en `.sql`-fil och importera den i projektmallen med phpMyAdmin. Mallens README beskriver hur.
 

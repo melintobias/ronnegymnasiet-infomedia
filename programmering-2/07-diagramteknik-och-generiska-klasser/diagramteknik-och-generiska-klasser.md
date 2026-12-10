@@ -108,9 +108,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [UML 2.5.1](https://www.omg.org/spec/UML/2.5.1) är Object Management Groups specifikation för notation och relationer.
-- [Mermaids klassdiagram](https://mermaid.js.org/syntax/classDiagram.html) visar syntaxen för diagrammen i Markdown.
+- 📖 [UML 2.5.1](https://www.omg.org/spec/UML/2.5.1) är Object Management Groups specifikation för notation och relationer.
+- 📖 [Mermaids klassdiagram](https://mermaid.js.org/syntax/classDiagram.html) visar syntaxen för diagrammen i Markdown.
 
 [^uml]: Se UML-specifikationens avsnitt om klassificerare, associationer och beroenden. I UML kan klassrutor utelämna fält och metoder när diagrammet fokuserar på relationerna.
 [^relation]: Originalet använde en metodparameter som exempel på association och hur ett objekt skapades för att skilja aggregation från komposition. I UML beskriver relationen modellens struktur och ägarskap. En enskild kodrad avgör inte vilken UML-relation som passar.
-[^generiska]: I originalet visades hur koden kunde se ut om man för hand ersatte `T` med `String` eller `Person`. Java skapar inte en separat källkodsklass för varje typargument. Se [Java Language Specification, §4.5–4.6](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.5).
+[^generiska]: I originalet visades hur koden kunde se ut om man för hand ersatte `T` med `String` eller `Person`. Java skapar inte en separat källkodsklass för varje typargument. Se 📖 [Java Language Specification, §4.5–4.6](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.5).

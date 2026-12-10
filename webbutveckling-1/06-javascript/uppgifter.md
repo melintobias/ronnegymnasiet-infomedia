@@ -100,7 +100,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 **Beskrivning:** Bygg ut bildvisaren med en tredje bild och en ram som visar vilken liten bild muspekaren är över.
 
-1. Utgå från exemplet. Bilderna finns i [bildvisare](kod/bildvisare/index.html).
+1. Utgå från exemplet. Bilderna finns i 💻 [bildvisare](kod/bildvisare/index.html).
 2. Lägg till en tredje liten bild i `<ul id="thumbs">`, till exempel `images/hav_thumb.png`, och se till att den stora bilden `images/hav.png` finns i mappen.
 3. Ge den lilla bilden en blå ram (`2px solid blue`) när muspekaren är över den och återställ ramen när muspekaren lämnar den. Gör det med JavaScript, inte med `:hover` i CSS.
 4. Testa att alla tre bilderna fungerar i bildvisaren.
@@ -111,7 +111,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 **Beskrivning:** Gör klart och felsök kalkylatorn i [Formulär och JavaScript](dom-och-javascript.md#formulär-och-javascript) så att den adderar två tal korrekt.
 
-1. Utgå från HTML och JavaScript i exemplet. Koden finns i [kalkylator-formular](kod/kalkylator-formular/index.html).
+1. Utgå från HTML och JavaScript i exemplet. Koden finns i 💻 [kalkylator-formular](kod/kalkylator-formular/index.html).
 2. Testa koden och se att summan blir fel. Till exempel blir 2 + 3 lika med ”23” i stället för 5.
 3. Förklara i en kommentar i `script.js`
    - varför resultatet blir fel (tips: tänk på datatyper),
@@ -167,7 +167,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
    - tömmer textfältet.
 3. Gör så att en uppgift tas bort när användaren klickar på den. Använd metoden `remove()`.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -175,7 +175,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [MDN om createElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) visar hur du skapar nya element med JavaScript.
-- [MDN om Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) beskriver hur du gör om en sträng till ett tal.
+- 📖 [MDN om createElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) visar hur du skapar nya element med JavaScript.
+- 📖 [MDN om Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) beskriver hur du gör om en sträng till ett tal.
 
 [^aldre]: Originalet byggde uppgifterna på `getElementsByTagName()`, `getElementById()`, egenskaper som `onclick`, `innerHTML` och `window.onload`. Genomgångens fotnoter förklarar varför uppgifterna nu använder `querySelector()`, `addEventListener()`, `textContent` och `defer`.

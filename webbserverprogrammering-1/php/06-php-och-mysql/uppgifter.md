@@ -68,7 +68,7 @@ http://localhost/api/getcities.php?code=swe
 
 Uppgifterna är användbara i slutprojektet i Webbutveckling 2 på de högre betygsnivåerna.
 
-Utgå från [MVC](php-och-mysql.md#mvc-separera-logiken-fördjupning). Modellen är klassen `DbEgyTalk` eller funktionerna i `dbFunctions.php` från genomgången. Kontrollerna är API:erna som du skapar.
+Utgå från ⭐ [MVC](php-och-mysql.md#mvc-separera-logiken-fördjupning). Modellen är klassen `DbEgyTalk` eller funktionerna i `dbFunctions.php` från genomgången. Kontrollerna är API:erna som du skapar.
 
 ### Uppgift 8 (svårare)
 

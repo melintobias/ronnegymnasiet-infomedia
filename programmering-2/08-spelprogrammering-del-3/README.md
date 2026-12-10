@@ -14,12 +14,12 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 
 ### Filmer
 
-- [Objektorienterad spelprogrammering, del 8](https://youtu.be/AoYw5kXX7qY) visar hur spelet går över till en `ArrayList` och flyttar kollisionshanteringen till klassen för spelfigurer.
-- [TileMap](https://youtu.be/Bdelwb6Yon8) visar hur du bygger en spelkarta av rutor med spelbibliotekets `TileMap`.
+- 🎞️ [Objektorienterad spelprogrammering, del 8](https://youtu.be/AoYw5kXX7qY) visar hur spelet går över till en `ArrayList` och flyttar kollisionshanteringen till klassen för spelfigurer.
+- 🎞️ [TileMap](https://youtu.be/Bdelwb6Yon8) visar hur du bygger en spelkarta av rutor med spelbibliotekets `TileMap`.
 
 ### Presentationer
 
-- [TileMap, spelprogrammering](https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit) beskriver kartfiler, rutornas värden och metoder som `getTileFromPx` och `setTile`.
+- 📊 [TileMap, spelprogrammering](https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit) beskriver kartfiler, rutornas värden och metoder som `getTileFromPx` och `setTile`.
 
 ### Dokument
 
@@ -27,6 +27,6 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 
 ### Kod och filer
 
-- [TileMap-exemplen](../02-spelprogrammering-del-1/kod/graphics/examples/tilemap/) visar kartor med färger och bilder.
-- [missile.png](../02-spelprogrammering-del-1/kod/graphics/missile.png) är bildresursen för projektilen.
-- [Atkinson Hyperlegible Regular](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf) är typsnittet i textexemplet.
+- 💻 [TileMap-exemplen](../02-spelprogrammering-del-1/kod/graphics/examples/tilemap/) visar kartor med färger och bilder.
+- 💻 [missile.png](../02-spelprogrammering-del-1/kod/graphics/missile.png) är bildresursen för projektilen.
+- 💻 [Atkinson Hyperlegible Regular](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf) är typsnittet i textexemplet.

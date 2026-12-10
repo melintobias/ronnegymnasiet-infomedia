@@ -149,7 +149,7 @@ Förlust
 
 ### Uppgift 9 ↑
 
-I den gregorianska kalendern är ett år ett skottår om det är jämnt delbart med 4. Undantaget är sekelskiftesår, som bara är skottår om de är jämnt delbara med 400. År 1700, 1800, 1900 och 2100 är alltså inte skottår, men 1600, 2000 och 2400 är det. [Skottår, Wikipedia](https://sv.wikipedia.org/wiki/Skott%C3%A5r).
+I den gregorianska kalendern är ett år ett skottår om det är jämnt delbart med 4. Undantaget är sekelskiftesår, som bara är skottår om de är jämnt delbara med 400. År 1700, 1800, 1900 och 2100 är alltså inte skottår, men 1600, 2000 och 2400 är det. 🌐 [Skottår, Wikipedia](https://sv.wikipedia.org/wiki/Skott%C3%A5r).
 
 1. Planera ett program som avgör om ett inmatat årtal är ett skottår. Använd pseudokod, ett aktivitetsdiagram eller liknande.
 2. Skriv programmet. Programmet ska hantera alla typer av felaktig inmatning.

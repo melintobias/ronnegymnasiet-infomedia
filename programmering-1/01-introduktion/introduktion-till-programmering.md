@@ -62,11 +62,11 @@ Olika språk har utvecklats för olika tillämpningar. Språk för webbservrar h
 
 #### Utvecklas nya programmeringsspråk?
 
-Nya språk kommer ständigt för att möta nya krav på mjukvaruutveckling. Vissa överlever. Andra gör det inte. Kotlin är ett exempel: språket kom 2016 och är sedan 2019 Googles förstahandsval för Android-appar. [Android Developers](https://developer.android.com/kotlin/first).
+Nya språk kommer ständigt för att möta nya krav på mjukvaruutveckling. Vissa överlever. Andra gör det inte. Kotlin är ett exempel: språket kom 2016 och är sedan 2019 Googles förstahandsval för Android-appar. 📖 [Android Developers](https://developer.android.com/kotlin/first).
 
 ***Objektorienterad programmering*** (OOP) är ett av de mest spridda sätten att strukturera program, och Java bygger på det. I OOP delar man upp koden i moduler, *objekt*. Det liknar biltillverkning, där bottenplatta, motor, hjul och kaross utvecklas var för sig och sedan sätts ihop. Samma bottenplatta och motor kan användas i flera bilmodeller. På samma sätt har objekten i ett program avgränsade uppgifter och egenskaper.
 
-De tio vanligaste språken i december 2026 enligt TIOBE-index: [TIOBE](https://www.tiobe.com/tiobe-index/).
+De tio vanligaste språken i december 2026 enligt TIOBE-index: 🌐 [TIOBE](https://www.tiobe.com/tiobe-index/).
 
 | Placering | Språk | Placering | Språk |
 | :-: | --- | :-: | --- |
@@ -76,7 +76,7 @@ De tio vanligaste språken i december 2026 enligt TIOBE-index: [TIOBE](https://w
 | 4 | C++ | 9 | Rust |
 | 5 | C# | 10 | PHP |
 
-Det är nästan omöjligt att rangordna programmeringsspråk. TIOBE redovisar tydligt hur de mäter, men andra undersökningar mäter på andra sätt och kan få andra resultat. Språken i listan brukar ändå finnas med i de flesta undersökningar. [Så beräknas TIOBE-index](https://www.tiobe.com/tiobe-index/programminglanguages_definition/).
+Det är nästan omöjligt att rangordna programmeringsspråk. TIOBE redovisar tydligt hur de mäter, men andra undersökningar mäter på andra sätt och kan få andra resultat. Språken i listan brukar ändå finnas med i de flesta undersökningar. 🌐 [Så beräknas TIOBE-index](https://www.tiobe.com/tiobe-index/programminglanguages_definition/).
 
 ### Inmatning, utmatning och återanvändning
 
@@ -213,10 +213,10 @@ Java kompileras inte till maskinkod utan till ***byteskod***. Det gör Javaprogr
 
 För att kompilera Javaprogram till byteskod behövs en Javakompilator. Den ingår i verktygspaketet ***Java Development Kit*** (JDK).
 
-Installera OpenJDK, helst den senaste versionen med långtidsstöd (LTS). I december 2026 är det Java 25. [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html).
+Installera OpenJDK, helst den senaste versionen med långtidsstöd (LTS). I december 2026 är det Java 25. 🌐 [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html).
 
-- **Windows:** ladda ner [Microsoft Build of OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/download) eller [Eclipse Temurin](https://adoptium.net/).
-- **Manjaro:** öppna ***Lägg till/Ta bort programvara*** och installera paketet [`jdk25-openjdk`](https://archlinux.org/packages/extra/x86_64/jdk25-openjdk/) från det officiella förrådet. Paketet `jdk-openjdk` innehåller alltid den senaste versionen, även när den inte har långtidsstöd.
+- **Windows:** ladda ner 📖 [Microsoft Build of OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/download) eller 🌐 [Eclipse Temurin](https://adoptium.net/).
+- **Manjaro:** öppna ***Lägg till/Ta bort programvara*** och installera paketet 🌐 [`jdk25-openjdk`](https://archlinux.org/packages/extra/x86_64/jdk25-openjdk/) från det officiella förrådet. Paketet `jdk-openjdk` innehåller alltid den senaste versionen, även när den inte har långtidsstöd.
 
 #### Från källkod till färdigt program
 
@@ -294,24 +294,24 @@ Koden påminner om assembler.
 
 Det räcker med en textredigerare och JDK för att programmera i Java. Men en ***integrerad utvecklingsmiljö*** (IDE, Integrated Development Environment) gör det enklare att strukturera, skriva och felsöka program. Några kostnadsfria IDE:er för Java:
 
-- [Eclipse](https://www.eclipse.org/)
-- [IntelliJ IDEA](https://www.jetbrains.com/idea/)
-- [NetBeans](https://netbeans.apache.org/)
-- [Visual Studio Code](https://code.visualstudio.com/docs/java/java-tutorial) med Java-tillägg
+- 🌐 [Eclipse](https://www.eclipse.org/)
+- 🌐 [IntelliJ IDEA](https://www.jetbrains.com/idea/)
+- 🌐 [NetBeans](https://netbeans.apache.org/)
+- 📖 [Visual Studio Code](https://code.visualstudio.com/docs/java/java-tutorial) med Java-tillägg
 
 I kursen används ***Eclipse***. Eclipse fungerar för de flesta programmeringsspråk. Med tillägg (plugins) kan du få stöd för fler språk och verktyg.
 
 ### Installation av Eclipse
 
-**Windows:** ladda ner installationsprogrammet från [eclipse.org/downloads](https://www.eclipse.org/downloads/) och välj *Eclipse IDE for Java Developers*.
+**Windows:** ladda ner installationsprogrammet från 🌐 [eclipse.org/downloads](https://www.eclipse.org/downloads/) och välj *Eclipse IDE for Java Developers*.
 
 **Manjaro:**
 
 1. Öppna ***Lägg till/Ta bort programvara***.
 2. Kontrollera att AUR är aktiverat. Fråga läraren om du är osäker.
-3. Sök efter [`eclipse-java-bin`](https://aur.archlinux.org/packages/eclipse-java-bin) i AUR och installera det.[^aur]
+3. Sök efter 🌐 [`eclipse-java-bin`](https://aur.archlinux.org/packages/eclipse-java-bin) i AUR och installera det.[^aur]
 
-Filmen [Installation av Eclipse och JDK](https://youtu.be/Ahp1yKm42RU) visar installationen.
+Filmen 🎞️ [Installation av Eclipse och JDK](https://youtu.be/Ahp1yKm42RU) visar installationen.
 
 #### Lego Mindstorms
 
@@ -415,10 +415,10 @@ Den stora fördelen är att du kan ställa följdfrågor om det du vill ha bätt
 
 Det finns många AI-tillägg till utvecklingsmiljöer. De är mycket användbara i större projekt eftersom de utgår från koden i projektet när de ger förslag, och det är smidigt att ha verktyget där du programmerar. Några exempel:
 
-- [GitHub Copilot](https://docs.github.com/en/copilot), även [för Eclipse](https://marketplace.eclipse.org/content/github-copilot)
-- [Gemini Code Assist](https://codeassist.google)
-- [Tabnine](https://www.tabnine.com)
-- [Windsurf](https://windsurf.com), tidigare Codeium
+- 📖 [GitHub Copilot](https://docs.github.com/en/copilot), även 🌐 [för Eclipse](https://marketplace.eclipse.org/content/github-copilot)
+- 🌐 [Gemini Code Assist](https://codeassist.google)
+- 🌐 [Tabnine](https://www.tabnine.com)
+- 🌐 [Windsurf](https://windsurf.com), tidigare Codeium
 
 **Använd dem med försiktighet i början.** Verktygen föreslår hela tiden färdig kod, och det kan hämma lärandet. Det är just att skriva koden själv som ger dig förståelsen. Låt inte AI göra det du ska göra.
 
@@ -428,12 +428,12 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Java Virtual Machine Technology Overview](https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html): Oracles beskrivning av hur JVM kör och optimerar byteskod.
+- 📖 [Java Virtual Machine Technology Overview](https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html): Oracles beskrivning av hur JVM kör och optimerar byteskod.
 
-[^bytecode]: Talen är JVM:s operationskoder, till exempel 21 för `iload` och 96 för `iadd`, följda av numret på variabeln. Byteskoden är egentligen inte maskinkod för processorn, men principen är densamma. [The Java Virtual Machine Specification, kapitel 6](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html).
+[^bytecode]: Talen är JVM:s operationskoder, till exempel 21 för `iload` och 96 för `iadd`, följda av numret på variabeln. Byteskoden är egentligen inte maskinkod för processorn, men principen är densamma. 📖 [The Java Virtual Machine Specification, kapitel 6](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html).
 
-[^jit]: Tidigare beskrevs Java ofta som ett tolkat (interpreterande) språk. Dagens JVM tolkar byteskoden när programmet startar, men kompilerar ofta använd kod till maskinkod medan programmet körs (JIT-kompilering). [Java Virtual Machine Technology Overview](https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html).
+[^jit]: Tidigare beskrevs Java ofta som ett tolkat (interpreterande) språk. Dagens JVM tolkar byteskoden när programmet startar, men kompilerar ofta använd kod till maskinkod medan programmet körs (JIT-kompilering). 📖 [Java Virtual Machine Technology Overview](https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html).
 
-[^cafebabe]: Efter `cafe babe` anger filen vilken Javaversion den är kompilerad för. Talet `0045` (69) betyder Java 25. [The Java Virtual Machine Specification, kapitel 4](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html).
+[^cafebabe]: Efter `cafe babe` anger filen vilken Javaversion den är kompilerad för. Talet `0045` (69) betyder Java 25. 📖 [The Java Virtual Machine Specification, kapitel 4](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html).
 
 [^aur]: Paketet hette tidigare `eclipse-java`.

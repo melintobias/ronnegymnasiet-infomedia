@@ -19,7 +19,7 @@ _Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henri
 
 ## Dokumentet som ett träd
 
-Webbläsaren representerar ett HTML-dokument som ett träd av noder. `window` representerar webbläsarfönstret och ger tillgång till `document`. Under dokumentet finns bland annat `html`, `head` och `body`. I DOM kan JavaScript läsa, skapa, flytta och ta bort noder. Se [DOM-standarden](https://dom.spec.whatwg.org/).
+Webbläsaren representerar ett HTML-dokument som ett träd av noder. `window` representerar webbläsarfönstret och ger tillgång till `document`. Under dokumentet finns bland annat `html`, `head` och `body`. I DOM kan JavaScript läsa, skapa, flytta och ta bort noder. Se 📖 [DOM-standarden](https://dom.spec.whatwg.org/).
 
 [Se ett DOM-träd med en tabell](js-grunder.md#dokumentobjektmodellen-dom).
 
@@ -62,4 +62,4 @@ Använd `prepend()` när den nya noden ska ligga först. En tabell kan byggas p�
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^dom]: Se MDN:s referenser för [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script), [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) och [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent). Originalets exempel använde bland annat `document.write()` och `innerHTML` för att visa vanlig text.
+[^dom]: Se MDN:s referenser för 📖 [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script), 📖 [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) och 📖 [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent). Originalets exempel använde bland annat `document.write()` och `innerHTML` för att visa vanlig text.

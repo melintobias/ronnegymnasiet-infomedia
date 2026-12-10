@@ -53,4 +53,4 @@ För `POST`, `PUT` och `DELETE` följer du formatet och autentiseringen som resp
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^fetch]: Se [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel och de olika typerna av anropsdata.
+[^fetch]: Se 📖 [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel och de olika typerna av anropsdata.

@@ -32,7 +32,7 @@ På en enkel HTML-sida kan du placera innehåll, stilar och skript i `index.html
 
 I layouten skickar SvelteKit sidans innehåll som `children`. Layouten anropar `{@render children()}` där sidan ska visas. En sida kan ge dokumentet en egen titel med `<svelte:head>`. En vanlig länk som `<a href="/about">Om oss</a>` räcker för navigering från webbplatsens rot. Om appen körs under en undersökväg kan du skapa länken med `resolve()` från `$app/paths`.[^routing]
 
-Följ flödet från [app.html](kod/app-1/src/app.html) via [layouten](kod/app-1/src/routes/+layout.svelte) till [Om-sidan](kod/app-1/src/routes/about/+page.svelte). [Sidhuvudet](kod/app-1/src/lib/components/Header.svelte) använder [menykomponenten](kod/app-1/src/lib/components/Nav.svelte).
+Följ flödet från 💻 [app.html](kod/app-1/src/app.html) via 💻 [layouten](kod/app-1/src/routes/+layout.svelte) till 💻 [Om-sidan](kod/app-1/src/routes/about/+page.svelte). 💻 [Sidhuvudet](kod/app-1/src/lib/components/Header.svelte) använder 💻 [menykomponenten](kod/app-1/src/lib/components/Nav.svelte).
 
 ## Läs mer
 
@@ -40,6 +40,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [App 1](kod/app-1/README.md). Exemplet innehåller en delad layout och navigering mellan sidorna.
+- 💻 [App 1](kod/app-1/README.md). Exemplet innehåller en delad layout och navigering mellan sidorna.
 
-[^routing]: Se [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing), [projektstruktur](https://svelte.dev/docs/kit/project-structure) och [migrering till SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). Originalet använder `$lib`, som byttes till `#lib` i SvelteKit 3.
+[^routing]: Se 📖 [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing), 📖 [projektstruktur](https://svelte.dev/docs/kit/project-structure) och 📖 [migrering till SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). Originalet använder `$lib`, som byttes till `#lib` i SvelteKit 3.

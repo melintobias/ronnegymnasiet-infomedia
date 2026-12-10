@@ -20,9 +20,9 @@ _Webbserverprogrammering 1 · Moment 1 · Formulär och Express · Genomgång ·
 ## Vad är Node.js, Express och EJS?
 
 - **Node.js** är en exekveringsmiljö som kör JavaScript på webbservern och inte bara i webbläsaren.
-- **Express** är ett ramverk för Node.js som hanterar HTTP-anrop (`GET` och `POST`) och _routes_ (webbadresser) och skickar svar tillbaka till klienten. [Express](https://expressjs.com/).
-- **EJS** (_Embedded JavaScript_) är ett mallverktyg (_template engine_) som bäddar in JavaScript-variabler och logik i HTML-sidor på servern innan de skickas till webbläsaren. [EJS](https://ejs.co/).
-- Vi använder projektmallen [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Webbservern körs i Docker-containern `node-server` och nås på `http://localhost`.[^port]
+- **Express** är ett ramverk för Node.js som hanterar HTTP-anrop (`GET` och `POST`) och _routes_ (webbadresser) och skickar svar tillbaka till klienten. 📖 [Express](https://expressjs.com/).
+- **EJS** (_Embedded JavaScript_) är ett mallverktyg (_template engine_) som bäddar in JavaScript-variabler och logik i HTML-sidor på servern innan de skickas till webbläsaren. 📖 [EJS](https://ejs.co/).
+- Vi använder projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Webbservern körs i Docker-containern `node-server` och nås på `http://localhost`.[^port]
 
 Installera tillägget **EJS Beautify** i VS Code. Det ger syntaxfärgning och formatering i `.ejs`-filer. Se [Hantera projektmallen](../00-introduktion/projektmallen.md).
 
@@ -367,18 +367,18 @@ const msg = `Temperaturen är ${temp}°`; // Gradtecknet direkt efter värdet
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-- [Using HTML form elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls) beskriver formulärelementen på MDN.
-- [Routing i Express](https://expressjs.com/en/guide/routing.html) beskriver routes, `req.query` och `req.body`.
-- [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) beskriver mall-literaler på MDN.
+- 📖 [Using HTML form elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls) beskriver formulärelementen på MDN.
+- 📖 [Routing i Express](https://expressjs.com/en/guide/routing.html) beskriver routes, `req.query` och `req.body`.
+- 📖 [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) beskriver mall-literaler på MDN.
 
 [^port]: Originalet nämnde även `http://localhost:3000`. Express lyssnar på port 3000 inne i containern, men `docker-compose.yml` publicerar porten som `${PORT:-80}`. Från datorn nås servern därför bara på port 80. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
-[^label]: Exemplen kopplar varje `label` till sitt fält med `for` och `id`. Då flyttar ett klick på etiketten markören till fältet, och skärmläsare läser upp etiketten. I originalet saknades kopplingen. Se [`<label>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
+[^label]: Exemplen kopplar varje `label` till sitt fält med `for` och `id`. Då flyttar ett klick på etiketten markören till fältet, och skärmläsare läser upp etiketten. I originalet saknades kopplingen. Se 📖 [`<label>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
 
-[^esm]: `require()` hör till det äldre modulsystemet CommonJS. Se [Modules: ECMAScript modules](https://nodejs.org/api/esm.html) i Node.js-dokumentationen.
+[^esm]: `require()` hör till det äldre modulsystemet CommonJS. Se 📖 [Modules: ECMAScript modules](https://nodejs.org/api/esm.html) i Node.js-dokumentationen.
 
-[^dirname]: `import.meta.dirname` finns i Node.js 20.11 och senare. Med CommonJS heter motsvarigheten `__dirname`. Se [`import.meta.dirname`](https://nodejs.org/api/esm.html#importmetadirname).
+[^dirname]: `import.meta.dirname` finns i Node.js 20.11 och senare. Med CommonJS heter motsvarigheten `__dirname`. Se 📖 [`import.meta.dirname`](https://nodejs.org/api/esm.html#importmetadirname).
 
-[^ejs-taggar]: `<%- ... %>` skriver ut värdet utan att koda om det och används bara för HTML som du själv litar på, till exempel `include`. Se [EJS-taggar](https://ejs.co/#docs).
+[^ejs-taggar]: `<%- ... %>` skriver ut värdet utan att koda om det och används bara för HTML som du själv litar på, till exempel `include`. Se 📖 [EJS-taggar](https://ejs.co/#docs).
 
-[^fieldset]: I originalet låg varje fråga och dess radioknappar i en enda `label`. En `label` får bara höra till ett formulärfält, så exemplet grupperar i stället frågorna med `fieldset` och `legend`. Se [`<fieldset>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset).
+[^fieldset]: I originalet låg varje fråga och dess radioknappar i en enda `label`. En `label` får bara höra till ett formulärfält, så exemplet grupperar i stället frågorna med `fieldset` och `legend`. Se 📖 [`<fieldset>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset).

@@ -17,9 +17,9 @@ taggar: [nodejs, express, ejs, docker, docker-compose, webbserver, klient-server
 
 _Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Node.js** är en exekveringsmiljö[^exekveringsmiljo] som kör JavaScript utanför webbläsaren, till exempel på en webbserver. Klient-JavaScript körs i besökarens webbläsare. Serverkoden körs i stället på webbservern innan sidan skickas. När webbläsaren tar emot sidan har serverkoden redan skapat färdig HTML. [Om Node.js](https://nodejs.org/en/about).
+**Node.js** är en exekveringsmiljö[^exekveringsmiljo] som kör JavaScript utanför webbläsaren, till exempel på en webbserver. Klient-JavaScript körs i besökarens webbläsare. Serverkoden körs i stället på webbservern innan sidan skickas. När webbläsaren tar emot sidan har serverkoden redan skapat färdig HTML. 📖 [Om Node.js](https://nodejs.org/en/about).
 
-Tillsammans med ramverket **Express**, som tar emot anrop och styr adresserna, och mallverktyget **EJS** (_Embedded JavaScript_), som bäddar in variabler och logik i HTML-sidor, bygger vi dynamiska webbapplikationer. [Express](https://expressjs.com/) och [EJS](https://ejs.co/).
+Tillsammans med ramverket **Express**, som tar emot anrop och styr adresserna, och mallverktyget **EJS** (_Embedded JavaScript_), som bäddar in variabler och logik i HTML-sidor, bygger vi dynamiska webbapplikationer. 📖 [Express](https://expressjs.com/) och 📖 [EJS](https://ejs.co/).
 
 Genomgången ger en översikt över vad serverprogrammering är och hur det fungerar.
 
@@ -68,7 +68,7 @@ På Linux (Manjaro):
 
    Hur du kontrollerar att adresserna inte krockar beskrivs i [Byt Dockers interna nät](../../php/00-introduktion/php-och-docker.md#byt-dockers-interna-nät).
 
-På Windows och macOS installerar du [Docker Desktop](https://docs.docker.com/desktop/), där Docker Compose ingår.
+På Windows och macOS installerar du 📖 [Docker Desktop](https://docs.docker.com/desktop/), där Docker Compose ingår.
 
 ### Docker och Docker Compose
 
@@ -84,7 +84,7 @@ Vår utvecklingsmiljö består av färdiga containrar som samverkar:
 - **MariaDB:** databashanteraren, som används i senare moment.
 - **phpMyAdmin:** webbgränssnitt för att administrera databasen. Du når det på `localhost:8080`.
 
-Hämta [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) från GitHub som en zip-fil, till exempel med **Code → Download ZIP**. Packa upp den och byt namn på mappen, till exempel till `webbserver-1`. Öppna mappen i VS Code. I mappen `www` finns:
+Hämta 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) från GitHub som en zip-fil, till exempel med **Code → Download ZIP**. Packa upp den och byt namn på mappen, till exempel till `webbserver-1`. Öppna mappen i VS Code. I mappen `www` finns:
 
 - **`server.js`:** huvudfilen, där webbservern och adresserna (_routes_) styrs.
 - **`views/`:** EJS-mallarna, alltså HTML-sidor med inbäddad serverkod.
@@ -155,7 +155,7 @@ Vi använder JavaScript både i webbläsaren (klienten) och i Node.js (servern).
 
 - På servern finns ingen webbläsare. Därför finns inte `document.getElementById()` eller `window`.
 - Express tar i stället emot en förfrågan (`req`, _request_) och skickar tillbaka ett svar (`res`, _response_).
-- I EJS-filer (`.ejs`) skriver du vanlig HTML och bäddar in data med `<%= variabel %>`, som skriver ut värdet, eller `<% kod %>`, som kör JavaScript-logik som villkor och loopar. [EJS-taggar](https://ejs.co/#docs).
+- I EJS-filer (`.ejs`) skriver du vanlig HTML och bäddar in data med `<%= variabel %>`, som skriver ut värdet, eller `<% kod %>`, som kör JavaScript-logik som villkor och loopar. 📖 [EJS-taggar](https://ejs.co/#docs).
 
 Exempel i `server.js`:
 
@@ -305,18 +305,18 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic): Webbservermiljön med Node.js, Express, EJS, MariaDB och phpMyAdmin som används i kursen.
+- 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic): Webbservermiljön med Node.js, Express, EJS, MariaDB och phpMyAdmin som används i kursen.
 
 [^exekveringsmiljo]: Kallas även körtidsmiljö, på engelska _runtime environment_.
 
-[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖⭐ [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐⭐ [Homebrew](https://brew.sh/) i macOS och 📖⭐ [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐⭐ [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖⭐ [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
-[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
+[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se 📖 [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
-[^env]: `PORT` sätts in i raden `"${PORT:-80}:3000"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:3000"`. Med bara `PORT=80` kan även andra datorer i nätet nå webbservern. Mallen skickar med `.env` för att du ska komma igång snabbt. I riktiga projekt innehåller `.env` hemliga uppgifter och ska stå i `.gitignore`. Se [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+[^env]: `PORT` sätts in i raden `"${PORT:-80}:3000"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:3000"`. Med bara `PORT=80` kan även andra datorer i nätet nå webbservern. Mallen skickar med `.env` för att du ska komma igång snabbt. I riktiga projekt innehåller `.env` hemliga uppgifter och ska stå i `.gitignore`. Se 📖 [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 📖 [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^summa]: Tidigare hette mallen `index.ejs` och ersatte mallens startsida. I koden var `tal2` 10, medan förklaringen räknade med 5 + 3.
 
-[^body]: Mallen använder Express 4. I Express 5 är `req.body` `undefined` när anropet saknar data, och då behövs `?.`. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^body]: Mallen använder Express 4. I Express 5 är `req.body` `undefined` när anropet saknar data, och då behövs `?.`. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).

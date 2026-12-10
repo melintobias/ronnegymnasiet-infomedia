@@ -21,11 +21,11 @@ I [Formulär och PHP](../01-formular-och-php/formular-och-php.md) skickade du v�
 
 ## Teckenkodning
 
-En teckenkodning bestämmer hur text representeras som byte. ASCII omfattar 128 värden, bland annat engelska bokstäver, siffror och styrtecken. ISO-8859-1 och Windows-1252 är äldre kodningar som rymmer västeuropeiska bokstäver. De skiljer sig bland annat i området där Windows-1252 innehåller eurotecknet och typografiska citattecken. UTF-8 kodar Unicode och använder en till fyra byte per kodpunkt. ASCII-tecknen har samma representation i UTF-8. [WHATWG:s kodningsstandard](https://encoding.spec.whatwg.org/) beskriver hur webbläsare tolkar kodningar.
+En teckenkodning bestämmer hur text representeras som byte. ASCII omfattar 128 värden, bland annat engelska bokstäver, siffror och styrtecken. ISO-8859-1 och Windows-1252 är äldre kodningar som rymmer västeuropeiska bokstäver. De skiljer sig bland annat i området där Windows-1252 innehåller eurotecknet och typografiska citattecken. UTF-8 kodar Unicode och använder en till fyra byte per kodpunkt. ASCII-tecknen har samma representation i UTF-8. 📖 [WHATWG:s kodningsstandard](https://encoding.spec.whatwg.org/) beskriver hur webbläsare tolkar kodningar.
 
 Spara källfiler som UTF-8, ange `<meta charset="utf-8">` i HTML och använd samma kodning när du läser eller skriver textfiler. Om PHP skickar HTML direkt kan du ange kodningen i HTTP-svaret med `header('Content-Type: text/html; charset=UTF-8')` före all utskrift.
 
-`strlen()` räknar byte. `mb_strlen()` räknar tecken enligt den kodning du anger och kräver PHP-tillägget [mbstring](https://www.php.net/manual/en/book.mbstring.php).[^tecken]
+`strlen()` räknar byte. `mb_strlen()` räknar tecken enligt den kodning du anger och kräver PHP-tillägget 📖 [mbstring](https://www.php.net/manual/en/book.mbstring.php).[^tecken]
 
 ```php
 <?php
@@ -70,7 +70,7 @@ echo raknaOmTillKronor(10, 9.70), PHP_EOL;
 
 ## Arrayer
 
-En [array i PHP](https://www.php.net/manual/en/language.types.array.php) lagrar en samling värden under nycklar. I en indexerad array har elementen normalt heltalsnycklar som börjar på 0. I en associativ array kan du ge värdena beskrivande strängnycklar. Använd `foreach` för att gå igenom elementen.
+En 📖 [array i PHP](https://www.php.net/manual/en/language.types.array.php) lagrar en samling värden under nycklar. I en indexerad array har elementen normalt heltalsnycklar som börjar på 0. I en associativ array kan du ge värdena beskrivande strängnycklar. Använd `foreach` för att gå igenom elementen.
 
 ```php
 <?php
@@ -91,7 +91,7 @@ foreach ($person as $egenskap => $varde) {
 
 ## Villkor
 
-Med `if`, `elseif` och `else` väljer PHP vilken kod som ska köras. Använd `switch` när flera fall jämförs med samma uttryck. `break` avslutar fallet så att PHP inte fortsätter till nästa. `switch` gör lösa jämförelser, så håll värdena av samma typ i exemplen. Se [PHP:s dokumentation om kontrollstrukturer](https://www.php.net/manual/en/language.control-structures.php).
+Med `if`, `elseif` och `else` väljer PHP vilken kod som ska köras. Använd `switch` när flera fall jämförs med samma uttryck. `break` avslutar fallet så att PHP inte fortsätter till nästa. `switch` gör lösa jämförelser, så håll värdena av samma typ i exemplen. Se 📖 [PHP:s dokumentation om kontrollstrukturer](https://www.php.net/manual/en/language.control-structures.php).
 
 ```php
 <?php
@@ -167,7 +167,7 @@ Servern kan se vilken HTTP-metod klienten använde och kontrollera att rätt fä
 
 ## Klasser och objekt
 
-En klass beskriver egenskaper och metoder som flera objekt kan ha. `new` skapar ett objekt och anropar klassens konstruktor. Inuti en metod syftar `$this` på objektet som metoden körs för. [PHP:s dokumentation om klasser och objekt](https://www.php.net/manual/en/language.oop5.php) visar fler exempel.
+En klass beskriver egenskaper och metoder som flera objekt kan ha. `new` skapar ett objekt och anropar klassens konstruktor. Inuti en metod syftar `$this` på objektet som metoden körs för. 📖 [PHP:s dokumentation om klasser och objekt](https://www.php.net/manual/en/language.oop5.php) visar fler exempel.
 
 ```php
 <?php
@@ -193,7 +193,7 @@ echo $person->namn(), PHP_EOL;
 
 ### Spara och läsa objektens data
 
-Spara de värden du behöver som JSON. När du läser filen kan du skapa nya objekt från värdena. Spara klassdefinitionen från föregående exempel, utan den avslutande provkörningen, som `www/Person.php` i kursens Docker-projekt. Spara koden nedan som `www/personer.php`. Kör `docker compose exec php php /var/www/personer.php` från projektkatalogen med Docker-miljön igång. JSON-filen sparas bredvid skriptet, utanför webbserverns publika katalog.[^json] [Docker Compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/).
+Spara de värden du behöver som JSON. När du läser filen kan du skapa nya objekt från värdena. Spara klassdefinitionen från föregående exempel, utan den avslutande provkörningen, som `www/Person.php` i kursens Docker-projekt. Spara koden nedan som `www/personer.php`. Kör `docker compose exec php php /var/www/personer.php` från projektkatalogen med Docker-miljön igång. JSON-filen sparas bredvid skriptet, utanför webbserverns publika katalog.[^json] 📖 [Docker Compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/).
 
 ```php
 <?php
@@ -225,13 +225,13 @@ foreach ($sparadePoster as $post) {
 }
 ```
 
-Exemplet skriver över JSON-filen varje gång det körs. För en separat övning där du lägger till en person i en befintlig fil läser du först den sparade listan. Lägg sedan till en post och spara den uppdaterade listan. Övningen är avsedd att köras av en person i taget. Använd en databas om flera webbanrop behöver kunna uppdatera samma lista samtidigt. [PHP:s dokumentation om `file_put_contents()`](https://www.php.net/manual/en/function.file-put-contents.php).
+Exemplet skriver över JSON-filen varje gång det körs. För en separat övning där du lägger till en person i en befintlig fil läser du först den sparade listan. Lägg sedan till en post och spara den uppdaterade listan. Övningen är avsedd att köras av en person i taget. Använd en databas om flera webbanrop behöver kunna uppdatera samma lista samtidigt. 📖 [PHP:s dokumentation om `file_put_contents()`](https://www.php.net/manual/en/function.file-put-contents.php).
 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^tecken]: Ett synligt tecken kan bestå av flera Unicode-kodpunkter. Använd [`grapheme_strlen()`](https://www.php.net/manual/en/function.grapheme-strlen.php) om du behöver räkna sådana grupper.
-[^indata]: Se [`mb_check_encoding()`](https://www.php.net/manual/en/function.mb-check-encoding.php) och [`htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php) i PHP:s dokumentation. Originalet använde också `strip_tags()`. PHP:s dokumentation om [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) hänvisar till kontextanpassad kodning för skydd mot XSS.
-[^csrf]: Se [OWASP:s vägledning om CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
-[^json]: Originalet sparade PHP-objekt med `serialize()`. PHP:s dokumentation för [`unserialize()`](https://www.php.net/manual/en/function.unserialize.php) rekommenderar JSON när data utbyts med användare. Se även [`json_decode()`](https://www.php.net/manual/en/function.json-decode.php).
+[^tecken]: Ett synligt tecken kan bestå av flera Unicode-kodpunkter. Använd 📖 [`grapheme_strlen()`](https://www.php.net/manual/en/function.grapheme-strlen.php) om du behöver räkna sådana grupper.
+[^indata]: Se 📖 [`mb_check_encoding()`](https://www.php.net/manual/en/function.mb-check-encoding.php) och 📖 [`htmlspecialchars()`](https://www.php.net/manual/en/function.htmlspecialchars.php) i PHP:s dokumentation. Originalet använde också `strip_tags()`. PHP:s dokumentation om 📖 [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php) hänvisar till kontextanpassad kodning för skydd mot XSS.
+[^csrf]: Se 📖 [OWASP:s vägledning om CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+[^json]: Originalet sparade PHP-objekt med `serialize()`. PHP:s dokumentation för 📖 [`unserialize()`](https://www.php.net/manual/en/function.unserialize.php) rekommenderar JSON när data utbyts med användare. Se även 📖 [`json_decode()`](https://www.php.net/manual/en/function.json-decode.php).

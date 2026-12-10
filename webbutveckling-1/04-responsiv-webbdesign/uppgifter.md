@@ -26,13 +26,13 @@ Använd [genomgången](responsiv-webbdesign.md) och svara med egna ord.
    - flytande rutnät (*fluid grid*)
    - mobile first
    - desktop first.
-2. Ta reda på vad marginalkollaps (*margin collapse*) innebär och beskriv det. [MDN om marginalkollaps](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing).
+2. Ta reda på vad marginalkollaps (*margin collapse*) innebär och beskriv det. 📖 [MDN om marginalkollaps](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing).
 
 ## Praktisk uppgift
 
 ### Uppgift 1
 
-Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-genom-ett-exempel) så att sidan fungerar. Utgå från [startkoden](kod/responsiv-exempel/startkod/index.html).
+Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-genom-ett-exempel) så att sidan fungerar. Utgå från 💻 [startkoden](kod/responsiv-exempel/startkod/index.html).
 
 - Visa att utseendet ändras med skärmens bredd.
 - Lägg också till regler för skärmar som är minst 1200 pixlar breda.
@@ -41,7 +41,7 @@ Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-ge
 
 Skapa en CSS-fil med ett flytande rutnät med 12 kolumner. Visa att reglerna fungerar med en HTML-sida som använder CSS-filen och har många olika rutor.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

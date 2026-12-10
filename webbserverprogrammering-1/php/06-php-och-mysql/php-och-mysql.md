@@ -29,7 +29,7 @@ Du kommer att
 
 PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar med flera olika databashanterare, så du behöver inte skriva om koden om du byter databashanterare. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
 
-Exemplen utgår från mappstrukturen i [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
+Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
 
 ```mermaid
 flowchart LR
@@ -422,7 +422,7 @@ exit;
 
 Ett REST API låter program kommunicera med webbens protokoll, alltså med HTTP-anrop. Du kan testa ett API direkt i webbläsaren genom att skriva anropet i adressfältet. Ibland krävs en nyckel för att förhindra otillåten användning.
 
-API:erna i momentet svarar med [JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON). Tanken är att du ska kunna använda dem i kursen Webbutveckling 2.
+API:erna i momentet svarar med 📖 [JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON). Tanken är att du ska kunna använda dem i kursen Webbutveckling 2.
 
 ### Ett API skiljer front-end från back-end
 
@@ -751,30 +751,30 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Prepared statements and stored procedures](https://www.php.net/manual/en/pdo.prepared-statements.php) i PHP:s manual.
-- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) beskriver hur du skyddar dig mot SQL-injektioner.
-- [SQL-injektion](https://sv.wikipedia.org/wiki/SQL-injektion) på Wikipedia.
+- 📖 [Prepared statements and stored procedures](https://www.php.net/manual/en/pdo.prepared-statements.php) i PHP:s manual.
+- 📖 [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) beskriver hur du skyddar dig mot SQL-injektioner.
+- 🌐 [SQL-injektion](https://sv.wikipedia.org/wiki/SQL-injektion) på Wikipedia.
 
-[^pdo]: Tidigare stod det att PDO automatiskt skyddar mot SQL-injektioner. Skyddet gäller bara när värden skickas via platshållare. En fråga som sätts ihop med text från besökaren är lika sårbar med PDO. Se [Prepared statements and stored procedures](https://www.php.net/manual/en/pdo.prepared-statements.php).
+[^pdo]: Tidigare stod det att PDO automatiskt skyddar mot SQL-injektioner. Skyddet gäller bara när värden skickas via platshållare. En fråga som sätts ihop med text från besökaren är lika sårbar med PDO. Se 📖 [Prepared statements and stored procedures](https://www.php.net/manual/en/pdo.prepared-statements.php).
 
 [^localhost]: Tidigare beskrevs även XAMPP, där databasservern heter `localhost`.
 
-[^utf8mb4]: Tidigare användes `charset=utf8`. I MariaDB betyder `utf8` en äldre variant, `utf8mb3`, som inte kan lagra alla tecken, till exempel emojier. Se [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
+[^utf8mb4]: Tidigare användes `charset=utf8`. I MariaDB betyder `utf8` en äldre variant, `utf8mb3`, som inte kan lagra alla tecken, till exempel emojier. Se 📖 [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
 
-[^errmode]: Sedan PHP 8.0 kastar PDO undantag som standard. Tidigare misslyckades frågor tyst om du inte själv ändrade felhanteringen. Se [PHP 8.0: Backward Incompatible Changes](https://www.php.net/manual/en/migration80.incompatible.php).
+[^errmode]: Sedan PHP 8.0 kastar PDO undantag som standard. Tidigare misslyckades frågor tyst om du inte själv ändrade felhanteringen. Se 📖 [PHP 8.0: Backward Incompatible Changes](https://www.php.net/manual/en/migration80.incompatible.php).
 
-[^header]: Tidigare angav exemplen teckenkodningen med `header('Content-Type: text/html; charset=utf-8')`. PHP skickar UTF-8 som standard sedan version 5.6, så raden behövs inte. Se [`default_charset`](https://www.php.net/manual/en/ini.core.php#ini.default-charset).
+[^header]: Tidigare angav exemplen teckenkodningen med `header('Content-Type: text/html; charset=utf-8')`. PHP skickar UTF-8 som standard sedan version 5.6, så raden behövs inte. Se 📖 [`default_charset`](https://www.php.net/manual/en/ini.core.php#ini.default-charset).
 
-[^sanitize]: Tidigare filtrerades sökordet med `FILTER_SANITIZE_SPECIAL_CHARS` innan det användes i frågan. Filtret gör om tecken som `'` och `&` till HTML-koder, så sökningar på sådana tecken slutar fungera. Platshållare skyddar databasen, och `htmlspecialchars()` vid utskrift skyddar mot XSS. Se [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
+[^sanitize]: Tidigare filtrerades sökordet med `FILTER_SANITIZE_SPECIAL_CHARS` innan det användes i frågan. Filtret gör om tecken som `'` och `&` till HTML-koder, så sökningar på sådana tecken slutar fungera. Platshållare skyddar databasen, och `htmlspecialchars()` vid utskrift skyddar mot XSS. Se 📖 [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
 
-[^rowcount]: Tidigare kontrollerades resultatet med `rowCount() == 1`. Enligt PHP:s manual ger `rowCount()` inte alltid antalet poster för `SELECT` i alla databashanterare. Se [`PDOStatement::rowCount()`](https://www.php.net/manual/en/pdostatement.rowcount.php).
+[^rowcount]: Tidigare kontrollerades resultatet med `rowCount() == 1`. Enligt PHP:s manual ger `rowCount()` inte alltid antalet poster för `SELECT` i alla databashanterare. Se 📖 [`PDOStatement::rowCount()`](https://www.php.net/manual/en/pdostatement.rowcount.php).
 
-[^natural-join]: Tidigare användes `NATURAL JOIN`, som kopplar ihop tabellerna på alla fält med samma namn. Om du senare lägger till ett fält med samma namn i båda tabellerna ändras frågan utan att det syns. `JOIN ... ON` visar tydligt vilka fält som kopplas ihop. Se [JOIN Syntax](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax) i MariaDB:s dokumentation.
+[^natural-join]: Tidigare användes `NATURAL JOIN`, som kopplar ihop tabellerna på alla fält med samma namn. Om du senare lägger till ett fält med samma namn i båda tabellerna ändras frågan utan att det syns. `JOIN ... ON` visar tydligt vilka fält som kopplas ihop. Se 📖 [JOIN Syntax](https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax) i MariaDB:s dokumentation.
 
-[^addcomment]: Tidigare låg `addComment.php` i mappen `inc`. I docker-lemp-v-2.x ligger `inc` utanför webbroten, så formuläret kan inte skicka data dit. Datumet skapades med `date("Y-m-d h:i:s")`, där `h` ger timmar från 1 till 12, så eftermiddagar sparades fel. `H` ger 0–23. Filen kontrollerade inte heller att besökaren var inloggad. Se [DateTimeInterface::format](https://www.php.net/manual/en/datetime.format.php).
+[^addcomment]: Tidigare låg `addComment.php` i mappen `inc`. I docker-lemp-v-2.x ligger `inc` utanför webbroten, så formuläret kan inte skicka data dit. Datumet skapades med `date("Y-m-d h:i:s")`, där `h` ger timmar från 1 till 12, så eftermiddagar sparades fel. `H` ger 0–23. Filen kontrollerade inte heller att besökaren var inloggad. Se 📖 [DateTimeInterface::format](https://www.php.net/manual/en/datetime.format.php).
 
-[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
+[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
 
-[^mvc]: Se [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN.
+[^mvc]: Se 📖 [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN.
 
-[^cors]: Tidigare skickade API:erna även `Access-Control-Allow-Credentials: true`. Rubriken behövs bara när front-end ligger på en annan adress (_origin_) än API:et, och då krävs även `Access-Control-Allow-Origin`. Se [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN.
+[^cors]: Tidigare skickade API:erna även `Access-Control-Allow-Credentials: true`. Rubriken behövs bara när front-end ligger på en annan adress (_origin_) än API:et, och då krävs även `Access-Control-Allow-Origin`. Se 📖 [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN.

@@ -17,7 +17,7 @@ taggar: [php, mariadb, projekt, bedömning, gy11]
 
 _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. Slutprojektet täcker hela kursens centrala innehåll. [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller kursens centrala innehåll och betygskriterier.
+Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering 1 (WESWEB01) för elever som läser enligt Gy11. Slutprojektet täcker hela kursens centrala innehåll. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) innehåller kursens centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet
 

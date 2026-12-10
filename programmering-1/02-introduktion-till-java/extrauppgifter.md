@@ -119,7 +119,7 @@ Bygren, Henrik
 Tredje tecknet: n
 ```
 
-Tips: `indexOf(' ')` ger positionen för mellanslaget, och `substring` plockar ut en del av strängen. Positionerna börjar på 0. [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
+Tips: `indexOf(' ')` ger positionen för mellanslaget, och `substring` plockar ut en del av strängen. Positionerna börjar på 0. 📖 [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
 
 ## Uppgift 9: Tilldelningsoperatorer
 
@@ -154,6 +154,6 @@ Tips: `(int) vikt` ger antalet hela kg. Multiplicera resten med 1 000 för att f
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^format]: `String.format` använder datorns språkinställning, så med svenska inställningar blir resultatet `30,00`. [API-dokumentationen för String.format](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)).
+[^format]: `String.format` använder datorns språkinställning, så med svenska inställningar blir resultatet `30,00`. 📖 [API-dokumentationen för String.format](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)).
 
-[^scanner-decimal]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du därför `2,3` vid inmatningen. [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
+[^scanner-decimal]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du därför `2,3` vid inmatningen. 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).

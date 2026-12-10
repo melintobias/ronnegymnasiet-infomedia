@@ -32,4 +32,4 @@ Veckorna och proven följer [kursplaneringen för 2025–2026](planering.md).
 
 ### Kod och filer
 
-- [Grafik- och spelbiblioteket](02-spelprogrammering-del-1/kod/graphics/README.md) samlar biblioteket, dokumentationen och resurserna för spelmomenten.
+- 💻 [Grafik- och spelbiblioteket](02-spelprogrammering-del-1/kod/graphics/README.md) samlar biblioteket, dokumentationen och resurserna för spelmomenten.

@@ -17,7 +17,7 @@ taggar: [programmering, bedömning, gy25]
 
 _Programmering 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Betygskriterierna gäller ämnet programmering som helhet. Läraren gör en sammantagen bedömning av dina kunskaper på nivån och sätter det betyg som bäst motsvarar dem. Alla kriterier för E måste vara uppfyllda för ett godkänt betyg.[^gy11] [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
+Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Betygskriterierna gäller ämnet programmering som helhet. Läraren gör en sammantagen bedömning av dina kunskaper på nivån och sätter det betyg som bäst motsvarar dem. Alla kriterier för E måste vara uppfyllda för ett godkänt betyg.[^gy11] 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
 
 | Betyg | Kriterier |
 | --- | --- |
@@ -31,4 +31,4 @@ Kursen motsvarar Programmering nivå 1 (PROG1000X) i Gy25. Betygskriterierna gä
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^gy11]: Originaldokumentet återgav kunskapskraven för kursen Programmering 1 (PRRPRR01) i Gy11, uppdelade per förmåga. Gy11-ämnet upphävdes 2026-01-01 och gäller som längst till 2030-06-30 för elever som började enligt Gy11. [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).
+[^gy11]: Originaldokumentet återgav kunskapskraven för kursen Programmering 1 (PRRPRR01) i Gy11, uppdelade per förmåga. Gy11-ämnet upphävdes 2026-01-01 och gäller som längst till 2030-06-30 för elever som började enligt Gy11. 🌐 [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).

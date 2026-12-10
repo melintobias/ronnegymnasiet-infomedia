@@ -65,7 +65,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Sveltes dokumentation för if](https://svelte.dev/docs/svelte/if). Referensen visar villkorliga grenar.
-- [Sveltes dokumentation för each](https://svelte.dev/docs/svelte/each). Referensen visar listor med och utan explicita nycklar.
-- [Sveltes dokumentation för await](https://svelte.dev/docs/svelte/await). Referensen visar hur ett löfte kopplas till tre tillstånd i gränssnittet.
-- [Sveltes dokumentation för key](https://svelte.dev/docs/svelte/key). Referensen visar hur ett block byggs upp på nytt när dess nyckel ändras.
+- 📖 [Sveltes dokumentation för if](https://svelte.dev/docs/svelte/if). Referensen visar villkorliga grenar.
+- 📖 [Sveltes dokumentation för each](https://svelte.dev/docs/svelte/each). Referensen visar listor med och utan explicita nycklar.
+- 📖 [Sveltes dokumentation för await](https://svelte.dev/docs/svelte/await). Referensen visar hur ett löfte kopplas till tre tillstånd i gränssnittet.
+- 📖 [Sveltes dokumentation för key](https://svelte.dev/docs/svelte/key). Referensen visar hur ett block byggs upp på nytt när dess nyckel ändras.

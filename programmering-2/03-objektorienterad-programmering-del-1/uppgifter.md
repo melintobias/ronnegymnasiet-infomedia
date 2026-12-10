@@ -17,7 +17,7 @@ taggar: [java, objektorientering, gränssnitt, polymorfism]
 
 _Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet för uppgift 2–6.
+Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet för uppgift 2–6.
 
 ## Teoriuppgifter
 
@@ -91,8 +91,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Kommandot javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html) beskriver hur du genererar API-dokumentation från Java-källkod.
-- [Graphics.fillOval](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Graphics.html#fillOval(int,int,int,int)) visar hur du anger ovalens begränsningsrektangel.
-- [Thread.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)) beskriver paustiden i millisekunder och när metoden kastar `InterruptedException`.
+- 📖 [Kommandot javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html) beskriver hur du genererar API-dokumentation från Java-källkod.
+- 📖 [Graphics.fillOval](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Graphics.html#fillOval(int,int,int,int)) visar hur du anger ovalens begränsningsrektangel.
+- 📖 [Thread.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)) beskriver paustiden i millisekunder och när metoden kastar `InterruptedException`.
 
 [^avbrott]: Originalet fångade alla undantag med ett tomt `catch`-block och tappade därmed information om att pausen avbröts.

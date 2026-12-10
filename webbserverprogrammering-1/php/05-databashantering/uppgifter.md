@@ -82,7 +82,7 @@ Använd databasen `world`. Frågorna i [SQL med en tabell](databashantering.md#s
 
 ### Uppgift 5 (svårare)
 
-Använd databasen `egytalk` och läs [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning).
+Använd databasen `egytalk` och läs ⭐ [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning).
 
 1. Skriv en fråga som hämtar alla inlägg från en viss användare. Välj ett `uid` från tabellen `user`.
 2. Skriv en fråga som hämtar alla kommentarer till inlägget med `pid` 3.

@@ -17,7 +17,7 @@ taggar: [git, github, eclipse, versionshantering]
 
 _Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Guiden visar hur du laddar upp ett Eclipseprojekt till GitHub och hur du klonar ett projekt från GitHub till Eclipse. Filmen [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar samma sak.
+Guiden visar hur du laddar upp ett Eclipseprojekt till GitHub och hur du klonar ett projekt från GitHub till Eclipse. Filmen 🎞️ [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar samma sak.
 
 Eclipse har inbyggt stöd för Git (EGit), men det fungerar bara i Eclipse. Här använder vi i stället Git i terminalen, eftersom det fungerar likadant oavsett utvecklingsmiljö och på samma sätt som i webbutvecklingskurserna. Vill du använda EGit finns en guide i [Läs mer](#läs-mer).
 
@@ -116,6 +116,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Git version control with Eclipse (EGit)](https://www.vogella.com/tutorials/EclipseGit/article.html): Vogellas guide till Eclipses inbyggda Gitstöd.
+- 🌐 [Git version control with Eclipse (EGit)](https://www.vogella.com/tutorials/EclipseGit/article.html): Vogellas guide till Eclipses inbyggda Gitstöd.
 
-[^init]: Flaggan `-b` finns sedan Git 2.28. Utan den heter huvudgrenen `master` om inget annat är inställt, och då misslyckas `git push -u origin main`. [git init](https://git-scm.com/docs/git-init).
+[^init]: Flaggan `-b` finns sedan Git 2.28. Utan den heter huvudgrenen `master` om inget annat är inställt, och då misslyckas `git push -u origin main`. 📖 [git init](https://git-scm.com/docs/git-init).

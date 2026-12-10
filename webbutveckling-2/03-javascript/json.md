@@ -17,7 +17,7 @@ taggar: [json, javascript, dataformat]
 
 _Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-JSON är ett textformat för strukturerade värden. En tabell med personer kan också uttryckas i till exempel XML eller YAML. JSON använder klamrar för objekt och hakparenteser för arrayer. Objektnamn och textvärden skrivs med dubbla citattecken. Värden kan också vara tal, `true`, `false`, `null`, objekt eller arrayer. Se [JSON-standarden RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).
+JSON är ett textformat för strukturerade värden. En tabell med personer kan också uttryckas i till exempel XML eller YAML. JSON använder klamrar för objekt och hakparenteser för arrayer. Objektnamn och textvärden skrivs med dubbla citattecken. Värden kan också vara tal, `true`, `false`, `null`, objekt eller arrayer. Se 📖 [JSON-standarden RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).
 
 ```json
 [
@@ -28,7 +28,7 @@ JSON är ett textformat för strukturerade värden. En tabell med personer kan o
 
 ## JSON och XML
 
-XML (_Extensible Markup Language_) är ett äldre och väletablerat format för strukturerad data. Det liknar HTML, med start- och sluttaggar. JSON kom senare och är i dag det vanligaste formatet för datautbyte på webben, eftersom det är kortare och lätt att använda i JavaScript. Se [XML-standarden](https://www.w3.org/TR/xml/).
+XML (_Extensible Markup Language_) är ett äldre och väletablerat format för strukturerad data. Det liknar HTML, med start- och sluttaggar. JSON kom senare och är i dag det vanligaste formatet för datautbyte på webben, eftersom det är kortare och lätt att använda i JavaScript. Se 📖 [XML-standarden](https://www.w3.org/TR/xml/).
 
 Samma personer som ovan ser ut så här i XML:
 
@@ -117,6 +117,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 - [JavaScript och API](js-api.md#json-javascript-object-notation). Teorin visar hur nästlade objekt används i webbsidor.
 
-[^munk]: Exemplet kommer från Adobes [JSON Data Set Sample](https://web.archive.org/web/20180404203556/http://opensource.adobe.com/Spry/samples/data_region/JSONDataSetSample.html). Sidan finns inte längre kvar hos Adobe, så länken går till en arkiverad kopia.
+[^munk]: Exemplet kommer från Adobes 🌐 [JSON Data Set Sample](https://web.archive.org/web/20180404203556/http://opensource.adobe.com/Spry/samples/data_region/JSONDataSetSample.html). Sidan finns inte längre kvar hos Adobe, så länken går till en arkiverad kopia.
 
-[^json]: Se MDN:s referenser för [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) och [Response.json](https://developer.mozilla.org/en-US/docs/Web/API/Response/json).
+[^json]: Se MDN:s referenser för 📖 [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse), 📖 [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) och 📖 [Response.json](https://developer.mozilla.org/en-US/docs/Web/API/Response/json).

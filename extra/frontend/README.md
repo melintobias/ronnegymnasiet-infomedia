@@ -10,7 +10,7 @@ Resurserna finns under [Läs mer](#läs-mer).
 
 ### Filmer
 
-- [SvelteKit, alla filmer](https://www.youtube.com/playlist?list=PLPxl6vmRCX-tgtOfIlBXkQduFH_A6nL9g) samlar skolans filmer om SvelteKit.
+- 🎞️ [SvelteKit, alla filmer](https://www.youtube.com/playlist?list=PLPxl6vmRCX-tgtOfIlBXkQduFH_A6nL9g) samlar skolans filmer om SvelteKit.
 
 ### Dokument
 

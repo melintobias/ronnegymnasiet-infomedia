@@ -15,4 +15,4 @@ _Extra · Git, Gitea och GitHub_
 
 ### Externa resurser
 
-- [Skolans Gitea](https://gitea.egyweb.se) är skolans tjänst för Git-repon.
+- 💻 [Skolans Gitea](https://gitea.egyweb.se) är skolans tjänst för Git-repon.

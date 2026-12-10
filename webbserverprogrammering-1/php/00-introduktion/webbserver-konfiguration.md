@@ -38,7 +38,7 @@ Anslut med dina uppgifter:
 ssh te3-1xx@172.17.50.1xx
 ```
 
-Vid första anslutningen jämför du fingeravtrycket i terminalen med det läraren gav dig innan du godkänner värdnyckeln och skriver in startlösenordet. Byt sedan lösenord med `passwd`. [OpenSSH om värdnycklar](https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS).
+Vid första anslutningen jämför du fingeravtrycket i terminalen med det läraren gav dig innan du godkänner värdnyckeln och skriver in startlösenordet. Byt sedan lösenord med `passwd`. 🌐 [OpenSSH om värdnycklar](https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS).
 
 Kontrollera att du står i hemkatalogen:
 
@@ -126,7 +126,7 @@ Ubuntu och Debian förekommer båda på webbservrar. I W3Techs mätning rankas U
 
 Ett enda Docker-projekt kan köras utan nginx på servern. Projektet tar då port 80. Ska flera projekt köras samtidigt, som på en produktionsserver, installerar du nginx direkt på servern.
 
-Varje projekt får en egen värdport bunden till `127.0.0.1`, exempelvis 3000 eller 5000. nginx på servern tar emot trafik på port 80 och skickar den vidare till rätt projekt utifrån domännamnet. nginx fungerar då som _reverse proxy_. [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+Varje projekt får en egen värdport bunden till `127.0.0.1`, exempelvis 3000 eller 5000. nginx på servern tar emot trafik på port 80 och skickar den vidare till rätt projekt utifrån domännamnet. nginx fungerar då som _reverse proxy_. 📖 [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
 ```mermaid
 flowchart LR
@@ -192,7 +192,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 Använd ett eget Compose-projektnamn per applikation, till exempel `docker compose -p calc up -d`. Ta bort fasta `container_name` så att Compose ger containrarna projektspecifika namn. Behåll tjänstenamnen som adresser inom projektnätet.
 
-I ett PHP-projekt baserat på [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) anger du projektets port i `.env`, till exempel `PORT=127.0.0.1:3000`. Tjänsten `nginx` kan se ut så här. Hämta den senaste utgåvan av avbildningen i den stabila serien med `docker compose pull nginx` innan du startar en uppdaterad miljö. Kontrollera även avbildningarna för de övriga tjänsterna.[^https-port] [nginx säkerhetsmeddelanden](https://nginx.org/en/security_advisories.html).
+I ett PHP-projekt baserat på 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) anger du projektets port i `.env`, till exempel `PORT=127.0.0.1:3000`. Tjänsten `nginx` kan se ut så här. Hämta den senaste utgåvan av avbildningen i den stabila serien med `docker compose pull nginx` innan du startar en uppdaterad miljö. Kontrollera även avbildningarna för de övriga tjänsterna.[^https-port] 📖 [nginx säkerhetsmeddelanden](https://nginx.org/en/security_advisories.html).
 
 ```yaml
 services:
@@ -214,7 +214,7 @@ services:
 
 phpMyAdmin nås via projektets nginx på `/pma/` och behöver ingen egen port. Serverns nginx skickar då även `/pma/` vidare, så phpMyAdmin blir nåbart via domänen. Ta bort tjänsten `pma` och dess `location` i `config/nginx/nginx.conf` i produktion, eller blockera `/pma/` i serverns nginx.
 
-Ett Node.js-projekt med MariaDB kan se ut så här. Appen behöver ett `dev`-skript som lyssnar på `0.0.0.0:3000` inne i containern. Compose väntar tills databasen är redo innan Node-tjänsten startar. [Docker om startordning](https://docs.docker.com/compose/how-tos/startup-order/).
+Ett Node.js-projekt med MariaDB kan se ut så här. Appen behöver ett `dev`-skript som lyssnar på `0.0.0.0:3000` inne i containern. Compose väntar tills databasen är redo innan Node-tjänsten startar. 📖 [Docker om startordning](https://docs.docker.com/compose/how-tos/startup-order/).
 
 ```yaml
 services:
@@ -281,24 +281,24 @@ Lägg till en rad längst ned med din servers IP-adress:
 
 Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Nu kan du skriva `http://calc.test` eller `http://data.test` i webbläsaren i stället för IP-adressen.[^test-doman] Använd påhittade uppgifter över HTTP. Riktiga inloggningsuppgifter kräver HTTPS.
 
-[^systempaket]: Frivillig fördjupning: apt är pakethanteraren i Debian och Ubuntu och installerar program för hela systemet. Andra system har egna pakethanterare, till exempel pacman i Arch Linux och Manjaro, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. Ubuntu har även [Snap](https://snapcraft.io/docs), och [Flatpak](https://flatpak.org/) fungerar i de flesta Linuxdistributioner. Se [apt i Debian-wikin](https://wiki.debian.org/Apt).
+[^systempaket]: Frivillig fördjupning: apt är pakethanteraren i Debian och Ubuntu och installerar program för hela systemet. Andra system har egna pakethanterare, till exempel pacman i Arch Linux och Manjaro, dnf i Fedora, 🌐⭐ [Homebrew](https://brew.sh/) i macOS och 📖⭐ [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. Ubuntu har även 🌐⭐ [Snap](https://snapcraft.io/docs), och 🌐⭐ [Flatpak](https://flatpak.org/) fungerar i de flesta Linuxdistributioner. Se 🌐⭐ [apt i Debian-wikin](https://wiki.debian.org/Apt).
 
-[^docker-ubuntu]: Ubuntus eget paket är ofta en äldre version. Kommandona följer [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Tidigare lades nyckeln till med `apt-key`, som numera är avvecklat.
+[^docker-ubuntu]: Ubuntus eget paket är ofta en äldre version. Kommandona följer 📖 [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Tidigare lades nyckeln till med `apt-key`, som numera är avvecklat.
 
 [^compose-plugin]: Compose installeras som tillägget `docker-compose-plugin` och uppdateras med övriga paket. Tidigare laddades Compose ned manuellt till `~/.docker/cli-plugins/`.
 
-[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
+[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se 📖 [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
-[^node-version]: Ubuntus paket innehåller ofta en äldre version av Node.js. Behöver du en aktuell LTS-version, se [Download Node.js](https://nodejs.org/en/download).
+[^node-version]: Ubuntus paket innehåller ofta en äldre version av Node.js. Behöver du en aktuell LTS-version, se 📖 [Download Node.js](https://nodejs.org/en/download).
 
-[^w3techs]: Se [Usage statistics and market share of Linux for websites](https://w3techs.com/technologies/details/os-linux) på W3Techs.
+[^w3techs]: Se 🌐 [Usage statistics and market share of Linux for websites](https://w3techs.com/technologies/details/os-linux) på W3Techs.
 
-[^proxy-headers]: Se [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/).
+[^proxy-headers]: Se 📖 [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/).
 
 [^https-port]: Äldre versioner av docker-lemp öppnade även port 443 och monterade `./config/ssl`. Ta bort de raderna om de finns.
 
-[^env]: Se [Compose om variabelinterpolering](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [MariaDB:s avbildning](https://hub.docker.com/_/mariadb).
+[^env]: Se 📖 [Compose om variabelinterpolering](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 💻 [MariaDB:s avbildning](https://hub.docker.com/_/mariadb).
 
-[^test-doman]: Tidigare användes domäner som slutar på `.local`. De är reserverade för mDNS ([RFC 6762](https://www.rfc-editor.org/rfc/rfc6762)) och kan krocka med tjänster som Avahi. `.test` är reserverad för test och används aldrig på internet ([RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).
+[^test-doman]: Tidigare användes domäner som slutar på `.local`. De är reserverade för mDNS (📖 [RFC 6762](https://www.rfc-editor.org/rfc/rfc6762)) och kan krocka med tjänster som Avahi. `.test` är reserverad för test och används aldrig på internet (📖 [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).

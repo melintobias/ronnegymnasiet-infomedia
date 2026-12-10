@@ -25,14 +25,14 @@ Har din EV3 redan leJOS installerat går du vidare till [Parkoppla datorn med EV
 
 1. Skaffa ett microSD-kort på 2–32 GB. EV3 kan inte använda SDXC-kort.[^sd]
 2. Radera kortet och formatera det med en FAT32-partition. På en Mac använder du Skivverktyg och formatet **MS-DOS (FAT)**.
-3. Hämta leJOS för macOS, `leJOS_EV3_0.9.1-beta.tar.gz`, från [leJOS-projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/).[^version]
+3. Hämta leJOS för macOS, `leJOS_EV3_0.9.1-beta.tar.gz`, från 💻 [leJOS-projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/).[^version]
 4. Packa upp arkivet på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
 5. Packa sedan upp `lejosimage.zip`, som ligger i den uppackade katalogen.
 
    ![Finder visar katalogen leJOS_EV3_0.9.0-beta med lejosimage.zip och den uppackade katalogen lejosimage. Den innehåller filerna boot.scr, lejos, lejosimage.bz2, rootfs.cpio.gz, uImage och version.](../.img/01-introduktion/installera-lejos-pa-ev3-lejosimage.png)
 
 6. Kopiera alla filer i katalogen `lejosimage`, som är markerade på bilden, till microSD-kortets rot.
-7. Hämta Oracles Java-miljö för EV3 från [Oracle Java för LEGO Mindstorms EV3](https://java.com/legomindstorms). Du behöver ett gratis Oracle-konto. Originalet använde filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz` eller en senare version. Välj inte en fil som börjar med `ejdk-8`.[^java8]
+7. Hämta Oracles Java-miljö för EV3 från 🌐 [Oracle Java för LEGO Mindstorms EV3](https://java.com/legomindstorms). Du behöver ett gratis Oracle-konto. Originalet använde filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz` eller en senare version. Välj inte en fil som börjar med `ejdk-8`.[^java8]
 8. Kopiera filen du hämtade till microSD-kortets rot. Packa inte upp den.
 9. Sätt in kortet i EV3-enheten och starta den. Efter ungefär åtta minuter är installationen klar.[^start]
 
@@ -67,14 +67,14 @@ Parkopplingen gör att du kan föra över program trådlöst med Bluetooth till 
 
 Avsnittet visar hur motorer, sensorer och annat kan hanteras. Börja med [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md) om du ska lära dig programmera roboten.
 
-Programmet i originalet kör roboten framåt och reagerar på ultraljudssensorn, färgsensorn och trycksensorn. Det finns i en uppdaterad version som [Sensorer.java](kod/lejos-ev3/Sensorer.java).[^program] Sensorerna och motorerna kan vara anslutna till andra portar än i koden.
+Programmet i originalet kör roboten framåt och reagerar på ultraljudssensorn, färgsensorn och trycksensorn. Det finns i en uppdaterad version som 💻 [Sensorer.java](kod/lejos-ev3/Sensorer.java).[^program] Sensorerna och motorerna kan vara anslutna till andra portar än i koden.
 
 1. Skapa ett nytt **leJOS EV3 Project**.
 2. Skapa en ny klass och klistra in koden.
 3. Anslut datorn till EV3 med Bluetooth.
 4. Välj **Run As → leJOS EV3 Program**. Fungerar inte det kan du välja **Run Configurations…** Be läraren eller en kamrat om hjälp med inställningarna.
 
-Originalprogrammet läste också av en gyrosensor och skrev ut vinkeln. [Gyro.java](kod/lejos-ev3/Gyro.java) visar vinkeln från en gyrosensor på **S2** på displayen tills du trycker på mittknappen.
+Originalprogrammet läste också av en gyrosensor och skrev ut vinkeln. 💻 [Gyro.java](kod/lejos-ev3/Gyro.java) visar vinkeln från en gyrosensor på **S2** på displayen tills du trycker på mittknappen.
 
 Några fler tips från originalet:
 
@@ -110,7 +110,7 @@ Med Java 8 behöver du skapa Java-miljön för EV3 själv.[^java8]
 
 1. Skaffa ett microSD-kort på 2–32 GB. EV3 kan inte använda SDXC-kort.
 2. Radera kortet och formatera det med en FAT32-partition. På en Mac använder du Skivverktyg och formatet **MS-DOS (FAT)**.
-3. Hämta leJOS för macOS, `leJOS_EV3_0.9.1-beta.tar.gz`, från [leJOS-projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/).
+3. Hämta leJOS för macOS, `leJOS_EV3_0.9.1-beta.tar.gz`, från 💻 [leJOS-projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/).
 4. Packa upp arkivet på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
 5. Packa sedan upp `lejosimage.zip`. Se bilden under [Installera leJOS på EV3](#installera-lejos-på-ev3).
 6. Kopiera alla filer i katalogen `lejosimage` till microSD-kortets rot.
@@ -139,18 +139,18 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) beskriver hur microSD-kortet förbereds.
-- [leJOS guide för Eclipse-tillägget](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/) beskriver installationen av tillägget.
+- 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) beskriver hur microSD-kortet förbereds.
+- 💻 [leJOS guide för Eclipse-tillägget](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/) beskriver installationen av tillägget.
 
-[^sd]: [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/): ”a blank SD card of at least 2GB and no more than 32GB. SDXC cards are not supported by the EV3 hardware.”
+[^sd]: 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/): ”a blank SD card of at least 2GB and no more than 32GB. SDXC cards are not supported by the EV3 hardware.”
 
-[^version]: Originalet hänvisade till `leJOS_EV3_0.9.0-beta.tar.gz` eller den senaste versionen. Version 0.9.1-beta från november 2015 är den senaste på [projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/). Bilden av `lejosimage` visar version 0.9.0-beta.
+[^version]: Originalet hänvisade till `leJOS_EV3_0.9.0-beta.tar.gz` eller den senaste versionen. Version 0.9.1-beta från november 2015 är den senaste på 💻 [projektets nedladdningssida](https://sourceforge.net/projects/ev3.lejos.p/files/). Bilden av `lejosimage` visar version 0.9.0-beta.
 
-[^java8]: I originalet stod det att det var lite krångligare att installera stöd för Java 8, men att det gick enligt bilagan eller [Setting up leJOS-0.9 with Java 8](http://gjf2a.blogspot.com/2015/05/setting-up-lejos-09-with-java-8.html). Enligt Oracle, som citeras i samma blogginlägg, finns inga färdiga Java-miljöer för inbyggda system från och med Java SE Embedded 8. Därför skapas miljön med `jrecreate`. Originalet länkade till Oracles nedladdningssida för Java SE Embedded. [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) hänvisar till [java.com/legomindstorms](https://java.com/legomindstorms).
+[^java8]: I originalet stod det att det var lite krångligare att installera stöd för Java 8, men att det gick enligt bilagan eller 🌐 [Setting up leJOS-0.9 with Java 8](http://gjf2a.blogspot.com/2015/05/setting-up-lejos-09-with-java-8.html). Enligt Oracle, som citeras i samma blogginlägg, finns inga färdiga Java-miljöer för inbyggda system från och med Java SE Embedded 8. Därför skapas miljön med `jrecreate`. Originalet länkade till Oracles nedladdningssida för Java SE Embedded. 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) hänvisar till 🌐 [java.com/legomindstorms](https://java.com/legomindstorms).
 
-[^start]: Vid första starten delar leJOS upp kortet i nya partitioner. Det tar ungefär åtta minuter enligt [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/).
+[^start]: Vid första starten delar leJOS upp kortet i nya partitioner. Det tar ungefär åtta minuter enligt 💻 [leJOS installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/).
 
-[^tillagg]: Du kan också installera tillägget via **Help → Install New Software** med adressen `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3`, enligt [leJOS guide för Eclipse-tillägget](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/).
+[^tillagg]: Du kan också installera tillägget via **Help → Install New Software** med adressen `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3`, enligt 💻 [leJOS guide för Eclipse-tillägget](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/).
 
 [^installningar]: På Windows och Linux finns inställningarna under **Window → Preferences**.
 

@@ -12,12 +12,12 @@ _Webbutveckling 2 · Moment 5 · SvelteKit och API_
 
 ### Filmer
 
-- [8. Logikblock i Svelte](https://youtu.be/e4v14s8loEs). Filmen går igenom villkor, listor och asynkrona block.
-- [9. Projekt API World](https://youtu.be/f7RV8nBOGi0). Filmen introducerar projektstrukturen och World-API:et.
-- [Genomgång av API World](https://youtu.be/75tENV0764I). Filmen visar hur projektets komponenter och sidor hänger ihop.
-- [10. Route-parametrar i SvelteKit](https://youtu.be/8og3HZtC768). Filmen visar hur en landskod i sökvägen når nästa sida.
-- [11. Formulär och fetch med POST](https://youtu.be/i8UChL5A-u0). Filmen visar hur formulärdata skickas till ett API.
-- [12. Docker med SvelteKit och PHP](https://youtu.be/5LxAILvKqpw). Filmen visar kursens Docker-miljö för SvelteKit och en PHP-backend.
+- 🎞️ [8. Logikblock i Svelte](https://youtu.be/e4v14s8loEs). Filmen går igenom villkor, listor och asynkrona block.
+- 🎞️ [9. Projekt API World](https://youtu.be/f7RV8nBOGi0). Filmen introducerar projektstrukturen och World-API:et.
+- 🎞️ [Genomgång av API World](https://youtu.be/75tENV0764I). Filmen visar hur projektets komponenter och sidor hänger ihop.
+- 🎞️ [10. Route-parametrar i SvelteKit](https://youtu.be/8og3HZtC768). Filmen visar hur en landskod i sökvägen når nästa sida.
+- 🎞️ [11. Formulär och fetch med POST](https://youtu.be/i8UChL5A-u0). Filmen visar hur formulärdata skickas till ett API.
+- 🎞️ [12. Docker med SvelteKit och PHP](https://youtu.be/5LxAILvKqpw). Filmen visar kursens Docker-miljö för SvelteKit och en PHP-backend.
 
 ### Dokument
 
@@ -25,5 +25,5 @@ _Webbutveckling 2 · Moment 5 · SvelteKit och API_
 
 ### Kod och filer
 
-- [API World](kod/api-world/README.md). Projektet visar länder med två sätt att läsa in data.
-- [Docker-mall för SvelteKit och PHP](https://github.com/ByHe/docker-lemp-sveltekit). Mallen innehåller Compose-konfigurationen och tjänsterna som används i kapitel 3.5.
+- 💻 [API World](kod/api-world/README.md). Projektet visar länder med två sätt att läsa in data.
+- 💻 [Docker-mall för SvelteKit och PHP](https://github.com/ByHe/docker-lemp-sveltekit). Mallen innehåller Compose-konfigurationen och tjänsterna som används i kapitel 3.5.

@@ -1,12 +1,12 @@
 # pagecontroller – startmall
 
-Startmall till [Mallar, sessioner och filhantering](../../mallar-och-sessioner.md) och [uppgifterna](../../uppgifter.md) i moment 3. Mallen bygger på [Henrik Bygrens pagecontroller](https://github.com/ByHe/pagecontroller/tree/2ad149199781cf7cbdc91c26deeeea7fb2630428).
+Startmall till [Mallar, sessioner och filhantering](../../mallar-och-sessioner.md) och [uppgifterna](../../uppgifter.md) i moment 3. Mallen bygger på 💻 [Henrik Bygrens pagecontroller](https://github.com/ByHe/pagecontroller/tree/2ad149199781cf7cbdc91c26deeeea7fb2630428).
 
 Mallen är en vanlig webbplats där varje sida innehåller hela layouten. I momentet gör du om den så att `index.php` länkar in sidhuvud, meny, sidfot och sidinnehåll med `include`.
 
 ## Kör mallen
 
-1. Hämta [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
+1. Hämta 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
 2. Kopiera innehållet i mappen `www/public` här till `www/public` i docker-lemp-v-2.x. Ersätt den befintliga `index.php`.
 3. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
 

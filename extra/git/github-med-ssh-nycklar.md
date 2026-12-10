@@ -17,7 +17,7 @@ taggar: [git, github, ssh]
 
 _Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Med en SSH-nyckel kan datorn ansluta till GitHub utan att du loggar in varje gång. Du skapar ett nyckelpar: en privat nyckel som stannar på datorn och en publik nyckel som du lägger in på GitHub. Gör stegen en gång för varje dator du använder. [GitHub om SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh).
+Med en SSH-nyckel kan datorn ansluta till GitHub utan att du loggar in varje gång. Du skapar ett nyckelpar: en privat nyckel som stannar på datorn och en publik nyckel som du lägger in på GitHub. Gör stegen en gång för varje dator du använder. 📖 [GitHub om SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh).
 
 Skriv kommandona i Bash: terminalen i Linux och macOS eller Git Bash i Windows. Git Bash följer med Git for Windows.
 
@@ -48,7 +48,7 @@ Skriv kommandona i Bash: terminalen i Linux och macOS eller Git Bash i Windows. 
 
    `id_ed25519` är den privata nyckeln, som du aldrig delar. `id_ed25519.pub` är den publika nyckeln, som du lägger in på GitHub.[^rsa]
 
-[GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+📖 [GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
 ## Ange vilken nyckel som ska användas
 
@@ -68,7 +68,7 @@ Host github.com
   IdentitiesOnly yes
 ```
 
-Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att SSH bara använder den angivna nyckeln mot GitHub. Det behövs särskilt om du har flera nycklar eller har gett nyckeln ett eget namn. [ssh_config](https://man.openbsd.org/ssh_config).
+Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att SSH bara använder den angivna nyckeln mot GitHub. Det behövs särskilt om du har flera nycklar eller har gett nyckeln ett eget namn. 🌐 [ssh_config](https://man.openbsd.org/ssh_config).
 
 ## Lägg in nyckeln på GitHub
 
@@ -89,7 +89,7 @@ Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att
 
    ![GitHubs formulär Add new SSH Key med titeln Bärbar skoldator, nyckeltypen Authentication Key och en publik ed25519-nyckel i fältet Key.](../.img/git/github-med-ssh-nycklar-ny-nyckel.png)
 
-[GitHub om att lägga till en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+📖 [GitHub om att lägga till en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
 ## Testa anslutningen
 
@@ -97,13 +97,13 @@ Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att
 ssh -T git@github.com
 ```
 
-Första gången frågar SSH om du litar på servern och visar dess fingeravtryck. Jämför det med [GitHubs fingeravtryck](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) och svara `yes`. Om allt fungerar svarar GitHub:
+Första gången frågar SSH om du litar på servern och visar dess fingeravtryck. Jämför det med 📖 [GitHubs fingeravtryck](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) och svara `yes`. Om allt fungerar svarar GitHub:
 
 ```text
 Hi användarnamn! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-[GitHub om att testa anslutningen](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection).
+📖 [GitHub om att testa anslutningen](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection).
 
 ## Koppla ett projekt till GitHub
 
@@ -123,9 +123,9 @@ Hi användarnamn! You've successfully authenticated, but GitHub does not provide
    git push -u origin main
    ```
 
-   `git branch -M main` ser till att grenen heter `main`.[^main] [GitHub om att lägga till ett lokalt projekt](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
+   `git branch -M main` ser till att grenen heter `main`.[^main] 📖 [GitHub om att lägga till ett lokalt projekt](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -133,8 +133,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [GitHub om SSH-felsökning](https://docs.github.com/en/authentication/troubleshooting-ssh) går igenom vanliga fel, till exempel *Permission denied (publickey)*.
+- 📖 [GitHub om SSH-felsökning](https://docs.github.com/en/authentication/troubleshooting-ssh) går igenom vanliga fel, till exempel *Permission denied (publickey)*.
 
-[^agent]: Med lösenfras behöver du skriva den när nyckeln används. En ssh-agent kan komma ihåg lösenfrasen så att du bara anger den en gång per inloggning; se [GitHub om lösenfraser](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases).
+[^agent]: Med lösenfras behöver du skriva den när nyckeln används. En ssh-agent kan komma ihåg lösenfrasen så att du bara anger den en gång per inloggning; se 📖 [GitHub om lösenfraser](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases).
 [^rsa]: Äldre guider skapar RSA-nycklar med `ssh-keygen -t rsa`. Ed25519 ger korta nycklar och är förstahandsvalet i GitHubs guide, som anger `-t rsa -b 4096` för äldre system utan stöd för Ed25519.
-[^main]: Git döper fortfarande den första grenen till `master` om inget annat är inställt, medan GitHub använder `main` för nya repon sedan oktober 2020. Se [git init](https://git-scm.com/docs/git-init) och [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/).
+[^main]: Git döper fortfarande den första grenen till `master` om inget annat är inställt, medan GitHub använder `main` för nya repon sedan oktober 2020. Se 📖 [git init](https://git-scm.com/docs/git-init) och 🌐 [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/).

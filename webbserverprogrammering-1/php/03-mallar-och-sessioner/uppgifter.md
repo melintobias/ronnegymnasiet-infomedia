@@ -32,7 +32,7 @@ Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du bör
 
 ### Uppgift 1
 
-Utgå från startmallen [pagecontroller](kod/pagecontroller/README.md) med tillhörande stilmall. Länka in sidorna på det sätt som beskrivs i [Länka in sidor i en mall](mallar-och-sessioner.md#länka-in-sidor-i-en-mall). Använd en page controller som styr innehållet via menyn.
+Utgå från startmallen 💻 [pagecontroller](kod/pagecontroller/README.md) med tillhörande stilmall. Länka in sidorna på det sätt som beskrivs i [Länka in sidor i en mall](mallar-och-sessioner.md#länka-in-sidor-i-en-mall). Använd en page controller som styr innehållet via menyn.
 
 ### Uppgift 2
 
@@ -75,6 +75,6 @@ Använd det du lärde dig om klasser och filer i [Klasser och objekt](../02-mer-
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^lagar]: Utgå till exempel från lagen om elektronisk kommunikation (2022:482) och dataskyddsförordningen (GDPR). [Post- och telestyrelsen](https://pts.se/sv/bransch/regler/lagar/lag-om-elektronisk-kommunikation/kakor-cookies/) och [Integritetsskyddsmyndigheten](https://www.imy.se/) har vägledning.
+[^lagar]: Utgå till exempel från lagen om elektronisk kommunikation (2022:482) och dataskyddsförordningen (GDPR). 🌐 [Post- och telestyrelsen](https://pts.se/sv/bransch/regler/lagar/lag-om-elektronisk-kommunikation/kakor-cookies/) och 🌐 [Integritetsskyddsmyndigheten](https://www.imy.se/) har vägledning.
 
-[^stripslashes]: Tidigare användes även `stripslashes()` och `strip_tags()`. `stripslashes()` behövdes när PHP automatiskt lade till bakåtsnedstreck i formulärdata (_magic quotes_), en funktion som togs bort i PHP 5.4. `strip_tags()` skyddar inte pålitligt mot XSS. Se [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php).
+[^stripslashes]: Tidigare användes även `stripslashes()` och `strip_tags()`. `stripslashes()` behövdes när PHP automatiskt lade till bakåtsnedstreck i formulärdata (_magic quotes_), en funktion som togs bort i PHP 5.4. `strip_tags()` skyddar inte pålitligt mot XSS. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 📖 [`strip_tags()`](https://www.php.net/manual/en/function.strip-tags.php).

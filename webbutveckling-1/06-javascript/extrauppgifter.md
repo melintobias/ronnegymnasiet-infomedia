@@ -103,7 +103,7 @@ Uppgifterna ger extra träning på det som tas upp i [genomgången](dom-och-java
 
 **Förväntat resultat:** Det första klicket visar texten. Nästa klick döljer den och så vidare.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -111,6 +111,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [MDN om attributet hidden](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden) visar ett annat sätt att dölja och visa element med JavaScript.
+- 📖 [MDN om attributet hidden](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden) visar ett annat sätt att dölja och visa element med JavaScript.
 
 [^aldre]: Originalet byggde uppgifterna på `getElementById()`, egenskaper som `onclick`, `innerHTML` och `innerText`. [Genomgången](dom-och-javascript.md) förklarar varför uppgifterna nu använder `querySelector()`, `addEventListener()` och `textContent`.

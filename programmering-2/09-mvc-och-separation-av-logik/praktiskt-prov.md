@@ -41,7 +41,7 @@ Klassen `Test` får du gärna använda för att testa olika saker. Gör det för
 
 ### Uppgift 1
 
-Hämta [startprojektet](kod/mvc-prov/) och öppna det i din utvecklingsmiljö. Källkoden ligger i `src` och bilderna i `resources`. Lägg till båda mapparna som källmappar och lägg till spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar).[^stomme]
+Hämta 💻 [startprojektet](kod/mvc-prov/) och öppna det i din utvecklingsmiljö. Källkoden ligger i `src` och bilderna i `resources`. Lägg till båda mapparna som källmappar och lägg till spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar).[^stomme]
 
 Döp om projektet till `MVC-OOP-Prov-Namn`, där `Namn` är ditt namn.
 
@@ -111,4 +111,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^stomme]: Startprojektet kompilerar inte förrän du har gjort uppgift 2 och 4, eftersom `Entity` och fälten i `GameController` är ofullständiga. Paketen heter `game`, `game.model` och `game.controller` i stället för originalets `se.egy.game`. Spelloopen sover en millisekund mellan bilderna i stället för att belasta processorn till 100 procent. Originalets oanvända typsnitt och bild ingår inte.
 
-[^javadoc]: [Oracles guide till Javadoc-kommentarer](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html).
+[^javadoc]: 🌐 [Oracles guide till Javadoc-kommentarer](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html).

@@ -37,7 +37,7 @@ Skriv om konstruktorfunktionerna i `model.js` till `class`-deklarationer. Flytta
 
 ## Efter film 4 eller 5
 
-Utgå från spelet som du byggt efter filmerna. Kursens [AlienAttack-mall](kod/alienattack/index.html) innehåller tomma funktioner för bland annat uppdatering och rendering. Om du börjar med den behöver du först lägga till figurerna, rita dem och få uppdateringen att fungera.
+Utgå från spelet som du byggt efter filmerna. Kursens 💻 [AlienAttack-mall](kod/alienattack/index.html) innehåller tomma funktioner för bland annat uppdatering och rendering. Om du börjar med den behöver du först lägga till figurerna, rita dem och få uppdateringen att fungera.
 
 ### Uppgift 4
 
@@ -68,7 +68,7 @@ Ge `Sprite` de publika egenskaperna `dx` och `dy` i konstruktorn. De anger röre
 | `draw(ctx)`       | Ritar figuren på ritytan med den angivna 2D-kontexten.                           |
 | `move(deltaTime)` | Uppdaterar figurens position utifrån riktningen och antalet sekunder sedan förra bildrutan. |
 
-Ändra `load.js` så att bildrutans tidsstämpel tas emot av återanropet till `requestAnimationFrame`. Beräkna skillnaden mot föregående tidsstämpel och dela millisekunderna med 1 000 före anropet till `move`. Anropa `draw` när spelloopen ritar om figurerna. [HTML-standarden om animationsbildrutor](https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames).
+Ändra `load.js` så att bildrutans tidsstämpel tas emot av återanropet till `requestAnimationFrame`. Beräkna skillnaden mot föregående tidsstämpel och dela millisekunderna med 1 000 före anropet till `move`. Anropa `draw` när spelloopen ritar om figurerna. 📖 [HTML-standarden om animationsbildrutor](https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames).
 
 ## Läs mer
 
@@ -76,9 +76,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [Kod till film 4.1](kod/film-41/index.html). Här finns startkoden till den första filmen.
-- [Kod till film 4.2](kod/film-42/index.html). Här finns koden till den andra filmen.
-- [Kod till film 4.3](kod/film-43/view.html). Här finns koden till den tredje filmen.
-- [Kodmall till AlienAttack](kod/alienattack/index.html). Mallen är utgångspunkt för de senare speluppgifterna.
+- 💻 [Kod till film 4.1](kod/film-41/index.html). Här finns startkoden till den första filmen.
+- 💻 [Kod till film 4.2](kod/film-42/index.html). Här finns koden till den andra filmen.
+- 💻 [Kod till film 4.3](kod/film-43/view.html). Här finns koden till den tredje filmen.
+- 💻 [Kodmall till AlienAttack](kod/alienattack/index.html). Mallen är utgångspunkt för de senare speluppgifterna.
 
-[^variabler]: Originalet föreslog `let` för alla tidigare `var`-deklarationer. Se [MDN:s guide om deklarationer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations) för hur `let`, `const` och `var` skiljer sig.
+[^variabler]: Originalet föreslog `let` för alla tidigare `var`-deklarationer. Se 📖 [MDN:s guide om deklarationer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations) för hur `let`, `const` och `var` skiljer sig.

@@ -12,15 +12,15 @@ _{{Kursnamn}} · Moment {{Momentnummer}} · {{Momentnamn}}_
 
 ## Läs mer
 
-<!-- Samla länkar som gäller hela momentet. Utelämna grupper som saknar länkar. -->
+<!-- Samla länkar som gäller hela momentet. Utelämna grupper som saknar länkar. Välj länkmarkör enligt CONTRIBUTING.md. -->
 
 ### Filmer
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad filmen tar upp.}}
+- 🎞️ [{{Länktitel}}]({{länkmål}}) {{Beskriv vad filmen tar upp.}}
 
 ### Presentationer
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad presentationen tar upp.}}
+- 📊 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad presentationen tar upp.}}
 
 ### Dokument
 
@@ -28,8 +28,8 @@ _{{Kursnamn}} · Moment {{Momentnummer}} · {{Momentnamn}}_
 
 ### Kod och filer
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad koden eller filen innehåller.}}
+- 💻 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad koden eller filen innehåller.}}
 
 ### Externa resurser
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad resursen tar upp.}}
+- 🌐 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad resursen tar upp.}}

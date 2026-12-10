@@ -14,15 +14,15 @@ Planeringen följer [kursplaneringen för {{period}}](planering.md).
 
 ## Läs mer
 
-<!-- Utelämna grupper som saknar länkar. -->
+<!-- Utelämna grupper som saknar länkar. Välj länkmarkör enligt CONTRIBUTING.md. -->
 
 ### Filmer
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad filmen tar upp.}}
+- 🎞️ [{{Länktitel}}]({{länkmål}}) {{Beskriv vad filmen tar upp.}}
 
 ### Presentationer
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad presentationen tar upp.}}
+- 📊 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad presentationen tar upp.}}
 
 ### Dokument
 
@@ -30,8 +30,8 @@ Planeringen följer [kursplaneringen för {{period}}](planering.md).
 
 ### Kod och filer
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad koden eller filen innehåller.}}
+- 💻 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad koden eller filen innehåller.}}
 
 ### Externa resurser
 
-- [{{Länktitel}}]({{länkmål}}) {{Beskriv vad resursen tar upp.}}
+- 🌐 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad resursen tar upp.}}

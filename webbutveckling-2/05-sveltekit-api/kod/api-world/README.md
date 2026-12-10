@@ -15,4 +15,4 @@ API:et använder undervisningsdata från databasen World. Folkmängderna beskriv
 
 ## Flaggor
 
-Hämta [kursens flaggarkiv](https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz) om du vill visa flaggor. Packa upp arkivet och lägg WebP-filerna i `src/lib/flags` innan du startar eller bygger projektet.
+Hämta 💻 [kursens flaggarkiv](https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz) om du vill visa flaggor. Packa upp arkivet och lägg WebP-filerna i `src/lib/flags` innan du startar eller bygger projektet.

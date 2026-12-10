@@ -65,7 +65,7 @@ Skriv en konstruktor med parametrarna `Image image, double xPos, double yPos, in
 
 ### Uppgift 6. Flytta ett skepp
 
-↗ Lägg [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i projektets resursmapp. Skapa `ShipEntity` som ärver från `Entity`. Ge den samma konstruktortyper som `Entity` och skicka argumenten vidare med `super`.
+↗ Lägg 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i projektets resursmapp. Skapa `ShipEntity` som ärver från `Entity`. Ge den samma konstruktortyper som `Entity` och skicka argumenten vidare med `super`.
 
 Implementera `move()` så att positionen i x-led ökar med riktningen `dx` multiplicerad med hastigheten `speed`. Lägg vid behov till åtkomstmetoder i `Entity`. Ändra spelkoden så att `player` refererar till en `ShipEntity` med skeppets bild. Sätt riktningen till −1 för vänster, 1 för höger och 0 när du vill stanna. Anropa `move()` vid varje uppdatering och kontrollera att skeppet kan röra sig i båda riktningarna och stanna.
 
@@ -75,6 +75,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Ellipsens omkrets i NIST:s Digital Library of Mathematical Functions](https://dlmf.nist.gov/19.9.E10) beskriver Ramanujans approximation och en korrektion för mycket avlånga ellipser.
+- 🌐 [Ellipsens omkrets i NIST:s Digital Library of Mathematical Functions](https://dlmf.nist.gov/19.9.E10) beskriver Ramanujans approximation och en korrektion för mycket avlånga ellipser.
 
 [^ellips]: Formeln i originalets export var ofullständig. Approximationen här ger cirkelns vanliga omkrets när halvaxlarna är lika långa.

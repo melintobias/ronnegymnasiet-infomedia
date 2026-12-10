@@ -65,7 +65,7 @@ När startklassen tillhandahåller vyn går det att ändra hur fönstret skapas 
 
 ## Bygg en egen vy
 
-Det körbara exemplet använder [GameView.java](kod/mvc-spel/GameView.java), [GameController.java](kod/mvc-spel/GameController.java) och [Game.java](kod/mvc-spel/Game.java). Kopiera dem tillsammans med [Entity.java](../06-spelprogrammering-del-2/kod/rymdskepp/Entity.java) och [ShipEntity.java](../06-spelprogrammering-del-2/kod/rymdskepp/ShipEntity.java) till samma källkodsmapp i ett Java-projekt. Lägg till spelbiblioteket för `se.egy.graphics.Drawable` och använd samma [bildresurs och resurssökväg som i moment 6](../06-spelprogrammering-del-2/spelprogrammering.md#starta-exemplet). Kör `Game`.
+Det körbara exemplet använder 💻 [GameView.java](kod/mvc-spel/GameView.java), 💻 [GameController.java](kod/mvc-spel/GameController.java) och 💻 [Game.java](kod/mvc-spel/Game.java). Kopiera dem tillsammans med 💻 [Entity.java](../06-spelprogrammering-del-2/kod/rymdskepp/Entity.java) och 💻 [ShipEntity.java](../06-spelprogrammering-del-2/kod/rymdskepp/ShipEntity.java) till samma källkodsmapp i ett Java-projekt. Lägg till spelbiblioteket för `se.egy.graphics.Drawable` och använd samma [bildresurs och resurssökväg som i moment 6](../06-spelprogrammering-del-2/spelprogrammering.md#starta-exemplet). Kör `Game`.
 
 ### Fönstret och inkapslingen
 
@@ -87,8 +87,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [BufferStrategy](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/image/BufferStrategy.html) beskriver hur ritbuffertar visas och hur programmet hanterar återställda och förlorade buffertar.
-- [Canvas.createBufferStrategy](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Canvas.html#createBufferStrategy(int)) förklarar hur buffertstrategin väljs.
+- 📖 [BufferStrategy](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/image/BufferStrategy.html) beskriver hur ritbuffertar visas och hur programmet hanterar återställda och förlorade buffertar.
+- 📖 [Canvas.createBufferStrategy](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Canvas.html#createBufferStrategy(int)) förklarar hur buffertstrategin väljs.
 
 [^drawable]: Originalet föreslog ett nytt gränssnitt med samma namn och metod som bibliotekets. Java skiljer typer åt med bland annat paketnamnet, så de befintliga figurklasserna skulle behöva byta import. Exemplet återanvänder bibliotekets gränssnitt.
 [^buffert]: Originalet började med `Canvas.getGraphics()`. Det här exemplet ritar via `BufferStrategy` direkt. `show` kan kopiera buffertens innehåll eller växla vilken buffert som visas, beroende på miljön.

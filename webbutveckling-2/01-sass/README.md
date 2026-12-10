@@ -16,11 +16,11 @@ _Webbutveckling 2 · Moment 1 · Sass_
 
 ### Filmer
 
-- [HTML 5](https://youtu.be/64cX01eT9xg): Repetition av HTML5 från Webbutveckling 1.
+- 🎞️ [HTML 5](https://youtu.be/64cX01eT9xg): Repetition av HTML5 från Webbutveckling 1.
 
 ### Presentationer
 
-- [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
+- 📊 [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
 
 ### Dokument
 
@@ -29,4 +29,4 @@ _Webbutveckling 2 · Moment 1 · Sass_
 
 ### Externa resurser
 
-- [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass med exempel på variabler, nästling, partials, moduler, mixins och arv.
+- 📖 [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass med exempel på variabler, nästling, partials, moduler, mixins och arv.

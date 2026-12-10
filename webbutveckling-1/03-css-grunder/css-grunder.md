@@ -17,13 +17,13 @@ taggar: [css, lådmodellen, selektorer, typografi, färg, layout]
 
 _Webbutveckling 1 · Moment 3 · CSS-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-CSS (*Cascading Style Sheets*) styr hur HTML-elementen presenteras, till exempel typsnitt, färger, mellanrum och layout.[^css3] På svenska kallas en fil med CSS för en **stilmall**. CSS kan också animera element. Många effekter och menyer som tidigare krävde JavaScript går i dag att göra med CSS. Animeringar av exempelvis `transform` kan ofta köras av grafikprocessorn, vilket ger jämnare rörelser; se [MDN om prestanda för animeringar](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance).
+CSS (*Cascading Style Sheets*) styr hur HTML-elementen presenteras, till exempel typsnitt, färger, mellanrum och layout.[^css3] På svenska kallas en fil med CSS för en **stilmall**. CSS kan också animera element. Många effekter och menyer som tidigare krävde JavaScript går i dag att göra med CSS. Animeringar av exempelvis `transform` kan ofta köras av grafikprocessorn, vilket ger jämnare rörelser; se 📖 [MDN om prestanda för animeringar](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance).
 
 ## Progressiv förbättring
 
 I förra momentet byggde du en webbplats med enbart HTML. Den fungerade men såg enkel ut. Det är ett bra sätt att börja. En sida med välstrukturerad HTML fungerar i alla webbläsare, även i äldre och textbaserade. Därefter kan du förbättra upplevelsen i moderna webbläsare och på olika enheter.
 
-Arbetssättet kallas **progressiv förbättring** (*progressive enhancement*); se [MDN om progressiv förbättring](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement). CSS passar arbetssättet, eftersom webbläsaren hoppar över deklarationer som den inte förstår utan att visa något felmeddelande. Sidan fungerar då fortfarande, men utan just den effekten.
+Arbetssättet kallas **progressiv förbättring** (*progressive enhancement*); se 📖 [MDN om progressiv förbättring](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement). CSS passar arbetssättet, eftersom webbläsaren hoppar över deklarationer som den inte förstår utan att visa något felmeddelande. Sidan fungerar då fortfarande, men utan just den effekten.
 
 ### Webbplatsens ikon
 
@@ -38,11 +38,11 @@ Ange ikonen med ett `link`-element i `head`. Formatet kan vara ICO, PNG eller SV
 </head>
 ```
 
-Om sidan saknar en ikonlänk kan webbläsaren i stället hämta `/favicon.ico` från webbplatsens rot; se [HTML-standarden om ikoner](https://html.spec.whatwg.org/multipage/links.html#rel-icon). Du kan skapa en ICO-fil i exempelvis GIMP eller med [RealFaviconGenerator](https://realfavicongenerator.net/), som också tar fram ikoner i fler storlekar.
+Om sidan saknar en ikonlänk kan webbläsaren i stället hämta `/favicon.ico` från webbplatsens rot; se 📖 [HTML-standarden om ikoner](https://html.spec.whatwg.org/multipage/links.html#rel-icon). Du kan skapa en ICO-fil i exempelvis GIMP eller med 🌐 [RealFaviconGenerator](https://realfavicongenerator.net/), som också tar fram ikoner i fler storlekar.
 
 ## Regler och deklarationer
 
-En CSS-**regel** består av en **selektor** och ett **deklarationsblock** inom klammerparenteser. Selektorn väljer vilka element regeln gäller. Varje **deklaration** i blocket består av en **egenskap** och ett **värde**, åtskilda av kolon och avslutade med semikolon. [MDN om CSS-syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Introduction).
+En CSS-**regel** består av en **selektor** och ett **deklarationsblock** inom klammerparenteser. Selektorn väljer vilka element regeln gäller. Varje **deklaration** i blocket består av en **egenskap** och ett **värde**, åtskilda av kolon och avslutade med semikolon. 📖 [MDN om CSS-syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Syntax/Introduction).
 
 ```css
 p {
@@ -112,7 +112,7 @@ Undvik `style`-attribut. Stilen blandas då med innehållet och du måste ändra
 
 ## Lådmodellen
 
-Webbläsaren ritar varje element som en rektangulär låda. Lådan består av innehållet (*content*), utfyllnaden (*padding*), kantlinjen (*border*) och marginalen (*margin*) utanför kantlinjen. [MDN om lådmodellen](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction).
+Webbläsaren ritar varje element som en rektangulär låda. Lådan består av innehållet (*content*), utfyllnaden (*padding*), kantlinjen (*border*) och marginalen (*margin*) utanför kantlinjen. 📖 [MDN om lådmodellen](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction).
 
 ![Lådmodellen: innehållet omges av utfyllnad, kantlinje och marginal. Bredden och höjden mäts på innehållet.](../.img/03-css-grunder/css-grunder-ladmodellen.png)
 
@@ -134,7 +134,7 @@ section {
 }
 ```
 
-De kan också anges i kortform. Värdena gäller då i ordningen överkant, höger, underkant och vänster, alltså medurs med början uppifrån. [MDN om margin](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin).
+De kan också anges i kortform. Värdena gäller då i ordningen överkant, höger, underkant och vänster, alltså medurs med början uppifrån. 📖 [MDN om margin](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin).
 
 ```css
 section {
@@ -161,7 +161,7 @@ Marginalen ger avstånd till omgivande element eller till sidans kant. Rubriker 
 
 Som standard gäller `width` och `height` bara innehållet. Utfyllnad och kantlinje läggs till utanför. Två lådor med `width: 50%` och utfyllnad blir därför tillsammans bredare än föräldern. Den andra lådan hamnar då under den första, eller så måste besökaren rulla i sidled.
 
-Med `box-sizing: border-box` ingår utfyllnad och kantlinje i den angivna bredden och höjden. [MDN om box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing).
+Med `box-sizing: border-box` ingår utfyllnad och kantlinje i den angivna bredden och höjden. 📖 [MDN om box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing).
 
 ```css
 box-sizing: border-box;
@@ -195,7 +195,7 @@ h1 {
 
 ### Textstorlek
 
-Storlekar kan anges med absoluta eller relativa enheter. I CSS är `px` en referenspixel: 1px är definierad som 1/96 tum och motsvarar inte nödvändigtvis en fysisk skärmpixel. En mobil med högupplöst skärm använder flera skärmpixlar för varje CSS-pixel; se [CSS Values om absoluta längder](https://drafts.csswg.org/css-values-4/#absolute-lengths). Använd ändå gärna relativa enheter för text. De följer besökarens inställda textstorlek och gör det lättare att skala hela sidan.
+Storlekar kan anges med absoluta eller relativa enheter. I CSS är `px` en referenspixel: 1px är definierad som 1/96 tum och motsvarar inte nödvändigtvis en fysisk skärmpixel. En mobil med högupplöst skärm använder flera skärmpixlar för varje CSS-pixel; se 📖 [CSS Values om absoluta längder](https://drafts.csswg.org/css-values-4/#absolute-lengths). Använd ändå gärna relativa enheter för text. De följer besökarens inställda textstorlek och gör det lättare att skala hela sidan.
 
 | Enhet | Betydelse |
 | --- | --- |
@@ -205,7 +205,7 @@ Storlekar kan anges med absoluta eller relativa enheter. I CSS är `px` en refer
 | `rem` | Relativ till rotelementets (`html`) teckenstorlek. |
 | `%` | Procent. I `font-size` är den relativ till förälderns teckenstorlek. |
 
-[MDN om längdenheter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length).
+📖 [MDN om längdenheter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length).
 
 Webbläsarnas förinställda teckenstorlek är vanligen 16 px. Med `rem` blir 12 px då 12/16 = 0,75rem. För att räkna enklare kan du sätta teckenstorleken till 62,5 % på `html`. Då motsvarar 1rem 10 px, så länge besökaren inte har ändrat sin förinställda storlek.
 
@@ -236,7 +236,7 @@ Observera att CSS skriver decimaltal med punkt, som i `1.4rem`.
 
 ### Typsnitt
 
-Ange flera typsnitt i `font-family` och avsluta med en generisk typsnittsfamilj. Webbläsaren använder då familjens standardtypsnitt om inget av de namngivna typsnitten finns. [MDN om font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family).
+Ange flera typsnitt i `font-family` och avsluta med en generisk typsnittsfamilj. Webbläsaren använder då familjens standardtypsnitt om inget av de namngivna typsnitten finns. 📖 [MDN om font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family).
 
 | Generisk familj | Kännetecken | Exempel på typsnitt |
 | --- | --- | --- |
@@ -250,7 +250,7 @@ Typsnitt utan seriffer har länge ansetts lättast att läsa på skärm. På dag
 
 ### Kursiv och fet text
 
-`font-style` gör texten kursiv och `font-weight` gör den fet. [MDN om font-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-style) och [font-weight](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight).
+`font-style` gör texten kursiv och `font-weight` gör den fet. 📖 [MDN om font-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-style) och 📖 [font-weight](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight).
 
 ```css
 em {
@@ -303,7 +303,7 @@ p {
 
 ### Element i element
 
-Ibland ska ett element se annorlunda ut när det ligger i ett visst annat element, till exempel rubrikerna i en artikel. Skriv då det yttre elementet, ett mellanslag och det inre elementet. Selektorn kallas **ättlingskombinator** (*descendant combinator*). [MDN om ättlingskombinatorn](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator).
+Ibland ska ett element se annorlunda ut när det ligger i ett visst annat element, till exempel rubrikerna i en artikel. Skriv då det yttre elementet, ett mellanslag och det inre elementet. Selektorn kallas **ättlingskombinator** (*descendant combinator*). 📖 [MDN om ättlingskombinatorn](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Descendant_combinator).
 
 ```css
 article h2 {
@@ -316,7 +316,7 @@ Här får alla `h2` i en `article` ett annat utseende än övriga `h2`.
 
 ### Kantlinjer i tabeller
 
-Med `border-collapse: collapse` slås cellernas kantlinjer ihop till en enkel linje. [MDN om border-collapse](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-collapse).
+Med `border-collapse: collapse` slås cellernas kantlinjer ihop till en enkel linje. 📖 [MDN om border-collapse](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-collapse).
 
 ```css
 table {
@@ -375,7 +375,7 @@ body {
 
 ![Bakgrundsbilden placerad med värdena left top, right top, center center, left bottom och right bottom.](../.img/03-css-grunder/css-grunder-bakgrundsposition.png)
 
-Kortformen `background` samlar egenskaperna i en deklaration. [MDN om background](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background).
+Kortformen `background` samlar egenskaperna i en deklaration. 📖 [MDN om background](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background).
 
 ```css
 body {
@@ -387,7 +387,7 @@ body {
 
 ### Klasser
 
-En **klass** ger utvalda element ett eget utseende. Du väljer själv klassens namn. I stilmallen inleds klassens selektor med en punkt. [MDN om klasselektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors).
+En **klass** ger utvalda element ett eget utseende. Du väljer själv klassens namn. I stilmallen inleds klassens selektor med en punkt. 📖 [MDN om klasselektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors).
 
 ```css
 .warning {
@@ -417,7 +417,7 @@ p.warning {
 
 ### Id
 
-Ett **id** identifierar ett enda element och får bara förekomma en gång på sidan. Id används ofta för att hitta ett visst element med JavaScript eller för att länka till en del av sidan. I stilmallen inleds selektorn med `#`. [MDN om id-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/ID_selectors).
+Ett **id** identifierar ett enda element och får bara förekomma en gång på sidan. Id används ofta för att hitta ett visst element med JavaScript eller för att länka till en del av sidan. I stilmallen inleds selektorn med `#`. 📖 [MDN om id-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/ID_selectors).
 
 ```css
 #warning {
@@ -442,7 +442,7 @@ Använd en klass om flera element ska se likadana ut.
 
 ### Pseudoklasser
 
-En **pseudoklass** väljer ett element i ett visst tillstånd, till exempel en länk som besökaren har besökt eller pekar på. Skriv elementnamnet, ett kolon och pseudoklassen. [MDN om pseudoklasser](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes).
+En **pseudoklass** väljer ett element i ett visst tillstånd, till exempel en länk som besökaren har besökt eller pekar på. Skriv elementnamnet, ett kolon och pseudoklassen. 📖 [MDN om pseudoklasser](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes).
 
 ```css
 a {
@@ -470,9 +470,9 @@ a:active {
 
 Den första regeln anger det gemensamma utseendet för alla länkar. Länktexten byter sedan färg efter vad besökaren gör. Obesökta länkar är blå och besökta grå. Länken blir röd när muspekaren ligger över den och gul medan den klickas.
 
-Ange länkens pseudoklasser i ordningen `:link`, `:visited`, `:hover`, `:active`. Annars kan en senare regel ta över en tidigare; se [MDN om :link](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:link).
+Ange länkens pseudoklasser i ordningen `:link`, `:visited`, `:hover`, `:active`. Annars kan en senare regel ta över en tidigare; se 📖 [MDN om :link](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:link).
 
-Pseudoklasserna `:hover` och `:active` fungerar även på andra element. Till exempel blir en tabell lättare att läsa om raden under muspekaren får en annan bakgrundsfärg med `tr:hover`. Ge också länkar och knappar ett tydligt utseende när de har fokus från tangentbordet, till exempel med `:focus-visible`; se [MDN om :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible).
+Pseudoklasserna `:hover` och `:active` fungerar även på andra element. Till exempel blir en tabell lättare att läsa om raden under muspekaren får en annan bakgrundsfärg med `tr:hover`. Ge också länkar och knappar ett tydligt utseende när de har fokus från tangentbordet, till exempel med `:focus-visible`; se 📖 [MDN om :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible).
 
 ```css
 a:hover,
@@ -483,7 +483,7 @@ a:focus-visible {
 
 ### Pseudoelement
 
-Ett **pseudoelement** formger en del av ett element, till exempel den första bokstaven eller den första raden. Skriv elementnamnet, två kolon och pseudoelementet.[^kolon] [MDN om pseudoelement](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements).
+Ett **pseudoelement** formger en del av ett element, till exempel den första bokstaven eller den första raden. Skriv elementnamnet, två kolon och pseudoelementet.[^kolon] 📖 [MDN om pseudoelement](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements).
 
 ```css
 p {
@@ -504,7 +504,7 @@ Med reglerna ovan blir styckets första bokstav dubbelt så stor som den övriga
 
 ## Flytande element
 
-Egenskapen `float` får text och andra element att flyta runt exempelvis en bild.[^float] I exemplet nedan ligger bilden till höger och texten flyter runt den. Bilden har en ram och en marginal, så att texten inte hamnar ända intill. Texten är marginaljusterad. [MDN om float](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float).
+Egenskapen `float` får text och andra element att flyta runt exempelvis en bild.[^float] I exemplet nedan ligger bilden till höger och texten flyter runt den. Bilden har en ram och en marginal, så att texten inte hamnar ända intill. Texten är marginaljusterad. 📖 [MDN om float](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/float).
 
 ![En platshållarbild ligger till höger i en artikel. Tre stycken marginaljusterad text flyter runt bilden.](../.img/03-css-grunder/css-grunder-float.png)
 
@@ -535,7 +535,7 @@ Ett flytande element tas delvis ur det vanliga flödet. Om texten är kortare ä
 
 ![Sidfoten börjar direkt efter texten och hamnar delvis bakom den flytande bilden.](../.img/03-css-grunder/css-grunder-float-utan-clear.png)
 
-Ge sidfoten `clear: both`. Den hamnar då under alla flytande element. [MDN om clear](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clear).
+Ge sidfoten `clear: both`. Den hamnar då under alla flytande element. 📖 [MDN om clear](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clear).
 
 ```css
 footer {
@@ -547,11 +547,11 @@ footer {
 
 ![Sidfoten ligger nu under bilden.](../.img/03-css-grunder/css-grunder-float-med-clear.png)
 
-Om en behållare i stället ska omsluta sina flytande element kan du ge behållaren `display: flow-root`; se [MDN om display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display).
+Om en behållare i stället ska omsluta sina flytande element kan du ge behållaren `display: flow-root`; se 📖 [MDN om display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display).
 
 ## Block, inline och inline-block
 
-Egenskapen `display` avgör hur ett element placeras i förhållande till andra element. Webbläsarens standardstilmall ger de flesta HTML-element antingen `display: block` eller `display: inline`. Du behöver känna till skillnaden för att kunna bygga en bra layout. [MDN om blocknivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Block-level_content) och [inlinenivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Inline-level_content).
+Egenskapen `display` avgör hur ett element placeras i förhållande till andra element. Webbläsarens standardstilmall ger de flesta HTML-element antingen `display: block` eller `display: inline`. Du behöver känna till skillnaden för att kunna bygga en bra layout. 📖 [MDN om blocknivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Block-level_content) och 📖 [inlinenivåinnehåll](https://developer.mozilla.org/en-US/docs/Glossary/Inline-level_content).
 
 | `display` | Placering | Bredd och höjd | Marginaler som påverkar placeringen |
 | --- | --- | --- | --- |
@@ -559,7 +559,7 @@ Egenskapen `display` avgör hur ett element placeras i förhållande till andra 
 | `inline` | Följer textraden. | Påverkar inte vanliga inlineelement. Bilder är ett undantag. | Vänster och höger i horisontell text. |
 | `inline-block` | Följer textraden. | Kan anges. | Alla sidor. |
 
-[MDN om display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display) och [marginaler](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin).
+📖 [MDN om display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display) och 📖 [marginaler](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin).
 
 ### Blockelement
 
@@ -614,7 +614,7 @@ Mellanslag och radbrytningar mellan inline-block-elementen i HTML-koden visas so
 
 ## Färger
 
-En färg kan anges med ett färgnamn, ett hexadecimalt värde eller en färgfunktion som `rgb()`. CSS har 16 grundfärger som kommer från VGA-paletten: `aqua`, `black`, `blue`, `fuchsia`, `gray`, `green`, `lime`, `maroon`, `navy`, `olive`, `purple`, `red`, `silver`, `teal`, `white` och `yellow`. Totalt finns 148 färgnamn. [CSS Color om färgnamn](https://drafts.csswg.org/css-color-4/#named-colors).
+En färg kan anges med ett färgnamn, ett hexadecimalt värde eller en färgfunktion som `rgb()`. CSS har 16 grundfärger som kommer från VGA-paletten: `aqua`, `black`, `blue`, `fuchsia`, `gray`, `green`, `lime`, `maroon`, `navy`, `olive`, `purple`, `red`, `silver`, `teal`, `white` och `yellow`. Totalt finns 148 färgnamn. 📖 [CSS Color om färgnamn](https://drafts.csswg.org/css-color-4/#named-colors).
 
 ```css
 tr {
@@ -630,7 +630,7 @@ En färg på skärmen blandas av rött (R), grönt (G) och blått (B). Varje gru
 | --- | --- | --- | --- |
 |  | rött | grönt | blått |
 
-Samma färg kan skrivas `rgb(255 26 178)`; se [MDN om rgb()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/rgb).
+Samma färg kan skrivas `rgb(255 26 178)`; se 📖 [MDN om rgb()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/rgb).
 
 | Färgnamn | Hexadecimalt värde |
 | --- | --- |
@@ -653,7 +653,7 @@ Samma färg kan skrivas `rgb(255 26 178)`; se [MDN om rgb()](https://developer.m
 
 ## CSS-variabler
 
-I större projekt används samma värden, ofta färger och typsnitt, för många olika element. Om ett värde ska ändras måste du då ändra på många ställen. Med **CSS-variabler**, som formellt heter anpassade egenskaper (*custom properties*), anger du värdet på ett ställe. [MDN om anpassade egenskaper](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
+I större projekt används samma värden, ofta färger och typsnitt, för många olika element. Om ett värde ska ändras måste du då ändra på många ställen. Med **CSS-variabler**, som formellt heter anpassade egenskaper (*custom properties*), anger du värdet på ett ställe. 📖 [MDN om anpassade egenskaper](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
 
 Deklarera variabler som ska gälla hela sidan i `:root`, gärna först i stilmallen. Variabelns namn inleds med två bindestreck.
 
@@ -679,11 +679,11 @@ body {
 }
 ```
 
-Prova ett [färdigt exempel med CSS-variabler på CodeSandbox](https://codesandbox.io/p/sandbox/reverent-moon-7dv5rr).
+Prova ett 💻 [färdigt exempel med CSS-variabler på CodeSandbox](https://codesandbox.io/p/sandbox/reverent-moon-7dv5rr).
 
 ## Praktiskt exempel
 
-Exemplet kopplar ihop HTML och CSS på en hel sida. Öppna [exempelsidan](kod/css-exempel/index.html) i webbläsaren. Den färdiga sidan ser ut så här.
+Exemplet kopplar ihop HTML och CSS på en hel sida. Öppna 💻 [exempelsidan](kod/css-exempel/index.html) i webbläsaren. Den färdiga sidan ser ut så här.
 
 ![Exempelsidan har ett svart sidhuvud med rubrik och meny, en grön låda med en logotyp till höger och tre färgade lådor bredvid varandra: blå, röd och gul.](../.img/03-css-grunder/css-grunder-praktiskt-exempel.png)
 
@@ -742,7 +742,7 @@ body {
 
 ### Sidhuvudet
 
-Sidhuvudet har en huvudrubrik och en underrubrik. Underrubriken skrivs som ett stycke, och `hgroup` grupperar den med rubriken; se [MDN om hgroup](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup).
+Sidhuvudet har en huvudrubrik och en underrubrik. Underrubriken skrivs som ett stycke, och `hgroup` grupperar den med rubriken; se 📖 [MDN om hgroup](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup).
 
 ```html
 <header>
@@ -822,7 +822,7 @@ nav ul li a:focus-visible {
 
 ### Huvudinnehållet
 
-`main` markerar sidans huvudinnehåll. Med `display: flex` blir `main` en flexbehållare, och sektionerna i den läggs på rad. `flex-wrap: wrap` låter dem fortsätta på nästa rad och `gap` ger mellanrum mellan dem. [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts).
+`main` markerar sidans huvudinnehåll. Med `display: flex` blir `main` en flexbehållare, och sektionerna i den läggs på rad. `flex-wrap: wrap` låter dem fortsätta på nästa rad och `gap` ger mellanrum mellan dem. 📖 [MDN om flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts).
 
 ```css
 main {
@@ -905,7 +905,7 @@ De tre övriga sektionerna har också en rubrik och en text.
 </section>
 ```
 
-`flex: 1` gör att lådorna delar den återstående bredden lika. Pseudoklassen `:nth-child()` väljer ett element efter dess plats bland syskonen. Lådorna är `main`-elementets andra, tredje och fjärde barn. [MDN om :nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child).
+`flex: 1` gör att lådorna delar den återstående bredden lika. Pseudoklassen `:nth-child()` väljer ett element efter dess plats bland syskonen. Lådorna är `main`-elementets andra, tredje och fjärde barn. 📖 [MDN om :nth-child](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child).
 
 ```css
 section.box {
@@ -937,7 +937,7 @@ Skriv själv CSS-regler för sidfoten.
 
 ## Positionering
 
-Egenskapen `position` anger hur ett element placeras på sidan. Standardvärdet är `static`, och då följer elementet det vanliga flödet. [MDN om position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position).
+Egenskapen `position` anger hur ett element placeras på sidan. Standardvärdet är `static`, och då följer elementet det vanliga flödet. 📖 [MDN om position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position).
 
 | Värde | Beskrivning |
 | --- | --- |
@@ -947,7 +947,7 @@ Egenskapen `position` anger hur ett element placeras på sidan. Standardvärdet 
 | `fixed` | Elementet tas ur flödet och placeras normalt i förhållande till webbläsarfönstret. Det står då kvar när besökaren rullar sidan. |
 | `sticky` | Elementet följer flödet tills det når en angiven gräns i rullningsområdet, till exempel `top: 0`. Det stannar där så länge det ryms i sitt innehållande block. |
 
-`absolute` och `fixed` utgår från ett **innehållande block** (*containing block*). Även en egenskap som `transform` kan göra en förfader till innehållande block. Om ingen förfader skapar ett sådant block använder `absolute` dokumentets ursprungliga innehållande block. [MDN om innehållande block](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Containing_block).
+`absolute` och `fixed` utgår från ett **innehållande block** (*containing block*). Även en egenskap som `transform` kan göra en förfader till innehållande block. Om ingen förfader skapar ett sådant block använder `absolute` dokumentets ursprungliga innehållande block. 📖 [MDN om innehållande block](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Containing_block).
 
 Ett vanligt mönster är att ge en behållare `position: relative` och använda `position: absolute` för ett barn. Då placeras barnet inom behållaren. Lägg till följande regler för att sätta en etikett i kortets övre högra hörn.
 
@@ -971,9 +971,9 @@ Ett vanligt mönster är att ge en behållare `position: relative` och använda 
 </article>
 ```
 
-Filmen [CSS position](https://youtu.be/kIDIATE3--w) visar hur värdena påverkar elementens placering.
+Filmen 🎞️ [CSS position](https://youtu.be/kIDIATE3--w) visar hur värdena påverkar elementens placering.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -981,13 +981,13 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [W3C om enheter i CSS](https://www.w3.org/Style/Examples/007/units.en.html) jämför när olika längdenheter passar på skärm och vid utskrift.
-- [MDN om CSS-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors) beskriver alla typer av selektorer, kombinatorer och pseudoklasser.
-- [W3Schools om block- och inlineelement](https://www.w3schools.com/html/html_blocks.asp) visar exempel på elementens standardvisning.
+- 📖 [W3C om enheter i CSS](https://www.w3.org/Style/Examples/007/units.en.html) jämför när olika längdenheter passar på skärm och vid utskrift.
+- 📖 [MDN om CSS-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors) beskriver alla typer av selektorer, kombinatorer och pseudoklasser.
+- 🌐 [W3Schools om block- och inlineelement](https://www.w3schools.com/html/html_blocks.asp) visar exempel på elementens standardvisning.
 
-[^css3]: Materialet kallades tidigare CSS 3. CSS har inte längre numrerade versioner som HTML. Efter CSS 2.1 delades språket upp i moduler som utvecklas var för sig och har egna nivåer (*levels*), till exempel Selectors Level 4. W3C sammanfattar vilka moduler som ingår i [CSS Snapshot](https://www.w3.org/TR/css-2024/#css-levels).
+[^css3]: Materialet kallades tidigare CSS 3. CSS har inte längre numrerade versioner som HTML. Efter CSS 2.1 delades språket upp i moduler som utvecklas var för sig och har egna nivåer (*levels*), till exempel Selectors Level 4. W3C sammanfattar vilka moduler som ingår i 📖 [CSS Snapshot](https://www.w3.org/TR/css-2024/#css-levels).
 [^favicon]: Tidigare var favicon en ICO-fil på 16 × 16 pixlar som skulle ligga i webbplatsens rot, i samma mapp som `index.html`. Det fungerar fortfarande, men i dag används ofta även större PNG- eller SVG-ikoner som anges med `link`.
-[^kolon]: CSS 2 skrev pseudoelement med ett kolon, till exempel `p:first-line`. Webbläsare godtar fortfarande ett kolon för `::before`, `::after`, `::first-letter` och `::first-line`, men nyare pseudoelement fungerar bara med två kolon. Skriv därför alltid två kolon; se [CSS Pseudo-Elements om kompatibel syntax](https://drafts.csswg.org/css-pseudo-4/#compat).
+[^kolon]: CSS 2 skrev pseudoelement med ett kolon, till exempel `p:first-line`. Webbläsare godtar fortfarande ett kolon för `::before`, `::after`, `::first-letter` och `::first-line`, men nyare pseudoelement fungerar bara med två kolon. Skriv därför alltid två kolon; se 📖 [CSS Pseudo-Elements om kompatibel syntax](https://drafts.csswg.org/css-pseudo-4/#compat).
 [^float]: Tidigare byggdes hela sidlayouter med `float`, till exempel spalter som flöt bredvid varandra. I dag används flexbox och grid för layout och `float` främst för att låta text flyta runt bilder.
 [^display]: Strängt taget har HTML-element ingen visningstyp i sig. Det är webbläsarens standardstilmall som ger dem ett `display`-värde, och du kan ändra det med CSS. Vissa element har andra standardvärden, till exempel `li` (`list-item`) och `table` (`table`).
 [^inline-block]: Tidigare byggdes sådana lådrader ofta med `inline-block` eller `float`. För att undvika mellanrummen skrevs sluttaggen och nästa starttagg direkt efter varandra, som i `</section><section class="box">`. Ett formateringsverktyg som Prettier kan bryta upp sådana rader och skapa mellanrummen igen.

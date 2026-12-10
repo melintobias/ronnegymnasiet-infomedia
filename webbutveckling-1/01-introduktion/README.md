@@ -16,8 +16,8 @@ _Webbutveckling 1 · Moment 1 · Introduktion_
 
 ### Filmer
 
-- [Introduktion, lektion 1](https://youtu.be/ulO2wdfgbM4) går igenom kursens första lektion.
-- [VS Code och den första webbsidan](https://youtu.be/gQjk9c1qTS0) visar hur du skapar och öppnar en HTML-fil.
+- 🎞️ [Introduktion, lektion 1](https://youtu.be/ulO2wdfgbM4) går igenom kursens första lektion.
+- 🎞️ [VS Code och den första webbsidan](https://youtu.be/gQjk9c1qTS0) visar hur du skapar och öppnar en HTML-fil.
 
 ### Dokument
 

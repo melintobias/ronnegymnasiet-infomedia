@@ -17,7 +17,7 @@ taggar: [php, docker, docker-compose, webbserver, klient-server]
 
 _Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-PHP står för _PHP: Hypertext Preprocessor_.[^akronym] I kursens webbexempel kör servern PHP-koden och skickar resultatet till webbläsaren. JavaScript används här för kod i webbläsaren, men kan även köras på servern, till exempel med Node.js. PHP kan också köras från terminalen. [Node.js](https://nodejs.org/en/about) och [PHP:s kommandoradsgränssnitt](https://www.php.net/manual/en/features.commandline.php).
+PHP står för _PHP: Hypertext Preprocessor_.[^akronym] I kursens webbexempel kör servern PHP-koden och skickar resultatet till webbläsaren. JavaScript används här för kod i webbläsaren, men kan även köras på servern, till exempel med Node.js. PHP kan också köras från terminalen. 📖 [Node.js](https://nodejs.org/en/about) och 📖 [PHP:s kommandoradsgränssnitt](https://www.php.net/manual/en/features.commandline.php).
 
 Genomgången ger en översikt över vad serverprogrammering är och hur det fungerar.
 
@@ -27,7 +27,7 @@ Serverskript körs på en webbserver. Med en webbserver på den egna datorn kan 
 
 ### Installera Docker
 
-- **Windows och macOS:** Installera [Docker Desktop](https://docs.docker.com/desktop/). Docker Compose ingår.
+- **Windows och macOS:** Installera 📖 [Docker Desktop](https://docs.docker.com/desktop/). Docker Compose ingår.
 - **Linux (Manjaro):** Följ stegen nedan.
 
 > [!NOTE]
@@ -120,7 +120,7 @@ flowchart LR
 
 ### Webbservermiljön docker-lemp-v-2.x
 
-Filen `docker-compose.yml` styr vilka containrar som startas och hur. Vår miljö, [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x), innehåller:
+Filen `docker-compose.yml` styr vilka containrar som startas och hur. Vår miljö, 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x), innehåller:
 
 - **nginx:** webbservern.
 - **php:** kör PHP-koden (PHP 8.5 med PHP-FPM).
@@ -153,7 +153,7 @@ Webbläsaren når bara nginx. nginx skickar PHP-filer vidare till `php` och adre
 
 ### Hämta docker-lemp-v-2.x
 
-Hämta [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) från GitHub, till exempel med **Code → Download ZIP**, och packa upp den där du vill ha din webbserver. Öppna mappen i VS Code. Den innehåller en komplett webbservermiljö:
+Hämta 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) från GitHub, till exempel med **Code → Download ZIP**, och packa upp den där du vill ha din webbserver. Öppna mappen i VS Code. Den innehåller en komplett webbservermiljö:
 
 ```mermaid
 flowchart LR
@@ -185,7 +185,7 @@ PORT=127.0.0.1:80
 PASSWORD=12345
 ```
 
-Compose läser `.env` automatiskt och sätter in värdena i `docker-compose.yml`. `127.0.0.1` gör att bara din egen dator når webbservern och phpMyAdmin. Med bara `PORT=80` kan även andra datorer i nätet nå dem.[^env] Utan filen `.env` får webbservern en slumpmässig port. Mallens `.gitignore` utesluter `.env`, så lösenordet hamnar inte i Git. [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+Compose läser `.env` automatiskt och sätter in värdena i `docker-compose.yml`. `127.0.0.1` gör att bara din egen dator når webbservern och phpMyAdmin. Med bara `PORT=80` kan även andra datorer i nätet nå dem.[^env] Utan filen `.env` får webbservern en slumpmässig port. Mallens `.gitignore` utesluter `.env`, så lösenordet hamnar inte i Git. 📖 [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 📖 [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
 Lösenordet gäller användaren `root` i MariaDB och sätts när databasen skapas första gången. Ändrar du det senare måste du byta lösenordet i MariaDB också, eller tömma mappen `db`.[^mariadb-losenord]
 
@@ -213,7 +213,7 @@ Saknar en mapp i `www/public` en indexfil visar webbservern en lista över mappe
 
 ### Kör flera miljöer samtidigt
 
-Mallen ger containrarna fasta namn med `container_name`. Om du kör flera kopior samtidigt, ta bort de raderna så att Compose namnger containrarna per projekt. Ge också varje kopia en egen port i `.env`, till exempel `PORT=127.0.0.1:8000`. Webbservern nås då på `localhost:8000` och phpMyAdmin på `localhost:8000/pma/`. [Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
+Mallen ger containrarna fasta namn med `container_name`. Om du kör flera kopior samtidigt, ta bort de raderna så att Compose namnger containrarna per projekt. Ge också varje kopia en egen port i `.env`, till exempel `PORT=127.0.0.1:8000`. Webbservern nås då på `localhost:8000` och phpMyAdmin på `localhost:8000/pma/`. 📖 [Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
 
 ### När Docker krånglar
 
@@ -231,7 +231,7 @@ docker compose down
 docker compose up -d
 ```
 
-Vid en portkonflikt kan du välja en ledig port i `.env`. I kursmallen ligger `www` och `db` i monterade kataloger på värddatorn. Data som bara finns i en containers skrivbara lager försvinner när containern tas bort. [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) och [Docker-lagring](https://docs.docker.com/engine/storage/).
+Vid en portkonflikt kan du välja en ledig port i `.env`. I kursmallen ligger `www` och `db` i monterade kataloger på värddatorn. Data som bara finns i en containers skrivbara lager försvinner när containern tas bort. 📖 [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) och 📖 [Docker-lagring](https://docs.docker.com/engine/storage/).
 
 ### Testa egna PHP-sidor
 
@@ -322,7 +322,7 @@ sequenceDiagram
    </html>
    ```
 
-När webbservern är rätt konfigurerad skickar den resultatet från PHP, till exempel HTML, till besökaren. PHP-källkoden stannar på servern. [PHP med nginx](https://www.php.net/manual/en/install.unix.nginx.php).
+När webbservern är rätt konfigurerad skickar den resultatet från PHP, till exempel HTML, till besökaren. PHP-källkoden stannar på servern. 📖 [PHP med nginx](https://www.php.net/manual/en/install.unix.nginx.php).
 
 ### Formulär med PHP
 
@@ -424,8 +424,8 @@ Facebook byggdes i PHP och flyttade senare koden till Hack, ett språk som bygge
 
    ![Facebooks inloggningsformulär med fälten för e-post och lösenord.](../../.img/00-introduktion/php-och-docker-facebook-inloggning.png)
 
-2. Inloggningsuppgifterna skickas med POST över HTTPS. POST lägger uppgifterna i anropets innehåll. HTTPS skyddar dem under överföringen. [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
-3. I ett PHP-system kan servern verifiera lösenordet mot en lagrad hash med [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php).
+2. Inloggningsuppgifterna skickas med POST över HTTPS. POST lägger uppgifterna i anropets innehåll. HTTPS skyddar dem under överföringen. 📖 [RFC 9110 om HTTPS](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uri-scheme).
+3. I ett PHP-system kan servern verifiera lösenordet mot en lagrad hash med 📖 [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php).
 4. Stämmer de hämtar sidan mer information ur databasen, till exempel inlägg och kommentarer från vänner, och bygger upp en personlig sida.
 5. Servern skapar också en _cookie_[^cookie] som identifierar dig. Så vet Facebook vem du är när du går mellan olika sidor.
 
@@ -482,55 +482,55 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 
 ### Filmer
 
-- [Docker som webbserver](https://youtu.be/7GRTxStiF5I): Hur du installerar och startar en lokal webbserver med Docker.
-- [Docker som webbserver med VS Code](https://youtu.be/Etiz-qA7RzY): Hur du arbetar med webbservern i Docker från VS Code.
-- [Lokal utveckling och publicering, arbetsflödet](https://youtu.be/v9CC3suz5C4): Arbetsflödet från utveckling på den egna datorn till publicering i produktion.
-- [Klient/Server-skript](https://youtu.be/vkPcGQOxCKM): Skillnaden mellan skript som körs i klienten och på servern.
-- [CopyPaste med PHP](https://youtu.be/fVVjUuBy9RA): Hur du återanvänder kod i flera sidor med `include`.
+- 🎞️ [Docker som webbserver](https://youtu.be/7GRTxStiF5I): Hur du installerar och startar en lokal webbserver med Docker.
+- 🎞️ [Docker som webbserver med VS Code](https://youtu.be/Etiz-qA7RzY): Hur du arbetar med webbservern i Docker från VS Code.
+- 🎞️ [Lokal utveckling och publicering, arbetsflödet](https://youtu.be/v9CC3suz5C4): Arbetsflödet från utveckling på den egna datorn till publicering i produktion.
+- 🎞️ [Klient/Server-skript](https://youtu.be/vkPcGQOxCKM): Skillnaden mellan skript som körs i klienten och på servern.
+- 🎞️ [CopyPaste med PHP](https://youtu.be/fVVjUuBy9RA): Hur du återanvänder kod i flera sidor med `include`.
 
 ### Presentationer
 
-- [Introduktion](https://docs.google.com/presentation/d/1TLWDVob3dhLONGJIsVF19zmKvlaXi_vLPcIabn-_AIg/edit?usp=sharing): Vad webbserverprogrammering är, vanliga backend-språk och hur servern tolkar en PHP-sida.
-- [Arbetsflödet i projekt](https://docs.google.com/presentation/d/17b36BONTzoZaVEmoWr9e78JCVLVvV5pfOxU4DSAx4iE/edit?usp=sharing): Hur koden går från lokalt repo via GitHub till skolans webbserver, med grenarna main, dev och feature.
-- [Git projektflöden](https://docs.google.com/presentation/d/15OSK5kyzXwor4MYE7XXeJCmtgvISKfoQmxUYNRnJid0/edit?usp=sharing): Grenar och sammanslagningar i Git när flera arbetar i samma projekt.
+- 📊 [Introduktion](https://docs.google.com/presentation/d/1TLWDVob3dhLONGJIsVF19zmKvlaXi_vLPcIabn-_AIg/edit?usp=sharing): Vad webbserverprogrammering är, vanliga backend-språk och hur servern tolkar en PHP-sida.
+- 📊 [Arbetsflödet i projekt](https://docs.google.com/presentation/d/17b36BONTzoZaVEmoWr9e78JCVLVvV5pfOxU4DSAx4iE/edit?usp=sharing): Hur koden går från lokalt repo via GitHub till skolans webbserver, med grenarna main, dev och feature.
+- 📊 [Git projektflöden](https://docs.google.com/presentation/d/15OSK5kyzXwor4MYE7XXeJCmtgvISKfoQmxUYNRnJid0/edit?usp=sharing): Grenar och sammanslagningar i Git när flera arbetar i samma projekt.
 
 ### Dokument
 
-- [Kunskapskrav för kursen](https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub): Kunskapskraven för betygen E, C och A i Webbserverprogrammering 1, ordnade efter förmåga.
-- [Centralt innehåll](https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub): Det centrala innehåll som undervisningen i Webbserverprogrammering 1 ska behandla.
+- 🌐 [Kunskapskrav för kursen](https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub): Kunskapskraven för betygen E, C och A i Webbserverprogrammering 1, ordnade efter förmåga.
+- 🌐 [Centralt innehåll](https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub): Det centrala innehåll som undervisningen i Webbserverprogrammering 1 ska behandla.
 - [Webbutveckling 1](../../../webbutveckling-1/planering.md): Planeringen för Webbutveckling 1, kursen som Webbserverprogrammering 1 bygger på.
 - [Git med GitHub](../../../extra/git/git-med-github.md): Hur Git fungerar och hur du arbetar med repon på GitHub.
 
 ### Kod och filer
 
-- [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x): Webbservermiljön med nginx, PHP, MariaDB och phpMyAdmin som används i kursen.
+- 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x): Webbservermiljön med nginx, PHP, MariaDB och phpMyAdmin som används i kursen.
 
-[^akronym]: Akronymen är rekursiv: den innehåller sig själv. Ursprungligen stod PHP för _Personal Home Page_. Se [History of PHP](https://www.php.net/manual/en/history.php.php).
+[^akronym]: Akronymen är rekursiv: den innehåller sig själv. Ursprungligen stod PHP för _Personal Home Page_. Se 📖 [History of PHP](https://www.php.net/manual/en/history.php.php).
 
-[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖⭐ [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐⭐ [Homebrew](https://brew.sh/) i macOS och 📖⭐ [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐⭐ [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖⭐ [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
-[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
+[^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se 📖 [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
-[^adresspooler]: Se [Dockers adresspooler](https://docs.docker.com/engine/network/) och [inställningarna för standardbryggan](https://docs.docker.com/engine/network/drivers/bridge/#configure-the-default-bridge-network).
+[^adresspooler]: Se 📖 [Dockers adresspooler](https://docs.docker.com/engine/network/) och 📖 [inställningarna för standardbryggan](https://docs.docker.com/engine/network/drivers/bridge/#configure-the-default-bridge-network).
 
-[^atom]: Tidigare användes textredigeraren Atom, som lades ned i december 2022. Se [Sunsetting Atom](https://github.blog/news-insights/product-news/sunsetting-atom/).
+[^atom]: Tidigare användes textredigeraren Atom, som lades ned i december 2022. Se 🌐 [Sunsetting Atom](https://github.blog/news-insights/product-news/sunsetting-atom/).
 
 [^composer]: Tidigare ingick även pakethanteraren Composer i miljön.
 
-[^pma-port]: I den tidigare miljön [docker-lemp](https://github.com/ByHe/docker-lemp) publicerades phpMyAdmin på en egen port och nåddes via `localhost:8080`. Porten för webbservern stod direkt i `docker-compose.yml`.
+[^pma-port]: I den tidigare miljön 💻 [docker-lemp](https://github.com/ByHe/docker-lemp) publicerades phpMyAdmin på en egen port och nåddes via `localhost:8080`. Porten för webbservern stod direkt i `docker-compose.yml`.
 
 [^env]: `PORT` sätts in i raden `"${PORT}:80"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:80"`.
 
-[^mariadb-losenord]: MariaDB läser `MYSQL_ROOT_PASSWORD` bara när datakatalogen är tom. Se [MariaDB:s Docker-avbildning](https://hub.docker.com/_/mariadb). Tömmer du `db` försvinner alla databaser.
+[^mariadb-losenord]: MariaDB läser `MYSQL_ROOT_PASSWORD` bara när datakatalogen är tom. Se 💻 [MariaDB:s Docker-avbildning](https://hub.docker.com/_/mariadb). Tömmer du `db` försvinner alla databaser.
 
-[^docker-compose]: Mallens README skriver `docker-compose`, som är kommandot i den äldre Compose v1. Docker Desktop och nyare installationer använder `docker compose`. Se [Migrate to Compose v2](https://docs.docker.com/compose/releases/migrate/).
+[^docker-compose]: Mallens README skriver `docker-compose`, som är kommandot i den äldre Compose v1. Docker Desktop och nyare installationer använder `docker compose`. Se 📖 [Migrate to Compose v2](https://docs.docker.com/compose/releases/migrate/).
 
-[^sluttagg]: Innehåller filen bara PHP-kod bör du utelämna `?>` i slutet. Då kan inga oavsiktliga blanksteg efter taggen skickas till webbläsaren. Se [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
+[^sluttagg]: Innehåller filen bara PHP-kod bör du utelämna `?>` i slutet. Då kan inga oavsiktliga blanksteg efter taggen skickas till webbläsaren. Se 📖 [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
 
-[^null-koalescens]: Utan `??` ger PHP en varning om att nyckeln saknas. Se [Null coalescing operator](https://www.php.net/manual/en/language.operators.comparison.php#language.operators.comparison.coalesce).
+[^null-koalescens]: Utan `??` ger PHP en varning om att nyckeln saknas. Se 📖 [Null coalescing operator](https://www.php.net/manual/en/language.operators.comparison.php#language.operators.comparison.coalesce).
 
-[^hack]: Se [Hack: a new programming language for HHVM](https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/).
+[^hack]: Se 🌐 [Hack: a new programming language for HHVM](https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/).
 
-[^cookie]: En liten mängd data som servern ber webbläsaren spara och skicka med vid varje anrop. Vid inloggning innehåller den oftast ett slumpmässigt sessions-id, inte själva uppgifterna om dig. Du kan blockera cookies i webbläsaren, men då fungerar inte inloggningen. Se [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies).
+[^cookie]: En liten mängd data som servern ber webbläsaren spara och skicka med vid varje anrop. Vid inloggning innehåller den oftast ett slumpmässigt sessions-id, inte själva uppgifterna om dig. Du kan blockera cookies i webbläsaren, men då fungerar inte inloggningen. Se 📖 [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies).
 
 [^exekveringsmiljo]: Kallas även körtidsmiljö, på engelska _runtime environment_.

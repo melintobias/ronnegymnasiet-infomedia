@@ -17,7 +17,7 @@ taggar: [javascript, api, json, fetch, rest]
 
 _Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Vi kommer att arbeta mycket med formatet JSON i momentet. Firefox visar JSON formaterat och sökbart direkt, och Chromium har en kryssruta för att formatera texten (_Pretty print_). Vill du ha fler funktioner kan du installera ett tillägg, till exempel [JSON Formatter](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa) för Chromium.
+Vi kommer att arbeta mycket med formatet JSON i momentet. Firefox visar JSON formaterat och sökbart direkt, och Chromium har en kryssruta för att formatera texten (_Pretty print_). Vill du ha fler funktioner kan du installera ett tillägg, till exempel 🌐 [JSON Formatter](https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa) för Chromium.
 
 Exempel som du bör testa själv är markerade med 🛠️.
 
@@ -35,19 +35,19 @@ Många API:er går att testa direkt i webbläsaren, med metoden GET. Webbläsare
 
 **Exempel 1**
 
-Anropet <https://data.egyweb.se/api/getName.php> returnerar namnet ”Henrik Bygren”.
+Anropet 💻 <https://data.egyweb.se/api/getName.php> returnerar namnet ”Henrik Bygren”.
 
 ![Svaret från getName.php i webbläsaren: name Henrik Bygren](../.img/03-javascript/js-api-getname.png)
 
 **Exempel 2: Skicka data till API:et**
 
-Anropet <https://data.egyweb.se/api/celsiusToFahrenheit.php?temp=20> skickar med `temp=20` till API:et, som räknar om 20 grader Celsius till Fahrenheit (68).
+Anropet 💻 <https://data.egyweb.se/api/celsiusToFahrenheit.php?temp=20> skickar med `temp=20` till API:et, som räknar om 20 grader Celsius till Fahrenheit (68).
 
 ![Svaret från celsiusToFahrenheit.php i webbläsaren: fahrenheit 68](../.img/03-javascript/js-api-celsius.png)
 
 ### Endpoints
 
-De olika sökvägarna i ett API kallas API:ets _endpoints_. På <https://data.egyweb.se/api/world/> finns till exempel ett API med tre endpoints, en för varje fil.
+De olika sökvägarna i ett API kallas API:ets _endpoints_. På 💻 <https://data.egyweb.se/api/world/> finns till exempel ett API med tre endpoints, en för varje fil.
 
 ![Katalogen /api/world/ med filerna country.php, getcities.php och getcountries.php](../.img/03-javascript/js-api-endpoints.png)
 
@@ -79,8 +79,8 @@ echo '{"name": "Henrik Bygren"}';
 
 Ett API som alltid svarar samma sak är inte så användbart. Med metoden GET kan du skicka med data i adressen. Skriv ett frågetecken efter adressen och sedan nyckel och värde. Flera par skiljs åt med `&`. Testa länkarna:
 
-- <https://data.egyweb.se/api/getName.php?name=Henrik>
-- <https://data.egyweb.se/api/getName.php?name=Lisa&city=Ängelholm>
+- 💻 <https://data.egyweb.se/api/getName.php?name=Henrik>
+- 💻 <https://data.egyweb.se/api/getName.php?name=Lisa&city=Ängelholm>
 
 I PHP läser du värdena med `$_GET`, och med metoden POST hamnar de i `$_POST`. API:et nedan räknar om grader Celsius till Fahrenheit och tar emot temperaturen med båda metoderna. `json_encode()` gör om en PHP-array till JSON.[^nan]
 
@@ -97,7 +97,7 @@ echo json_encode(['fahrenheit' => $fahrenheit]);
 
 Anropa ditt eget API med till exempel `api/celsiusToFahrenheit.php?temp=20`. Sökvägen beror på var filen ligger på din server.
 
-Ett riktigt API hämtar oftast data från en databas. Kursens API <https://data.egyweb.se/api/getCountry.php?name=Sw> söker till exempel efter länder i databasen `world`. Hur du hämtar data från MySQL med PHP och gör om resultatet till JSON finns i [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) i kursen Webbserverprogrammering 1.
+Ett riktigt API hämtar oftast data från en databas. Kursens API 💻 <https://data.egyweb.se/api/getCountry.php?name=Sw> söker till exempel efter länder i databasen `world`. Hur du hämtar data från MySQL med PHP och gör om resultatet till JSON finns i [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) i kursen Webbserverprogrammering 1.
 
 ### Anrop från andra domäner (CORS)
 
@@ -386,7 +386,7 @@ posts.forEach((post) => {
 
 ### Kund-API:et
 
-Vi utgår från API:et <https://data.egyweb.se/api/company>, som har fyra endpoints:
+Vi utgår från API:et 💻 <https://data.egyweb.se/api/company>, som har fyra endpoints:
 
 | Endpoint             | Funktion                           | Metod  |
 | -------------------- | ---------------------------------- | ------ |
@@ -411,7 +411,7 @@ API:et arbetar mot tabellen `customer`. Från början innehåller den följande 
 
 Ett API måste ha en dokumentation som beskriver hur det används. Vid första anblicken kan den verka obegriplig, men ju mer du arbetar mot API:er desto lättare blir det att förstå hur anropen ska göras.
 
-Dokumentationen för kundregistret: <https://data.egyweb.se/api/company/doc.html>
+Dokumentationen för kundregistret: 💻 <https://data.egyweb.se/api/company/doc.html>
 
 ### fetch
 
@@ -430,7 +430,7 @@ async function fetchCustomers() {
 fetchCustomers(); // Anropar API:et
 ```
 
-Svaret från `fetch` innehåller en statuskod. Kontrollera `response.ok` före behandling av ett lyckat svar. Läs sedan JSON-innehållet med det asynkrona anropet `response.json()`. [Fetch-standarden](https://fetch.spec.whatwg.org/#fetch-method).
+Svaret från `fetch` innehåller en statuskod. Kontrollera `response.ok` före behandling av ett lyckat svar. Läs sedan JSON-innehållet med det asynkrona anropet `response.json()`. 📖 [Fetch-standarden](https://fetch.spec.whatwg.org/#fetch-method).
 
 ```js
 async function fetchCustomers() {
@@ -446,7 +446,7 @@ fetchCustomers().catch((error) => console.error("Kunde inte läsa kunderna.", er
 
 ### readCustomer.php med fetch (READ – GET)
 
-Exemplen använder endpointen <https://data.egyweb.se/api/company/readCustomer.php>.
+Exemplen använder endpointen 💻 <https://data.egyweb.se/api/company/readCustomer.php>.
 
 #### Exempel 4 🛠️
 
@@ -690,7 +690,7 @@ export const apiKey = "DIN-API-NYCKEL";
 
 Skriptet ligger i `head`. Det går bra eftersom moduler körs först när hela HTML-dokumentet är inläst. Kom ihåg att moduler kräver att sidan visas via en webbserver, till exempel Live Server i VS Code.
 
-Kontrollera att de nya kunderna har lagts till genom att öppna <https://data.egyweb.se/api/company/readCustomer.php> i webbläsaren. Nya kunder hamnar sist i listan.
+Kontrollera att de nya kunderna har lagts till genom att öppna 💻 <https://data.egyweb.se/api/company/readCustomer.php> i webbläsaren. Nya kunder hamnar sist i listan.
 
 Det finns ett [fullständigt exempel med CSS och felhantering](kund-api-kod.md).
 
@@ -699,7 +699,7 @@ Det finns ett [fullständigt exempel med CSS och felhantering](kund-api-kod.md).
 
 ### updateCustomer.php med fetch (UPDATE – PUT)
 
-Kursens endpoint accepterar `PUT` med bara de kundfält som ska ändras, tillsammans med kundens ID. Det är kurs-API:ets kontrakt. I HTTP betyder `PUT` normalt att skapa eller ersätta resursens tillstånd, medan `PATCH` används för att beskriva partiella ändringar. [RFC 9110 om PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4) och [RFC 5789 om PATCH](https://www.rfc-editor.org/rfc/rfc5789.html#section-2).
+Kursens endpoint accepterar `PUT` med bara de kundfält som ska ändras, tillsammans med kundens ID. Det är kurs-API:ets kontrakt. I HTTP betyder `PUT` normalt att skapa eller ersätta resursens tillstånd, medan `PATCH` används för att beskriva partiella ändringar. 📖 [RFC 9110 om PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4) och 📖 [RFC 5789 om PATCH](https://www.rfc-editor.org/rfc/rfc5789.html#section-2).
 
 `JSON.stringify()` gör om ett JavaScript-objekt till en JSON-sträng, alltså tvärtom mot `JSON.parse()`.
 
@@ -838,7 +838,7 @@ Exemplet tar bort kunden med `id` 1. Byt gärna `id`, och be din lärare att åt
 
 ## Inloggning med POST
 
-Exemplet bygger på ett annat API, <https://data.egyweb.se/api/auth.php>. API:et tar emot nycklarna `user` och `pwd` och returnerar antingen `{"success": true}` eller `{"success": false}`. Om `user` är `admin` och `pwd` är `12345` blir resultatet `true`.
+Exemplet bygger på ett annat API, 💻 <https://data.egyweb.se/api/auth.php>. API:et tar emot nycklarna `user` och `pwd` och returnerar antingen `{"success": true}` eller `{"success": false}`. Om `user` är `admin` och `pwd` är `12345` blir resultatet `true`.
 
 #### Exempel 9 🛠️
 
@@ -1111,7 +1111,7 @@ Med ett externt API behöver du inte skapa något eget API. Svårigheten är i s
 
 ### Valutaomvandlare
 
-Sidan räknar om ett belopp i en utländsk valuta till svenska kronor. Valutakurserna kommer från [Open Exchange Rates](https://openexchangerates.org/signup/free). Med ett gratiskonto får du 1 000 anrop i månaden och ett _App ID_ som är API-nyckeln.
+Sidan räknar om ett belopp i en utländsk valuta till svenska kronor. Valutakurserna kommer från 🌐 [Open Exchange Rates](https://openexchangerates.org/signup/free). Med ett gratiskonto får du 1 000 anrop i månaden och ett _App ID_ som är API-nyckeln.
 
 Svaret ser ut ungefär så här, förkortat till några valutor. Kurserna anges i förhållande till amerikanska dollar (`base`).
 
@@ -1223,28 +1223,28 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch): MDN:s guide till `fetch`.
+- 📖 [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch): MDN:s guide till `fetch`.
 
-[^rest]: REST står för _Representational State Transfer_. [Roy Fieldings beskrivning av REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
+[^rest]: REST står för _Representational State Transfer_. 🌐 [Roy Fieldings beskrivning av REST](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm).
 
-[^json]: MDN, [JSON](https://developer.mozilla.org/en-US/docs/Glossary/JSON). Tidigare stod det att JSON är det format som JavaScript lagrar sina objekt i. Det stämmer inte: objekt i JavaScript kan till exempel innehålla funktioner, vilket JSON inte kan.
+[^json]: MDN, 📖 [JSON](https://developer.mozilla.org/en-US/docs/Glossary/JSON). Tidigare stod det att JSON är det format som JavaScript lagrar sina objekt i. Det stämmer inte: objekt i JavaScript kan till exempel innehålla funktioner, vilket JSON inte kan.
 
-[^append]: MDN, [Element: append()](https://developer.mozilla.org/en-US/docs/Web/API/Element/append). Tidigare samlade exemplet artiklarna i ett `DocumentFragment` och skrev adressen med `innerHTML`. Med `innerHTML` kan data från ett API innehålla HTML-kod som körs på sidan.
+[^append]: MDN, 📖 [Element: append()](https://developer.mozilla.org/en-US/docs/Web/API/Element/append). Tidigare samlade exemplet artiklarna i ett `DocumentFragment` och skrev adressen med `innerHTML`. Med `innerHTML` kan data från ett API innehålla HTML-kod som körs på sidan.
 
-[^await-block]: Svelte, [{#await ...}](https://svelte.dev/docs/svelte/await). I SvelteKit hämtar man oftast data i en `load`-funktion i stället, vilket du lär dig i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
+[^await-block]: Svelte, 📖 [{#await ...}](https://svelte.dev/docs/svelte/await). I SvelteKit hämtar man oftast data i en `load`-funktion i stället, vilket du lär dig i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
 [^nyckel]: En nyckel i JavaScript-kod som körs i webbläsaren är alltid synlig för den som besöker sidan. Riktiga API-nycklar ska därför ligga på servern. Lägg heller aldrig `apiKey.js` i ett publikt Git-repo, utan lägg till filen i `.gitignore`.
 
-[^nan]: Kursens API svarar med texten `"NaN"` när temperaturen saknas eller inte är ett tal. JSON har inget värde för NaN, så exemplet svarar med `null` i stället. Se PHP-manualen för [json_encode](https://www.php.net/manual/en/function.json-encode.php) och [is_numeric](https://www.php.net/manual/en/function.is-numeric.php).
+[^nan]: Kursens API svarar med texten `"NaN"` när temperaturen saknas eller inte är ett tal. JSON har inget värde för NaN, så exemplet svarar med `null` i stället. Se PHP-manualen för 📖 [json_encode](https://www.php.net/manual/en/function.json-encode.php) och 📖 [is_numeric](https://www.php.net/manual/en/function.is-numeric.php).
 
-[^cors]: MDN, [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) och [Access-Control-Allow-Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin).
+[^cors]: MDN, 📖 [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) och 📖 [Access-Control-Allow-Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin).
 
-[^async]: Promise standardiserades i ES2015, och `fetch` kom i webbläsarna samma år. `async` och `await` kom med ES2017. MDN, [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) och [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function). Se även MDN, [AJAX](https://developer.mozilla.org/en-US/docs/Glossary/AJAX).
+[^async]: Promise standardiserades i ES2015, och `fetch` kom i webbläsarna samma år. `async` och `await` kom med ES2017. MDN, 📖 [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) och 📖 [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function). Se även MDN, 📖 [AJAX](https://developer.mozilla.org/en-US/docs/Glossary/AJAX).
 
-[^url]: MDN, [URL: searchParams](https://developer.mozilla.org/en-US/docs/Web/API/URL/searchParams). Tidigare byggdes adressen med `+`, till exempel `"api/celsiusToFahrenheit.php?temp=" + value`. Det fungerar för tal, men text med till exempel `&` eller mellanslag måste kodas.
+[^url]: MDN, 📖 [URL: searchParams](https://developer.mozilla.org/en-US/docs/Web/API/URL/searchParams). Tidigare byggdes adressen med `+`, till exempel `"api/celsiusToFahrenheit.php?temp=" + value`. Det fungerar för tal, men text med till exempel `&` eller mellanslag måste kodas.
 
-[^replace]: MDN, [Element: replaceChildren()](https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren). Tidigare tog exemplet bort den gamla tabellen med `removeChild()` innan den nya lades till.
+[^replace]: MDN, 📖 [Element: replaceChildren()](https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren). Tidigare tog exemplet bort den gamla tabellen med `removeChild()` innan den nya lades till.
 
-[^for-in]: MDN, [for...in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in). `Object.keys(data.rates)` ger samma nycklar som en array, som du kan gå igenom med `for...of` eller `forEach`.
+[^for-in]: MDN, 📖 [for...in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in). `Object.keys(data.rates)` ger samma nycklar som en array, som du kan gå igenom med `for...of` eller `forEach`.
 
-[^credentials]: MDN, [RequestInit: credentials](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#credentials). När API:et ligger på en annan domän måste servern även tillåta det med CORS-huvudet `Access-Control-Allow-Credentials`.
+[^credentials]: MDN, 📖 [RequestInit: credentials](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#credentials). När API:et ligger på en annan domän måste servern även tillåta det med CORS-huvudet `Access-Control-Allow-Credentials`.

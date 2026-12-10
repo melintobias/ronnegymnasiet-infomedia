@@ -17,7 +17,7 @@ taggar: [javascript, dom, händelser, funktioner, array]
 
 _Webbutveckling 2 · Moment 3 · JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i [planeringen för Webbutveckling 1](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).
+Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i 🌐 [planeringen för Webbutveckling 1](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).
 
 Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:
 
@@ -32,13 +32,13 @@ Exempel som du bör testa själv är markerade med 🛠️.
 
 Filmer:
 
-- [DOM och JavaScript 1, teori](https://youtu.be/4nuiKkSSUn4)
-- [DOM och JavaScript 2, teori + exempel 1](https://youtu.be/8c-hbmegwSw)
-- [DOM och JavaScript grunder 3, exempel 2](https://youtu.be/_dKXdbX5xHM)
-- [DOM och JavaScript grunder 4, exempel 3](https://youtu.be/Wwjssi5-3rA)
-- [DOM och JavaScript grunder 5, exempel 4](https://youtu.be/btifa98wKoQ)
-- [DOM och JavaScript grunder 6, exempel 5](https://youtu.be/-CJXgfZgN0k)
-- [DOM och JavaScript grunder 7, exempel 6](https://youtu.be/pL8FTzOWpfU)
+- 🎞️ [DOM och JavaScript 1, teori](https://youtu.be/4nuiKkSSUn4)
+- 🎞️ [DOM och JavaScript 2, teori + exempel 1](https://youtu.be/8c-hbmegwSw)
+- 🎞️ [DOM och JavaScript grunder 3, exempel 2](https://youtu.be/_dKXdbX5xHM)
+- 🎞️ [DOM och JavaScript grunder 4, exempel 3](https://youtu.be/Wwjssi5-3rA)
+- 🎞️ [DOM och JavaScript grunder 5, exempel 4](https://youtu.be/btifa98wKoQ)
+- 🎞️ [DOM och JavaScript grunder 6, exempel 5](https://youtu.be/-CJXgfZgN0k)
+- 🎞️ [DOM och JavaScript grunder 7, exempel 6](https://youtu.be/pL8FTzOWpfU)
 
 Ett HTML-dokument består av ett antal så kallade dokumentobjekt. Objekten kan beskrivas med en trädstruktur, DOM-trädet.[^dom]
 
@@ -83,7 +83,7 @@ Så här ser den förenklade HTML-koden ut som DOM-trädet ovan beskriver:
 </html>
 ```
 
-Om du utelämnar `tbody` i den här HTML-koden infogar webbläsaren ändå elementet i DOM-trädet. [HTML-standarden om tabelltolkning](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-intable).
+Om du utelämnar `tbody` i den här HTML-koden infogar webbläsaren ändå elementet i DOM-trädet. 📖 [HTML-standarden om tabelltolkning](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-intable).
 
 ## Programmera i JavaScript
 
@@ -518,7 +518,7 @@ HTML-filen läser in `calc.js` i `head`. I `body` anropar ett skript funktionen 
 
 ## Händelsehantering och inläsning av data
 
-Alla dokumentobjekt (HTML-element) kan utlösa händelser som sedan anropar en JavaScript-funktion. Här är några vanliga händelser. Fler finns i MDN:s [lista över händelser](https://developer.mozilla.org/en-US/docs/Web/API/Element#events).
+Alla dokumentobjekt (HTML-element) kan utlösa händelser som sedan anropar en JavaScript-funktion. Här är några vanliga händelser. Fler finns i MDN:s 📖 [lista över händelser](https://developer.mozilla.org/en-US/docs/Web/API/Element#events).
 
 | Händelse    | Inträffar när                            |
 | ----------- | ---------------------------------------- |
@@ -804,7 +804,7 @@ document.getElementById("i1").addEventListener("click", changeImg);
 
 #### Exempel 6A 🛠️
 
-Exemplet visar hur man kan expandera och minimera ett textavsnitt, ungefär som på nyhetssajten [Omni](https://omni.se/). När sidan öppnas är artiklarna (`article`) avklippta på höjden, i exemplet till 100 pixlar. När man klickar på den översta artikeln expanderas den så att hela texten visas. När man klickar igen minimeras den.
+Exemplet visar hur man kan expandera och minimera ett textavsnitt, ungefär som på nyhetssajten 🌐 [Omni](https://omni.se/). När sidan öppnas är artiklarna (`article`) avklippta på höjden, i exemplet till 100 pixlar. När man klickar på den översta artikeln expanderas den så att hela texten visas. När man klickar igen minimeras den.
 
 Det gör vi enklast genom att ändra stilen för artikeln med `id="a_1"`, så att `height` växlar mellan `100px` och `auto`.
 
@@ -950,7 +950,7 @@ function expandCollapse(e) {
 
 ## Skapa HTML-element dynamiskt med JavaScript
 
-Film: [Dynamiska dokumentobjekt med JavaScript](https://youtu.be/qu3SCeSV6oI)
+Film: 🎞️ [Dynamiska dokumentobjekt med JavaScript](https://youtu.be/qu3SCeSV6oI)
 
 Rubriken skulle även kunna vara ”Skapa _dokumentobjekt_ dynamiskt med JavaScript”, vilket tydligare visar kopplingen till DOM.
 
@@ -1183,7 +1183,7 @@ createTable();
 
 ## Mer om funktioner i JavaScript
 
-Film: [Anonyma- och arrowfunktioner](https://youtu.be/0dW2bfmRoR4)
+Film: 🎞️ [Anonyma- och arrowfunktioner](https://youtu.be/0dW2bfmRoR4)
 
 ### Olika sätt att skriva funktioner
 
@@ -1324,30 +1324,30 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Introduktion till DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction): MDN:s förklaring av dokumentobjektmodellen.
+- 📖 [Introduktion till DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction): MDN:s förklaring av dokumentobjektmodellen.
 
-[^dom]: MDN, [Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).
+[^dom]: MDN, 📖 [Introduction to the DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction).
 
-[^global]: [ECMAScript-standarden om tilldelning](https://tc39.es/ecma262/#sec-putvalue).
+[^global]: 📖 [ECMAScript-standarden om tilldelning](https://tc39.es/ecma262/#sec-putvalue).
 
-[^let]: MDN, [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let). Tidigare länkade materialet till W3Schools.
+[^let]: MDN, 📖 [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let). Tidigare länkade materialet till W3Schools.
 
-[^jamforelse]: MDN, [Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
+[^jamforelse]: MDN, 📖 [Equality comparisons and sameness](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness).
 
-[^document-write]: Tidigare visade materialet även `document.write()`, som skriver ut där skriptet står. Metoden avråds från eftersom den kan skriva över hela sidan och bryter mot hur moderna sidor laddas. Se MDN, [Document: write()](https://developer.mozilla.org/en-US/docs/Web/API/Document/write).
+[^document-write]: Tidigare visade materialet även `document.write()`, som skriver ut där skriptet står. Metoden avråds från eftersom den kan skriva över hela sidan och bryter mot hur moderna sidor laddas. Se MDN, 📖 [Document: write()](https://developer.mozilla.org/en-US/docs/Web/API/Document/write).
 
-[^innerhtml]: MDN, [Element: innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations). `innerText` tar hänsyn till CSS och visar bara synlig text, medan `textContent` ger all text. Se MDN, [Node: textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent#differences_from_innertext).
+[^innerhtml]: MDN, 📖 [Element: innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations). `innerText` tar hänsyn till CSS och visar bara synlig text, medan `textContent` ger all text. Se MDN, 📖 [Node: textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent#differences_from_innertext).
 
-[^htmlcollection]: Samlingen är en `HTMLCollection` och inte en riktig array. Den går att loopa igenom med `for` och `for...of`, men saknar array-metoder som `forEach` och `map`. `querySelectorAll` returnerar i stället en `NodeList`, som har `forEach`. Se MDN, [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) och [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList).
+[^htmlcollection]: Samlingen är en `HTMLCollection` och inte en riktig array. Den går att loopa igenom med `for` och `for...of`, men saknar array-metoder som `forEach` och `map`. `querySelectorAll` returnerar i stället en `NodeList`, som har `forEach`. Se MDN, 📖 [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) och 📖 [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList).
 
-[^foreach-map]: MDN, [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) och [Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map). Tidigare samlade exemplet listelementen i ett `DocumentFragment` innan de lades till i listan. Det behövs inte för några få element.
+[^foreach-map]: MDN, 📖 [Array.prototype.forEach()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) och 📖 [Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map). Tidigare samlade exemplet listelementen i ett `DocumentFragment` innan de lades till i listan. Det behövs inte för några få element.
 
-[^defer]: MDN, [The script element: defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer). Filmerna och tidigare versioner av materialet registrerar i stället händelserna i en funktion, `init()`, som anropas med `window.addEventListener("load", init)`. Det fungerar fortfarande, men `load` väntar även på att alla bilder har laddats.
+[^defer]: MDN, 📖 [The script element: defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer). Filmerna och tidigare versioner av materialet registrerar i stället händelserna i en funktion, `init()`, som anropas med `window.addEventListener("load", init)`. Det fungerar fortfarande, men `load` väntar även på att alla bilder har laddats.
 
-[^number]: Tidigare användes `parseInt()`, som bara ger heltal och ignorerar text efter talet, så att `"12abc"` blir 12. `Number()` ger `NaN` (_not a number_) om texten inte är ett tal. Se MDN, [Number() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number).
+[^number]: Tidigare användes `parseInt()`, som bara ger heltal och ignorerar text efter talet, så att `"12abc"` blir 12. `Number()` ger `NaN` (_not a number_) om texten inte är ett tal. Se MDN, 📖 [Number() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number).
 
-[^email]: HTML har inbyggd kontroll av e-postadresser med `<input type="email">`, och med attributet `required` får fältet inte vara tomt. Här använder vi `type="text"` för att öva på JavaScript. Se MDN, [input type="email"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email).
+[^email]: HTML har inbyggd kontroll av e-postadresser med `<input type="email">`, och med attributet `required` får fältet inte vara tomt. Här använder vi `type="text"` för att öva på JavaScript. Se MDN, 📖 [input type="email"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/email).
 
-[^hoisting]: Funktionsdeklarationer lyfts upp (_hoisting_) och finns i hela filen, men variabler som deklareras med `const` och `let` går inte att använda före deklarationen. Se MDN, [Hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting).
+[^hoisting]: Funktionsdeklarationer lyfts upp (_hoisting_) och finns i hela filen, men variabler som deklareras med `const` och `let` går inte att använda före deklarationen. Se MDN, 📖 [Hoisting](https://developer.mozilla.org/en-US/docs/Glossary/Hoisting).
 
-[^arrow]: MDN, [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Prettier och många kodstandarder skriver ändå alltid parenteser, `(e) => { }`, vilket exemplen här också gör.
+[^arrow]: MDN, 📖 [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Prettier och många kodstandarder skriver ändå alltid parenteser, `(e) => { }`, vilket exemplen här också gör.

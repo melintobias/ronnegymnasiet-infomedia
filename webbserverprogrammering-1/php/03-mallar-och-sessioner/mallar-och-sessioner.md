@@ -19,7 +19,7 @@ _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · 
 
 ## Länka in sidor i en mall
 
-Utgå från startmallen [pagecontroller](kod/pagecontroller/README.md). Mallen är en vanlig webbplats där varje sida innehåller hela layouten. Du gör om den så att `index.php` blir en mall som länkar in sidhuvud, meny, sidfot och sidinnehåll med `include`.
+Utgå från startmallen 💻 [pagecontroller](kod/pagecontroller/README.md). Mallen är en vanlig webbplats där varje sida innehåller hela layouten. Du gör om den så att `index.php` blir en mall som länkar in sidhuvud, meny, sidfot och sidinnehåll med `include`.
 
 Menyn skickar med vilken sida som ska visas, och `index.php` anropar sig själv med den informationen.
 
@@ -409,21 +409,21 @@ Meddelandena sparas som de skrevs och kodas med `htmlspecialchars()` först när
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^dir]: Se [Magic constants](https://www.php.net/manual/en/language.constants.magic.php). Tidigare skrevs sökvägarna utan `__DIR__`, till exempel `include('inc/header.php')`. Det fungerar så länge sidan anropas från samma mapp.
+[^dir]: Se 📖 [Magic constants](https://www.php.net/manual/en/language.constants.magic.php). Tidigare skrevs sökvägarna utan `__DIR__`, till exempel `include('inc/header.php')`. Det fungerar så länge sidan anropas från samma mapp.
 
-[^kort-echo]: Se [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
+[^kort-echo]: Se 📖 [PHP tags](https://www.php.net/manual/en/language.basic-syntax.phptags.php).
 
-[^lfi]: Attacken kallas _local file inclusion_ (LFI) och tas upp i moment 4. Se [OWASP: Testing for File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion).
+[^lfi]: Attacken kallas _local file inclusion_ (LFI) och tas upp i moment 4. Se 🌐 [OWASP: Testing for File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion).
 
-[^session]: Se [Sessions](https://www.php.net/manual/en/book.session.php) i PHP:s dokumentation.
+[^session]: Se 📖 [Sessions](https://www.php.net/manual/en/book.session.php) i PHP:s dokumentation.
 
-[^hash]: Tidigare jämfördes lösenordet direkt i koden, till exempel `$_POST['password'] == '12345'`. Se [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php), [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php) och [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^hash]: Tidigare jämfördes lösenordet direkt i koden, till exempel `$_POST['password'] == '12345'`. Se 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php), 📖 [`password_verify()`](https://www.php.net/manual/en/function.password-verify.php) och 📖 [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-[^regenerate]: Attacken kallas _session fixation_. Se [`session_regenerate_id()`](https://www.php.net/manual/en/function.session-regenerate-id.php) och [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+[^regenerate]: Attacken kallas _session fixation_. Se 📖 [`session_regenerate_id()`](https://www.php.net/manual/en/function.session-regenerate-id.php) och 📖 [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
-[^alternativ-syntax]: Se [Alternative syntax for control structures](https://www.php.net/manual/en/control-structures.alternative-syntax.php).
+[^alternativ-syntax]: Se 📖 [Alternative syntax for control structures](https://www.php.net/manual/en/control-structures.alternative-syntax.php).
 
-[^exit]: Se [`header()`](https://www.php.net/manual/en/function.header.php).
+[^exit]: Se 📖 [`header()`](https://www.php.net/manual/en/function.header.php).
 
 [^rattigheter]: Tidigare fick filen ofta skapas för hand på skolans Mac-datorer, med ändrade rättigheter. I docker-lemp-v-2.x har PHP skrivrättighet i projektmappen. Filer som inte ska kunna hämtas av besökare bör ligga utanför webbroten, till exempel i `www` i stället för `www/public`.
 

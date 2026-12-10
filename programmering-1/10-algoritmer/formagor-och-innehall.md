@@ -41,6 +41,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Programmering nivå 1 (PROG1000X)](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
+- 🌐 [Skolverkets ämnesplan för Programmering nivå 1 (PROG1000X)](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
 
-[^gy11]: Originalet utgick från kursen Programmering 1 (PRRPRR01) i Gy11, vars centrala innehåll uttryckligen tog upp grundläggande datastrukturer och algoritmer. Originalets tabell byggde på Gy11:s kunskapskrav för E, C och A. [Skolverkets ämnesplan för Programmering i Gy11](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).
+[^gy11]: Originalet utgick från kursen Programmering 1 (PRRPRR01) i Gy11, vars centrala innehåll uttryckligen tog upp grundläggande datastrukturer och algoritmer. Originalets tabell byggde på Gy11:s kunskapskrav för E, C och A. 🌐 [Skolverkets ämnesplan för Programmering i Gy11](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).

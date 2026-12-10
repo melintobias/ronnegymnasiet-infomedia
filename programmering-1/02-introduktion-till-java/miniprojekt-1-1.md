@@ -21,7 +21,7 @@ _Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Byg
 
 ## Importera projektet
 
-Projektet finns i mappen [kod/miniprojekt-1](kod/miniprojekt-1/).
+Projektet finns i mappen 💻 [kod/miniprojekt-1](kod/miniprojekt-1/).
 
 1. Hämta mappen `miniprojekt-1` till din dator.
 2. Välj ***File › Import*** i Eclipse.
@@ -98,4 +98,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [Originalprojektet som zip-fil](https://drive.google.com/file/d/0BwuO1EwfSGcNWVlwX0lMRDlrU2M/view?usp=sharing&resourcekey=0-9nJi8MIm5gaychW78clDew): Det ursprungliga Eclipseprojektet från 2016, för Java 8.
+- 💻 [Originalprojektet som zip-fil](https://drive.google.com/file/d/0BwuO1EwfSGcNWVlwX0lMRDlrU2M/view?usp=sharing&resourcekey=0-9nJi8MIm5gaychW78clDew): Det ursprungliga Eclipseprojektet från 2016, för Java 8.

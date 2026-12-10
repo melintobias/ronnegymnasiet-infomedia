@@ -42,7 +42,7 @@ Använd Git och GitHub i ett av dina projekt.
 
 När du redovisar visar du hur arbetet går till under utvecklingen. Visa att du kan använda kommandona i teorifråga 4 i praktiken.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -50,4 +50,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Pro Git om grunderna i Git](https://git-scm.com/book/sv/v2/Grunderna-i-Git-Skaffa-ett-Git%e2%80%91kodf%c3%b6rr%c3%a5d) visar hur du skapar ett repo och sparar ändringar.
+- 📖 [Pro Git om grunderna i Git](https://git-scm.com/book/sv/v2/Grunderna-i-Git-Skaffa-ett-Git%e2%80%91kodf%c3%b6rr%c3%a5d) visar hur du skapar ett repo och sparar ändringar.

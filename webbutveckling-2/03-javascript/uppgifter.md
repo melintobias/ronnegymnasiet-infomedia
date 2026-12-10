@@ -122,15 +122,15 @@ Exportera den asynkrona funktionen `sum` från `summa.js`. Den ska ta emot två 
 
 ### Uppgift 10
 
-Skriv JavaScript-anrop för att läsa, skapa, uppdatera och ta bort en kund med kursens kund-API. Följ [Kund-API:ets dokumentation](https://data.egyweb.se/api/company/doc.html) och exemplen i [JavaScript och API](js-api.md#kund-apiet). Använd egna testposter när du övar på att uppdatera och ta bort kunder.
+Skriv JavaScript-anrop för att läsa, skapa, uppdatera och ta bort en kund med kursens kund-API. Följ 💻 [Kund-API:ets dokumentation](https://data.egyweb.se/api/company/doc.html) och exemplen i [JavaScript och API](js-api.md#kund-apiet). Använd egna testposter när du övar på att uppdatera och ta bort kunder.
 
 ### Uppgift 11
 
-Öppna <https://data.egyweb.se/api/getCountry.php?name=s> i webbläsaren. Hämta sedan samma data med `fetch()` och visa namn (`Name`) och invånarantal (`Population`) för länder vars namn börjar på S.
+Öppna 💻 <https://data.egyweb.se/api/getCountry.php?name=s> i webbläsaren. Hämta sedan samma data med `fetch()` och visa namn (`Name`) och invånarantal (`Population`) för länder vars namn börjar på S.
 
 ### Uppgift 12
 
-Skapa en tabell med ställningen i [SHL](https://data.egyweb.se/api/shl/) eller [SDHL](https://data.egyweb.se/api/sdhl/). Se [exempel för SHL](https://data.egyweb.se/api/shl/exampleView.php) eller [exempel för SDHL](https://data.egyweb.se/api/sdhl/exampleView.php). Hämta JSON-svaret och skapa en tabellrad per lag. Lägg textvärden i cellerna med `textContent`.[^celler]
+Skapa en tabell med ställningen i 💻 [SHL](https://data.egyweb.se/api/shl/) eller 💻 [SDHL](https://data.egyweb.se/api/sdhl/). Se 💻 [exempel för SHL](https://data.egyweb.se/api/shl/exampleView.php) eller 💻 [exempel för SDHL](https://data.egyweb.se/api/sdhl/exampleView.php). Hämta JSON-svaret och skapa en tabellrad per lag. Lägg textvärden i cellerna med `textContent`.[^celler]
 
 ```html
 <!DOCTYPE html>
@@ -212,6 +212,6 @@ Kör exemplet under [Inloggning med POST](js-api.md#inloggning-med-post) i teori
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^mouse]: `mouseover` bubblar och kan utlösas när pekaren rör sig mellan underordnade element. Se [MDN:s jämförelse av mushändelser](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event#usage_notes).
+[^mouse]: `mouseover` bubblar och kan utlösas när pekaren rör sig mellan underordnade element. Se 📖 [MDN:s jämförelse av mushändelser](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event#usage_notes).
 
-[^celler]: Ursprungsmallen föreslog `innerHTML`. `textContent` behandlar data från API:et som text. Se [MDN om textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent#differences_from_innerhtml).
+[^celler]: Ursprungsmallen föreslog `innerHTML`. `textContent` behandlar data från API:et som text. Se 📖 [MDN om textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent#differences_from_innerhtml).

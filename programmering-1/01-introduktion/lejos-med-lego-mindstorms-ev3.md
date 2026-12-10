@@ -21,7 +21,7 @@ _Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](ht
 
 ## Bygg en modifierad TRACK3R
 
-Bygg den banddrivna basen enligt steg 1 i [LEGO:s bygginstruktioner för TRACK3R](https://www.lego.com/cdn/product-assets/product.bi.additional.extra.pdf/31313_X_TRACK3R.pdf). Montera IR-sensorn framåt för att upptäcka hinder och färgsensorn bredvid, riktad nedåt mot underlaget. Anpassa fästet efter delarna du använder.
+Bygg den banddrivna basen enligt steg 1 i 🌐 [LEGO:s bygginstruktioner för TRACK3R](https://www.lego.com/cdn/product-assets/product.bi.additional.extra.pdf/31313_X_TRACK3R.pdf). Montera IR-sensorn framåt för att upptäcka hinder och färgsensorn bredvid, riktad nedåt mot underlaget. Anpassa fästet efter delarna du använder.
 
 ![Modifierad TRACK3R med IR-sensorn framtill och färgsensorn riktad nedåt](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-modifierad-track3r.png)
 
@@ -33,8 +33,8 @@ Koppla vänster drivmotor till **B** och höger drivmotor till **C**. Exemplen a
 
 ## Förbered Eclipse för leJOS
 
-1. Hämta [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) för din dator. Packa upp arkivet på macOS eller Linux. Om roboten behöver ett leJOS-kort följer du [Installera leJOS på EV3 med Mac](installera-lejos-pa-ev3.md) eller [projektets installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) för att förbereda ett microSD-kort med leJOS och en Java-miljö för EV3.
-2. Installera Eclipse-tillägget enligt [leJOS instruktioner för Eclipse](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/). Där används **Help → Install New Software**.
+1. Hämta 💻 [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) för din dator. Packa upp arkivet på macOS eller Linux. Om roboten behöver ett leJOS-kort följer du [Installera leJOS på EV3 med Mac](installera-lejos-pa-ev3.md) eller 💻 [projektets installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) för att förbereda ett microSD-kort med leJOS och en Java-miljö för EV3.
+2. Installera Eclipse-tillägget enligt 💻 [leJOS instruktioner för Eclipse](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/). Där används **Help → Install New Software**.
 3. Öppna inställningarna för **leJOS EV3** i Eclipse och ställ in `EV3_HOME` på den uppackade leJOS-katalogen. Välj Java 8 som projektets kompilatornivå och kontrollera att robotens Java-miljö kan köra Java 8-program.
 4. Starta roboten med sitt leJOS-kort och anslut EV3-enhetens PC-port till datorn med USB-kabeln. Använd robotens faktiska IP-adress om du behöver ange den i Eclipse. I originalets USB-konfiguration var adressen `10.0.1.1`.
 
@@ -46,21 +46,21 @@ Under överföringen visar EV3-enhetens display bilden nedan. När överföringe
 
 ![EV3-enhetens display under överföringen](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-overforing.png)
 
-Se även [leJOS guide för att skapa och köra projekt](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/).
+Se även 💻 [leJOS guide för att skapa och köra projekt](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/).
 
 Placera roboten med gott om utrymme för rörelse. De två sensorexemplen kan avslutas med EV3-enhetens mittknapp.
 
 ## Motorer
 
-- [MotorTest.java](kod/lejos-ev3/MotorTest.java) kör båda motorerna framåt i fyra sekunder, stoppar dem, vrider höger motor 360 grader och backar sedan i två sekunder. Graderna avser motorns axel.
-- [MotorRotation.java](kod/lejos-ev3/MotorRotation.java) nollställer motorernas rotationsräknare och jämför dem efter en kort körning. Det kompenserar skillnaden genom att rotera vänster motor med motsvarande antal grader. Resultatet visar en korrigering av motorernas rotation. Robotens riktning påverkas också av underlag och slirning.
+- 💻 [MotorTest.java](kod/lejos-ev3/MotorTest.java) kör båda motorerna framåt i fyra sekunder, stoppar dem, vrider höger motor 360 grader och backar sedan i två sekunder. Graderna avser motorns axel.
+- 💻 [MotorRotation.java](kod/lejos-ev3/MotorRotation.java) nollställer motorernas rotationsräknare och jämför dem efter en kort körning. Det kompenserar skillnaden genom att rotera vänster motor med motsvarande antal grader. Resultatet visar en korrigering av motorernas rotation. Robotens riktning påverkas också av underlag och slirning.
 
 ## Sensorer
 
 Välj ett mätläge på sensorn och spara det som en `SampleProvider`. Med `sampleSize()` får du antalet värden per mätning. `fetchSample(values, 0)` skriver mätvärdena i arrayen från index 0.
 
-- [UndvikHinder.java](kod/lejos-ev3/UndvikHinder.java) använder IR-sensorn på S1. Vid ett lågt närhetsvärde stannar roboten, vrider ena motorn och kör vidare. Tröskeln `20` ska kalibreras med roboten. IR-värdet är ett grovt närhetsvärde.[^ir]
-- [Sensorer.java](kod/lejos-ev3/Sensorer.java) använder ultraljudssensorn i meter, trycksensorn med värdet `1` vid kontakt och färgsensorn i rödljusläge. Roboten vrider höger motor vid kontakt, vrider vänster motor vid ett nära hinder och backar kort om underlagets reflektion skiljer sig från startvärdet. Den ljudsignalerar och kör sedan framåt igen. Prova sensorerna en i taget.
+- 💻 [UndvikHinder.java](kod/lejos-ev3/UndvikHinder.java) använder IR-sensorn på S1. Vid ett lågt närhetsvärde stannar roboten, vrider ena motorn och kör vidare. Tröskeln `20` ska kalibreras med roboten. IR-värdet är ett grovt närhetsvärde.[^ir]
+- 💻 [Sensorer.java](kod/lejos-ev3/Sensorer.java) använder ultraljudssensorn i meter, trycksensorn med värdet `1` vid kontakt och färgsensorn i rödljusläge. Roboten vrider höger motor vid kontakt, vrider vänster motor vid ett nära hinder och backar kort om underlagets reflektion skiljer sig från startvärdet. Den ljudsignalerar och kör sedan framåt igen. Prova sensorerna en i taget.
 
 För att upptäcka svart tejp kan du mäta tejpen och underlaget i rödljusläge. Börja med sensorn på samma höjd som under körning och välj ett gränsvärde mellan mätvärdena. Rödljusläget mäter reflekterat rött ljus. Läget i originalets exempel, `getAmbientMode()`, mäter omgivande ljus.[^color]
 
@@ -76,11 +76,11 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Dokument
 
-- [Originalguiden om Eclipse och leJOS](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit) visar den äldre macOS-miljön.
+- 🌐 [Originalguiden om Eclipse och leJOS](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit) visar den äldre macOS-miljön.
 
 ### Externa resurser
 
-- [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/) beskriver klasserna för motorer, sensorer och knappar.
+- 📖 [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/) beskriver klasserna för motorer, sensorer och knappar.
 
-[^ir]: Originalet beskrev IR-mätningen som centimeter. [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver mätningen som grov och anger specialvärden utanför mätområdet.
-[^color]: [API-dokumentationen för EV3ColorSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3ColorSensor.html) beskriver mätlägena för bland annat rött och omgivande ljus. [API-dokumentationen för EV3UltrasonicSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3UltrasonicSensor.html) anger meter som enhet.
+[^ir]: Originalet beskrev IR-mätningen som centimeter. 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver mätningen som grov och anger specialvärden utanför mätområdet.
+[^color]: 📖 [API-dokumentationen för EV3ColorSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3ColorSensor.html) beskriver mätlägena för bland annat rött och omgivande ljus. 📖 [API-dokumentationen för EV3UltrasonicSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3UltrasonicSensor.html) anger meter som enhet.

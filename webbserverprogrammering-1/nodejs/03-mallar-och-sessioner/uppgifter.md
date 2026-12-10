@@ -36,7 +36,7 @@ Redovisa uppgifterna för din lärare när du är klar.
 
 ### Uppgift 1 · Bygg webbplatsen med partials
 
-Utgå från projektmallen [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med tillhörande CSS-fil. Strukturera webbplatsen med EJS-partials (`header.ejs`, `nav.ejs`, `aside.ejs` och `footer.ejs`) som i genomgången. Skapa routes i `www/server.js` som styr innehållet via menyn (Hem, Blogg, Bilder och Kontakt).
+Utgå från projektmallen 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med tillhörande CSS-fil. Strukturera webbplatsen med EJS-partials (`header.ejs`, `nav.ejs`, `aside.ejs` och `footer.ejs`) som i genomgången. Skapa routes i `www/server.js` som styr innehållet via menyn (Hem, Blogg, Bilder och Kontakt).
 
 ### Uppgift 2 · Besöksräknare
 

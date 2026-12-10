@@ -17,7 +17,7 @@ taggar: [gy25, bedömning]
 
 _Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läraren gör en sammantagen bedömning av dina kunskaper på nivå 1 med stöd av kriterierna för ämnet webbutveckling. För ett godkänt betyg måste alla kriterier för E vara uppfyllda. [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
+Läraren gör en sammantagen bedömning av dina kunskaper på nivå 1 med stöd av kriterierna för ämnet webbutveckling. För ett godkänt betyg måste alla kriterier för E vara uppfyllda. 🌐 [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 | Område | E | C | A |
 | --- | --- | --- | --- |

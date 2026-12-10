@@ -38,7 +38,7 @@ Använd [genomgången](introduktion-till-webbutveckling.md). Förklara begreppen
 4. Ändra texten, spara filen och uppdatera sidan i webbläsaren.
 5. Visa läraren hur du skrev koden, öppnade sidan och kontrollerade ändringen.
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

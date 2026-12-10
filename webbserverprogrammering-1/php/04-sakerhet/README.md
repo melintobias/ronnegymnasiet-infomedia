@@ -12,10 +12,10 @@ _Webbserverprogrammering 1 · Moment 4 · Mer säkerhet_
 
 ### Filmer
 
-- [Mer om säkerhet](https://youtu.be/pUbR_tMvb68): Översikt över säkerhet i webbapplikationer med PHP.
-- [XSS i praktiken](https://youtu.be/fkz5Knm9w08): Hur en XSS-attack går till och hur du skyddar dig.
-- [CSRF i praktiken](https://youtu.be/J-1_ltgLKow): Hur en CSRF-attack går till och hur en token skyddar formulär.
+- 🎞️ [Mer om säkerhet](https://youtu.be/pUbR_tMvb68): Översikt över säkerhet i webbapplikationer med PHP.
+- 🎞️ [XSS i praktiken](https://youtu.be/fkz5Knm9w08): Hur en XSS-attack går till och hur du skyddar dig.
+- 🎞️ [CSRF i praktiken](https://youtu.be/J-1_ltgLKow): Hur en CSRF-attack går till och hur en token skyddar formulär.
 
 ### Externa resurser
 
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/): De vanligaste säkerhetsriskerna i webbapplikationer.
+- 🌐 [OWASP Top 10](https://owasp.org/www-project-top-ten/): De vanligaste säkerhetsriskerna i webbapplikationer.

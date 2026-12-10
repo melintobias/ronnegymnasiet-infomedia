@@ -65,7 +65,7 @@ De fyra första avsnitten repeterar moment 0–3 i [PHP-spåret i Webbserverprog
 
 Uppgifterna är användbara i slutprojektet i Webbutveckling 2 på de högre betygsnivåerna.
 
-Alla uppgifter utgår från projektet [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/). Följ [README](kod/docker-nodejs-auth-egytalk/README.md) för att starta det. Databasen `egytalk` behöver tabellerna `user`, `post` och `comment` från [uppgifterna i moment 5](../../webbserverprogrammering-1/php/05-databashantering/uppgifter.md).
+Alla uppgifter utgår från projektet 💻 [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/). Följ 💻 [README](kod/docker-nodejs-auth-egytalk/README.md) för att starta det. Databasen `egytalk` behöver tabellerna `user`, `post` och `comment` från [uppgifterna i moment 5](../../webbserverprogrammering-1/php/05-databashantering/uppgifter.md).
 
 Exempelsvaren nedan är körda med Node.js 26 och MariaDB 11.8 mot testdata. Dina `uid` och datum blir andra.
 
@@ -281,4 +281,4 @@ Se till att ändpunkternas inlägg och kommentarer sorteras efter datum.
 
 [^getuserfromuid]: Tidigare bad uppgiften dig att refaktorisera funktionerna `getUserFromCookie` och `getUserFromUid`, men `getUserFromUid` finns inte i projektet.
 
-[^router-use]: Tidigare föreslog uppgiften `router.get('/*', ...)`. Express 5 kräver att jokertecken har ett namn, och `router.get()` gäller bara anrop med metoden `GET`. `router.use()` gäller alla metoder. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^router-use]: Tidigare föreslog uppgiften `router.get('/*', ...)`. Express 5 kräver att jokertecken har ett namn, och `router.get()` gäller bara anrop med metoden `GET`. `router.use()` gäller alla metoder. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).

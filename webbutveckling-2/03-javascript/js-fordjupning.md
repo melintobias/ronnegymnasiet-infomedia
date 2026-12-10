@@ -780,25 +780,25 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises): MDN:s guide till promise, `async` och `await`.
-- [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules): MDN:s guide till moduler med `import` och `export`.
+- 📖 [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises): MDN:s guide till promise, `async` och `await`.
+- 📖 [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules): MDN:s guide till moduler med `import` och `export`.
 
-[^var]: MDN, [var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var) och [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
+[^var]: MDN, 📖 [var](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var) och 📖 [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
 
 [^samling]: Samlingen är en `HTMLCollection` och inte en riktig array. Se [Grunder i JavaScript](js-grunder.md#element-av-viss-typ-documentgetelementsbytagname).
 
-[^defer]: MDN, [The script element: defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer). Tidigare anropades koden i stället från en funktion, `init()`, med `window.addEventListener("load", init)`.
+[^defer]: MDN, 📖 [The script element: defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer). Tidigare anropades koden i stället från en funktion, `init()`, med `window.addEventListener("load", init)`.
 
-[^arrow]: MDN, [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Tidigare skrev exemplet `e => e.currentTarget.innerText = "Test"`, vilket fungerar men lätt kan förväxlas med en jämförelse.
+[^arrow]: MDN, 📖 [Arrow function expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Tidigare skrev exemplet `e => e.currentTarget.innerText = "Test"`, vilket fungerar men lätt kan förväxlas med en jämförelse.
 
-[^promise]: MDN, [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Tidigare beskrev materialet `Promise` som en klass vars instans utför den asynkrona operationen. Själva operationen, till exempel en nätverksförfrågan, utförs av webbläsaren. Ett promise håller bara reda på resultatet.
+[^promise]: MDN, 📖 [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Tidigare beskrev materialet `Promise` som en klass vars instans utför den asynkrona operationen. Själva operationen, till exempel en nätverksförfrågan, utförs av webbläsaren. Ett promise håller bara reda på resultatet.
 
-[^await]: [ECMAScript-standarden om moduler](https://tc39.es/ecma262/#sec-module-semantics).
+[^await]: 📖 [ECMAScript-standarden om moduler](https://tc39.es/ecma262/#sec-module-semantics).
 
-[^fel]: `fetch()` kan uppfylla sitt promise även vid HTTP-fel. `response.ok` skiljer lyckade HTTP-svar från sådana fel. Det avslutande `catch` hanterar även nätverksfel. [Fetch-standarden](https://fetch.spec.whatwg.org/#fetch-method).
+[^fel]: `fetch()` kan uppfylla sitt promise även vid HTTP-fel. `response.ok` skiljer lyckade HTTP-svar från sådana fel. Det avslutande `catch` hanterar även nätverksfel. 📖 [Fetch-standarden](https://fetch.spec.whatwg.org/#fetch-method).
 
-[^moduler]: MDN, [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+[^moduler]: MDN, 📖 [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
 
-[^max]: Funktionen visar hur en loop hittar det största talet. JavaScript har också den inbyggda funktionen `Math.max()`, som ger samma resultat med `Math.max(...data)`. Se MDN, [Math.max()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max).
+[^max]: Funktionen visar hur en loop hittar det största talet. JavaScript har också den inbyggda funktionen `Math.max()`, som ger samma resultat med `Math.max(...data)`. Se MDN, 📖 [Math.max()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max).
 
-[^webbserver]: MDN, [JavaScript modules: Other differences between modules and classic scripts](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#other_differences_between_modules_and_classic_scripts). Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Motsvarigheten till `npx` heter `pnpm dlx` i pnpm och `bunx` i Bun. Kursen använder npm eftersom det följer med Node.js.
+[^webbserver]: MDN, 📖 [JavaScript modules: Other differences between modules and classic scripts](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#other_differences_between_modules_and_classic_scripts). Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Motsvarigheten till `npx` heter `pnpm dlx` i pnpm och `bunx` i Bun. Kursen använder npm eftersom det följer med Node.js.
