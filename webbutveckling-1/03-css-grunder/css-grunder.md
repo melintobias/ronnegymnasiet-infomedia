@@ -977,7 +977,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
@@ -985,7 +985,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 - 📖 [MDN om CSS-selektorer](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors) beskriver alla typer av selektorer, kombinatorer och pseudoklasser.
 - 🌐 [W3Schools om block- och inlineelement](https://www.w3schools.com/html/html_blocks.asp) visar exempel på elementens standardvisning.
 
-[^css3]: Materialet kallades tidigare CSS 3. CSS har inte längre numrerade versioner som HTML. Efter CSS 2.1 delades språket upp i moduler som utvecklas var för sig och har egna nivåer (*levels*), till exempel Selectors Level 4. W3C sammanfattar vilka moduler som ingår i 📖 [CSS Snapshot](https://www.w3.org/TR/css-2024/#css-levels).
+[^css3]: Materialet kallades tidigare CSS 3. CSS har inte längre numrerade versioner som HTML. Efter CSS 2.1 delades språket upp i moduler som utvecklas var för sig och har egna nivåer (*levels*), till exempel Selectors Level 4. W3C sammanfattar vilka moduler som ingår i 📖 [CSS Snapshot](https://www.w3.org/TR/css/#css-levels).
 [^favicon]: Tidigare var favicon en ICO-fil på 16 × 16 pixlar som skulle ligga i webbplatsens rot, i samma mapp som `index.html`. Det fungerar fortfarande, men i dag används ofta även större PNG- eller SVG-ikoner som anges med `link`.
 [^kolon]: CSS 2 skrev pseudoelement med ett kolon, till exempel `p:first-line`. Webbläsare godtar fortfarande ett kolon för `::before`, `::after`, `::first-letter` och `::first-line`, men nyare pseudoelement fungerar bara med två kolon. Skriv därför alltid två kolon; se 📖 [CSS Pseudo-Elements om kompatibel syntax](https://drafts.csswg.org/css-pseudo-4/#compat).
 [^float]: Tidigare byggdes hela sidlayouter med `float`, till exempel spalter som flöt bredvid varandra. I dag används flexbox och grid för layout och `float` främst för att låta text flyta runt bilder.
