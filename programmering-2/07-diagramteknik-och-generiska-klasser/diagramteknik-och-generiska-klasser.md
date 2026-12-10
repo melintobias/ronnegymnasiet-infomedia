@@ -100,7 +100,7 @@ Med `Car<String>` kan du tilldela resultatet från `getOwner` direkt till en `St
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 
@@ -113,4 +113,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^uml]: Se UML-specifikationens avsnitt om klassificerare, associationer och beroenden. I UML kan klassrutor utelämna fält och metoder när diagrammet fokuserar på relationerna.
 [^relation]: Originalet använde en metodparameter som exempel på association och hur ett objekt skapades för att skilja aggregation från komposition. I UML beskriver relationen modellens struktur och ägarskap. En enskild kodrad avgör inte vilken UML-relation som passar.
-[^generiska]: I originalet visades hur koden kunde se ut om man för hand ersatte `T` med `String` eller `Person`. Java skapar inte en separat källkodsklass för varje typargument. Se 📖 [Java Language Specification, §4.5–4.6](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.5).
+[^generiska]: I originalet visades hur koden kunde se ut om man för hand ersatte `T` med `String` eller `Person`. Java skapar inte en separat källkodsklass för varje typargument. Se 📖 [Java Language Specification, §4.5–4.6](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.5).
