@@ -14,10 +14,10 @@ Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning. Par
 
 ### Filmer
 
-- [Spelprogrammering del 1.1](https://youtu.be/Soob30hQjPM) är första delen av genomgången på film.
-- [Spelprogrammering del 1.2](https://youtu.be/KcZxNMaxOFc) är andra delen av genomgången på film.
+- 🎞️ [Spelprogrammering del 1.1](https://youtu.be/Soob30hQjPM) är första delen av genomgången på film.
+- 🎞️ [Spelprogrammering del 1.2](https://youtu.be/KcZxNMaxOFc) är andra delen av genomgången på film.
 
 ### Kod och filer
 
-- [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) är det kompilerade spelbiblioteket.
-- [Spelbibliotekets resurser](kod/graphics/README.md) samlar dokumentation, bilder och körbara exempel.
+- 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) är det kompilerade spelbiblioteket.
+- 💻 [Spelbibliotekets resurser](kod/graphics/README.md) samlar dokumentation, bilder och körbara exempel.

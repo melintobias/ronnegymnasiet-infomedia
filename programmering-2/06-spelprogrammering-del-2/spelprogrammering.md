@@ -21,9 +21,9 @@ Bygg ett första exempel med ett rymdskepp som du styr i sidled. Du delar upp ko
 
 ## Starta exemplet
 
-1. Använd ett Java-projekt med spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar). Se [moment 2](../02-spelprogrammering-del-1/spelprogrammering.md) för hur du lägger till biblioteket.
-2. Lägg [Entity.java](kod/rymdskepp/Entity.java), [ShipEntity.java](kod/rymdskepp/ShipEntity.java) och [GameMain.java](kod/rymdskepp/GameMain.java) i samma källkodsmapp. Byt ut motsvarande klasser om du använder en kopia av projektet från moment 5.
-3. Lägg [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i undermappen `spel2` i projektets resursmapp. Bilden ska ligga på klassökvägen under `/spel2/ship.png`.
+1. Använd ett Java-projekt med spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar). Se [moment 2](../02-spelprogrammering-del-1/spelprogrammering.md) för hur du lägger till biblioteket.
+2. Lägg 💻 [Entity.java](kod/rymdskepp/Entity.java), 💻 [ShipEntity.java](kod/rymdskepp/ShipEntity.java) och 💻 [GameMain.java](kod/rymdskepp/GameMain.java) i samma källkodsmapp. Byt ut motsvarande klasser om du använder en kopia av projektet från moment 5.
+3. Lägg 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i undermappen `spel2` i projektets resursmapp. Bilden ska ligga på klassökvägen under `/spel2/ship.png`.
 4. Kör `GameMain` och använd vänster- och högerpilen för att flytta skeppet. Tryck Esc för att avsluta.
 
 ## Entity och ShipEntity
@@ -54,8 +54,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Kev Glass handledning om Java 2D](https://www.cokeandcode.com/info/tut2d.html) är originalmaterialets inspirationskälla för spelloopen och indelningen i spelfigurer.
-- [System.nanoTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()) beskriver tidskällan för att mäta förfluten tid.
+- 🌐 [Kev Glass handledning om Java 2D](https://www.cokeandcode.com/info/tut2d.html) är originalmaterialets inspirationskälla för spelloopen och indelningen i spelfigurer.
+- 📖 [System.nanoTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()) beskriver tidskällan för att mäta förfluten tid.
 
-[^trad]: Originalet delade tangentstatus i en `HashMap` mellan trådarna. Här används separata `volatile`-fält för de enskilda flaggorna. Se [Java Language Specification, §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5).
-[^vantan]: Originalet kontrollerade tiden i en loop utan paus. Här väntar programmet med [TimeUnit.NANOSECONDS.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/TimeUnit.html#sleep(long)) under den återstående delen av varje bildintervall.
+[^trad]: Originalet delade tangentstatus i en `HashMap` mellan trådarna. Här används separata `volatile`-fält för de enskilda flaggorna. Se 📖 [Java Language Specification, §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5).
+[^vantan]: Originalet kontrollerade tiden i en loop utan paus. Här väntar programmet med 📖 [TimeUnit.NANOSECONDS.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/TimeUnit.html#sleep(long)) under den återstående delen av varje bildintervall.

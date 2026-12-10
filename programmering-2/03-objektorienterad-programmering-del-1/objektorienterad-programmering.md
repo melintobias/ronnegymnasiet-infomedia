@@ -261,7 +261,7 @@ Programmen i avsnittet utvecklas vidare senare i kursen. Gör därför alla exem
 
 Börja med klassen `Rectangle`, i en egen fil.
 
-Se till att du har lagt till spelbiblioteket [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet. Högerklicka på projektet, välj **Build Path → Add External Archives…** och välj jar-filen.
+Se till att du har lagt till spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet. Högerklicka på projektet, välj **Build Path → Add External Archives…** och välj jar-filen.
 
 > [!WARNING]
 > Java har redan en klass som heter `Rectangle`, i paketet `java.awt`. Om du importerar hela paketet med `import java.awt.*;` kan den krocka med din klass och ge märkliga fel. Importera därför bara de klasser du behöver, till exempel `import java.awt.Color;`.
@@ -505,7 +505,7 @@ Alla metoder som ska gå att använda måste då vara `static`.
 
 ### Exempel med en fysikklass
 
-Exemplet visar också hur du skriver kommentarer enligt [Javadoc-standarden](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
+Exemplet visar också hur du skriver kommentarer enligt 📖 [Javadoc-standarden](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
 
 ```java
 /**
@@ -559,6 +559,6 @@ public final class Physics {
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^protected]: `protected` ger också åtkomst för klasser i samma paket. Utan nyckelord blir synligheten _paketsynlig_ (package-private). [Oracles handledning om åtkomstnivåer](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).
+[^protected]: `protected` ger också åtkomst för klasser i samma paket. Utan nyckelord blir synligheten _paketsynlig_ (package-private). 📖 [Oracles handledning om åtkomstnivåer](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).
 
-[^interface]: Originalet skrev `public` framför metoderna i gränssnitten. Det är tillåtet men överflödigt, och [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.4) avråder från det.
+[^interface]: Originalet skrev `public` framför metoderna i gränssnitten. Det är tillåtet men överflödigt, och 📖 [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.4) avråder från det.

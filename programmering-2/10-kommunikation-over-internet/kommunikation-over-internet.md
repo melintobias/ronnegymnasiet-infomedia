@@ -30,7 +30,7 @@ Du arbetar med följande begrepp:
 - synkronisering
 - överlagring
 
-Filmerna i [momentets README](README.md#läs-mer) förklarar många av begreppen mer utförligt. All kod i genomgången finns också som körbara filer i mappen [`kod`](kod/).
+Filmerna i [momentets README](README.md#läs-mer) förklarar många av begreppen mer utförligt. All kod i genomgången finns också som körbara filer i mappen 💻 [`kod`](kod/).
 
 ## TCP-socketar
 
@@ -70,9 +70,9 @@ Till varje socket kopplar du två strömmar: en för att läsa och en för att s
 
 #### Servern
 
-Den första servern skapar en förbindelse med en enda klient. Den har en inström och en utström. Filmen [Socket del 1](https://youtu.be/-1K7J9m76V4) går igenom koden och undantagshanteringen.
+Den första servern skapar en förbindelse med en enda klient. Den har en inström och en utström. Filmen 🎞️ [Socket del 1](https://youtu.be/-1K7J9m76V4) går igenom koden och undantagshanteringen.
 
-Koden finns i [`kod/eko`](kod/eko/).
+Koden finns i 💻 [`kod/eko`](kod/eko/).
 
 ```java
 import java.io.BufferedReader;
@@ -133,7 +133,7 @@ Servern kan inte skicka något förrän den har tagit emot ett meddelande, och b
 
 #### Klienten
 
-För att testa servern behöver du en klient som ansluter till den. Se andra halvan av filmen [Socket del 1](https://youtu.be/-1K7J9m76V4).
+För att testa servern behöver du en klient som ansluter till den. Se andra halvan av filmen 🎞️ [Socket del 1](https://youtu.be/-1K7J9m76V4).
 
 ```java
 import java.io.BufferedReader;
@@ -209,7 +209,7 @@ En tråd (thread) är en del av ett program som körs parallellt med andra delar
 
 En klass blir en tråd genom att ärva från klassen `Thread`. Koden som ska köras i tråden skriver du i metoden `run`. Tråden startas med metoden `start`, som i sin tur anropar `run` i den nya tråden.[^virtuella]
 
-Servern i [`kod/chatt`](kod/chatt/) har en loop som väntar på klienter. När en klient ansluter skapas en socket och ett objekt av klassen `ClientSocketThread`. Objektet läggs i listan `clientList`, och tråden startas med `start`.
+Servern i 💻 [`kod/chatt`](kod/chatt/) har en loop som väntar på klienter. När en klient ansluter skapas en socket och ett objekt av klassen `ClientSocketThread`. Objektet läggs i listan `clientList`, och tråden startas med `start`.
 
 ```java
 import java.io.IOException;
@@ -344,7 +344,7 @@ Java har många undantag, till exempel
 - `ArrayIndexOutOfBoundsException`
 - `ArithmeticException`.
 
-Alla undantag ärver från klassen `Exception`.[^runtime] Filmen [Undantag](https://youtu.be/D7yKw9MQjRM) går igenom dem.
+Alla undantag ärver från klassen `Exception`.[^runtime] Filmen 🎞️ [Undantag](https://youtu.be/D7yKw9MQjRM) går igenom dem.
 
 Du kan också kasta ett undantag själv:
 
@@ -466,7 +466,7 @@ Starta servern och sedan några chattklienter. Om ni är på samma nätverk kan 
 
 ## Multiplayerspelet: spelservern
 
-Skapa två projekt, ett för spelservern och ett för spelklienten. Döp serverprojektet till `GameServer`. Koden finns i [`kod/spelserver`](kod/spelserver/).
+Skapa två projekt, ett för spelservern och ett för spelklienten. Döp serverprojektet till `GameServer`. Koden finns i 💻 [`kod/spelserver`](kod/spelserver/).
 
 ### Vad ska spelservern kunna?
 
@@ -713,7 +713,7 @@ public class Player {
 
 #### PlayerThread
 
-Klassen beskriver anslutningen till en enskild klient. Filmen [Klassen PlayerThread](https://youtu.be/oDs6HBztPCM) går igenom den.
+Klassen beskriver anslutningen till en enskild klient. Filmen 🎞️ [Klassen PlayerThread](https://youtu.be/oDs6HBztPCM) går igenom den.
 
 `exeCommand` tolkar varje meddelande från klienten. Alla anrop som läser eller ändrar `playerMap` sker inuti `synchronized (playerMap)`, eftersom alla trådar delar tabellen.[^playermap]
 
@@ -848,7 +848,7 @@ public class PlayerThread extends Thread {
 
 ## Spelet: klienten
 
-Skapa ett separat projekt för klienten, eftersom klient och server är två olika program. Döp projektet till `GameClient`. Koden finns i [`kod/spelklient`](kod/spelklient/). Kopiera `Command.java` från servern.
+Skapa ett separat projekt för klienten, eftersom klient och server är två olika program. Döp projektet till `GameClient`. Koden finns i 💻 [`kod/spelklient`](kod/spelklient/). Kopiera `Command.java` från servern.
 
 Spelet är mycket enkelt och har många brister. Tanken är att du får en stomme till en klient som kan delta i ett spel med flera spelare. Du styr en blå kvadrat med piltangenterna. De andra spelarna syns som röda kvadrater.
 
@@ -1378,8 +1378,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Oracles handledning om socketar](https://docs.oracle.com/javase/tutorial/networking/sockets/index.html) beskriver klient och server med `Socket` och `ServerSocket`.
-- [Oracles handledning om trådar och samtidighet](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) går igenom trådar, `synchronized` och `volatile`.
+- 📖 [Oracles handledning om socketar](https://docs.oracle.com/javase/tutorial/networking/sockets/index.html) beskriver klient och server med `Socket` och `ServerSocket`.
+- 📖 [Oracles handledning om trådar och samtidighet](https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html) går igenom trådar, `synchronized` och `volatile`.
 
 [^tcp]: `Socket` och `ServerSocket` använder protokollet TCP, som levererar data i rätt ordning och skickar om data som försvinner. Med `DatagramSocket` används i stället UDP, som är snabbare men inte garanterar leveransen.
 
@@ -1387,11 +1387,11 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^null]: Originalet kontrollerade inte om `readLine` returnerade `null`. Servern fortsatte då att snurra efter att klienten hade kopplat ner. Originalets klient fångade dessutom undantag med tomma `catch`-block, så fel syntes aldrig.
 
-[^virtuella]: I modern Java används ofta en trådpool (`ExecutorService`) eller, sedan Java 21, virtuella trådar med `Thread.startVirtualThread`. De klarar många fler samtidiga anslutningar. Att ärva från `Thread` är det enklaste sättet att förstå hur trådar fungerar. [Oracles beskrivning av virtuella trådar](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html).
+[^virtuella]: I modern Java används ofta en trådpool (`ExecutorService`) eller, sedan Java 21, virtuella trådar med `Thread.startVirtualThread`. De klarar många fler samtidiga anslutningar. Att ärva från `Thread` är det enklaste sättet att förstå hur trådar fungerar. 📖 [Oracles beskrivning av virtuella trådar](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html).
 
 [^lista]: Ett alternativ är `CopyOnWriteArrayList` i paketet `java.util.concurrent`, som är trådsäker utan egna `synchronized`-block. I originalet var `writeToAllClients` inte synkroniserad, och tråden togs aldrig bort ur listan när klienten kopplade ner.
 
-[^runtime]: Undantag som ärver från `RuntimeException`, till exempel `NullPointerException` och `NumberFormatException`, behöver inte deklareras med `throws` eller fångas. Det gör däremot till exempel `IOException`. [Oracles handledning om undantag](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html).
+[^runtime]: Undantag som ärver från `RuntimeException`, till exempel `NullPointerException` och `NumberFormatException`, behöver inte deklareras med `throws` eller fångas. Det gör däremot till exempel `IOException`. 📖 [Oracles handledning om undantag](https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html).
 
 [^brandvagg]: Om klienter på andra datorer inte kan ansluta kan datorns brandvägg blockera porten. Tillåt då Java i brandväggen eller testa med servern på samma dator.
 

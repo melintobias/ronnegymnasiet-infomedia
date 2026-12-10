@@ -58,4 +58,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 - [Exemplet med rektanglar](objektorienterad-programmering.md#praktiskt-exempel-med-gränssnitt) visar hur en egen klass implementerar `Drawable` och hur flera objekt kan ritas tillsammans.
 
-[^overlagring]: Reglerna för överlagring finns i [Java Language Specification, §8.4.9](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9).
+[^overlagring]: Reglerna för överlagring finns i 📖 [Java Language Specification, §8.4.9](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.9).

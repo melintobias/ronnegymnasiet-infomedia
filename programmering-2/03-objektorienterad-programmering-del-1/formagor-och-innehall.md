@@ -43,6 +43,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
+- 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
 [^gy11]: Originalet använde en matris med kunskapskraven för Programmering 2 (PRRPRR02) enligt Gy11. Det här bedömningsstödet utgår från ämnesplanen för Gy25 och beskriver vad du tränar på i momenten.

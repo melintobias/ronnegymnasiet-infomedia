@@ -54,7 +54,7 @@ Välj en av uppgifterna nedan.
 
 #### ↗ Chattprogram
 
-Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i [`kod/chattklient`](kod/chattklient/ChatClient.java).[^stomme]
+Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i 💻 [`kod/chattklient`](kod/chattklient/ChatClient.java).[^stomme]
 
 ![Chattfönster med en meddelandelogg där fyra personer har skrivit, ett textfält med etiketten Meddelande och knappen Skicka.](../.img/10-kommunikation-over-internet/uppgifter-chattklient.png)
 
@@ -62,7 +62,7 @@ Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i [
 
 Gör om spelet och byt ut `Socket` mot `DatagramSocket`. Det är enklast, och kanske bäst, att behålla en `Socket` för själva anslutningen till servern.
 
-[Föreläsningsanteckningar om TCP- och UDP-socketar i Java](https://phoenix.goucher.edu/~kelliher/s2011/cs325/feb25.html) från Goucher College visar hur `DatagramSocket` och `DatagramPacket` används.[^udp]
+🌐 [Föreläsningsanteckningar om TCP- och UDP-socketar i Java](https://phoenix.goucher.edu/~kelliher/s2011/cs325/feb25.html) från Goucher College visar hur `DatagramSocket` och `DatagramPacket` används.[^udp]
 
 ## Läs mer
 
@@ -70,4 +70,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^stomme]: Originalets stomme var ett Eclipse-projekt. Här är den en enda Java-fil som du kan öppna i valfri utvecklingsmiljö. Knappen använder ett lambdauttryck i stället för en anonym klass.
 
-[^udp]: Se även [Oracles handledning om datagram](https://docs.oracle.com/javase/tutorial/networking/datagrams/index.html).
+[^udp]: Se även 📖 [Oracles handledning om datagram](https://docs.oracle.com/javase/tutorial/networking/datagrams/index.html).

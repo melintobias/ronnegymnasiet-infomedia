@@ -365,7 +365,7 @@ Många av implementationerna går att modifiera för att lösa andra typer av pr
 
 ### Djupet först (depth-first search)
 
-Djupet först-sökning går så långt som möjligt längs en väg innan den backar och provar nästa granne. Filmen [Depth-first search](https://youtu.be/Xmo6rlYxAxc) visar hur sökningen fungerar.
+Djupet först-sökning går så långt som möjligt längs en väg innan den backar och provar nästa granne. Filmen 🎞️ [Depth-first search](https://youtu.be/Xmo6rlYxAxc) visar hur sökningen fungerar.
 
 ```text
 besök(nod)
@@ -380,7 +380,7 @@ besök(A)
 
 ### Bredden först (breadth-first search)
 
-Bredden först-sökning besöker alla grannar till en nod innan den går vidare till grannarnas grannar. Den använder en kö. Filmen [Breadth-first search](https://youtu.be/X-zQxuQD3x8) visar hur sökningen fungerar.[^dfs]
+Bredden först-sökning besöker alla grannar till en nod innan den går vidare till grannarnas grannar. Den använder en kö. Filmen 🎞️ [Breadth-first search](https://youtu.be/X-zQxuQD3x8) visar hur sökningen fungerar.[^dfs]
 
 ```text
 bfs(start)
@@ -397,7 +397,7 @@ bfs(start)
 
 ### Kortaste vägen med Dijkstras algoritm
 
-Dijkstras algoritm hittar den kortaste vägen (distance) från en vertex till alla andra i en graf. Avståndet längs en väg är summan av vikterna på bågarna. Algoritmen kräver att ingen vikt är negativ. Filmen [Dijkstras algoritm](https://youtu.be/bwZTtCksf3E) visar hur sökningen fungerar.
+Dijkstras algoritm hittar den kortaste vägen (distance) från en vertex till alla andra i en graf. Avståndet längs en väg är summan av vikterna på bågarna. Algoritmen kräver att ingen vikt är negativ. Filmen 🎞️ [Dijkstras algoritm](https://youtu.be/bwZTtCksf3E) visar hur sökningen fungerar.
 
 Prioritetskön sorterar noderna efter `distance`, så att `poll` alltid ger noden med kortast avstånd hittills. Javas `PriorityQueue` fungerar.[^dijkstra]
 
@@ -422,7 +422,7 @@ shortestPath(start)
 
 ### Kortaste vägen med heuristisk sökning (A*)
 
-När du söker kortaste vägen till ett bestämt mål kan du ofta snabba upp sökningen med en _heuristik_: en enkel beräkning som uppskattar hur långt det är kvar till målet från en viss nod. Filmen [Heuristisk sökning](https://youtu.be/u2WaTA0SLMI) visar idén.
+När du söker kortaste vägen till ett bestämt mål kan du ofta snabba upp sökningen med en _heuristik_: en enkel beräkning som uppskattar hur långt det är kvar till målet från en viss nod. Filmen 🎞️ [Heuristisk sökning](https://youtu.be/u2WaTA0SLMI) visar idén.
 
 På en karta kan du räkna ut fågelvägen mellan två noder med hjälp av deras koordinater. Sökningen prioriterar då noder där avståndet hittills plus fågelvägen till målet är kortast.
 
@@ -518,7 +518,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Filmer
 
-- [Grafteori i praktiken](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista med filmer om länkade listor och grafteori.
+- 🎞️ [Grafteori i praktiken](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista med filmer om länkade listor och grafteori.
 
 [^skelett]: Originalets skelett innehöll metoderna `setVisited`, `isVisited`, `allVisited` och `setAllUnVisited` två gånger, och metoderna hette `removVertex` och `removerEdge`. Dubbletterna är borttagna och namnen rättade till `removeVertex`, `removeEdge` och `setAllUnvisited`.
 
@@ -526,8 +526,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^dfs]: I originalet stod den rekursiva pseudokoden under bredden först. Den beskriver djupet först-sökning och står nu där, och bredden först har fått egen pseudokod.
 
-[^dijkstra]: Originalets pseudokod tog bort `from` ur kön i stället för att uppdatera `to`, och satte inte avstånden till oändligheten från början. Här används en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) och [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
+[^dijkstra]: Originalets pseudokod tog bort `from` ur kön i stället för att uppdatera `to`, och satte inte avstånden till oändligheten från början. Här används en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se 📖 [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) och 🌐 [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
 
-[^astar]: Originalets pseudokod lade heuristiken till själva avståndet. Då summeras uppskattningarna för varje steg och avståndet blir fel. Heuristiken ska bara påverka prioriteten i kön. Se [Hart, Nilsson och Raphael, ”A Formal Basis for the Heuristic Determination of Minimum Cost Paths” (1968)](https://doi.org/10.1109/TSSC.1968.300136).
+[^astar]: Originalets pseudokod lade heuristiken till själva avståndet. Då summeras uppskattningarna för varje steg och avståndet blir fel. Heuristiken ska bara påverka prioriteten i kön. Se 🌐 [Hart, Nilsson och Raphael, ”A Formal Basis for the Heuristic Determination of Minimum Cost Paths” (1968)](https://doi.org/10.1109/TSSC.1968.300136).
 
 [^karta]: A\* hittar garanterat kortaste vägen bara om heuristiken aldrig överskattar den verkliga sträckan. Bågarna f, n och o är kortare än fågelvägen mellan sina noder, så fågelvägen kan överskatta. I just det här exemplet hittar A\* ändå samma väg som Dijkstras algoritm.

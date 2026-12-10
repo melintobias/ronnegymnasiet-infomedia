@@ -16,11 +16,11 @@ Du skapar objekt med konstruktorer och använder gränssnitt för att rita olika
 
 ### Filmer
 
-- [Grunderna i objektorienterad programmering](https://youtu.be/2oY7uV_cntY) går igenom klasser och objekt.
-- [Klassen Rectangle](https://youtu.be/g_zJjuvXMwA) använder en rektangel som exempel på en egen klass.
-- [Gränssnitt](https://youtu.be/cR2NnxWgkj4) går igenom hur gränssnitt fungerar i Java.
-- [Gränssnitt, polymorfism och grafik](https://youtu.be/cPiD_Zm8JYQ) kopplar gränssnitt och polymorfism till ritning av objekt.
+- 🎞️ [Grunderna i objektorienterad programmering](https://youtu.be/2oY7uV_cntY) går igenom klasser och objekt.
+- 🎞️ [Klassen Rectangle](https://youtu.be/g_zJjuvXMwA) använder en rektangel som exempel på en egen klass.
+- 🎞️ [Gränssnitt](https://youtu.be/cR2NnxWgkj4) går igenom hur gränssnitt fungerar i Java.
+- 🎞️ [Gränssnitt, polymorfism och grafik](https://youtu.be/cPiD_Zm8JYQ) kopplar gränssnitt och polymorfism till ritning av objekt.
 
 ### Kod och filer
 
-- [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) innehåller bland annat `GameScreen` och `Drawable`.
+- 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) innehåller bland annat `GameScreen` och `Drawable`.

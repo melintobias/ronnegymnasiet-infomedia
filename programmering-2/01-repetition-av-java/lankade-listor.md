@@ -17,7 +17,7 @@ taggar: [java, datastrukturer, länkad lista, generiska klasser, javadoc]
 
 _Programmering 2 · Moment 1 · Repetition av Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Förkunskaper:** [Generiska klasser i Java](../07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser.md#generiska-klasser) och [Oracles introduktion till generiska typer](https://dev.java/learn/generics/intro/).
+**Förkunskaper:** [Generiska klasser i Java](../07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser.md#generiska-klasser) och 📖 [Oracles introduktion till generiska typer](https://dev.java/learn/generics/intro/).
 
 ## Referenser och noder
 
@@ -87,7 +87,7 @@ public class Node<T> {
 
 ## Uppgift
 
-Skriv en klass `LinkedList` som kan hantera objekt på liknande sätt som `ArrayList`.[^namn] Dokumentera alla metoder med [Javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
+Skriv en klass `LinkedList` som kan hantera objekt på liknande sätt som `ArrayList`.[^namn] Dokumentera alla metoder med 📖 [Javadoc](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html).
 
 Utgå från klassen `Node` ovan och koden nedan. Ersätt kommentarerna `// Egen kod` med din egen kod.
 
@@ -155,9 +155,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Filmer
 
-- [Länkade listor i praktiken](https://youtu.be/3eLnr1nusss) visar hur teorin om länkade listor blir kod.
+- 🎞️ [Länkade listor i praktiken](https://youtu.be/3eLnr1nusss) visar hur teorin om länkade listor blir kod.
 
-[^next]: Fältet `next` är `public` för att koden ska bli kort. I ett riktigt bibliotek är det `private` och klassen `Node` en privat nästlad klass i listan, så att ingen utanför listan kan ändra länkarna. Se till exempel hur [`java.util.LinkedList`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) döljer sina noder.
+[^next]: Fältet `next` är `public` för att koden ska bli kort. I ett riktigt bibliotek är det `private` och klassen `Node` en privat nästlad klass i listan, så att ingen utanför listan kan ändra länkarna. Se till exempel hur 📖 [`java.util.LinkedList`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) döljer sina noder.
 
 [^namn]: Javas standardbibliotek har redan en klass med namnet `LinkedList` i paketet `java.util`. Din klass fungerar så länge du inte importerar `java.util.LinkedList` i samma fil.
 

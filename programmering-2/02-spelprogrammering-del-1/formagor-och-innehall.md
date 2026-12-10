@@ -37,6 +37,6 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Dokument
 
-- [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
+- 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
 [^gy11]: Originaldokumentet återgav kunskapskraven för Programmering 2 (PRRPRR02) i Gy11 som en matris per förmåga, där kraven på analys och klassdiagram var överstrukna för momentet. Kursens betygskriterier enligt Gy25 finns i [Betygskriterier för kursen](../01-repetition-av-java/betygskriterier.md).
