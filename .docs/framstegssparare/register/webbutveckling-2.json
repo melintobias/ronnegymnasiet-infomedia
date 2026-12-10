@@ -807,8 +807,8 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4df2cc1/webbutveckling-2/planering.html"
             }
           ],
-          "repofil": "webbutveckling-2/07-egytalk/kod/egytalk-mall/README.md",
-          "hänvisning": "webbutveckling-2/07-egytalk/egytalk-mall"
+          "repofil": "webbutveckling-2/06-egytalk/kod/egytalk-mall/README.md",
+          "hänvisning": "webbutveckling-2/06-egytalk/egytalk-mall"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/presentation-back-end-fran-filmen",
@@ -825,8 +825,8 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4df2cc1/webbutveckling-2/planering.html"
             }
           ],
-          "repofil": "webbutveckling-2/07-egytalk/egytalk-backend.md",
-          "hänvisning": "webbutveckling-2/07-egytalk/backend-i-egy-talk"
+          "repofil": "webbutveckling-2/06-egytalk/egytalk-backend.md",
+          "hänvisning": "webbutveckling-2/06-egytalk/backend-i-egy-talk"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/presentation-front-end-fran-filmen",
@@ -843,8 +843,8 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4df2cc1/webbutveckling-2/planering.html"
             }
           ],
-          "repofil": "webbutveckling-2/07-egytalk/egytalk-frontend.md",
-          "hänvisning": "webbutveckling-2/07-egytalk/frontend-i-egy-talk"
+          "repofil": "webbutveckling-2/06-egytalk/egytalk-frontend.md",
+          "hänvisning": "webbutveckling-2/06-egytalk/frontend-i-egy-talk"
         },
         {
           "id": "webbutveckling-2/02-sveltekit/snabbguide",
@@ -2079,7 +2079,7 @@
               "id": "webbutveckling-2/05-sveltekit-api/praktiska-uppgifter-i-sveltekit-och-api/sveltekit-och-egy-talk",
               "titel": "SvelteKit och EGY Talk",
               "typ": "Hänvisning",
-              "hänvisning": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk"
+              "hänvisning": "webbutveckling-2/06-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk"
             }
           ]
         },
@@ -2239,27 +2239,27 @@
       ]
     },
     {
-      "id": "webbutveckling-2/07-egytalk",
-      "titel": "7 · SvelteKit och EGY Talk",
+      "id": "webbutveckling-2/06-egytalk",
+      "titel": "6 · Slutprojekt",
       "typ": "Moment",
-      "repofil": "webbutveckling-2/07-egytalk/README.md",
+      "repofil": "webbutveckling-2/06-egytalk/README.md",
       "barn": [
         {
-          "id": "webbutveckling-2/07-egytalk/backend-i-egy-talk",
+          "id": "webbutveckling-2/06-egytalk/backend-i-egy-talk",
           "titel": "Backend i EGY Talk",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/07-egytalk/egytalk-backend.md"
+          "repofil": "webbutveckling-2/06-egytalk/egytalk-backend.md"
         },
         {
-          "id": "webbutveckling-2/07-egytalk/frontend-i-egy-talk",
+          "id": "webbutveckling-2/06-egytalk/frontend-i-egy-talk",
           "titel": "Frontend i EGY Talk",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/07-egytalk/egytalk-frontend.md",
+          "repofil": "webbutveckling-2/06-egytalk/egytalk-frontend.md",
           "barn": [
             {
-              "id": "webbutveckling-2/07-egytalk/frontend-i-egy-talk/kursens-teori-om-formular",
+              "id": "webbutveckling-2/06-egytalk/frontend-i-egy-talk/kursens-teori-om-formular",
               "titel": "kursens teori om formulär",
               "typ": "Hänvisning",
               "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
@@ -2267,14 +2267,14 @@
           ]
         },
         {
-          "id": "webbutveckling-2/07-egytalk/egytalk-mall",
+          "id": "webbutveckling-2/06-egytalk/egytalk-mall",
           "titel": "egytalk-mall",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/07-egytalk/kod/egytalk-mall/README.md",
+          "repofil": "webbutveckling-2/06-egytalk/kod/egytalk-mall/README.md",
           "barn": [
             {
-              "id": "webbutveckling-2/07-egytalk/egytalk-mall/sql-export-for-egy-talk",
+              "id": "webbutveckling-2/06-egytalk/egytalk-mall/sql-export-for-egy-talk",
               "titel": "SQL-export för EGY Talk",
               "typ": "Beroende",
               "läge": "i-repot",
@@ -2294,11 +2294,11 @@
           ]
         },
         {
-          "id": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk",
+          "id": "webbutveckling-2/06-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk",
           "titel": "Projektbeskrivning för SvelteKit och EGY Talk",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/07-egytalk/projektbeskrivning.md",
+          "repofil": "webbutveckling-2/06-egytalk/projektbeskrivning.md",
           "källor": [
             {
               "titel": "Original: Projektbeskrivning",
@@ -2307,13 +2307,13 @@
           ],
           "barn": [
             {
-              "id": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk/egy-talk-mallen",
+              "id": "webbutveckling-2/06-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk/egy-talk-mallen",
               "titel": "EGY Talk-mallen",
               "typ": "Hänvisning",
-              "hänvisning": "webbutveckling-2/07-egytalk/egytalk-mall"
+              "hänvisning": "webbutveckling-2/06-egytalk/egytalk-mall"
             },
             {
-              "id": "webbutveckling-2/07-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk/kapitel-3-5-i-sveltekit-och-api",
+              "id": "webbutveckling-2/06-egytalk/projektbeskrivning-for-sveltekit-och-egy-talk/kapitel-3-5-i-sveltekit-och-api",
               "titel": "kapitel 3.5 i SvelteKit och API",
               "typ": "Hänvisning",
               "hänvisning": "webbutveckling-2/05-sveltekit-api/sveltekit-och-api"
@@ -2321,7 +2321,7 @@
           ]
         },
         {
-          "id": "webbutveckling-2/07-egytalk/film-1-genomgang-av-funktionerna",
+          "id": "webbutveckling-2/06-egytalk/film-1-genomgang-av-funktionerna",
           "titel": "Film 1, Genomgång av funktionerna",
           "typ": "Resurs",
           "läge": "länkad",
@@ -2336,12 +2336,12 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "webbutveckling-2/07-egytalk/README.md"
+              "fil": "webbutveckling-2/06-egytalk/README.md"
             }
           ]
         },
         {
-          "id": "webbutveckling-2/07-egytalk/film-2-backend",
+          "id": "webbutveckling-2/06-egytalk/film-2-backend",
           "titel": "Film 2, backend",
           "typ": "Resurs",
           "läge": "länkad",
@@ -2356,12 +2356,12 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "webbutveckling-2/07-egytalk/README.md"
+              "fil": "webbutveckling-2/06-egytalk/README.md"
             }
           ]
         },
         {
-          "id": "webbutveckling-2/07-egytalk/film-3-frontend",
+          "id": "webbutveckling-2/06-egytalk/film-3-frontend",
           "titel": "Film 3, frontend",
           "typ": "Resurs",
           "läge": "länkad",
@@ -2376,39 +2376,9 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "webbutveckling-2/07-egytalk/README.md"
+              "fil": "webbutveckling-2/06-egytalk/README.md"
             }
           ]
-        }
-      ],
-      "källor": [
-        {
-          "titel": "Publicerad originalplanering",
-          "url": "https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub"
-        }
-      ]
-    },
-    {
-      "id": "webbutveckling-2/06-redovisning",
-      "titel": "6 · Redovisning",
-      "typ": "Moment",
-      "barn": [
-        {
-          "id": "webbutveckling-2/06-redovisning/uppgifter-att-redovisa",
-          "titel": "Uppgifter att redovisa",
-          "typ": "Uppgift",
-          "läge": "okontrollerat",
-          "anteckning": "Originalplaneringen anger en redovisning men saknar länkmål för uppgifterna. Kontrollera om ett separat uppgiftsdokument finns.",
-          "källor": [
-            {
-              "titel": "Ärende #3",
-              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/3"
-            }
-          ],
-          "avvikelse": {
-            "bedömning": "Bedömning återstår",
-            "tidpunkt": "Tidpunkt ej belagd"
-          }
         }
       ],
       "källor": [
