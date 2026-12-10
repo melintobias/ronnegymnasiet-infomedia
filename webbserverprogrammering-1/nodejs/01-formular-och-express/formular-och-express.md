@@ -24,7 +24,7 @@ _Webbserverprogrammering 1 · Moment 1 · Formulär och Express · Genomgång ·
 - **EJS** (_Embedded JavaScript_) är ett mallverktyg (_template engine_) som bäddar in JavaScript-variabler och logik i HTML-sidor på servern innan de skickas till webbläsaren. 📖 [EJS](https://ejs.co/).
 - Vi använder projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Webbservern körs i Docker-containern `node-server` och nås på `http://localhost`.[^port]
 
-Installera tillägget **EJS Beautify** i VS Code. Det ger syntaxfärgning och formatering i `.ejs`-filer. Se [Hantera projektmallen](../00-introduktion/projektmallen.md).
+Installera tillägget **EJS Beautify** i VS Code. Det formaterar `.ejs`-filer. Se [Hantera projektmallen](../00-introduktion/projektmallen.md).
 
 ## Formulär
 
@@ -366,6 +366,8 @@ const msg = `Temperaturen är ${temp}°`; // Gradtecknet direkt efter värdet
 ## Läs mer
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+
+### Externa resurser
 
 - 📖 [Using HTML form elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls) beskriver formulärelementen på MDN.
 - 📖 [Routing i Express](https://expressjs.com/en/guide/routing.html) beskriver routes, `req.query` och `req.body`.
