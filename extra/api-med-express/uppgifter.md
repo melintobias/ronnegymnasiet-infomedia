@@ -1,7 +1,7 @@
 ---
 titel: Uppgifter i API med Express
-kurs: webbserverprogrammering-1
-moment: 06-api-med-express
+kurs: extra
+moment: api-med-express
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [nodejs, express, rest-api, crud, bcrypt, jwt, cookie, mariadb]
 
 # Uppgifter i API med Express
 
-_Webbserverprogrammering 1 · Moment 6 · API med Express · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Extra · API med Express · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
 
@@ -43,7 +43,7 @@ Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvar
 
 1. Beskriv likheter och skillnader mellan cookies och sessionsvariabler.
 
-### Det här momentet
+### API med Express
 
 1. Vad är Express?
 2. Vad är en middleware-funktion?
@@ -63,7 +63,7 @@ Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvar
 
 Uppgifterna är användbara i slutprojektet i Webbutveckling 2 på de högre betygsnivåerna.
 
-Alla uppgifter utgår från projektet [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/). Följ [README](kod/docker-nodejs-auth-egytalk/README.md) för att starta det. Databasen `egytalk` behöver tabellerna `user`, `post` och `comment` från [uppgifterna i moment 5](../../php/05-databashantering/uppgifter.md).
+Alla uppgifter utgår från projektet [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/). Följ [README](kod/docker-nodejs-auth-egytalk/README.md) för att starta det. Databasen `egytalk` behöver tabellerna `user`, `post` och `comment` från [uppgifterna i moment 5](../../webbserverprogrammering-1/php/05-databashantering/uppgifter.md).
 
 Exempelsvaren nedan är körda med Node.js 26 och MariaDB 11.8 mot testdata. Dina `uid` och datum blir andra.
 

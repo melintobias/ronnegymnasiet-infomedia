@@ -17,7 +17,7 @@ taggar: [python, flask, rest-api, crud, mariadb, mongodb, bcrypt, jwt, cookie]
 
 _Webbserverprogrammering 1 · Moment 6 · API med Flask · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Det här momentet är ett alternativ till [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) och [API med Express](../../nodejs/06-api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
+Det här momentet är ett alternativ till [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) och [API med Express](../../../extra/api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
 
 - köra Python-program och installera paket
 - skapa en webbserver med Flask och förstå routefunktioner
@@ -1285,7 +1285,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^objectid]: Tidigare gjordes svaren om till JSON med `bson.json_util.dumps`, som skriver `_id` som `{"$oid": "..."}`. Landskoderna jämfördes med ett reguljärt uttryck byggt av texten i sökvägen. Då kan besökaren skicka egna reguljära uttryck till databasen.
 
-[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../../nodejs/06-api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
+[^auth]: Tidigare innehöll avsnittet koden från Express-projektet [docker-nodejs-auth-egytalk](../../../extra/api-med-express/kod/docker-nodejs-auth-egytalk/) i JavaScript.
 
 [^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Paketet `bcrypt` kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcrypt](https://pypi.org/project/bcrypt/) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
