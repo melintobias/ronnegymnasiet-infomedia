@@ -111,7 +111,8 @@ MARKOR_FORE = re.compile(
     "|" + re.escape(FORDJUPNING) + " $"
 )
 FORDJUPNINGSORD = re.compile(r"f[öo]rdjupning", re.IGNORECASE)
-SJALVDEKLARERAD = re.compile(r"(valfri|frivillig) fördjupning", re.IGNORECASE)
+FRIVILLIG = re.compile(r"frivillig fördjupning:", re.IGNORECASE)
+SJALVDEKLARERAD =re.compile(r"(valfri|frivillig) fördjupning", re.IGNORECASE)
 PROFIL = re.compile(r"^https://github\.com/[A-Za-z0-9-]+/?$")
 
 
@@ -273,9 +274,21 @@ def behandla(fil: Path, valfria: set[Path], kontroll: bool) -> list[str]:
         if avskalad.startswith("#"):
             continue
         ny = rad
+        fordjupning_fran = FRIVILLIG.search(rad)
         for start, text, url in reversed(list(lankar(rad))):
             markor = klassificera(url, text, fil, valfria)
-            if markor is None or MARKOR_FORE.search(rad[:start]):
+            if markor is None:
+                continue
+            if fordjupning_fran and start > fordjupning_fran.start() and FORDJUPNING not in markor:
+                markor += FORDJUPNING
+            befintlig = MARKOR_FORE.search(rad[:start])
+            if befintlig:
+                # Lägg bara till en saknad ⭐; befintliga markörer ändras inte.
+                if FORDJUPNING in markor and FORDJUPNING not in befintlig.group():
+                    if kontroll:
+                        fynd.append(f"{fil.relative_to(ROOT)}:{nr + 1}: {FORDJUPNING} saknas {text[:60]}")
+                        continue
+                    ny = ny[: start - 1] + FORDJUPNING + ny[start - 1 :]
                 continue
             if kontroll:
                 fynd.append(f"{fil.relative_to(ROOT)}:{nr + 1}: {markor} {text[:60]}")

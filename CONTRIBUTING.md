@@ -113,7 +113,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 | 💻 | Kod och filer | GitHub-repon, `kod/`-kataloger, nedladdningsbara filer, paket och dataset |
 | 📖 | Officiell dokumentation, specifikation eller referens | MDN, Java-dokumentationen, php.net, WHATWG, RFC |
 | 🌐 | Övriga webbsidor | Artiklar, handledningar, verktyg, Google-dokument och lagtexter |
-| ⭐ | Frivillig fördjupning | `extra/`, avsnitt som är märkta som fördjupning |
+| ⭐ | Frivillig fördjupning | `extra/`, avsnitt som är märkta som fördjupning, länkar i fotnoter som inleds med ”Frivillig fördjupning:” |
 
 ```markdown
 - 🎞️ [M 6.1 PHP och MySQL, grunder](https://youtu.be/HPXwn8c92gs): Hur servern ansluter till databasen.
