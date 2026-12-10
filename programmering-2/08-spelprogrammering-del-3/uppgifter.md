@@ -31,4 +31,4 @@ Utgå från spelet i [moment 6](../06-spelprogrammering-del-2/README.md) och fö
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
