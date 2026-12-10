@@ -304,7 +304,7 @@ Om du installerar en annan Linuxdistribution ska du först ta bort den gamla sta
 
 ## Läs mer
 
-Fler filmer och länkar om Manjaro finns i [gruppens README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Filmer
 
@@ -315,7 +315,7 @@ Fler filmer och länkar om Manjaro finns i [gruppens README](README.md#läs-mer)
 - 🌐 [Things to do after installing Manjaro](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm): Fler inställningar och program att lägga till efter installationen.
 - 📖 [Restore the GRUB Bootloader](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader): Manjaro-wikins instruktioner för att reparera startprogrammet.
 
-[^lokalt-konto]: Microsoft har tagit bort flera genvägar för att skapa lokala konton under installationen av Windows 11, så tillvägagångssättet ändras mellan versioner.
+[^lokalt-konto]: Microsoft har tagit bort flera genvägar för att skapa lokala konton under installationen av Windows 11, så tillvägagångssättet ändras mellan versioner. I förhandsversioner från oktober 2025 tar Microsoft bort de kända sätten att skapa ett lokalt konto under installationen och kräver internetanslutning och ett Microsoft-konto. Se 🌐 [Windows Insider-bloggen om version 26220.6772](https://blogs.windows.com/windows-insider/2025/10/06/announcing-windows-11-insider-preview-build-26220-6772-dev-channel/).
 
 [^bitlocker]: Windows kontrollerar startmiljön och ber om återställningsnyckeln om den ändras, till exempel när Secure Boot stängs av. 📖 [Microsoft om BitLockers återställning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview).
 
@@ -333,6 +333,6 @@ Fler filmer och länkar om Manjaro finns i [gruppens README](README.md#läs-mer)
 
 [^aur]: AUR innehåller paket som användare har bidragit med och som inte granskas av Manjaro. 📖 [Manjaro-wikin om AUR](https://wiki.manjaro.org/index.php?title=Arch_User_Repository).
 
-[^rtc]: Kommandot får Linux att använda lokal tid i hårdvaruklockan, precis som Windows. Det är enklast, men Linux varnar för det eftersom sommartidsomställningar då kan bli fel. Alternativet är att få Windows att använda UTC, vilket kräver en ändring i registret.
+[^rtc]: Kommandot får Linux att använda lokal tid i hårdvaruklockan, precis som Windows. Det är enklast, men Linux varnar för det eftersom sommartidsomställningar då kan bli fel. Alternativet är att få Windows att använda UTC, vilket kräver en ändring i registret. Se 📖 [Arch-wikin om tidsstandard](https://wiki.archlinux.org/title/System_time#Time_standard).
 
 [^grub]: Den ursprungliga guiden hade även alternativen `--no-rs-codes` och `--verbose`. `--no-rs-codes` gäller bara BIOS-installationer och påverkar inte UEFI. 📖 [Manjaro-wikin om GRUB](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader).
