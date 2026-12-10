@@ -565,12 +565,12 @@ För 4 blir anropen `factorial(4)`, `factorial(3)`, `factorial(2)` och `factoria
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
 - 📖 [The Java Tutorials: Defining Methods](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html): Oracles genomgång av metoder.
-- 🌐 [How to Write Doc Comments for the Javadoc Tool](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html): Oracles riktlinjer för Javadoc-kommentarer.
+- 🌐 [How to Write Doc Comments for the Javadoc Tool](https://web.archive.org/web/20261021021816/https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html): Oracles riktlinjer för Javadoc-kommentarer, i en arkiverad version eftersom Oracle har tagit bort sidan.
 
 [^referens]: Java skickar alltid argument som värden. För en array är värdet en referens. Metoden kan därför ändra arrayens element, men inte få variabeln i `main` att peka på en annan array. 📖 [The Java Tutorials: Passing Information to a Method or a Constructor](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html).
 
@@ -578,4 +578,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^global]: En variabel som alla metoder kan ändra gör det svårare att se var ett värde ändras och att återanvända metoden. Parametrar visar tydligt vad metoden behöver.
 
-[^javadoc]: Du kan också skapa dokumentationen i en terminal med kommandot `javadoc -d doc AverageTest.java`. 📖 [Javadoc-verktyget, Oracle](https://docs.oracle.com/en/java/javase/25/javadoc/javadoc.html).
+[^javadoc]: Du kan också skapa dokumentationen i en terminal med kommandot `javadoc -d doc AverageTest.java`. 📖 [Javadoc-verktyget, Oracle](https://docs.oracle.com/en/java/javase/25/javadoc/javadoc-tool.html).
