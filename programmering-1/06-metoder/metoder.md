@@ -62,8 +62,8 @@ En metod ska
 
 En metod i Java har följande grundstruktur:
 
-```text
-public static returtyp metodNamn(typ variabelnamn, typ variabelnamn, ...) {
+```java
+public static returtyp metodnamn(typ variabelnamn, typ variabelnamn, ...) {
     // Kod
     return värde;
 }
