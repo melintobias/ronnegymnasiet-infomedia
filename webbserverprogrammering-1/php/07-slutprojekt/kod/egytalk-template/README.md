@@ -30,7 +30,7 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 - Sidhuvud och sidfot visar namnet från `$_SESSION['firstname']` och `$_SESSION['surname']`. Tidigare läste de `$_SESSION['name']`, som aldrig sattes.
 - Länken till inställningarna går till `/preferences`. Tidigare var den felstavad.
 - Inloggningen byter sessions-id med `session_regenerate_id(true)`, som skyddar mot sessionsfixering.[^fixation]
-- Inmatning saneras inte längre när den sparas. Escapa i stället texten med `htmlspecialchars()` när du skriver ut den.[^escape]
+- Inmatning saneras inte längre när den sparas. Koda i stället texten med `htmlspecialchars()` när du skriver ut den.[^escape]
 - Inläggen hämtas med `JOIN ... ON` och sorteras med det senaste först. Tidigare användes `NATURAL JOIN` och äldst först.
 - Klockslaget för ett nytt inlägg sätts av databasen med `NOW()`. Tidigare angav koden timmen med `h`, alltså 1–12 utan fm/em.
 
