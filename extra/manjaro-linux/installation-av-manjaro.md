@@ -175,11 +175,11 @@ Ett mittenklick, till exempel med tre fingrar på styrplattan, klistrar in den m
 
 ### Anslut till eduroam
 
-1. Gå till [eps.skola.engelholm.se](https://eps.skola.engelholm.se/) och hämta användarnamn och lösenord för eduroam. Spara uppgifterna.
+1. Gå till 🌐 [eps.skola.engelholm.se](https://eps.skola.engelholm.se/) och hämta användarnamn och lösenord för eduroam. Spara uppgifterna.
 
    ![Sidan där användaridentitet och lösenord för eduroam visas.](../.img/manjaro-linux/installation-av-manjaro-eduroam-uppgifter.png)
 
-2. Gå till [cat.eduroam.org](https://cat.eduroam.org/) och klicka på **Click here to download your eduroam® installer**.
+2. Gå till 🌐 [cat.eduroam.org](https://cat.eduroam.org/) och klicka på **Click here to download your eduroam® installer**.
 3. Sök efter Ängelholms kommun och klicka på den stora knappen för att ladda ned installationsprogrammet.
 
    ![eduroam CAT med Ängelholms kommun vald och knappen för att ladda ned installationsprogrammet.](../.img/manjaro-linux/installation-av-manjaro-eduroam-cat.png)
@@ -237,7 +237,7 @@ Om du vill installera om Linux tar du först bort Linux startpost från EFI-part
 
 ### Klockan visar fel i Windows eller Linux
 
-Windows utgår från att datorns hårdvaruklocka går efter lokal tid, medan Linux utgår från UTC. Därför visar ofta det ena systemet fel tid efter att du har använt det andra. [Fix Time Differences in Ubuntu & Windows Dual Boot](https://itsfoss.com/wrong-time-dual-boot/) visar hur du får båda systemen att räkna likadant, till exempel med:[^rtc]
+Windows utgår från att datorns hårdvaruklocka går efter lokal tid, medan Linux utgår från UTC. Därför visar ofta det ena systemet fel tid efter att du har använt det andra. 🌐 [Fix Time Differences in Ubuntu & Windows Dual Boot](https://itsfoss.com/wrong-time-dual-boot/) visar hur du får båda systemen att räkna likadant, till exempel med:[^rtc]
 
 ```sh
 timedatectl set-local-rtc 1 --adjust-system-clock
@@ -245,7 +245,7 @@ timedatectl set-local-rtc 1 --adjust-system-clock
 
 ### BIOS fryser när du trycker F2
 
-Filmen [Windows 10 - Repair EFI Partition](https://www.youtube.com/watch?v=l_I4K2-Rr_Y) visar hur du återställer EFI-partitionen, vilket kan lösa problemet.
+Filmen 🎞️ [Windows 10 - Repair EFI Partition](https://www.youtube.com/watch?v=l_I4K2-Rr_Y) visar hur du återställer EFI-partitionen, vilket kan lösa problemet.
 
 ### Manjaro startar inte
 
@@ -308,31 +308,31 @@ Fler filmer och länkar om Manjaro finns i [gruppens README](README.md#läs-mer)
 
 ### Filmer
 
-- [Manjaro: dual boot with Windows 10](https://www.youtube.com/watch?v=bpmYrZHNfx0): Installation av Manjaro bredvid Windows, som guiden delvis bygger på. Filmen skapar ingen swappartition.
+- 🎞️ [Manjaro: dual boot with Windows 10](https://www.youtube.com/watch?v=bpmYrZHNfx0): Installation av Manjaro bredvid Windows, som guiden delvis bygger på. Filmen skapar ingen swappartition.
 
 ### Externa resurser
 
-- [Things to do after installing Manjaro](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm): Fler inställningar och program att lägga till efter installationen.
-- [Restore the GRUB Bootloader](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader): Manjaro-wikins instruktioner för att reparera startprogrammet.
+- 🌐 [Things to do after installing Manjaro](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm): Fler inställningar och program att lägga till efter installationen.
+- 📖 [Restore the GRUB Bootloader](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader): Manjaro-wikins instruktioner för att reparera startprogrammet.
 
 [^lokalt-konto]: Microsoft har tagit bort flera genvägar för att skapa lokala konton under installationen av Windows 11, så tillvägagångssättet ändras mellan versioner.
 
-[^bitlocker]: Windows kontrollerar startmiljön och ber om återställningsnyckeln om den ändras, till exempel när Secure Boot stängs av. [Microsoft om BitLockers återställning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview).
+[^bitlocker]: Windows kontrollerar startmiljön och ber om återställningsnyckeln om den ändras, till exempel när Secure Boot stängs av. 📖 [Microsoft om BitLockers återställning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview).
 
 [^felsaker]: Windows behöver starta i felsäkert läge en gång efter att **SATA Mode** har ändrats till AHCI. Annars kan Windows sakna rätt drivrutin och inte starta.
 
-[^secure-boot]: Manjaro stöder inte Secure Boot utan extra konfiguration. [Manjaro-wikin om UEFI](https://wiki.manjaro.org/index.php?title=UEFI_-_Install_Guide).
+[^secure-boot]: Manjaro stöder inte Secure Boot utan extra konfiguration. 📖 [Manjaro-wikin om UEFI](https://wiki.manjaro.org/index.php?title=UEFI_-_Install_Guide).
 
-[^speglar]: Siffran anger hur många speglar som väljs. Den ursprungliga guiden använde kortformen `pacman-mirrors -f` utan siffra, som inte garanterar att speglarna är uppdaterade. [Manjaro-wikin om pacman-mirrors](https://wiki.manjaro.org/index.php?title=Pacman-mirrors).
+[^speglar]: Siffran anger hur många speglar som väljs. Den ursprungliga guiden använde kortformen `pacman-mirrors -f` utan siffra, som inte garanterar att speglarna är uppdaterade. 📖 [Manjaro-wikin om pacman-mirrors](https://wiki.manjaro.org/index.php?title=Pacman-mirrors).
 
-[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖 [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐 [Homebrew](https://brew.sh/) i macOS och 📖 [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐 [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖 [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
-[^mittenklick]: Tidigare guider ändrade knappmappningen för styrplattan i en Xorg-konfigurationsfil, `/etc/X11/xorg.conf.d/30-touchpad.conf`. Det fungerar bara i en X11-session, och Plasma använder numera Wayland som standard. Vissa program, till exempel X11-program som körs via XWayland, kan fortfarande klistra in. [KDE-forumet om inställningen](https://discuss.kde.org/t/middle-click-paste-setting-where-is-it/40721).
+[^mittenklick]: Tidigare guider ändrade knappmappningen för styrplattan i en Xorg-konfigurationsfil, `/etc/X11/xorg.conf.d/30-touchpad.conf`. Det fungerar bara i en X11-session, och Plasma använder numera Wayland som standard. Vissa program, till exempel X11-program som körs via XWayland, kan fortfarande klistra in. 🌐 [KDE-forumet om inställningen](https://discuss.kde.org/t/middle-click-paste-setting-where-is-it/40721).
 
 [^openjdk]: Den ursprungliga guiden installerade flera OpenJDK-paket på en gång med `pacman`. I dag räcker ett JDK-paket, som även innehåller körmiljön.
 
-[^aur]: AUR innehåller paket som användare har bidragit med och som inte granskas av Manjaro. [Manjaro-wikin om AUR](https://wiki.manjaro.org/index.php?title=Arch_User_Repository).
+[^aur]: AUR innehåller paket som användare har bidragit med och som inte granskas av Manjaro. 📖 [Manjaro-wikin om AUR](https://wiki.manjaro.org/index.php?title=Arch_User_Repository).
 
 [^rtc]: Kommandot får Linux att använda lokal tid i hårdvaruklockan, precis som Windows. Det är enklast, men Linux varnar för det eftersom sommartidsomställningar då kan bli fel. Alternativet är att få Windows att använda UTC, vilket kräver en ändring i registret.
 
-[^grub]: Den ursprungliga guiden hade även alternativen `--no-rs-codes` och `--verbose`. `--no-rs-codes` gäller bara BIOS-installationer och påverkar inte UEFI. [Manjaro-wikin om GRUB](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader).
+[^grub]: Den ursprungliga guiden hade även alternativen `--no-rs-codes` och `--verbose`. `--no-rs-codes` gäller bara BIOS-installationer och påverkar inte UEFI. 📖 [Manjaro-wikin om GRUB](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader).

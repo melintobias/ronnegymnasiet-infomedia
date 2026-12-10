@@ -20,5 +20,5 @@ _Extra · Java_
 
 ### Kod och filer
 
-- [line-following](../../programmering-1/07-klasser-och-objekt/kod/line-following/): Programmet till Miniprojekt 3.1 i Programmering 1.
-- [Grafik- och spelbibliotek](../../programmering-2/02-spelprogrammering-del-1/kod/graphics/README.md) samlar dokumentation, bildfiler och exempel från Programmering 2.
+- 💻 [line-following](../../programmering-1/07-klasser-och-objekt/kod/line-following/): Programmet till Miniprojekt 3.1 i Programmering 1.
+- 💻 [Grafik- och spelbibliotek](../../programmering-2/02-spelprogrammering-del-1/kod/graphics/README.md) samlar dokumentation, bildfiler och exempel från Programmering 2.

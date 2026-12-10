@@ -17,13 +17,13 @@ taggar: [git, github, versionshantering, terminal, ssh]
 
 _Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
+Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. 📖 [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
 
-GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. [GitLab](https://about.gitlab.com/) och [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
+GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. 📖 [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. 🌐 [GitLab](https://about.gitlab.com/) och 💻 [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. 📖 [GitHub om Git och GitHub](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git).
 
 ## Varför Git?
 
-- **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
+- **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. 🌐 [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
 - **Säkrare utveckling.** Du kan prova idéer i en gren utan att riskera den fungerande koden, och du kan gå tillbaka till en tidigare version.
 - **Samarbete.** Med ett gemensamt fjärr-repo har gruppen en gemensam kodbas.
 - **Extra kopia.** Ett fjärr-repo kan fungera som en extra kopia av de commits som har laddats upp.
@@ -47,7 +47,7 @@ GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. [
 | `git merge` | Slår ihop en gren med den gren du står i. |
 | `git pull` | Kör `git fetch` och slår sedan ihop eller rebaserar de hämtade ändringarna. |
 
-[git pull](https://git-scm.com/docs/git-pull) och [Pro Git om grunderna](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F).
+📖 [git pull](https://git-scm.com/docs/git-pull) och 📖 [Pro Git om grunderna](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F).
 
 ```mermaid
 flowchart LR
@@ -111,19 +111,19 @@ flowchart LR
 | `nano index.html` | Öppnar filen i textredigeraren nano och skapar den om den saknas. Spara med Ctrl+O och Enter och avsluta med Ctrl+X. |
 | `sudo kommando` | Kör ett kommando som administratör i Linux och macOS. |
 
-[Bash-manualen](https://www.gnu.org/software/bash/manual/bash.html).[^powershell]
+🌐 [Bash-manualen](https://www.gnu.org/software/bash/manual/bash.html).[^powershell]
 
 ## Installera Git
 
-**Windows.** Ladda ned Git for Windows från [git-scm.com](https://git-scm.com/install/windows). Följ installationsprogrammets förval, utom på dessa sidor:
+**Windows.** Ladda ned Git for Windows från 📖 [git-scm.com](https://git-scm.com/install/windows). Följ installationsprogrammets förval, utom på dessa sidor:
 
 - **Adjusting the name of the initial branch in new repositories:** välj *Override the default branch name for new repositories* och skriv `main`.
 - **Choose the default behavior of `git pull`:** välj *Rebase*.
 - **Choose a credential helper:** välj *None* om du bara ansluter med SSH-nyckel. Behåll *Git Credential Manager* om du vill kunna logga in över HTTPS.
 
-**Linux.** I Manjaro och andra Arch-baserade system installerar du Git med `sudo pacman -Syu git` eller via programhanteraren.[^systempaket] [Git för Linux](https://git-scm.com/install/linux).
+**Linux.** I Manjaro och andra Arch-baserade system installerar du Git med `sudo pacman -Syu git` eller via programhanteraren.[^systempaket] 📖 [Git för Linux](https://git-scm.com/install/linux).
 
-**macOS.** Följ [Git för macOS](https://git-scm.com/install/mac).
+**macOS.** Följ 📖 [Git för macOS](https://git-scm.com/install/mac).
 
 ### Inställningar
 
@@ -137,16 +137,16 @@ git config --global pull.rebase true
 git config --global core.editor "code --wait"
 ```
 
-`init.defaultBranch main` gör att nya repon får grenen `main`.[^master] `pull.rebase true` gör att `git pull` lägger dina lokala commits ovanpå de hämtade i stället för att skapa en sammanslagningscommit. Det ger en rakare historik.[^pull] `core.editor` väljer VS Code som textredigerare när Git behöver ett meddelande av dig. [git config](https://git-scm.com/docs/git-config) och [Pro Git om förstagångsinställningar](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup).
+`init.defaultBranch main` gör att nya repon får grenen `main`.[^master] `pull.rebase true` gör att `git pull` lägger dina lokala commits ovanpå de hämtade i stället för att skapa en sammanslagningscommit. Det ger en rakare historik.[^pull] `core.editor` väljer VS Code som textredigerare när Git behöver ett meddelande av dig. 📖 [git config](https://git-scm.com/docs/git-config) och 📖 [Pro Git om förstagångsinställningar](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup).
 
 ## Skapa ett fjärr-repo på GitHub
 
-1. Skapa ett konto på [github.com](https://github.com/).
+1. Skapa ett konto på 💻 [github.com](https://github.com/).
 2. Klicka på **+** uppe till höger och välj **New repository**.
 3. Ange ett namn och välj om repot ska vara *Public* eller *Private*. Lägg inte till README, `.gitignore` eller licens om du ska ladda upp ett befintligt projekt; annars kan det uppstå en konflikt vid första `push`.
 4. Klicka på **Create repository**.
 
-[GitHub om att skapa ett repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
+📖 [GitHub om att skapa ett repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
 
 Sidan som visas sedan, *Quick setup*, visar repots adress och kommandona för att komma igång. Adressen kan anges på två sätt:
 
@@ -155,7 +155,7 @@ https://github.com/användarnamn/repo.git
 git@github.com:användarnamn/repo.git
 ```
 
-Den första adressen använder HTTPS och den andra SSH. I kursen ansluter vi med SSH-nyckel.[^https] [GitHub om fjärr-repon](https://docs.github.com/en/get-started/git-basics/about-remote-repositories).
+Den första adressen använder HTTPS och den andra SSH. I kursen ansluter vi med SSH-nyckel.[^https] 📖 [GitHub om fjärr-repon](https://docs.github.com/en/get-started/git-basics/about-remote-repositories).
 
 ## Lokalt repo
 
@@ -185,7 +185,7 @@ Skapa filen `.gitignore` i projektmappen. Den anger filer som Git ska ignorera. 
 .DS_Store
 ```
 
-[gitignore](https://git-scm.com/docs/gitignore).
+📖 [gitignore](https://git-scm.com/docs/gitignore).
 
 ### Spara en version
 
@@ -216,7 +216,7 @@ git remote add origin git@github.com:användarnamn/miniprojekt-2.git
 git push -u origin main
 ```
 
-`origin` är det namn som det lokala repot använder för fjärr-repot. `-u` kopplar den lokala grenen till grenen på GitHub, så att det därefter räcker med `git push` och `git pull`. [git push](https://git-scm.com/docs/git-push).
+`origin` är det namn som det lokala repot använder för fjärr-repot. `-u` kopplar den lokala grenen till grenen på GitHub, så att det därefter räcker med `git push` och `git pull`. 📖 [git push](https://git-scm.com/docs/git-push).
 
 Hela flödet för ett nytt projekt blir alltså:
 
@@ -244,7 +244,7 @@ flowchart LR
     L -- "merge eller rebase" --> A[Aktuell lokal gren]
 ```
 
-`git fetch` hämtar versioner utan att ändra den aktuella lokala grenen. `git pull` hämtar versionerna och integrerar dem därefter med sammanslagning eller rebasering. Med inställningen `pull.rebase true` använder `git pull` rebasering. [git pull](https://git-scm.com/docs/git-pull).
+`git fetch` hämtar versioner utan att ändra den aktuella lokala grenen. `git pull` hämtar versionerna och integrerar dem därefter med sammanslagning eller rebasering. Med inställningen `pull.rebase true` använder `git pull` rebasering. 📖 [git pull](https://git-scm.com/docs/git-pull).
 
 ### Arbetsgång
 
@@ -254,7 +254,7 @@ flowchart LR
    git pull
    ```
 
-   Om någon annan har ändrat samma rader som du kan det uppstå en konflikt. Git markerar då raderna i filen, och du rättar dem för hand innan du går vidare. Det hindrar att ni skriver över varandras kod. [Pro Git om konflikter](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts).
+   Om någon annan har ändrat samma rader som du kan det uppstå en konflikt. Git markerar då raderna i filen, och du rättar dem för hand innan du går vidare. Det hindrar att ni skriver över varandras kod. 📖 [Pro Git om konflikter](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#_basic_merge_conflicts).
 
 2. Koda och spara. Lägg ändringarna i staging area och gör en commit då och då:
 
@@ -279,13 +279,13 @@ Skapa en tom katalog för projektet och öppna den i VS Code. Skriv sedan i term
 git clone git@github.com:användarnamn/miniprojekt-2.git .
 ```
 
-Punkten sist gör att projektet hamnar i den katalog du står i. Utan punkt skapar Git en ny katalog med repots namn. [git clone](https://git-scm.com/docs/git-clone).
+Punkten sist gör att projektet hamnar i den katalog du står i. Utan punkt skapar Git en ny katalog med repots namn. 📖 [git clone](https://git-scm.com/docs/git-clone).
 
 Glöm inte `git pull` när du börjar och `git push` när du slutar.
 
 ## Grenar
 
-Om du vill prova något du är osäker på kan du skapa en gren. Du lämnar då huvudspåret och arbetar vidare i ett sidospår. Du kan växla mellan grenarna, och om du blir nöjd slår du ihop sidospåret med huvudspåret. Huvudgrenen heter oftast `main`.[^master] [Pro Git om grenar](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
+Om du vill prova något du är osäker på kan du skapa en gren. Du lämnar då huvudspåret och arbetar vidare i ett sidospår. Du kan växla mellan grenarna, och om du blir nöjd slår du ihop sidospåret med huvudspåret. Huvudgrenen heter oftast `main`.[^master] 📖 [Pro Git om grenar](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
 ### Skapa och växla gren
 
@@ -322,7 +322,7 @@ $ git branch
   sass
 ```
 
-[git switch](https://git-scm.com/docs/git-switch) och [git branch](https://git-scm.com/docs/git-branch).
+📖 [git switch](https://git-scm.com/docs/git-switch) och 📖 [git branch](https://git-scm.com/docs/git-branch).
 
 ### Grenar på GitHub
 
@@ -358,7 +358,7 @@ git branch -d cssextra
 git push origin --delete cssextra
 ```
 
-Den första raden tar bort den lokala grenen och den andra grenen på GitHub. [git merge](https://git-scm.com/docs/git-merge).
+Den första raden tar bort den lokala grenen och den andra grenen på GitHub. 📖 [git merge](https://git-scm.com/docs/git-merge).
 
 ## Återställ äldre versioner
 
@@ -380,7 +380,7 @@ git restore --staged index.html
 git restore --staged --worktree index.html
 ```
 
-[git restore](https://git-scm.com/docs/git-restore).[^checkout]
+📖 [git restore](https://git-scm.com/docs/git-restore).[^checkout]
 
 ### Hämta en äldre version av en fil
 
@@ -420,7 +420,7 @@ git reset --hard 36bcd7f
 git push --force-with-lease
 ```
 
-`reset --hard` tar bort alla senare commits från grenen och alla osparade ändringar. Eftersom historiken på GitHub då inte längre stämmer med din måste du tvinga fram uppladdningen. `--force-with-lease` vägrar om någon annan har laddat upp nya commits sedan du senast hämtade. Använd det bara om du arbetar ensam i grenen.[^force] I ett gemensamt projekt är `git revert` säkrare, eftersom det skapar en ny commit som tar bort ändringarna i stället för att skriva om historiken. [git reset](https://git-scm.com/docs/git-reset) och [git revert](https://git-scm.com/docs/git-revert).
+`reset --hard` tar bort alla senare commits från grenen och alla osparade ändringar. Eftersom historiken på GitHub då inte längre stämmer med din måste du tvinga fram uppladdningen. `--force-with-lease` vägrar om någon annan har laddat upp nya commits sedan du senast hämtade. Använd det bara om du arbetar ensam i grenen.[^force] I ett gemensamt projekt är `git revert` säkrare, eftersom det skapar en ny commit som tar bort ändringarna i stället för att skriva om historiken. 📖 [git reset](https://git-scm.com/docs/git-reset) och 📖 [git revert](https://git-scm.com/docs/git-revert).
 
 ### Återställ från GitHub
 
@@ -441,7 +441,7 @@ git reset --hard origin/main
 git clean -fd
 ```
 
-`git clean -n` visar vad som skulle tas bort utan att ta bort något.[^clean] [git clean](https://git-scm.com/docs/git-clean).
+`git clean -n` visar vad som skulle tas bort utan att ta bort något.[^clean] 📖 [git clean](https://git-scm.com/docs/git-clean).
 
 ### Skriv över GitHub med den lokala versionen
 
@@ -516,7 +516,7 @@ flowchart LR
   D -. "FTP, scp eller push" .-> W
 ```
 
-Bearbetningen av originalet delas under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
@@ -524,17 +524,17 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Pro Git](https://git-scm.com/book/sv/v2) är en fri bok om Git som finns översatt till svenska.
-- [Learn Git Branching](https://learngitbranching.js.org/) låter dig öva på grenar och sammanslagningar interaktivt i webbläsaren.
-- [GitHubs mallar för .gitignore](https://github.com/github/gitignore) innehåller färdiga `.gitignore`-filer för olika språk och verktyg.
-- [Git i Eclipse](https://www.vogella.com/tutorials/EclipseGit/article.html) beskriver hur du använder Git med tillägget EGit i Eclipse.
+- 📖 [Pro Git](https://git-scm.com/book/sv/v2) är en fri bok om Git som finns översatt till svenska.
+- 🌐 [Learn Git Branching](https://learngitbranching.js.org/) låter dig öva på grenar och sammanslagningar interaktivt i webbläsaren.
+- 💻 [GitHubs mallar för .gitignore](https://github.com/github/gitignore) innehåller färdiga `.gitignore`-filer för olika språk och verktyg.
+- 🌐 [Git i Eclipse](https://www.vogella.com/tutorials/EclipseGit/article.html) beskriver hur du använder Git med tillägget EGit i Eclipse.
 
 [^powershell]: I PowerShell fungerar `cd`, `ls`, `pwd` och `mkdir` som alias för motsvarande kommandon, men flaggorna skiljer sig. Där skriver du till exempel `ls -Force` i stället för `ls -a`. Git Bash har inget `sudo`.
-[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖 [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐 [Homebrew](https://brew.sh/) i macOS och 📖 [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐 [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖 [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
-[^master]: Git döper fortfarande den första grenen till `master` om inget annat anges. Namnet ändras till `main` i Git 3.0; se [git init](https://git-scm.com/docs/git-init). GitHub bytte standardnamnet för nya repon till `main` i oktober 2020; se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Äldre material och skärmbilder visar därför ofta `master`.
-[^pull]: Utan inställningen stoppar `git pull` om din gren och fjärrgrenen har gått isär, och du får välja mellan sammanslagning och rebasering. Valet påverkar bara hur historiken ser ut. Se [git pull](https://git-scm.com/docs/git-pull).
-[^https]: GitHub tar sedan den 13 augusti 2021 inte emot kontots lösenord för Git över HTTPS. Över HTTPS loggar du i stället in med en personlig åtkomsttoken eller via Git Credential Manager. Se [GitHub Changelog](https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/).
-[^checkout]: Tidigare användes `git checkout` både för att byta gren och för att återställa filer, till exempel `git checkout cssextra` och `git checkout 36bcd7f index.html`. Sedan Git 2.23 finns de tydligare kommandona `git switch` och `git restore`. `git checkout` fungerar fortfarande. Se [git switch](https://git-scm.com/docs/git-switch) och [git restore](https://git-scm.com/docs/git-restore).
-[^force]: `git push -f`, eller `--force`, skriver över fjärrgrenen även om någon annan har laddat upp nya commits, som då försvinner. Se [git push](https://git-scm.com/docs/git-push).
+[^master]: Git döper fortfarande den första grenen till `master` om inget annat anges. Namnet ändras till `main` i Git 3.0; se 📖 [git init](https://git-scm.com/docs/git-init). GitHub bytte standardnamnet för nya repon till `main` i oktober 2020; se 🌐 [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Äldre material och skärmbilder visar därför ofta `master`.
+[^pull]: Utan inställningen stoppar `git pull` om din gren och fjärrgrenen har gått isär, och du får välja mellan sammanslagning och rebasering. Valet påverkar bara hur historiken ser ut. Se 📖 [git pull](https://git-scm.com/docs/git-pull).
+[^https]: GitHub tar sedan den 13 augusti 2021 inte emot kontots lösenord för Git över HTTPS. Över HTTPS loggar du i stället in med en personlig åtkomsttoken eller via Git Credential Manager. Se 🌐 [GitHub Changelog](https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/).
+[^checkout]: Tidigare användes `git checkout` både för att byta gren och för att återställa filer, till exempel `git checkout cssextra` och `git checkout 36bcd7f index.html`. Sedan Git 2.23 finns de tydligare kommandona `git switch` och `git restore`. `git checkout` fungerar fortfarande. Se 📖 [git switch](https://git-scm.com/docs/git-switch) och 📖 [git restore](https://git-scm.com/docs/git-restore).
+[^force]: `git push -f`, eller `--force`, skriver över fjärrgrenen även om någon annan har laddat upp nya commits, som då försvinner. Se 📖 [git push](https://git-scm.com/docs/git-push).
 [^clean]: Med `git clean -xdf` tas även filer som `.gitignore` anger bort, till exempel `.env` och `node_modules`. Använd `-x` bara om du verkligen vill ta bort dem.
