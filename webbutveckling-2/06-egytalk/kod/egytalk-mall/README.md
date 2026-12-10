@@ -1,6 +1,6 @@
 # EGY Talk – projektmall
 
-Startkod för [moment 7 i Webbutveckling 2](../../projektbeskrivning.md). Mallen bygger på [Henrik Bygrens EGY Talk-mall](https://github.com/ByHe/egytalk-sveltekit-v5-mall/tree/979626773e0d79406996829d9e8544c17a71bb8b) och använder Svelte 5 och SvelteKit 3.
+Startkod för [moment 6 i Webbutveckling 2](../../projektbeskrivning.md). Mallen bygger på [Henrik Bygrens EGY Talk-mall](https://github.com/ByHe/egytalk-sveltekit-v5-mall/tree/979626773e0d79406996829d9e8544c17a71bb8b) och använder Svelte 5 och SvelteKit 3.
 
 ## Starta utvecklingsmiljön
 

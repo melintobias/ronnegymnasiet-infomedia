@@ -1,6 +1,6 @@
 # SvelteKit och EGY Talk
 
-_Webbutveckling 2 · Moment 7 · SvelteKit och EGY Talk_
+_Webbutveckling 2 · Moment 6 · Slutprojekt_
 
 ## Innehåll
 

@@ -1,7 +1,7 @@
 ---
 titel: Backend i EGY Talk
 kurs: webbutveckling-2
-moment: 07-egytalk
+moment: 06-egytalk
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [egytalk, php, api]
 
 # Backend i EGY Talk
 
-_Webbutveckling 2 · Moment 7 · SvelteKit och EGY Talk · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 6 · Slutprojekt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Klienten skickar HTTP-anrop till PHP-filerna i `www/public/api/`. Databaslogiken ligger i `www/model/DbEgyTalk.php`. Tabellen beskriver vad endpoints ska göra när du har fyllt i kursmallen.
 

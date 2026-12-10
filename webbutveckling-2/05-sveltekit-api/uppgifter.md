@@ -40,4 +40,4 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Dokument
 
-- [SvelteKit och EGY Talk](../07-egytalk/projektbeskrivning.md). Moment 7 beskriver det större projektet med EGY Talk.
+- [SvelteKit och EGY Talk](../06-egytalk/projektbeskrivning.md). Moment 6, Slutprojekt, beskriver det större projektet med EGY Talk.
