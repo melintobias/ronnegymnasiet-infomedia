@@ -25,7 +25,7 @@ Det här är en valfri fördjupning till moment 6 i Webbserverprogrammering 1, [
 - hämta data från MariaDB och MongoDB
 - logga in användare med bcrypt, JWT och en cookie.
 
-Installera [Node.js](https://nodejs.org/) innan du börjar. npm följer med Node.js.[^pakethanterare] Exemplen är testade med Node.js 26 och Express 5.[^express5]
+Installera 📖 [Node.js](https://nodejs.org/) innan du börjar. npm följer med Node.js.[^pakethanterare] Exemplen är testade med Node.js 26 och Express 5.[^express5]
 
 ## Node.js
 
@@ -41,7 +41,7 @@ Filändelsen `.mjs` talar om för Node.js att filen är en ES-modul, så att du 
 
 ### npm
 
-npm (_Node Package Manager_) installerar paket. Ett paket är färdig kod som du kan använda i dina program, ungefär som `import` av paket i Java. Du hittar paket på [npmjs.com](https://www.npmjs.com/).
+npm (_Node Package Manager_) installerar paket. Ett paket är färdig kod som du kan använda i dina program, ungefär som `import` av paket i Java. Du hittar paket på 💻 [npmjs.com](https://www.npmjs.com/).
 
 Installera ett paket med `npm i` följt av paketets namn. Paketet `upper-case` installerar du med:
 
@@ -360,7 +360,7 @@ CRUD står för _Create_, _Read_, _Update_ och _Delete_, de grundläggande opera
 
 Länkar skickar alltid `GET`, och HTML-formulär skickar `GET` eller `POST`. Med JavaScript och `fetch()` kan du skicka alla metoder, så sidorna nedan testar API:et med `fetch()`.
 
-Hela exemplet finns i [kod/crud](kod/crud/), med en [README](kod/crud/README.md) som visar hur du kör det. API:et kontrollerar indata och svarar med HTTP-statuskoder som `201 Created`, `400 Bad Request` och `404 Not Found`.[^status] Varje funktion avslutas med `return` efter ett felsvar, så att resten av funktionen inte körs.
+Hela exemplet finns i 💻 [kod/crud](kod/crud/), med en 💻 [README](kod/crud/README.md) som visar hur du kör det. API:et kontrollerar indata och svarar med HTTP-statuskoder som `201 Created`, `400 Bad Request` och `404 Not Found`.[^status] Varje funktion avslutas med `return` efter ett felsvar, så att resten av funktionen inte körs.
 
 ```js
 function findUser(uid) {
@@ -392,7 +392,7 @@ app.post('/api/users', function (req, res) {
 
 Funktionen svarar nu med ett JSON-objekt i stället för att skicka webbläsaren vidare. `success` talar om att användaren skapades, och `uid` är den nya användarens id. Det nya `uid`:t blir det största befintliga `uid`:t plus 1, så att två användare aldrig får samma id.[^uid] `?.` gör att koden inte kraschar om ett fält saknas.[^body]
 
-Sidan [create.html](kod/crud/html/create.html) skickar formulärets data med `fetch()`:
+Sidan 💻 [create.html](kod/crud/html/create.html) skickar formulärets data med `fetch()`:
 
 ```html
 <!DOCTYPE html>
@@ -472,7 +472,7 @@ app.get('/api/users/:uid', function (req, res) {
 })
 ```
 
-Om användaren inte finns svarar API:et med statuskoden 404. Sidan [read.html](kod/crud/html/read.html) fyller en lista med alla användare och visar den användare du väljer:
+Om användaren inte finns svarar API:et med statuskoden 404. Sidan 💻 [read.html](kod/crud/html/read.html) fyller en lista med alla användare och visar den användare du väljer:
 
 ```html
 <!DOCTYPE html>
@@ -542,7 +542,7 @@ app.patch('/api/users', function (req, res) {
 })
 ```
 
-Sidan [update.html](kod/crud/html/update.html) är en kopia av `create.html` med tre ändringar:
+Sidan 💻 [update.html](kod/crud/html/update.html) är en kopia av `create.html` med tre ändringar:
 
 - Formuläret har ett fält för `uid`.
 - Funktionen heter `updateUser()`.
@@ -566,7 +566,7 @@ app.delete('/api/users', function (req, res) {
 })
 ```
 
-Sidan [delete.html](kod/crud/html/delete.html) har bara ett fält för `uid` och skickar metoden `DELETE`.
+Sidan 💻 [delete.html](kod/crud/html/delete.html) har bara ett fält för `uid` och skickar metoden `DELETE`.
 
 ### Routrar och async
 
@@ -604,7 +604,7 @@ export default router
 
 Övriga filer skapar du på samma sätt. Funktionerna är nu deklarerade med `async`. En asynkron funktion kan vänta på något som tar tid, som ett databasanrop, med `await` utan att blockera servern under tiden. Det behövs i nästa avsnitt.
 
-`server.mjs` importerar routrarna och registrerar dem med `app.use()`. Filen heter `server-router.mjs` i [kod/crud](kod/crud/):
+`server.mjs` importerar routrarna och registrerar dem med `app.use()`. Filen heter `server-router.mjs` i 💻 [kod/crud](kod/crud/):
 
 ```js
 import express from 'express'
@@ -642,8 +642,8 @@ Nu bygger du två API:er med samma funktioner men olika databashanterare, MariaD
 
 Du behöver:
 
-- Docker-miljön [docker-nginx-node-mysql-mongo](https://github.com/ByHe/docker-nginx-node-mysql-mongo), som innehåller nginx, Node.js, MariaDB, phpMyAdmin och MongoDB.
-- [MongoDB Compass](https://www.mongodb.com/products/tools/compass), som du administrerar MongoDB med.
+- Docker-miljön 💻 [docker-nginx-node-mysql-mongo](https://github.com/ByHe/docker-nginx-node-mysql-mongo), som innehåller nginx, Node.js, MariaDB, phpMyAdmin och MongoDB.
+- 🌐 [MongoDB Compass](https://www.mongodb.com/products/tools/compass), som du administrerar MongoDB med.
 
 ### Docker-miljön
 
@@ -681,7 +681,7 @@ Lägg till skriptet `dev` i `package.json`. Docker-miljön startar servern med `
 
 ### Importera world till MariaDB
 
-1. Hämta [mariadb-world-db.tar.gz](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp filen.
+1. Hämta 💻 [mariadb-world-db.tar.gz](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp filen.
 2. Starta Docker-miljön i VS Codes terminal:
 
    ```bash
@@ -694,7 +694,7 @@ Lägg till skriptet `dev` i `package.json`. Docker-miljön startar servern med `
 
 ### Importera world till MongoDB
 
-1. Hämta samlingarna `world.city.json`, `world.country.json` och `world.countrylanguage.json` från [data.egyweb.se/db/mongodb](https://data.egyweb.se/db/mongodb/).
+1. Hämta samlingarna `world.city.json`, `world.country.json` och `world.countrylanguage.json` från 💻 [data.egyweb.se/db/mongodb](https://data.egyweb.se/db/mongodb/).
 2. Starta Docker-miljön om den inte redan är igång.
 3. Starta MongoDB Compass och välj **Add new connection**.
 4. Ange `mongodb://localhost:27017` och ett namn på anslutningen.
@@ -794,7 +794,7 @@ flowchart LR
 
 Paketet `dotenv` läser in inställningar från filen `.env` till `process.env`. Där lagrar du känsliga uppgifter, som användarnamn och lösenord, utanför koden. Lägg `.env` i `.gitignore` så att filen inte hamnar i ett publikt repo. Skapa filen `.env` i `www/server`:
 
-```ini
+```dotenv
 DB_HOST="mariadb"
 DB_NAME="world"
 DB_USER="world"
@@ -1009,7 +1009,7 @@ I det här avsnittet arbetar du mot databasen `egytalk` från [moment 5](../../w
 - hämta alla användare om du är inloggad
 - logga ut.
 
-Projektet [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/) innehåller hela koden och en Docker-miljö. [README](kod/docker-nodejs-auth-egytalk/README.md) visar hur du startar det, och [TUTORIAL](kod/docker-nodejs-auth-egytalk/TUTORIAL.md) förklarar autentiseringen steg för steg.
+Projektet 💻 [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/) innehåller hela koden och en Docker-miljö. 💻 [README](kod/docker-nodejs-auth-egytalk/README.md) visar hur du startar det, och 💻 [TUTORIAL](kod/docker-nodejs-auth-egytalk/TUTORIAL.md) förklarar autentiseringen steg för steg.
 
 Genomgången fokuserar på filen `www/server/router.mjs`, som innehåller API:ets ändpunkter. Resten av tekniken har du redan gått igenom. nginx tar bort `/api` från sökvägen, så `http://localhost/api/users` heter `/users` i `router.mjs`.
 
@@ -1285,46 +1285,46 @@ JWT:n i sig gäller fortfarande tills den går ut. Därför är det viktigt att 
 
 ## Läs mer
 
-Fler filmer och länkar finns i [README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
-- [Express](https://expressjs.com/) har guider och API-referens.
-- [Using middleware](https://expressjs.com/en/guide/using-middleware.html) i Express dokumentation.
-- [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) i MongoDB:s dokumentation.
-- [Introduction to JSON Web Tokens](https://www.jwt.io/introduction) på jwt.io.
-- [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
+- 📖 [Express](https://expressjs.com/) har guider och API-referens.
+- 📖 [Using middleware](https://expressjs.com/en/guide/using-middleware/) beskriver hur du registrerar och använder middleware-funktioner i Express.
+- 📖 [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) går igenom hur du skapar, läser, uppdaterar och tar bort dokument i MongoDB.
+- 🌐 [Introduction to JSON Web Tokens](https://www.jwt.io/introduction) förklarar hur en JWT är uppbyggd och när den används.
+- 📖 [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Materialet använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Materialet använder npm eftersom det följer med Node.js.
 
-[^express5]: Tidigare använde exemplen Express 4. Express 5 kräver Node.js 18 eller senare och ändrar bland annat hur sökvägar med jokertecken skrivs. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^express5]: Tidigare använde exemplen Express 4. Express 5 kräver Node.js 18 eller senare och ändrar bland annat hur sökvägar med jokertecken skrivs. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5/).
 
-[^mjs]: Med filändelsen `.js` behöver `package.json` raden `"type": "module"` för att `import` ska fungera utan varningar. Se [Modules: Packages](https://nodejs.org/api/packages.html#determining-module-system) i Node.js dokumentation.
+[^mjs]: Med filändelsen `.js` behöver `package.json` raden `"type": "module"` för att `import` ska fungera utan varningar. Se 📖 [Modules: Packages](https://nodejs.org/api/packages.html#determining-module-system) i Node.js dokumentation.
 
-[^default-import]: Tidigare importerades hela paketet med `import uc from 'upper-case'`. Det fungerar inte i version 3 av paketet, som saknar standardexport (_default export_). `import * as uc` importerar alla exporterade funktioner. Se [import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) på MDN.
+[^default-import]: Tidigare importerades hela paketet med `import uc from 'upper-case'`. Det fungerar inte i version 3 av paketet, som saknar standardexport (_default export_). `import * as uc` importerar alla exporterade funktioner. Se 📖 [import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) på MDN.
 
-[^watch]: Node.js har även en inbyggd bevakning, `node --watch server.mjs`, som startar om programmet när du sparar. Se [`--watch`](https://nodejs.org/api/cli.html#--watch) i Node.js dokumentation.
+[^watch]: Node.js har även en inbyggd bevakning, `node --watch server.mjs`, som startar om programmet när du sparar. Se 📖 [`--watch`](https://nodejs.org/api/cli.html#--watch) i Node.js dokumentation.
 
-[^cors]: Se [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) och [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN.
+[^cors]: Se 📖 [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy) och 📖 [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) på MDN.
 
-[^urlencoded]: Tidigare skrevs `express.urlencoded({ extended: true })`. I Express 5 är `extended` som standard `false`, vilket räcker för vanliga formulär. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^urlencoded]: Tidigare skrevs `express.urlencoded({ extended: true })`. I Express 5 är `extended` som standard `false`, vilket räcker för vanliga formulär. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5/).
 
-[^status]: Se [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) på MDN.
+[^status]: Se 📖 [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) på MDN.
 
 [^uid]: Tidigare fick nya användare `users.length + 1` som `uid`, och Read, Update och Delete letade upp användaren på positionen `uid - 1` i arrayen. När en användare togs bort stämde positionerna inte längre, och två användare kunde få samma `uid`. Nu letar API:et upp användaren med `find()` och `findIndex()`.
 
-[^body]: I Express 5 är `req.body` `undefined` när anropet saknar data. Tidigare var `req.body` alltid ett objekt. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^body]: I Express 5 är `req.body` `undefined` när anropet saknar data. Tidigare var `req.body` alltid ett objekt. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5/).
 
-[^regex]: Se [`$regex`](https://www.mongodb.com/docs/manual/reference/operator/query/regex/) i MongoDB:s dokumentation.
+[^regex]: Se 📖 [`$regex`](https://www.mongodb.com/docs/manual/reference/operator/query/regex/) i MongoDB:s dokumentation.
 
-[^dotenv]: Tidigare importerades `dotenv` och anropades `dotenv.config()`, och variablerna hette `HOST`, `DB`, `USER` och `PASSWORD`. `USER` finns redan i Linux och macOS och innehåller användarnamnet på datorn. `dotenv` skriver inte över befintliga variabler, så anslutningen kunde använda fel användare. Node.js kan även läsa `.env` själv med `node --env-file=.env server.mjs`. Se [dotenv](https://www.npmjs.com/package/dotenv) och [`--env-file`](https://nodejs.org/api/cli.html#--env-filefile) i Node.js dokumentation.
+[^dotenv]: Tidigare importerades `dotenv` och anropades `dotenv.config()`, och variablerna hette `HOST`, `DB`, `USER` och `PASSWORD`. `USER` finns redan i Linux och macOS och innehåller användarnamnet på datorn. `dotenv` skriver inte över befintliga variabler, så anslutningen kunde använda fel användare. Node.js kan även läsa `.env` själv med `node --env-file=.env server.mjs`. Se 💻 [dotenv](https://www.npmjs.com/package/dotenv) och 📖 [`--env-file`](https://nodejs.org/api/cli.html#--env-filefile) i Node.js dokumentation.
 
-[^splat]: Tidigare skrevs sökvägen `'/*'`. Express 5 kräver att jokertecken har ett namn, till exempel `'/{*splat}'`. Tidigare svarade API:et dessutom med statuskoden 200 och `/countries/:continent` returnerade bara det första landet. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
+[^splat]: Tidigare skrevs sökvägen `'/*'`. Express 5 kräver att jokertecken har ett namn, till exempel `'/{*splat}'`. Tidigare svarade API:et dessutom med statuskoden 200 och `/countries/:continent` returnerade bara det första landet. Se 📖 [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5/).
 
-[^bcryptjs]: Tidigare användes paketet `bcrypt`, som innehåller kod som kompileras vid installationen. `bcryptjs` är skrivet i JavaScript och kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se [bcryptjs](https://www.npmjs.com/package/bcryptjs).
+[^bcryptjs]: Tidigare användes paketet `bcrypt`, som innehåller kod som kompileras vid installationen. `bcryptjs` är skrivet i JavaScript och kan även kontrollera lösenord som PHP har hashat med `password_hash()`, så användarna från [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) kan logga in. Se 💻 [bcryptjs](https://www.npmjs.com/package/bcryptjs).
 
-[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Se [`password_hash`](https://www.php.net/manual/en/function.password-hash.php) och OWASP:s [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+[^cost]: Tidigare användes kostnaden 10. PHP använder 12 som standard sedan version 8.4. Se 📖 [`password_hash`](https://www.php.net/manual/en/function.password-hash.php) och OWASP:s 📖 [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-[^jwt]: Se [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519) och [Introduction to JSON Web Tokens](https://www.jwt.io/introduction).
+[^jwt]: Se 📖 [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) och 🌐 [Introduction to JSON Web Tokens](https://www.jwt.io/introduction).
 
-[^cookie]: Tidigare skapades cookien med funktionen `serialize()` i paketet `cookie` och skickades med `res.setHeader('Set-Cookie', ...)`. Cookien lästes med `parse(req.headers.cookie)`. Express inbyggda `res.cookie()` och `res.clearCookie()` tillsammans med `cookie-parser` gör samma sak med mindre kod. Se [`res.cookie()`](https://expressjs.com/en/5x/api.html#res.cookie) och [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
+[^cookie]: Tidigare skapades cookien med funktionen `serialize()` i paketet `cookie` och skickades med `res.setHeader('Set-Cookie', ...)`. Cookien lästes med `parse(req.headers.cookie)`. Express inbyggda `res.cookie()` och `res.clearCookie()` tillsammans med `cookie-parser` gör samma sak med mindre kod. Se 📖 [`res.cookie()`](https://expressjs.com/en/5x/api/response/#rescookie) och 📖 [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
