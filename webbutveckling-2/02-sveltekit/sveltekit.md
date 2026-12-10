@@ -115,7 +115,7 @@ SvelteKit 3 kräver Node.js 22.17 eller senare.[^node-version] Installera helst 
 
 **Via terminalen**
 
-1. Sök efter de LTS-versioner som finns:
+1. Sök efter de LTS-versioner som finns:[^systempaket]
 
    ```sh
    pacman -Ss nodejs-lts
@@ -1329,6 +1329,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
 
 [^node-version]: SvelteKit, [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
 [^npm-arch]: Arch Linux, som Manjaro bygger på, har npm som ett separat paket. Se [Arch Linux-paketen](https://archlinux.org/packages/?q=nodejs-lts). Med installationsprogrammet från nodejs.org följer npm med.
 

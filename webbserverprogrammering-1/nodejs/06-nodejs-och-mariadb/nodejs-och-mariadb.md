@@ -19,7 +19,7 @@ _Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomg
 
 I det här momentet kopplar du webbservern i Node.js och Express till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen i början är avskalade så att du kan fokusera på det viktigaste i varje steg. När du bygger en större webbplats, som slutprojektet EGY Talk, delar du upp koden i moduler enligt MVC.
 
-Node.js kommunicerar med MariaDB via npm-paketet [mysql2](https://sidorares.github.io/node-mysql2/docs) och dess promise-gränssnitt `mysql2/promise`. Med det kan du skriva asynkron kod med `async` och `await`. Paketet har också stöd för förberedda frågor (_prepared statements_) med platshållaren `?`, som skyddar mot SQL-injektioner.
+Node.js kommunicerar med MariaDB via npm-paketet [mysql2](https://sidorares.github.io/node-mysql2/docs) och dess promise-gränssnitt `mysql2/promise`.[^pakethanterare] Med det kan du skriva asynkron kod med `async` och `await`. Paketet har också stöd för förberedda frågor (_prepared statements_) med platshållaren `?`, som skyddar mot SQL-injektioner.
 
 Du kommer att
 
@@ -1005,6 +1005,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 - [Dokumentationen för mysql2](https://sidorares.github.io/node-mysql2/docs) beskriver bland annat anslutningspooler och förberedda frågor.
 - [Routing](https://expressjs.com/en/guide/routing.html) i Express dokumentation beskriver routeparametrar och `express.Router()`.
 - [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) beskriver hur du skyddar dig mot SQL-injektioner.
+
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^npm]: Originalet installerade `mysql2`, `bcrypt` och `express-session` med `npm install`. Mallen har redan `mysql2` och `express-session`. I Docker körs kommandot i containern `node-server`, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt).
 

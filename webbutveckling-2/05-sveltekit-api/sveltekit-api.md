@@ -143,7 +143,7 @@ export async function POST({ request }) {
 <p role="status">{message}</p>
 ```
 
-Öppna `/greeting` med `npm run dev`. För ett byggt projekt med Node-adaptern kan du ange formulärens betrodda ursprung med `paths.origin`. Om `paths.origin` saknas kan du ange `ORIGIN` när Node-servern startar. [Node-adapterns inställningar](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
+Öppna `/greeting` med `npm run dev`.[^pakethanterare] För ett byggt projekt med Node-adaptern kan du ange formulärens betrodda ursprung med `paths.origin`. Om `paths.origin` saknas kan du ange `ORIGIN` när Node-servern startar. [Node-adapterns inställningar](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
 
 `+server.js` passar när flera klienter ska kunna använda samma HTTP-endpoint. Om formuläret bara hör till en SvelteKit-sida kan en [form action](https://svelte.dev/docs/kit/form-actions) i `+page.server.js` ta emot formuläret, även när webbläsarens JavaScript är avstängt.[^routing]
 
@@ -173,6 +173,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 [^load]: Se [SvelteKits guide till load och strömning av promises](https://svelte.dev/docs/kit/load). Det äldre kursexemplet hämtade länder med `fetch` direkt från sidkomponenten och använde en separat variabel för laddningsläget.
 
 [^mount]: Se [Sveltes dokumentation om onMount](https://svelte.dev/docs/svelte/lifecycle-hooks#onMount).
+
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^routing]: Se [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing) och [referensen för $app/state](https://svelte.dev/docs/kit/$app-state).
 

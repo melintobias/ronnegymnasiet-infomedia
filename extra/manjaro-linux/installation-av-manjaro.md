@@ -161,7 +161,7 @@ sudo pacman-mirrors --fasttrack 5
 
 Skriv ditt lösenord. Markören rör sig inte medan du skriver.
 
-Uppdatera sedan alla program:
+Uppdatera sedan alla program:[^systempaket]
 
 ```sh
 sudo pacman -Syyu
@@ -324,6 +324,8 @@ Fler filmer och länkar om Manjaro finns i [gruppens README](README.md#läs-mer)
 [^secure-boot]: Manjaro stöder inte Secure Boot utan extra konfiguration. [Manjaro-wikin om UEFI](https://wiki.manjaro.org/index.php?title=UEFI_-_Install_Guide).
 
 [^speglar]: Siffran anger hur många speglar som väljs. Den ursprungliga guiden använde kortformen `pacman-mirrors -f` utan siffra, som inte garanterar att speglarna är uppdaterade. [Manjaro-wikin om pacman-mirrors](https://wiki.manjaro.org/index.php?title=Pacman-mirrors).
+
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
 [^mittenklick]: Tidigare guider ändrade knappmappningen för styrplattan i en Xorg-konfigurationsfil, `/etc/X11/xorg.conf.d/30-touchpad.conf`. Det fungerar bara i en X11-session, och Plasma använder numera Wayland som standard. Vissa program, till exempel X11-program som körs via XWayland, kan fortfarande klistra in. [KDE-forumet om inställningen](https://discuss.kde.org/t/middle-click-paste-setting-where-is-it/40721).
 

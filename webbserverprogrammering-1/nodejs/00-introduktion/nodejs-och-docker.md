@@ -33,7 +33,7 @@ Ansluter du till skolans nät med OpenVPN kan skolans interna IP-adresser krocka
 
 På Linux (Manjaro):
 
-1. Öppna terminalen och installera Docker och Docker Compose:
+1. Öppna terminalen och installera Docker och Docker Compose:[^systempaket]
 
    ```sh
    sudo pacman -S docker docker-compose
@@ -105,7 +105,7 @@ PMA_PORT=127.0.0.1:8080
    docker compose up -d
    ```
 
-   Första gången laddas containrarna ned och npm-paketen installeras, vilket tar en stund.
+   Första gången laddas containrarna ned och npm-paketen installeras, vilket tar en stund.[^pakethanterare]
 
 2. Skriv `localhost` i webbläsarens adressfält.
 3. Stoppa webbservern när du är klar:
@@ -309,9 +309,13 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^exekveringsmiljo]: Kallas även körtidsmiljö, på engelska _runtime environment_.
 
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+
 [^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 
 [^env]: `PORT` sätts in i raden `"${PORT:-80}:3000"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:3000"`. Med bara `PORT=80` kan även andra datorer i nätet nå webbservern. Mallen skickar med `.env` för att du ska komma igång snabbt. I riktiga projekt innehåller `.env` hemliga uppgifter och ska stå i `.gitignore`. Se [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^summa]: Tidigare hette mallen `index.ejs` och ersatte mallens startsida. I koden var `tal2` 10, medan förklaringen räknade med 5 + 3.
 

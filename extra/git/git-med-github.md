@@ -121,7 +121,7 @@ flowchart LR
 - **Choose the default behavior of `git pull`:** välj *Rebase*.
 - **Choose a credential helper:** välj *None* om du bara ansluter med SSH-nyckel. Behåll *Git Credential Manager* om du vill kunna logga in över HTTPS.
 
-**Linux.** I Manjaro och andra Arch-baserade system installerar du Git med `sudo pacman -Syu git` eller via programhanteraren. [Git för Linux](https://git-scm.com/install/linux).
+**Linux.** I Manjaro och andra Arch-baserade system installerar du Git med `sudo pacman -Syu git` eller via programhanteraren.[^systempaket] [Git för Linux](https://git-scm.com/install/linux).
 
 **macOS.** Följ [Git för macOS](https://git-scm.com/install/mac).
 
@@ -530,6 +530,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 - [Git i Eclipse](https://www.vogella.com/tutorials/EclipseGit/article.html) beskriver hur du använder Git med tillägget EGit i Eclipse.
 
 [^powershell]: I PowerShell fungerar `cd`, `ls`, `pwd` och `mkdir` som alias för motsvarande kommandon, men flaggorna skiljer sig. Där skriver du till exempel `ls -Force` i stället för `ls -a`. Git Bash har inget `sudo`.
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+
 [^master]: Git döper fortfarande den första grenen till `master` om inget annat anges. Namnet ändras till `main` i Git 3.0; se [git init](https://git-scm.com/docs/git-init). GitHub bytte standardnamnet för nya repon till `main` i oktober 2020; se [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/). Äldre material och skärmbilder visar därför ofta `master`.
 [^pull]: Utan inställningen stoppar `git pull` om din gren och fjärrgrenen har gått isär, och du får välja mellan sammanslagning och rebasering. Valet påverkar bara hur historiken ser ut. Se [git pull](https://git-scm.com/docs/git-pull).
 [^https]: GitHub tar sedan den 13 augusti 2021 inte emot kontots lösenord för Git över HTTPS. Över HTTPS loggar du i stället in med en personlig åtkomsttoken eller via Git Credential Manager. Se [GitHub Changelog](https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/).

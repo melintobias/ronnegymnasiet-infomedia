@@ -33,7 +33,7 @@ Serverskript körs på en webbserver. Med en webbserver på den egna datorn kan 
 > [!NOTE]
 > Ansluter du till skolans nät med OpenVPN kan skolans interna IP-adresser krocka med Dockers interna nät. Det åtgärdas i [Byt Dockers interna nät](#byt-dockers-interna-nät).
 
-Uppdatera systemet (det tar tid, så gör det hemma):
+Uppdatera systemet (det tar tid, så gör det hemma):[^systempaket]
 
 ```sh
 sudo pacman -Syu
@@ -506,6 +506,8 @@ Utvecklare delar ofta in arbetet i _frontend_ och _backend_.
 - [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x): Webbservermiljön med nginx, PHP, MariaDB och phpMyAdmin som används i kursen.
 
 [^akronym]: Akronymen är rekursiv: den innehåller sig själv. Ursprungligen stod PHP för _Personal Home Page_. Se [History of PHP](https://www.php.net/manual/en/history.php.php).
+
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
 [^docker-grupp]: Gruppen `docker` ger samma behörighet som root. Se [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/).
 

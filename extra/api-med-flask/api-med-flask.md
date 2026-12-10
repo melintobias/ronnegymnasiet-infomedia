@@ -45,7 +45,7 @@ python3 test.py
 
 Ett paket är färdig kod som du kan använda i dina program, ungefär som `import` av paket i Java. Till skillnad från i Java måste du installera paketet på datorn innan du kan importera det.
 
-Det vanliga verktyget för att installera paket är pip. I Manjaro och andra Arch-baserade system ska du inte installera paket för hela systemet med pip, eftersom de kan krocka med de Python-paket som systemets pakethanterare pacman sköter. Det kan göra att program slutar fungera efter en uppdatering. Installera i stället paketen med pacman. Python-paketen heter `python-` följt av paketets namn.[^pip]
+Det vanliga verktyget för att installera paket är pip.[^python-paket] I Manjaro och andra Arch-baserade system ska du inte installera paket för hela systemet med pip, eftersom de kan krocka med de Python-paket som systemets pakethanterare pacman sköter.[^systempaket] Det kan göra att program slutar fungera efter en uppdatering. Installera i stället paketen med pacman. Python-paketen heter `python-` följt av paketets namn.[^pip]
 
 Paketet `requests` installerar du med:
 
@@ -1256,6 +1256,10 @@ Fler filmer och länkar finns i [README](README.md#läs-mer).
 - [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
 
 [^python3]: I Windows heter kommandot ofta `python` eller `py` i stället för `python3`. Tidigare stod det `node test.py`, vilket kör JavaScript och inte Python.
+
+[^python-paket]: Frivillig fördjupning: [uv](https://docs.astral.sh/uv/) är ett snabbare alternativ till pip som även skapar virtuella miljöer och installerar Python-versioner. [Poetry](https://python-poetry.org/) hanterar ett projekts beroenden och paketering, och [pipx](https://pipx.pypa.io/) installerar Python-program i egna, isolerade miljöer. [conda](https://docs.conda.io/) är vanligt inom datavetenskap och kan även installera paket som inte är skrivna i Python. Materialet använder pip eftersom det är Pythons standardverktyg. Se [Installing Python Modules](https://docs.python.org/3/installing/index.html).
+
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
 [^pip]: I andra system, eller om du vill hålla projektets paket åtskilda, installerar du paketen med pip i en virtuell miljö. Skapa den med `python3 -m venv .venv` och aktivera den med `source .venv/bin/activate` (i Windows `.venv\Scripts\activate`). Installera sedan paketen med `pip install -r requirements.txt`. Andra verktyg är [uv](https://docs.astral.sh/uv/), som skapar miljön och installerar paketen åt dig, och [Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/main), som även installerar Python. Se [venv](https://docs.python.org/3/library/venv.html) i Pythons dokumentation och [PEP 668](https://peps.python.org/pep-0668/), som beskriver varför system som Manjaro stoppar pip utanför virtuella miljöer.
 

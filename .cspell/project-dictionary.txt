@@ -198,10 +198,12 @@ omritning
 operationskoder
 pacman
 pagecontroller
+Pamac
 Pandoc
 Payloaden
 phpdb
 phpmyadmin
+pipx
 prerendering
 println
 propen

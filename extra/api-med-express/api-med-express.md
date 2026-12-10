@@ -25,7 +25,7 @@ Det här är en valfri fördjupning till moment 6 i Webbserverprogrammering 1, [
 - hämta data från MariaDB och MongoDB
 - logga in användare med bcrypt, JWT och en cookie.
 
-Installera [Node.js](https://nodejs.org/) innan du börjar. npm följer med Node.js. Exemplen är testade med Node.js 26 och Express 5.[^express5]
+Installera [Node.js](https://nodejs.org/) innan du börjar. npm följer med Node.js.[^pakethanterare] Exemplen är testade med Node.js 26 och Express 5.[^express5]
 
 ## Node.js
 
@@ -1294,6 +1294,8 @@ Fler filmer och länkar finns i [README](README.md#läs-mer).
 - [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) i MongoDB:s dokumentation.
 - [Introduction to JSON Web Tokens](https://www.jwt.io/introduction) på jwt.io.
 - [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) från OWASP beskriver hur lösenord bör lagras.
+
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Materialet använder npm eftersom det följer med Node.js.
 
 [^express5]: Tidigare använde exemplen Express 4. Express 5 kräver Node.js 18 eller senare och ändrar bland annat hur sökvägar med jokertecken skrivs. Se [Migrating to Express 5](https://expressjs.com/en/guide/migrating-5.html).
 
