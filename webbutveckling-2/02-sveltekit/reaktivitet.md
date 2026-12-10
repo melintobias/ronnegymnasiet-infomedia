@@ -44,7 +44,7 @@ Skriv ett JavaScript-uttryck innanför `{` och `}` för att visa dess värde i e
 ## Delat tillstånd och DOM
 
 - **Tvåvägsbindning.** `bind:value` uppdaterar både inmatningsfältet och variabeln när användaren skriver.
-- **Delad räknare.** En `.svelte.js`-fil kan exportera ett objekt från `$state`. [Öka-knappen](kod/app-1/src/lib/components/IncBtn.svelte) och [Minska-knappen](kod/app-1/src/lib/components/DecBtn.svelte) importerar samma räknarobjekt. Tillstånd som tillhör en viss användare behöver en annan lösning vid serverrendering.[^server]
+- **Delad räknare.** En `.svelte.js`-fil kan exportera ett objekt från `$state`. 💻 [Öka-knappen](kod/app-1/src/lib/components/IncBtn.svelte) och 💻 [Minska-knappen](kod/app-1/src/lib/components/DecBtn.svelte) importerar samma räknarobjekt. Tillstånd som tillhör en viss användare behöver en annan lösning vid serverrendering.[^server]
 - **Elementreferens.** `bind:this={element}` ger en referens till ett DOM-element efter montering. Den kan användas för att till exempel flytta fokus.
 - **Villkorlig stil.** `class:hide={hide}` sätter klassen `hide` när värdet är sant. Om innehållet ska tas bort ur DOM kan du använda ett `if`-block.
 
@@ -54,8 +54,8 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [Komponenten Reactive.svelte](kod/app-1/src/lib/components/Reactive.svelte). Öppna sidan `/course` i exempelprojektet för att prova komponenten.
+- 💻 [Komponenten Reactive.svelte](kod/app-1/src/lib/components/Reactive.svelte). Öppna sidan `/course` i exempelprojektet för att prova komponenten.
 
-[^runor]: Se Sveltes dokumentation för [runor](https://svelte.dev/docs/svelte/what-are-runes), [$derived](https://svelte.dev/docs/svelte/$derived) och [$effect](https://svelte.dev/docs/svelte/$effect). Originalet visade också en effekt för att räkna ut kvadraten. Ett härlett värde uttrycker den beräkningen direkt.
+[^runor]: Se Sveltes dokumentation för 📖 [runor](https://svelte.dev/docs/svelte/what-are-runes), 📖 [$derived](https://svelte.dev/docs/svelte/$derived) och 📖 [$effect](https://svelte.dev/docs/svelte/$effect). Originalet visade också en effekt för att räkna ut kvadraten. Ett härlett värde uttrycker den beräkningen direkt.
 
-[^server]: Se [tillståndshantering i SvelteKit](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server) och [Sveltes dokumentation om bind](https://svelte.dev/docs/svelte/bind).
+[^server]: Se 📖 [tillståndshantering i SvelteKit](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server) och 📖 [Sveltes dokumentation om bind](https://svelte.dev/docs/svelte/bind).

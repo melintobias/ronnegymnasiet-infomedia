@@ -19,7 +19,7 @@ _Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](http
 
 Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
-Materialet är licensierat under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.sv): det får fritt spridas och ändras, men inte användas kommersiellt. Vinstdrivande skolor och företag får alltså inte använda det. Vissa bilder har en annan licens.
+Materialet är licensierat under 🌐 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.sv): det får fritt spridas och ändras, men inte användas kommersiellt. Vinstdrivande skolor och företag får alltså inte använda det. Vissa bilder har en annan licens.
 
 ## 1 Om SvelteKit
 
@@ -27,16 +27,16 @@ SvelteKit är ett front-end-ramverk som bygger på Svelte. Till skillnad från S
 
 Svelte och SvelteKit är öppen källkod och skapades av **Rich Harris**. Sedan 2021 är han anställd på heltid av företaget Vercel för att utveckla Svelte.[^vercel] I de här filmerna förklarar han sina tankar om Svelte och frontendutveckling:
 
-- [The Future of Svelte (Interview with Rich Harris)](https://youtu.be/uQntFkK8Z54)
-- [Rich Harris – Rethinking reactivity](https://www.youtube.com/watch?v=AdNJ3fydeao)
-- [Have Single-Page Apps Ruined the Web?](https://css-tricks.com/have-single-page-apps-ruined-the-web-transitional-apps/)[^spa-film]
+- 🎞️ [The Future of Svelte (Interview with Rich Harris)](https://youtu.be/uQntFkK8Z54)
+- 🎞️ [Rich Harris – Rethinking reactivity](https://www.youtube.com/watch?v=AdNJ3fydeao)
+- 🌐 [Have Single-Page Apps Ruined the Web?](https://css-tricks.com/have-single-page-apps-ruined-the-web-transitional-apps/)[^spa-film]
 
 ### Resurser
 
 Det här är de resurser jag själv använder mest och rekommenderar, framför allt när du vill gå vidare och lära dig mer:
 
-- [Svelte-handledningen](https://svelte.dev/tutorial/svelte/welcome-to-svelte) ⭐
-- [SvelteKits dokumentation](https://svelte.dev/docs/kit/introduction) ⭐
+- 📖⭐ [Svelte-handledningen](https://svelte.dev/tutorial/svelte/welcome-to-svelte)
+- 📖⭐ [SvelteKits dokumentation](https://svelte.dev/docs/kit/introduction)
 
 ### Vad är ett front-end-ramverk
 
@@ -85,7 +85,7 @@ Kursen utgår från Linux-distributionen **Manjaro**, men du kan lika gärna anv
 
 Kursen förutsätter att **VS Code**, **”Code – OSS”** eller **VSCodium** är installerat, men andra utvecklingsmiljöer fungerar också.
 
-**Webbplats:** [sveltekit.egyweb.se](https://sveltekit.egyweb.se/) visar hur projektet i kursen kommer att se ut.
+**Webbplats:** 🌐 [sveltekit.egyweb.se](https://sveltekit.egyweb.se/) visar hur projektet i kursen kommer att se ut.
 
 **Filmer:** SvelteKit skapar många filer och kataloger, och ramverkets struktur är svår att förstå enbart från text. Därför hör de flesta avsnitten ihop med en film.
 
@@ -93,7 +93,7 @@ Kursen förutsätter att **VS Code**, **”Code – OSS”** eller **VSCodium** 
 
 ## 2.1 Skapa en utvecklingsmiljö för SvelteKit
 
-Film: [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg)
+Film: 🎞️ [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg)
 
 ### Vad är Node.js och varför behövs det
 
@@ -129,17 +129,17 @@ SvelteKit 3 kräver Node.js 22.17 eller senare.[^node-version] Installera helst 
 
 ### Installera Node.js och npm på Windows eller macOS
 
-Ladda ner och installera LTS-versionen från [nodejs.org](https://nodejs.org/en/download/). Där följer npm med.
+Ladda ner och installera LTS-versionen från 📖 [nodejs.org](https://nodejs.org/en/download/). Där följer npm med.
 
 ### Förbered VS Code för Svelte
 
-Installera tillägget [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+Installera tillägget 🌐 [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
 
 ![Tillägget Svelte for VS Code i VS Code](../.img/02-sveltekit/sveltekit-vscode-svelte.png)
 
 ## 2.2 Skapa och kör ett SvelteKit-projekt
 
-Film: [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ)
+Film: 🎞️ [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ)
 
 ### Skapa ett nytt projekt
 
@@ -173,7 +173,7 @@ Det nya projektet har redan en startsida, `src/routes/+page.svelte`, så du kan 
 npm run dev
 ```
 
-Utvecklingsservern använder normalt port 5173. Öppna <http://localhost:5173> i webbläsaren. När du sparar uppdaterar Vite berörda moduler eller laddar om sidan om ändringen kräver det. [Vites dokumentation om HMR](https://vite.dev/guide/features.html#hot-module-replacement).
+Utvecklingsservern använder normalt port 5173. Öppna <http://localhost:5173> i webbläsaren. När du sparar uppdaterar Vite berörda moduler eller laddar om sidan om ändringen kräver det. 📖 [Vites dokumentation om HMR](https://vite.dev/guide/features.html#hot-module-replacement).
 
 Stäng servern med **Ctrl + C** i terminalen.
 
@@ -250,7 +250,7 @@ node build/index.js
 
 ## 2.3 Projektets kataloger och filer
 
-Film: [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY)
+Film: 🎞️ [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY)
 
 Här går vi igenom de viktigaste katalogerna och filerna, med fokus på att snabbt komma igång. I slutet lägger vi till några kataloger och filer i mallen och installerar stöd för SCSS.
 
@@ -391,7 +391,7 @@ Starta `npm run dev`. Texten ”Hej på dig!” ska nu vara grön.
 
 ## 2.4 Sidor och komponenter
 
-Film: [4 Sidor, komponenter och layout](https://youtu.be/VAZvWe9LhUw)
+Film: 🎞️ [4 Sidor, komponenter och layout](https://youtu.be/VAZvWe9LhUw)
 
 ### Komponenter
 
@@ -460,19 +460,19 @@ Bilden visar hur komponenterna `Header.svelte` och `Footer.svelte`, sidan `+page
 
 ## 2.5 Första webbapplikationen
 
-Film: [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds)
+Film: 🎞️ [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds)
 
-Hämta bilderna till projektet från [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i katalogen `static`. Bilderna får bara användas för icke-kommersiellt personligt bruk.
+Hämta bilderna till projektet från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i katalogen `static`. Bilderna får bara användas för icke-kommersiellt personligt bruk.
 
-Hela koden finns i exempelprojektet [app-1](kod/app-1/). Där det blir för mycket kod att visa här länkar jag till filerna i projektet.
+Hela koden finns i exempelprojektet 💻 [app-1](kod/app-1/). Där det blir för mycket kod att visa här länkar jag till filerna i projektet.
 
 Fokus ligger på att lära sig arbeta med SvelteKit. Därför förklarar jag inte ren HTML och CSS/SCSS, som du redan kan, utan bara kod som är specifik för SvelteKit. Titta framför allt på filmen.
 
-På [sveltekit.egyweb.se](https://sveltekit.egyweb.se) ser du hur webbapplikationen är tänkt att se ut. Innehållet bestämmer du själv.
+På 🌐 [sveltekit.egyweb.se](https://sveltekit.egyweb.se) ser du hur webbapplikationen är tänkt att se ut. Innehållet bestämmer du själv.
 
 ### Stilmallen global.scss
 
-Öppna `src/lib/global.scss` från avsnitt 2.3 (skapa den om den saknas) och ersätt innehållet med koden i [global.scss](kod/app-1/src/lib/global.scss).
+Öppna `src/lib/global.scss` från avsnitt 2.3 (skapa den om den saknas) och ersätt innehållet med koden i 💻 [global.scss](kod/app-1/src/lib/global.scss).
 
 ### Skapa sidor
 
@@ -590,7 +590,7 @@ Skapa filen `Nav.svelte` i `src/lib/components`. Skapa katalogerna `lib` och `co
 </nav>
 ```
 
-Stilmallen finns i [Nav.svelte](kod/app-1/src/lib/components/Nav.svelte). Där finns också JavaScript-koden från avsnittet [Menyn i Nav](#menyn-i-nav) nedan.
+Stilmallen finns i 💻 [Nav.svelte](kod/app-1/src/lib/components/Nav.svelte). Där finns också JavaScript-koden från avsnittet [Menyn i Nav](#menyn-i-nav) nedan.
 
 #### Komponenten Header
 
@@ -610,7 +610,7 @@ Skapa filen `Header.svelte` i `src/lib/components`. Header importerar komponente
 </header>
 ```
 
-Stilmallen finns i [Header.svelte](kod/app-1/src/lib/components/Header.svelte).
+Stilmallen finns i 💻 [Header.svelte](kod/app-1/src/lib/components/Header.svelte).
 
 #### Komponenten Footer
 
@@ -638,7 +638,7 @@ Skapa filen `Footer.svelte` i `src/lib/components`:
 </footer>
 ```
 
-Stilmallen finns i [Footer.svelte](kod/app-1/src/lib/components/Footer.svelte).
+Stilmallen finns i 💻 [Footer.svelte](kod/app-1/src/lib/components/Footer.svelte).
 
 #### +layout.svelte
 
@@ -669,7 +669,7 @@ Nu bör sidorna fungera, men menyn fungerar ännu inte på mobiler. Det kräver 
 
 ### Menyn i Nav
 
-Film: [5.2 SvelteKit-projekt, del 2 (menyn)](https://youtu.be/Jm100ml3q_8)
+Film: 🎞️ [5.2 SvelteKit-projekt, del 2 (menyn)](https://youtu.be/Jm100ml3q_8)
 
 > [!NOTE]
 > Du kan gå direkt till nästa avsnitt. Här används JavaScript som är specifik för SvelteKit och som vi går igenom senare i kursen. Se avsnittet som en inblick i hur man arbetar med JavaScript i SvelteKit.
@@ -757,7 +757,7 @@ Lösningen bygger på `class:`-direktivet och modulen `$app/state`. Modulen har 
 </script>
 ```
 
-När en ny sida har laddats jämför vi varje länks adress med sidans sökväg, `page.url.pathname`. Länken som stämmer får klassen `active`. Klassen finns redan om du har kopierat stilmallen i [Nav.svelte](kod/app-1/src/lib/components/Nav.svelte):
+När en ny sida har laddats jämför vi varje länks adress med sidans sökväg, `page.url.pathname`. Länken som stämmer får klassen `active`. Klassen finns redan om du har kopierat stilmallen i 💻 [Nav.svelte](kod/app-1/src/lib/components/Nav.svelte):
 
 ```scss
 a {
@@ -804,11 +804,11 @@ Tilldela klassen `active` till länken som pekar på den aktuella sidan:
 </li>
 ```
 
-Läs mer om att styra klasser i Svelte-dokumentationen, [class](https://svelte.dev/docs/svelte/class).
+Läs mer om att styra klasser i Svelte-dokumentationen, 📖 [class](https://svelte.dev/docs/svelte/class).
 
 ## 2.6 Reaktivitet med SvelteKit
 
-Filmer: [6.1 Reaktivitet, del 1 (teori)](https://youtu.be/xn6q-vy5gyY) och [6.2 Reaktivitet, del 2 (praktiskt i VS Code)](https://youtu.be/OUKfIn0D9TM)
+Filmer: 🎞️ [6.1 Reaktivitet, del 1 (teori)](https://youtu.be/xn6q-vy5gyY) och 🎞️ [6.2 Reaktivitet, del 2 (praktiskt i VS Code)](https://youtu.be/OUKfIn0D9TM)
 
 Först tittar vi på hur du lägger in JavaScript i HTML-koden och kopplar enkla händelselyssnare till HTML-element.
 
@@ -862,7 +862,7 @@ Lägg helst händelselyssnare för klick på element som går att klicka på, so
 
 ### Runor
 
-Sedan version 5 använder Svelte så kallade _runor_ (_runes_). Runorna är syntax som Sveltes kompilator använder för att styra reaktiviteten. Deras namn börjar med dollartecken (`$`). [Sveltes dokumentation om runor](https://svelte.dev/docs/svelte/what-are-runes).
+Sedan version 5 använder Svelte så kallade _runor_ (_runes_). Runorna är syntax som Sveltes kompilator använder för att styra reaktiviteten. Deras namn börjar med dollartecken (`$`). 📖 [Sveltes dokumentation om runor](https://svelte.dev/docs/svelte/what-are-runes).
 
 | Runa       | Effekt                                                                               |
 | ---------- | ------------------------------------------------------------------------------------ |
@@ -897,7 +897,7 @@ Ett effektivt sätt att lära sig är att testa och ändra exempel. Titta sedan 
 
 Skapa komponenten `Reactive.svelte` i `src/lib/components`. Importera den på sidan i `course` och placera den på lämpligt ställe, på samma sätt som `Header.svelte` importerar `Nav.svelte`. Exemplen nedan kodar du i `Reactive`.
 
-Exemplen visar bara koden som hör till det aktuella exemplet, och du bygger själv vidare med JavaScript och HTML. Variabler och funktioner har olika namn i exemplen, så att de inte krockar. Egentligen är det lämpligare med en komponent per exempel, men här testar vi bara olika tekniker. Den färdiga komponenten med alla exempel och stilmallen finns i [Reactive.svelte](kod/app-1/src/lib/components/Reactive.svelte).
+Exemplen visar bara koden som hör till det aktuella exemplet, och du bygger själv vidare med JavaScript och HTML. Variabler och funktioner har olika namn i exemplen, så att de inte krockar. Egentligen är det lämpligare med en komponent per exempel, men här testar vi bara olika tekniker. Den färdiga komponenten med alla exempel och stilmallen finns i 💻 [Reactive.svelte](kod/app-1/src/lib/components/Reactive.svelte).
 
 #### Klassisk räknare
 
@@ -1052,7 +1052,7 @@ Placera sedan komponenten var du vill i HTML-koden i `Reactive.svelte`:
 
 Ibland behöver flera komponenter samma reaktiva värde. Då skapar du det i en fil som slutar på `.svelte.js`, där runor fungerar även utanför komponenter.[^stores] Ett reaktivt värde som exporteras från en sådan fil kan inte tilldelas ett nytt värde. Exportera därför ett objekt och ändra dess egenskaper.[^delat-state]
 
-I webbläsaren kan flera komponenter dela tillstånd för till exempel en varukorg. På servern kan samma modul användas för flera besökare. Förvara användarspecifika värden i en session eller i data som hör till den enskilda begäran. [SvelteKit om delat tillstånd på servern](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server).
+I webbläsaren kan flera komponenter dela tillstånd för till exempel en varukorg. På servern kan samma modul användas för flera besökare. Förvara användarspecifika värden i en session eller i data som hör till den enskilda begäran. 📖 [SvelteKit om delat tillstånd på servern](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server).
 
 #### Räknare med ett delat reaktivt värde
 
@@ -1164,7 +1164,7 @@ Det finns bättre sätt att visa och dölja element i Svelte. Dem går vi igenom
 
 ## 2.7 Komponenter, props och händelser
 
-Film: [7 Komponenter, props och events](https://youtu.be/7xEVErzTUC8)
+Film: 🎞️ [7 Komponenter, props och events](https://youtu.be/7xEVErzTUC8)
 
 Här tittar vi på hur komponenter och sidor kommunicerar. En komponent ligger ofta i en sida eller i en annan komponent. Ibland behöver sidan skicka data till komponenten, och ibland behöver en händelse i komponenten skickas vidare till sidan eller föräldrakomponenten.
 
@@ -1274,7 +1274,7 @@ En händelse skickas vidare genom att komponenten tar emot en funktion som prop,
 </section>
 ```
 
-Stilmallen finns i [KeyBoard.svelte](kod/app-1/src/lib/components/KeyBoard.svelte).
+Stilmallen finns i 💻 [KeyBoard.svelte](kod/app-1/src/lib/components/KeyBoard.svelte).
 
 För att använda `KeyBoard.svelte` i `Reactive.svelte` behöver du:
 
@@ -1316,62 +1316,62 @@ För att använda `KeyBoard.svelte` i `Reactive.svelte` behöver du:
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^versioner]: Filmerna spelades in med SvelteKit 2. I SvelteKit 3 importeras filer i `src/lib` med `#lib` i stället för `$lib`, och konfigurationen ligger i `vite.config.js` i stället för i `svelte.config.js`. Se [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+[^versioner]: Filmerna spelades in med SvelteKit 2. I SvelteKit 3 importeras filer i `src/lib` med `#lib` i stället för `$lib`, och konfigurationen ligger i `vite.config.js` i stället för i `svelte.config.js`. Se 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 
-[^vercel]: Vercel, [Vercel welcomes Rich Harris, creator of Svelte](https://vercel.com/blog/vercel-welcomes-rich-harris-creator-of-svelte).
+[^vercel]: Vercel, 🌐 [Vercel welcomes Rich Harris, creator of Svelte](https://vercel.com/blog/vercel-welcomes-rich-harris-creator-of-svelte).
 
 [^spa-film]: Föredraget hölls på Jamstack Conf 2021. Filmen som tidigare länkades finns inte längre på YouTube, så länken går till en sammanfattning på CSS-Tricks.
 
-[^undersokning]: Stack Overflow, [Developer Survey 2025: Technology](https://survey.stackoverflow.co/2025/technology).
+[^undersokning]: Stack Overflow, 🌐 [Developer Survey 2025: Technology](https://survey.stackoverflow.co/2025/technology).
 
-[^rendering]: SvelteKit, [Glossary](https://svelte.dev/docs/kit/glossary). Rich Harris kallar detta för _transitional apps_ i föredraget ovan.
+[^rendering]: SvelteKit, 📖 [Glossary](https://svelte.dev/docs/kit/glossary). Rich Harris kallar detta för _transitional apps_ i föredraget ovan.
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se 📖 [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
 
-[^node-version]: SvelteKit, [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+[^node-version]: SvelteKit, 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 
-[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, [Homebrew](https://brew.sh/) i macOS och [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
+[^systempaket]: Frivillig fördjupning: pacman är pakethanteraren i Manjaro och Arch Linux och installerar program för hela systemet. Manjaros grafiska programhanterare Pamac använder samma paketkällor och kan även hämta program från 📖 [AUR](https://wiki.archlinux.org/title/Arch_User_Repository), där användare delar byggskript. Andra system har egna pakethanterare, till exempel apt i Debian och Ubuntu, dnf i Fedora, 🌐 [Homebrew](https://brew.sh/) i macOS och 📖 [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. 🌐 [Flatpak](https://flatpak.org/) installerar program som fungerar i de flesta Linuxdistributioner. Se 📖 [pacman i Arch-wikin](https://wiki.archlinux.org/title/Pacman).
 
-[^npm-arch]: Arch Linux, som Manjaro bygger på, har npm som ett separat paket. Se [Arch Linux-paketen](https://archlinux.org/packages/?q=nodejs-lts). Med installationsprogrammet från nodejs.org följer npm med.
+[^npm-arch]: Arch Linux, som Manjaro bygger på, har npm som ett separat paket. Se 🌐 [Arch Linux-paketen](https://archlinux.org/packages/?q=nodejs-lts). Med installationsprogrammet från nodejs.org följer npm med.
 
-[^adaptrar]: SvelteKit, [Adapters](https://svelte.dev/docs/kit/adapters).
+[^adaptrar]: SvelteKit, 📖 [Adapters](https://svelte.dev/docs/kit/adapters).
 
 [^vite-config]: I SvelteKit 2 låg adaptern i `svelte.config.js`, vilket filmerna visar. I SvelteKit 3 finns inte längre den filen.
 
-[^port]: SvelteKit, [Node servers](https://svelte.dev/docs/kit/adapter-node). Port 3000 är standard för Node-adaptern, medan utvecklingsservern använder port 5173.
+[^port]: SvelteKit, 📖 [Node servers](https://svelte.dev/docs/kit/adapter-node). Port 3000 är standard för Node-adaptern, medan utvecklingsservern använder port 5173.
 
 [^windows-port]: Så skriver du i Bash, till exempel i Manjaro eller macOS. I PowerShell på Windows skriver du `$env:PORT=5000; node build/index.js`.
 
-[^distribuera]: SvelteKit, [Node servers: Deploying](https://svelte.dev/docs/kit/adapter-node#Deploying). Tidigare användes `npm i`, som även installerar utvecklingspaket. Paket som bara behövs under utvecklingen är redan inbyggda i `build`.
+[^distribuera]: SvelteKit, 📖 [Node servers: Deploying](https://svelte.dev/docs/kit/adapter-node#Deploying). Tidigare användes `npm i`, som även installerar utvecklingspaket. Paket som bara behövs under utvecklingen är redan inbyggda i `build`.
 
 [^lib]: I SvelteKit 2 hette aliaset `$lib`. Se fotnoten om versioner i början av dokumentet. `#lib` bygger på fältet `imports` i `package.json`.
 
-[^sass]: Vite stöder både paketet `sass` och det snabbare `sass-embedded`. Se Vite, [CSS Pre-processors](https://vite.dev/guide/features.html#css-pre-processors).
+[^sass]: Vite stöder både paketet `sass` och det snabbare `sass-embedded`. Se Vite, 📖 [CSS Pre-processors](https://vite.dev/guide/features.html#css-pre-processors).
 
-[^svelte-head]: Svelte, [`<svelte:head>`](https://svelte.dev/docs/svelte/svelte-head).
+[^svelte-head]: Svelte, 📖 [`<svelte:head>`](https://svelte.dev/docs/svelte/svelte-head).
 
 [^bild-lib]: Den tidigare bilden visade importer med `$lib`. Exemplet använder `#lib`.
 
 [^meny-ul]: Tidigare låg `onclick` på `ul` tillsammans med `role="none"` för att slippa Sveltes varning. `role="none"` tar dock bort listans betydelse för skärmläsare, och en `ul` går inte att använda med tangentbordet. Därför ligger `onclick` nu på länkarna.
 
-[^app-state]: SvelteKit, [$app/state](https://svelte.dev/docs/kit/$app-state). Tidigare användes `$page` från `$app/stores`, som har tagits bort i SvelteKit 3.
+[^app-state]: SvelteKit, 📖 [$app/state](https://svelte.dev/docs/kit/$app-state). Tidigare användes `$page` från `$app/stores`, som har tagits bort i SvelteKit 3.
 
-[^a11y]: Svelte, [Compiler warnings](https://svelte.dev/docs/svelte/compiler-warnings). Tidigare rekommenderade materialet att lägga till `role="none"` för att slippa varningen. Det döljer bara problemet och tar bort elementets betydelse för skärmläsare.
+[^a11y]: Svelte, 📖 [Compiler warnings](https://svelte.dev/docs/svelte/compiler-warnings). Tidigare rekommenderade materialet att lägga till `role="none"` för att slippa varningen. Det döljer bara problemet och tar bort elementets betydelse för skärmläsare.
 
-[^state]: Svelte, [$state](https://svelte.dev/docs/svelte/$state).
+[^state]: Svelte, 📖 [$state](https://svelte.dev/docs/svelte/$state).
 
-[^effect]: Svelte, [$effect: When not to use $effect](https://svelte.dev/docs/svelte/$effect#When-not-to-use-$effect). Tidigare visade exemplet en vanlig variabel, `let square = 0`, som uppdaterades i `$effect`. Eftersom variabeln inte var reaktiv visades värdet ett steg för sent, och `$effect.pre` användes för att komma runt det.
+[^effect]: Svelte, 📖 [$effect: When not to use $effect](https://svelte.dev/docs/svelte/$effect#When-not-to-use-$effect). Tidigare visade exemplet en vanlig variabel, `let square = 0`, som uppdaterades i `$effect`. Eftersom variabeln inte var reaktiv visades värdet ett steg för sent, och `$effect.pre` användes för att komma runt det.
 
-[^bind]: Svelte, [bind:](https://svelte.dev/docs/svelte/bind).
+[^bind]: Svelte, 📖 [bind:](https://svelte.dev/docs/svelte/bind).
 
-[^stores]: Före Svelte 5 användes så kallade _stores_ för delade reaktiva värden, därav katalognamnet `stores`. Se Svelte, [Stores](https://svelte.dev/docs/svelte/stores).
+[^stores]: Före Svelte 5 användes så kallade _stores_ för delade reaktiva värden, därav katalognamnet `stores`. Se Svelte, 📖 [Stores](https://svelte.dev/docs/svelte/stores).
 
-[^delat-state]: Svelte, [$state: Passing state across modules](https://svelte.dev/docs/svelte/$state#Passing-state-across-modules).
+[^delat-state]: Svelte, 📖 [$state: Passing state across modules](https://svelte.dev/docs/svelte/$state#Passing-state-across-modules).
 
-[^class-objekt]: Sedan Svelte 5.16 kan attributet `class` också ta ett objekt, till exempel `class={{ hide }}`. Svelte rekommenderar numera det framför `class:`-direktivet. Se Svelte, [class](https://svelte.dev/docs/svelte/class).
+[^class-objekt]: Sedan Svelte 5.16 kan attributet `class` också ta ett objekt, till exempel `class={{ hide }}`. Svelte rekommenderar numera det framför `class:`-direktivet. Se Svelte, 📖 [class](https://svelte.dev/docs/svelte/class).
 
-[^props]: Svelte, [$props](https://svelte.dev/docs/svelte/$props).
+[^props]: Svelte, 📖 [$props](https://svelte.dev/docs/svelte/$props).
 
-[^bindable]: Svelte, [$bindable](https://svelte.dev/docs/svelte/$bindable).
+[^bindable]: Svelte, 📖 [$bindable](https://svelte.dev/docs/svelte/$bindable).
 
-[^callback]: I Svelte 4 skrevs händelsehanterare med direktivet `on:click`. Ett `on:click` utan värde, till exempel `<button value="7" on:click>`, skickade klicket vidare till föräldern. Egna händelser skickades med `createEventDispatcher`. I Svelte 5 skickar föräldern i stället in en funktion som prop. Se Svelte, [Svelte 5 migration guide: Event changes](https://svelte.dev/docs/svelte/v5-migration-guide#Event-changes).
+[^callback]: I Svelte 4 skrevs händelsehanterare med direktivet `on:click`. Ett `on:click` utan värde, till exempel `<button value="7" on:click>`, skickade klicket vidare till föräldern. Egna händelser skickades med `createEventDispatcher`. I Svelte 5 skickar föräldern i stället in en funktion som prop. Se Svelte, 📖 [Svelte 5 migration guide: Event changes](https://svelte.dev/docs/svelte/v5-migration-guide#Event-changes).

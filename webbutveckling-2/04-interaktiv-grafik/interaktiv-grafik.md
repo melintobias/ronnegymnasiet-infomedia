@@ -17,7 +17,7 @@ taggar: [javascript, canvas, animation, spel]
 
 _Webbutveckling 2 · Moment 4 · Interaktiv grafik · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-I exemplet styr du en fågel på en rityta med piltangenterna. Öppna [index.html](kod/canvas-fagel/index.html) i en webbläsare och klicka på spelytan eller fokusera den med Tab. Exemplet består av HTML-filen, [game.js](kod/canvas-fagel/game.js) och `img/bird.png`, som ska ligga kvar i sina respektive mappar.
+I exemplet styr du en fågel på en rityta med piltangenterna. Öppna 💻 [index.html](kod/canvas-fagel/index.html) i en webbläsare och klicka på spelytan eller fokusera den med Tab. Exemplet består av HTML-filen, 💻 [game.js](kod/canvas-fagel/game.js) och `img/bird.png`, som ska ligga kvar i sina respektive mappar.
 
 ## Spelytan
 
@@ -111,17 +111,17 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [Canvasexemplet](kod/canvas-fagel/index.html). Öppna exemplet och styr fågeln med piltangenterna.
-- [Originalbilder till canvasexemplet](https://drive.google.com/file/d/0BwuO1EwfSGcNeFd3bzFib0RHYVk/view?usp=sharing&resourcekey=0-3KdN0kFzwBUFMrsUmDtsRg). Arkivet innehåller fågel- och kattbilder.
+- 💻 [Canvasexemplet](kod/canvas-fagel/index.html). Öppna exemplet och styr fågeln med piltangenterna.
+- 💻 [Originalbilder till canvasexemplet](https://drive.google.com/file/d/0BwuO1EwfSGcNeFd3bzFib0RHYVk/view?usp=sharing&resourcekey=0-3KdN0kFzwBUFMrsUmDtsRg). Arkivet innehåller fågel- och kattbilder.
 
 ### Externa resurser
 
-- [Canvas på MDN](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). Läs mer om hur du ritar och animerar grafik med JavaScript.
+- 📖 [Canvas på MDN](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). Läs mer om hur du ritar och animerar grafik med JavaScript.
 
-[^canvas]: Se MDN:s referenser för [canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas), [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer) och [drawImage](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage).
+[^canvas]: Se MDN:s referenser för 📖 [canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas), 📖 [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer) och 📖 [drawImage](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage).
 
-[^tangenter]: Se MDN:s referenser för [KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key) och [den utfasade egenskapen keyCode](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode).
+[^tangenter]: Se MDN:s referenser för 📖 [KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key) och 📖 [den utfasade egenskapen keyCode](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/keyCode).
 
-[^animation]: Se [requestAnimationFrame på MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) för tidsstämpeln och hur den används vid animation.
+[^animation]: Se 📖 [requestAnimationFrame på MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) för tidsstämpeln och hur den används vid animation.
 
-[^klasser]: Se [klasser i MDN:s JavaScript-guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) för konstruktorer, metoder, `extends` och `super`.
+[^klasser]: Se 📖 [klasser i MDN:s JavaScript-guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) för konstruktorer, metoder, `extends` och `super`.

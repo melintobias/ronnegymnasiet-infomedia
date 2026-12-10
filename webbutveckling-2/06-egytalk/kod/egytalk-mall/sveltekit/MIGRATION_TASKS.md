@@ -28,7 +28,7 @@ Confirm each destination is an internal route. Use `window.location.href` for ex
 
 #### References
 
-- [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-navigation-goto-rejects-for-URLs-that-don't-resolve-to-a-route)
+- 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-navigation-goto-rejects-for-URLs-that-don't-resolve-to-a-route)
 
 #### Files to review
 
@@ -51,7 +51,7 @@ Replace `invalidateAll()` with `refreshAll()`. Note that `refreshAll()` will kee
 
 #### References
 
-- [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-navigation-invalidateAll-is-deprecated-in-favour-of-refreshAll)
+- 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-navigation-invalidateAll-is-deprecated-in-favour-of-refreshAll)
 
 #### Files to review
 
@@ -74,7 +74,7 @@ If you rely on cross-origin access to static assets in dev, configure it in your
 
 #### References
 
-- [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Security-CORS-for-static-assets-in-development-is-handled-by-Vite)
+- 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Security-CORS-for-static-assets-in-development-is-handled-by-Vite)
 
 ### Check the public origin for adapter-node
 
@@ -86,7 +86,7 @@ Set `paths.origin` in `sveltekit(...)` if the public origin is known at build ti
 
 #### References
 
-- [Node adapter origin settings](https://svelte.dev/docs/kit/adapter-node#Environment-variables)
+- 📖 [Node adapter origin settings](https://svelte.dev/docs/kit/adapter-node#Environment-variables)
 
 ## Final verification
 

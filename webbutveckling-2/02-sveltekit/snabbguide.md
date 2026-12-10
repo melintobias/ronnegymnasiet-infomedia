@@ -17,15 +17,15 @@ taggar: [sveltekit, npm, scss, alias, snabbguide]
 
 _Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Film: [Snabbguide](https://youtu.be/6uW4EicvPnA)
+Film: 🎞️ [Snabbguide](https://youtu.be/6uW4EicvPnA)
 
 En kort sammanfattning av hur du startar ett nytt SvelteKit-projekt. Stegen förklaras utförligare i [teorin om SvelteKit](sveltekit.md), avsnitt 2.1–2.3. Guiden utgår från SvelteKit 3.[^versioner]
 
 ## Installera första gången
 
-- [Node.js](https://nodejs.org/en/download/) (LTS-versionen, minst 22.17) och npm[^pakethanterare]
+- 📖 [Node.js](https://nodejs.org/en/download/) (LTS-versionen, minst 22.17) och npm[^pakethanterare]
 - VS Code, ”Code – OSS” eller VSCodium
-- Tillägget [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
+- Tillägget 🌐 [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
 
 ## Starta ett nytt projekt
 
@@ -161,10 +161,10 @@ import Nav from "#components/Nav.svelte";
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^versioner]: Filmen visar SvelteKit 2, där aliaset hette `$lib` och konfigurationen låg i `svelte.config.js`. Se [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+[^versioner]: Filmen visar SvelteKit 2, där aliaset hette `$lib` och konfigurationen låg i `svelte.config.js`. Se 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se 📖 [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
 
-[^distribuera]: SvelteKit, [Node servers: Deploying](https://svelte.dev/docs/kit/adapter-node#Deploying). Tidigare användes `npm i`, som även installerar utvecklingspaket.
+[^distribuera]: SvelteKit, 📖 [Node servers: Deploying](https://svelte.dev/docs/kit/adapter-node#Deploying). Tidigare användes `npm i`, som även installerar utvecklingspaket.
 
-[^subpath]: SvelteKit, [$lib](https://svelte.dev/docs/kit/$lib), och Node.js, [Subpath imports](https://nodejs.org/api/packages.html#subpath-imports). Tidigare skapades egna alias med `resolve.alias` i `vite.config.js` eller med SvelteKits inställning `alias`. Inställningen `alias` är föråldrad sedan SvelteKit 3.
+[^subpath]: SvelteKit, 📖 [$lib](https://svelte.dev/docs/kit/$lib), och Node.js, 📖 [Subpath imports](https://nodejs.org/api/packages.html#subpath-imports). Tidigare skapades egna alias med `resolve.alias` i `vite.config.js` eller med SvelteKits inställning `alias`. Inställningen `alias` är föråldrad sedan SvelteKit 3.

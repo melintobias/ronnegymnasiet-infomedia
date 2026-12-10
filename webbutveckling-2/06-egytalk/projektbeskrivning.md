@@ -23,7 +23,7 @@ Stäm av din idé och projektets omfattning med läraren innan du börjar. Om du
 
 ### EGY Talk eller egen motsvarande lösning (C–A)
 
-Bygg vidare på [EGY Talk-mallen](kod/egytalk-mall/README.md) eller genomför ett motsvarande eget projekt, exempelvis ett relevant gymnasiearbete. Lösningen ska hantera användare, låta dem påverka innehållet och ta hänsyn till säkerhet, särskilt i serverkoden. Håll gränssnitt, serverlogik och databasåtkomst åtskilda. I mallen hanterar `www/model/DbEgyTalk.php` databasåtkomsten.
+Bygg vidare på 💻 [EGY Talk-mallen](kod/egytalk-mall/README.md) eller genomför ett motsvarande eget projekt, exempelvis ett relevant gymnasiearbete. Lösningen ska hantera användare, låta dem påverka innehållet och ta hänsyn till säkerhet, särskilt i serverkoden. Håll gränssnitt, serverlogik och databasåtkomst åtskilda. I mallen hanterar `www/model/DbEgyTalk.php` databasåtkomsten.
 
 Följ mallens README för att starta utvecklingsmiljön och importera databasen `egytalk`. Läs [kapitel 3.5 i SvelteKit och API](../05-sveltekit-api/sveltekit-api.md#35-egna-apier-med-php-och-docker) för att se hur SvelteKit och PHP kommunicerar i kursens Docker-miljö. Lösningen ligger till grund för bedömningen av projektets praktiska delar i Webbutveckling och, där det är aktuellt, Webbserverprogrammering.
 
@@ -61,9 +61,9 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Externa resurser
 
-- [Sveriges dataportal](https://www.dataportal.se/sv/). Sök efter data från svenska myndigheter och andra organisationer.
-- [OMDb API](https://www.omdbapi.com/). API:et ger åtkomst till filmdata och kräver en nyckel.
-- [NASA Open APIs](https://api.nasa.gov/). NASA samlar flera API:er och beskriver hur du hämtar en nyckel.
-- [RapidAPI](https://rapidapi.com/). Katalogen samlar API:er från olika leverantörer med egna villkor.
+- 🌐 [Sveriges dataportal](https://www.dataportal.se/sv/). Sök efter data från svenska myndigheter och andra organisationer.
+- 🌐 [OMDb API](https://www.omdbapi.com/). API:et ger åtkomst till filmdata och kräver en nyckel.
+- 🌐 [NASA Open APIs](https://api.nasa.gov/). NASA samlar flera API:er och beskriver hur du hämtar en nyckel.
+- 🌐 [RapidAPI](https://rapidapi.com/). Katalogen samlar API:er från olika leverantörer med egna villkor.
 
-[^kursplan]: Originalets bedömningsstöd bygger på kursen Webbutveckling 2 i [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). För Gy25 har [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) en annan struktur.
+[^kursplan]: Originalets bedömningsstöd bygger på kursen Webbutveckling 2 i 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). För Gy25 har 🌐 [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) en annan struktur.

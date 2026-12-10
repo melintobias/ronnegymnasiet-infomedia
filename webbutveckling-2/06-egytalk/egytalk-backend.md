@@ -33,7 +33,7 @@ Klienten skickar HTTP-anrop till PHP-filerna i `www/public/api/`. Databaslogiken
 
 Ett inlägg har ett inläggs-ID (`pid`), ett användar-ID (`uid`), text (`post_txt`) och ett datum. Författarens namn och användarnamn kan följa med svaret. En post har också en `comments`-array. Varje kommentar har ett kommentar-ID (`cid`), ett inläggs-ID och en text (`comment_txt`). Skicka en tom array för inlägg utan kommentarer så att klienten kan använda samma listkod.
 
-Använd `user`, `post` och `comment` som utgångspunkt när du läser databasschemat. Se till att endast en inloggad användare kan skriva för sitt eget konto och skicka tillbaka de användaruppgifter som klienten behöver. Lämna aldrig ut lösenord eller lösenordshashar i JSON-svaret. Se [PHP:s dokumentation om lösenordshashning](https://www.php.net/manual/en/book.password.php).
+Använd `user`, `post` och `comment` som utgångspunkt när du läser databasschemat. Se till att endast en inloggad användare kan skriva för sitt eget konto och skicka tillbaka de användaruppgifter som klienten behöver. Lämna aldrig ut lösenord eller lösenordshashar i JSON-svaret. Se 📖 [PHP:s dokumentation om lösenordshashning](https://www.php.net/manual/en/book.password.php).
 
 ## Läs mer
 

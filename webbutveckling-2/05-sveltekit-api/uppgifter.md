@@ -19,7 +19,7 @@ _Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren]
 
 ## Uppgift 1 – Länder i Asien
 
-1. Kör [API World](kod/api-world/README.md) och följ [kapitel 3.2](sveltekit-api.md#32-api-world). Kontrollera att sidorna för Europa och Afrika visar länder.
+1. Kör 💻 [API World](kod/api-world/README.md) och följ [kapitel 3.2](sveltekit-api.md#32-api-world). Kontrollera att sidorna för Europa och Afrika visar länder.
 2. Lägg till sidan `/asia`. Hämta länder med parametern `continent=asia` och använd ett `await`-block för att visa vänteläge, resultat och fel. Återanvänd komponenten som visar länderna och länka till sidan från menyn.
 
 ## Uppgift 2 – Städer i ett land

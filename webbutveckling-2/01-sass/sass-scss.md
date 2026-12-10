@@ -25,7 +25,7 @@ Kursens centrala innehåll omfattar ”språk med stöd för variabler för att 
 
 Sass är språket, och det har två syntaxer:[^syntax]
 
-- **SCSS** (filändelsen `.scss`) bygger på CSS. Nästan all giltig CSS är också giltig SCSS. Den här genomgången använder SCSS. [Sass dokumentation om syntax](https://sass-lang.com/documentation/syntax/).
+- **SCSS** (filändelsen `.scss`) bygger på CSS. Nästan all giltig CSS är också giltig SCSS. Den här genomgången använder SCSS. 📖 [Sass dokumentation om syntax](https://sass-lang.com/documentation/syntax/).
 - **Den indragna syntaxen** (filändelsen `.sass`) är den ursprungliga. Den använder indrag i stället för klammerparenteser och semikolon.
 
 Eftersom SCSS är den vanligaste syntaxen kallas den ofta för Sass. Less är ett annat språk med samma syfte.
@@ -38,7 +38,7 @@ Webbläsare kan inte läsa Sass. Sass är en **preprocessor**: en kompilator öv
 
 ## Installera en Sass-kompilator i VS Code
 
-1. Installera tillägget [Live Sass Compiler](https://marketplace.visualstudio.com/items?itemName=glenn2223.live-sass) av Glenn Marks.[^tillagg]
+1. Installera tillägget 🌐 [Live Sass Compiler](https://marketplace.visualstudio.com/items?itemName=glenn2223.live-sass) av Glenn Marks.[^tillagg]
 2. Starta kompileringen genom att klicka på **Watch Sass** i statusfältet längst ner i VS Code.
 
 ## Arbeta med SCSS
@@ -66,7 +66,7 @@ Webbläsare kan inte läsa Sass. Sass är en **preprocessor**: en kompilator öv
 
 ## Grunderna i SCSS
 
-I en scss-fil kan du blanda vanliga CSS-regler och SCSS. Avsnitten nedan går igenom grunderna med enkla kodexempel. Du kan också [testa ett färdigt exempel i CodeSandbox](https://codesandbox.io/p/sandbox/frosty-currying-ng4t43).
+I en scss-fil kan du blanda vanliga CSS-regler och SCSS. Avsnitten nedan går igenom grunderna med enkla kodexempel. Du kan också 💻 [testa ett färdigt exempel i CodeSandbox](https://codesandbox.io/p/sandbox/frosty-currying-ng4t43).
 
 ### Variabler
 
@@ -321,7 +321,7 @@ header {
 }
 ```
 
-`style.scss` läser in `_header.scss`. Understrecket och filändelsen utelämnas. Placera `@use` före stilreglerna. `@forward` och variabler som används för konfiguration får stå före `@use`. [Sass dokumentation om `@use`](https://sass-lang.com/documentation/at-rules/use/).
+`style.scss` läser in `_header.scss`. Understrecket och filändelsen utelämnas. Placera `@use` före stilreglerna. `@forward` och variabler som används för konfiguration får stå före `@use`. 📖 [Sass dokumentation om `@use`](https://sass-lang.com/documentation/at-rules/use/).
 
 ```scss
 @use "header";
@@ -397,18 +397,18 @@ h1 {
 
 Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
-[^kursplan]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025.
+[^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025.
 
-[^syntax]: Sass, [Syntax](https://sass-lang.com/documentation/syntax/).
+[^syntax]: Sass, 📖 [Syntax](https://sass-lang.com/documentation/syntax/).
 
-[^tillagg]: Det ursprungliga tillägget med samma namn, av Ritwick Dey, underhålls inte längre och har ersatts av Glenn Marks version ([vscode-live-sass-compiler](https://github.com/glenn2223/vscode-live-sass-compiler)). Du kan också köra den officiella kompilatorn i terminalen med `npx sass --watch style.scss style.css`, vilket kräver Node.js. Se [Install Sass](https://sass-lang.com/install/). Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Motsvarigheten till `npx` heter `pnpm dlx` i pnpm och `bunx` i Bun. Kursen använder npm eftersom det följer med Node.js.
+[^tillagg]: Det ursprungliga tillägget med samma namn, av Ritwick Dey, underhålls inte längre och har ersatts av Glenn Marks version (💻 [vscode-live-sass-compiler](https://github.com/glenn2223/vscode-live-sass-compiler)). Du kan också köra den officiella kompilatorn i terminalen med `npx sass --watch style.scss style.css`, vilket kräver Node.js. Se 📖 [Install Sass](https://sass-lang.com/install/). Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Motsvarigheten till `npx` heter `pnpm dlx` i pnpm och `bunx` i Bun. Kursen använder npm eftersom det följer med Node.js.
 
-[^type]: Tidigare skrevs ofta `type="text/css"` i `link`. Attributet behövs inte, eftersom CSS är standard för stilmallar. Se MDN, [`<link>`: The External Resource Link element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link).
+[^type]: Tidigare skrevs ofta `type="text/css"` i `link`. Attributet behövs inte, eftersom CSS är standard för stilmallar. Se MDN, 📖 [`<link>`: The External Resource Link element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link).
 
-[^variabler]: Sass, [Variables](https://sass-lang.com/documentation/variables/).
+[^variabler]: Sass, 📖 [Variables](https://sass-lang.com/documentation/variables/).
 
-[^nastling]: CSS har numera också inbyggd nästling, som alla stora webbläsare stöder sedan 2023. Se MDN, [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting).
+[^nastling]: CSS har numera också inbyggd nästling, som alla stora webbläsare stöder sedan 2023. Se MDN, 📖 [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting).
 
-[^import]: Tidigare användes `@import "header";`. Regeln `@import` är föråldrad sedan Dart Sass 1.80.0 (oktober 2024) och kommer att tas bort i Dart Sass 3.0.0. Till skillnad från `@import` läser `@use` in varje fil bara en gång, och variabler och mixins från filen hamnar i en egen namnrymd, till exempel `header.$farg`. Se Sass, [Breaking Change: `@import` and global built-in functions](https://sass-lang.com/d/import) och [`@use`](https://sass-lang.com/documentation/at-rules/use/).
+[^import]: Tidigare användes `@import "header";`. Regeln `@import` är föråldrad sedan Dart Sass 1.80.0 (oktober 2024) och kommer att tas bort i Dart Sass 3.0.0. Till skillnad från `@import` läser `@use` in varje fil bara en gång, och variabler och mixins från filen hamnar i en egen namnrymd, till exempel `header.$farg`. Se Sass, 📖 [Breaking Change: `@import` and global built-in functions](https://sass-lang.com/d/import) och 📖 [`@use`](https://sass-lang.com/documentation/at-rules/use/).
 
-[^partial]: Sass, [`@use`: Partials](https://sass-lang.com/documentation/at-rules/use/#partials).
+[^partial]: Sass, 📖 [`@use`: Partials](https://sass-lang.com/documentation/at-rules/use/#partials).

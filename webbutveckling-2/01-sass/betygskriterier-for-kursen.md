@@ -91,4 +91,4 @@ Tabellen återger bedömningsmatrisen för kursen enligt Gy11. De markerade form
 
 Fler filmer och länkar finns i [momentets README](README.md#läs-mer).
 
-[^kursplan]: Skolverket, [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), kursen Webbutveckling 2 i ämnesplanen för Gy11. Gy25 har en separat [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
+[^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), kursen Webbutveckling 2 i ämnesplanen för Gy11. Gy25 har en separat 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).

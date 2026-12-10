@@ -26,7 +26,7 @@ SvelteKit gör en sida tillgänglig genom `+page.svelte` i rätt ruttmapp. Mindr
 | `/` och `/flow/[uid]` | `routes/+page.svelte` och `routes/flow/[uid]/+page.svelte` | `PostForm`, `Post`, `CommentForm` och `Comment` bygger flödet. `Nav` tillhandahåller navigering. |
 | `/settings`           | `routes/settings/+page.svelte`                             | `Contact` och `Password` visar kontots inställningar.                                            |
 
-I `+layout.svelte` kan `Header.svelte` och `Footer.svelte` återanvändas mellan sidorna. När eleven fyller i startkoden hämtar sidkomponenterna och formulären de svar som backend har definierat. Visa ett begripligt fel när ett anrop misslyckas och uppdatera vyn när en ändring har sparats. Se [SvelteKit om routing](https://svelte.dev/docs/kit/routing) och [kursens teori om formulär](../05-sveltekit-api/sveltekit-api.md#34-skicka-formulärdata-med-fetch).
+I `+layout.svelte` kan `Header.svelte` och `Footer.svelte` återanvändas mellan sidorna. När eleven fyller i startkoden hämtar sidkomponenterna och formulären de svar som backend har definierat. Visa ett begripligt fel när ett anrop misslyckas och uppdatera vyn när en ändring har sparats. Se 📖 [SvelteKit om routing](https://svelte.dev/docs/kit/routing) och [kursens teori om formulär](../05-sveltekit-api/sveltekit-api.md#34-skicka-formulärdata-med-fetch).
 
 ## Läs mer
 

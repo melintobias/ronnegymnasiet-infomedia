@@ -17,7 +17,7 @@ taggar: [sveltekit, svelte, api, fetch, docker]
 
 _Webbutveckling 2 · Moment 5 · SvelteKit och API · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kapitel 3 bygger vidare på [SvelteKit, kapitel 1–2](../02-sveltekit/sveltekit.md). Här hämtar vi data med SvelteKit 3 och visar resultatet med Svelte 5. Du kan köra [exempelprojektet API World](kod/api-world/README.md) medan du läser.
+Kapitel 3 bygger vidare på [SvelteKit, kapitel 1–2](../02-sveltekit/sveltekit.md). Här hämtar vi data med SvelteKit 3 och visar resultatet med Svelte 5. Du kan köra 💻 [exempelprojektet API World](kod/api-world/README.md) medan du läser.
 
 ## 3.1 Logikblock i Svelte
 
@@ -27,23 +27,23 @@ Kapitel 3 bygger vidare på [SvelteKit, kapitel 1–2](../02-sveltekit/sveltekit
 | `{#each lista as objekt (objekt.id)}` | Upprepar innehållet för varje objekt. Nyckeln i parentesen ska vara unik och hjälper Svelte att känna igen samma objekt när listan ändras. Lägg till `{:else}` för en tom lista. |
 | `{#await promise}`                    | Visar ett vänteläge tills ett promise blir klart. `{:then resultat}` visar resultatet och `{:catch fel}` visar vad som händer om operationen misslyckas.                         |
 
-Stäng blocken med `{/if}`, `{/each}` respektive `{/await}`. Se [Sveltes dokumentation för if](https://svelte.dev/docs/svelte/if), [each](https://svelte.dev/docs/svelte/each) och [await](https://svelte.dev/docs/svelte/await).
+Stäng blocken med `{/if}`, `{/each}` respektive `{/await}`. Se 📖 [Sveltes dokumentation för if](https://svelte.dev/docs/svelte/if), 📖 [each](https://svelte.dev/docs/svelte/each) och 📖 [await](https://svelte.dev/docs/svelte/await).
 
 ## 3.2 API World
 
 World-API:et svarar med uppgifter från exempeldatabasen World. Bland annat är folkmängderna historiska.
 
-- [Länder i Europa](https://data.egyweb.se/api/world/getcountries.php). Utan parameter returnerar API:et en array med europeiska länder.
-- [Länder i Asien](https://data.egyweb.se/api/world/getcountries.php?continent=asia). Parametern `continent` väljer världsdel. `africa` och `North%20america` är andra exempel.
-- [Städer i Sverige](https://data.egyweb.se/api/world/getcities.php?code=SWE). Parametern `code` är en trebokstavskod. Svaret är ett objekt med landets namn i `country` och en array med städer i `cities`.
+- 💻 [Länder i Europa](https://data.egyweb.se/api/world/getcountries.php). Utan parameter returnerar API:et en array med europeiska länder.
+- 💻 [Länder i Asien](https://data.egyweb.se/api/world/getcountries.php?continent=asia). Parametern `continent` väljer världsdel. `africa` och `North%20america` är andra exempel.
+- 💻 [Städer i Sverige](https://data.egyweb.se/api/world/getcities.php?code=SWE). Parametern `code` är en trebokstavskod. Svaret är ett objekt med landets namn i `country` och en array med städer i `cities`.
 
-Landsposten har bland annat fälten `Name`, `LocalName`, `Population`, `SurfaceArea`, `Code` och `Code2`. `Code` används för att slå upp städer, medan `Code2` används för att matcha landets flagga med en WebP-fil. Exempelprojektets [CountryList.svelte](kod/api-world/src/lib/CountryList.svelte) använder landets `Code` som nyckel i en `each`-loop och visar en flagga när motsvarande bildfil finns. [Projektets instruktioner](kod/api-world/README.md#flaggor) visar var bilderna ska ligga.
+Landsposten har bland annat fälten `Name`, `LocalName`, `Population`, `SurfaceArea`, `Code` och `Code2`. `Code` används för att slå upp städer, medan `Code2` används för att matcha landets flagga med en WebP-fil. Exempelprojektets 💻 [CountryList.svelte](kod/api-world/src/lib/CountryList.svelte) använder landets `Code` som nyckel i en `each`-loop och visar en flagga när motsvarande bildfil finns. 💻 [Projektets instruktioner](kod/api-world/README.md#flaggor) visar var bilderna ska ligga.
 
 ![Ett landkort i originalversionen av API World med namn, flagga, landskod, folkmängd och yta.](../.img/05-sveltekit-api/sveltekit-api-landkort.png)
 
 ### Visa en lista med await-block
 
-I [startsidan](kod/api-world/src/routes/+page.svelte) kommer `data.countries` från en [`load`-funktion på servern](kod/api-world/src/routes/+page.server.js). Funktionen returnerar ett objekt där `countries` fortfarande är ett promise. SvelteKit kan skicka den första delen av sidan medan listan hämtas. I `+page.svelte` finns tre grenar, en för vänteläget, en för länderna och en för fel.[^load]
+I 💻 [startsidan](kod/api-world/src/routes/+page.svelte) kommer `data.countries` från en 💻 [`load`-funktion på servern](kod/api-world/src/routes/+page.server.js). Funktionen returnerar ett objekt där `countries` fortfarande är ett promise. SvelteKit kan skicka den första delen av sidan medan listan hämtas. I `+page.svelte` finns tre grenar, en för vänteläget, en för länderna och en för fel.[^load]
 
 ```svelte
 <script>
@@ -64,9 +64,9 @@ Om en hämtning ska ske först när en användare klickar kan du spara det nya a
 
 ### Vänta på servern med load
 
-På sidan [Afrika](kod/api-world/src/routes/africa/+page.svelte) väntar [`+page.server.js`](kod/api-world/src/routes/africa/+page.server.js) tills API-svaret är klart. Sidan får då en färdig lista i `data.countries` och kan rendera den direkt. `+page.server.js` körs på servern, även när användaren navigerar på klientsidan. En `+page.js` med universell `load` kan också köras i webbläsaren.[^load]
+På sidan 💻 [Afrika](kod/api-world/src/routes/africa/+page.svelte) väntar 💻 [`+page.server.js`](kod/api-world/src/routes/africa/+page.server.js) tills API-svaret är klart. Sidan får då en färdig lista i `data.countries` och kan rendera den direkt. `+page.server.js` körs på servern, även när användaren navigerar på klientsidan. En `+page.js` med universell `load` kan också köras i webbläsaren.[^load]
 
-Båda sidorna använder [samma funktion för API-anropet](kod/api-world/src/lib/world.js). Den kontrollerar `response.ok` före `response.json()`, eftersom `fetch` också kan returnera ett svar med HTTP-felstatus.[^fetch]
+Båda sidorna använder 💻 [samma funktion för API-anropet](kod/api-world/src/lib/world.js). Den kontrollerar `response.ok` före `response.json()`, eftersom `fetch` också kan returnera ett svar med HTTP-felstatus.[^fetch]
 
 ## 3.3 Parametrar i sökvägen
 
@@ -143,13 +143,13 @@ export async function POST({ request }) {
 <p role="status">{message}</p>
 ```
 
-Öppna `/greeting` med `npm run dev`.[^pakethanterare] För ett byggt projekt med Node-adaptern kan du ange formulärens betrodda ursprung med `paths.origin`. Om `paths.origin` saknas kan du ange `ORIGIN` när Node-servern startar. [Node-adapterns inställningar](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
+Öppna `/greeting` med `npm run dev`.[^pakethanterare] För ett byggt projekt med Node-adaptern kan du ange formulärens betrodda ursprung med `paths.origin`. Om `paths.origin` saknas kan du ange `ORIGIN` när Node-servern startar. 📖 [Node-adapterns inställningar](https://svelte.dev/docs/kit/adapter-node#Environment-variables).
 
-`+server.js` passar när flera klienter ska kunna använda samma HTTP-endpoint. Om formuläret bara hör till en SvelteKit-sida kan en [form action](https://svelte.dev/docs/kit/form-actions) i `+page.server.js` ta emot formuläret, även när webbläsarens JavaScript är avstängt.[^routing]
+`+server.js` passar när flera klienter ska kunna använda samma HTTP-endpoint. Om formuläret bara hör till en SvelteKit-sida kan en 📖 [form action](https://svelte.dev/docs/kit/form-actions) i `+page.server.js` ta emot formuläret, även när webbläsarens JavaScript är avstängt.[^routing]
 
 ## 3.5 Egna API:er med PHP och Docker
 
-I [kursens Docker-mall](https://github.com/ByHe/docker-lemp-sveltekit) förmedlar Nginx anrop till SvelteKit och leder `/api/` till PHP. Lägg SvelteKit-projektet i `sveltekit/` och PHP-filerna i `www/public/api/`. Importera databasen i MariaDB. Följ mallens README och kontrollera att Node-versionen uppfyller kraven för projektets SvelteKit-beroenden.[^docker]
+I 💻 [kursens Docker-mall](https://github.com/ByHe/docker-lemp-sveltekit) förmedlar Nginx anrop till SvelteKit och leder `/api/` till PHP. Lägg SvelteKit-projektet i `sveltekit/` och PHP-filerna i `www/public/api/`. Importera databasen i MariaDB. Följ mallens README och kontrollera att Node-versionen uppfyller kraven för projektets SvelteKit-beroenden.[^docker]
 
 Starta tjänsterna från mappen med Compose-filen. Använd loggen för tjänsten `node` om SvelteKit inte startar, och kör `docker compose down` när du vill stoppa tjänsterna.
 
@@ -168,16 +168,16 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 ### Kod och filer
 
-- [Flaggarkiv](https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz). Arkivet innehåller WebP-bilder som kan visas bredvid landsuppgifterna.
+- 💻 [Flaggarkiv](https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz). Arkivet innehåller WebP-bilder som kan visas bredvid landsuppgifterna.
 
-[^load]: Se [SvelteKits guide till load och strömning av promises](https://svelte.dev/docs/kit/load). Det äldre kursexemplet hämtade länder med `fetch` direkt från sidkomponenten och använde en separat variabel för laddningsläget.
+[^load]: Se 📖 [SvelteKits guide till load och strömning av promises](https://svelte.dev/docs/kit/load). Det äldre kursexemplet hämtade länder med `fetch` direkt från sidkomponenten och använde en separat variabel för laddningsläget.
 
-[^mount]: Se [Sveltes dokumentation om onMount](https://svelte.dev/docs/svelte/lifecycle-hooks#onMount).
+[^mount]: Se 📖 [Sveltes dokumentation om onMount](https://svelte.dev/docs/svelte/lifecycle-hooks#onMount).
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐 [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐 [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐 [Bun](https://bun.sh/) och 🌐 [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
-[^routing]: Se [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing) och [referensen för $app/state](https://svelte.dev/docs/kit/$app-state).
+[^routing]: Se 📖 [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing) och 📖 [referensen för $app/state](https://svelte.dev/docs/kit/$app-state).
 
-[^fetch]: Se [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel, formulärdata och cookies. Originalets formulär skickade användarnamn och lösenord till ett separat demonstrations-API.
+[^fetch]: Se 📖 [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel, formulärdata och cookies. Originalets formulär skickade användarnamn och lösenord till ett separat demonstrations-API.
 
-[^docker]: Sökvägarna och tjänsten `nginx` kommer från [kursmallens Compose-fil](https://github.com/ByHe/docker-lemp-sveltekit/blob/main/docker-compose.yml). Se även [Docker Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
+[^docker]: Sökvägarna och tjänsten `nginx` kommer från 💻 [kursmallens Compose-fil](https://github.com/ByHe/docker-lemp-sveltekit/blob/main/docker-compose.yml). Se även 📖 [Docker Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).

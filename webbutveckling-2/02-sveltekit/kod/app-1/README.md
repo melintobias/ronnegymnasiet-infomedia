@@ -1,6 +1,6 @@
 # app-1
 
-Fullständig kod till kapitel 2 i [teorin om SvelteKit](../../sveltekit.md): webbapplikationen från avsnitt 2.5 och exemplen från avsnitt 2.6 och 2.7 i komponenten [`Reactive.svelte`](src/lib/components/Reactive.svelte), som visas på sidan `/course`.
+Fullständig kod till kapitel 2 i [teorin om SvelteKit](../../sveltekit.md): webbapplikationen från avsnitt 2.5 och exemplen från avsnitt 2.6 och 2.7 i komponenten 💻 [`Reactive.svelte`](src/lib/components/Reactive.svelte), som visas på sidan `/course`.
 
 Projektet är skapat med `npx sv create` (mallen _SvelteKit minimal_, utan TypeScript) och använder SvelteKit 3, Svelte 5, Sass och `@sveltejs/adapter-node`.
 
@@ -24,7 +24,7 @@ node build/index.js
 
 ## Bilder
 
-Bilderna ingår inte i projektet. Hämta dem från [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i mappen `static`. De får bara användas för icke-kommersiellt personligt bruk. Sidorna använder `btn-menu.svg`, `svelteEGY.svg`, `evolution-js.webp` och `evolution-js.png`.
+Bilderna ingår inte i projektet. Hämta dem från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i mappen `static`. De får bara användas för icke-kommersiellt personligt bruk. Sidorna använder `btn-menu.svg`, `svelteEGY.svg`, `evolution-js.webp` och `evolution-js.png`.
 
 ## Filer
 
