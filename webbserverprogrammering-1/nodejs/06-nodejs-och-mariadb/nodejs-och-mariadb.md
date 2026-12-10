@@ -998,7 +998,7 @@ router.get('/posts', async (req, res) => {
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
@@ -1012,7 +1012,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 
 [^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation. Originalets inloggning läste `const { user, password } = req.body` utan standardvärden.
 
-[^register]: Originalet visade felmeddelandet om upptaget användarnamn för alla databasfel, och ett fält med bara mellanslag godtogs. Nu kontrolleras felkoden `ER_DUP_ENTRY`, och andra fel kastas vidare. Se 📖 [Server Error Message Reference](https://dev.mysql.com/doc/mysql-errors/8.0/en/server-error-reference.html) i MySQL:s dokumentation.
+[^register]: Originalet visade felmeddelandet om upptaget användarnamn för alla databasfel, och ett fält med bara mellanslag godtogs. Nu kontrolleras felkoden `ER_DUP_ENTRY`, och andra fel kastas vidare. Se 📖 [Error 1062: Duplicate entry for key](https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062) i MariaDB:s dokumentation.
 
 [^session]: Originalet angav bara `httpOnly: true` och en fast nyckel. express-session sätter `httpOnly: true` som standard, men inte `sameSite`. Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
 

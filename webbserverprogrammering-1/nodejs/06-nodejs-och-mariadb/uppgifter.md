@@ -339,7 +339,7 @@ Se till att API:ernas inlägg och kommentarer sorteras efter datum.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^route]: Originalet föreslog `GET /api/posts/:uid` eller `GET /api/posts?uid=...`. Den första krockar med `GET /api/posts/:pid` i genomgången, eftersom Express inte kan skilja ett `uid` från ett `pid` i adressen. Den andra krockar med `GET /api/posts` i uppgift 11 om routen inte kontrollerar parametern.
 
