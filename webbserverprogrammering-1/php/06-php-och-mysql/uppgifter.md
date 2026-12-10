@@ -214,6 +214,6 @@ Se till att API:ernas inlägg och kommentarer sorteras efter datum.[^format]
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^format]: Tidigare visade exemplen datum som `2022-10-27T15:01:54.000Z` och svaret i uppgift 9 låg under nyckeln `posts`. Det formatet kommer från ett API skrivet i JavaScript. PHP och PDO returnerar datum från MariaDB som `2022-10-27 20:22:34`. Exemplen här är körda med PHP 8.5 och MariaDB 11.8.
