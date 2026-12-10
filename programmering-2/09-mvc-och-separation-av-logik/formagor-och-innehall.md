@@ -33,7 +33,7 @@ Momentet anknyter till följande delar av Programmering nivå 2 (PROG2000X).
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 
