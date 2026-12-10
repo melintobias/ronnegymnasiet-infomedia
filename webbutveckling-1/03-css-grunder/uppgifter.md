@@ -50,13 +50,13 @@ Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett elle
 
 1. Ladda ner 💻 [projektet css-data.egyweb](https://data.egyweb.se/wu1/css-extra/css-data.egyweb.tar.gz) och packa upp det.[^tar]
 2. Öppna mappen i VS Code.
-3. Arbeta bara i stilmallen `css/style.css`. Gör sidan så lik 💻 [data.egyweb.se](https://data.egyweb.se/) som möjligt.
+3. Arbeta bara i stilmallen `css/style.css`. Gör sidan så lik 🌐 [data.egyweb.se](https://data.egyweb.se/) som möjligt.
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
