@@ -49,6 +49,6 @@ Här finns det centrala innehållet för kursen Webbutveckling 2 enligt Gy11.[^k
 
 ## Läs mer
 
-Fler filmer och länkar finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
 
 [^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), kursen Webbutveckling 2 i ämnesplanen för Gy11. Källtexten nämner personuppgiftslagen som exempel. Den har ersatts av dataskyddsförordningen (GDPR) och kompletterande svensk lag. Gy25 har en separat 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
