@@ -418,13 +418,13 @@ Det finns många AI-tillägg till utvecklingsmiljöer. De är mycket användbara
 - 📖 [GitHub Copilot](https://docs.github.com/en/copilot), även 🌐 [för Eclipse](https://marketplace.eclipse.org/content/github-copilot)
 - 🌐 [Gemini Code Assist](https://codeassist.google)
 - 🌐 [Tabnine](https://www.tabnine.com)
-- 🌐 [Windsurf](https://windsurf.com), tidigare Codeium
+- 🌐 [Devin Desktop](https://devin.ai/desktop), tidigare Windsurf och Codeium
 
 **Använd dem med försiktighet i början.** Verktygen föreslår hela tiden färdig kod, och det kan hämma lärandet. Det är just att skriva koden själv som ger dig förståelsen. Låt inte AI göra det du ska göra.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
