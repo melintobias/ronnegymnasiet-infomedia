@@ -66,7 +66,7 @@ Gör om spelet och byt ut `Socket` mot `DatagramSocket`. Det är enklast, och ka
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^stomme]: Originalets stomme var ett Eclipse-projekt. Här är den en enda Java-fil som du kan öppna i valfri utvecklingsmiljö. Knappen använder ett lambdauttryck i stället för en anonym klass.
 
