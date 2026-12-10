@@ -37,7 +37,7 @@ Skriv avbrott och andra notiser som inte hör till momenten i kursöversikter oc
 ## Nytt dokument
 
 1. Skapa dokumentet i rätt katalog enligt [`Konventioner`](#konventioner) och [`Skrivregler`](#skrivregler). Lägg till [`Metadata`](#metadata).
-2. Samla kompletterande länkar enligt [`Läs mer`](#läs-mer). Spara dokumentets bilder i momentets bildkatalog och ge dem beskrivande namn enligt `<dokument>-<beskrivning>.<filändelse>`. Placera bilderna där de hör hemma i texten och utelämna rent dekorativa bilder.
+2. Samla kompletterande länkar enligt [`Läs mer`](#läs-mer) och märk alla länkar enligt [`Länkmarkörer`](#länkmarkörer). Spara dokumentets bilder i momentets bildkatalog och ge dem beskrivande namn enligt `<dokument>-<beskrivning>.<filändelse>`. Placera bilderna där de hör hemma i texten och utelämna rent dekorativa bilder.
 3. Lägg till dokumentet i momentets `README.md` om det hör till ett moment. Spara ändringen enligt [`Commits`](#commits).
 
 ### Metadata
@@ -93,14 +93,42 @@ Länka till momentets egna dokument under `Läs mer` endast när länken pekar p
 
 ### Filmer
 
-- [HTML5 repetition](https://youtu.be/64cX01eT9xg) repeterar HTML5-strukturen från Webbutveckling 1.
+- 🎞️ [HTML5 repetition](https://youtu.be/64cX01eT9xg) repeterar HTML5-strukturen från Webbutveckling 1.
 
 ### Externa resurser
 
-- [Sass-guiden](https://sass-lang.com/guide) introducerar Sass-syntaxen.
+- 📖 [Sass-guiden](https://sass-lang.com/guide) introducerar Sass-syntaxen.
 ```
 
 Ge varje länk en beskrivande titel och en mening om vad den tar upp.
+
+### Länkmarkörer
+
+Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till. Det gäller länkar i listor, tabeller och löptext. Skriv markören direkt före länken, åtskild med ett mellanslag.
+
+| Markör | Länken leder till | Exempel |
+|--------|-------------------|---------|
+| 🎞️ | Film | YouTube |
+| 📊 | Presentation | Google Presentationer |
+| 💻 | Kod och filer | GitHub-repon, `kod/`-kataloger, nedladdningsbara filer, paket och dataset |
+| 📖 | Officiell dokumentation, specifikation eller referens | MDN, Java-dokumentationen, php.net, WHATWG, RFC |
+| 🌐 | Övriga webbsidor | Artiklar, handledningar, verktyg, Google-dokument och lagtexter |
+| ⭐ | Frivillig fördjupning | `extra/`, avsnitt som är märkta som fördjupning |
+
+```markdown
+- 🎞️ [M 6.1 PHP och MySQL, grunder](https://youtu.be/HPXwn8c92gs): Hur servern ansluter till databasen.
+- 🎞️⭐ [M 5.5 SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14): `JOIN`.
+- Läs mer i 📖 [MDN:s referens för `<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section).
+- Som ⭐ [frivillig fördjupning](../../extra/api-med-express/api-med-express.md) kan du bygga ett REST API.
+```
+
+- Länkar till kursens egna dokument får ingen markör, förutom ⭐ när de leder till fördjupning.
+- Skriv ⭐ direkt efter typmarkören när en film, presentation eller extern resurs är fördjupning.
+- Märk varje länk för sig, även när flera länkar står i samma mening.
+- Märk inte länkar i rubriker, eftersom markören ändrar rubrikens ankare. Märk inte heller bilder, fotnotshänvisningar, länkar i metadataraden eller adresser till `localhost`.
+- Markera exempel som eleven bör testa själv med 🛠️ i rubriken och förklara markeringen i dokumentets inledning.
+
+Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån adressen. Kör `python .verktyg/lankmarkorer.py <fil>` från repots rot och granska resultatet, särskilt ⭐ och gränsen mellan 📖 och 🌐. Med `--check` listar skriptet omärkta länkar utan att ändra något.
 
 ## Konventioner
 
