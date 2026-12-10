@@ -150,7 +150,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Filmer
 
@@ -165,7 +165,7 @@ Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-
 ### Externa resurser
 
 - 🌐 [Referens över HTML-element](https://www.w3schools.com/tags/ref_byfunc.asp) grupperar elementen efter funktion.
-- 🌐 [Guide till CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) visar hur ett rutnät kan styra sidans layout.
+- 🌐 [Guide till CSS Grid](https://css-tricks.com/complete-guide-css-grid-layout/) visar hur ett rutnät kan styra sidans layout.
 - 🌐 [Optimera bilder för webben](https://seo.se/optimera-bilder-for-webben/) tar upp filstorlek och bildformat.
 
 [^ssl]: Äldre material talar ofta om SSL. TLS ersatte SSL, även om uttrycket ”SSL-certifikat” fortfarande används.
