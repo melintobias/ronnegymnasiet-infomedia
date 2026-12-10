@@ -378,7 +378,9 @@ Valet av algoritm kan få stora följder för både tid och pengar.
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+
+### Externa resurser
 
 - 🌐 [Algoritm i IT-ord](https://it-ord.computersweden.se/ord/algoritm/) beskriver begreppet med exempel.
 - 📖 [API-dokumentationen för Arrays](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html) beskriver bland annat `sort` och `binarySearch`.
