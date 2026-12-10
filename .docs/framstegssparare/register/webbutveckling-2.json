@@ -2277,7 +2277,8 @@
               "id": "webbutveckling-2/07-egytalk/egytalk-mall/sql-export-for-egy-talk",
               "titel": "SQL-export för EGY Talk",
               "typ": "Beroende",
-              "läge": "kvar",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/05-databashantering/uppgifter.md",
               "källor": [
                 {
                   "titel": "Sparat originalarkiv",
@@ -2288,11 +2289,7 @@
                   "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/8"
                 }
               ],
-              "anteckning": "Startmallen behöver exporten för kursens databas. Exporten saknas i det sparade originalarkivet och i repot. Utan den kan eleven inte sätta upp kursdatabasen med repots anvisningar.",
-              "avvikelse": {
-                "bedömning": "Allvarlig",
-                "tidpunkt": "Tidpunkt ej belagd"
-              }
+              "anteckning": "Ingen färdig SQL-export behövs. Eleven skapar databasen egytalk i moment 5 i Webbserverprogrammering 1, som ska vara gjort före detta moment, och importerar sin egen export. Startmallens README hänvisar dit."
             }
           ]
         },
