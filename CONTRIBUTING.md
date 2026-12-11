@@ -69,7 +69,7 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 - Kursplaneringen använder `typ: planering` och utelämnar `moment` eftersom den gäller hela kursen.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
-- Varje namn länkar till personens GitHub-profil.
+- Varje namn länkar till personens GitHub-profil. En grupp eller person utan GitHub-profil anges utan länk och utan `github` i frontmatter.
 
 ### Läs mer
 
