@@ -4,7 +4,8 @@ Användning från repots rot:
 
     python .verktyg/lankmarkorer.py [--check] [sökväg ...]
 
-Utan sökvägar behandlas alla kurskataloger och `extra/`. Med `--check`
+Utan sökvägar behandlas alla Markdown-filer som Git spårar i kurskatalogerna
+och `extra/`. Med `--check`
 ändras inga filer. Skriptet listar då omärkta länkar och avslutar med
 felkod 1 om det finns några.
 """
@@ -16,6 +17,8 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from gemensamt import sparade_filer
 
 ROOT = Path(__file__).resolve().parent.parent
 KATALOGER = [
@@ -286,12 +289,12 @@ def behandla(fil: Path, valfria: set[Path], kontroll: bool) -> list[str]:
                 # Lägg bara till en saknad ⭐; befintliga markörer ändras inte.
                 if FORDJUPNING in markor and FORDJUPNING not in befintlig.group():
                     if kontroll:
-                        fynd.append(f"{fil.relative_to(ROOT)}:{nr + 1}: {FORDJUPNING} saknas {text[:60]}")
+                        fynd.append(f"{fil.relative_to(ROOT).as_posix()}:{nr + 1}: {FORDJUPNING} saknas {text[:60]}")
                         continue
                     ny = ny[: start - 1] + FORDJUPNING + ny[start - 1 :]
                 continue
             if kontroll:
-                fynd.append(f"{fil.relative_to(ROOT)}:{nr + 1}: {markor} {text[:60]}")
+                fynd.append(f"{fil.relative_to(ROOT).as_posix()}:{nr + 1}: {markor} {text[:60]}")
                 continue
             ny = ny[:start] + markor + " " + ny[start:]
         if ny != rad:
@@ -301,7 +304,7 @@ def behandla(fil: Path, valfria: set[Path], kontroll: bool) -> list[str]:
                 lambda m: m.group(1) + FORDJUPNING + " " + m.group(2),
                 ny,
             )
-            fynd.append(f"{fil.relative_to(ROOT)}:{nr + 1}")
+            fynd.append(f"{fil.relative_to(ROOT).as_posix()}:{nr + 1}")
             rader[nr] = ny
     if not kontroll and fynd:
         fil.write_bytes("".join(rader).encode("utf-8"))
@@ -313,11 +316,15 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="ändra inga filer")
     parser.add_argument("sokvagar", nargs="*", type=Path)
     args = parser.parse_args()
-    sokvagar = args.sokvagar or [ROOT / k for k in KATALOGER]
+    for strom in (sys.stdout, sys.stderr):
+        strom.reconfigure(encoding="utf-8")
     filer = []
-    for sokvag in sokvagar:
+    for sokvag in args.sokvagar:
         sokvag = sokvag.resolve()
         filer += sorted(sokvag.rglob("*.md")) if sokvag.is_dir() else [sokvag]
+    if not args.sokvagar:
+        # Bara filer som Git spårar, så att resultatet blir detsamma i CI.
+        filer = [ROOT / f for f in sparade_filer() if f.endswith(".md") and f.split("/")[0] in KATALOGER]
     valfria = fordjupningskataloger()
     fynd = []
     for fil in filer:

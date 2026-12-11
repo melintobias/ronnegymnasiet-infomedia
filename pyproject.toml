@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = [".verktyg/tests"]
+pythonpath = [".verktyg", ".verktyg/tests"]
+addopts = "-q"

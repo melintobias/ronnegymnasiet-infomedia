@@ -26,3 +26,90 @@ args = ["--no-progress", "--no-summary", "--files"]
 stages = ["commit-msg"]
 always_run = true
 additional_dependencies = ["@cspell/dict-sv@2.3.4"]
+
+# Kontrollerna i `.verktyg/` körs före push och i CI. Commits stoppas inte,
+# så att den initiala migrationens mellansteg kan sparas.
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "lankmarkorer"
+name = "länkmarkörer"
+language = "python"
+entry = "python .verktyg/lankmarkorer.py --check"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "interna-lankar"
+name = "interna länkar och ankare"
+language = "python"
+entry = "python .verktyg/interna_lankar.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "metadata"
+name = "metadatablock"
+language = "python"
+entry = "python .verktyg/metadata.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "las-mer"
+name = "Läs mer"
+language = "python"
+entry = "python .verktyg/las_mer.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "register"
+name = "framstegsspårarens register"
+language = "python"
+entry = "python .verktyg/register.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "oversikter"
+name = "kurs- och momentöversikter"
+language = "python"
+entry = "python .verktyg/oversikter.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "namn"
+name = "katalog- och bildnamn"
+language = "python"
+entry = "python .verktyg/namn.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "commits"
+name = "commitmeddelanden"
+language = "python"
+entry = "python .verktyg/commits.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "pytest"
+name = "tester för kontrollerna"
+language = "python"
+entry = "pytest"
+additional_dependencies = ["pytest==9.2.0"]
+pass_filenames = false
+files = '^(\.verktyg/|pyproject\.toml$)'
+stages = ["pre-push"]
