@@ -22,7 +22,7 @@ _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [H
 
 ## Vad är robotik?
 
-Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^asimov]
+Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^asimov][^i-robot]
 
 Robotik handlar om robotar och omfattar flera ingenjörsområden, till exempel maskinteknik, datavetenskap, ellära och elektronik.
 
@@ -468,6 +468,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^mindstorms]: Lego meddelade i oktober 2022 att Mindstorms-serien skulle utgå vid årets slut och hänvisade i stället till Spike Prime från Lego Education. 🌐 [LEGO Mindstorms to be discontinued](https://brickset.com/article/84219/lego-mindstorms-to-be-discontinued).
 
 [^asimov]: Asimov använde ordet i novellen ”Liar!”, som publicerades 1941. Enligt Oxford English Dictionary är det första belagda användningen av ordet. Originalet beskrev novellen som en bok. 🌐 [Liar! (short story), Wikipedia](https://en.wikipedia.org/wiki/Liar!_(short_story)).
+
+[^i-robot]: Rekommenderad fördjupning: ”Liar!” ingår i Asimovs novellsamling _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
 
 [^lejos]: Originalet beskrev leJOS som ett operativsystem utvecklat av universitet och högskolor. leJOS är ett öppet projekt som bygger på en liten Java Virtual Machine. På EV3 körs det från ett microSD-kort. 📖 [leJOS](https://lejos.sourceforge.io/ev3.php).
 

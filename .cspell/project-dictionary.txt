@@ -7,6 +7,7 @@ arrayen
 arrayens
 arrayerna
 arrowfunktioner
+Asimovs
 autokomplettering
 Avahi
 bakåtfnuttar
@@ -189,6 +190,7 @@ nästlingen
 oallokerat
 objektliteral
 ohanterat
+robotikens
 routens
 routeparameter
 routeparametrar

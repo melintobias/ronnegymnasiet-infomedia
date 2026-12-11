@@ -119,7 +119,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 | 💻 | Kod och filer | GitHub-repon, `kod/`-kataloger, nedladdningsbara filer, paket och dataset |
 | 📖 | Officiell dokumentation, specifikation eller referens | MDN, Java-dokumentationen, php.net, WHATWG, RFC |
 | 🌐 | Övriga webbsidor | Artiklar, handledningar, verktyg, Google-dokument och lagtexter |
-| ⭐ | Frivillig fördjupning | `extra/`, avsnitt som är märkta som fördjupning, länkar i fotnoter som inleds med ”Frivillig fördjupning:” |
+| ⭐ | Frivillig fördjupning | `extra/`, avsnitt som är märkta som fördjupning, länkar i fotnoter som inleds med ”Frivillig fördjupning:” eller ”Rekommenderad fördjupning:” |
 
 ```markdown
 - 🎞️ [M 6.1 PHP och MySQL, grunder](https://youtu.be/HPXwn8c92gs): Hur servern ansluter till databasen.
@@ -130,6 +130,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 
 - Länkar till kursens egna dokument får ingen markör, förutom ⭐ när de leder till fördjupning.
 - Skriv ⭐ direkt efter typmarkören när en film, presentation eller extern resurs är fördjupning.
+- Inled fotnoten med ”Rekommenderad fördjupning:” i stället för ”Frivillig fördjupning:” när läraren särskilt rekommenderar fördjupningen.
 - Märk varje länk för sig, även när flera länkar står i samma mening.
 - Märk inte länkar i rubriker, eftersom markören ändrar rubrikens ankare. Märk inte heller bilder, fotnotshänvisningar, länkar i metadataraden eller adresser till `localhost`.
 - Markera exempel som eleven bör testa själv med 🛠️ i rubriken och förklara markeringen i dokumentets inledning.
