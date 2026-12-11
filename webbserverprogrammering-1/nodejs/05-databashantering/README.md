@@ -20,6 +20,6 @@ Momentet avslutas med provet Grundläggande SQL.
 - 🎞️ [M 5.4 SQL, grunder](https://youtu.be/C14NTSgiZlE): `SELECT`, `INSERT`, `UPDATE` och `DELETE`.
 - 🎞️⭐ [M 5.5 SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14): `JOIN`.
 
-### Presentationer
+### Dokument
 
 - 📊 [Databashantering, grunder](https://docs.google.com/presentation/d/17Oc_9Y2isRbk99-qnpAE-gnQSzTSGEnMCx1SNTOyniI/edit?usp=sharing): En sammanfattning av momentet.

@@ -18,12 +18,9 @@ _Webbutveckling 2 · Moment 1 · Sass_
 
 - 🎞️ [HTML 5](https://youtu.be/64cX01eT9xg): Repetition av HTML5 från Webbutveckling 1.
 
-### Presentationer
-
-- 📊 [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
-
 ### Dokument
 
+- 📊 [Parprogrammering – hur går det till?](https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing): Rollerna förare och observatör och hur ni arbetar steg för steg när ni programmerar i par.
 - [Kunskapskrav för kursen](betygskriterier-for-kursen.md): Kunskapskraven för betygen E, C och A i Webbutveckling 2, ordnade efter förmåga.
 - [Centralt innehåll](centralt-innehall.md): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
 

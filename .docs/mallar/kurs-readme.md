@@ -20,10 +20,6 @@ Planeringen följer [kursplaneringen för {{period}}](planering.md).
 
 - 🎞️ [{{Länktitel}}]({{länkmål}}) {{Beskriv vad filmen tar upp.}}
 
-### Presentationer
-
-- 📊 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad presentationen tar upp.}}
-
 ### Dokument
 
 - [{{Länktitel}}]({{länkmål}}) {{Beskriv vad dokumentet tar upp.}}
