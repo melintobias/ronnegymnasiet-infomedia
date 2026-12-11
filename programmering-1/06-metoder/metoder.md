@@ -571,6 +571,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 📖 [The Java Tutorials: Defining Methods](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html): Oracles genomgång av metoder.
 - 🌐 [How to Write Doc Comments for the Javadoc Tool](https://web.archive.org/web/20261021021816/https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html): Oracles riktlinjer för Javadoc-kommentarer, i en arkiverad version eftersom Oracle har tagit bort sidan.
+- 📖⭐ [JavaDoc Documentation Comment Specification för JDK 25](https://docs.oracle.com/en/java/javase/25/docs/specs/javadoc/doc-comment-spec.html): den aktuella specifikationen av Javadoc-kommentarer, mer teknisk än riktlinjerna ovan.
 
 [^referens]: Java skickar alltid argument som värden. För en array är värdet en referens. Metoden kan därför ändra arrayens element, men inte få variabeln i `main` att peka på en annan array. 📖 [The Java Tutorials: Passing Information to a Method or a Constructor](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html).
 
