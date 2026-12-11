@@ -85,7 +85,7 @@ När alla spöken är borta ska programmet avslutas.
 
 ### Inlämnad uppgift och praktiskt prov
 
-Du visar vilka begrepp du behärskar och att du förstår koden. Det görs automatiskt under det praktiska provet.
+Du visar vilka begrepp du behärskar och att du förstår koden. Det visar du när du löser uppgifterna under det praktiska provet.
 
 Det gäller klasserna
 
