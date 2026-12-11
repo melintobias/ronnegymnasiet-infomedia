@@ -43,7 +43,7 @@ Bygg en miniräknare som i första hand är anpassad för mobilen. Den ska även
 
 1. Hämta startmallen och öppna mappen i VS Code.
 2. Skapa ett nytt, tomt repo för projektet på GitHub. 📖 [Skapa ett repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
-3. I en grupp om två bjuder du in person 2 som medarbetare under **Settings → Collaborators**. 📖 [Bjud in medarbetare](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository).
+3. I en grupp om två bjuder du in person 2 som medarbetare under **Settings → Collaborators**. 📖 [Bjud in medarbetare](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository).
 4. Skapa ett lokalt repo, gör en första commit och pusha projektet till GitHub.
 
 **Person 2**
@@ -56,7 +56,7 @@ Bygg en miniräknare som i första hand är anpassad för mobilen. Den ska även
 - Displayens värde är en sträng. Gör om den till ett tal med `Number()` innan du räknar. Byt först decimalkommat mot en punkt, eftersom JavaScript skriver decimaltal med punkt.
 - Spara det första talet och räknesättet i variabler när användaren trycker på en räknesättsknapp. Räkna ut resultatet när användaren trycker på `=`.
 - Använd inte `eval()` för att räkna ut resultatet.[^eval]
-- Tangentbordet kan byggas med CSS Grid. 📖 [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout).
+- Tangentbordet kan byggas med CSS Grid. 📖 [MDN om CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout).
 
 ### Gör kalkylatorn till en app
 
@@ -83,7 +83,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Filmer
 

@@ -21,7 +21,7 @@ Momentet ger en orientering om hur JavaScript fungerar och kan användas på en 
 
 ## DOM
 
-**DOM** (*Document Object Model*, dokumentobjektmodellen) beskriver ett HTML-dokument som objekt med egenskaper och metoder. När webbläsaren läser in en sida bygger den ett träd av noder där varje element är en nod. DOM standardiseras av WHATWG.[^w3c] 📖 [DOM-standarden](https://dom.spec.whatwg.org/) och 📖 [MDN om DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
+**DOM** (*Document Object Model*, dokumentobjektsmodellen) beskriver ett HTML-dokument som objekt med egenskaper och metoder. När webbläsaren läser in en sida bygger den ett träd av noder där varje element är en nod. DOM standardiseras av WHATWG.[^w3c] 📖 [DOM-standarden](https://dom.spec.whatwg.org/) och 📖 [MDN om DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
 
 ```html
 <!doctype html>
@@ -285,7 +285,8 @@ När något sker på sidan, till exempel ett klick, utlöser webbläsaren en **h
 | `input` | värdet i ett formulärfält ändras |
 | `change` | ett ändrat värde bekräftas, till exempel ett nytt val i en lista |
 | `submit` | ett formulär skickas |
-| `mouseover` | muspekaren förs in över elementet |
+| `mouseover` | muspekaren förs in över elementet eller över ett barnelement |
+| `mouseenter` | muspekaren förs in över elementet |
 | `mouseout` | muspekaren lämnar elementet eller går in över ett barnelement |
 | `mouseleave` | muspekaren lämnar elementet |
 | `load` | sidan eller objektet har laddats klart |
@@ -570,7 +571,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 

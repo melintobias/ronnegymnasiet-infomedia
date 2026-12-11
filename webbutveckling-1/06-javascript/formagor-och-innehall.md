@@ -25,7 +25,7 @@ I momentet tränar du på att förstå och ändra JavaScript som läser och änd
 
 Momentet fokuserar på:
 
-- Orientering om JavaScript och DOM (dokumentobjektmodellen).
+- Orientering om JavaScript och DOM (dokumentobjektsmodellen).
 
 Momentet bygger också vidare på:
 
@@ -45,7 +45,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Dokument
 

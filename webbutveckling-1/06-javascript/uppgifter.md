@@ -78,7 +78,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 1. Skapa en HTML-fil, `index.html`, med ett `p`-element som har `id="p1"` och valfri text.
 2. Skapa en JavaScript-fil, `script.js`, där du
    - hämtar elementet med `document.querySelector("#p1")`,
-   - lägger till en händelselyssnare för `mouseover` som ändrar `style.backgroundColor` till `"gray"`,
+   - lägger till en händelselyssnare för `mouseenter` som ändrar `style.backgroundColor` till `"gray"`,
    - lägger till en händelselyssnare för `mouseleave` som återställer bakgrunden till vit (`"white"`) när muspekaren lämnar elementet.
 
 ### Uppgift 4: Dynamisk meny med förklaring
@@ -171,7 +171,7 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns i [momentets README](README.md#läs-mer).
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 ### Externa resurser
 
