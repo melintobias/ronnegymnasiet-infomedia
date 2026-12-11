@@ -79,8 +79,10 @@ När användaren klickar på skicka-knappen ska datan skickas till en `POST`-rou
 
 - kontrollera att alla fält är ifyllda och inte bara innehåller blanksteg
 - skicka tillbaka användaren till formuläret med `res.redirect('/')` om något fält saknas
-- ta bort blanksteg i början och slutet (`.trim()`), omvända snedstreck (`\`) och HTML-taggar
-- rendera en EJS-vy som säkert skriver ut förnamn, efternamn, användarnamn och lösenord med `<%= ... %>`.
+- ta bort blanksteg i början och slutet (`.trim()`) och HTML-taggar[^snedstreck]
+- rendera en EJS-vy som säkert skriver ut förnamn, efternamn och användarnamn med `<%= ... %>`.
+
+Skriv inte ut lösenordet.[^losenord]
 
 ### Uppgift 6 · Enkel inloggning
 
@@ -90,18 +92,18 @@ Gör bara den här uppgiften om du inte vill göra de svårare uppgifterna nedan
 - Låt `POST`-routen i `www/server.js` jämföra uppgifterna med ett hårdkodat användarnamn och lösenord.
 - Visa en välkomstsida om uppgifterna stämmer. Skicka annars tillbaka användaren till formuläret.
 
-### Uppgift 6 ↗ · Inloggning med ett objekt
+### Uppgift 7 ↗ · Inloggning med ett objekt
 
 Gör samma inloggning som i uppgiften ovan, men lagra användarens uppgifter i ett JavaScript-objekt med egenskaper som `firstName`, `surName`, `userName` och `passWord`.
 
-### Uppgift 7 ↑ · Inloggning med en JSON-fil
+### Uppgift 8 ↑ · Inloggning med en JSON-fil
 
 Här får du stor frihet i hur du löser uppgiften.
 
 - Använd vanliga JavaScript-objekt med minst egenskaperna `userName` och `passWord`.
 - Skapa en JSON-fil (`www/data/users.json`) med några användare. Se exemplet i slutet av ⭐ [genomgången](mer-om-nodejs.md#objekt-och-filhantering-med-json-i-nodejs-fördjupning). Blir det för svårt kan du skapa en array med användarobjekt direkt i koden eller i en separat modul.
 - Skapa ett formulär där användaren kan logga in med användarnamn och lösenord.
-- Testa användarnamnet och lösenordet från formuläret. Om en användare med rätt lösenord finns i listan eller filen skriver du ut all information om användaren i en EJS-vy. Annars skickar du tillbaka användaren till formuläret.
+- Testa användarnamnet och lösenordet från formuläret. Om en användare med rätt lösenord finns i listan eller filen skriver du ut användarens uppgifter, utom lösenordet, i en EJS-vy. Annars skickar du tillbaka användaren till formuläret.
 - Tänk på säkerheten. Tvätta indata och skriv ut med `<%= ... %>`.
 
 #### Frivillig uppgift för bedömning enligt betygskriterierna C–A
@@ -111,7 +113,7 @@ Här får du stor frihet i hur du löser uppgiften.
 
 **Kort pseudokod för att lägga till nya användare i filen:**
 
-1. Läs in namn, användarnamn och lösenord från formuläret och tvätta datan (`.trim()`, ta bort `\` och HTML-taggar).
+1. Läs in namn, användarnamn och lösenord från formuläret och tvätta datan (`.trim()` och ta bort HTML-taggar).
 2. Läs in JSON-filen med användare till en array (`personArray`) med `fs.readFile()` och `JSON.parse()`.
 3. Skapa ett nytt JavaScript-objekt med egenskaperna `firstName`, `surName`, `userName` och `passWord`.
 4. Lägg till det nya objektet i arrayen (`personArray.push(...)`).
@@ -124,5 +126,9 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^flyttal]: Datorn lagrar decimaltal binärt, så 0.1 kan inte lagras exakt. Om du lägger ihop 0.1 flera gånger kan du till exempel få 1.2000000000000002. Se 📖 [`toFixed()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
 [^numrering]: Uppgiften var numrerad som uppgift 1 i originalet.
+
+[^snedstreck]: Originalet tog även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
+
+[^losenord]: Tidigare skulle även lösenordet skrivas ut. Ett lösenord ska aldrig visas eller sparas i klartext.
 
 [^public]: I projektmallen lämnar `express.static()` bara ut filer i `www/public/`. En mapp som `www/data/` kan därför inte nås direkt via webbläsaren.

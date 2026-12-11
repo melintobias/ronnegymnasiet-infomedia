@@ -322,13 +322,11 @@ Det finns mycket att tänka på när man bygger en säker webbplats. Data från 
 En användare kan skriva in skadlig HTML eller JavaScript i ett formulär, till exempel `<script>...</script>`. Den typen av attack kallas XSS (_cross-site scripting_).
 
 - **Säker utskrift i EJS:** `<%= variabel %>` omvandlar farliga tecken till HTML-entiteter, till exempel blir `<` till `&lt;`. Koden syns som vanlig text på skärmen och körs inte. Använd aldrig `<%- variabel %>` för data från användare!
-- **Ta bort taggar och tecken på servern:** Du kan också rensa strängar i JavaScript. `.trim()` tar bort blanksteg i början och slutet, och `.replace()` kan ta bort omvända snedstreck (`\`) eller HTML-taggar.[^rensa]
+- **Ta bort taggar och tecken på servern:** Du kan också rensa strängar i JavaScript. `.trim()` tar bort blanksteg i början och slutet, och `.replace()` kan ta bort HTML-taggar.[^rensa][^snedstreck]
 
 ```js
 // Tar bort blanksteg i början och slutet
 data = data.trim();
-// Tar bort alla omvända snedstreck (\)
-data = data.replace(/\\/g, '');
 // Tar bort HTML-taggar
 data = data.replace(/<[^>]*>/g, '');
 ```
@@ -375,8 +373,8 @@ app.post('/test', (req, res) => {
     return res.redirect('/');
   }
 
-  // Ta bort blanksteg och omvända snedstreck
-  data = data.trim().replace(/\\/g, '');
+  // Ta bort blanksteg i början och slutet
+  data = data.trim();
   res.render('resultat', { text: data });
 });
 ```
@@ -545,6 +543,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^likhet]: `==` omvandlar datatyperna innan jämförelsen, så `'5' == 5` är sant. Se 📖 [Equality comparisons and sameness på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness).
 
 [^rensa]: Att ta bort taggar räcker inte som enda skydd mot XSS. Skriv alltid ut användardata med `<%= %>`. Se 📖 [OWASP:s vägledning om XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
+
+[^snedstreck]: Originalet tog även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
 
 [^losenord]: Exemplen sparar lösenord i klartext för att visa hur objekt och filer fungerar. I riktiga applikationer sparas bara hashade lösenord. Det tas upp i moment 4.
 
