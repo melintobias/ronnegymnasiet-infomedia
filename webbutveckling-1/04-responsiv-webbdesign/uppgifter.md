@@ -35,7 +35,7 @@ Använd [genomgången](responsiv-webbdesign.md) och svara med egna ord.
 Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-genom-ett-exempel) så att sidan fungerar. Utgå från 💻 [startkoden](kod/responsiv-exempel/startkod/index.html).
 
 - Visa att utseendet ändras med skärmens bredd.
-- Lägg också till regler för skärmar som är minst 1200 pixlar breda.
+- Lägg också till regler för skärmar som är minst 1280 pixlar breda.
 
 ### Uppgift 2 (fördjupning)
 

@@ -92,7 +92,7 @@ Utan särskild instruktion visar många mobiler sidan i ett virtuellt fönster s
 
 ### Kolumner för mobilen
 
-Exemplet bygger ett kolumnsystem med 6 kolumner för mobilen och för skärmar som är minst 768 och 980 pixlar breda. En riktig webbplats behöver ofta fler brytpunkter, till exempel för skärmar bredare än 1200 pixlar, och 12, 16 eller 24 kolumner. Principen är densamma, men exemplet blir lättare att följa.
+Exemplet bygger ett kolumnsystem med 6 kolumner för mobilen och för skärmar som är minst 768 och 980 pixlar breda. En riktig webbplats behöver ofta fler brytpunkter, till exempel för skärmar bredare än 1280 pixlar, och 12, 16 eller 24 kolumner. Principen är densamma, men exemplet blir lättare att följa.
 
 #### main som rutnät
 
@@ -408,7 +408,7 @@ Det här var ett enkelt exempel på responsiv webbdesign. Svårigheten ökar int
 
 ### Brytpunkter
 
-En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter efter var innehållet behöver en ny layout, inte efter en viss enhet. Med mobile first skrivs brytpunkterna med `min-width`, från den minsta till den största. Värdena nedan är samma som i ramverket Bootstrap 5.3.[^brytpunkter] 📖 [Bootstraps brytpunkter](https://getbootstrap.com/docs/5.3/layout/breakpoints/).
+En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter efter var innehållet behöver en ny layout, inte efter en viss enhet. Med mobile first skrivs brytpunkterna med `min-width`, från den minsta till den största. Värdena nedan är samma som i ramverket Bootstrap 6.[^brytpunkter] 📖 [Bootstraps brytpunkter](https://getbootstrap.com/docs/6.0/layout/breakpoints/).
 
 ```css
 /* Grundläge utan media query: mobiler under 576 px */
@@ -421,15 +421,15 @@ En **brytpunkt** är en skärmbredd där layouten ändras. Välj brytpunkter eft
   /* Surfplattor */
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   /* Stora surfplattor och små datorer */
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   /* Datorer */
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1536px) {
   /* Stora skärmar */
 }
 ```
@@ -509,5 +509,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^float]: Före CSS Grid och flexbox byggdes kolumner ofta med `float` och procentbredder, bland annat i äldre versioner av Bootstrap. `float` är i dag avsett för att låta text flyta runt exempelvis en bild.
 [^gap]: Tidiga versioner av specifikationen kallade egenskapen `grid-gap`. Webbläsarna godtar fortfarande `grid-gap` som alias för `gap`. 📖 [MDN om gap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap).
 [^hover]: Originalet visade listan med `nav:hover ul` när muspekaren var över menyn och använde en länk med `href="#"` som knapp. En pekskärm har ingen muspekare och tangentbordet kan inte styra `:hover`, så menyn var svår att använda för många besökare. `popover` stöds av alla moderna webbläsare sedan april 2024. En webbläsare utan stöd visar listan hela tiden.
-[^brytpunkter]: Originalet listade brytpunkter med `max-width` (320, 575, 768, 992 och 1200 pixlar), vilket passar desktop first. Med `max-width` skrivs reglerna för små skärmar i stället över reglerna för större skärmar.
+[^brytpunkter]: Originalet listade brytpunkter med `max-width` (320, 575, 768, 992 och 1200 pixlar), vilket passar desktop first. Med `max-width` skrivs reglerna för små skärmar i stället över reglerna för större skärmar. Därefter följde exemplet Bootstrap 5.3, som har brytpunkterna 576, 768, 992, 1200 och 1400 pixlar.
 [^datorbredd]: En äldre variant av exemplet började tillämpa datorreglerna vid 1280 pixlar. Här används 980 pixlar för att stämma med exempelkoden.
