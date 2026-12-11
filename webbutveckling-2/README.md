@@ -15,7 +15,7 @@ Veckorna och proven följer [kursplaneringen för TE3INF 2026–2027](planering.
 | 43–52 | [3 DOM, API och JavaScript](03-javascript/README.md)                 | Praktiskt prov i JavaScript |
 | 02–07 | [4 Interaktiv grafik med JavaScript](04-interaktiv-grafik/README.md) |                             |
 | 09–16 | [5 SvelteKit och API](05-sveltekit-api/README.md)                    |                             |
-| 17–20 | [6 Slutprojekt](06-egytalk/README.md)                                |                             |
+| 17–20 | [6 Slutprojekt (SvelteKit och EGY Talk)](06-egytalk/README.md)       |                             |
 
 ## Läs mer
 
