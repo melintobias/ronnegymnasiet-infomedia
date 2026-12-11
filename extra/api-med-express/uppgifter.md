@@ -173,8 +173,8 @@ Svaret kan se ut så här:
 {
     "success": true,
     "userInfo": {
-        "firstname": "Julia",
-        "surname": "Mak"
+        "firstName": "Julia",
+        "surName": "Mak"
     },
     "posts": [
         {
@@ -189,8 +189,8 @@ Svaret kan se ut så här:
                     "comment_txt": "Skönt att höra!",
                     "date": "2022-10-27T21:05:10.000Z",
                     "uid": "79a8c722-887a-492a-8f4e-3d5b6c7e8f90",
-                    "firstname": "Eva",
-                    "surname": "Hansson"
+                    "firstName": "Eva",
+                    "surName": "Hansson"
                 }
             ]
         },
@@ -206,8 +206,8 @@ Svaret kan se ut så här:
                     "comment_txt": "Det var det!",
                     "date": "2022-10-21T09:12:44.000Z",
                     "uid": "1180012d-57f3-4dc4-9a1e-0c2f6d1b7a10",
-                    "firstname": "Henrik",
-                    "surname": "Bygren"
+                    "firstName": "Henrik",
+                    "surName": "Bygren"
                 },
                 {
                     "cid": 3,
@@ -215,8 +215,8 @@ Svaret kan se ut så här:
                     "comment_txt": "Håller med.",
                     "date": "2022-10-21T11:30:02.000Z",
                     "uid": "72036e5c-517d-11ed-bdc3-0242ac120002",
-                    "firstname": "Felix",
-                    "surname": "Fellert"
+                    "firstName": "Felix",
+                    "surName": "Fellert"
                 }
             ]
         }
@@ -248,8 +248,8 @@ Början av svaret kan se ut så här:
             "uid": "faffa3ed-da9d-4c31-b2a7-6e8f9a0b1c2d",
             "post_txt": "Jag mår bra i dag",
             "date": "2022-10-27T20:22:34.000Z",
-            "firstname": "Julia",
-            "surname": "Mak",
+            "firstName": "Julia",
+            "surName": "Mak",
             "comments": [
                 {
                     "cid": 1,
@@ -257,8 +257,8 @@ Början av svaret kan se ut så här:
                     "comment_txt": "Skönt att höra!",
                     "date": "2022-10-27T21:05:10.000Z",
                     "uid": "79a8c722-887a-492a-8f4e-3d5b6c7e8f90",
-                    "firstname": "Eva",
-                    "surname": "Hansson"
+                    "firstName": "Eva",
+                    "surName": "Hansson"
                 }
             ]
         },
@@ -267,8 +267,8 @@ Början av svaret kan se ut så här:
             "uid": "1180012d-57f3-4dc4-9a1e-0c2f6d1b7a10",
             "post_txt": "I morgon åker vi till Mallis",
             "date": "2022-10-30T05:12:00.000Z",
-            "firstname": "Henrik",
-            "surname": "Bygren",
+            "firstName": "Henrik",
+            "surName": "Bygren",
             "comments": []
         }
     ]

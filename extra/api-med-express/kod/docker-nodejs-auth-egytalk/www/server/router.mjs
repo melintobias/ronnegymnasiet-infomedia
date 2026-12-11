@@ -146,7 +146,7 @@ async function authenticateUser(userName, password) {
    let connection
    try {
       connection = await connectToDB()
-      const sql = 'SELECT * FROM user WHERE username = ?'
+      const sql = 'SELECT uid, firstname AS firstName, surname AS surName, username AS userName, password FROM user WHERE username = ?'
       const [rows] = await connection.execute(sql, [userName ?? ''])
 
       if (rows.length === 1 && await bcrypt.compare(password ?? '', rows[0].password)) {
@@ -189,13 +189,12 @@ async function getUserFromCookie(token) {
    let connection
    try {
       connection = await connectToDB()
-      const sql = 'SELECT * FROM user WHERE uid = ?'
+      const sql = 'SELECT uid, firstname AS firstName, surname AS surName, username AS userName FROM user WHERE uid = ?'
       const [rows] = await connection.execute(sql, [decodedJWT.uid])
 
       if (rows.length === 1) {
          response.success = true
          response.userInfo = rows[0]
-         delete response.userInfo.password
       }
    } catch (err) {
       console.error(err)
