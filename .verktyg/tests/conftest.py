@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    """Git sätter `GIT_DIR` med flera variabler när en krok körs. Då skulle
+    Git i testerna arbeta mot det riktiga repot i stället för testrepot."""
+    for namn in [n for n in os.environ if n.startswith("GIT_")]:
+        del os.environ[namn]
 
 CONTRIBUTING = """# Bidra
 
