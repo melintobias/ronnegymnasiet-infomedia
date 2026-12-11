@@ -190,7 +190,7 @@ I EJS-formuläret lägger vi till ett dolt fält med token:
 </form>
 ```
 
-När formuläret skickas kontrollerar servern att värdet i formuläret stämmer med värdet i sessionen:
+När formuläret skickas kontrollerar servern att värdet i formuläret stämmer med värdet i sessionen:[^timing]
 
 ```js
 app.post('/klotterplank', (req, res) => {
@@ -245,6 +245,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^cookie]: express-session sätter `httpOnly: true` som standard, medan `sameSite` saknas om du inte anger det. Exemplet med inställningarna är tillagt här. Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
 
 [^proxy]: Bakom en omvänd proxy behöver Express också `app.set('trust proxy', 1)` för att skicka cookies med `secure: true`. Se 📖 [Express behind proxies](https://expressjs.com/en/guide/behind-proxies.html).
+
+[^timing]: Jämförelsen med `!==` avbryts vid första tecknet som skiljer sig, så tiden avslöjar i teorin hur stor del av token som stämmer. I produktion jämförs hemliga värden därför med `crypto.timingSafeEqual()`, som tar lika lång tid oavsett var skillnaden finns. Funktionen kräver två buffertar med samma längd, så kontrollera längden först. Se 📖 [`crypto.timingSafeEqual()`](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b).
 
 [^traversal]: Originalet visade anropet `?vy=../../.env`. `res.render()` lägger till `.ejs` när filnamnet saknar ändelse och kan därför bara visa `.ejs`-filer, till exempel `hemlig.ejs` utanför `views/`. En route som läser filer med `fs.readFile()` eller `res.sendFile()` utifrån parametern kan däremot lämna ut `.env` eller `/etc/passwd`.
 
