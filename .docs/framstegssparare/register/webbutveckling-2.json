@@ -949,17 +949,18 @@
               "id": "webbutveckling-2/03-javascript/javascript-och-api/json-formatter",
               "titel": "JSON Formatter",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "utgår",
               "källor": [
                 {
                   "titel": "Källa",
                   "url": "https://chromewebstore.google.com/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa"
                 },
                 {
-                  "titel": "Hänvisning i materialet",
-                  "fil": "webbutveckling-2/03-javascript/js-api.md"
+                  "titel": "Ärende #137",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/137"
                 }
-              ]
+              ],
+              "anteckning": "Tillägget blev stängd källkod i april 2026 och visas inte längre i Chrome Web Store. Hänvisningen är struken enligt beslutet i #137. Firefox och Chromium kan själva visa JSON formaterat."
             },
             {
               "id": "webbutveckling-2/03-javascript/javascript-och-api/ett-separat-dokument",
