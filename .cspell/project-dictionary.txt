@@ -166,6 +166,7 @@ mappnamn
 Marcotte
 mbstring
 mediafiler
+mergesort
 Mergesorts
 Mindstorms
 mittentalet
@@ -197,6 +198,7 @@ routeparametrar
 siddelar
 Tacho
 Tricentis
+VisuAlgo
 Óliver
 omritning
 operationskoder
