@@ -63,8 +63,8 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
 
 ### Uppgift 4: Git, GitHub och produktionsflöde (TE)
 
-1. Skapa ett repo på GitHub med namnet `wsp_m0`.
-2. Skapa ett lokalt Git-repo i VS Code för ditt Docker-projekt, baserat på 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic), och koppla det till `wsp_m0`.
+1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
+2. Skapa ett lokalt Git-repo i VS Code för ditt Docker-projekt, baserat på 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic), och koppla det till `wsp-m0`.
 3. Klona projektet till din webbserver. Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
 4. Skapa en utvecklingsgren med namnet `dev`:
 
