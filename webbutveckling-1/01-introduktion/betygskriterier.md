@@ -17,19 +17,10 @@ taggar: [gy25, bedömning]
 
 _Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läraren gör en sammantagen bedömning av dina kunskaper på nivå 1 med stöd av kriterierna för ämnet webbutveckling. För ett godkänt betyg måste alla kriterier för E vara uppfyllda. 🌐 [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
-
-| Område | E | C | A |
-| --- | --- | --- | --- |
-| Webbens betydelse och funktion | Godtagbara kunskaper | Goda kunskaper | Mycket goda kunskaper |
-| Webblösningar anpassade till syfte, användare och tillgänglighet | Viss anpassning | God anpassning | Mycket god anpassning |
-| Planering och genomförande av webbprojekt | Viss säkerhet | Säkerhet | God säkerhet |
-| Utvärdering av arbetsprocess och resultat | Enkla omdömen | Utvecklade omdömen | Välutvecklade omdömen |
-| Etiska överväganden | Viss säkerhet | Säkerhet | God säkerhet |
-| Lagar och andra bestämmelser inom webbutveckling | Arbetar enligt bestämmelserna | Arbetar enligt bestämmelserna | Arbetar enligt bestämmelserna |
-
-Betyget D innebär att kunskaperna sammantaget ligger mellan C och E. För B ligger de sammantaget mellan A och C.
+Kursen motsvarar Webbutveckling nivå 1 (WEBB1000X) i Gy25. Betygskriterierna gäller ämnet webbutveckling som helhet. Läraren gör en sammantagen bedömning av dina kunskaper på nivån och sätter det betyg som bäst motsvarar dem. Alla kriterier för E måste vara uppfyllda för ett godkänt betyg.[^tabell] Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+
+[^tabell]: Tidigare återgav dokumentet betygskriterierna i en tabell. Nu hänvisar det till Skolverkets ämnesplan, så att kriterierna alltid är aktuella.

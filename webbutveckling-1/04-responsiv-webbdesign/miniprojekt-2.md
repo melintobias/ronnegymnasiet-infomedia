@@ -41,33 +41,7 @@ Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
 
 ## Bedömning
 
-Bedömningen utgår från kunskapskraven för Webbutveckling 1 i den äldre ämnesplanen (Gy11).[^gy11] Skillnaderna mellan nivåerna står i fetstil.
-
-### Historia, betydelse, terminologi och funktion
-
-- **E:** Eleven beskriver **översiktligt** grundläggande tekniker som webben bygger på och använder **med viss säkerhet enkel** terminologi inom området.
-- **C:** Eleven beskriver **utförligt** grundläggande tekniker som webben bygger på och använder **med viss säkerhet** terminologi inom området.
-- **A:** Eleven beskriver **utförligt och nyanserat** grundläggande tekniker som webben bygger på och använder **med säkerhet** terminologi inom området.
-
-### Planering, dokumentation och utvärdering
-
-- **E och C:** När eleven samråder med handledare bedömer hon eller han **med viss säkerhet** den egna förmågan och situationens krav.
-- **A:** När eleven samråder med handledare bedömer hon eller han **med säkerhet** den egna förmågan och situationens krav.
-
-### Tekniker för att bygga webbplatser
-
-- **E och C:** Projektet omfattar **några** av de grundläggande teknikerna för märkspråk och stilmallar.
-- **A:** Projektet omfattar **flera** av de grundläggande teknikerna för märkspråk och stilmallar.
-
-### Standarder och praxis
-
-- **E:** Eleven utvecklar kod som med **tillfredsställande** resultat följer standarder. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. Eleven testar produkten **i några webbläsare** och vidtar **några enkla åtgärder** för att åstadkomma snabb överföring av bilder och andra mediefiler. Webbplatsen följer med **tillfredsställande** resultat grundläggande principer för tillgänglighet.
-- **C:** Eleven utvecklar kod som med **tillfredsställande** resultat följer standarder. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. **Eleven kontrollerar detta med några tester.** Eleven testar produkten **på flera plattformar, inklusive traditionella datorer och mobila enheter**, och vidtar **några åtgärder** för att åstadkomma snabb överföring av bilder och andra mediefiler. Webbplatsen följer med **tillfredsställande** resultat grundläggande principer för tillgänglighet, **och eleven kontrollerar detta med några automatiserade tester**.
-- **A:** Eleven utvecklar kod som med **gott** resultat följer standarder. Produkten är av tillfredsställande kvalitet och följer etablerad god praxis. **Eleven kontrollerar detta både manuellt och med flera tester.** Eleven testar produkten **på flera plattformar, inklusive traditionella datorer och mobila enheter**, **optimerar** bilder och andra mediefiler för snabb överföring **och vidtar åtgärder för att minska antalet överföringar per sida**. Webbplatsen följer med **gott** resultat grundläggande principer för tillgänglighet, **och eleven kontrollerar detta med automatiserade tester och simuleringar**.
-
-### Applikationsarkitektur
-
-Eleven bygger en webbplats där design och layout huvudsakligen styrs med stilmallar. Kravet är detsamma för E, C och A och ingår i bedömningen av tekniker för att bygga webbplatser.
+Miniprojektet bedöms mot betygskriterierna för Webbutveckling nivå 1 (WEBB1000X).[^gy11] Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -75,4 +49,4 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^gy11]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 1 (WEUWEB01). Matrisen följer den äldre ämnesplanen. Delarna om webbens historia och påverkan på samhället bedöms inte i miniprojektet. Ämnesplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället nivån Webbutveckling 1 (WEBB1000X) och bedöms mot betygskriterierna i 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
+[^gy11]: Tidigare utgick bedömningen från en matris med kunskapskraven för kursen Webbutveckling 1 (WEUWEB01) i den äldre ämnesplanen, Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). Delarna om webbens historia och påverkan på samhället bedömdes inte i miniprojektet.
