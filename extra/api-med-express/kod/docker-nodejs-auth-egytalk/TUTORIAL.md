@@ -8,7 +8,7 @@ Den här tutorialen går igenom en Node.js-applikation som använder `bcryptjs` 
 
 Gå till katalogen `www/server` och kopiera `.env.example` till `.env`:
 
-```plaintext
+```dotenv
 DB_HOST="mariadb"
 DB_NAME="egytalk"
 DB_USER="egytalk"
@@ -301,4 +301,4 @@ res.cookie('jwt', token, { ...cookieOptions, maxAge: 4 * 60 * 60 * 1000 })
 
 Tutorialen har visat hur `bcryptjs` hashar lösenord, hur `jsonwebtoken` skapar och verifierar en JWT och hur en cookie håller användaren inloggad i en Express-applikation.
 
-[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. [Bun](https://bun.sh/) och [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Materialet använder npm eftersom det följer med Node.js.
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 📖⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Materialet använder npm eftersom det följer med Node.js.
