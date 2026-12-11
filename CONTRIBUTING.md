@@ -6,13 +6,13 @@ Har du förslag på hur kursmaterialet kan förbättras? Skapa ett ärende eller
 
 ## Katalogstruktur
 
-En vanlig sökväg för ett moment är `<kurs>/<nn>-<moment>/`, till exempel `webbutveckling-1/02-html-grunder/`.
+En vanlig sökväg för ett moment är `<kurs>/<nn>-<moment>/`, till exempel `webbutveckling-1/02-html-grunder/`. En kurs som kan läsas på flera sätt delas i spår: `<kurs>/<spår>/<nn>-<moment>/`, till exempel `webbserverprogrammering-1/nodejs/02-mer-om-nodejs/`. Varje spår har en `README.md` som listar spårets moment.
 
 ### Moment
 
-Ge varje momentkatalog ett tvåsiffrigt nummerprefix, som i `01-formular-och-php`. Stäm av nya momentnummer före första commit. Använd momentkatalogens fullständiga namn för dess bildkatalog under `<kurs>/.img/`.
+Ge varje momentkatalog ett tvåsiffrigt nummerprefix, som i `01-formular-och-php`. Stäm av nya momentnummer före första commit. Använd momentkatalogens fullständiga namn för dess bildkatalog under `<kurs>/.img/`. Spåren delar kursens bildkatalog.
 
-Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/moment-readme.md). Momentöversikten skrivs utan frontmatter.
+Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/moment-readme.md). Momentöversikten skrivs utan frontmatter. I ett spår står spårets namn före momentnumret i metadataraden, som i `_Webbserverprogrammering 1 · Node.js · Moment 2 · Mer om Node.js_`.
 
 ### Extra
 
@@ -65,7 +65,7 @@ taggar: [html, semantik]
 _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 ```
 
-- Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`. Skriv momentnumret utan inledande nolla i den synliga raden.
+- Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`, även i ett spår. Skriv momentnumret utan inledande nolla i den synliga raden. Kursens och momentets namn i raden är huvudrubrikerna i deras `README.md`.
 - Kursplaneringen använder `typ: planering` och utelämnar `moment` eftersom den gäller hela kursen.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
@@ -73,7 +73,7 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 
 ### Läs mer
 
-Samla kompletterande länkar under `## Läs mer`. Lägg länkar som gäller hela momentet i momentets `README.md`. Lägg länkar som gäller ett enskilt dokument sist i dokumentet, före eventuella fotnoter. Inled det avsnittet med en hänvisning till momentets `README.md`.
+Samla kompletterande länkar under `## Läs mer`. Lägg länkar som gäller hela momentet i momentets `README.md`. Lägg länkar som gäller ett enskilt dokument sist i dokumentet, före eventuella fotnoter. Har momentets `README.md` ett `Läs mer`, inled avsnittet med en hänvisning dit.
 
 ```markdown
 ## Läs mer
@@ -135,7 +135,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 - Märk inte länkar i rubriker, eftersom markören ändrar rubrikens ankare. Märk inte heller bilder, fotnotshänvisningar, länkar i metadataraden eller adresser till `localhost`.
 - Markera exempel som eleven bör testa själv med 🛠️ i rubriken och förklara markeringen i dokumentets inledning.
 
-Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån adressen. Kör `python .verktyg/lankmarkorer.py <fil>` från repots rot och granska resultatet, särskilt ⭐ och gränsen mellan 📖 och 🌐. Med `--check` listar skriptet omärkta länkar utan att ändra något.
+Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån adressen. Kör `python .verktyg/lankmarkorer.py <fil>` från repots rot och granska resultatet, särskilt ⭐ och gränsen mellan 📖 och 🌐. Med `--check` listar skriptet omärkta länkar utan att ändra något. Kontrollen körs före varje push.
 
 ## Konventioner
 
@@ -158,7 +158,7 @@ Använder materialet ett verktyg med vanliga alternativ, till exempel en paketha
 
 ## Framstegsspårare
 
-Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med titel och antingen repofil eller URL. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`.
+Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med `titel` och antingen `fil` (sökväg från repots rot) eller `url`. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`.
 
 | `läge` | Betydelse |
 |---------|-----------|
@@ -254,9 +254,23 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 
 Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. Pusha inte när någon av dem misslyckas. Lägg till nya kontroller i listan.
 
-Kör `uvx prek install --hook-command "uvx prek"` en gång per klon. Kommandot registrerar git-krokar som kör CSpell vid varje commit och push, även i worktrees. En push stoppas när kontrollen misslyckas.
+Kör `uvx prek install --hook-command "uvx prek"` en gång per klon. Kommandot registrerar git-krokar som kör CSpell vid varje commit och samtliga kontroller vid varje push, även i worktrees. En push stoppas när en kontroll misslyckas.
 
 - `uvx prek run --all-files` stavningskontrollerar prosan i Markdown-filerna med CSpell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
+- `uvx prek run --all-files --hook-stage pre-push` kör CSpell och skripten i [`.verktyg/`](.verktyg/). De läser bara filer som Git spårar, så lägg till nya filer med `git add` innan du kör dem. Varje skript kan också köras för sig med `python .verktyg/<skript>.py`.
+
+| Skript | Kontrollerar |
+|--------|--------------|
+| `lankmarkorer.py --check` | [`Länkmarkörer`](#länkmarkörer) |
+| `interna_lankar.py` | Relativa länkar och ankare enligt [`Konventioner`](#konventioner) |
+| `metadata.py` | [`Metadata`](#metadata) |
+| `las_mer.py` | [`Läs mer`](#läs-mer) |
+| `register.py` | [Registret](#framstegsspårare) mot filerna i repot |
+| `oversikter.py` | Kurs-, spår- och momentöversikter enligt [`Katalogstruktur`](#katalogstruktur) |
+| `namn.py` | Katalognamn och bildernas placering |
+| `commits.py` | Commitmeddelanden enligt [`Commits`](#commits) |
+
+Skriptens tester ligger i `.verktyg/tests/` och körs med `pytest` när något i `.verktyg/` ändras. Ändras en regel i det här dokumentet ska motsvarande skript och test ändras i samma commit.
 
 GitHub Actions kör samma kontroller för varje push och pull request.
 
