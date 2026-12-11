@@ -24,7 +24,7 @@ Momentet repeterar grunderna i Java från Programmering 1 och avslutas med en di
 - 🎞️ [ArrayList](https://youtu.be/TxlQ0Jc3uSo) visar hur du använder listklassen `ArrayList`.
 - 🎞️ [HashMap](https://youtu.be/zQCaVOyczKY) visar hur du lagrar par av nycklar och värden i en `HashMap`.
 - 🎞️ [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar hur du laddar upp och klonar ett Eclipseprojekt med Git och GitHub.
-- 🎞️ [Länkade listor och grafteori](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista som fördjupar [Länkade listor](lankade-listor.md) och [Grafteori](grafteori.md).
+- 🎞️⭐ [Länkade listor och grafteori](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista som fördjupar [Länkade listor](lankade-listor.md) och [Grafteori](grafteori.md).
 
 ### Dokument
 

@@ -518,7 +518,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 ### Filmer
 
-- 🎞️ [Grafteori i praktiken](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista med filmer om länkade listor och grafteori.
+- 🎞️⭐ [Grafteori i praktiken](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista med filmer om länkade listor och grafteori.
 
 [^skelett]: Originalets skelett innehöll metoderna `setVisited`, `isVisited`, `allVisited` och `setAllUnVisited` två gånger, och metoderna hette `removVertex` och `removerEdge`. Dubbletterna är borttagna och namnen rättade till `removeVertex`, `removeEdge` och `setAllUnvisited`.
 
