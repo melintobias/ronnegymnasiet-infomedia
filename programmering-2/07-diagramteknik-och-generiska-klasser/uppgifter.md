@@ -23,14 +23,13 @@ Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teo
 
 1. Vad står UML för, och vad visar ett klassdiagram?
 2. Beskriv generalisering, association, delad aggregation och komposition. Förklara symbolerna du använder.
-3. Rita ett klassdiagram över klasserna i figuren.[^canvas] Utgå från spelprojektet i moment 6 och visa var bibliotekets `GameScreen` passar in. Förklara varför du valt varje relation.
+3. Rita ett klassdiagram över klasserna i figuren.[^canvas] Utgå från spelprojektet i moment 6 och förklara varför du valt varje relation.
 4. Vad är en generisk klass? Ge ett exempel och förklara vad klassens typparameter används till.
 
 ```mermaid
 classDiagram
     class GameMain
-    class JFrame
-    class Canvas
+    class GameScreen
     class Entity {
         <<abstract>>
     }
@@ -74,4 +73,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [Object.toString](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()) beskriver vad en objektrepresentation ska innehålla.
 - 📖 [PrintStream.println](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/PrintStream.html#println(java.lang.Object)) beskriver hur ett objekt omvandlas till text vid utskrift.
 
-[^canvas]: I originalets figur var `Canvas` kursiv, vilket i UML betyder att klassen är abstrakt. 📖 [`java.awt.Canvas`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Canvas.html) är en konkret klass. `Image` och `Entity` är abstrakta.
+[^canvas]: Originalets figur visade `JFrame` och `Canvas` i stället för `GameScreen`, som kapslar in fönstret i spelprojektet. `Canvas` var dessutom kursiv, vilket i UML betyder att klassen är abstrakt, men 📖 [`java.awt.Canvas`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Canvas.html) är en konkret klass. `Image` och `Entity` är abstrakta.
