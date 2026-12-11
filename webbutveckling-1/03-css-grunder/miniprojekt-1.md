@@ -54,7 +54,7 @@ Skriv HTML-kod i filen `about.html` och nya CSS-regler så att sidan ser ut som 
 
 ## Uppgift 4
 
-Validera HTML-koden med 🌐 [Nu Html Checker](https://validator.w3.org/nu/) och CSS-koden med 🌐 [W3C:s CSS-validering](https://jigsaw.w3.org/css-validator/). Rätta de fel som verktygen hittar. Även den HTML-kod som redan är skriven innehåller ett par medvetna fel.
+Validera HTML-koden med 🌐 [Nu Html Checker](https://validator.w3.org/nu/) och CSS-koden med 🌐 [W3C:s CSS-validering](https://jigsaw.w3.org/css-validator/). Rätta de fel och varningar som verktygen hittar. Även den HTML-kod som redan är skriven innehåller ett par medvetna fel.
 
 Skriv en kommentar i koden vid varje fel du rättar i kod som du inte har skrivit själv. Beskriv felet och förklara varför det uppstår.
 
