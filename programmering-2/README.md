@@ -11,7 +11,7 @@ Veckorna och proven följer [kursplaneringen för 2025–2026](planering.md).
 | Vecka | Moment | Prov |
 | --- | --- | --- |
 | 34–35 | [1 Repetition av Java](01-repetition-av-java/README.md) | Diagnos (vecka 37) |
-| 35–39 | [11 Robotprogrammering med LEGO Mindstorms](11-robotics-med-lego-mindstorms/README.md) | |
+| 35–39 | [11 Robotik med Lego Mindstorms](11-robotik-med-lego-mindstorms/README.md) | |
 | 36–38 | [2 Spelprogrammering del 1](02-spelprogrammering-del-1/README.md) | |
 | 39–41 | [3 Objektorienterad programmering del 1](03-objektorienterad-programmering-del-1/README.md) | |
 | 42 | [4 Miniprojekt 1](04-miniprojekt-1/README.md) | |

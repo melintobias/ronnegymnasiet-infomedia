@@ -237,7 +237,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `repetition-av-java` | `rep` |
 | `repetitionssatser` | `loop` |
 | `responsiv-webbdesign` | `resweb` |
-| `robotics-med-lego-mindstorms` | `robot` |
+| `robotik-med-lego-mindstorms` | `robot` |
 | `sakerhet` | `sak` |
 | `sass` | `sass` |
 | `selektioner-och-felhantering` | `sel` |

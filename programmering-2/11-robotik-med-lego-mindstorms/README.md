@@ -1,4 +1,4 @@
-# Robotics med Lego Mindstorms
+# Robotik med Lego Mindstorms
 
 _Programmering 2 · Moment 11 · Moment_
 
@@ -6,7 +6,7 @@ Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med leJOS
 
 ## Innehåll
 
-- [Robotik med Lego Mindstorms](robotics-med-lego-mindstorms.md) (genomgång)
+- [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) (genomgång)
 
 ## Läs mer
 

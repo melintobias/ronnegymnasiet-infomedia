@@ -1,7 +1,7 @@
 ---
 titel: Robotik med Lego Mindstorms
 kurs: programmering-2
-moment: 11-robotics-med-lego-mindstorms
+moment: 11-robotik-med-lego-mindstorms
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [java, robotik, lejos, lego-mindstorms, ev3, sensorer, motorer]
 
 # Robotik med Lego Mindstorms
 
-_Programmering 2 · Moment 11 · Robotics med Lego Mindstorms · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 > [!NOTE]
 > Det här är äldre material. Lego slutade sälja Mindstorms vid utgången av 2022.[^mindstorms] Du behöver en Lego Mindstorms EV3 och leJOS EV3 0.9.1-beta för att köra exemplen.
@@ -59,7 +59,7 @@ Bygg först en robot efter beskrivningen nedan. Då är det lättare att följa 
 > [!IMPORTANT]
 > Det är viktigt att veta vilka portar du använder när du programmerar.
 
-![En TRACK3R byggd på EV3-enheten. IR-sensorn sitter framtill och en pil pekar på ljussensorn bredvid den.](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-track3r-sensorer.png)
+![En TRACK3R byggd på EV3-enheten. IR-sensorn sitter framtill och en pil pekar på ljussensorn bredvid den.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-track3r-sensorer.png)
 
 ## Installera programvaran
 
@@ -76,16 +76,16 @@ Bygg först en robot efter beskrivningen nedan. Då är det lättare att följa 
 1. Starta Eclipse och stäng välkomstskärmen.
 2. Välj **Help → Install New Software…**. Klistra in `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3` i rutan **Work with**, som bilden visar, och klicka på **Add…**.[^tillagg]
 
-   ![Eclipses fönster Install med adressen till leJOS-tillägget i rutan Work with, knappen Add och det markerade alternativet leJOS EV3 Support.](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-eclipse-installera.png)
+   ![Eclipses fönster Install med adressen till leJOS-tillägget i rutan Work with, knappen Add och det markerade alternativet leJOS EV3 Support.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-installera.png)
 
 3. Markera **leJOS EV3 Support** i samma fönster.
 4. Klicka på **Next >** och godkänn allt tills installationen är klar. Eclipse behöver sedan startas om.
 5. Öppna inställningarna (**Preferences**) under menyn **Window**. Välj **leJOS EV3** i den vänstra rutan.
 6. Klicka på **Browse…** bredvid rutan **EV3_HOME**. Välj katalogen som du packade upp i steg 2 under [Hämta leJOS](#hämta-lejos). Se bilderna nedan.
 
-   ![Inställningarna för leJOS EV3 i Eclipse. EV3_HOME pekar på katalogen leJOS_EV3_0.9.1-beta, rutorna Run Tools in separate JVM, Connect to named brick och Run program after upload är markerade och namnet är 10.0.1.1.](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-eclipse-ev3-home.png)
+   ![Inställningarna för leJOS EV3 i Eclipse. EV3_HOME pekar på katalogen leJOS_EV3_0.9.1-beta, rutorna Run Tools in separate JVM, Connect to named brick och Run program after upload är markerade och namnet är 10.0.1.1.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-ev3-home.png)
 
-   ![Ett fönster i filhanteraren där katalogen leJOS_EV3_0.9.1-beta är markerad.](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-lejos-katalog.png)
+   ![Ett fönster i filhanteraren där katalogen leJOS_EV3_0.9.1-beta är markerad.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-lejos-katalog.png)
 
 7. Markera kryssrutorna och fyll i `10.0.1.1` som bilden ovan visar.
 
@@ -107,14 +107,14 @@ Använd den medföljande sladden i stället för Bluetooth. Koppla ena änden ti
 1. Skapa ett nytt leJOS-projekt. Välj **File → New → Project…**, öppna katalogen **leJOS EV3** och välj **leJOS EV3 Project**. Ge projektet ett lämpligt namn.
 2. Se till att **JavaSE-1.8** är valt.[^java8]
 
-   ![Dialogrutan New LeJOS EV3 Project med JavaSE-1.8 valt som körmiljö och texten ”Alternativt byt till JDK1.8 här” vid alternativet för en projektspecifik JRE.](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-nytt-projekt.png)
+   ![Dialogrutan New LeJOS EV3 Project med JavaSE-1.8 valt som körmiljö och texten ”Alternativt byt till JDK1.8 här” vid alternativet för en projektspecifik JRE.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-nytt-projekt.png)
 
 3. Skapa en ny klass, här `LeJosMotorTest.java`, och kopiera in koden nedan. Kontrollera att motorerna är kopplade till rätt portar på EV3. Det är lättast att ändra i koden.
 4. Anslut datorn till EV3 med den medföljande sladden.
 5. Välj **Run As → LeJOS EV3 Program**. Om det inte fungerar kan du välja **Run Configurations…**. Be läraren eller en kamrat om hjälp med rätt inställningar.
 6. När programmet förs över visar displayen bilden nedan. När överföringen är klar försvinner bilden. Dra då ut sladden från EV3.
 
-   ![EV3-enhetens display med Java-maskoten och texten Wait a second….](../.img/11-robotics-med-lego-mindstorms/robotics-med-lego-mindstorms-ev3-display.png)
+   ![EV3-enhetens display med Java-maskoten och texten Wait a second….](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-ev3-display.png)
 
 #### LeJosMotorTest.java
 
