@@ -885,17 +885,18 @@
           "id": "extra/git/skolans-gitea",
           "titel": "Skolans Gitea",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "utgår",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://gitea.egyweb.se"
             },
             {
-              "titel": "Hänvisning i materialet",
-              "fil": "extra/git/README.md"
+              "titel": "Ärende #137",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/137"
             }
-          ]
+          ],
+          "anteckning": "Domänen gitea.egyweb.se finns inte längre i DNS (kontrollerat 2026-12-11), och Wayback Machine har kopior fram till mars 2025. Länken är struken enligt beslutet i #137."
         }
       ]
     },

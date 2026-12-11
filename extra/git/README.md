@@ -12,7 +12,3 @@ _Extra · Git, Gitea och GitHub_
 ### Filmer
 
 - [Filmer om Git](../../webbutveckling-1/05-versionshantering/README.md#filmer) innehåller en genomgång om Git med SSH-nyckel som även tar upp Gitea.
-
-### Externa resurser
-
-- 💻 [Skolans Gitea](https://gitea.egyweb.se) är skolans tjänst för Git-repon.
