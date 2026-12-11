@@ -304,7 +304,7 @@ Om du installerar en annan Linuxdistribution ska du först ta bort den gamla sta
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer) i gruppens `README.md`.
 
 ### Filmer
 

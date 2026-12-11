@@ -81,6 +81,12 @@ Samla kompletterande länkar under `## Läs mer`. Lägg länkar som gäller hela
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 ```
 
+I dokument under `extra/<grupp>/` gäller hänvisningen gruppen:
+
+```markdown
+Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer) i gruppens `README.md`.
+```
+
 Länka till momentets egna dokument under `Läs mer` endast när länken pekar på ett visst avsnitt. Dokumenten listas redan i momentets `README.md`. Gruppera länkarna under rubriker på nivå tre i följande ordning. Utelämna tomma grupper.
 
 1. `Filmer`

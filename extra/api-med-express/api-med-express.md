@@ -1285,7 +1285,7 @@ JWT:n i sig gäller fortfarande tills den går ut. Därför är det viktigt att 
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer) i gruppens `README.md`.
 
 ### Externa resurser
 
