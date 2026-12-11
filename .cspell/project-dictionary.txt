@@ -196,6 +196,7 @@ routeparameter
 routeparametrar
 siddelar
 Tacho
+Tricentis
 Óliver
 omritning
 operationskoder

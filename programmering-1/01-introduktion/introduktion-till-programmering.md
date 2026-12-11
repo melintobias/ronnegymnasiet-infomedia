@@ -416,8 +416,7 @@ Den stora fördelen är att du kan ställa följdfrågor om det du vill ha bätt
 Det finns många AI-tillägg till utvecklingsmiljöer. De är mycket användbara i större projekt eftersom de utgår från koden i projektet när de ger förslag, och det är smidigt att ha verktyget där du programmerar. Några exempel:
 
 - 📖 [GitHub Copilot](https://docs.github.com/en/copilot), även 🌐 [för Eclipse](https://marketplace.eclipse.org/content/github-copilot)
-- 🌐 [Gemini Code Assist](https://codeassist.google)
-- 🌐 [Tabnine](https://www.tabnine.com)
+- 🌐 [Google Antigravity](https://antigravity.google/), en egen utvecklingsmiljö med inbyggda AI-agenter[^ai-tillagg]
 - 🌐 [Devin Desktop](https://devin.ai/desktop), tidigare Windsurf och Codeium
 
 **Använd dem med försiktighet i början.** Verktygen föreslår hela tiden färdig kod, och det kan hämma lärandet. Det är just att skriva koden själv som ger dig förståelsen. Låt inte AI göra det du ska göra.
@@ -429,6 +428,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Externa resurser
 
 - 📖 [Java Virtual Machine Technology Overview](https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html): Oracles beskrivning av hur JVM kör och optimerar byteskod.
+
+[^ai-tillagg]: Tidigare tog listan upp Gemini Code Assist och Tabnine. Google slutade den 18 juni 2026 att erbjuda Gemini Code Assist till privatpersoner och hänvisar i stället till Antigravity. Tricentis köpte Tabnine i juli 2026, och tabnine.com leder numera till Tricentis produktsida. Se 📖 [Google om avvecklingen av Gemini Code Assist](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) och 🌐 [Tricentis om köpet av Tabnine](https://www.tricentis.com/news/tricentis-acquires-tabnine).
 
 [^bytecode]: Talen är JVM:s operationskoder, till exempel 21 för `iload` och 96 för `iadd`, följda av numret på variabeln. Byteskoden är egentligen inte maskinkod för processorn, men principen är densamma. 📖 [The Java Virtual Machine Specification, kapitel 6](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html).
 
