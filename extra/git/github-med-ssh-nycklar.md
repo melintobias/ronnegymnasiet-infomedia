@@ -26,27 +26,27 @@ Skriv kommandona i Bash: terminalen i Linux och macOS eller Git Bash i Windows. 
 1. Skapa nyckeln. Byt ut e-postadressen mot din egen:
 
    ```bash
-   ssh-keygen -t ed25519 -C "din.adress@example.com"
+   ssh-keygen -t ecdsa -b 384 -C "din.adress@example.com"
    ```
 
-2. Tryck på Enter för att spara nyckeln på standardplatsen `~/.ssh/id_ed25519`. Katalogen `.ssh` i hemkatalogen skapas om den saknas.
+2. Tryck på Enter för att spara nyckeln på standardplatsen `~/.ssh/id_ecdsa`. Katalogen `.ssh` i hemkatalogen skapas om den saknas.
 
 3. Ange en lösenfras och upprepa den, eller tryck på Enter två gånger för att hoppa över den. En lösenfras skyddar nyckeln om någon kommer åt din dator.[^agent]
 
    Utskriften ser ungefär ut så här:
 
    ```text
-   Generating public/private ed25519 key pair.
-   Enter file in which to save the key (/home/elev/.ssh/id_ed25519):
+   Generating public/private ecdsa key pair.
+   Enter file in which to save the key (/home/elev/.ssh/id_ecdsa):
    Enter passphrase (empty for no passphrase):
    Enter same passphrase again:
-   Your identification has been saved in /home/elev/.ssh/id_ed25519
-   Your public key has been saved in /home/elev/.ssh/id_ed25519.pub
+   Your identification has been saved in /home/elev/.ssh/id_ecdsa
+   Your public key has been saved in /home/elev/.ssh/id_ecdsa.pub
    The key fingerprint is:
-   SHA256:azDUwNUsxqjVV1F4MHKi78ODbwd3bpcRn0JY79JpzAQ din.adress@example.com
+   SHA256:3qV62QaBDeL7G0EetmYZfLDDfJfsrdSDM4QimUr5EMk din.adress@example.com
    ```
 
-   `id_ed25519` är den privata nyckeln, som du aldrig delar. `id_ed25519.pub` är den publika nyckeln, som du lägger in på GitHub.[^rsa]
+   `id_ecdsa` är den privata nyckeln, som du aldrig delar. `id_ecdsa.pub` är den publika nyckeln, som du lägger in på GitHub.[^rsa]
 
 📖 [GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 
@@ -64,7 +64,7 @@ Skriv in raderna nedan. Om din nyckel har ett annat filnamn ändrar du raden `Id
 Host github.com
   HostName github.com
   User git
-  IdentityFile ~/.ssh/id_ed25519
+  IdentityFile ~/.ssh/id_ecdsa
   IdentitiesOnly yes
 ```
 
@@ -76,18 +76,18 @@ Spara med Ctrl+O och Enter och stäng nano med Ctrl+X. Inställningarna gör att
 
    | System | Kommando |
    | --- | --- |
-   | Windows (Git Bash) | `clip < ~/.ssh/id_ed25519.pub` |
-   | macOS | `pbcopy < ~/.ssh/id_ed25519.pub` |
-   | Linux | Kör `cat ~/.ssh/id_ed25519.pub`. Markera raden och kopiera med Ctrl+Shift+C. |
+   | Windows (Git Bash) | `clip < ~/.ssh/id_ecdsa.pub` |
+   | macOS | `pbcopy < ~/.ssh/id_ecdsa.pub` |
+   | Linux | Kör `cat ~/.ssh/id_ecdsa.pub`. Markera raden och kopiera med Ctrl+Shift+C. |
 
-   Nyckeln är en enda rad som börjar med `ssh-ed25519` och slutar med din e-postadress.
+   Nyckeln är en enda rad som börjar med `ecdsa-sha2-nistp384` och slutar med din e-postadress.
 
 2. Gå till GitHub. Klicka på din profilbild uppe till höger och välj **Settings**.
 3. Välj **SSH and GPG keys** under **Access** i menyn till vänster och klicka på **New SSH key**.
 4. Skriv i **Title** vilken dator nyckeln hör till, till exempel *Bärbar skoldator*. Låt **Key type** vara *Authentication Key* och klistra in nyckeln i **Key**.
 5. Klicka på **Add SSH key**. GitHub kan be dig bekräfta med ditt lösenord.
 
-   ![GitHubs formulär Add new SSH Key med titeln Bärbar skoldator, nyckeltypen Authentication Key och en publik ed25519-nyckel i fältet Key.](../.img/git/github-med-ssh-nycklar-ny-nyckel.png)
+   ![GitHubs formulär Add new SSH Key med titeln Bärbar skoldator, nyckeltypen Authentication Key och en publik ECDSA-nyckel i fältet Key.](../.img/git/github-med-ssh-nycklar-ny-nyckel.png)
 
 📖 [GitHub om att lägga till en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
@@ -136,5 +136,5 @@ Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer
 - 📖 [GitHub om SSH-felsökning](https://docs.github.com/en/authentication/troubleshooting-ssh) går igenom vanliga fel, till exempel *Permission denied (publickey)*.
 
 [^agent]: Med lösenfras behöver du skriva den när nyckeln används. En ssh-agent kan komma ihåg lösenfrasen så att du bara anger den en gång per inloggning; se 📖 [GitHub om lösenfraser](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases).
-[^rsa]: Äldre guider skapar RSA-nycklar med `ssh-keygen -t rsa`. GitHubs guide anger numera ECDSA-nycklar med `ssh-keygen -t ecdsa -b 384` och `-t rsa -b 4096` för system utan stöd för ECDSA. GitHub tar fortfarande emot Ed25519-nycklar, som ger korta nycklar. Se 📖 [GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) och 📖 [GitHub om befintliga SSH-nycklar](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys).
+[^rsa]: GitHubs guide anger ECDSA-nycklar med kurvan P-384 och `ssh-keygen -t rsa -b 4096` för system som saknar stöd för ECDSA. Äldre guider skapar RSA-nycklar med `ssh-keygen -t rsa`. Tidigare använde den här guiden Ed25519-nycklar (`ssh-keygen -t ed25519`). GitHub tar fortfarande emot dem. Se 📖 [GitHub om att skapa en SSH-nyckel](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) och 📖 [GitHub om befintliga SSH-nycklar](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys).
 [^main]: Git döper fortfarande den första grenen till `master` om inget annat är inställt, medan GitHub använder `main` för nya repon sedan oktober 2020. Se 📖 [git init](https://git-scm.com/docs/git-init) och 🌐 [GitHub Changelog](https://github.blog/changelog/2020-10-01-the-default-branch-for-newly-created-repositories-is-now-main/).
