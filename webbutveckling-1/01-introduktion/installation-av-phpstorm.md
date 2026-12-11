@@ -28,10 +28,6 @@ PhpStorm är en integrerad utvecklingsmiljö för PHP. Den kan även användas f
 
 ![JetBrains tidigare licenssida. En pil pekar på PhpStorm i listan över program som ingår i utbildningslicensen.](../.img/01-introduktion/installation-av-phpstorm-produktlista.png)
 
-## XAMPP i det äldre upplägget
-
-I den äldre kursplaneringen var första steget att installera XAMPP enligt guiden 🌐 [Installation av XAMPP och WordPress](https://docs.google.com/document/d/1esWlfgWHkL1CuGbSwbPQYudpjMRwSarJMPQSQ0HRHF8/edit).[^xampp]
-
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
@@ -42,4 +38,3 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^kurs]: Kursen använder Visual Studio Code i undervisningen. PhpStorm är ett alternativ. Kursens HTML-, CSS- och JavaScript-uppgifter kräver ingen XAMPP-installation.
 [^ansokan]: I originalet hette ansökningsknappen **Apply Now**. Först bekräftade du ansökan via **Confirm Request** i ett e-postmeddelande och godkände sedan villkoren på webbplatsen. När nästa meddelande kom valde du **Activate Educational License**, fyllde i e-postadress och lösenord och klickade på **Submit**. Därefter valde du PhpStorm i produktlistan, hämtade programmet och installerade det.
-[^xampp]: Den länkade XAMPP-guiden är borttagen från Google Docs (HTTP 410). Hänvisningen beskriver det äldre kursupplägget.
