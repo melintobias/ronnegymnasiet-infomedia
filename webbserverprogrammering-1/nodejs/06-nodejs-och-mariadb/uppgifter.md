@@ -83,22 +83,20 @@ Skapa den asynkrona funktionen `export async function getUserFromUid(uid)` i `ww
 Skapa en API-route, till exempel `GET /api/users/:uid/posts`, som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit som JSON.[^route] Svaret kan se ut så här:
 
 ```json
-{
-  "posts": [
-    {
-      "pid": 3,
-      "uid": "4f999910-585e-11ed-807c-0242ac1e0003",
-      "post_txt": "Kalle!",
-      "date": "2022-10-27T15:01:54.000Z"
-    },
-    {
-      "pid": 8,
-      "uid": "4f999910-585e-11ed-807c-0242ac1e0003",
-      "post_txt": "Skall på konsert i kväll. Häng på!",
-      "date": "2022-11-01T17:39:15.000Z"
-    }
-  ]
-}
+[
+  {
+    "pid": 3,
+    "uid": "4f999910-585e-11ed-807c-0242ac1e0003",
+    "post_txt": "Kalle!",
+    "date": "2022-10-27T15:01:54.000Z"
+  },
+  {
+    "pid": 8,
+    "uid": "4f999910-585e-11ed-807c-0242ac1e0003",
+    "post_txt": "Skall på konsert i kväll. Häng på!",
+    "date": "2022-11-01T17:39:15.000Z"
+  }
+]
 ```
 
 ### Uppgift 10: Inlägg med kommentarer för en användare
