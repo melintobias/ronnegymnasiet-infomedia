@@ -1,6 +1,6 @@
 # Mer om PHP
 
-_Webbserverprogrammering 1 · Moment 2 · Mer om PHP_
+_Webbserverprogrammering 1 · PHP · Moment 2 · Mer om PHP_
 
 ## Innehåll
 

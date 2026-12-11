@@ -1,6 +1,6 @@
 # Miniprojekt 1
 
-_Programmering 2 · Moment 4 · Moment_
+_Programmering 2 · Moment 4 · Miniprojekt 1_
 
 Du ersätter bildbehållaren i spelet från moment 2 med en klass som du själv skriver och visar hur den fungerar vid en muntlig redovisning.
 

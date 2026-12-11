@@ -1,6 +1,6 @@
 # Objektorienterad programmering del 1
 
-_Programmering 2 · Moment 3 · Moment_
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1_
 
 Du skapar objekt med konstruktorer och använder gränssnitt för att rita olika slags objekt med samma kod.
 

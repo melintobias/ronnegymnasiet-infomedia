@@ -1,6 +1,6 @@
 # Robotik med Lego Mindstorms
 
-_Programmering 2 · Moment 11 · Moment_
+_Programmering 2 · Moment 11 · Robotics med Lego Mindstorms_
 
 Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med leJOS. Du styr motorer och läser av sensorer. Momentet görs parallellt med moment 2–4.
 

@@ -1,6 +1,6 @@
 # Databashantering
 
-_Webbserverprogrammering 1 · Moment 5 · Databashantering_
+_Webbserverprogrammering 1 · PHP · Moment 5 · Databashantering_
 
 ## Innehåll
 

@@ -1,6 +1,6 @@
 # Formulär och PHP
 
-_Webbserverprogrammering 1 · Moment 1 · Formulär och PHP_
+_Webbserverprogrammering 1 · PHP · Moment 1 · Formulär och PHP_
 
 ## Innehåll
 

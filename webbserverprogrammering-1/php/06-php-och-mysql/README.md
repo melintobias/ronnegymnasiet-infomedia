@@ -1,6 +1,6 @@
 # PHP och MySQL
 
-_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL_
+_Webbserverprogrammering 1 · PHP · Moment 6 · PHP och MySQL_
 
 ## Innehåll
 

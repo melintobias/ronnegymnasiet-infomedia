@@ -1,6 +1,6 @@
 # Objektorienterad programmering del 2
 
-_Programmering 2 · Moment 5 · Moment_
+_Programmering 2 · Moment 5 · Objektorienterad programmering del 2_
 
 Du bygger klasshierarkier för geometriska figurer och spelfigurer. Du använder arv, abstrakta klasser och dynamisk bindning för att samla gemensam kod.
 

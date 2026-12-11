@@ -1,6 +1,6 @@
 # Programmering 2
 
-_Kurs · Planering_
+_Programmering 2 · Planering_
 
 Du arbetar vidare med Java och utvecklar spel och nätverksprogram. Kursen tar upp bland annat objektorienterad programmering, generiska klasser och hur program delas upp i modell, vy och styrenhet (MVC).
 

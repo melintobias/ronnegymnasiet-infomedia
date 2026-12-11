@@ -1,6 +1,6 @@
 # Kommunikation över internet
 
-_Programmering 2 · Moment 10 · Moment_
+_Programmering 2 · Moment 10 · Kommunikation över internet_
 
 Du skapar program som kommunicerar över nätverk med socketar, trådar och synkronisering. Momentet avslutas med ett enkelt multiplayerspel med en spelserver och flera klienter.
 

@@ -1,6 +1,6 @@
 # Diagramteknik och generiska klasser
 
-_Programmering 2 · Moment 7 · Moment_
+_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser_
 
 Du beskriver relationer mellan klasser med UML och skriver Java-kod som kan användas med olika typer genom generiska klasser.
 

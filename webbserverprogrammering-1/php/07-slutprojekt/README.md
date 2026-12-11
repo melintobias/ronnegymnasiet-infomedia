@@ -1,6 +1,6 @@
 # Slutprojekt
 
-_Webbserverprogrammering 1 · Moment 7 · Slutprojekt_
+_Webbserverprogrammering 1 · PHP · Moment 7 · Slutprojekt_
 
 ## Innehåll
 

@@ -1,6 +1,6 @@
 # {{Kursnamn}}
 
-_Kurs · Planering_
+_{{Kursnamn}} · Planering_
 
 {{Kort beskrivning av kursen}}
 
