@@ -33,9 +33,8 @@ Hoppa över avsnittet om Windows redan är installerat.
 
 När du startar datorn första gången börjar installationen av Windows. Alla steg beskrivs inte här.
 
-- Anslut inte till wifi under installationen.
 - Välj personligt och privat bruk.
-- Välj ett lokalt konto (offlinekonto) och begränsad upplevelse. Nyare versioner av Windows kräver ett Microsoft-konto, men det går att skapa ett lokalt konto när datorn saknar internetanslutning. Fråga läraren om du är osäker.[^lokalt-konto]
+- Logga in med det konto som läraren anger och välj begränsad upplevelse. Nyare versioner av Windows 11 kräver internetanslutning och ett Microsoft-konto.[^lokalt-konto]
 - Välj det nedersta alternativet vid samtliga val.
 - När du ska skapa ett Acer-konto klickar du bara på **Nästa** utan att fylla i något.
 
@@ -175,7 +174,7 @@ Ett mittenklick, till exempel med tre fingrar på styrplattan, klistrar in den m
 
 ### Anslut till eduroam
 
-1. Gå till 🌐 [eps.skola.engelholm.se](https://eps.skola.engelholm.se/) och hämta användarnamn och lösenord för eduroam. Spara uppgifterna.
+1. Gå till 🌐 [eps.skola.engelholm.se](https://eps.skola.engelholm.se/) (nås från skolans nät) och hämta användarnamn och lösenord för eduroam. Spara uppgifterna.
 
    ![Sidan där användaridentitet och lösenord för eduroam visas.](../.img/manjaro-linux/installation-av-manjaro-eduroam-uppgifter.png)
 
@@ -315,7 +314,7 @@ Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer
 - 🌐 [Things to do after installing Manjaro](https://www.fosslinux.com/46741/things-to-do-after-installing-manjaro.htm): Fler inställningar och program att lägga till efter installationen.
 - 📖 [Restore the GRUB Bootloader](https://wiki.manjaro.org/index.php?title=GRUB/Restore_the_GRUB_Bootloader): Manjaro-wikins instruktioner för att reparera startprogrammet.
 
-[^lokalt-konto]: Microsoft har tagit bort flera genvägar för att skapa lokala konton under installationen av Windows 11, så tillvägagångssättet ändras mellan versioner. I förhandsversioner från oktober 2025 tar Microsoft bort de kända sätten att skapa ett lokalt konto under installationen och kräver internetanslutning och ett Microsoft-konto. Se 🌐 [Windows Insider-bloggen om version 26220.6772](https://blogs.windows.com/windows-insider/2025/10/06/announcing-windows-11-insider-preview-build-26220-6772-dev-channel/).
+[^lokalt-konto]: Tidigare skulle du välja ett lokalt konto (offlinekonto), som gick att skapa när datorn saknade internetanslutning. Microsoft har tagit bort flera genvägar för att skapa lokala konton under installationen av Windows 11, så tillvägagångssättet ändras mellan versioner. I förhandsversioner från oktober 2025 tar Microsoft bort de kända sätten att skapa ett lokalt konto under installationen och kräver internetanslutning och ett Microsoft-konto. Se 🌐 [Windows Insider-bloggen om version 26220.6772](https://blogs.windows.com/windows-insider/2025/10/06/announcing-windows-11-insider-preview-build-26220-6772-dev-channel/).
 
 [^bitlocker]: Windows kontrollerar startmiljön och ber om återställningsnyckeln om den ändras, till exempel när Secure Boot stängs av. 📖 [Microsoft om BitLockers återställning](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview).
 
