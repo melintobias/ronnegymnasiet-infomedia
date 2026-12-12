@@ -1,16 +1,17 @@
 # {{Kursnamn}}
 
-_{{Kursnamn}} · Planering_
+_{{Kursnamn}} · Planering · [{{Originalförfattare}}](https://github.com/{{användarnamn}}), reviderad av [{{Namn}}](https://github.com/{{användarnamn}})_
 
 {{Kort beskrivning av kursen}}
 
 ## Moment
 
-Planeringen följer [kursplaneringen för {{period}}](planering.md).
+Planeringen gäller {{period}}. 🌐 [Publicerad originalplanering]({{länkmål}}).
 
-| Vecka | Moment | Prov |
+| Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
-| {{Vecka}} | [{{Nummer}} {{Momentnamn}}]({{momentkatalog}}/README.md) | {{Prov}} |
+| {{Vecka}} | **[Moment {{Nummer}} · {{Momentnamn}}]({{momentkatalog}}/README.md)**<br>[{{Dokumenttitel}}]({{momentkatalog}}/{{filnamn}}.md)<br>{{Prov}} | 🎞️ [{{Länktitel}}]({{länkmål}}) |
+| {{Vecka}} | *{{Avbrott, till exempel Påsklov}}* | |
 
 ## Läs mer
 
