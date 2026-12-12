@@ -1,5 +1,5 @@
 ---
-titel: Installera leJOS på EV3 med Mac
+titel: Historisk bilaga om leJOS
 kurs: programmering-1
 moment: 01-introduktion
 typ: genomgång
@@ -13,11 +13,14 @@ författare:
 taggar: [java, lejos, lego-mindstorms, ev3, eclipse, macos]
 ---
 
-# Installera leJOS på EV3 med Mac
+# Historisk bilaga om leJOS
 
 _Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Äldre material.** Guiden beskriver hur du installerar leJOS på en LEGO Mindstorms EV3 och förbereder Eclipse på en Mac. Den förutsätter att Eclipse redan är installerat. leJOS körs från ett microSD-kort, så EV3-enheten fungerar som vanligt när kortet tas ut. Hur du kör program på roboten beskrivs i [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md).
+> [!WARNING]
+> Här finns de äldre instruktionerna och skärmbilderna från båda kurserna bevarade. Följ inte stegen. Nedladdningar och tillägg har försvunnit. Använd i dag ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md).
+
+## Mac och Eclipse i Programmering 1
 
 ## Installera leJOS på EV3
 
@@ -63,46 +66,12 @@ Parkopplingen gör att du kan föra över program trådlöst med Bluetooth till 
 
    ![Finder med den uppackade katalogen leJOS_EV3_0.9.1-beta markerad i katalogen Dokument.](../.img/01-introduktion/installera-lejos-pa-ev3-ev3-home.png)
 
-## Kom igång med programmering av EV3
-
-Avsnittet visar hur motorer, sensorer och annat kan hanteras. Börja med [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md) om du ska lära dig programmera roboten.
-
-Programmet i originalet kör roboten framåt och reagerar på ultraljudssensorn, färgsensorn och trycksensorn. Det finns i en uppdaterad version som 💻 [Sensorer.java](kod/lejos-ev3/Sensorer.java).[^program] Sensorerna och motorerna kan vara anslutna till andra portar än i koden.
+### Körning i Eclipse
 
 1. Skapa ett nytt **leJOS EV3 Project**.
 2. Skapa en ny klass och klistra in koden.
 3. Anslut datorn till EV3 med Bluetooth.
 4. Välj **Run As → leJOS EV3 Program**. Fungerar inte det kan du välja **Run Configurations…** Be läraren eller en kamrat om hjälp med inställningarna.
-
-Originalprogrammet läste också av en gyrosensor och skrev ut vinkeln. 💻 [Gyro.java](kod/lejos-ev3/Gyro.java) visar vinkeln från en gyrosensor på **S2** på displayen tills du trycker på mittknappen.
-
-Några fler tips från originalet:
-
-- `getTachoCount()` returnerar hur många grader motorn har roterat. Det är användbart för att avgöra hur långt roboten har kört.
-- `Sound.playSample(file, 100)` spelar upp en ljudfil i WAV-format som har förts över till roboten.
-
-### Uppgift
-
-Skriv ett program som först skriver ut texten ”Hej EV3” på displayen. Sedan ska roboten köra framåt och mäta avståndet till hinder med ultraljudssensorn. När roboten är 0,2 meter från ett hinder ska den stanna, backa snett bakåt och sedan köra rakt fram igen. Programmet avslutas när du trycker på mittknappen på EV3-enheten.
-
-Flödesschemat visar hur programmet ska fungera.[^flode]
-
-```mermaid
-flowchart TD
-    start([Start]) --> init[Initiera EV3, motorer, ultraljudssensor och mittknappen]
-    init --> hej[/Skriv ut ”Hej EV3”/]
-    hej --> knapp{Är mittknappen uppe?}
-    knapp -- Nej --> stopp([Stopp])
-    knapp -- Ja --> fram[Kör framåt]
-    fram --> mat[/"sample[0] = värde från sensorn"/]
-    mat --> hinder{"sample[0] < 0,2?"}
-    hinder -- Nej --> knapp
-    hinder -- Ja --> stanna[Stanna]
-    stanna --> backa[Backa]
-    backa --> paus[Pausa 500 ms]
-    paus --> vrid["leftWheel.rotate(90)"]
-    vrid --> knapp
-```
 
 ## Bilaga: installera leJOS på EV3 med Java 8
 
@@ -133,6 +102,71 @@ Med Java 8 behöver du skapa Java-miljön för EV3 själv.[^java8]
 9. Nu finns filen `ejre-8u1-linux-arm-15_nov_2015.tar.gz` i katalogen Dokument. Kopiera den till microSD-kortets rot.
 10. Sätt in kortet i EV3-enheten och starta den. Efter ungefär åtta minuter är installationen klar.
 
+## Eclipse och USB i Programmering 1
+
+1. Hämta 💻 [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) för din dator. Packa upp arkivet på macOS eller Linux. Om roboten behöver ett leJOS-kort följer du [Installera leJOS på EV3 med Mac](#installera-lejos-på-ev3) eller 💻 [projektets installationsguide](https://sourceforge.net/p/lejos/wiki/Installing%20leJOS/) för att förbereda ett microSD-kort med leJOS och en Java-miljö för EV3.
+2. Installera Eclipse-tillägget enligt 💻 [leJOS instruktioner för Eclipse](https://sourceforge.net/p/lejos/wiki/Installing%20the%20Eclipse%20plugin/). Där används **Help → Install New Software**.
+3. Öppna inställningarna för **leJOS EV3** i Eclipse och ställ in `EV3_HOME` på den uppackade leJOS-katalogen. Välj Java 8 som projektets kompilatornivå och kontrollera att robotens Java-miljö kan köra Java 8-program.
+4. Starta roboten med sitt leJOS-kort och anslut EV3-enhetens PC-port till datorn med USB-kabeln. Använd robotens faktiska IP-adress om du behöver ange den i Eclipse. I originalets USB-konfiguration var adressen `10.0.1.1`.
+
+## Kör ett program på EV3
+
+Skapa ett **leJOS EV3 Project** i Eclipse. Lägg Java-filen för exemplet i projektets källkodsmapp. Om din fil ligger i ett namngivet paket, lägg till motsvarande `package`-rad överst. Högerklicka på klassen och välj **Run As → leJOS EV3 Program**. Tillägget bygger programmet, överför det till roboten och startar det. Följ statusen i Eclipse-konsolen.
+
+Under överföringen visar EV3-enhetens display bilden nedan. När överföringen är klar försvinner bilden. Dra då ut USB-kabeln ur EV3-enheten.
+
+![EV3-enhetens display under överföringen](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-overforing.png)
+
+Se även 💻 [leJOS guide för att skapa och köra projekt](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/).
+
+## Eclipse i Programmering 2
+
+## Installera programvaran
+
+### Hämta leJOS
+
+1. Gå till 💻 [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) och hämta filen 💻 [`leJOS_EV3_0.9.1-beta.tar.gz`](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/leJOS_EV3_0.9.1-beta.tar.gz/download). Det är den senaste versionen.[^winversion]
+2. Packa upp filen på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
+
+### Förbered Eclipse för leJOS
+
+> [!NOTE]
+> Filmen 🎞️ [Installation av leJOS-tillägget](https://youtu.be/Em6k-41A1Eg) visar steg 1–4. Den visar inte steg 5–7.
+
+1. Starta Eclipse och stäng välkomstskärmen.
+2. Välj **Help → Install New Software…**. Klistra in `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3` i rutan **Work with**, som bilden visar, och klicka på **Add…**.[^windows]
+
+   ![Eclipses fönster Install med adressen till leJOS-tillägget i rutan Work with, knappen Add och det markerade alternativet leJOS EV3 Support.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-installera.png)
+
+3. Markera **leJOS EV3 Support** i samma fönster.
+4. Klicka på **Next >** och godkänn allt tills installationen är klar. Eclipse behöver sedan startas om.
+5. Öppna inställningarna (**Preferences**) under menyn **Window**. Välj **leJOS EV3** i den vänstra rutan.
+6. Klicka på **Browse…** bredvid rutan **EV3_HOME**. Välj katalogen som du packade upp i steg 2 under [Hämta leJOS](#hämta-lejos). Se bilderna nedan.
+
+   ![Inställningarna för leJOS EV3 i Eclipse. EV3_HOME pekar på katalogen leJOS_EV3_0.9.1-beta, rutorna Run Tools in separate JVM, Connect to named brick och Run program after upload är markerade och namnet är 10.0.1.1.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-ev3-home.png)
+
+   ![Ett fönster i filhanteraren där katalogen leJOS_EV3_0.9.1-beta är markerad.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-lejos-katalog.png)
+
+7. Markera kryssrutorna och fyll i `10.0.1.1` som bilden ovan visar.
+
+### Koppla ihop datorn med EV3
+
+EV3 är robotens dator. Du ansluter till den och för över några program som roboten kan köra.
+
+Använd den medföljande sladden i stället för Bluetooth. Koppla ena änden till EV3-enhetens PC-port och den andra till datorns USB-port.
+
+1. Skapa ett nytt leJOS-projekt. Välj **File → New → Project…**, öppna katalogen **leJOS EV3** och välj **leJOS EV3 Project**. Ge projektet ett lämpligt namn.
+2. Se till att **JavaSE-1.8** är valt.[^eclipse]
+
+   ![Dialogrutan New LeJOS EV3 Project med JavaSE-1.8 valt som körmiljö och texten ”Alternativt byt till JDK1.8 här” vid alternativet för en projektspecifik JRE.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-nytt-projekt.png)
+
+3. Skapa en ny klass, här `LeJosMotorTest.java`, och kopiera in koden från det dåvarande exemplet. Kontrollera att motorerna är kopplade till rätt portar på EV3. Det är lättast att ändra i koden.
+4. Anslut datorn till EV3 med den medföljande sladden.
+5. Välj **Run As → LeJOS EV3 Program**. Om det inte fungerar kan du välja **Run Configurations…**. Be läraren eller en kamrat om hjälp med rätt inställningar.
+6. När programmet förs över visar displayen bilden nedan. När överföringen är klar försvinner bilden. Dra då ut sladden från EV3.
+
+   ![EV3-enhetens display med Java-maskoten och texten Wait a second….](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-ev3-display.png)
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
@@ -156,8 +190,10 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^installningar]: På Windows och Linux finns inställningarna under **Window → Preferences**.
 
-[^program]: Originalet visade hela programmet, `LeJosTest.java`, i guiden. `Sensorer.java` är samma program utan gyrosensorn. Det använder färgsensorns rödljusläge i stället för läget för omgivande ljus och stänger motorer och sensorer när programmet avslutas. Gränsvärdet för ändrad reflektion är 0,05 i stället för originalets 0,02. Se [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md#sensorer). Originalet hämtade dessutom gyrosensorns vinkelläge utan att använda det, så programmet skrev ut vinkelhastigheten i stället för vinkeln. `Gyro.java` läser vinkelläget.
-
-[^flode]: Originalets flödesschema använde `key->isUp`, `sensor[0]` och `leftWeel`. Här används samma namn som i texten och koden.
-
 [^anvandare]: Originalet visade sökvägen till författarens egen hemkatalog. `~` står för den egna hemkatalogen.
+
+[^winversion]: Originalet bad dig välja den senaste versionen om det fanns en nyare. leJOS EV3 0.9.1-beta från 2015 är fortfarande den senaste versionen.
+
+[^windows]: Adressen till tillägget ger i dag HTTP 404, även den adress som Eclipse Marketplace hänvisar till (kontrollerat 2026-12-09). Om installationen inte går kan du kompilera och föra över programmet utan Eclipse. Kompilera mot leJOS-biblioteket i den uppackade katalogen, till exempel `javac --release 8 -cp <EV3_HOME>/lib/ev3/ev3classes.jar -d bin LeJosMotorTest.java`. Packa klasserna i en jar-fil vars manifest anger huvudklassen (`Main-Class`) och robotens leJOS-bibliotek (`Class-Path: /home/root/lejos/lib/ev3classes.jar /home/root/lejos/libjna/usr/share/java/jna.jar`), så som leJOS egna exempelprojekt gör. För över och starta programmet med verktyget `ev3scpupload` i katalogens `bin`: `ev3scpupload -n 10.0.1.1 -r LeJosMotorTest.jar /home/lejos/programs/LeJosMotorTest.jar`. Programmet hamnar då i menyn **Programs** på roboten.
+
+[^eclipse]: leJOS EV3 kör Java 8 på roboten. Därför ska projektet kompileras för Java 8 även om datorn har en nyare JDK.

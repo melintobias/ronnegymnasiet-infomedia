@@ -13,8 +13,9 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Bedömningsmall för praktisk programmering](bedomningsmall.md) (bedömningsstöd)
 - [Java i komprimerat format](java-i-komprimerat-format.md) (genomgång)
 - [Git med Eclipse](git-med-eclipse.md) (genomgång)
-- [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md) (genomgång, äldre material)
-- [Installera leJOS på EV3 med Mac](installera-lejos-pa-ev3.md) (genomgång, äldre material)
+- [Kom igång med EV3](kom-igang-med-ev3.md) (genomgång)
+- [ev3dev med LEGO Mindstorms EV3](ev3dev-med-lego-mindstorms-ev3.md) (genomgång)
+- [Historisk bilaga om leJOS](historik-lejos.md) (äldre installation och skärmbilder)
 
 ## Läs mer
 
