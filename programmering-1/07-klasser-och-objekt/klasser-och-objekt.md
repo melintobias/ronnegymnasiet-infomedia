@@ -138,19 +138,22 @@ Hela programmet:[^lejos]
 ```java
 public class RobotExempel {
     public static void main(String[] args) {
+        // Kontrollera att vänster motor sitter på B och höger på C.
         try (Ev3.Motor leftMotor = new Ev3.Motor("B");
                 Ev3.Motor rightMotor = new Ev3.Motor("C")) {
+            // Kör framåt med båda motorerna.
             leftMotor.forward();
             rightMotor.forward();
+            // Vänta tre sekunder och bromsa sedan båda hjulen.
             Ev3.pause(3000);
             leftMotor.stop();
             rightMotor.stop();
+            // Vrid höger hjul 360° framåt och vänster hjul 360° bakåt.
             rightMotor.rotate(360);
             leftMotor.rotate(-360);
         }
     }
 }
-
 ```
 
 Testa och ändra programmet.
@@ -615,7 +618,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^jframe]: Swing-komponenter ska egentligen skapas i Swings händelsetråd med `SwingUtilities.invokeLater`. För så här små program fungerar det ändå. Mer om grafiska gränssnitt kommer i nästa moment. 📖 [The Java Tutorials: Initial Threads](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html).
 
-[^lejos]: Tidigare användes `RegulatedMotor` och `Delay.msDelay` i leJOS. I exemplet anropar Java automatiskt `close()` på båda motorerna när `try`-blocket lämnas. Då stannar de även vid fel.
+[^lejos]: Exemplet har inte provkörts på en fysisk EV3 i samband med revisionen. Tidigare användes `RegulatedMotor` och `Delay.msDelay` i leJOS. I exemplet anropar Java automatiskt `close()` på båda motorerna när `try`-blocket lämnas. Då stannar de även vid fel.
 
 [^konstruktor]: Originalet lade programmets kod i konstruktorn och skapade objektet med `new SquareCalc();`. Det fungerar, men en konstruktor bör bara göra objektet klart att använda.
 

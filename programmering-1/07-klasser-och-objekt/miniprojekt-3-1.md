@@ -70,7 +70,7 @@ private final float motorPower = 25f;
 
 **run()**
 
-När sensorobjektet skapas tänds sensorns röda lampa. Sensorn mäter sedan hur mycket av ljuset som reflekteras. Metoden `calibrate()` mäter svart och vitt underlag, och sedan startar `drive()` roboten. När roboten har stannat stoppar `close()` båda motorerna. Blocket `finally` gör att `close()` körs även om programmet avbryts av ett fel.[^konstruktor]
+När sensorobjektet skapas tänds sensorns röda lampa. Sensorn mäter sedan hur mycket av ljuset som reflekteras. Metoden `calibrate()` mäter svart och vitt underlag, och sedan startar `drive()` roboten. När `drive()` avslutas anropar `finally` metoden `close()` som stoppar båda motorerna. Det gäller även om ett undantag avbryter slingan.[^konstruktor]
 
 ```java
 public void run() throws Exception {
@@ -139,7 +139,7 @@ Metoden kör roboten. Den använder följande variabler:
 | `derivative` | Skillnaden mellan den senaste och den föregående avvikelsen. |
 | `lastError` | Den föregående avvikelsen. |
 
-Slingan körs tills du trycker på bakåtknappen. Då avbryter 📖 [`brickrun`](https://github.com/ev3dev/brickrun/blob/ev3dev-stretch/doc/brickrun.rst) programmet och stoppar motorerna. I varje varv beräknas en korrigering. Den läggs till den vänstra motorns effekt och dras från den högra, så att roboten svänger tillbaka mot linjen.
+Tryck på mittknappen och släpp den för att starta. Gör samma sak igen för att lämna slingan och stoppa motorerna. Med bakåtknappen kan du avbryta direkt. Då avslutar 💻 [`brickrun`](https://github.com/ev3dev/brickrun/blob/ev3dev-stretch/src/brickrun.vala) processen utan att Java kör `finally`. I varje varv beräknas en korrigering. Den läggs till den vänstra motorns effekt och dras från den högra, så att roboten svänger tillbaka mot linjen.
 
 Tänk på att `kp`, `ki` och `kd` måste trimmas in. Hur det går till står i nästa avsnitt.
 
@@ -149,8 +149,9 @@ private void drive() throws Exception {
     float lastError = 0;
 
     waitForUser("Start: mittknappen");
+    Ev3.stopOnEnter();
 
-    while (true) {
+    while (!Ev3.stopped()) {
         float error = offset - getAvgLightValue();
         integral += error;
         float derivative = error - lastError;
@@ -203,7 +204,7 @@ public static void main(String[] args) throws Exception {
 5. Sätt `kp` och `kd` till de senaste stabila värdena.
 6. Öka `ki` tills roboten kör helt utan svängningar.
 
-Originalets kommentar föreslår att börja kring `kp = 2.2`, `ki = 0.07` och `kd = 5`, men värdena beror på robot, sensor och underlag.
+I leJOS-versionen föreslogs `kp = 2.2`, `ki = 0.07` och `kd = 5`. Värdena är oprövade med ev3dev. Trimma om dem för din robot, sensor och bana. Programmet summerar felet och beräknar skillnaden per varv i slingan. Därför påverkar tiden för ett varv hur mycket I- och D-delen bidrar.
 
 ## Läs mer
 
@@ -222,6 +223,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^effekt]: I leJOS tog `setPower` en effekt mellan 0 och 100 procent, och riktningen styrdes med `forward()` och `backward()`. Se 📖 [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html). Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet.
 
-[^lejos]: I leJOS gav `getRedMode()` värden mellan 0 och 1. Med ev3dev får du redan procent och tar därför bort faktorn 100 i beräkningen av `error`. Se 📖 [mätlägen för EV3](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html). I originalet stod hela programmet sist i dokumentet. Klassen hette `LineFollowigEV3`, och programmet stannade inte motorerna när slingan avbröts.
+[^lejos]: Programmet har inte provkörts på en fysisk EV3 i samband med revisionen. I leJOS gav `getRedMode()` värden mellan 0 och 1. Med ev3dev får du redan procent och tar därför bort faktorn 100 i beräkningen av `error`. Se 📖 [mätlägen för EV3](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html). I originalet stod hela programmet sist i dokumentet. Klassen hette `LineFollowigEV3`, och programmet stannade inte motorerna när slingan avbröts.
 
 [^pio]: Kraschen 1989 orsakades av pilotinducerade svängningar: styrsystemet och pilotens korrigeringar förstärkte varandra i stället för att dämpa rörelsen. 🌐 [Saab JAS 39 Gripen på Wikipedia](https://sv.wikipedia.org/wiki/Saab_39_Gripen).

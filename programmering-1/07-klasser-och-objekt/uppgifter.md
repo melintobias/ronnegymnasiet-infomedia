@@ -155,19 +155,15 @@ Mät först vad sensorn ger för olika underlag. Använd rödljusläget, som i a
 
 **I korthet**
 
-Utgå från `UndvikHinder.java`. Skapa sensorn före slingan och lägg villkoret först i slingan.
+Fyll i det som saknas i pseudokoden.
 
-```java
+```text
 Ev3.Sensor color = new Ev3.Sensor(3, "color", "COL-REFLECT");
-int threshold = 20; // Ersätt med ditt uppmätta gränsvärde.
 
 // I while-slingan
-if (color.value() <= threshold) {
-    left.stop();
-    right.stop();
-    break;
+if (color.value() <= ...) {
+    // Stanna
 }
-
 ```
 
 ### Uppgift 7 ↗

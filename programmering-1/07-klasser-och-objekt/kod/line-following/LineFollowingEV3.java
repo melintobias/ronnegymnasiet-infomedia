@@ -11,7 +11,7 @@ public class LineFollowingEV3 {
 
     private static final int NUMBER_OF_SAMPLES = 5;
 
-    // Trimma värdena enligt instruktionerna. Exempel på färdiga värden: 2.2, 0.07, 5.
+    // Trimma om för ev3dev. Värdena 2.2, 0.07 och 5 från leJOS är oprövade här.
     private final float kp = 1f;
     private final float ki = 0f;
     private final float kd = 0f;
@@ -70,14 +70,15 @@ public class LineFollowingEV3 {
         Ev3.waitForEnter();
     }
 
-    /** Kör längs linjen tills användaren trycker på bakåtknappen. */
+    /** Kör längs linjen tills användaren trycker på mittknappen och släpper den. */
     private void drive() throws Exception {
         float integral = 0;
         float lastError = 0;
 
         waitForUser("Start: mittknappen");
+        Ev3.stopOnEnter();
 
-        while (true) {
+        while (!Ev3.stopped()) {
             float error = offset - getAvgLightValue();
             integral += error;
             float derivative = error - lastError;
