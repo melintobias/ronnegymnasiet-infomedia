@@ -258,7 +258,7 @@ Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. 
 
 Kör `uvx prek@0.6.0 install --hook-command "uvx prek@0.6.0"` en gång per klon. Kommandot registrerar git-krokar som kör CSpell vid varje commit och samtliga kontroller vid varje push, även i worktrees. En push stoppas när en kontroll misslyckas.
 
-Versionen av prek är densamma lokalt och i CI. Ändra den samtidigt i det här avsnittet och i [`ci.yaml`](.github/workflows/ci.yaml), och kör sedan installationskommandot igen i befintliga kloner.
+Versionen av prek är densamma lokalt och i CI. Ändra den samtidigt i det här avsnittet och i [`ci.yaml`](.github/workflows/ci.yaml), och installera om krokarna i befintliga kloner. Avinstallera dem först med den version som installerade dem, till exempel `uvx prek@0.6.1 uninstall`, eftersom versionerna registrerar krokarna på olika sätt. Annars kan båda versionerna köras.
 
 - `uvx prek@0.6.0 run --all-files` stavningskontrollerar prosan i Markdown-filerna med CSpell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
 - `uvx prek@0.6.0 run --all-files --hook-stage pre-push` kör CSpell och skripten i [`.verktyg/`](.verktyg/). De läser bara filer som Git spårar, så lägg till nya filer med `git add` innan du kör dem. Varje skript kan också köras för sig med `python .verktyg/<skript>.py`.
