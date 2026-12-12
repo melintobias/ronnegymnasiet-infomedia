@@ -190,6 +190,32 @@ def test_fotnoter_efter_las_mer_godkanns(repo):
     assert las_mer.kontrollera(repo.rot) == []
 
 
+def test_tom_grupp(repo):
+    repo.skriv(DOK, repo.las(DOK) + "\n### Dokument\n")
+    fynd = las_mer.kontrollera(repo.rot)
+    assert len(fynd) == 1 and "gruppen Dokument är tom" in fynd[0]
+
+
+def test_tom_grupp_fore_nasta_grupp_och_fotnot(repo):
+    repo.ersatt(MOMENT, "- 🎞️ [HTML](https://youtu.be/x) tar upp HTML.", "### Dokument\n\n[^a]: En fotnot.")
+    fynd = las_mer.kontrollera(repo.rot)
+    assert [f.split(": ", 1)[1] for f in fynd] == [
+        "gruppen Filmer är tom; ta bort rubriken",
+        "gruppen Dokument är tom; ta bort rubriken",
+    ]
+
+
+def test_lank_utan_grupp(repo):
+    repo.ersatt(DOK, "### Filmer\n\n", "")
+    fynd = las_mer.kontrollera(repo.rot)
+    assert len(fynd) == 1 and "länken ska stå i en av grupperna" in fynd[0]
+
+
+def test_bara_inledning_godkanns(repo):
+    repo.ersatt(DOK, "### Filmer\n\n- 🎞️ [HTML](https://youtu.be/y) tar upp HTML.\n", "")
+    assert las_mer.kontrollera(repo.rot) == []
+
+
 # --- K5 Registret -------------------------------------------------------------
 
 
@@ -211,6 +237,22 @@ def test_registerfel(repo, gammal, ny, fel):
     repo.ersatt(REG, gammal, ny)
     fynd = register.kontrollera(repo.rot)
     assert any(fel in f for f in fynd), fynd
+
+
+def test_post_utan_lage_och_hanvisning(repo):
+    repo.ersatt(REG, '"läge": "i-repot",', "")
+    fynd = register.kontrollera(repo.rot)
+    assert len(fynd) == 1 and "webbutveckling-1/html: en post utan underposter ska ha läge eller hänvisning" in fynd[0]
+
+
+def test_post_med_bara_hanvisning_godkanns(repo):
+    repo.ersatt(REG, '"läge": "i-repot",', '"hänvisning": "webbutveckling-1",')
+    assert register.kontrollera(repo.rot) == []
+
+
+def test_tom_barnlista_raknas_som_utan_underposter(repo):
+    repo.ersatt(REG, '"läge": "i-repot",', '"barn": [],')
+    assert "ska ha läge eller hänvisning" in register.kontrollera(repo.rot)[0]
 
 
 def test_kvar_med_arende_godkanns(repo):
@@ -296,6 +338,25 @@ def test_katalognamn_med_versaler(repo):
 def test_momentkatalog_utan_nummer(repo):
     repo.skriv("webbutveckling-1/css-grunder/README.md", "# CSS\n")
     assert any("saknar nummerprefix" in f for f in namn.kontrollera(repo.rot))
+
+
+def test_dubbelt_momentnummer(repo):
+    repo.skriv("webbutveckling-1/02-css-grunder/README.md", "# CSS\n")
+    assert namn.kontrollera(repo.rot) == [
+        "webbutveckling-1/: momentnumret 02 används flera gånger: 02-css-grunder, 02-html-grunder"
+    ]
+
+
+def test_samma_momentnummer_i_olika_spar_godkanns(repo):
+    for spar in ("nodejs", "php"):
+        repo.skriv(f"webbutveckling-1/{spar}/01-formular/README.md", "# Formulär\n")
+    assert namn.kontrollera(repo.rot) == []
+
+
+def test_dubbelt_momentnummer_i_spar(repo):
+    for mom in ("01-formular", "01-sessioner"):
+        repo.skriv(f"webbutveckling-1/php/{mom}/README.md", "# Moment\n")
+    assert any("webbutveckling-1/php/: momentnumret 01" in f for f in namn.kontrollera(repo.rot))
 
 
 def test_bildkatalog_utan_moment(repo):
