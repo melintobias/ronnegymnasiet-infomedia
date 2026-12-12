@@ -1280,7 +1280,7 @@ Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer
 
 [^miljo]: Tidigare länkade genomgången till Docker-miljön för Node.js, docker-nginx-node-mysql-mongo, som saknar Python.
 
-[^mysql-connector]: Miljöns `requirements.txt` innehåller `mysql-connector`, som är ett gammalt paket som inte längre uppdateras. Byt det mot `mysql-connector-python`, som Oracle underhåller. Se 💻 [mysql-connector-python](https://pypi.org/project/mysql-connector-python/) på PyPI. Tidigare stod det även att paketet heter `python-mariadb-connector` i pacman. Det paketet finns inte, och koden använder `python-mysql-connector`.
+[^mysql-connector]: Miljöns `requirements.txt` låser även paketens versioner. Tidigare innehöll den `mysql-connector`, ett gammalt paket som inte längre uppdateras. Nu används 💻 [mysql-connector-python](https://pypi.org/project/mysql-connector-python/), som Oracle underhåller. Har du en äldre kopia av miljön hämtar du den senaste versionen. Tidigare stod det även att paketet heter `python-mariadb-connector` i pacman. Det paketet finns inte, och koden använder `python-mysql-connector`.
 
 [^regex]: Se 📖 [`$regex`](https://www.mongodb.com/docs/manual/reference/operator/query/regex/) i MongoDB:s dokumentation.
 
