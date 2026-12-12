@@ -17,13 +17,10 @@ taggar: [programmering, flödesschema, eclipse, begrepp]
 
 _Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-> [!NOTE]
-> Vi har bara en Alpha 1S-robot, så ni turas om att programmera den i grupper om två. När ni inte programmerar roboten arbetar ni med teoriuppgifterna.
-
 ## Praktisk uppgift
 
 1. Installera JDK och Eclipse enligt [genomgången](introduktion-till-programmering.md#installera-java-development-kit-jdk).
-2. Skapa ett enkelt program som skriver ut ditt namn i konsolen.
+2. Skapa ett enkelt program som skriver ut ditt namn i konsolen.[^robot]
 
 ## Teoriuppgifter
 
@@ -66,3 +63,5 @@ Använd [genomgången](introduktion-till-programmering.md). Uppgifter markerade 
     ```
 
 13. ↑ Flödesschemat i uppgift 12 fungerar inte som tänkt om *n* är negativt. Ändra flödesschemat så att det fungerar även då.
+
+[^robot]: Tidigare turades eleverna även om att programmera skolans Alpha 1S-robot i grupper om två. Roboten används inte längre.
