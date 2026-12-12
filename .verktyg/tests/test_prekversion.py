@@ -7,7 +7,7 @@ import re
 from gemensamt import ROOT
 
 # Avinstallation sker med den version som installerade krokarna.
-PREK = re.compile(r"uvx prek(?:@([\d.]+\d))?(?![\w.-]| uninstall)")
+PREK = re.compile(r"uvx prek(?:@([\d.]+\d))?(?![\w.@-]| uninstall)")
 
 
 def test_prek_ar_last_till_samma_version():
