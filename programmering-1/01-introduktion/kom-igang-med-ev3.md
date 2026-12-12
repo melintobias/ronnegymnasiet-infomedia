@@ -30,7 +30,7 @@ Har du en gyrosensor? Anslut den till port 2 och håll roboten stilla när du st
 
 ## Uppgift
 
-Skriv ett program som först skriver ut texten ”Hej EV3” på displayen. Sedan ska roboten köra framåt och mäta avståndet till hinder med ultraljudssensorn. När roboten är mindre än 0,2 meter från ett hinder ska den stanna, backa snett bakåt och sedan köra rakt fram igen. Programmet avslutas när du trycker på mittknappen på EV3-enheten.
+Skriv ett program som först skriver ut texten ”Hej EV3” på displayen. Sedan ska roboten köra framåt och mäta avståndet till hinder med ultraljudssensorn. När roboten är mindre än 0,2 meter från ett hinder ska den stanna, backa snett bakåt och sedan köra rakt fram igen. Programmet avslutas när du trycker på mittknappen på EV3-enheten och släpper den.
 
 Flödesschemat visar hur programmet ska fungera.[^flode]
 
@@ -57,6 +57,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^historik]: Tidigare användes leJOS, Oracles Java-miljö och ett tillägg till Eclipse. Se [den historiska bilagan](historik-lejos.md).
 
-[^program]: Originalet visade hela programmet, `LeJosTest.java`, i guiden. `Sensorer.java` är samma program utan gyrosensorn. Det använder färgsensorns rödljusläge i stället för läget för omgivande ljus och stänger motorer och sensorer när programmet avslutas. Gränsvärdet för ändrad reflektion är 5 procentenheter i stället för originalets 2. Se [ev3dev med LEGO Mindstorms EV3](ev3dev-med-lego-mindstorms-ev3.md#sensorer). Originalet hämtade dessutom gyrosensorns vinkelläge utan att använda det, så programmet skrev ut vinkelhastigheten i stället för vinkeln. `Gyro.java` läser vinkelläget.
+[^program]: Originalet visade hela programmet, `LeJosTest.java`, i guiden. `Sensorer.java` är samma program utan gyrosensorn. Det använder färgsensorns rödljusläge i stället för läget för omgivande ljus och stoppar motorerna när programmet avslutas. Gränsvärdet för ändrad reflektion är 5 procentenheter i stället för originalets 2. Se [ev3dev med LEGO Mindstorms EV3](ev3dev-med-lego-mindstorms-ev3.md#sensorer). Originalet hämtade dessutom gyrosensorns vinkelläge utan att använda det, så programmet skrev ut vinkelhastigheten i stället för vinkeln. `Gyro.java` läser vinkelläget.
 
 [^flode]: Originalets flödesschema använde `key->isUp`, `sensor[0]` och `leftWeel`. Här används samma namn som i texten och koden.

@@ -32,7 +32,7 @@ Har din EV3 redan leJOS installerat går du vidare till [Parkoppla datorn med EV
 4. Packa upp arkivet på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
 5. Packa sedan upp `lejosimage.zip`, som ligger i den uppackade katalogen.
 
-   ![Finder visar katalogen leJOS_EV3_0.9.0-beta med lejosimage.zip och den uppackade katalogen lejosimage. Den innehåller filerna boot.scr, lejos, lejosimage.bz2, rootfs.cpio.gz, uImage och version.](../.img/01-introduktion/installera-lejos-pa-ev3-lejosimage.png)
+   ![Finder visar katalogen leJOS_EV3_0.9.0-beta med lejosimage.zip och den uppackade katalogen lejosimage. Den innehåller filerna boot.scr, lejos, lejosimage.bz2, rootfs.cpio.gz, uImage och version.](../.img/01-introduktion/historik-lejos-lejosimage.png)
 
 6. Kopiera alla filer i katalogen `lejosimage`, som är markerade på bilden, till microSD-kortets rot.
 7. Hämta Oracles Java-miljö för EV3. Du behöver ett gratis Oracle-konto. Oracles sida för Java på EV3 finns inte längre, men en 🌐 [arkiverad version av sidan](https://web.archive.org/web/20141114183336/http://www.oracle.com/technetwork/java/embedded/downloads/javase/javaseemeddedev3-1982511.html) visar vilken fil som behövs.[^oracle] Originalet använde filen `ejre-7u60-fcs-b19-linux-arm-sflt-headless-07_may_2014.tar.gz` eller en senare version. Välj inte en fil som börjar med `ejdk-8`.[^java8]
@@ -45,7 +45,7 @@ Parkopplingen gör att du kan föra över program trådlöst med Bluetooth till 
 
 1. Öppna Bluetooth-inställningarna på datorn.
 
-   ![Bluetooth-inställningarna på en Mac med EV3 i listan över enheter och knappen Parkoppla.](../.img/01-introduktion/installera-lejos-pa-ev3-bluetooth.png)
+   ![Bluetooth-inställningarna på en Mac med EV3 i listan över enheter och knappen Parkoppla.](../.img/01-introduktion/historik-lejos-bluetooth.png)
 
 2. Klicka på **Parkoppla** vid EV3.
 3. Högerklicka sedan på EV3 och välj **Anslut till nätverk**.
@@ -55,16 +55,16 @@ Parkopplingen gör att du kan föra över program trådlöst med Bluetooth till 
 1. Öppna **Eclipse Marketplace** under menyn **Help**.
 2. Skriv `lejos` i sökrutan och klicka på **Go**.
 
-   ![Eclipse Marketplace med sökordet lejos och tilläggen leJOS EV3 Plug-In och leJOS NXJ Plug-In.](../.img/01-introduktion/installera-lejos-pa-ev3-marketplace.png)
+   ![Eclipse Marketplace med sökordet lejos och tilläggen leJOS EV3 Plug-In och leJOS NXJ Plug-In.](../.img/01-introduktion/historik-lejos-marketplace.png)
 
 3. Välj **leJOS EV3 Plug-In** och installera det.[^tillagg]
 4. Öppna Eclipse-inställningarna under menyn **Eclipse** och välj **leJOS EV3** i den vänstra rutan.[^installningar]
 
-   ![Inställningarna för leJOS EV3 i Eclipse med fälten EV3_HOME och Name samt kryssrutorna Run Tools in separate JVM, Connect to named brick och Run program after upload.](../.img/01-introduktion/installera-lejos-pa-ev3-installningar.png)
+   ![Inställningarna för leJOS EV3 i Eclipse med fälten EV3_HOME och Name samt kryssrutorna Run Tools in separate JVM, Connect to named brick och Run program after upload.](../.img/01-introduktion/historik-lejos-installningar.png)
 
 5. Klicka på **Browse** bredvid fältet **EV3_HOME** och välj katalogen som du packade upp i punkt 4 under [Installera leJOS på EV3](#installera-lejos-på-ev3). Markera kryssrutorna och skriv `10.0.1.1` i fältet **Name**, som bilderna visar.
 
-   ![Finder med den uppackade katalogen leJOS_EV3_0.9.1-beta markerad i katalogen Dokument.](../.img/01-introduktion/installera-lejos-pa-ev3-ev3-home.png)
+   ![Finder med den uppackade katalogen leJOS_EV3_0.9.1-beta markerad i katalogen Dokument.](../.img/01-introduktion/historik-lejos-ev3-home.png)
 
 ### Körning i Eclipse
 
@@ -115,7 +115,7 @@ Skapa ett **leJOS EV3 Project** i Eclipse. Lägg Java-filen för exemplet i proj
 
 Under överföringen visar EV3-enhetens display bilden nedan. När överföringen är klar försvinner bilden. Dra då ut USB-kabeln ur EV3-enheten.
 
-![EV3-enhetens display under överföringen](../.img/01-introduktion/lejos-med-lego-mindstorms-ev3-overforing.png)
+![EV3-enhetens display under överföringen](../.img/01-introduktion/historik-lejos-overforing.png)
 
 Se även 💻 [leJOS guide för att skapa och köra projekt](https://sourceforge.net/p/lejos/wiki/Developing%20with%20leJOS/).
 
@@ -136,16 +136,16 @@ Se även 💻 [leJOS guide för att skapa och köra projekt](https://sourceforge
 1. Starta Eclipse och stäng välkomstskärmen.
 2. Välj **Help → Install New Software…**. Klistra in `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3` i rutan **Work with**, som bilden visar, och klicka på **Add…**.[^windows]
 
-   ![Eclipses fönster Install med adressen till leJOS-tillägget i rutan Work with, knappen Add och det markerade alternativet leJOS EV3 Support.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-installera.png)
+   ![Eclipses fönster Install med adressen till leJOS-tillägget i rutan Work with, knappen Add och det markerade alternativet leJOS EV3 Support.](../.img/01-introduktion/historik-lejos-eclipse-installera.png)
 
 3. Markera **leJOS EV3 Support** i samma fönster.
 4. Klicka på **Next >** och godkänn allt tills installationen är klar. Eclipse behöver sedan startas om.
 5. Öppna inställningarna (**Preferences**) under menyn **Window**. Välj **leJOS EV3** i den vänstra rutan.
 6. Klicka på **Browse…** bredvid rutan **EV3_HOME**. Välj katalogen som du packade upp i steg 2 under [Hämta leJOS](#hämta-lejos). Se bilderna nedan.
 
-   ![Inställningarna för leJOS EV3 i Eclipse. EV3_HOME pekar på katalogen leJOS_EV3_0.9.1-beta, rutorna Run Tools in separate JVM, Connect to named brick och Run program after upload är markerade och namnet är 10.0.1.1.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-ev3-home.png)
+   ![Inställningarna för leJOS EV3 i Eclipse. EV3_HOME pekar på katalogen leJOS_EV3_0.9.1-beta, rutorna Run Tools in separate JVM, Connect to named brick och Run program after upload är markerade och namnet är 10.0.1.1.](../.img/01-introduktion/historik-lejos-eclipse-ev3-home.png)
 
-   ![Ett fönster i filhanteraren där katalogen leJOS_EV3_0.9.1-beta är markerad.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-lejos-katalog.png)
+   ![Ett fönster i filhanteraren där katalogen leJOS_EV3_0.9.1-beta är markerad.](../.img/01-introduktion/historik-lejos-lejos-katalog.png)
 
 7. Markera kryssrutorna och fyll i `10.0.1.1` som bilden ovan visar.
 
@@ -158,14 +158,14 @@ Använd den medföljande sladden i stället för Bluetooth. Koppla ena änden ti
 1. Skapa ett nytt leJOS-projekt. Välj **File → New → Project…**, öppna katalogen **leJOS EV3** och välj **leJOS EV3 Project**. Ge projektet ett lämpligt namn.
 2. Se till att **JavaSE-1.8** är valt.[^eclipse]
 
-   ![Dialogrutan New LeJOS EV3 Project med JavaSE-1.8 valt som körmiljö och texten ”Alternativt byt till JDK1.8 här” vid alternativet för en projektspecifik JRE.](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-nytt-projekt.png)
+   ![Dialogrutan New LeJOS EV3 Project med JavaSE-1.8 valt som körmiljö och texten ”Alternativt byt till JDK1.8 här” vid alternativet för en projektspecifik JRE.](../.img/01-introduktion/historik-lejos-nytt-projekt.png)
 
 3. Skapa en ny klass, här `LeJosMotorTest.java`, och kopiera in koden från det dåvarande exemplet. Kontrollera att motorerna är kopplade till rätt portar på EV3. Det är lättast att ändra i koden.
 4. Anslut datorn till EV3 med den medföljande sladden.
 5. Välj **Run As → LeJOS EV3 Program**. Om det inte fungerar kan du välja **Run Configurations…**. Be läraren eller en kamrat om hjälp med rätt inställningar.
 6. När programmet förs över visar displayen bilden nedan. När överföringen är klar försvinner bilden. Dra då ut sladden från EV3.
 
-   ![EV3-enhetens display med Java-maskoten och texten Wait a second….](../../programmering-2/.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-ev3-display.png)
+   ![EV3-enhetens display med Java-maskoten och texten Wait a second….](../.img/01-introduktion/historik-lejos-ev3-display.png)
 
 ## Läs mer
 
