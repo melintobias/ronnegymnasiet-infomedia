@@ -62,20 +62,26 @@ public final class Ev3 {
         private final Path device;
         private int speed = 360;
         private boolean direct;
+        private boolean closed;
 
         public Motor(String port) {
             device = find("tacho-motor", "out" + port, "l-motor");
             command("reset");
             write(device.resolve("stop_action"), "brake");
-            Runtime.getRuntime().addShutdownHook(new Thread(this::stop));
+            Runtime.getRuntime().addShutdownHook(new Thread(this::close));
         }
 
-        private void command(String name) {
+        private synchronized void command(String name) {
+            if (closed) throw new IllegalStateException("Motorn är stängd");
             write(device.resolve("command"), name);
             direct = name.equals("run-direct");
         }
 
         public void setSpeed(int degreesPerSecond) {
+            int max = Integer.parseInt(read(device.resolve("max_speed")));
+            if (degreesPerSecond < 1 || degreesPerSecond > max) {
+                throw new IllegalArgumentException("Välj 1–" + max + " grader per sekund");
+            }
             speed = degreesPerSecond;
         }
 
@@ -106,17 +112,27 @@ public final class Ev3 {
         }
 
         public void waitComplete() {
-            long start = System.nanoTime();
-            while (read(device.resolve("state")).contains("running")) {
-                if (System.nanoTime() - start > 20_000_000_000L) {
+            long lastFree = System.nanoTime();
+            while (true) {
+                String state = read(device.resolve("state"));
+                if (!state.contains("running")) return;
+                if (Ev3.stopped()) {
                     stop();
-                    throw new IllegalStateException("Motorn nådde inte målet inom 20 sekunder");
+                    return;
+                }
+                // Tillåt en kort belastningstopp, men avbryt om motorn sitter fast.
+                if (!state.contains("stalled")) {
+                    lastFree = System.nanoTime();
+                } else if (System.nanoTime() - lastFree >= 500_000_000L) {
+                    stop();
+                    throw new IllegalStateException("Motorn sitter fast");
                 }
                 pause(10);
             }
         }
 
-        public void power(int percent) {
+        public synchronized void power(int percent) {
+            if (closed) throw new IllegalStateException("Motorn är stängd");
             write(device.resolve("duty_cycle_sp"), percent);
             if (!direct) command("run-direct");
         }
@@ -125,9 +141,22 @@ public final class Ev3 {
             command("stop");
         }
 
+        // Bromsa båda hjulen innan du väntar på att axlarna står stilla.
+        public void waitUntilStopped() {
+            long start = System.nanoTime();
+            while (Integer.parseInt(read(device.resolve("speed"))) != 0) {
+                if (System.nanoTime() - start >= 2_000_000_000L) {
+                    throw new IllegalStateException("Motorn roterar fortfarande");
+                }
+                pause(10);
+            }
+        }
+
         @Override
-        public void close() {
+        public synchronized void close() {
+            if (closed) return;
             stop();
+            closed = true;
         }
     }
 

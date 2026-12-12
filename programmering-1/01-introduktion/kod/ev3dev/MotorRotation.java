@@ -10,6 +10,10 @@ public class MotorRotation {
             left.stop();
             right.stop();
 
+            // Bromsarna verkar direkt, men hjulen kan fortsätta rulla en stund.
+            left.waitUntilStopped();
+            right.waitUntilStopped();
+
             int difference = right.position() - left.position();
             left.rotate(difference);
         }
