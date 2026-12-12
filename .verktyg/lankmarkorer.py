@@ -127,7 +127,7 @@ def fordjupningskataloger() -> set[Path]:
         fil = ROOT / sokvag
         if not kurs(sokvag) or fil.suffix != ".md" or "kod" in sokvag.split("/"):
             continue
-        if fil.name in {"README.md", "planering.md"}:
+        if fil.name == "README.md":
             continue
         inledning = fil.read_text(encoding="utf-8").splitlines()[:30]
         if any(SJALVDEKLARERAD.search(rad) for rad in inledning):

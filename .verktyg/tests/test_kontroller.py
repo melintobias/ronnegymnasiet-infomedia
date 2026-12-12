@@ -318,6 +318,26 @@ def test_fel_metadatarad_i_oversikt(repo, sokvag, gammal, ny):
     assert "metadataraden ska vara" in oversikter.kontrollera(repo.rot)[0]
 
 
+HENRIK = "[Henrik Bygren](https://github.com/ByHe)"
+TOBIAS = "[Tobias Melin](https://github.com/melintobias)"
+
+
+@pytest.mark.parametrize(
+    ("tillagg", "godkand"),
+    [
+        (f" · {HENRIK}, reviderad av {TOBIAS}", True),
+        (f" · {HENRIK} och Datorgruppen", True),
+        (f" · {HENRIK}, {TOBIAS}", False),
+        (f" · {HENRIK} · {TOBIAS}", False),
+        (f" {HENRIK}", False),
+        (" · ", False),
+    ],
+)
+def test_forfattare_i_oversiktens_metadatarad(repo, tillagg, godkand):
+    repo.ersatt("webbutveckling-1/README.md", "· Planering_", f"· Planering{tillagg}_")
+    assert any("metadataraden ska vara" in f for f in oversikter.kontrollera(repo.rot)) is not godkand
+
+
 def test_spar_kraver_readme_och_spar_i_raden(repo):
     repo.skriv("webbutveckling-1/php/03-css-grunder/README.md", "# CSS-grunder\n\n_Webbutveckling 1 · Moment 3 · CSS-grunder_\n\n## Innehåll\n")
     fynd = oversikter.kontrollera(repo.rot)
