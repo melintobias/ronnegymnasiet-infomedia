@@ -10,7 +10,7 @@ En vanlig sökväg för ett moment är `<kurs>/<nn>-<moment>/`, till exempel `we
 
 ### Moment
 
-Ge varje momentkatalog ett tvåsiffrigt nummerprefix, som i `01-formular-och-php`. Stäm av nya momentnummer före första commit. Använd momentkatalogens fullständiga namn för dess bildkatalog under `<kurs>/.img/`. Spåren delar kursens bildkatalog.
+Ge varje momentkatalog ett tvåsiffrigt nummerprefix, som i `01-formular-och-php`. Använd varje nummer en gång per kurs, eller en gång per spår om kursen är uppdelad. Stäm av nya momentnummer före första commit. Använd momentkatalogens fullständiga namn för dess bildkatalog under `<kurs>/.img/`. Spåren delar kursens bildkatalog.
 
 Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/moment-readme.md). Momentöversikten skrivs utan frontmatter. I ett spår står spårets namn före momentnumret i metadataraden, som i `_Webbserverprogrammering 1 · Node.js · Moment 2 · Mer om Node.js_`.
 
@@ -19,6 +19,8 @@ Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/m
 Använd `extra/<grupp>/` för kursöverskridande material som kurserna länkar till, till exempel generiska guider om Git eller Linux. Ge gruppen samma katalogstruktur som ett moment och använd gruppens namn som katalognamn, utan nummerprefix. Material som är knutet till en kurs eller ett verktyg, som kursens uppgifter, stannar i kursen och länkar relativt till `extra/`. Flytta material till `extra/` med `git mv`, så att historiken följer med, och uppdatera alla länkar dit.
 
 ### Ny kurs
+
+Namnge kurskatalogen `<kurs>-<nivå>`, till exempel `webbutveckling-1`. Kursöverskridande material ligger i `extra/`. Andra kataloger i repots rot ska vara dolda, det vill säga ha namn som börjar med punkt.
 
 Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-readme.md). Kursöversikten skrivs utan frontmatter.
 
@@ -87,7 +89,7 @@ I dokument under `extra/<grupp>/` gäller hänvisningen gruppen:
 Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer) i gruppens `README.md`.
 ```
 
-Länka till momentets egna dokument under `Läs mer` endast när länken pekar på ett visst avsnitt. Dokumenten listas redan i momentets `README.md`. Gruppera länkarna under rubriker på nivå tre i följande ordning. Utelämna tomma grupper.
+Länka till momentets egna dokument under `Läs mer` endast när länken pekar på ett visst avsnitt. Dokumenten listas redan i momentets `README.md`. Gruppera länkarna under rubriker på nivå tre i följande ordning. Utelämna tomma grupper. Alla länkar utom den inledande hänvisningen ska stå i en grupp.
 
 1. `Filmer`
 2. `Dokument`
@@ -158,7 +160,7 @@ Använder materialet ett verktyg med vanliga alternativ, till exempel en paketha
 
 ## Framstegsspårare
 
-Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med `titel` och antingen `fil` (sökväg från repots rot) eller `url`. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`.
+Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med `titel` och antingen `fil` (sökväg från repots rot) eller `url`. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`. En post utan underposter ska ha `läge` eller `hänvisning`.
 
 | `läge` | Betydelse |
 |---------|-----------|
@@ -254,10 +256,12 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 
 Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. Pusha inte när någon av dem misslyckas. Lägg till nya kontroller i listan.
 
-Kör `uvx prek install --hook-command "uvx prek"` en gång per klon. Kommandot registrerar git-krokar som kör CSpell vid varje commit och samtliga kontroller vid varje push, även i worktrees. En push stoppas när en kontroll misslyckas.
+Kör `uvx prek@0.6.0 install --hook-command "uvx prek@0.6.0"` en gång per klon. Kommandot registrerar git-krokar som kör CSpell vid varje commit och samtliga kontroller vid varje push, även i worktrees. En push stoppas när en kontroll misslyckas.
 
-- `uvx prek run --all-files` stavningskontrollerar prosan i Markdown-filerna med CSpell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
-- `uvx prek run --all-files --hook-stage pre-push` kör CSpell och skripten i [`.verktyg/`](.verktyg/). De läser bara filer som Git spårar, så lägg till nya filer med `git add` innan du kör dem. Varje skript kan också köras för sig med `python .verktyg/<skript>.py`.
+Versionen av prek är densamma lokalt och i CI. Ändra den samtidigt i det här avsnittet och i [`ci.yaml`](.github/workflows/ci.yaml), och installera om krokarna i befintliga kloner. Avinstallera dem först med den version som installerade dem, till exempel `uvx prek@0.6.1 uninstall`, eftersom versionerna registrerar krokarna på olika sätt. Annars kan båda versionerna köras.
+
+- `uvx prek@0.6.0 run --all-files` stavningskontrollerar prosan i Markdown-filerna med CSpell. Kod, länkadresser, fotnotsetiketter och metadatablock kontrolleras inte. Rätta felstavningar och lägg till korrekta ord som saknas i [ordlistan](.cspell/project-dictionary.txt).
+- `uvx prek@0.6.0 run --all-files --hook-stage pre-push` kör CSpell och skripten i [`.verktyg/`](.verktyg/). De läser bara filer som Git spårar, så lägg till nya filer med `git add` innan du kör dem. Varje skript kan också köras för sig med `python .verktyg/<skript>.py`.
 
 | Skript | Kontrollerar |
 |--------|--------------|
@@ -267,7 +271,7 @@ Kör `uvx prek install --hook-command "uvx prek"` en gång per klon. Kommandot r
 | `las_mer.py` | [`Läs mer`](#läs-mer) |
 | `register.py` | [Registret](#framstegsspårare) mot filerna i repot |
 | `oversikter.py` | Kurs-, spår- och momentöversikter enligt [`Katalogstruktur`](#katalogstruktur) |
-| `namn.py` | Katalognamn och bildernas placering |
+| `namn.py` | Katalognamn, momentnummer och bildernas placering |
 | `commits.py` | Commitmeddelanden enligt [`Commits`](#commits) |
 
 Skriptens tester ligger i `.verktyg/tests/` och körs med `pytest` när något i `.verktyg/` ändras. Ändras en regel i det här dokumentet ska motsvarande skript och test ändras i samma commit.
