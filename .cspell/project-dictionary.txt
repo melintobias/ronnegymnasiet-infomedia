@@ -111,6 +111,7 @@ instansieras
 jepp
 katalogtraversering
 klassökvägen
+knappkoder
 kodavsnitt
 kodenhet
 kodfil
@@ -181,7 +182,9 @@ mouseleave
 multiplayerspel
 multiplayerspelet
 mätläge
+mätlägen
 mätlägena
+mätläget
 Netcraft
 Netcrafts
 networkmanager
@@ -196,6 +199,7 @@ robotikens
 routens
 routeparameter
 routeparametrar
+råvärdet
 siddelar
 Tacho
 Tricentis

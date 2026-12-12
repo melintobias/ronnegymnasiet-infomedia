@@ -1,51 +1,30 @@
-import lejos.hardware.BrickFinder;
-import lejos.hardware.Button;
-import lejos.hardware.Key;
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.hardware.port.SensorPort;
-import lejos.hardware.sensor.EV3IRSensor;
-import lejos.robotics.RegulatedMotor;
-import lejos.robotics.SampleProvider;
-
 public class SensorTest {
     public static void main(String[] args) {
-        // IR-sensorn bestämmer avståndet till hinder
-        EV3IRSensor distanceSensor = new EV3IRSensor(SensorPort.S1);
-        SampleProvider distance = distanceSensor.getDistanceMode();
-
-        // Här lagras mätvärden från sensorn
-        float[] distanceSample = new float[distance.sampleSize()];
-
-        // Skapar motorobjekt för hjulen. Kontrollera att portarna stämmer med din EV3!
-        RegulatedMotor leftWheel = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightWheel = new EV3LargeRegulatedMotor(MotorPort.C);
-
-        // Mittenknappen avbryter körningen i while-loopen
-        Key centerKey = BrickFinder.getLocal().getKey("Enter");
-
-        // Kör framåt
-        rightWheel.forward();
-        leftWheel.forward();
-
-        // Loopen läser hela tiden nya värden från sensorn.
-        // Den avbryts när mittenknappen trycks ned.
-        while (centerKey.isUp()) {
-            // Läser av avståndet till eventuella hinder
-            distance.fetchSample(distanceSample, 0);
-            if (distanceSample[0] < 20) {
-                Button.LEDPattern(1); // Tänder lampan, prova 1, 2 och 3
-                rightWheel.stop();
-                leftWheel.stop();
-                leftWheel.rotate(-720);
-                leftWheel.forward();
-                rightWheel.forward();
-                Button.LEDPattern(0); // Släcker lampan
+        // Välj IR-sensorns närhetsläge på port 1.
+        Ev3.Sensor distance = new Ev3.Sensor(1, "ir", "IR-PROX");
+        Ev3.stopOnEnter();
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor left = new Ev3.Motor("B");
+                Ev3.Motor right = new Ev3.Motor("C")) {
+            Ev3.light(false, false);
+            // Läs ett nytt värde varje varv tills mittknappen har släppts.
+            while (!Ev3.stopped()) {
+                if (distance.value() < 20) {
+                    // Stanna, tänd grönt och sväng undan från hindret.
+                    left.stop();
+                    right.stop();
+                    Ev3.light(false, true);
+                    left.rotate(-720);
+                    Ev3.light(false, false);
+                } else {
+                    // Vägen är fri.
+                    left.forward();
+                    right.forward();
+                }
+                Ev3.pause(50);
             }
+        } finally {
+            Ev3.light(false, false);
         }
-
-        leftWheel.close();
-        rightWheel.close();
-        distanceSensor.close();
     }
 }

@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [java, robotik, lejos, lego-mindstorms, ev3, sensorer, motorer]
+taggar: [java, robotik, ev3dev, lego-mindstorms, ev3, sensorer, motorer]
 ---
 
 # Robotik med Lego Mindstorms
@@ -18,7 +18,7 @@ taggar: [java, robotik, lejos, lego-mindstorms, ev3, sensorer, motorer]
 _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 > [!NOTE]
-> Det här är äldre material. Lego slutade sälja Mindstorms vid utgången av 2022.[^mindstorms] Du behöver en Lego Mindstorms EV3 och leJOS EV3 0.9.1-beta för att köra exemplen.
+> Lego slutade sälja Mindstorms vid utgången av 2022.[^mindstorms] Du behöver en Lego Mindstorms EV3 med ev3dev för att köra exemplen.
 
 ## Vad är robotik?
 
@@ -41,8 +41,8 @@ I momentet tittar du på själva programmeringen av robotar. En stor del av robo
 ## Med vad och hur arbetar du med robotik?
 
 - **Lego Mindstorms** är en byggsats från Lego med dator, motorer och sensorer. Med den kan du bygga allt från enkla till avancerade robotar.
-- **leJOS** är fri programvara som gör det möjligt att programmera Mindstorms i andra språk än Legos egna, i det här fallet Java.[^lejos]
-- **Eclipse med tillägget för leJOS** är verktyget du programmerar roboten med.
+- **ev3dev** är ett Linuxsystem som du startar från ett microSD-kort i roboten.[^lejos]
+- **Java** använder du för att skriva programmen. Du väljer själv om du skriver koden i Eclipse eller en annan editor. Du bygger programmen i terminalen.
 
 ## Bygg en robot
 
@@ -61,33 +61,9 @@ Bygg först en robot efter beskrivningen nedan. Då är det lättare att följa 
 
 ![En TRACK3R byggd på EV3-enheten. IR-sensorn sitter framtill och en pil pekar på ljussensorn bredvid den.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-track3r-sensorer.png)
 
-## Installera programvaran
+## Förbered roboten
 
-### Hämta leJOS
-
-1. Gå till 💻 [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) och hämta filen 💻 [`leJOS_EV3_0.9.1-beta.tar.gz`](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/leJOS_EV3_0.9.1-beta.tar.gz/download). Det är den senaste versionen.[^version]
-2. Packa upp filen på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
-
-### Förbered Eclipse för leJOS
-
-> [!NOTE]
-> Filmen 🎞️ [Installation av leJOS-tillägget](https://youtu.be/Em6k-41A1Eg) visar steg 1–4. Den visar inte steg 5–7.
-
-1. Starta Eclipse och stäng välkomstskärmen.
-2. Välj **Help → Install New Software…**. Klistra in `http://lejos.sourceforge.net/tools/eclipse/plugin/ev3` i rutan **Work with**, som bilden visar, och klicka på **Add…**.[^tillagg]
-
-   ![Eclipses fönster Install med adressen till leJOS-tillägget i rutan Work with, knappen Add och det markerade alternativet leJOS EV3 Support.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-installera.png)
-
-3. Markera **leJOS EV3 Support** i samma fönster.
-4. Klicka på **Next >** och godkänn allt tills installationen är klar. Eclipse behöver sedan startas om.
-5. Öppna inställningarna (**Preferences**) under menyn **Window**. Välj **leJOS EV3** i den vänstra rutan.
-6. Klicka på **Browse…** bredvid rutan **EV3_HOME**. Välj katalogen som du packade upp i steg 2 under [Hämta leJOS](#hämta-lejos). Se bilderna nedan.
-
-   ![Inställningarna för leJOS EV3 i Eclipse. EV3_HOME pekar på katalogen leJOS_EV3_0.9.1-beta, rutorna Run Tools in separate JVM, Connect to named brick och Run program after upload är markerade och namnet är 10.0.1.1.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-eclipse-ev3-home.png)
-
-   ![Ett fönster i filhanteraren där katalogen leJOS_EV3_0.9.1-beta är markerad.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-lejos-katalog.png)
-
-7. Markera kryssrutorna och fyll i `10.0.1.1` som bilden ovan visar.
+Följ ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md). Prova båda mallarna innan du kör exemplen nedan. Anslut vänster motor till **B** och höger motor till **C**. Lyft upp roboten när du testar motorerna första gången.
 
 ## Programmera roboten
 
@@ -98,105 +74,66 @@ I det här avsnittet programmerar du roboten. Syftet är att du ska lära dig st
 
 Koden finns som körbara filer i mappen 💻 [`kod`](kod/).[^kod]
 
-### Koppla ihop datorn med EV3
+### Kör och sväng
 
-EV3 är robotens dator. Du ansluter till den och för över några program som roboten kan köra.
-
-Använd den medföljande sladden i stället för Bluetooth. Koppla ena änden till EV3-enhetens PC-port och den andra till datorns USB-port.
-
-1. Skapa ett nytt leJOS-projekt. Välj **File → New → Project…**, öppna katalogen **leJOS EV3** och välj **leJOS EV3 Project**. Ge projektet ett lämpligt namn.
-2. Se till att **JavaSE-1.8** är valt.[^java8]
-
-   ![Dialogrutan New LeJOS EV3 Project med JavaSE-1.8 valt som körmiljö och texten ”Alternativt byt till JDK1.8 här” vid alternativet för en projektspecifik JRE.](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-nytt-projekt.png)
-
-3. Skapa en ny klass, här `LeJosMotorTest.java`, och kopiera in koden nedan. Kontrollera att motorerna är kopplade till rätt portar på EV3. Det är lättast att ändra i koden.
-4. Anslut datorn till EV3 med den medföljande sladden.
-5. Välj **Run As → LeJOS EV3 Program**. Om det inte fungerar kan du välja **Run Configurations…**. Be läraren eller en kamrat om hjälp med rätt inställningar.
-6. När programmet förs över visar displayen bilden nedan. När överföringen är klar försvinner bilden. Dra då ut sladden från EV3.
-
-   ![EV3-enhetens display med Java-maskoten och texten Wait a second….](../.img/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms-ev3-display.png)
-
-#### LeJosMotorTest.java
+Kopiera 💻 [MotorProv.java](kod/motor/MotorProv.java) till mappen med `Ev3.java`. Byt ut `Hej.java` och `Hej` i guidens kommandon mot `MotorProv.java` och `MotorProv`. Kör utan kabel på en fri yta. Roboten kör framåt i fyra sekunder, vrider höger motor ett varv och backar i två sekunder. Tryck på bakåtknappen om du behöver avbryta.
 
 ```java
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.robotics.RegulatedMotor;
-import lejos.utility.Delay;
-
-public class LeJosMotorTest {
+public class MotorProv {
     public static void main(String[] args) {
-        // Skapar motorobjekt för hjulen. Kontrollera att portarna stämmer med din EV3!
-        RegulatedMotor leftWheel = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightWheel = new EV3LargeRegulatedMotor(MotorPort.C);
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor left = new Ev3.Motor("B");
+                Ev3.Motor right = new Ev3.Motor("C")) {
+            // Kör framåt i fyra sekunder och bromsa båda hjulen.
+            left.forward();
+            right.forward();
+            Ev3.pause(4000);
+            left.stop();
+            right.stop();
 
-        // Kör framåt i 4 sekunder
-        leftWheel.forward();
-        rightWheel.forward();
-        Delay.msDelay(4000);
+            // Vänta tills höger hjul har roterat ett helt varv.
+            right.rotate(360);
 
-        // Stoppar båda motorerna
-        leftWheel.stop();
-        rightWheel.stop();
-
-        // Roterar höger hjul 360°
-        rightWheel.rotate(360);
-        rightWheel.waitComplete(); // Så att roboten inte backar innan rotationen är klar
-
-        // Backar i 2 sekunder
-        leftWheel.backward();
-        rightWheel.backward();
-        Delay.msDelay(2000);
-
-        // Stoppar båda motorerna
-        leftWheel.stop();
-        rightWheel.stop();
-
-        leftWheel.close();
-        rightWheel.close();
+            // Backa i två sekunder och stanna.
+            left.backward();
+            right.backward();
+            Ev3.pause(2000);
+            left.stop();
+            right.stop();
+        }
     }
 }
 ```
 
 ### Räta ut roboten
 
-När du stoppar roboten stannar motorerna inte samtidigt, eftersom de inte är synkroniserade. Det går att synkronisera dem, men här gör vi inte det. Roboten stannar därför med en liten vinkel. I stället kan du kompensera genom att låta hjulet som stannar först rotera lika mycket som det andra hjulet har gått längre.
+Det går att synkronisera motorerna, men här styr vi dem var för sig. De får sina stoppkommandon efter varandra och kan stanna vid olika tidpunkter. Om det ena hjulet rullar lite längre kan roboten hamna i en liten vinkel. I 💻 [RataUt.java](kod/rata-ut/RataUt.java) nollställs räknarna när motorobjekten skapas. `position()` ger antalet grader som motoraxeln har vridits. Rotation bakåt räknas negativt.
 
-Exemplet utgår från samma program som tidigare.
-
-#### LeJosMotorTest.java
+Bromsa båda hjulen och vänta tills de står stilla. Beräkna sedan skillnaden mellan höger och vänster motors rotation. Om vänster hjul stannade först får det rotera ikapp. Om det har gått längre får det i stället rotera bakåt. Prova vad som händer på olika underlag. Om hjulen slirar kan roboten fortfarande stå snett.
 
 ```java
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.robotics.RegulatedMotor;
-import lejos.utility.Delay;
-
-public class LeJosMotorTest {
+public class RataUt {
     public static void main(String[] args) {
-        // Skapar motorobjekt för hjulen. Kontrollera att portarna stämmer med din EV3!
-        RegulatedMotor leftWheel = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightWheel = new EV3LargeRegulatedMotor(MotorPort.C);
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor left = new Ev3.Motor("B");
+                Ev3.Motor right = new Ev3.Motor("C")) {
+            // När motorobjekten skapas nollställs räknarna.
 
-        // Nollställer räknarna för hjulen (grader)
-        rightWheel.resetTachoCount();
-        leftWheel.resetTachoCount();
+            // Kör i två sekunder och stoppa vänster motor först.
+            left.forward();
+            right.forward();
+            Ev3.pause(2000);
+            left.stop();
+            right.stop();
 
-        // Kör framåt
-        rightWheel.forward();
-        leftWheel.forward();
-        Delay.msDelay(2000);
-        leftWheel.stop();
-        rightWheel.stop();
+            // Bromsarna verkar direkt, men hjulen kan fortsätta rulla en stund.
+            left.waitUntilStopped();
+            right.waitUntilStopped();
 
-        // Rätar ut roboten, eftersom vänster hjul stoppas före höger.
-        // getTachoCount() ger antalet grader som hjulet har roterat, negativt vid backning.
-        int diff = rightWheel.getTachoCount() - leftWheel.getTachoCount();
-        leftWheel.rotate(diff);
-        leftWheel.waitComplete();
-
-        leftWheel.close();
-        rightWheel.close();
+            // Låt vänster hjul ta igen skillnaden i grader.
+            int difference = right.position() - left.position();
+            left.rotate(difference);
+        }
     }
 }
 ```
@@ -205,252 +142,153 @@ public class LeJosMotorTest {
 
 I det här exemplet kör roboten rakt fram en bestämd sträcka, angiven i grader, och byter sedan riktning. Därefter kör roboten framåt en bestämd sträcka innan den stannar och programmet avslutas.
 
-#### RobotOneTest.java
+I 💻 [RobotOneTest.java](kod/rakt-fram/RobotOneTest.java) sätter du hastigheten till 700 grader per sekund före start. Motorn använder det inställda värdet när du skickar körkommandot. Se 📖 [ev3dev:s motordokumentation](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/motors.html). Med `true` går programmet direkt vidare och startar nästa motor. `waitComplete()` väntar på höger motor innan roboten svänger. Prova att ta bort `, true` i första anropet. Vad händer med vägen som roboten tar? Utan `true` hinner höger motor vrida sig alla 3 600 grader innan vänster motor startar.
 
 ```java
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.robotics.RegulatedMotor;
-
 public class RobotOneTest {
     public static void main(String[] args) {
-        // Skapar motorobjekt för hjulen. Kontrollera att portarna stämmer med din EV3!
-        RegulatedMotor leftWheel = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightWheel = new EV3LargeRegulatedMotor(MotorPort.C);
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor left = new Ev3.Motor("B");
+                Ev3.Motor right = new Ev3.Motor("C")) {
+            // Ange hastigheten i grader per sekund före start.
+            left.setSpeed(700);
+            right.setSpeed(700);
 
-        // Ger roboten högre hastighet (grader per sekund). Anropa före start av motorerna.
-        rightWheel.setSpeed(700);
-        leftWheel.setSpeed(700);
+            // Starta höger motor och låt vänster börja direkt efter.
+            right.rotate(3600, true);
+            left.rotate(3600);
+            right.waitComplete();
 
-        // true efter vinkeln gör att metoden inte väntar på att rotationen är klar.
-        // Utan true roterar höger motor sina 3600° färdigt innan vänster motor startar.
-        // Testa utan true!
-        rightWheel.rotate(3600, true);
-        leftWheel.rotate(3600);
+            // Sväng genom att vrida bara höger hjul bakåt.
+            right.rotate(-820);
 
-        // Byter riktning
-        rightWheel.rotate(-820);
-
-        // Kör framåt igen
-        rightWheel.rotate(1500, true);
-        leftWheel.rotate(1500);
-
-        leftWheel.close();
-        rightWheel.close();
+            // Kör framåt igen och vänta in båda hjulen.
+            right.rotate(1500, true);
+            left.rotate(1500);
+            right.waitComplete();
+        }
     }
 }
 ```
 
 ### Sensorer
 
-Alla sensorer fungerar på liknande sätt. Stegen nedan beskriver en IR-sensor som mäter avståndet till ett hinder.
+Alla sensorer i exemplen fungerar på liknande sätt. En sensor kan mäta olika saker och har därför olika lägen. Färgsensorn kan till exempel mäta omgivande ljus eller reflekterat rött ljus. Ett läge kan ge ett, två eller tre värden, ibland fler. I läget `RGB-RAW` får du tre värden för rött, grönt och blått.
 
-1. Skapa ett sensorobjekt som ansluter till rätt sensor. Kontrollera vilken port sensorn är ansluten till.
-
-   ```java
-   EV3IRSensor distanceSensor = new EV3IRSensor(SensorPort.S1);
-   ```
-
-2. En sensor kan mäta olika saker och har därför olika lägen. Här hämtar du läget där IR-sensorn mäter avstånd.[^lage]
-
-   ```java
-   SampleProvider distance = distanceSensor.getDistanceMode();
-   ```
-
-3. Skapa en array som kan lagra sensorns värden. Ett läge kan ge mellan ett och tre värden. Exemplen använder bara arrayens första position, alltså ett värde.
-
-   ```java
-   float[] distanceSample = new float[distance.sampleSize()];
-   ```
-
-4. Läs in ett mätvärde i arrayen.
-
-   ```java
-   distance.fetchSample(distanceSample, 0);
-   ```
-
-5. Testa om sensorns värde är mindre än 20.[^ir]
-
-   ```java
-   if (distanceSample[0] < 20) {
-       // …
-   }
-   ```
-
-#### Undvik hinder genom att mäta avståndet
-
-Programmet använder en `while`-loop som avslutas när du trycker på mittenknappen. En `while`-loop upprepar koden i kodblocket.
-
-När avståndet är mindre än 20 stannar roboten, vrider ena motorn −720° och kör sedan framåt igen.
-
-##### SensorTest.java
+1. Koppla IR-sensorn till port **1**. Skapa ett objekt med `Ev3.Sensor distance = new Ev3.Sensor(1, "ir", "IR-PROX");`. Parametrarna anger port, drivrutin och mätläge.[^lage]
+2. Läs ett värde med `int proximity = distance.value();`. Läget ger bara ett värde. När ett mätläge ger flera värden ligger de i separata filer, `value0`, `value1` och så vidare. Hjälparklassen läser det första.
+3. Testa villkoret `proximity < 20`. Flytta handen framför sensorn och ta reda på var gränsen går. Värdet anger närhet i procent.[^ir]
 
 ```java
-import lejos.hardware.BrickFinder;
-import lejos.hardware.Button;
-import lejos.hardware.Key;
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.hardware.port.SensorPort;
-import lejos.hardware.sensor.EV3IRSensor;
-import lejos.robotics.RegulatedMotor;
-import lejos.robotics.SampleProvider;
+if (proximity < 20) {
+    System.out.println("Hinder!");
+}
+```
 
+#### Undvik hinder
+
+En `while`-slinga upprepar kodblocket så länge villkoret är sant. Varje varv läser programmet ett nytt värde från IR-sensorn.
+
+När värdet är mindre än 20 i 💻 [SensorTest.java](kod/hinder/SensorTest.java) stannar roboten, tänder lamporna och vrider vänster motor −720°. När vägen är fri kör den framåt igen. Prova att växla mellan grönt, rött och båda färgerna med de två argumenten till `Ev3.light`. Det första styr rött och det andra grönt.
+
+Tryck på mittknappen och släpp den för att lämna slingan. Du kan också avbryta rotationen på det sättet.
+
+```java
 public class SensorTest {
     public static void main(String[] args) {
-        // IR-sensorn bestämmer avståndet till hinder
-        EV3IRSensor distanceSensor = new EV3IRSensor(SensorPort.S1);
-        SampleProvider distance = distanceSensor.getDistanceMode();
-
-        // Här lagras mätvärden från sensorn
-        float[] distanceSample = new float[distance.sampleSize()];
-
-        // Skapar motorobjekt för hjulen. Kontrollera att portarna stämmer med din EV3!
-        RegulatedMotor leftWheel = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightWheel = new EV3LargeRegulatedMotor(MotorPort.C);
-
-        // Mittenknappen avbryter körningen i while-loopen
-        Key centerKey = BrickFinder.getLocal().getKey("Enter");
-
-        // Kör framåt
-        rightWheel.forward();
-        leftWheel.forward();
-
-        // Loopen läser hela tiden nya värden från sensorn.
-        // Den avbryts när mittenknappen trycks ned.
-        while (centerKey.isUp()) {
-            // Läser av avståndet till eventuella hinder
-            distance.fetchSample(distanceSample, 0);
-            if (distanceSample[0] < 20) {
-                Button.LEDPattern(1); // Tänder lampan, prova 1, 2 och 3
-                rightWheel.stop();
-                leftWheel.stop();
-                leftWheel.rotate(-720);
-                leftWheel.forward();
-                rightWheel.forward();
-                Button.LEDPattern(0); // Släcker lampan
+        // Välj IR-sensorns närhetsläge på port 1.
+        Ev3.Sensor distance = new Ev3.Sensor(1, "ir", "IR-PROX");
+        Ev3.stopOnEnter();
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor left = new Ev3.Motor("B");
+                Ev3.Motor right = new Ev3.Motor("C")) {
+            Ev3.light(false, false);
+            // Läs ett nytt värde varje varv tills mittknappen har släppts.
+            while (!Ev3.stopped()) {
+                if (distance.value() < 20) {
+                    // Stanna, tänd grönt och sväng undan från hindret.
+                    left.stop();
+                    right.stop();
+                    Ev3.light(false, true);
+                    left.rotate(-720);
+                    Ev3.light(false, false);
+                } else {
+                    // Vägen är fri.
+                    left.forward();
+                    right.forward();
+                }
+                Ev3.pause(50);
             }
+        } finally {
+            Ev3.light(false, false);
         }
-
-        leftWheel.close();
-        rightWheel.close();
-        distanceSensor.close();
     }
 }
 ```
 
 #### Övriga sensorer
 
-Nästa exempel visar hur övriga sensorer fungerar, och några andra funktioner. Programmet är tänkt som ett uppslag för hur olika sensorer kan användas. Tänk på att du måste koppla in de sensorer som ska testas.
+Använd 💻 [SensorProv.java](kod/sensorer/SensorProv.java) som uppslag när du väljer sensorer för egna program. Alla tre måste vara inkopplade när du startar exemplet. Om någon saknas avbryts programmet.
 
-Det finns bara en gyrosensor, så hoppa över den nedan.[^gyro]
+Anslut trycksensorn till **1**, ultraljudssensorn till **2** och färgsensorn till **3**. Skolans enda gyrosensor behövs inte här.[^gyro] Programmet sparar ljusvärdet vid start och jämför sedan varje nytt värde med det. Prova en reaktion i taget.
 
-##### LeJosTest.java
+- Tryck på trycksensorn för att simulera en krock. Höger motor ska vridas ett varv.
+- Håll ett hinder närmare än 20 cm. I läget `US-DIST-CM` har värdet en decimal. Råvärdet 200 betyder därför 20,0 cm. Vänster motor ska vridas ett varv.
+- Skugga färgsensorn. Om det omgivande ljuset ändras minst två procentenheter från startvärdet ska roboten backa i 800 ms. Målet är att upptäcka när roboten lämnar ett område eller byter underlag. Omgivande ljus påverkas också av skuggor. Byt till `COL-REFLECT` och mät underlagen om du vill upptäcka gränsen mellan dem.
 
 ```java
-import lejos.hardware.BrickFinder;
-import lejos.hardware.Button;
-import lejos.hardware.Key;
-import lejos.hardware.Sound;
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.hardware.port.SensorPort;
-import lejos.hardware.sensor.EV3ColorSensor;
-import lejos.hardware.sensor.EV3TouchSensor;
-import lejos.hardware.sensor.EV3UltrasonicSensor;
-import lejos.robotics.RegulatedMotor;
-import lejos.robotics.SampleProvider;
-import lejos.utility.Delay;
+public class SensorProv {
+    public static void main(String[] args) throws Exception {
+        // Välj mätläge för varje sensor innan roboten börjar röra sig.
+        Ev3.Sensor touch = new Ev3.Sensor(1, "touch", "TOUCH");
+        Ev3.Sensor color = new Ev3.Sensor(3, "color", "COL-AMBIENT");
+        Ev3.Sensor distance = new Ev3.Sensor(2, "us", "US-DIST-CM");
+        // Spara ljuset vid start för att kunna upptäcka förändringar.
+        int initialLight = color.value();
+        Ev3.stopOnEnter();
 
-public class LeJosTest {
-    public static void main(String[] args) {
-        // Läser in en ljudfil
-        // final File soundFile = new File("gab_sound.wav");
-
-        // Motorerna till hjulen
-        RegulatedMotor leftWheel = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightWheel = new EV3LargeRegulatedMotor(MotorPort.C);
-
-        // Färgsensorn har flera lägen. Ambient är enkelt med ett mätvärde.
-        EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
-        SampleProvider ambient = colorSensor.getAmbientMode();
-
-        // Ultraljudssensorn mäter avståndet i meter
-        EV3UltrasonicSensor distanceSensor = new EV3UltrasonicSensor(SensorPort.S2);
-        SampleProvider distance = distanceSensor.getDistanceMode();
-
-        // Trycksensorn ger 0 eller 1
-        EV3TouchSensor touchSensor = new EV3TouchSensor(SensorPort.S1);
-        SampleProvider touch = touchSensor.getTouchMode();
-
-        // Här lagras mätvärden från sensorerna
-        float[] colorSample = new float[ambient.sampleSize()];
-        float[] distanceSample = new float[distance.sampleSize()];
-        float[] touchSample = new float[touch.sampleSize()];
-
-        // Läser in underlaget för att kunna jämföra med det
-        ambient.fetchSample(colorSample, 0);
-        float lastCol = colorSample[0];
-
-        // Mittenknappen avbryter körningen i while-loopen
-        Key centerKey = BrickFinder.getLocal().getKey("Enter");
-
-        // Kör framåt
-        leftWheel.forward();
-        rightWheel.forward();
-
-        // Huvudloopen pågår tills mittenknappen trycks ned
-        while (centerKey.isUp()) {
-            // Läser av avståndet till eventuella hinder
-            distance.fetchSample(distanceSample, 0);
-            if (distanceSample[0] < 0.2) {
-                Sound.buzz();
-                Button.LEDPattern(1);
-                rightWheel.stop();
-                leftWheel.stop();
-                leftWheel.rotate(360);
-                leftWheel.forward();
-                rightWheel.forward();
-                Button.LEDPattern(0);
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor left = new Ev3.Motor("B");
+                Ev3.Motor right = new Ev3.Motor("C")) {
+            Ev3.light(false, false);
+            // Läs sensorerna tills du trycker på mittknappen och släpper den.
+            while (!Ev3.stopped()) {
+                // En krock har tryckt in sensorn. Vrid höger hjul.
+                if (touch.value() == 1) {
+                    left.stop();
+                    right.stop();
+                    Ev3.beep();
+                    // Du kan även spela upp en överförd ljudfil:
+                    // new ProcessBuilder("aplay", "gab_sound.wav").start().waitFor();
+                    right.rotate(360);
+                } else if (distance.value() < 200) {
+                    // Hindret är närmare än 200 mm. Vrid vänster hjul.
+                    left.stop();
+                    right.stop();
+                    Ev3.beep();
+                    Ev3.light(false, true);
+                    left.rotate(360);
+                } else if (Math.abs(initialLight - color.value()) >= 2) {
+                    // Ljuset har ändrats. Backa tillbaka in i området.
+                    left.stop();
+                    right.stop();
+                    Ev3.beep();
+                    Ev3.light(true, false);
+                    left.backward();
+                    right.backward();
+                    Ev3.pause(800);
+                    left.stop();
+                    right.stop();
+                } else {
+                    left.forward();
+                    right.forward();
+                }
+                Ev3.light(false, false);
+                Ev3.pause(50);
             }
-
-            // Kontrollerar att roboten inte har lämnat området, alltså bytt underlag
-            ambient.fetchSample(colorSample, 0);
-            if (Math.abs(lastCol - colorSample[0]) >= 0.02) {
-                Sound.buzz();
-                Button.LEDPattern(2);
-                rightWheel.stop();
-                leftWheel.stop();
-                leftWheel.backward();
-                rightWheel.backward();
-                Delay.msDelay(800);
-                leftWheel.flt();
-                rightWheel.flt();
-                leftWheel.forward();
-                rightWheel.forward();
-                Button.LEDPattern(0);
-            }
-
-            // Kontrollerar om roboten har krockat
-            touch.fetchSample(touchSample, 0);
-            if (touchSample[0] == 1) {
-                // Spelar upp ljudfilen
-                // Sound.playSample(soundFile, 100);
-                Sound.buzz();
-                rightWheel.stop();
-                leftWheel.stop();
-                rightWheel.rotate(360);
-                leftWheel.forward();
-                rightWheel.forward();
-                Button.LEDPattern(0);
-            }
+        } finally {
+            Ev3.light(false, false);
         }
-
-        leftWheel.close();
-        rightWheel.close();
-        colorSensor.close();
-        distanceSensor.close();
-        touchSensor.close();
     }
 }
 ```
@@ -461,9 +299,9 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 ### Externa resurser
 
-- 📖 [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/) beskriver klasserna för motorer, sensorer och knappar.
-- [leJOS EV3 med Lego Mindstorms](../../programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md) i Programmering 1 beskriver också installationen och fler exempel.
-- 🌐 [Ansluta EV3 till internet via USB](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/) från ev3dev kan hjälpa vid problem med USB-anslutningen.[^ev3dev]
+- 📖 [ev3dev:s mätlägen](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html) anger enhet och antal decimaler för varje sensor.
+- [ev3dev med LEGO Mindstorms EV3](../../programmering-1/01-introduktion/ev3dev-med-lego-mindstorms-ev3.md) i Programmering 1 innehåller fler exempel.
+- 📖 [Ansluta EV3 via USB](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/) kan hjälpa vid anslutningsproblem.[^ev3dev]
 
 [^mindstorms]: Lego meddelade i oktober 2022 att Mindstorms-serien skulle utgå vid årets slut och hänvisade i stället till Spike Prime från Lego Education. 🌐 [LEGO Mindstorms to be discontinued](https://brickset.com/article/84219/lego-mindstorms-to-be-discontinued).
 
@@ -471,22 +309,16 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^i-robot]: Rekommenderad fördjupning: ”Liar!” ingår i Asimovs novellsamling _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
 
-[^lejos]: Originalet beskrev leJOS som ett operativsystem utvecklat av universitet och högskolor. leJOS är ett öppet projekt som bygger på en liten Java Virtual Machine. På EV3 körs det från ett microSD-kort. 📖 [leJOS](https://lejos.sourceforge.io/ev3.php).
+[^lejos]: Tidigare användes 📖 [leJOS](https://lejos.sourceforge.io/ev3.php) och ett särskilt Eclipse-tillägg. [Den historiska bilagan](../../programmering-1/01-introduktion/historik-lejos.md#eclipse-i-programmering-2) visar installationen, Java 8 och överföringen.
 
 [^track3r]: Originalet länkade till Legos webbsida för TRACK3R, som inte längre finns. Byggbeskrivningen finns nu som pdf bland 🌐 [byggbeskrivningarna för set 31313](https://www.lego.com/sv-se/service/building-instructions/31313). Sidnumren i stegen gäller den tidigare webbsidan och kan skilja sig från pdf-filen.
 
-[^version]: Originalet bad dig välja den senaste versionen om det fanns en nyare. leJOS EV3 0.9.1-beta från 2015 är fortfarande den senaste versionen.
+[^kod]: I leJOS användes `SampleProvider` och `close()`. I dag läser `Ev3.Sensor` ett värde i taget. Motorerna stannar automatiskt när programmet lämnar `try`-blocket. I originalets sista exempel saknades avståndssensorn i koden. Här prioriteras kontakt före avstånd och ljus om flera sensorer reagerar samtidigt.
 
-[^tillagg]: Adressen till tillägget ger i dag HTTP 404, även den adress som Eclipse Marketplace hänvisar till (kontrollerat 2026-12-09). Om installationen inte går kan du kompilera och föra över programmet utan Eclipse. Kompilera mot leJOS-biblioteket i den uppackade katalogen, till exempel `javac --release 8 -cp <EV3_HOME>/lib/ev3/ev3classes.jar -d bin LeJosMotorTest.java`. Packa klasserna i en jar-fil vars manifest anger huvudklassen (`Main-Class`) och robotens leJOS-bibliotek (`Class-Path: /home/root/lejos/lib/ev3classes.jar /home/root/lejos/libjna/usr/share/java/jna.jar`), så som leJOS egna exempelprojekt gör. För över och starta programmet med verktyget `ev3scpupload` i katalogens `bin`: `ev3scpupload -n 10.0.1.1 -r LeJosMotorTest.jar /home/lejos/programs/LeJosMotorTest.jar`. Programmet hamnar då i menyn **Programs** på roboten.
+[^lage]: I leJOS returnerade metoder som `getDistanceMode()` och `getAmbientMode()` läget som en `SampleProvider` men bytte inte sensorns aktuella läge. Originalet anropade metoden och läste sedan värdet direkt från sensorn. Det fungerade för IR-sensorns avstånd, som är sensorns första läge, men inte för färgsensorns läge för omgivande ljus. Originalet kallade dessutom IR-sensorn för ultraljudssensorn i det här steget.
 
-[^kod]: Ändringar jämfört med originalet: stavningen av variablerna `leftWheel` och `rightWheel` är rättad, kommentarerna är vanliga kommentarer i stället för Javadoc-kommentarer, och motorerna och sensorerna stängs med `close` när programmet är klart. Sensorerna läses via `SampleProvider`, se [Sensorer](#sensorer). I `LeJosTest` skapas nu avståndssensorn, som saknades så att programmet inte kompilerade, och det oanvända `EV3`-objektet är borttaget.
+[^ir]: Originalet beskrev värdet som centimeter. 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver avståndet som mycket ungefärligt. Det effektiva mätområdet är ungefär 5–50 cm. I leJOS returnerades 0 under området och positiv oändlighet över det.
 
-[^java8]: leJOS EV3 kör Java 8 på roboten. Därför ska projektet kompileras för Java 8 även om datorn har en nyare JDK.
+[^gyro]: Originalet angav inte vilken avståndssensor som användes. I leJOS angavs ultraljudssensorns avstånd i meter. Har du tillgång till en gyrosensor kan du också prova 💻 [Gyro.java](../../programmering-1/01-introduktion/kod/ev3dev/Gyro.java) på port 2 i stället för ultraljudssensorn.
 
-[^lage]: Metoder som `getDistanceMode()` och `getAmbientMode()` returnerar läget som en `SampleProvider` men byter inte sensorns aktuella läge. Originalet anropade metoden och läste sedan värdet direkt från sensorn. Det fungerade för IR-sensorns avstånd, som är sensorns första läge, men inte för färgsensorns läge för omgivande ljus. Originalet kallade dessutom IR-sensorn för ultraljudssensorn i det här steget.
-
-[^ir]: Originalet beskrev värdet som centimeter. 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver avståndet som mycket ungefärligt. Det effektiva mätområdet är ungefär 5–50 cm. Under området returneras 0 och över det positiv oändlighet.
-
-[^gyro]: Exemplet innehåller ingen gyrosensor. Det använder en trycksensor i port 1, en ultraljudssensor i port 2 och en färgsensor i port 3. Ultraljudssensorn mäter avståndet i meter, därför jämförs värdet med 0,2. Originalet angav inte vilken avståndssensor exemplet använde.
-
-[^ev3dev]: Originalet listade länken under rubriken ”Länkar Problem”. ev3dev är ett annat operativsystem för EV3, men anvisningarna om nätverk över USB kan hjälpa även med leJOS.
+[^ev3dev]: Originalet listade länken under rubriken ”Länkar Problem”.

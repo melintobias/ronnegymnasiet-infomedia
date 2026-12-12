@@ -143,7 +143,7 @@
           "barn": [
             {
               "id": "programmering-1/01-introduktion/introduktion-till-programmering-1/lejos-med-lego-mindstorms-ev3",
-              "titel": "leJOS med LEGO Mindstorms EV3",
+              "titel": "ev3dev med LEGO Mindstorms EV3",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
             },
@@ -185,18 +185,25 @@
           ]
         },
         {
+          "id": "programmering-1/01-introduktion/historik-lejos",
+          "titel": "Historisk bilaga om leJOS",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/historik-lejos.md"
+        },
+        {
           "id": "programmering-1/01-introduktion/lejos-ev3",
-          "titel": "lejos-ev3",
+          "titel": "ev3dev",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/kod/lejos-ev3/"
+          "repofil": "programmering-1/01-introduktion/kod/ev3dev/"
         },
         {
           "id": "programmering-1/01-introduktion/installera-lejos-pa-ev3",
-          "titel": "Installera leJOS på EV3 med Mac",
+          "titel": "Kom igång med EV3",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/installera-lejos-pa-ev3.md",
+          "repofil": "programmering-1/01-introduktion/kom-igang-med-ev3.md",
           "källor": [
             {
               "titel": "Original: Installera leJOS och Mindstorms",
@@ -206,10 +213,10 @@
         },
         {
           "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3",
-          "titel": "leJOS med LEGO Mindstorms EV3",
+          "titel": "ev3dev med LEGO Mindstorms EV3",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md",
+          "repofil": "programmering-1/01-introduktion/ev3dev-med-lego-mindstorms-ev3.md",
           "barn": [
             {
               "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/motortest-java",
@@ -229,13 +236,13 @@
                 },
                 {
                   "titel": "Hänvisning i materialet",
-                  "fil": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md"
+                  "fil": "programmering-1/01-introduktion/ev3dev-med-lego-mindstorms-ev3.md"
                 }
               ]
             },
             {
               "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/installera-lejos-pa-ev3",
-              "titel": "Installera leJOS på EV3 med Mac",
+              "titel": "Kom igång med EV3",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/installera-lejos-pa-ev3"
             }
@@ -1633,7 +1640,7 @@
           "barn": [
             {
               "id": "programmering-1/07-klasser-och-objekt/klasser-och-objekt/lejos-med-lego-mindstorms-ev3",
-              "titel": "leJOS med LEGO Mindstorms EV3",
+              "titel": "ev3dev med LEGO Mindstorms EV3",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
             },
@@ -1642,7 +1649,7 @@
               "titel": "Bygg en modifierad TRACK3R",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3",
-              "anteckning": "Originalet, Google-dokumentet 1CwVOL7YlTuJfqk_h3lufXlHA2nht8_izHA76QS1dDhk, motsvaras av avsnittet om att bygga en modifierad TRACK3R i leJOS-guiden."
+              "anteckning": "Originalet, Google-dokumentet 1CwVOL7YlTuJfqk_h3lufXlHA2nht8_izHA76QS1dDhk, motsvaras av avsnittet om att bygga en modifierad TRACK3R i ev3dev-guiden."
             }
           ]
         },
@@ -1691,7 +1698,7 @@
           "barn": [
             {
               "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1/lejos-med-lego-mindstorms-ev3",
-              "titel": "leJOS med LEGO Mindstorms EV3",
+              "titel": "ev3dev med LEGO Mindstorms EV3",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
             },
@@ -1746,7 +1753,7 @@
             },
             {
               "id": "programmering-1/07-klasser-och-objekt/uppgifter-om-klasser-och-objekt/lejos-med-lego-mindstorms-ev3",
-              "titel": "leJOS med LEGO Mindstorms EV3",
+              "titel": "ev3dev med LEGO Mindstorms EV3",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3"
             },

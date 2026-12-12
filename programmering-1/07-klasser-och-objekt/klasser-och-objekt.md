@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [java, klasser, objekt, konstruktor, inkapsling, static, arv, klassdiagram, lejos]
+taggar: [java, klasser, objekt, konstruktor, inkapsling, static, arv, klassdiagram, ev3dev]
 ---
 
 # Klasser och objekt
@@ -19,7 +19,7 @@ _Programmering 1 · Moment 7 · Klasser och objekt · Genomgång · [Henrik Bygr
 
 **Java är ett objektorienterat språk. Det innebär att programmen arbetar med objekt. Ett objekt skapas utifrån en klass. Java har många färdiga klasser, och flera av dem har du redan använt. Du kan också skapa egna klasser, vilket det här momentet tar upp. När du använder ett objekt anropar du dess metoder.**
 
-Några exempel och uppgifter bygger på LEGO Mindstorms EV3. Följ i så fall guiden [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md): [förbered Eclipse för leJOS](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#förbered-eclipse-för-lejos) och [bygg en modifierad TRACK3R](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#bygg-en-modifierad-track3r). Du kan tillgodogöra dig momentet även utan LEGO Mindstorms.
+Några exempel och uppgifter bygger på LEGO Mindstorms EV3. Följ i så fall guiden [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md): ⭐ [förbered Java och ev3dev](../../extra/java/ev3dev.md) och [bygg en modifierad TRACK3R](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#bygg-en-modifierad-track3r). Du kan tillgodogöra dig momentet även utan LEGO Mindstorms.
 
 ## Från klass till objekt
 
@@ -90,19 +90,19 @@ Ett objekt fungerar alltså som en svart låda. Vad den innehåller är mindre v
 
 ### Färdiga klasser för LEGO Mindstorms
 
-Avsnittet kräver en LEGO Mindstorms EV3 med leJOS. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
+Avsnittet kräver en LEGO Mindstorms EV3 med ev3dev. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md).
 
-Med gränssnittet `RegulatedMotor` styr du LEGO:s motorer. Några av metoderna:
+Med klassen `Ev3.Motor` styr du LEGO:s motorer. Några av metoderna:
 
 | Metod | Beskrivning |
 | --- | --- |
-| `void forward()` | Motorn roterar framåt tills `stop()` eller `flt()` anropas. |
-| `void backward()` | Motorn roterar bakåt tills `stop()` eller `flt()` anropas. |
+| `void forward()` | Motorn roterar framåt tills `stop()` anropas. |
+| `void backward()` | Motorn roterar bakåt tills `stop()` anropas. |
 | `void rotate(int angle)` | Motorn roterar det angivna antalet grader. Ett negativt värde ger rotation bakåt. Metoden väntar tills rotationen är klar. |
 | `void stop()` | Stannar motorn. |
 | `void waitComplete()` | Väntar tills den pågående motorrörelsen är klar. |
 
-Fler metoder finns i 📖 [API-dokumentationen för leJOS EV3](https://lejos.sourceforge.io/ev3/docs/).
+Fler metoder finns i 💻 [Ev3.java](../../extra/java/kod/ev3dev/Ev3.java).
 
 #### Exempel: kör och sväng
 
@@ -117,7 +117,7 @@ Roboten ska
 I exemplet är motorerna kopplade till portarna B och C på EV3:an. När du skapar ett motorobjekt anger du vilken port motorn är kopplad till:
 
 ```java
-RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
+Ev3.Motor leftMotor = new Ev3.Motor("B");
 ```
 
 Motorerna börjar rotera när du anropar `forward()`:
@@ -130,39 +130,28 @@ leftMotor.forward();
 Programmet behöver ofta pausa en stund. Det gör du med:
 
 ```text
-Delay.msDelay(tid i ms);
+Ev3.pause(tid i ms);
 ```
 
 Hela programmet:[^lejos]
 
 ```java
-import lejos.hardware.motor.EV3LargeRegulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.robotics.RegulatedMotor;
-import lejos.utility.Delay;
-
-public class LejosExempel {
-
+public class RobotExempel {
     public static void main(String[] args) {
-        // Skapar motorobjekt för hjulen.
-        // Kontrollera att portarna stämmer för din EV3!
-        RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
-        RegulatedMotor rightMotor = new EV3LargeRegulatedMotor(MotorPort.C);
-
-        // Kör framåt
-        leftMotor.forward();
-        rightMotor.forward();
-
-        // Väntar 3 sekunder innan nästa kommando
-        Delay.msDelay(3000);
-
-        // Stannar båda motorerna
-        leftMotor.stop();
-        rightMotor.stop();
-
-        // Vrider höger hjul 360° framåt och vänster hjul 360° bakåt
-        rightMotor.rotate(360);
-        leftMotor.rotate(-360);
+        // Kontrollera att vänster motor sitter på B och höger på C.
+        try (Ev3.Motor leftMotor = new Ev3.Motor("B");
+                Ev3.Motor rightMotor = new Ev3.Motor("C")) {
+            // Kör framåt med båda motorerna.
+            leftMotor.forward();
+            rightMotor.forward();
+            // Vänta tre sekunder och bromsa sedan båda hjulen.
+            Ev3.pause(3000);
+            leftMotor.stop();
+            rightMotor.stop();
+            // Vrid höger hjul 360° framåt och vänster hjul 360° bakåt.
+            rightMotor.rotate(360);
+            leftMotor.rotate(-360);
+        }
     }
 }
 ```
@@ -270,7 +259,7 @@ flowchart LR
 När du skapade ett motorobjekt i [exemplet med roboten](#exempel-kör-och-sväng) skickade du med vilken port motorn är kopplad till. Det du skickar med går till klassens konstruktor.
 
 ```java
-RegulatedMotor leftMotor = new EV3LargeRegulatedMotor(MotorPort.B);
+Ev3.Motor leftMotor = new Ev3.Motor("B");
 ```
 
 > **Konstruktorn** körs när en instans av klassen skapas.
@@ -389,13 +378,13 @@ Två frågor återstår:
 En klass är en ritning till ett objekt, så det borde inte gå. Med klassen `Person` går det inte heller. Men i [exemplet med roboten](#exempel-kör-och-sväng) skrev vi
 
 ```java
-Delay.msDelay(3000);
+Ev3.pause(3000);
 ```
 
-för att pausa programmet. `Delay` är en klass och `msDelay` en metod i klassen. I API-dokumentationen för leJOS deklareras metoden så här:
+för att pausa programmet. `Ev3` är en klass och `pause` en metod i klassen. I 💻 [Ev3.java](../../extra/java/kod/ev3dev/Ev3.java) deklareras metoden så här:
 
 ```java
-public static void msDelay(long period)
+public static void pause(long millis)
 ```
 
 Lägg märke till nyckelordet `static`.
@@ -629,7 +618,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^jframe]: Swing-komponenter ska egentligen skapas i Swings händelsetråd med `SwingUtilities.invokeLater`. För så här små program fungerar det ändå. Mer om grafiska gränssnitt kommer i nästa moment. 📖 [The Java Tutorials: Initial Threads](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html).
 
-[^lejos]: Exemplet kräver leJOS-biblioteket och en EV3 och kan inte köras på en vanlig dator. Det har inte provkörts på en EV3 i samband med revisionen. leJOS EV3 är inte längre under aktiv utveckling, och den senaste versionen är 0.9.1-beta.
+[^lejos]: Exemplet har inte provkörts på en fysisk EV3 i samband med revisionen. Tidigare användes `RegulatedMotor` och `Delay.msDelay` i leJOS. I exemplet anropar Java automatiskt `close()` på båda motorerna när `try`-blocket lämnas. Då stannar de även vid fel.
 
 [^konstruktor]: Originalet lade programmets kod i konstruktorn och skapade objektet med `new SquareCalc();`. Det fungerar, men en konstruktor bör bara göra objektet klart att använda.
 

@@ -4,6 +4,7 @@ _Extra · Java_
 
 ## Innehåll
 
+- [Java på LEGO Mindstorms EV3 med ev3dev](ev3dev.md) visar hur du förbereder roboten och kör två Java-mallar.
 - [Miniprojekt 3.1](../../programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md) (uppgift i Programmering 1) går igenom linjeföljning med en PID-regulator för LEGO Mindstorms EV3.
 
 ## Läs mer
