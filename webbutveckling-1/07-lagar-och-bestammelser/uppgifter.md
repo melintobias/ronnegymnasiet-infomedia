@@ -14,7 +14,7 @@ taggar: [gdpr, ipred, upphovsrätt, licenser]
 
 # Uppgifter om lagar, bestämmelser och etik
 
-_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · Uppgift · Elever på Teknikprogrammet, årskurs 2 våren 2021, reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · Uppgift · Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik, vårterminen 2021, reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med egna ord och ange vilka artiklar, paragrafer eller licensvillkor du stödjer svaret på. När en fråga ber dig resonera, visa hur svaret påverkas om en omständighet ändras.
 

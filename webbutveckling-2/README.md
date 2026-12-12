@@ -1,6 +1,6 @@
 # Webbutveckling 2
 
-_Kurs · Planering_
+_Webbutveckling 2 · Planering_
 
 Du bygger webbapplikationer med Sass, JavaScript och SvelteKit. Du arbetar med bland annat interaktiv grafik, API:er och ett avslutande webbprojekt.
 

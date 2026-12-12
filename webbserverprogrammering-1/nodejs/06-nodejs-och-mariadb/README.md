@@ -21,7 +21,7 @@ Filmerna visar PHP, men upplägget med databasfrågor, inloggning, API:er och MV
 - 🎞️ [M 6.5 API:er med PHP](https://youtu.be/w7F3uV-SnmU): Hur du skapar API:er som svarar med JSON.
 - 🎞️ [M 6.6 MVC och separation av logik, del 1](https://youtu.be/apAzKrlfaJI) och 🎞️ [del 2](https://youtu.be/D0YSZ1j3Uh0): Hur du delar upp koden enligt MVC.
 
-### Presentationer
+### Dokument
 
 - 📊 [Express och API, grunder](https://docs.google.com/presentation/d/1neiIoBPgM0MxwbeoB_HlG4qQdIri10Epc-IzoFXxUHE/edit?usp=sharing): Hur Express ansluter till databasen och svarar med JSON.
 - 📊⭐ [Express och API, fördjupning](https://docs.google.com/presentation/d/1qYC4sYR_rEPcpb7RyaqSW5U1y1gstecHAJhCaGAKOvk/edit?usp=sharing): REST API, CRUD och MVC.

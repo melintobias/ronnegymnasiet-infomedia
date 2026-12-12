@@ -48,9 +48,8 @@ function normalize(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 }
 
-// Kursernas rotposter använder det äldre fältnamnet `reprofil`.
 function repoFile(item) {
-  return item.repofil ?? item.reprofil;
+  return item.repofil;
 }
 
 function colored(element, state) {

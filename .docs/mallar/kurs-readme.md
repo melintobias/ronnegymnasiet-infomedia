@@ -1,6 +1,6 @@
 # {{Kursnamn}}
 
-_Kurs · Planering_
+_{{Kursnamn}} · Planering_
 
 {{Kort beskrivning av kursen}}
 
@@ -19,10 +19,6 @@ Planeringen följer [kursplaneringen för {{period}}](planering.md).
 ### Filmer
 
 - 🎞️ [{{Länktitel}}]({{länkmål}}) {{Beskriv vad filmen tar upp.}}
-
-### Presentationer
-
-- 📊 [{{Länktitel}}]({{länkmål}}) {{Beskriv vad presentationen tar upp.}}
 
 ### Dokument
 

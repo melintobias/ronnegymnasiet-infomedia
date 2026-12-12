@@ -1,6 +1,6 @@
 # Spelprogrammering del 3
 
-_Programmering 2 · Moment 8 · Moment_
+_Programmering 2 · Moment 8 · Spelprogrammering del 3_
 
 Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelplanen. Planeringen anger ett test på begreppen i moment 7–8.
 
@@ -17,12 +17,9 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 - 🎞️ [Objektorienterad spelprogrammering, del 8](https://youtu.be/AoYw5kXX7qY) visar hur spelet går över till en `ArrayList` och flyttar kollisionshanteringen till klassen för spelfigurer.
 - 🎞️ [TileMap](https://youtu.be/Bdelwb6Yon8) visar hur du bygger en spelkarta av rutor med spelbibliotekets `TileMap`.
 
-### Presentationer
-
-- 📊 [TileMap, spelprogrammering](https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit) beskriver kartfiler, rutornas värden och metoder som `getTileFromPx` och `setTile`.
-
 ### Dokument
 
+- 📊 [TileMap, spelprogrammering](https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit) beskriver kartfiler, rutornas värden och metoder som `getTileFromPx` och `setTile`.
 - [Spelprogrammering del 2](../06-spelprogrammering-del-2/README.md) innehåller spelets startkod.
 
 ### Kod och filer

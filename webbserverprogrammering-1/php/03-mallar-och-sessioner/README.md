@@ -1,6 +1,6 @@
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering_
+_Webbserverprogrammering 1 · PHP · Moment 3 · Mallar, sessioner och filhantering_
 
 ## Innehåll
 
@@ -17,7 +17,7 @@ _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering_
 - 🎞️ [Inloggning till vår PHP-mall](https://youtu.be/gg9n_I4GrFg) visar hur du lägger till inloggning i mallen.
 - 🎞️ [Filhantering](https://youtu.be/uqRAFbYKpHU) visar hur du läser och skriver filer med PHP.
 
-### Presentationer
+### Dokument
 
 - 📊 [Mallar och PageController](https://docs.google.com/presentation/d/1SGRiKESwdkWx8q5UX6tj-pxmtMeRnDuOCGTT5u3OyFY/edit?usp=sharing) visar hur en page controller länkar in sidor i en mall.
 - 📊 [Sessioner med PHP](https://docs.google.com/presentation/d/119Ejw3WRkT-WEk3_R8tSv12Xm3T3ZcqpprTkXdUgE-4/edit?usp=sharing) visar hur sessioner håller reda på besökaren.

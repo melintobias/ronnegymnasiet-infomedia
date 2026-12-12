@@ -1,6 +1,6 @@
 # Programmering 1
 
-_Kurs · Planering_
+_Programmering 1 · Planering_
 
 Programmering nivå 1 (PROG1000X). Du skriver program i Java och arbetar med bland annat klasser, grafiska gränssnitt, datastrukturer och algoritmer.
 

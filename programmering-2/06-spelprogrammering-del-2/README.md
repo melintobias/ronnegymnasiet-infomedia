@@ -1,6 +1,6 @@
 # Spelprogrammering del 2
 
-_Programmering 2 · Moment 6 · Moment_
+_Programmering 2 · Moment 6 · Spelprogrammering del 2_
 
 Du bygger en spelloop som uppdaterar figurer efter förfluten tid och begränsar bildfrekvensen. Planeringen anger ett test på begreppen i moment 1–6 och ett praktiskt test kopplat till [miniprojektet](../04-miniprojekt-1/README.md).
 

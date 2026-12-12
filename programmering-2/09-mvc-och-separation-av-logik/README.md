@@ -1,6 +1,6 @@
 # MVC och separation av logik
 
-_Programmering 2 · Moment 9 · Moment_
+_Programmering 2 · Moment 9 · MVC och separation av logik_
 
 Du delar upp ett spel i modell, vy och styrenhet och bygger en egen vy med dubbelbuffring. Kursplaneringen anger en provförberedelse följd av ett praktiskt prov.
 

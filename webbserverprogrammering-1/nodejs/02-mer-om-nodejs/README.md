@@ -21,6 +21,6 @@ Filmerna efter den första visar PHP, men begreppen är desamma i Node.js.
 - 🎞️ [M 2.5 Exempel kontroll av formulärdata](https://youtu.be/-_OSbr5Zgq0): Hur du kan kontrollera inskickade värden.
 - 🎞️ [M 2.6 Inloggning med PHP](https://youtu.be/w87N5kpxzvQ): En introduktion till inloggning.
 
-### Presentationer
+### Dokument
 
 - 📊 [Teckenkodning](https://docs.google.com/presentation/d/11Di8d_Ux7sg5h59kzW7DdUHGNfMZGcXu6EtFdod-DPs/edit?usp=sharing): Teckenkodningar och hur de används.

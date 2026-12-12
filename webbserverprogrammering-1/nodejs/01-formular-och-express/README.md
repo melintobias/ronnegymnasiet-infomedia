@@ -18,6 +18,6 @@ Filmerna visar PHP, men formulären och dataflödet är desamma som med Express.
 - 🎞️ [M 1.2 Formulär och PHP](https://youtu.be/TbNNz0YjPSY): Hur servern tar emot data från formulär.
 - 🎞️ [M 1.3 Länk med data](https://youtu.be/270OtV6w6bo): Hur en länk skickar värden till en sida på servern.
 
-### Presentationer
+### Dokument
 
 - 📊 [Formulär → Express & EJS](https://docs.google.com/presentation/d/1LXCSOsqHN6a0YmSdR67yhN4D1GBJeUmILl7AUl_dgWo/edit?usp=sharing): Hur formulärdata skickas från webbläsaren till Express och EJS.

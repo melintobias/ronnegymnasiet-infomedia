@@ -19,7 +19,7 @@ Filmerna visar PHP, men upplägget med mallar, sessioner och filer är detsamma 
 - 🎞️ [M 3.3 Inloggning till vår PHP-mall](https://youtu.be/gg9n_I4GrFg): Hur du lägger till inloggning i mallen.
 - 🎞️ [M 3.4 Filhantering](https://youtu.be/uqRAFbYKpHU): Hur du läser och skriver filer på servern.
 
-### Presentationer
+### Dokument
 
 - 📊 [Mallar och PageController](https://docs.google.com/presentation/d/1rvbGYu3X539rD8OZcQoCA4gMOJ298amvwDBSRqpS6IE/edit?usp=sharing): Hur sidor länkas in i en mall.
 - 📊 [Sessioner med Express](https://docs.google.com/presentation/d/1JYB5E40YeRSGz27QLuh-kKZKctOdx8Pa9deTVv_06ZI/edit?usp=sharing): Hur sessioner håller reda på besökaren.

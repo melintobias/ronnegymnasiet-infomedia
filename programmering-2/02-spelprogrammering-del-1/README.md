@@ -1,6 +1,6 @@
 # Spelprogrammering del 1
 
-_Programmering 2 · Moment 2 · Moment_
+_Programmering 2 · Moment 2 · Spelprogrammering del 1_
 
 Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning. Parallellt med moment 2–4 arbetar du med [Robotik med Lego Mindstorms](../11-robotik-med-lego-mindstorms/README.md).
 

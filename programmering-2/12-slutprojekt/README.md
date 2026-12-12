@@ -1,6 +1,6 @@
 # Slutprojekt
 
-_Programmering 2 · Moment 12 · Moment_
+_Programmering 2 · Moment 12 · Slutprojekt_
 
 Kursen avslutas med ett slutprojekt där du fördjupar dig i ett område. Projektet kan kopplas till gymnasiearbetet. Slutprojektet, slutprovet och betygssättningen ligger i slutet av kursen.
 

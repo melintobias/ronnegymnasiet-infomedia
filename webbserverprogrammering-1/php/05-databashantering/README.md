@@ -1,6 +1,6 @@
 # Databashantering
 
-_Webbserverprogrammering 1 · Moment 5 · Databashantering_
+_Webbserverprogrammering 1 · PHP · Moment 5 · Databashantering_
 
 ## Innehåll
 
@@ -18,6 +18,6 @@ _Webbserverprogrammering 1 · Moment 5 · Databashantering_
 - 🎞️ [SQL, grunder](https://youtu.be/C14NTSgiZlE) går igenom `SELECT`, `INSERT`, `UPDATE` och `DELETE`.
 - 🎞️⭐ [SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14) går igenom `JOIN`.
 
-### Presentationer
+### Dokument
 
 - 📊 [Databashantering, grunder](https://docs.google.com/presentation/d/1T1RC9HzGojyAhIrk7Rfcqcc84qwZk7TDwIu64bVx60g/edit?usp=sharing) sammanfattar momentet.

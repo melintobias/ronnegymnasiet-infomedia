@@ -13,7 +13,7 @@ författare:
 taggar: [vpn, openvpn, nätverk, te3inf]
 ---
 # VPN-åtkomst till EDT-nätet
-*Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)*
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 För att nå skolans EDT-nät hemifrån behöver du ett VPN-konto. Du får inloggningsuppgifter och en OpenVPN-profil som slutar på `.ovpn`. Certifikat och nycklar kan ligga i filen eller i separata filer som profilen hänvisar till.[^ovpn]
 

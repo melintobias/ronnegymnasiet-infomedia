@@ -41,7 +41,7 @@ public void leftKey() {
 
 Skärmens koordinatsystem har origo i det övre vänstra hörnet, och y-koordinaten ökar nedåt. I spelet har det nedre högra hörnet koordinaten (1024, 720).
 
-![Skärmens koordinatsystem med origo (0, 0) uppe till vänster, x-axeln till 1024 åt höger och y-axeln till 720 nedåt.](../.img/02-introduktion-till-java/miniprojekt-1-1-koordinatsystem.png)
+![Skärmens koordinatsystem med origo (0, 0) uppe till vänster, x-axeln till 1024 åt höger och y-axeln till 720 nedåt.](../.img/03-selektioner-och-felhantering/miniprojekt-2-koordinatsystem.png)
 
 När en bild ritas ut på en koordinat hamnar bildens övre vänstra hörn där.
 
