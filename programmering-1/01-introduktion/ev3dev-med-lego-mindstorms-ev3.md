@@ -33,7 +33,7 @@ Koppla vänster drivmotor till **B** och höger drivmotor till **C**. Exemplen a
 
 ## Kör ett program på EV3
 
-Kopiera en av filerna nedan till mappen med `Ev3.java`. Följ kommandona i ⭐ [Java-guiden](../../extra/java/ev3dev.md). Lyft först upp roboten och kontrollera rotationsriktningen. Kör sedan på en fri yta utan kabel. Tryck på mittknappen och släpp den för att avsluta sensorexemplen. Programmet kontrollerar knappen mellan rörelserna.
+Kopiera en av filerna nedan till mappen med `Ev3.java`. Följ kommandona i ⭐ [Java-guiden](../../extra/java/ev3dev.md). Lyft först upp roboten och kontrollera rotationsriktningen. Kör sedan på en fri yta utan kabel. Tryck på mittknappen och släpp den för att avsluta sensorexemplen. Du kan avbryta en rotation med mittknappen. Under en tidsbestämd paus kontrolleras knappen först när pausen är slut.
 
 ## Motorer
 
