@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [betygskriterier, webbutveckling, gy11]
+taggar: [betygskriterier, webbutveckling]
 ---
 
 # Betygskriterier för Webbutveckling 2

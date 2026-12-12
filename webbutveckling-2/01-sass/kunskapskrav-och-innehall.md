@@ -17,9 +17,25 @@ taggar: [kunskapskrav, centralt-innehåll, bedömning]
 
 _Webbutveckling 2 · Moment 1 · Sass · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Momentet behandlar och bedömer följande delar av kursplanen för Webbutveckling 2.[^kursplan]
+Momentet behandlar och bedömer följande delar av Webbutveckling nivå 2 (WEBB2000X) i Gy25. 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3) innehåller nivåns hela centrala innehåll och betygskriterier.
 
 ## Centralt innehåll
+
+- Användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod.
+- Fördjupning i märkspråk där det huvudsakliga innehållet är standarderna för HTML (hypertext markup language) och CSS (cascading style sheets) med fokus på responsiv design.
+- Användning av ramverk eller klassbibliotek inom design eller skriptspråk.
+- Riktlinjer för god praxis och tillgänglighet inom webbutveckling.
+- Kvalitetssäkring av webblösningars funktion och validering av koders kvalitet.
+
+## Betygskriterier
+
+I momentet tränar du framför allt förmågan att skapa webblösningar med anpassning till syfte, användare och tillgänglighet. Se [Betygskriterier för Webbutveckling 2](betygskriterier-for-kursen.md).
+
+## Kursplanen enligt Gy11
+
+Började du gymnasiet före den 1 juli 2025 läser du kursen Webbutveckling 2 (WEUWEB02) enligt Gy11. Då behandlar och bedömer momentet följande delar av kursplanen.[^kursplan]
+
+### Centralt innehåll i Gy11
 
 - Språk med stöd för variabler för att förenkla CSS-generering.
 - Fördjupning i märkspråk där det huvudsakliga innehållet är standarderna för HTML och CSS med särskilt fokus på responsiv design.
@@ -27,7 +43,7 @@ Momentet behandlar och bedömer följande delar av kursplanen för Webbutvecklin
 - Riktlinjer för god praxis inom webbutveckling.
 - Kvalitetssäkring av applikationens funktion och validering av kodens kvalitet.
 
-## Kunskapskrav
+### Kunskapskrav i Gy11
 
 Ett streck (–) betyder att kunskapskravet inte bedöms i det här momentet.
 

@@ -30,23 +30,23 @@ Tangentbordet i [teorin om SvelteKit](sveltekit.md#händelser), avsnitt 2.7, vis
 
 ## Centralt innehåll
 
-Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling 2:[^kursplan]
+Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling nivå 2 (WEBB2000X):[^kursplan]
 
-- Ramverk eller klassbibliotek inom design eller skriptspråk.
-- Språk med stöd för variabler för att förenkla CSS-generering.
-- Skriptspråk för webbutveckling på klientsidan och dokumentobjektsmodell.
-- Utvecklingsprocessen för ett webbtekniskt projekt med målsättningar, planering, specifikation av struktur och design, kodning, optimering, testning, dokumentation och uppföljning.
-- Riktlinjer för god praxis inom webbutveckling.
-- Fördjupning i märkspråk där det huvudsakliga innehållet är standarderna för HTML och CSS med särskilt fokus på responsiv design.
-- Uppnående av interoperabilitet genom att följa standarder och testa på olika plattformar.
-- Applikationer som fungerar oberoende av vald plattform och hur tillgänglighet uppnås även för användare med funktionsnedsättning.
+- Användning av ramverk eller klassbibliotek inom design eller skriptspråk.
+- Användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod.
+- Skriptspråk för webbutveckling på klientsidan och dokumentobjektsmodellen.
+- Utvecklingsprocessen för ett webbprojekt med målsättning, planering och specifikation av struktur och design. Kodning, optimering, testning, dokumentation och uppföljning.
+- Riktlinjer för god praxis och tillgänglighet inom webbutveckling.
+- Fördjupning i märkspråk där det huvudsakliga innehållet är standarderna för HTML (hypertext markup language) och CSS (cascading style sheets) med fokus på responsiv design.
+- Hur interoperabilitet genom standarder och testning på olika plattformar kan uppnås.
+- Hantering och anpassning av kod, bilder och media för att uppnå tillgänglighet.
 
-## Kunskapskrav
+## Betygskriterier
 
-Kunskapskraven för kursen finns i dokumentet [Kunskapskrav för kursen](../01-sass/betygskriterier-for-kursen.md).
+Kriterierna finns i [Betygskriterier för Webbutveckling 2](../01-sass/betygskriterier-for-kursen.md).
 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025. Elever som började senare läser i stället ämnesnivåer och bedöms mot betygskriterier enligt 🌐 [SKOLFS 2024:263](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2024:263/pdf).
+[^kursplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3). Började du gymnasiet före den 1 juli 2025 läser du kursen Webbutveckling 2 (WEUWEB02) enligt Gy11. Motsvarande punkter finns under [Centralt innehåll enligt Gy11](../01-sass/centralt-innehall.md#centralt-innehåll-enligt-gy11).
