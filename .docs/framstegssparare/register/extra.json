@@ -907,6 +907,22 @@
       "repofil": "extra/java/README.md",
       "barn": [
         {
+          "id": "extra/java/ev3dev",
+          "titel": "Java på LEGO Mindstorms EV3 med ev3dev",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/java/ev3dev.md",
+          "barn": [
+            {
+              "id": "extra/java/ev3dev/mallar",
+              "titel": "Projektmallar för ev3dev",
+              "typ": "Kod",
+              "läge": "i-repot",
+              "repofil": "extra/java/kod/ev3dev/"
+            }
+          ]
+        },
+        {
           "id": "extra/java/line-following",
           "titel": "line-following",
           "typ": "Hänvisning",
