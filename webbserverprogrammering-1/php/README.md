@@ -2,7 +2,7 @@
 
 _Webbserverprogrammering 1 · PHP_
 
-Kursen kan läsas med PHP i webbservermiljön docker-lemp-v-2.x eller med [Node.js](../nodejs/README.md). Veckor, material och filmer finns i [kursplaneringen](../planering.md).
+Kursen kan läsas med PHP i webbservermiljön docker-lemp-v-2.x eller med [Node.js](../nodejs/README.md). Veckor, material och filmer finns i [kursens README](../README.md).
 
 - [0 Introduktion](00-introduktion/README.md)
 - [1 Formulär och PHP](01-formular-och-php/README.md)
@@ -12,5 +12,3 @@ Kursen kan läsas med PHP i webbservermiljön docker-lemp-v-2.x eller med [Node.
 - [5 Databashantering](05-databashantering/README.md)
 - [6 PHP och MySQL](06-php-och-mysql/README.md)
 - [7 Slutprojekt](07-slutprojekt/README.md)
-
-Se [kursens README](../README.md) för veckor och övriga moment.

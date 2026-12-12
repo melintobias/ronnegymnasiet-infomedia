@@ -24,9 +24,14 @@ Namnge kurskatalogen `<kurs>-<nivå>`, till exempel `webbutveckling-1`. Kursöve
 
 Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-readme.md). Kursöversikten skrivs utan frontmatter.
 
-Lägg kursens aktuella planering i `planering.md` i kursroten och länka dit från kursens `README.md`. Ange vilken period planeringen gäller samt momentens ordning, veckor, prov och resurser.
+Lägg kursens aktuella planering under `## Moment` i kursens `README.md`. Har kursen flera spår läggs planeringen för ett alternativt spår under samma rubrik i spårets `README.md`, som i `webbserverprogrammering-1/nodejs/README.md`.
 
-Skriv avbrott och andra notiser som inte hör till momenten i kursöversikter och planeringar med kursiv stil, till exempel `*Påsklov*`.
+- Ange före tabellen vilken period planeringen gäller och länka till originalplaneringen om den är publicerad.
+- Ange momentens ordning, veckor, prov och resurser i en tabell med kolumnerna `Vecka`, `Moment` och `Filmer och länkar`.
+- Inled momentcellen med en länk i fetstil till momentets `README.md`, som i `**[Moment 2 · HTML-grunder](02-html-grunder/README.md)**`. Lista därefter momentets dokument och prov.
+- Skriv varje uppgift en gång. Länkar som redan finns under `Läs mer` i samma `README.md` upprepas inte i tabellen.
+
+Skriv avbrott och andra notiser som inte hör till momenten i planeringen med kursiv stil, till exempel `*Påsklov*`.
 
 ## Material
 
@@ -68,7 +73,7 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 ```
 
 - Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`, även i ett spår. Skriv momentnumret utan inledande nolla i den synliga raden. Kursens och momentets namn i raden är huvudrubrikerna i deras `README.md`.
-- Kursplaneringen använder `typ: planering` och utelämnar `moment` eftersom den gäller hela kursen.
+- Översikter saknar metadatablock. Innehåller en översikt bearbetat material, till exempel kursens planering, avslutas den synliga metadataraden med författarna, som i `_Webbutveckling 1 · Planering · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_`.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
 - Varje namn länkar till personens GitHub-profil. En grupp eller person utan GitHub-profil anges utan länk och utan `github` i frontmatter.
@@ -300,4 +305,4 @@ pandoc "<källfil>" -t gfm --wrap=none --extract-media="<bildkatalog>" --lua-fil
 
 Pandoc extraherar bilderna till den angivna katalogen. Filtret [`markdown-bilder.lua`](.verktyg/markdown-bilder.lua) namnger de extraherade bilderna enligt `<källfilens basnamn>-<nummer>.<filändelse>` och skriver bildreferenser i Markdown.
 
-Vid migration av en publicerad kursplanering sparar du källfilen som `<kurs>/planering.html`. Kör konverteringen från kursroten med `--extract-media=.img/planering` och `-o planering.md`. Ersätt länkar till material som har migrerats med relativa länkar. Behåll källans länkar till material som fortfarande ligger utanför repositoriet.
+Vid migration av en publicerad kursplanering sparar du källfilen som `<kurs>/planering.html`. Kör konverteringen från kursroten med `--extract-media=.img/planering` och `-o planering.md`. `planering.md` är en tillfällig fil. För i den tredje commiten in tabellen i kursens `README.md` enligt [`Ny kurs`](#ny-kurs) och ta bort filen. Ersätt länkar till material som har migrerats med relativa länkar. Behåll källans länkar till material som fortfarande ligger utanför repositoriet.

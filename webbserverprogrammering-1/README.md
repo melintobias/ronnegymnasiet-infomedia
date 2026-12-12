@@ -1,28 +1,30 @@
 # Webbserverprogrammering 1
 
-_Webbserverprogrammering 1 · Planering_
+_Webbserverprogrammering 1 · Planering · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 
 ## Moment
 
-Veckorna och proven följer [kursplaneringen för 2026–2027](planering.md) med PHP och [planeringen med Node.js](nodejs/planering.md).
+Planeringen gäller TE3INF läsåret 2026–2027 och beskriver kursen med PHP. 🌐 [Publicerad originalplanering](https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub). Planeringen med Node.js finns i [spårets översikt](nodejs/README.md).
 
-| Vecka | PHP | Node.js | Prov |
-| --- | --- | --- | --- |
-| 34–35 | [0 Introduktion](php/00-introduktion/README.md) | [0 Introduktion](nodejs/00-introduktion/README.md) | |
-| 35–36 | [1 Formulär och PHP](php/01-formular-och-php/README.md) | [1 Formulär och Express](nodejs/01-formular-och-express/README.md) | |
-| 37–40 | [2 Mer om PHP](php/02-mer-om-php/README.md) | [2 Mer om Node.js](nodejs/02-mer-om-nodejs/README.md) | |
-| 41–46 | [3 Mallar, sessioner och filhantering](php/03-mallar-och-sessioner/README.md) | [3 Mallar, sessioner och filhantering](nodejs/03-mallar-och-sessioner/README.md) | Begrepp och grundläggande PHP |
-| 45–46 | [4 Mer säkerhet](php/04-sakerhet/README.md)[^m4] | [4 Mer säkerhet](nodejs/04-sakerhet/README.md)[^m4] | |
-| 47–49 | [5 Databashantering](php/05-databashantering/README.md) | [5 Databashantering](nodejs/05-databashantering/README.md) | Grundläggande SQL |
-| 50–03 | [6 PHP och MySQL](php/06-php-och-mysql/README.md) | [6 Node.js, Express och MariaDB](nodejs/06-nodejs-och-mariadb/README.md) | |
-| 04–07 | [7 Slutprojekt](php/07-slutprojekt/README.md) | [7 Slutprojekt](nodejs/07-slutprojekt/README.md) | |
-| 09–22 | *Betyg och bedömning* | | |
+| Vecka | Moment | Filmer och länkar |
+| --- | --- | --- |
+| 34–35 | **[Moment 0 · Introduktion](php/00-introduktion/README.md)**<br>Introduktion och installation av programvara<br>[Introduktion till PHP och Docker](php/00-introduktion/php-och-docker.md)<br>[Konfigurera din webbserver](php/00-introduktion/webbserver-konfiguration.md) (TE3INF)<br>[VPN-åtkomst till EDT-nätet](php/00-introduktion/vpn-klient.md) (TE3INF)<br>[Uppgifter att redovisa](php/00-introduktion/uppgifter.md)<br>📊 [Introduktion (Presentation)](https://docs.google.com/presentation/d/1TLWDVob3dhLONGJIsVF19zmKvlaXi_vLPcIabn-_AIg/edit?usp=sharing)<br>📊 [Arbetsflödet i projekt](https://docs.google.com/presentation/d/17b36BONTzoZaVEmoWr9e78JCVLVvV5pfOxU4DSAx4iE/edit?usp=sharing) (TE3INF) | **Allmänt för hela kursen**<br>🌐 [Kunskapskrav för kursen](https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub)<br>🌐 [Centralt innehåll](https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub)<br>[Kursöversikt för Webbutveckling 1](../webbutveckling-1/README.md)<br>📊 [Git Projekt-flöden](https://docs.google.com/presentation/d/15OSK5kyzXwor4MYE7XXeJCmtgvISKfoQmxUYNRnJid0/edit?usp=sharing)<br>🎞️ [M 0.1.1 Docker som webbserver med VS Code](https://youtu.be/Etiz-qA7RzY)<br>🎞️ [M 0.1.2 Arbetsflödet från utveckling till produktion (TE)](https://youtu.be/v9CC3suz5C4)<br>🎞️ [M 0.2 Klient/Server-skript](https://youtu.be/vkPcGQOxCKM)<br>🎞️ [M 0.3 Klipp och klistra med PHP](https://youtu.be/fVVjUuBy9RA) |
+| 35–36 | **[Moment 1 · Formulär och PHP](php/01-formular-och-php/README.md)**<br>[Formulär och PHP](php/01-formular-och-php/formular-och-php.md)<br>[Uppgifter att redovisa](php/01-formular-och-php/uppgifter.md)<br>📊 [Formulär → PHP](https://docs.google.com/presentation/d/1tBi-bIxIX1mlXs64a4rLrsys1Y30zWhtnLW-5sH4bdc/edit?usp=sharing)<br>[Förmågor och innehåll](php/01-formular-och-php/formagor-och-innehall.md) | 🎞️ [M 1.1 Formulär med HTML](https://youtu.be/0AOymXC5G-Y)<br>🎞️ [M 1.2 Formulär och PHP](https://youtu.be/TbNNz0YjPSY)<br>🎞️ [M 1.3 Länk med data](https://youtu.be/270OtV6w6bo) |
+| 37–40 | **[Moment 2 · Mer om PHP](php/02-mer-om-php/README.md)**<br>[Mer om PHP](php/02-mer-om-php/mer-om-php.md)<br>[Uppgifter att redovisa](php/02-mer-om-php/uppgifter.md)<br>[Förmågor och innehåll](php/02-mer-om-php/formagor-och-innehall.md)<br>📊 [Teckenkodning (Presentation)](https://drive.google.com/open?id=1gmzcPTs4kku6X8W771ITPu7vG-leqaZpffmkyc5BGcw) | 🎞️ [M 2.1 Teckenkodning](https://youtu.be/k-_79Ip7ZGc)<br>🎞️ [M 2.2 Mer om PHP](https://youtu.be/Lg2JRA-rMGI)<br>🎞️ [M 2.3 Funktioner i separat fil](https://youtu.be/yczBtIb0RQo)<br>🎞️ [M 2.4 Säkerhet](https://youtu.be/rvcIzzxI8CY)<br>🎞️ [M 2.5 Exempel kontroll av formulärdata](https://youtu.be/-_OSbr5Zgq0)<br>🎞️ [M 2.6 Inloggning med PHP](https://youtu.be/w87N5kpxzvQ) |
+| 41–46<br>(se moment 4) | **[Moment 3 · Mallar, sessioner och filhantering](php/03-mallar-och-sessioner/README.md)**<br>[Mallar, sessioner och filhantering](php/03-mallar-och-sessioner/mallar-och-sessioner.md)<br>[Uppgifter att redovisa](php/03-mallar-och-sessioner/uppgifter.md)<br>[Förmågor och innehåll](php/03-mallar-och-sessioner/formagor-och-innehall.md)<br>📊 [Mallar och PageController](https://docs.google.com/presentation/d/1SGRiKESwdkWx8q5UX6tj-pxmtMeRnDuOCGTT5u3OyFY/edit?usp=sharing)<br>📊 [Sessioner med PHP](https://docs.google.com/presentation/d/119Ejw3WRkT-WEk3_R8tSv12Xm3T3ZcqpprTkXdUgE-4/edit?usp=sharing)<br>💻 [Färdig Docker-miljö till uppgifterna](php/03-mallar-och-sessioner/kod/pagecontroller/README.md)<br>Prov: Begrepp och grundläggande PHP | 🎞️ [M 3.1 Länka in i mall med PHP (Page Controller)](https://youtu.be/mVemrJfW8-4)<br>🎞️ [M 3.2 Sessioner och inloggning](https://youtu.be/5mtn6e3dNPs)<br>🎞️ [M 3.3 Inloggning till vår PHP-mall](https://youtu.be/gg9n_I4GrFg)<br>🎞️ [M 3.4 Filhantering](https://youtu.be/uqRAFbYKpHU) |
+| 44 | *Höstlov* |  |
+| 45–46 | **[Moment 4 · Mer säkerhet](php/04-sakerhet/README.md)**<br>[Mer säkerhet](php/04-sakerhet/sakerhet.md)<br>[Uppgifter att redovisa](php/04-sakerhet/uppgifter.md)<br>[Förmågor och innehåll](php/04-sakerhet/formagor-och-innehall.md)<br>Momentet behövs för att nå C och A på förmågan att identifiera och förebygga säkerhetsbrister. | 🎞️ [M 4.1 Mer om säkerhet](https://youtu.be/pUbR_tMvb68)<br>🎞️ [M 4.2 XSS i praktiken](https://youtu.be/fkz5Knm9w08)<br>🎞️ [M 4.3 CSRF i praktiken](https://youtu.be/J-1_ltgLKow)<br>🎞️ [M 4.4 LFI i praktiken](https://youtu.be/o7XnFn-3Um8) |
+| 47–49 | **[Moment 5 · Databashantering](php/05-databashantering/README.md)**<br>[Databashantering](php/05-databashantering/databashantering.md) med MariaDB<br>[Förmågor och innehåll](php/05-databashantering/formagor-och-innehall.md)<br>[Uppgifter att redovisa](php/05-databashantering/uppgifter.md)<br>📊 [Databashantering, grunder (Presentation)](https://docs.google.com/presentation/d/1T1RC9HzGojyAhIrk7Rfcqcc84qwZk7TDwIu64bVx60g/edit?usp=sharing)<br>Prov: Grundläggande SQL | 🎞️ [M 5.1 Databashantering, grunderna](https://youtu.be/__tbk7y6rE0)<br>🎞️ [M 5.2 Introduktion till phpMyAdmin och import av worldDB](https://youtu.be/FOcIgbQ2KZ0)<br>🎞️ [M 5.3 Skapa databaser, tabeller och relationer](https://youtu.be/dlwscY4E0UE)<br>🎞️ [M 5.4 SQL, grunder](https://youtu.be/C14NTSgiZlE)<br>🎞️⭐ [M 5.5 SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14) |
+| 50–03 | **[Moment 6 · PHP och MySQL](php/06-php-och-mysql/README.md)**<br>[PHP och MySQL](php/06-php-och-mysql/php-och-mysql.md)<br>[Uppgifter att redovisa](php/06-php-och-mysql/uppgifter.md)<br>[Förmågor och innehåll](php/06-php-och-mysql/formagor-och-innehall.md)<br>📊 [Anslut till MySQL med PHP](https://docs.google.com/presentation/d/1neiIoBPgM0MxwbeoB_HlG4qQdIri10Epc-IzoFXxUHE/edit?usp=sharing) (presentation)<br>📊 [API:er med PHP](https://docs.google.com/presentation/d/1ebQg942mwV7-eM8xFag5uguWp1ZgxgRuqhobaoBeroY/edit?usp=sharing)<br>Valfri fördjupning för drivna elever: ⭐ [API med Express](../extra/api-med-express/README.md) med Node.js eller ⭐ [API med Flask](../extra/api-med-flask/README.md) med Python | 🎞️ [M 6.1 PHP och MySQL, Grunder](https://youtu.be/HPXwn8c92gs)<br>🎞️ [M 6.2 Interaktivitet +SQL-injektioner](https://youtu.be/Yh7wXsVPom4)<br>🎞️ [M 6.3 Lägg till användare via formulär](https://youtu.be/LC7YxFc3hMA)<br>🎞️ [M 6.4 Inloggning med PHP och MySQL](https://youtu.be/pWHLqNrqwN4)<br>🎞️ [M 6.5 API:er med PHP](https://youtu.be/w7F3uV-SnmU)<br>🎞️ [M 6.6 MVC och separation av logik, Del 1](https://youtu.be/apAzKrlfaJI)<br>🎞️ [M 6.7 MVC och separation av logik, Del 2](https://youtu.be/D0YSZ1j3Uh0) |
+|  | *Jullov* |  |
+| 02–03 | **[Moment 6 · PHP och MySQL](php/06-php-och-mysql/README.md)**<br>Se planering före jullovet |  |
+| 04–07 | **[Moment 7 · Slutprojekt](php/07-slutprojekt/README.md)**<br>[Uppgift att redovisa](php/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](php/07-slutprojekt/formagor-och-innehall.md)<br>💻 [Startmall för EGY Talk](php/07-slutprojekt/kod/egytalk-template/README.md) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
+| 08 | *Sportlov* |  |
+| 09–22 | *Betyg och bedömning* |  |
 
-I moment 6, vecka 50–03, finns valfria fördjupningar för drivna elever: ⭐ [API med Express](../extra/api-med-express/README.md) med Node.js eller ⭐ [API med Flask](../extra/api-med-flask/README.md) med Python. De tar upp REST API:er, MongoDB och autentisering med JWT och kräver inte Node.js- eller Python-spåret.
-
-*Höstlovet är vecka 44. Jullovet infaller under moment 6. Sportlovet är vecka 8.*
+De valfria fördjupningarna i moment 6 tar upp REST API:er, MongoDB och autentisering med JWT och kräver inte Node.js- eller Python-spåret.
 
 ## Läs mer
 
@@ -33,7 +35,5 @@ I moment 6, vecka 50–03, finns valfria fördjupningar för drivna elever: ⭐ 
 ### Kod och filer
 
 - 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) är webbservermiljön som används för PHP.
-
-[^m4]: Moment 4 behövs för att nå C och A på förmågan att identifiera och förebygga säkerhetsbrister.
 
 [^gy11]: Började du gymnasiet före den 1 juli 2025 läser du kursen Webbserverprogrammering 1 (WESWEB01) enligt Gy11. Då gäller det centrala innehållet och betygskriterierna i 🌐 [den äldre ämnesplanen](https://syllabuswebb.skolverket.se/subject/WES/2/pdf).

@@ -13,13 +13,16 @@ utan metadatablock. Metadataraden under huvudrubriken följer mönstret
 - moment: `_<kurs> · [<spår> · ]Moment <n> · <moment>_`
 - grupp i `extra/`: `_Extra · <grupp>_`
 
-där namnen är huvudrubrikerna i respektive `README.md`. Momentöversikten och
+där namnen är huvudrubrikerna i respektive `README.md`. Innehåller översikten
+bearbetat material, till exempel en planering, får raden avslutas med
+` · <författare>` enligt `Metadata`. Momentöversikten och
 gruppöversikten ska under `Innehåll` länka till varje kursdokument i katalogen.
 Spårets översikt ska länka till varje moment i spåret.
 """
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
@@ -38,6 +41,9 @@ from gemensamt import (
 )
 
 INNEHALL = "Innehåll"
+PERSON = r"(?:\[[^\]·]+\]\(https://github\.com/[A-Za-z0-9-]+\)|[^\[\]()·_,]+)"
+PERSONER = rf"{PERSON}(?: och {PERSON})*"
+FORFATTARE = re.compile(rf" · {PERSONER}(?:, reviderad av {PERSONER})?_")
 
 
 def oversiktskataloger(kataloger: set[str]) -> list[str]:
@@ -100,6 +106,12 @@ def forvantad_rad(katalog: str, namn: dict[str, str]) -> str | None:
     return "_" + " · ".join(led) + "_"
 
 
+def rad_stammer(rad: str, forvantad: str) -> bool:
+    """Raden är den förväntade, eventuellt följd av översiktens författare."""
+    stam = forvantad[:-1]
+    return rad == forvantad or (rad.startswith(stam) and FORFATTARE.fullmatch(rad[len(stam):]) is not None)
+
+
 def innehallslankar(dok: Dokument) -> set[str | None]:
     """Sökvägar relativt katalogen som avsnittet `Innehåll` länkar till."""
     start = next((r for r in dok.rubriker if r.niva == 2 and r.text == INNEHALL), None)
@@ -144,7 +156,7 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
             continue
         forvantad = forvantad_rad(katalog, namn)
         rad = metadatarad(dok)
-        if forvantad is not None and (rad is None or rad[1] != forvantad):
+        if forvantad is not None and (rad is None or not rad_stammer(rad[1], forvantad)):
             fynd.append(f"{readme}:{rad[0] if rad else 1}: metadataraden ska vara {forvantad}")
         if not MOMENTKATALOG.match(PurePosixPath(katalog).name) and not katalog.startswith("extra/"):
             if "/" in katalog:

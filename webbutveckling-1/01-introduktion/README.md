@@ -21,4 +21,4 @@ _Webbutveckling 1 · Moment 1 · Introduktion_
 
 ### Dokument
 
-- [Kursplaneringen](../planering.md) visar vad du ska arbeta med under varje moment.
+- [Kursöversikten](../README.md) visar vad du ska arbeta med under varje moment.

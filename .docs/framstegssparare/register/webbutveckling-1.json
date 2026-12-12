@@ -14,7 +14,7 @@
       "titel": "Kursplanering",
       "typ": "Planering",
       "läge": "i-repot",
-      "repofil": "webbutveckling-1/planering.md",
+      "repofil": "webbutveckling-1/README.md",
       "källor": [
         {
           "titel": "Publicerad originalplanering",
@@ -131,8 +131,8 @@
               "url": "https://docs.google.com/document/d/1IAzeDL5noqnrvMdJGUBYDp7tuyOymPwKMBraHsbGGBs/edit?usp=sharing"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -152,8 +152,8 @@
               "url": "https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit?usp=sharing"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -173,16 +173,12 @@
               "url": "https://docs.google.com/document/d/1q9mH233c9LflleN_rBXaHzS2fmq4GA8xB2560554YuI/edit?usp=sharing"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
               "fil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "webbutveckling-1/README.md"
             }
           ]
         },
@@ -197,8 +193,8 @@
               "url": "https://css-tricks.com/snippets/css/complete-guide-grid/"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             }
           ]
         },
@@ -213,8 +209,8 @@
               "url": "https://seo.se/optimera-bilder-for-webben/"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             }
           ]
         },
@@ -229,8 +225,8 @@
               "url": "https://youtu.be/ulO2wdfgbM4"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -249,8 +245,8 @@
               "url": "https://youtu.be/gQjk9c1qTS0"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -269,8 +265,8 @@
               "url": "https://youtu.be/wU3zzmmATBM"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -350,7 +346,7 @@
         },
         {
           "id": "webbutveckling-1/01-introduktion/kursplaneringen",
-          "titel": "Kursplaneringen",
+          "titel": "Kursöversikten",
           "typ": "Hänvisning",
           "hänvisning": "webbutveckling-1/kursplanering"
         }
@@ -485,8 +481,8 @@
               "url": "https://www.w3schools.com/html/default.asp"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             }
           ]
         },
@@ -501,8 +497,8 @@
               "url": "https://youtu.be/Gjsn_MmFMjc"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -521,8 +517,8 @@
               "url": "https://youtu.be/4LOmMS1dlRI"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -541,8 +537,8 @@
               "url": "https://youtu.be/LakyrNUYHBk"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -561,8 +557,8 @@
               "url": "https://youtu.be/7ll8fVQgZlo"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -581,8 +577,8 @@
               "url": "https://youtu.be/S1kDdK4jrcQ"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -601,8 +597,8 @@
               "url": "https://youtu.be/bRu0TpZSewM"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -621,8 +617,8 @@
               "url": "https://youtu.be/-ELQ53nf_rM"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -641,8 +637,8 @@
               "url": "https://youtu.be/-ks7nzAyv-4"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -852,8 +848,8 @@
               "url": "https://www.w3schools.com/css/default.asp"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             }
           ]
         },
@@ -868,8 +864,8 @@
               "url": "https://youtu.be/44FTAS-qT8Q?si=TtueNRWpn6mkjKLu"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -888,8 +884,8 @@
               "url": "https://youtu.be/qpazneHdajQ"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -908,8 +904,8 @@
               "url": "https://youtu.be/Xv43-ve7iZA"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -928,8 +924,8 @@
               "url": "https://youtu.be/x3onW-JuDxY"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -948,8 +944,8 @@
               "url": "https://youtu.be/DstqhKFpcm4"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -968,8 +964,8 @@
               "url": "https://youtu.be/kIDIATE3--w"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -992,8 +988,8 @@
               "url": "https://youtu.be/p4eWjX3tZis"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1137,8 +1133,8 @@
               "url": "https://youtu.be/RrA2tZnIIMY"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1157,8 +1153,8 @@
               "url": "https://youtu.be/122GIiT5Qyw"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1177,8 +1173,8 @@
               "url": "https://youtu.be/rNNEr5zDnXE"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1197,8 +1193,8 @@
               "url": "https://youtu.be/dIrz8WNxNxE"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             }
           ]
         },
@@ -1213,8 +1209,8 @@
               "url": "https://youtu.be/SftGZ5vrzjA"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1233,8 +1229,8 @@
               "url": "https://youtu.be/gegr7Q75EMo"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1376,8 +1372,8 @@
               "url": "https://youtu.be/Uwv23wWJo3k"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1396,8 +1392,8 @@
               "url": "https://youtu.be/m1bbtupnX9c"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1416,8 +1412,8 @@
               "url": "https://youtu.be/bc6DAJkBuuM"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1436,8 +1432,8 @@
               "url": "https://youtu.be/laFMotPftU4"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1800,8 +1796,8 @@
               "url": "https://youtu.be/BuRAzVTySSs"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1824,8 +1820,8 @@
               "url": "https://youtu.be/cGwtrT4RTlE"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1848,8 +1844,8 @@
               "url": "https://youtu.be/Q_q3p4p-Ywg"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1872,8 +1868,8 @@
               "url": "https://youtu.be/7TFl8qlUtuE"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1896,8 +1892,8 @@
               "url": "https://youtu.be/GZfYuJ4o-n0"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1920,8 +1916,8 @@
               "url": "https://youtu.be/fVACfq265L4"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -1944,8 +1940,8 @@
               "url": "https://youtu.be/5euEH5anvP8"
             },
             {
-              "titel": "Kursplanering i repot",
-              "fil": "webbutveckling-1/planering.md"
+              "titel": "Kursöversikt i repot",
+              "fil": "webbutveckling-1/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
@@ -2119,7 +2115,7 @@
           "titel": "Planering av momentet lagar och bestämmelser",
           "typ": "Planering",
           "läge": "i-repot",
-          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/planering-av-momentet.md",
+          "repofil": "webbutveckling-1/07-lagar-och-bestammelser/README.md",
           "källor": [
             {
               "titel": "Original: Planering av momentet",
@@ -2360,7 +2356,7 @@
       "titel": "Datum för JavaScript-provet",
       "typ": "Prov",
       "läge": "i-repot",
-      "repofil": "webbutveckling-1/planering.md",
+      "repofil": "webbutveckling-1/README.md",
       "anteckning": "Tobias Melin har bekräftat att ”ök” står för ”överenskommelse”. Kursplaneringen anger datum enligt överenskommelse.",
       "källor": [
         {

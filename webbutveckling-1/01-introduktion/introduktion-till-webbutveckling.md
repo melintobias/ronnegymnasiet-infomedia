@@ -24,7 +24,7 @@ I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se h
 1. Läs teorin och se filmerna som hör till momentet.
 2. Gör teoriuppgifterna för att träna på att förklara begreppen med egna ord.
 3. Gör och redovisa de praktiska uppgifterna. Använd responsen för att förbättra arbetet.
-4. Följ [kursplaneringen](../planering.md) för projekt, redovisningar och begreppsprov.
+4. Följ [kursöversikten](../README.md) för projekt, redovisningar och begreppsprov.
 
 ## Från webbserver till webbläsare
 
