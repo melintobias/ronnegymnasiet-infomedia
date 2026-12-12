@@ -7,7 +7,6 @@ Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med ev3de
 ## Innehåll
 
 - ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md) förklarar hur du kör projektmallarna.
-
 - [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) (genomgång)
 
 ## Läs mer

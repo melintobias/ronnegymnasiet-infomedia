@@ -81,16 +81,20 @@ Kopiera 💻 [MotorProv.java](kod/motor/MotorProv.java) till mappen med `Ev3.jav
 ```java
 public class MotorProv {
     public static void main(String[] args) {
+        // Kontrollera att vänster motor sitter på B och höger på C.
         try (Ev3.Motor left = new Ev3.Motor("B");
                 Ev3.Motor right = new Ev3.Motor("C")) {
+            // Kör framåt i fyra sekunder och bromsa båda hjulen.
             left.forward();
             right.forward();
             Ev3.pause(4000);
             left.stop();
             right.stop();
 
+            // Vänta tills höger hjul har roterat ett helt varv.
             right.rotate(360);
 
+            // Backa i två sekunder och stanna.
             left.backward();
             right.backward();
             Ev3.pause(2000);
@@ -103,17 +107,19 @@ public class MotorProv {
 
 ### Räta ut roboten
 
-Motorerna får sina stoppkommandon efter varandra. Den ena kan därför rotera lite längre. I 💻 [RataUt.java](kod/rata-ut/RataUt.java) nollställs räknarna när motorobjekten skapas. `position()` ger antalet grader som motoraxeln har vridits. Rotation bakåt räknas negativt.
+Det går att synkronisera motorerna, men här styr vi dem var för sig. De får sina stoppkommandon efter varandra och kan stanna vid olika tidpunkter. Om det ena hjulet rullar lite längre kan roboten hamna i en liten vinkel. I 💻 [RataUt.java](kod/rata-ut/RataUt.java) nollställs räknarna när motorobjekten skapas. `position()` ger antalet grader som motoraxeln har vridits. Rotation bakåt räknas negativt.
 
-Beräkna skillnaden mellan höger och vänster motor. Låt vänster motor vrida sig så många grader som skiljer dem åt. Prova vad som händer på olika underlag. Om hjulen slirar kan roboten fortfarande stå snett.
+Bromsa båda hjulen och vänta tills de står stilla. Beräkna sedan skillnaden mellan höger och vänster motors rotation. Om vänster hjul stannade först får det rotera ikapp. Om det har gått längre får det i stället rotera bakåt. Prova vad som händer på olika underlag. Om hjulen slirar kan roboten fortfarande stå snett.
 
 ```java
 public class RataUt {
     public static void main(String[] args) {
+        // Kontrollera att vänster motor sitter på B och höger på C.
         try (Ev3.Motor left = new Ev3.Motor("B");
                 Ev3.Motor right = new Ev3.Motor("C")) {
             // När motorobjekten skapas nollställs räknarna.
 
+            // Kör i två sekunder och stoppa vänster motor först.
             left.forward();
             right.forward();
             Ev3.pause(2000);
@@ -124,6 +130,7 @@ public class RataUt {
             left.waitUntilStopped();
             right.waitUntilStopped();
 
+            // Låt vänster hjul ta igen skillnaden i grader.
             int difference = right.position() - left.position();
             left.rotate(difference);
         }
@@ -135,13 +142,15 @@ public class RataUt {
 
 I det här exemplet kör roboten rakt fram en bestämd sträcka, angiven i grader, och byter sedan riktning. Därefter kör roboten framåt en bestämd sträcka innan den stannar och programmet avslutas.
 
-I 💻 [RobotOneTest.java](kod/rakt-fram/RobotOneTest.java) är hastigheten 700 grader per sekund. Med `true` går programmet direkt vidare och startar nästa motor. `waitComplete()` väntar på höger motor innan roboten svänger. Prova att ta bort `, true` i första anropet. Vad händer med vägen som roboten tar?
+I 💻 [RobotOneTest.java](kod/rakt-fram/RobotOneTest.java) sätter du hastigheten till 700 grader per sekund före start. Motorn använder det inställda värdet när du skickar körkommandot. Se 📖 [ev3dev:s motordokumentation](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/motors.html). Med `true` går programmet direkt vidare och startar nästa motor. `waitComplete()` väntar på höger motor innan roboten svänger. Prova att ta bort `, true` i första anropet. Vad händer med vägen som roboten tar? Utan `true` hinner höger motor vrida sig alla 3 600 grader innan vänster motor startar.
 
 ```java
 public class RobotOneTest {
     public static void main(String[] args) {
+        // Kontrollera att vänster motor sitter på B och höger på C.
         try (Ev3.Motor left = new Ev3.Motor("B");
                 Ev3.Motor right = new Ev3.Motor("C")) {
+            // Ange hastigheten i grader per sekund före start.
             left.setSpeed(700);
             right.setSpeed(700);
 
@@ -150,8 +159,10 @@ public class RobotOneTest {
             left.rotate(3600);
             right.waitComplete();
 
+            // Sväng genom att vrida bara höger hjul bakåt.
             right.rotate(-820);
 
+            // Kör framåt igen och vänta in båda hjulen.
             right.rotate(1500, true);
             left.rotate(1500);
             right.waitComplete();
@@ -162,31 +173,47 @@ public class RobotOneTest {
 
 ### Sensorer
 
+Alla sensorer i exemplen fungerar på liknande sätt. En sensor kan mäta olika saker och har därför olika lägen. Färgsensorn kan till exempel mäta omgivande ljus eller reflekterat rött ljus. Ett läge kan ge ett, två eller tre värden, ibland fler. I läget `RGB-RAW` får du tre värden för rött, grönt och blått.
+
 1. Koppla IR-sensorn till port **1**. Skapa ett objekt med `Ev3.Sensor distance = new Ev3.Sensor(1, "ir", "IR-PROX");`. Parametrarna anger port, drivrutin och mätläge.[^lage]
 2. Läs ett värde med `int proximity = distance.value();`. Läget ger bara ett värde. När ett mätläge ger flera värden ligger de i separata filer, `value0`, `value1` och så vidare. Hjälparklassen läser det första.
 3. Testa villkoret `proximity < 20`. Flytta handen framför sensorn och ta reda på var gränsen går. Värdet anger närhet i procent.[^ir]
 
+```java
+if (proximity < 20) {
+    System.out.println("Hinder!");
+}
+```
+
 #### Undvik hinder
 
-I 💻 [SensorTest.java](kod/hinder/SensorTest.java) upprepar en `while`-slinga mätningen. När värdet är mindre än 20 stannar roboten, tänder lamporna och vrider vänster motor −720°. När vägen är fri kör den framåt igen. Prova att växla mellan grönt, rött och båda färgerna med de två argumenten till `Ev3.light`. Det första styr rött och det andra grönt.
+En `while`-slinga upprepar kodblocket så länge villkoret är sant. Varje varv läser programmet ett nytt värde från IR-sensorn.
 
-Tryck på mittknappen och släpp den för att lämna slingan efter den pågående rörelsen.
+När värdet är mindre än 20 i 💻 [SensorTest.java](kod/hinder/SensorTest.java) stannar roboten, tänder lamporna och vrider vänster motor −720°. När vägen är fri kör den framåt igen. Prova att växla mellan grönt, rött och båda färgerna med de två argumenten till `Ev3.light`. Det första styr rött och det andra grönt.
+
+Tryck på mittknappen och släpp den för att lämna slingan. Du kan också avbryta rotationen på det sättet.
 
 ```java
 public class SensorTest {
     public static void main(String[] args) {
+        // Välj IR-sensorns närhetsläge på port 1.
         Ev3.Sensor distance = new Ev3.Sensor(1, "ir", "IR-PROX");
         Ev3.stopOnEnter();
+        // Kontrollera att vänster motor sitter på B och höger på C.
         try (Ev3.Motor left = new Ev3.Motor("B");
                 Ev3.Motor right = new Ev3.Motor("C")) {
+            Ev3.light(false, false);
+            // Läs ett nytt värde varje varv tills mittknappen har släppts.
             while (!Ev3.stopped()) {
                 if (distance.value() < 20) {
+                    // Stanna, tänd grönt och sväng undan från hindret.
                     left.stop();
                     right.stop();
                     Ev3.light(false, true);
                     left.rotate(-720);
                     Ev3.light(false, false);
                 } else {
+                    // Vägen är fri.
                     left.forward();
                     right.forward();
                 }
@@ -201,24 +228,32 @@ public class SensorTest {
 
 #### Övriga sensorer
 
-Anslut trycksensorn till **1**, ultraljudssensorn till **2** och färgsensorn till **3**. Skolans enda gyrosensor behövs inte här.[^gyro] Prova en reaktion i taget med 💻 [SensorProv.java](kod/sensorer/SensorProv.java).
+Använd 💻 [SensorProv.java](kod/sensorer/SensorProv.java) som uppslag när du väljer sensorer för egna program. Alla tre måste vara inkopplade när du startar exemplet. Om någon saknas avbryts programmet.
 
-- Tryck på sensorn. Höger motor ska vridas ett varv.
+Anslut trycksensorn till **1**, ultraljudssensorn till **2** och färgsensorn till **3**. Skolans enda gyrosensor behövs inte här.[^gyro] Programmet sparar ljusvärdet vid start och jämför sedan varje nytt värde med det. Prova en reaktion i taget.
+
+- Tryck på trycksensorn för att simulera en krock. Höger motor ska vridas ett varv.
 - Håll ett hinder närmare än 20 cm. I läget `US-DIST-CM` har värdet en decimal. Råvärdet 200 betyder därför 20,0 cm. Vänster motor ska vridas ett varv.
-- Skugga färgsensorn. Om det omgivande ljuset ändras minst två procentenheter från startvärdet ska roboten backa i 800 ms. Jämför med `COL-REFLECT` om du vill mäta reflekterat ljus från underlaget.
+- Skugga färgsensorn. Om det omgivande ljuset ändras minst två procentenheter från startvärdet ska roboten backa i 800 ms. Målet är att upptäcka när roboten lämnar ett område eller byter underlag. Omgivande ljus påverkas också av skuggor. Byt till `COL-REFLECT` och mät underlagen om du vill upptäcka gränsen mellan dem.
 
 ```java
 public class SensorProv {
     public static void main(String[] args) throws Exception {
+        // Välj mätläge för varje sensor innan roboten börjar röra sig.
         Ev3.Sensor touch = new Ev3.Sensor(1, "touch", "TOUCH");
         Ev3.Sensor color = new Ev3.Sensor(3, "color", "COL-AMBIENT");
         Ev3.Sensor distance = new Ev3.Sensor(2, "us", "US-DIST-CM");
+        // Spara ljuset vid start för att kunna upptäcka förändringar.
         int initialLight = color.value();
         Ev3.stopOnEnter();
 
+        // Kontrollera att vänster motor sitter på B och höger på C.
         try (Ev3.Motor left = new Ev3.Motor("B");
                 Ev3.Motor right = new Ev3.Motor("C")) {
+            Ev3.light(false, false);
+            // Läs sensorerna tills du trycker på mittknappen och släpper den.
             while (!Ev3.stopped()) {
+                // En krock har tryckt in sensorn. Vrid höger hjul.
                 if (touch.value() == 1) {
                     left.stop();
                     right.stop();
@@ -227,12 +262,14 @@ public class SensorProv {
                     // new ProcessBuilder("aplay", "gab_sound.wav").start().waitFor();
                     right.rotate(360);
                 } else if (distance.value() < 200) {
+                    // Hindret är närmare än 200 mm. Vrid vänster hjul.
                     left.stop();
                     right.stop();
                     Ev3.beep();
                     Ev3.light(false, true);
                     left.rotate(360);
                 } else if (Math.abs(initialLight - color.value()) >= 2) {
+                    // Ljuset har ändrats. Backa tillbaka in i området.
                     left.stop();
                     right.stop();
                     Ev3.beep();
