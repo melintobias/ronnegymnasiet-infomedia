@@ -2,7 +2,7 @@
 
 _Webbserverprogrammering 1 · Planering_
 
-Kursen WESWEB01 enligt Gy11. Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
+Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 
 ## Moment
 
@@ -28,10 +28,12 @@ I moment 6, vecka 50–03, finns valfria fördjupningar för drivna elever: ⭐ 
 
 ### Dokument
 
-- 🌐 [Ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WES/2/pdf) från Skolverket innehåller kursens centrala innehåll och betygskriterier.
+- 🌐 [Ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) från Skolverket innehåller nivåns centrala innehåll och betygskriterier.
 
 ### Kod och filer
 
 - 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) är webbservermiljön som används för PHP.
 
-[^m4]: Moment 4 behövs för att nå C och A på förmågan att identifiera hot.
+[^m4]: Moment 4 behövs för att nå C och A på förmågan att identifiera och förebygga säkerhetsbrister.
+
+[^gy11]: Började du gymnasiet före den 1 juli 2025 läser du kursen Webbserverprogrammering 1 (WESWEB01) enligt Gy11. Då gäller det centrala innehållet och betygskriterierna i 🌐 [den äldre ämnesplanen](https://syllabuswebb.skolverket.se/subject/WES/2/pdf).
