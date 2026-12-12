@@ -16,16 +16,11 @@ from functools import cached_property
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
-KURSKATALOGER = (
-    "extra",
-    "programmering-1",
-    "programmering-2",
-    "webbserverprogrammering-1",
-    "webbutveckling-1",
-    "webbutveckling-2",
-)
 MOMENTKATALOG = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
-STAKET = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+# Ett kodblock kan stå indraget, i ett blockcitat eller direkt efter en listmarkör.
+CITAT = re.compile(r"^(?:\s*>)+")
+STAKET = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}(?=[^`]*$)|~{3,})")
+STAKETSLUT = re.compile(r"^\s*(`{3,}|~{3,})\s*$")
 RUBRIK = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 
 
@@ -51,6 +46,21 @@ def sparade_kataloger(filer: list[str]) -> set[str]:
     return kataloger
 
 
+def ar_kurs(katalog: str) -> bool:
+    """Alla kataloger i roten som inte är dolda är kurser eller `extra`."""
+    return bool(katalog) and not katalog.startswith(".")
+
+
+def kurs(sokvag: str) -> str | None:
+    """Kursen (eller `extra`) som en fil hör till, eller None."""
+    delar = PurePosixPath(sokvag).parts
+    return delar[0] if len(delar) > 1 and ar_kurs(delar[0]) else None
+
+
+def kurskataloger(filer: list[str]) -> list[str]:
+    return sorted({k for k in map(kurs, filer) if k})
+
+
 def normalisera(sokvag: str) -> str | None:
     """Slår ihop `..` och `.` i en POSIX-sökväg; None om den lämnar roten."""
     delar: list[str] = []
@@ -69,8 +79,7 @@ def ar_kursdokument(sokvag: str) -> bool:
     utom översikter (`README.md`) och filer under `kod/`."""
     delar = PurePosixPath(sokvag).parts
     return (
-        len(delar) > 1
-        and delar[0] in KURSKATALOGER
+        kurs(sokvag) is not None
         and sokvag.endswith(".md")
         and delar[-1] != "README.md"
         and "kod" not in delar
@@ -98,10 +107,22 @@ class FrontmatterFel(ValueError):
         self.rad = rad
 
 
-def _skalar(varde: str) -> str:
+def _skalar(varde: str, rad: int, i_lista: bool = False) -> str:
+    """Ett värde på en rad. Det som YAML skulle tolka annorlunda eller
+    underkänna utan citattecken ger ett fel."""
     varde = varde.strip()
-    if len(varde) >= 2 and varde[0] == varde[-1] and varde[0] in "'\"":
+    if re.fullmatch(r"'(?:[^']|'')*'", varde):
+        return varde[1:-1].replace("''", "'")
+    if re.fullmatch(r'"[^"\\]*"', varde):
         return varde[1:-1]
+    if (
+        not varde
+        or varde[0] in ",[]{}#&*!|>'\"%@`"
+        or re.match(r"[-?:](?:\s|$)", varde)
+        or re.search(r":(?:\s|$)|\s#", varde)
+        or (i_lista and re.search(r"[\[\]{}]", varde))
+    ):
+        raise FrontmatterFel(rad, f"värdet {varde!r} är inte giltig YAML utan (korrekta) citattecken")
     return varde
 
 
@@ -127,9 +148,9 @@ def tolka_frontmatter(rader: list[str], forsta_rad: int = 2) -> dict:
             if not varde.endswith("]"):
                 raise FrontmatterFel(nr, f"listan i {nyckel} avslutas inte på samma rad")
             inre = varde[1:-1].strip()
-            resultat[nyckel] = [_skalar(v) for v in inre.split(",")] if inre else []
+            resultat[nyckel] = [_skalar(v, nr, True) for v in inre.split(",")] if inre else []
         elif varde:
-            resultat[nyckel] = _skalar(varde)
+            resultat[nyckel] = _skalar(varde, nr)
         else:
             poster: list[dict] = []
             while i < len(rader) and (rader[i].startswith(" ") or not rader[i].strip()):
@@ -145,7 +166,7 @@ def tolka_frontmatter(rader: list[str], forsta_rad: int = 2) -> dict:
                     poster.append({})
                 elif not poster:
                     raise FrontmatterFel(nr, "listposten saknar inledande '-'")
-                poster[-1][m.group(2)] = _skalar(m.group(3))
+                poster[-1][m.group(2)] = _skalar(m.group(3), nr)
             resultat[nyckel] = poster
     return resultat
 
@@ -189,6 +210,8 @@ class Dokument:
         return self.frontmatter_slut > 0
 
     def frontmatter(self) -> dict:
+        if self.text.startswith("\ufeff"):
+            raise FrontmatterFel(1, "filen inleds med BOM; spara den som UTF-8 utan BOM")
         if not self.har_frontmatter:
             raise FrontmatterFel(1, "metadatablock saknas")
         return tolka_frontmatter(self.rader[1 : self.frontmatter_slut - 1])
@@ -198,20 +221,27 @@ class Dokument:
         """(radnummer, rad) utanför metadatablock, kodblock och HTML-kommentarer."""
         resultat = []
         staket = None
+        staket_i_citat = False
         i_kommentar = False
         for i in range(self.frontmatter_slut, len(self.rader)):
             rad = self.rader[i]
-            m = STAKET.match(rad)
+            citat = CITAT.match(rad)
+            utan_citat = rad[citat.end() :] if citat else rad
+            if staket and staket_i_citat and not citat:
+                staket = None  # Blockcitatet är slut, och då även kodblocket.
             if staket:
+                m = STAKETSLUT.match(utan_citat if staket_i_citat else rad)
                 if m and m.group(1)[0] == staket[0] and len(m.group(1)) >= len(staket):
                     staket = None
-                continue
-            if m:
-                staket = m.group(1)
                 continue
             if i_kommentar:
                 if "-->" in rad:
                     i_kommentar = False
+                continue
+            m = STAKET.match(utan_citat)
+            if m:
+                staket = m.group(1)
+                staket_i_citat = citat is not None
                 continue
             if rad.lstrip().startswith("<!--") and "-->" not in rad:
                 i_kommentar = True
@@ -245,20 +275,21 @@ class Dokument:
 
 def ren_text(markdown: str) -> str:
     """Den synliga texten i en rad med Markdown på radnivå."""
-    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", markdown)
+    # Kodspannens innehåll är ordagrant och skyddas från övriga ersättningar.
+    kodspann: list[str] = []
+
+    def skydda(m: re.Match[str]) -> str:
+        kodspann.append(m.group(2))
+        return f"\ue000{len(kodspann) - 1}\ue001"
+
+    text = re.sub(r"(?<!`)(`+)(?!`)(.*?)(?<!`)\1(?!`)", skydda, markdown)
+    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\[([^\]]*)\]\[[^\]]*\]", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
-    delar = re.split(r"(`+)(.*?)\1", text)
-    ut = []
-    for i, del_ in enumerate(delar):
-        if i % 3 == 0:
-            del_ = re.sub(r"(\*+|(?<![\w])_+|_+(?![\w]))", "", del_)
-            del_ = re.sub(r"\\(.)", r"\1", del_)
-            ut.append(del_)
-        elif i % 3 == 2:
-            ut.append(del_)
-    return "".join(ut)
+    text = re.sub(r"(\*+|(?<![\w])_+|_+(?![\w]))", "", text)
+    text = re.sub(r"\\(.)", r"\1", text)
+    return re.sub("\ue000(\\d+)\ue001", lambda m: kodspann[int(m.group(1))], text)
 
 
 def rubrikankare(rubrik: str) -> str:

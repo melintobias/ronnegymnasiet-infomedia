@@ -21,10 +21,12 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 from gemensamt import (
-    KURSKATALOGER,
     MOMENTKATALOG,
     ROOT,
     Dokument,
+    ar_kurs,
+    kurs,
+    kurskataloger,
     lankar,
     momentkatalog,
     normalisera,
@@ -34,6 +36,7 @@ from gemensamt import (
 )
 
 KATALOGNAMN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+KURSNAMN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-\d+$")
 BILDKATALOG = ".img"
 PLANERING = "planering"
 
@@ -46,11 +49,14 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
     filer = sparade_filer(rot)
     kataloger = sparade_kataloger(filer)
     fynd = []
-    moment: dict[str, set[str]] = {k: set() for k in KURSKATALOGER}
+    moment: dict[str, set[str]] = {k: set() for k in kurskataloger(filer)}
+    for katalog in moment:
+        if katalog != "extra" and not KURSNAMN.match(katalog):
+            fynd.append(f"{katalog}/: kurskatalogen ska heta <kurs>-<nivå>, till exempel webbutveckling-1")
 
     for katalog in sorted(kataloger):
         delar = PurePosixPath(katalog).parts
-        if not delar or delar[0] not in KURSKATALOGER or i_kod(delar):
+        if not delar or not ar_kurs(delar[0]) or i_kod(delar):
             continue
         namn = delar[-1]
         if BILDKATALOG in delar[:-1] and len(delar) > 3:
@@ -77,13 +83,13 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
 
     for katalog in sorted(kataloger):
         delar = PurePosixPath(katalog).parts
-        if len(delar) == 3 and delar[0] in KURSKATALOGER and delar[1] == BILDKATALOG:
+        if len(delar) == 3 and ar_kurs(delar[0]) and delar[1] == BILDKATALOG:
             if delar[2] != PLANERING and delar[2] not in moment[delar[0]]:
                 fynd.append(f"{katalog}/: bildkatalogen motsvarar inget moment i {delar[0]}")
 
     for sokvag in filer:
         delar = PurePosixPath(sokvag).parts
-        if not sokvag.endswith(".md") or delar[0] not in KURSKATALOGER or "kod" in delar:
+        if not sokvag.endswith(".md") or not kurs(sokvag) or "kod" in delar:
             continue
         mom = momentkatalog(sokvag)
         forvantad = f"{delar[0]}/{BILDKATALOG}/{mom or PLANERING}/"
@@ -96,7 +102,7 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
                 if url.scheme or url.netloc:
                     continue
                 mal = normalisera(f"{PurePosixPath(sokvag).parent}/{unquote(url.path)}") or ""
-                if f"/{BILDKATALOG}/" in f"/{mal}" and not mal.startswith(forvantad):
+                if not mal.startswith(forvantad):
                     fynd.append(f"{sokvag}:{nr}: bilden ska ligga i {forvantad}: {lank.mal}")
     return fynd
 

@@ -15,6 +15,7 @@ utan metadatablock. Metadataraden under huvudrubriken följer mönstret
 
 där namnen är huvudrubrikerna i respektive `README.md`. Momentöversikten och
 gruppöversikten ska under `Innehåll` länka till varje kursdokument i katalogen.
+Spårets översikt ska länka till varje moment i spåret.
 """
 
 from __future__ import annotations
@@ -24,12 +25,13 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 from gemensamt import (
-    KURSKATALOGER,
     MOMENTKATALOG,
     ROOT,
     Dokument,
+    ar_kurs,
     ar_kursdokument,
     lankar,
+    normalisera,
     rapportera,
     sparade_filer,
     sparade_kataloger,
@@ -43,7 +45,7 @@ def oversiktskataloger(kataloger: set[str]) -> list[str]:
     resultat = []
     for katalog in sorted(kataloger):
         delar = PurePosixPath(katalog).parts
-        if not delar or delar[0] not in KURSKATALOGER or "kod" in delar:
+        if not delar or not ar_kurs(delar[0]) or "kod" in delar:
             continue
         if any(d.startswith(".") for d in delar):
             continue
@@ -98,8 +100,8 @@ def forvantad_rad(katalog: str, namn: dict[str, str]) -> str | None:
     return "_" + " · ".join(led) + "_"
 
 
-def innehallslankar(dok: Dokument) -> set[str]:
-    """Filnamn som avsnittet `Innehåll` länkar till i samma katalog."""
+def innehallslankar(dok: Dokument) -> set[str | None]:
+    """Sökvägar relativt katalogen som avsnittet `Innehåll` länkar till."""
     start = next((r for r in dok.rubriker if r.niva == 2 and r.text == INNEHALL), None)
     if start is None:
         return set()
@@ -111,7 +113,7 @@ def innehallslankar(dok: Dokument) -> set[str]:
         for lank in lankar(rad):
             delar = urlsplit(lank.mal)
             if not delar.scheme and delar.path:
-                resultat.add(unquote(delar.path))
+                resultat.add(normalisera(unquote(delar.path)))
     return resultat
 
 
@@ -145,6 +147,15 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
         if forvantad is not None and (rad is None or rad[1] != forvantad):
             fynd.append(f"{readme}:{rad[0] if rad else 1}: metadataraden ska vara {forvantad}")
         if not MOMENTKATALOG.match(PurePosixPath(katalog).name) and not katalog.startswith("extra/"):
+            if "/" in katalog:
+                mal = {
+                    normalisera(f"{katalog}/{unquote(urlsplit(lank.mal).path)}")
+                    for _, text in dok.prosarader
+                    for lank in lankar(text)
+                }
+                for moment in kataloger:
+                    if moment.startswith(f"{katalog}/") and f"{moment}/README.md" not in mal:
+                        fynd.append(f"{readme}: spårets översikt länkar inte till {moment}/README.md")
             continue
         listade = innehallslankar(dok)
         if not any(r.niva == 2 and r.text == INNEHALL for r in dok.rubriker):

@@ -54,7 +54,8 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
             fynd.append(f"{fil}: {stig} är inte ett objekt")
             return
         poster.append((fil, post))
-        for i, barn in enumerate(post.get("barn", [])):
+        barnposter = post.get("barn", [])
+        for i, barn in enumerate(barnposter if isinstance(barnposter, list) else []):
             samla(fil, barn, f"{post.get('id', stig)} › barn[{i}]")
 
     for fil in registerfiler:
@@ -84,6 +85,8 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
         lage = post.get("läge")
         if lage is not None and lage not in LAGEN:
             fynd.append(f"{plats}: okänt läge {lage}")
+        if lage == "i-repot" and "repofil" not in post:
+            fynd.append(f"{plats}: läget i-repot kräver repofil")
         if "repofil" in post:
             repofiler.add(post["repofil"])
             if not finns(post["repofil"]):
@@ -127,8 +130,8 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
             else:
                 if avvikelse["bedömning"] not in BEDOMNINGAR:
                     fynd.append(f"{plats}: okänd bedömning {avvikelse['bedömning']}")
-                if not str(avvikelse["tidpunkt"]).strip():
-                    fynd.append(f"{plats}: avvikelsens tidpunkt är tom")
+                if not isinstance(avvikelse["tidpunkt"], str) or not avvikelse["tidpunkt"].strip():
+                    fynd.append(f"{plats}: avvikelsens tidpunkt saknas")
 
     for dokument in filer:
         if ar_kursdokument(dokument) and dokument not in repofiler:

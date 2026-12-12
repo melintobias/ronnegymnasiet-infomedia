@@ -5,8 +5,8 @@ Användning från repots rot:
     python .verktyg/las_mer.py
 
 Avsnittet ska stå sist i dokumentet, före eventuella fotnoter, och bara ha
-de tillåtna grupperna i rätt ordning. När momentets `README.md` har ett
-`Läs mer` ska avsnittet i momentets kursdokument inledas med en hänvisning dit.
+de tillåtna grupperna i rätt ordning. När momentets (eller gruppens)
+`README.md` har ett `Läs mer` ska avsnittet inledas med en hänvisning dit.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path, PurePosixPath
 
-from gemensamt import KURSKATALOGER, ROOT, Dokument, ar_kursdokument, rapportera, sparade_filer
+from gemensamt import ROOT, Dokument, ar_kursdokument, kurs, rapportera, sparade_filer
 
 RUBRIK = "Läs mer"
 GRUPPER = ("Filmer", "Dokument", "Kod och filer", "Externa resurser")
@@ -23,6 +23,7 @@ INLEDNING = (
     "Fler filmer och länkar för momentet finns under "
     "[`Läs mer`](README.md#läs-mer) i momentets `README.md`."
 )
+INLEDNING_EXTRA = INLEDNING.replace("momentet", "gruppen")
 FOTNOT = re.compile(r"^\[\^[^\]]+\]:")
 
 
@@ -65,15 +66,16 @@ def kontrollera_dokument(rot: Path, sokvag: str) -> list[str]:
             fynd.append(f"{sokvag}:{nr}: innehåll efter fotnoterna hör hemma före {RUBRIK}")
             break
 
-    if ar_kursdokument(sokvag) and PurePosixPath(sokvag).parts[0] != "extra":
+    if ar_kursdokument(sokvag):
+        inledning = INLEDNING_EXTRA if kurs(sokvag) == "extra" else INLEDNING
         readme = PurePosixPath(sokvag).parent / "README.md"
         if (rot / readme).exists() and any(
             r.niva == 2 and r.text == RUBRIK for r in Dokument.las(str(readme), rot).rubriker
         ):
             forsta = next(((nr, rad) for nr, rad in prosa if rad.strip()), None)
-            if forsta is None or forsta[1].strip() != INLEDNING:
+            if forsta is None or forsta[1].strip() != inledning:
                 rad = forsta[0] if forsta else start.rad
-                fynd.append(f"{sokvag}:{rad}: {RUBRIK} ska inledas med: {INLEDNING}")
+                fynd.append(f"{sokvag}:{rad}: {RUBRIK} ska inledas med: {inledning}")
     return fynd
 
 
@@ -81,7 +83,7 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
     fynd = []
     for sokvag in sparade_filer(rot):
         delar = PurePosixPath(sokvag).parts
-        if sokvag.endswith(".md") and delar[0] in KURSKATALOGER and "kod" not in delar:
+        if sokvag.endswith(".md") and kurs(sokvag) and "kod" not in delar:
             fynd += kontrollera_dokument(rot, sokvag)
     return fynd
 

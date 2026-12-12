@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from gemensamt import KURSKATALOGER, ROOT, rapportera
+from gemensamt import ROOT, kurskataloger, rapportera, sparade_filer
 
 NOLLOR = re.compile(r"^0+$")
 RUBRIK = re.compile(r"^(?P<typ>[a-z]+)(?:\((?P<scope>[^()\s]*)\))?(?P<bryt>!)?: (?P<text>\S.*)$")
@@ -67,7 +67,7 @@ def tabeller(rot: Path) -> tuple[dict[str, str], set[str]]:
 def tillatna_kurser(rot: Path) -> set[str]:
     kurser, _ = tabeller(rot)
     resultat = {"extra"}
-    for katalog in KURSKATALOGER:
+    for katalog in kurskataloger(sparade_filer(rot)):
         m = re.match(r"^(.*)-(\d+)$", katalog)
         if m and m.group(1) in kurser:
             resultat.add(kurser[m.group(1)] + m.group(2))
