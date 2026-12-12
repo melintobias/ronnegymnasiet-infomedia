@@ -6,7 +6,8 @@ Användning från repots rot:
 
 Kontrollerar att varje JSON-fil i registret går att tolka och listas i
 `sparare.js`, att posterna bara har kända fält med tillåtna värden, att `id`
-är unika, att `hänvisning` pekar på en befintlig post, att repofiler finns och
+är unika, att poster utan underposter har `läge` eller `hänvisning`, att
+`hänvisning` pekar på en befintlig post, att repofiler finns och
 att varje kursdokument har en post.
 """
 
@@ -85,6 +86,8 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
         lage = post.get("läge")
         if lage is not None and lage not in LAGEN:
             fynd.append(f"{plats}: okänt läge {lage}")
+        if not post.get("barn") and not lage and not post.get("hänvisning"):
+            fynd.append(f"{plats}: en post utan underposter ska ha läge eller hänvisning")
         if lage == "i-repot" and "repofil" not in post:
             fynd.append(f"{plats}: läget i-repot kräver repofil")
         if "repofil" in post:

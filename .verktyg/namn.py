@@ -7,7 +7,8 @@ Användning från repots rot:
 
 Katalognamn i kurserna skrivs med gemener och bindestreck utan Å, Ä och Ö.
 En kurs innehåller momentkataloger med tvåsiffrigt nummerprefix, eventuellt
-uppdelade i spår, och bildkatalogen `.img/`. Bildkatalogen har en katalog
+uppdelade i spår, och bildkatalogen `.img/`. Ett momentnummer
+används bara en gång i kursen, eller i spåret. Bildkatalogen har en katalog
 per moment (eller grupp i `extra/`), plus `planering`. Ett dokument visar
 bara bilder från sitt moments bildkatalog. Innehållet i `kod/` kontrolleras
 inte.
@@ -54,6 +55,7 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
         if katalog != "extra" and not KURSNAMN.match(katalog):
             fynd.append(f"{katalog}/: kurskatalogen ska heta <kurs>-<nivå>, till exempel webbutveckling-1")
 
+    nummer: dict[tuple[str, str], list[str]] = {}
     for katalog in sorted(kataloger):
         delar = PurePosixPath(katalog).parts
         if not delar or not ar_kurs(delar[0]) or i_kod(delar):
@@ -69,6 +71,7 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
             continue
         if MOMENTKATALOG.match(namn) and BILDKATALOG not in delar:
             moment[delar[0]].add(namn)
+            nummer.setdefault(("/".join(delar[:-1]), namn[:2]), []).append(namn)
         if len(delar) == 2 and namn not in {BILDKATALOG} and not MOMENTKATALOG.match(namn):
             # Ett spår innehåller bara momentkataloger.
             barn = [
@@ -80,6 +83,10 @@ def kontrollera(rot: Path = ROOT) -> list[str]:
             for k in sorted(barn):
                 if not MOMENTKATALOG.match(PurePosixPath(k).name):
                     fynd.append(f"{k}/: momentkataloger i ett spår ska ha tvåsiffrigt nummerprefix")
+
+    for (overordnad, nr), namnen in nummer.items():
+        if len(namnen) > 1:
+            fynd.append(f"{overordnad}/: momentnumret {nr} används flera gånger: {', '.join(namnen)}")
 
     for katalog in sorted(kataloger):
         delar = PurePosixPath(katalog).parts

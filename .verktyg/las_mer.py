@@ -5,7 +5,8 @@ Användning från repots rot:
     python .verktyg/las_mer.py
 
 Avsnittet ska stå sist i dokumentet, före eventuella fotnoter, och bara ha
-de tillåtna grupperna i rätt ordning. När momentets (eller gruppens)
+de tillåtna grupperna i rätt ordning. Grupperna får inte vara tomma, och alla
+länkar utom inledningens ska stå i en grupp. När momentets (eller gruppens)
 `README.md` har ett `Läs mer` ska avsnittet inledas med en hänvisning dit.
 """
 
@@ -15,10 +16,12 @@ import re
 import sys
 from pathlib import Path, PurePosixPath
 
-from gemensamt import ROOT, Dokument, ar_kursdokument, kurs, rapportera, sparade_filer
+from gemensamt import ROOT, Dokument, ar_kursdokument, kurs, lankar, rapportera, sparade_filer
 
 RUBRIK = "Läs mer"
 GRUPPER = ("Filmer", "Dokument", "Kod och filer", "Externa resurser")
+# Länkmålet i inledningen, vars formulering kontrolleras för sig.
+HANVISNING = "README.md#läs-mer"
 INLEDNING = (
     "Fler filmer och länkar för momentet finns under "
     "[`Läs mer`](README.md#läs-mer) i momentets `README.md`."
@@ -65,6 +68,26 @@ def kontrollera_dokument(rot: Path, sokvag: str) -> list[str]:
         elif sett_fotnot and rad.strip() and not rad.startswith((" ", "\t")):
             fynd.append(f"{sokvag}:{nr}: innehåll efter fotnoterna hör hemma före {RUBRIK}")
             break
+
+    # Grupperna och deras innehåll, fram till fotnoterna eller nästa avsnitt.
+    grupprader = {r.rad for r in efter if r.niva == 3}
+    ovriga_rubriker = {r.rad for r in efter} - grupprader
+    grupp = None
+    innehall = dict.fromkeys(sorted(grupprader), False)
+    for nr, rad in prosa:
+        if FOTNOT.match(rad) or (senare and nr >= senare[0].rad):
+            break
+        if nr in grupprader:
+            grupp = nr
+        elif nr in ovriga_rubriker or not rad.strip():
+            continue
+        elif grupp:
+            innehall[grupp] = True
+        elif any(not lank.bild and lank.mal != HANVISNING for lank in lankar(rad)):
+            fynd.append(f"{sokvag}:{nr}: länken ska stå i en av grupperna {', '.join(GRUPPER)}")
+    for rubrik in efter:
+        if innehall.get(rubrik.rad) is False:
+            fynd.append(f"{sokvag}:{rubrik.rad}: gruppen {rubrik.text} är tom; ta bort rubriken")
 
     if ar_kursdokument(sokvag):
         inledning = INLEDNING_EXTRA if kurs(sokvag) == "extra" else INLEDNING
