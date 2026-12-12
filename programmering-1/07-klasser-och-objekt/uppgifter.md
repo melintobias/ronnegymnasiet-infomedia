@@ -10,14 +10,14 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, lejos]
+taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, ev3dev]
 ---
 
 # Uppgifter om klasser och objekt
 
 _Programmering 1 · Moment 7 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller ↑ är svårare. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med leJOS. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
+Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller ↑ är svårare. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med ev3dev. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md).
 
 ## Teoriuppgifter
 
@@ -37,7 +37,7 @@ Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller
 
 ### Uppgift 1
 
-Läs avsnittet [Sensorer](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#sensorer) i guiden om leJOS.
+Läs avsnittet [Sensorer](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#sensorer) i guiden om ev3dev.
 
 Roboten ska köra rakt fram mot en vägg med en markering. På vägen står ett ungefär 40 cm brett hinder. Roboten ska väja för hindret och sedan återvända till sin rutt.
 
@@ -151,20 +151,23 @@ public class SquareTest extends JFrame {
 
 Framför väggen finns en svart linje. När färgsensorn upptäcker linjen ska roboten stanna.
 
-Mät först vad sensorn ger för olika underlag. Använd rödljusläget, som i avsnittet [Sensorer](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#sensorer) i guiden om leJOS.[^ambient]
+Mät först vad sensorn ger för olika underlag. Använd rödljusläget, som i avsnittet [Sensorer](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#sensorer) i guiden om ev3dev.[^ambient]
 
 **I korthet**
 
+Utgå från `UndvikHinder.java`. Skapa sensorn före slingan och lägg villkoret först i slingan.
+
 ```java
-EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
-SampleProvider red = colorSensor.getRedMode();
-float[] colorSample = new float[red.sampleSize()];
+Ev3.Sensor color = new Ev3.Sensor(3, "color", "COL-REFLECT");
+int threshold = 20; // Ersätt med ditt uppmätta gränsvärde.
 
 // I while-slingan
-red.fetchSample(colorSample, 0);
-if (colorSample[0] <= ...) {
-    // Stanna
+if (color.value() <= threshold) {
+    left.stop();
+    right.stop();
+    break;
 }
+
 ```
 
 ### Uppgift 7 ↗

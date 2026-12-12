@@ -1,13 +1,3 @@
-import lejos.hardware.Button;
-import lejos.hardware.Sound;
-import lejos.hardware.lcd.LCD;
-import lejos.hardware.motor.UnregulatedMotor;
-import lejos.hardware.port.MotorPort;
-import lejos.hardware.port.SensorPort;
-import lejos.hardware.sensor.EV3ColorSensor;
-import lejos.robotics.Color;
-import lejos.robotics.SampleProvider;
-
 /**
  * Följer en svart linje med en PID-regulator.
  *
@@ -27,15 +17,13 @@ public class LineFollowingEV3 {
     private final float kd = 0f;
     private final float motorPower = 25f;
 
-    private final EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);
-    private final SampleProvider light = lightSensor.getRedMode();
-    private final UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);
-    private final UnregulatedMotor motorRight = new UnregulatedMotor(MotorPort.C);
+    private final Ev3.Sensor light = new Ev3.Sensor(1, "color", "COL-REFLECT");
+    private final Ev3.Motor motorLeft = new Ev3.Motor("B");
+    private final Ev3.Motor motorRight = new Ev3.Motor("C");
     private float offset;
 
-    /** Kalibrerar sensorn, kör roboten och frigör sedan motorerna och sensorn. */
-    public void run() {
-        lightSensor.setFloodlight(Color.RED); // Tänder lampan
+    /** Kalibrerar sensorn, kör roboten och stoppar sedan motorerna. */
+    public void run() throws Exception {
         try {
             calibrate();
             drive();
@@ -47,27 +35,25 @@ public class LineFollowingEV3 {
     /**
      * Beräknar medelvärdet av det reflekterade ljuset från sensorn.
      *
-     * @return reflekterat ljus mellan 0 och 1
+     * @return reflekterat ljus i procent
      */
     private float getAvgLightValue() {
-        float[] sample = new float[light.sampleSize()];
         float sum = 0f;
         for (int i = 0; i < NUMBER_OF_SAMPLES; i++) {
-            light.fetchSample(sample, 0);
-            sum += sample[0];
+            sum += light.value();
         }
         return sum / NUMBER_OF_SAMPLES;
     }
 
     /** Läser in värdena för vitt och svart underlag och beräknar idealvärdet. */
-    private void calibrate() {
+    private void calibrate() throws Exception {
         waitForUser("Calibrate WHITE!");
         float white = getAvgLightValue();
-        LCD.drawString("White: " + white, 0, 2);
+        System.out.println("White: " + white);
 
         waitForUser("Calibrate BLACK!");
         float black = getAvgLightValue();
-        LCD.drawString("Black: " + black, 0, 3);
+        System.out.println("Black: " + black);
 
         offset = (white + black) / 2; // Idealvärdet, används för att beräkna felet
     }
@@ -77,24 +63,22 @@ public class LineFollowingEV3 {
      *
      * @param message meddelandet som ska visas
      */
-    private void waitForUser(String message) {
-        if (message != null) {
-            LCD.clear(1);
-            LCD.drawString(message, 0, 1);
-        }
-        Sound.twoBeeps();
-        Button.ENTER.waitForPressAndRelease();
+    private void waitForUser(String message) throws Exception {
+        System.out.println(message);
+        Ev3.beep();
+        Ev3.beep();
+        Ev3.waitForEnter();
     }
 
-    /** Kör längs linjen tills användaren trycker på Escape. */
-    private void drive() {
+    /** Kör längs linjen tills användaren trycker på bakåtknappen. */
+    private void drive() throws Exception {
         float integral = 0;
         float lastError = 0;
 
-        waitForUser("START/STOP ESC");
+        waitForUser("Start: mittknappen");
 
-        while (!Button.ESCAPE.isDown()) {
-            float error = 100f * (offset - getAvgLightValue());
+        while (true) {
+            float error = offset - getAvgLightValue();
             integral += error;
             float derivative = error - lastError;
 
@@ -113,26 +97,21 @@ public class LineFollowingEV3 {
      * @param motor motorn
      * @param power effekt mellan -100 och 100; större värden begränsas
      */
-    private static void setPower(UnregulatedMotor motor, float power) {
+    private static void setPower(Ev3.Motor motor, float power) {
         int limited = (int) Math.max(-100, Math.min(100, power));
-        motor.setPower(Math.abs(limited));
-        if (limited >= 0) {
-            motor.forward();
-        } else {
-            motor.backward();
+        motor.power(limited);
+    }
+
+    /** Försök stoppa båda motorerna även om den ena inte svarar. */
+    private void close() {
+        try {
+            motorLeft.close();
+        } finally {
+            motorRight.close();
         }
     }
 
-    /** Stoppar motorerna och frigör portarna. */
-    private void close() {
-        motorLeft.stop();
-        motorRight.stop();
-        motorLeft.close();
-        motorRight.close();
-        lightSensor.close();
-    }
-
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         new LineFollowingEV3().run();
     }
 }

@@ -5,7 +5,6 @@ Programmet till [Miniprojekt 3.1](../../miniprojekt-3-1.md). Det får en LEGO Mi
 ## Kör programmet
 
 1. Bygg en robot med motorerna i port B och C och färgsensorn i port 1, riktad mot underlaget.
-2. Skapa ett leJOS EV3-projekt i Eclipse och lägg till `LineFollowingEV3.java`.
-3. Kör programmet på roboten. Följ instruktionerna på skärmen för att kalibrera vitt och svart och starta roboten. Tryck på Escape för att stoppa.
-
-Koden kräver leJOS EV3 0.9.1-beta och kompileras för Java 8 eller äldre.
+2. Följ ⭐ [Java på EV3 med ev3dev](../../../../extra/java/ev3dev.md) med `LineFollowingEV3.java` och `Ev3.java`. Kör utan kabel på en fri yta.
+3. Placera sensorn över vitt och tryck på mittknappen. Släpp knappen och upprepa över svart. Kontrollera att värdena skiljer sig åt.
+4. Ställ sensorn över linjens kant. Tryck på mittknappen och släpp den för att starta. Tryck på bakåtknappen för att stoppa. Om roboten svänger bort från linjen provar du den andra kanten.
