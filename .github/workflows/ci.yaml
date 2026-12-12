@@ -32,7 +32,8 @@ jobs:
       - name: Run pre-push checks
         env:
           # Vid push till main kontrolleras de pushade commitsen. I en pull
-          # request saknas värdena, och då kontrolleras origin/main..HEAD.
-          PRE_COMMIT_FROM_REF: ${{ github.event.before }}
-          PRE_COMMIT_TO_REF: ${{ github.event.after }}
+          # request kontrolleras alla commits i origin/main..HEAD. Händelsen
+          # synchronize har också before och after, men bara för senaste pushen.
+          PRE_COMMIT_FROM_REF: ${{ github.event_name == 'push' && github.event.before || '' }}
+          PRE_COMMIT_TO_REF: ${{ github.event_name == 'push' && github.event.after || '' }}
         run: uvx prek@0.6.0 run --all-files --hook-stage pre-push --show-diff-on-failure
