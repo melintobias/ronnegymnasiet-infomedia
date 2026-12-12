@@ -22,6 +22,8 @@ Du skriver och kompilerar programmet på datorn. Roboten kör det själv. Börja
 Har läraren redan förberett kortet och Java? Gå till [Anslut datorn](#anslut-datorn) och sedan direkt till avsnittet `Visa en hälsning`.
 
 > [!IMPORTANT]
+> Guiden och exemplen har inte provats på en fysisk EV3 i samband med revisionen.
+>
 > Använd ett lokalt USB-nät och håll roboten oåtkomlig från internet. 📖 [Debians stöd för Stretch](https://www.debian.org/releases/stretch/) upphörde i juni 2022. Även Java-versionen på roboten är gammal. Använd den bara för kursens program.
 
 ## Förbered kortet en gång
@@ -33,7 +35,7 @@ Har läraren redan förberett kortet och Java? Gå till [Anslut datorn](#anslut-
 
 ## Anslut datorn
 
-Anslut EV3-enhetens PC-port till datorn med en USB-kabel för data. Kontrollera nätverksanslutningen under **Wireless and Networks → All Network Connections** på roboten. Om datorn inte känner igen nätverkskortet följer du avsnittet för ditt system i 📖 [ev3dev:s USB-guide](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/). Du behöver ingen internetdelning.
+Anslut EV3-enhetens PC-port till datorn med en USB-kabel för data. Välj **Wireless and Networks → All Network Connections → Wired** på roboten. Välj anslutningen med USB-symbolen och tryck på **Connect**. Markera gärna **Connect automatically** så att roboten ansluter nästa gång. Om datorn inte känner igen nätverkskortet följer du avsnittet för ditt system i 📖 [ev3dev:s USB-guide](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/). Du behöver ingen internetdelning.
 
 Öppna en terminal på datorn. Du behöver `ssh` och `scp`. Testa anslutningen med följande kommando.
 
@@ -47,6 +49,8 @@ Om namnet inte fungerar byter du ut `ev3dev.local` mot robotens IP-adress i alla
 
 Hämta 💻 [jri-ev3.tar.gz](https://github.com/ev3dev-lang-java/openjdk-ev3/releases/download/openjdk9/jri-ev3.tar.gz) på datorn. Enligt 💻 [byggets metadata](https://github.com/ev3dev-lang-java/openjdk-ev3/releases/download/openjdk9/metadata) är det OpenJDK 9.0.4+11 för EV3 med Stretch och processorarkitekturen `armel`. Datorns vanliga Java-installation passar inte på roboten.
 
+Arkivet är cirka 114 MB (108 MiB). Filerna tar cirka 265 MB efter uppackning. Överföringen och uppackningen kan ta en stund.
+
 Öppna terminalen i katalogen med arkivet. Kör följande kommandon där. Det andra packar upp filerna i robotens hemkatalog och visar Java-versionen. Kontrollera att det står `9.0.4`.
 
 ```sh
@@ -57,7 +61,7 @@ ssh robot@ev3dev.local "tar -xzf jri-ev3.tar.gz && ./jri/bin/java -version"
 ## 🛠️ Visa en hälsning
 
 1. Kopiera mappen 💻 [ev3dev](kod/ev3dev/) från repot till en egen projektmapp på datorn. Öppna en terminal där `Hej.java`, `Robot.java` och `Ev3.java` ligger.
-2. Kontrollera med `javac -version` att du har en JDK på datorn. Kommandona nedan är avsedda för JDK 25. Med 📖 [`--release 9`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#option-release) bygger du för robotens Java-version.
+2. Kör både `javac -version` och `jar --version`. Om Windows bara hittar `javac` lägger du till din JDK:s `bin`-katalog i `Path` och öppnar en ny terminal. Kommandona nedan är avsedda för JDK 25. Med 📖 [`--release 9`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#option-release) bygger du för robotens Java-version.
 3. Kör raderna i tur och ordning. Avbryt om någon rad ger ett fel. Den första kompilerar, den andra paketerar klasserna och den tredje kopierar programmet. Den sista startar det på EV3.
 
 ```sh
@@ -95,6 +99,8 @@ ssh robot@ev3dev.local "chmod +x start.sh"
 ```
 
 Koppla loss kabeln. Välj **File Browser → start.sh** på roboten. Nästa gång behöver du bara ersätta `robot.jar`. Se 📖 [ev3dev:s guide till körbara filer](https://www.ev3dev.org/docs/getting-started/).
+
+Om programmet avslutas direkt kan du läsa felmeddelandena med `cat start.sh.err.log` när du är inloggad på roboten. Kontrollera till exempel att alla sensorer sitter på rätt portar. 💻 [Filhanteraren i ev3dev](https://github.com/ev3dev/brickman/blob/ev3dev-stretch/src/controller/FileBrowserController.vala) sparar bara filen om programmet skrev något till felutmatningen.
 
 ## Läs mer
 
