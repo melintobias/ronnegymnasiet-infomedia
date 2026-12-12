@@ -199,6 +199,7 @@ robotikens
 routens
 routeparameter
 routeparametrar
+råvärdet
 siddelar
 Tacho
 Tricentis

@@ -402,22 +402,14 @@
         {
           "id": "programmering-2/11-robotprogrammering/robotprogrammering-med-lego-mindstorms",
           "titel": "Robotik med Lego Mindstorms",
-          "typ": "Resurs",
-          "läge": "länkad",
-          "källor": [
-            {
-              "titel": "Källa",
-              "url": "https://docs.google.com/document/d/1152JdrwcKbyQBgnITLdvxkyWwrIz7salt4gx9b5ba4A/edit?usp=sharing"
-            },
-            {
-              "titel": "Kursplanering i repot",
-              "fil": "programmering-2/planering.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/11-robotik-med-lego-mindstorms/README.md"
-            }
-          ]
+          "typ": "Hänvisning",
+          "hänvisning": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel"
+        },
+        {
+          "id": "programmering-2/11-robotprogrammering/ev3dev",
+          "titel": "Java på LEGO Mindstorms EV3 med ev3dev",
+          "typ": "Hänvisning",
+          "hänvisning": "extra/java/ev3dev"
         },
         {
           "id": "programmering-2/11-robotprogrammering/uppgifter",
@@ -461,7 +453,7 @@
         },
         {
           "id": "programmering-2/11-robotprogrammering/installation-av-tillagget-lejos",
-          "titel": "Installation av tillägget leJOS",
+          "titel": "Installation av tillägget leJOS (historisk film)",
           "typ": "Resurs",
           "läge": "länkad",
           "källor": [
@@ -481,7 +473,7 @@
         },
         {
           "id": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel",
-          "titel": "Robotikhandledning och leJOS-exempel",
+          "titel": "Robotikhandledning och ev3dev-exempel",
           "typ": "Genomgång",
           "läge": "i-repot",
           "källor": [
