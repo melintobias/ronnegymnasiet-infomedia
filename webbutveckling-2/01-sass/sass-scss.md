@@ -19,7 +19,7 @@ _Webbutveckling 2 · Moment 1 · Sass · Genomgång · [Henrik Bygren](https://g
 
 ## Varför Sass
 
-Kursens centrala innehåll omfattar ”språk med stöd för variabler för att förenkla CSS-generering”.[^kursplan] Sass är ett sådant språk. Med Sass blir stilmallarna dessutom mer strukturerade och lättare att underhålla.
+Kursens centrala innehåll omfattar ”användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod”.[^kursplan] Sass är ett sådant verktyg. Med Sass blir stilmallarna dessutom mer strukturerade och lättare att underhålla.
 
 ## Sass, SCSS och Less
 
@@ -397,7 +397,7 @@ h1 {
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^kursplan]: Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf), ämnesplan för webbutveckling, kursen Webbutveckling 2 (WEUWEB02). Kursplanen gäller elever som började gymnasiet före den 1 juli 2025.
+[^kursplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3), nivå 2 (WEBB2000X). I Gy11 heter kursen Webbutveckling 2 (WEUWEB02) och motsvarande innehåll är ”språk med stöd för variabler för att förenkla CSS-generering”, enligt 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). Gy11 gäller elever som började gymnasiet före den 1 juli 2025.
 
 [^syntax]: Sass, 📖 [Syntax](https://sass-lang.com/documentation/syntax/).
 
