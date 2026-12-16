@@ -112,7 +112,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Kod och filer
 
 - 💻 [Canvasexemplet](kod/canvas-fagel/index.html). Öppna exemplet och styr fågeln med piltangenterna.
-- 💻 [Originalbilder till canvasexemplet](https://drive.google.com/file/d/0BwuO1EwfSGcNeFd3bzFib0RHYVk/view?usp=sharing&resourcekey=0-3KdN0kFzwBUFMrsUmDtsRg). Arkivet innehåller fågel- och kattbilder.
+- 💻 [Bilderna till canvasexemplet](kod/canvas-fagel/img/). Mappen innehåller en fågel och en katt.
 
 ### Externa resurser
 
