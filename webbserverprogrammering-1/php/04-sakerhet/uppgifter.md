@@ -17,7 +17,7 @@ taggar: [php, säkerhet, xss, csrf, lfi, lösenord, sessioner]
 
 _Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer säkerhet](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+Läs [Mer säkerhet](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -57,13 +57,13 @@ Utgå från en tidigare uppgift med formulär och sessioner. Kontrollera indata 
 
 Har du för få formulär kan du skapa nya.
 
-### Uppgift 3 (svårare)
+### Uppgift 3
 
-Skydda ditt klotterplank mot CSRF-attacker med en token.
+**C-nivå.** Skydda ditt klotterplank mot CSRF-attacker med en token.
 
-### Uppgift 4 (svårast)
+### Uppgift 4
 
-Skapa en associativ array där användarnamnet är nyckeln och det hashade lösenordet är värdet. Lägg arrayen utanför webbroten och ge den minst tre användare.
+**A-nivå.** Skapa en associativ array där användarnamnet är nyckeln och det hashade lösenordet är värdet. Lägg arrayen utanför webbroten och ge den minst tre användare.
 
 ```php
 <?php

@@ -41,7 +41,7 @@ Se till att konstruktorn i `PlayerThread` inte kastar undantaget `IOException`.
 
 ### Uppgift 3
 
-Om den egna spelaren hamnar utanför spelplanen ska den dö och spelet avslutas.
+**C-nivå.** Om den egna spelaren hamnar utanför spelplanen ska den dö och spelet avslutas.
 
 - Klienten skickar ett meddelande till servern med ett lämpligt kommando. Tips: undersök `Command.java`.
 - Servern tar bort spelaren.

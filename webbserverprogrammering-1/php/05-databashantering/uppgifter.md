@@ -17,7 +17,7 @@ taggar: [databaser, sql, mariadb, phpmyadmin, join, referensintegritet]
 
 _Webbserverprogrammering 1 · Moment 5 · Databashantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Databashantering](databashantering.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+Läs [Databashantering](databashantering.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -57,7 +57,7 @@ Använd databasen `world`. Frågorna i [SQL med en tabell](databashantering.md#s
 1. Skriv en fråga som hämtar alla länder vars namn slutar på ”land”.
 2. Skriv en fråga som räknar hur många länder som slutar på ”land”.
 3. Skriv en fråga som räknar ut summan av alla länders invånare.
-4. Skriv en fråga som hämtar alla städer i Sverige och Finland i bokstavsordning. _(svårare)_
+4. **C-nivå.** Skriv en fråga som hämtar alla städer i Sverige och Finland i bokstavsordning.
 5. Skriv en fråga som hämtar alla länder med en yta mellan 500 och 1 000 kvadratkilometer, sorterade efter storlek.
 6. Vad gör följande fråga? Kör den bara inloggad som `world`, och bara om du har gjort uppgift 1.
 
@@ -80,9 +80,9 @@ Använd databasen `world`. Frågorna i [SQL med en tabell](databashantering.md#s
 | date | … | | | | |
 | uid | CHAR | 36 | | INDEX | |
 
-### Uppgift 5 (svårare)
+### Uppgift 5
 
-Använd databasen `egytalk` och läs ⭐ [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning).
+**C-nivå.** Använd databasen `egytalk` och läs ⭐ [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning).
 
 1. Skriv en fråga som hämtar alla inlägg från en viss användare. Välj ett `uid` från tabellen `user`.
 2. Skriv en fråga som hämtar alla kommentarer till inlägget med `pid` 3.

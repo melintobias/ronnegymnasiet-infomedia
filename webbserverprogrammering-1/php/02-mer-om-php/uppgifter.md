@@ -17,7 +17,7 @@ taggar: [php, utf-8, arrayer, funktioner, formulär, klasser, inloggning]
 
 _Webbserverprogrammering 1 · Moment 2 · Mer om PHP · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer om PHP](mer-om-php.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+Läs [Mer om PHP](mer-om-php.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -88,13 +88,13 @@ _Gör den här uppgiften om du inte vill göra de svårare uppgifterna 9 och 10.
 
 Bygg exemplet i filmen 🎞️ [Login med PHP](https://youtu.be/w87N5kpxzvQ). Ta bort mellanslag i början och slutet av användarnamnet, och skriv ut det med `htmlspecialchars()`.
 
-### Uppgift 9 (svårare)
+### Uppgift 9
 
-Gör samma sida som i uppgift 8, men skapa en klass `User` som lagrar användarens uppgifter.
+**C-nivå.** Gör samma sida som i uppgift 8, men skapa en klass `User` som lagrar användarens uppgifter.
 
-### Uppgift 10 (svårast)
+### Uppgift 10
 
-Här väljer du själv hur du löser uppgiften.
+**A-nivå.** Här väljer du själv hur du löser uppgiften.
 
 - Använd klassen `Person` från genomgången eller en egen klass. Användarnamn och lösenord ska vara egenskaper.
 - Spara några användare i en JSON-fil; se [Spara och läsa objektens data](mer-om-php.md#spara-och-läsa-objektens-data). Blir det för svårt kan du i stället skapa användarna i en array direkt i PHP-koden, som i filmen 🎞️ [Login med PHP](https://youtu.be/w87N5kpxzvQ).

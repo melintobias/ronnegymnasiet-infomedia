@@ -17,6 +17,8 @@ taggar: [javascript, dom, händelser, formulär]
 
 _Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
 ## Teori
 
 Använd [genomgången](dom-och-javascript.md) och svara med egna ord.
@@ -105,11 +107,9 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 3. Ge den lilla bilden en blå ram (`2px solid blue`) när muspekaren är över den och återställ ramen när muspekaren lämnar den. Gör det med JavaScript, inte med `:hover` i CSS.
 4. Testa att alla tre bilderna fungerar i bildvisaren.
 
-## Svårare uppgifter
-
 ### Uppgift 6: Kalkylator med felsökning
 
-**Beskrivning:** Gör klart och felsök kalkylatorn i [Formulär och JavaScript](dom-och-javascript.md#formulär-och-javascript) så att den adderar två tal korrekt.
+**C-nivå.** **Beskrivning:** Gör klart och felsök kalkylatorn i [Formulär och JavaScript](dom-och-javascript.md#formulär-och-javascript) så att den adderar två tal korrekt.
 
 1. Utgå från HTML och JavaScript i exemplet. Koden finns i 💻 [kalkylator-formular](kod/kalkylator-formular/index.html).
 2. Testa koden och se att summan blir fel. Till exempel blir 2 + 3 lika med ”23” i stället för 5.
@@ -123,7 +123,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 ### Uppgift 7: Klickeffekt på alla p-element
 
-**Beskrivning:** Skapa en webbsida där alla `p`-element får grå bakgrund när användaren klickar på dem. Effekten ska också gälla nya stycken som läggs till senare.
+**C-nivå.** **Beskrivning:** Skapa en webbsida där alla `p`-element får grå bakgrund när användaren klickar på dem. Effekten ska också gälla nya stycken som läggs till senare.
 
 1. Skapa en HTML-fil, `index.html`, med minst två `p`-element med valfri text och en knapp med texten ”Lägg till stycke”.
 2. Skapa en JavaScript-fil, `script.js`, där du
@@ -134,7 +134,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 ### Uppgift 8: Välj textstorlek
 
-**Beskrivning:** Skapa en webbsida där användaren kan ändra textstorleken i ett stycke med en rullgardinslista.
+**C-nivå.** **Beskrivning:** Skapa en webbsida där användaren kan ändra textstorleken i ett stycke med en rullgardinslista.
 
 1. Skapa en HTML-fil, `index.html`, med
    - ett `p`-element med valfri text och `id="text"`,
@@ -145,7 +145,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 ### Uppgift 9: Markera vald länk
 
-**Beskrivning:** Skapa en enkel meny där punkten som användaren klickar på får gul bakgrund och tidigare markerade punkter återställs. I praktiken är det bättre att växla en CSS-klass, men här ändrar du stilen med JavaScript.
+**C-nivå.** **Beskrivning:** Skapa en enkel meny där punkten som användaren klickar på får gul bakgrund och tidigare markerade punkter återställs. I praktiken är det bättre att växla en CSS-klass, men här ändrar du stilen med JavaScript.
 
 1. Skapa en HTML-fil, `index.html`, med en `ul` med tre `li`-element med kort text, till exempel ”Hem”, ”Om” och ”Kontakt”.
 2. Skapa en JavaScript-fil, `script.js`, där du
@@ -156,7 +156,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 ### Uppgift 10: Enkel att göra-lista
 
-**Beskrivning:** Skapa en webbsida där användaren kan lägga till och ta bort uppgifter i en lista.
+**C-nivå.** **Beskrivning:** Skapa en webbsida där användaren kan lägga till och ta bort uppgifter i en lista.
 
 1. Skapa en HTML-fil, `index.html`, med
    - ett textfält (`<input type="text">`) med en etikett och en knapp med texten ”Lägg till”,

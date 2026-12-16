@@ -17,7 +17,7 @@ taggar: [nodejs, express, mysql2, mariadb, sql-injektion, api, json, mvc]
 
 _Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar.
+Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -44,7 +44,7 @@ Skapa ett registreringsformulär i EJS och en POST-route som lägger till använ
 
 ### Uppgift 4: Inloggning mot egytalk
 
-Utgå från en inloggningsuppgift i moment 3 eller 4, men byt ut den hårdkodade användarlistan mot tabellen `user` i databasen `egytalk`. Kontrollera lösenordet med `bcrypt.compare()` och skapa ett nytt sessions-id med `req.session.regenerate()` när inloggningen lyckas. Se [Inloggning och utloggning](nodejs-och-mariadb.md#inloggning-och-utloggning).
+**C-nivå.** Utgå från en inloggningsuppgift i moment 3 eller 4, men byt ut den hårdkodade användarlistan mot tabellen `user` i databasen `egytalk`. Kontrollera lösenordet med `bcrypt.compare()` och skapa ett nytt sessions-id med `req.session.regenerate()` när inloggningen lyckas. Se [Inloggning och utloggning](nodejs-och-mariadb.md#inloggning-och-utloggning).
 
 ## API:er med databasen world
 
@@ -76,11 +76,11 @@ Utgå från ⭐ [MVC](nodejs-och-mariadb.md#renodlad-back-end-med-mvc-fördjupni
 
 ### Uppgift 8: Modellfunktionen getUserFromUid(uid)
 
-Skapa den asynkrona funktionen `export async function getUserFromUid(uid)` i `www/models/egytalkModel.js`. Den ska hämta användarens `uid`, `firstname`, `surname` och `username` för ett visst `uid`, men inte lösenordshashen. Funktionen behövs i slutprojektet för att hämta uppgifter om inloggade användare.
+**C-nivå.** Skapa den asynkrona funktionen `export async function getUserFromUid(uid)` i `www/models/egytalkModel.js`. Den ska hämta användarens `uid`, `firstname`, `surname` och `username` för ett visst `uid`, men inte lösenordshashen. Funktionen behövs i slutprojektet för att hämta uppgifter om inloggade användare.
 
 ### Uppgift 9: Alla inlägg av en användare
 
-Skapa en API-route, till exempel `GET /api/users/:uid/posts`, som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit som JSON.[^route] Svaret kan se ut så här:
+**C-nivå.** Skapa en API-route, till exempel `GET /api/users/:uid/posts`, som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit som JSON.[^route] Svaret kan se ut så här:
 
 ```json
 [
@@ -101,7 +101,7 @@ Skapa en API-route, till exempel `GET /api/users/:uid/posts`, som tar emot ett `
 
 ### Uppgift 10: Inlägg med kommentarer för en användare
 
-Bygg vidare på uppgift 9 så att API:et även returnerar kommentarerna till varje inlägg, med förnamn, efternamn och tidpunkt för varje kommentar.
+**A-nivå.** Bygg vidare på uppgift 9 så att API:et även returnerar kommentarerna till varje inlägg, med förnamn, efternamn och tidpunkt för varje kommentar.
 
 Algoritm i modellen eller kontrollern:
 
@@ -168,7 +168,7 @@ Svaret kan se ut så här:
 
 ### Uppgift 11: Alla inlägg med kommentarer
 
-Skapa en API-route, `GET /api/posts`, som returnerar alla inlägg i `egytalk` med skribentens `firstname` och `surname` och kommentarerna till varje inlägg som JSON.
+**A-nivå.** Skapa en API-route, `GET /api/posts`, som returnerar alla inlägg i `egytalk` med skribentens `firstname` och `surname` och kommentarerna till varje inlägg som JSON.
 
 Anropet kan se ut så här:
 

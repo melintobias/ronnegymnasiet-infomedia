@@ -17,6 +17,8 @@ taggar: [sveltekit, svelte, api, fetch, php]
 
 _Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
 ## Uppgift 1 – Länder i Asien
 
 1. Kör 💻 [API World](kod/api-world/README.md) och följ [kapitel 3.2](sveltekit-api.md#32-api-world). Kontrollera att sidorna för Europa och Afrika visar länder.
@@ -28,11 +30,11 @@ Läs [kapitel 3.3](sveltekit-api.md#33-parametrar-i-sökvägen) och se filmen om
 
 ## Uppgift 3 – Eget World-API
 
-Fördjupningsuppgiften bygger vidare på uppgift 1 eller 2. Följ [kapitel 3.5](sveltekit-api.md#35-egna-apier-med-php-och-docker) och se filmen om Docker. Importera databasen World till MariaDB. Återanvänd API-koden från Webbserverprogrammering 1 eller skriv egna PHP-endpoints som returnerar motsvarande JSON. Koppla om SvelteKit till ditt API och kontrollera att de färdiga sidorna visar data från din databas.
+**C-nivå.** Uppgiften bygger vidare på uppgift 1 eller 2. Följ [kapitel 3.5](sveltekit-api.md#35-egna-apier-med-php-och-docker) och se filmen om Docker. Importera databasen World till MariaDB. Återanvänd API-koden från Webbserverprogrammering 1 eller skriv egna PHP-endpoints som returnerar motsvarande JSON. Koppla om SvelteKit till ditt API och kontrollera att de färdiga sidorna visar data från din databas.
 
 ## Uppgift 4 – Två API-anrop till EGY Talk
 
-Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som lägger till en användare med `POST` och en endpoint som returnerar publicerade inlägg med `GET`. I SvelteKit eller ett annat ramverk skapar du en sida med ett formulär för nya användare och en sida som listar inläggen. Kontrollera båda flödena med testdata.
+**A-nivå.** Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som lägger till en användare med `POST` och en endpoint som returnerar publicerade inlägg med `GET`. I SvelteKit eller ett annat ramverk skapar du en sida med ett formulär för nya användare och en sida som listar inläggen. Kontrollera båda flödena med testdata.
 
 ## Läs mer
 

@@ -17,7 +17,7 @@ taggar: [java, inmatning, typomvandling, operatorer, strängar]
 
 _Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Skriv uppgifterna i Java i Eclipse eller en liknande utvecklingsmiljö. Följ namnkonventionerna (camelCase för variabler, PascalCase för klasser), importera de klasser du behöver och kommentera koden enligt [Läsbar kod](introduktion-till-java.md#läsbar-kod). Testa programmen med olika indata.
+Skriv uppgifterna i Java i Eclipse eller en liknande utvecklingsmiljö. Följ namnkonventionerna (camelCase för variabler, PascalCase för klasser), importera de klasser du behöver och kommentera koden enligt [Läsbar kod](introduktion-till-java.md#läsbar-kod). Testa programmen med olika indata. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift 1: Hej världen
 
@@ -109,7 +109,7 @@ Experimentera också med specialtecken som `'\n'` och Unicode-notation som `'\u0
 
 ## Uppgift 8: Namnanalys
 
-Underlag: [Strängar](introduktion-till-java.md#strängar).
+**C-nivå.** Underlag: [Strängar](introduktion-till-java.md#strängar).
 
 Skapa klassen `NamnAnalys`. Läs in ett fullständigt namn, till exempel `Henrik Bygren`, med `nextLine()`. Skriv ut namnet i formatet `Efternamn, Förnamn` och skriv ut namnets tredje tecken med `charAt(2)`.
 
@@ -136,7 +136,7 @@ Efter *= 2: 30
 
 ## Uppgift 10: Butikskalkyl
 
-Underlag: hela [genomgången](introduktion-till-java.md).
+**C-nivå.** Underlag: hela [genomgången](introduktion-till-java.md).
 
 Skapa klassen `ButiksKalkyl` med en klasskommentar överst. Läs in produktnamn som `String` samt vikt och pris som `double`. Beräkna priset per kg. Beräkna också hur många hela kg vikten innehåller och hur många gram som blir över. Skriv ut allt strukturerat, och använd indrag och tomrader i koden.
 
