@@ -17,7 +17,7 @@ taggar: [java, inmatning, undantag, loopar, arrayer, arraylist, metoder, hashmap
 
 _Programmering 2 · Moment 1 · Repetition av Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Uppgifterna repeterar grunderna från Programmering 1. Läs in värden från tangentbordet med `Scanner` om inget annat anges.
+Uppgifterna repeterar grunderna från Programmering 1. Läs in värden från tangentbordet med `Scanner` om inget annat anges. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift 1
 
@@ -117,9 +117,9 @@ public static double average(ArrayList<Double> arrayList)
 
 Testa metoden.
 
-## Uppgift 14 (om du hinner)
+## Uppgift 14
 
-Skriv ett program som lagrar ISBN och titlar på böcker i en `HashMap`. Använd ISBN som nyckel av typen `String`.
+**C-nivå.** Skriv ett program som lagrar ISBN och titlar på böcker i en `HashMap`. Använd ISBN som nyckel av typen `String`.
 
 Du väljer själv hur böckerna läggs in. Enklast är att lägga in dem direkt i koden.
 

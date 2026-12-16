@@ -17,6 +17,8 @@ taggar: [css, lådmodellen, selektorer, validering]
 
 _Webbutveckling 1 · Moment 3 · CSS-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
 ## Teori
 
 Använd [genomgången](css-grunder.md) och svara med egna ord.
@@ -47,6 +49,8 @@ Skapa en enkel webbplats som visar att du behärskar grunderna i CSS. Webbplatse
 Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett eller flera automatiserade tester.
 
 ## Extrauppgift
+
+**C-nivå.**
 
 1. Ladda ner 💻 [projektet css-data.egyweb](https://data.egyweb.se/wu1/css-extra/css-data.egyweb.tar.gz) och packa upp det.[^tar]
 2. Öppna mappen i VS Code.

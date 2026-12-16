@@ -17,6 +17,8 @@ taggar: [javascript, dom, api, fetch]
 
 _Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
 ## Grunder i JavaScript
 
 Uppgift 1–5 är repetition. Du kan gå direkt till uppgift 6.
@@ -47,7 +49,7 @@ Skapa ett formulär med ett textfält och två lösenordsfält. Kontrollera vid 
 
 ### Uppgift 6
 
-Skapa en sida enligt DOM-trädet. Bygg noder med heldragen kant i HTML. Lägg till noder med prickad kant med JavaScript och ge varje nytt element textinnehåll. Använd gärna `prepend()` för `h2`-elementet. Se [Skapa HTML-element dynamiskt med JavaScript](js-grunder.md#skapa-html-element-dynamiskt-med-javascript).
+**C-nivå.** Skapa en sida enligt DOM-trädet. Bygg noder med heldragen kant i HTML. Lägg till noder med prickad kant med JavaScript och ge varje nytt element textinnehåll. Använd gärna `prepend()` för `h2`-elementet. Se [Skapa HTML-element dynamiskt med JavaScript](js-grunder.md#skapa-html-element-dynamiskt-med-javascript).
 
 ```mermaid
 flowchart TD
@@ -66,7 +68,7 @@ flowchart TD
 
 ### Uppgift 7
 
-Bygg sidan enligt det andra DOM-trädet. Skapa noder med heldragen kant i HTML och noder med prickad kant med JavaScript. Ge alla nya element textinnehåll och lägg till dem först när användaren klickar på ett element på sidan.
+**C-nivå.** Bygg sidan enligt det andra DOM-trädet. Skapa noder med heldragen kant i HTML och noder med prickad kant med JavaScript. Ge alla nya element textinnehåll och lägg till dem först när användaren klickar på ett element på sidan.
 
 ```mermaid
 flowchart TD
@@ -88,11 +90,11 @@ flowchart TD
 
 ### Uppgift 8
 
-Skapa en meny och samla dess `li`- eller `a`-element i en array med `Array.from()`. Använd `for...of` eller `forEach()` för att lägga till händelselyssnare som ger varje menyalternativ grön bakgrund när pekaren är över det.
+**C-nivå.** Skapa en meny och samla dess `li`- eller `a`-element i en array med `Array.from()`. Använd `for...of` eller `forEach()` för att lägga till händelselyssnare som ger varje menyalternativ grön bakgrund när pekaren är över det.
 
 ### Uppgift 9
 
-Exportera den asynkrona funktionen `sum` från `summa.js`. Den ska ta emot två tal och returnera summan. Exportera sedan en anonym asynkron funktion från `multiply.js` som returnerar produkten av två tal. Importera båda funktionerna i ett modulskript och invänta resultatet med `await`. Utgå från mallen och lägg till en knapp för multiplikation.
+**C-nivå.** Exportera den asynkrona funktionen `sum` från `summa.js`. Den ska ta emot två tal och returnera summan. Exportera sedan en anonym asynkron funktion från `multiply.js` som returnerar produkten av två tal. Importera båda funktionerna i ett modulskript och invänta resultatet med `await`. Utgå från mallen och lägg till en knapp för multiplikation.
 
 ```html
 <!doctype html>

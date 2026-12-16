@@ -41,7 +41,7 @@ Gör instansfälten i `Shape` privata. Lägg till åtkomstmetoder för färg och
 
 ### Uppgift 4. Lägg till en ellips
 
-Skapa en klass `Ellipse` som ärver från `Shape` och har en diameter för vardera axeln. Använd `fillOval` för ritningen. Låt `a` och `b` vara halva längden av var sin diameter. Arean är π × a × b. För omkretsen kan du använda Ramanujans approximation med h = ((a − b) / (a + b))².[^ellips]
+**C-nivå.** Skapa en klass `Ellipse` som ärver från `Shape` och har en diameter för vardera axeln. Använd `fillOval` för ritningen. Låt `a` och `b` vara halva längden av var sin diameter. Arean är π × a × b. För omkretsen kan du använda Ramanujans approximation med h = ((a − b) / (a + b))².[^ellips]
 
 ```text
 omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
@@ -51,7 +51,7 @@ omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
 
 ### Uppgift 5. Gör Entity abstrakt
 
-Kopiera miniprojektet till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
+**C-nivå.** Kopiera miniprojektet till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
 
 | Typ | Fält | Innehåll |
 | --- | --- | --- |

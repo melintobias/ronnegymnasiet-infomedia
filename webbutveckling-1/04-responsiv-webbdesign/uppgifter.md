@@ -17,6 +17,8 @@ taggar: [css, responsiv-design, css-grid, media-queries]
 
 _Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
 ## Teori
 
 Använd [genomgången](responsiv-webbdesign.md) och svara med egna ord.
@@ -37,9 +39,9 @@ Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-ge
 - Visa att utseendet ändras med skärmens bredd.
 - Lägg också till regler för skärmar som är minst 1280 pixlar breda.
 
-### Uppgift 2 (fördjupning)
+### Uppgift 2
 
-Skapa en CSS-fil med ett flytande rutnät med 12 kolumner. Visa att reglerna fungerar med en HTML-sida som använder CSS-filen och har många olika rutor.
+**C-nivå.** Skapa en CSS-fil med ett flytande rutnät med 12 kolumner. Visa att reglerna fungerar med en HTML-sida som använder CSS-filen och har många olika rutor.
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

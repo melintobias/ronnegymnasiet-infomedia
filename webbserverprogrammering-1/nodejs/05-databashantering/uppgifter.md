@@ -17,7 +17,7 @@ taggar: [mariadb, phpmyadmin, sql, relationsdatabas, referensintegritet, join]
 
 _Webbserverprogrammering 1 · Moment 5 · Databashantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Databashantering med Node.js](databashantering.md) innan du börjar.
+Läs [Databashantering med Node.js](databashantering.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -61,7 +61,7 @@ Gå igenom avsnittet [SQL med en tabell](databashantering.md#sql-med-en-tabell) 
 1. Skriv en SQL-fråga som hämtar alla länder vars namn slutar på ”land”.
 2. Skriv en SQL-fråga som räknar hur många länder som slutar på ”land”.
 3. Skriv en SQL-fråga som räknar ut summan av alla länders invånare.
-4. Skriv en SQL-fråga som hämtar alla städer i Sverige och Finland i bokstavsordning.
+4. **C-nivå.** Skriv en SQL-fråga som hämtar alla städer i Sverige och Finland i bokstavsordning.
 5. Skriv en SQL-fråga som hämtar alla länder med en yta (`SurfaceArea`) mellan 500 och 1 000 kvadratkilometer, sorterade efter storlek.
 6. Vad gör följande SQL-fråga? **Kör inte frågan** om du inte har gjort uppgift 1, och kör den bara inloggad som `world`.
 
@@ -86,7 +86,7 @@ Gå igenom avsnittet [SQL med en tabell](databashantering.md#sql-med-en-tabell) 
 
 ### Uppgift 5 · SQL med JOIN i databasen egytalk
 
-Utgå från exemplen i ⭐ [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning) i genomgången.
+**C-nivå.** Utgå från exemplen i ⭐ [SQL med flera tabeller](databashantering.md#sql-med-flera-tabeller-fördjupning) i genomgången.
 
 1. Skriv en SQL-fråga som hämtar alla statusinlägg från en viss person. Filtrera på ett befintligt `uid` från tabellen `user`.
 2. Skriv en SQL-fråga som hämtar alla kommentarer till ett visst inlägg, till exempel `pid` 3, med för- och efternamn på användaren som skrev varje kommentar.

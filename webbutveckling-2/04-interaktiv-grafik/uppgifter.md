@@ -17,6 +17,8 @@ taggar: [javascript, canvas, spel, klasser]
 
 _Webbutveckling 2 · Moment 4 · Interaktiv grafik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
 ## Efter film 1
 
 ### Uppgift 1
@@ -43,7 +45,9 @@ Utgå från spelet som du byggt efter filmerna. Kursens 💻 [AlienAttack-mall](
 
 Gör det enkelt att ändra antalet rymdfigurer och ritytans mått. Prova att ändra båda och kontrollera att figurerna fortfarande ryms på spelytan.
 
-### Uppgift 5 – fördjupning
+### Uppgift 5
+
+**C-nivå.**
 
 1. Byt ut `var` mot `const` eller `let` i spelkoden.
 2. Lägg till möjlighet att starta om spelet.
