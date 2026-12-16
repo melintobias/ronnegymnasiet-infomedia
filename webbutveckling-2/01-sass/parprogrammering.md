@@ -1,58 +1,77 @@
-<!-- cspell:ignore observatörrollen -->
-<!-- Stavfelet ovan kommer från originalet och rättas i bearbetningen. -->
-<!-- Bildspelets bilder kommer från wikiHow och är dekorativa. De utelämnas. -->
+---
+titel: Parprogrammering
+kurs: webbutveckling-2
+moment: 01-sass
+typ: genomgång
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [parprogrammering, arbetsmetod, samarbete]
+---
 
-<!-- Slide number: 1 -->
-Parprogrammering
-Parprogrammering är en metod för programmering där två personer arbetar tillsammans med en aktiv dator. En person, "föraren", skriver på koden. Den andra personen, "observatören" (eller "navigatören") granskar varje rad kod som det skrivs, kontrollerar fel och tänker på den övergripande designen.
+# Parprogrammering
+
+_Webbutveckling 2 · Moment 1 · Sass · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+
+Parprogrammering är en arbetsmetod där två personer programmerar tillsammans vid en dator. Den ena personen, _föraren_, skriver koden. Den andra, _observatören_ (eller _navigatören_), granskar varje rad medan den skrivs, letar efter fel och tänker på den övergripande designen.
 
 Några fördelar du kan förvänta dig:
-Bättre kod (enklare design, färre buggar, mer underhållsbar)
-Högre studiemoral (och roligare!)
-Delad kunskap, både kunskap om kod och allmän programmeringskunskap
-Bättre tidsplanering, högre effektivitet.
 
-[Detta är en översättning och modifiering av https://www.wikihow.com/Pair-Program]
+- bättre kod, med enklare design, färre buggar och kod som är lättare att underhålla
+- högre studiemoral, och det blir roligare
+- delad kunskap, både om koden och om programmering i allmänhet
+- bättre tidsplanering och högre effektivitet.
 
-<!-- Slide number: 2 -->
-Steg 1
+## Steg 1: Välj en uppgift
 
+Börja med en tydligt avgränsad uppgift som ni ska lösa under lektionen. Ni ska vara säkra på att ni kan slutföra den på en eller två timmar. Beskriv gärna vad ni planerar att göra innan ni börjar koda.
 
-Börja med en rimligt definierad uppgift som skall lösas under lektionen. Uppgiften bör vara något du är övertygad om att du kan slutföra om en timme eller två. Det kan vara bra att du beskriver vad du planerar att göra innan du börjar koda.
+## Steg 2: Sätt ett litet mål i taget
 
-<!-- Slide number: 3 -->
-Steg 2
+Kom överens om ett litet mål i taget, något ni kan slutföra på några minuter. När du beskriver problemet i ord för någon annan blir det lättare att fokusera, och din partner blir delaktig. Ni vet också båda vad ni arbetar med just nu.
 
-Enas om ett litet mål i taget: något du kan slutföra inom några minuter. Att ange problemet i ord till en annan person hjälper dig att fokusera och hjälper dig att engagera din partners tankar. Det säkerställer också att ni båda vet vad ni jobbar med just nu.
+## Steg 3: Lita på och stötta din partner
 
-<!-- Slide number: 4 -->
-Steg 3
+När du är förare slutför du det aktuella lilla målet så fort du kan och bortser från större problem. Observatören är ditt skyddsnät.
 
-När du är observatören, läs koden som föraren skriver när han eller hon skriver den. Ditt jobb är kodgranskning. Du skall ägna hela din uppmärksamhet, så att inga uppenbara fel passerar. Fokusera på fel, större problem och sätt att förenkla eller förbättra koden. Ta upp fel och kod du inte förstår direkt. Vänta tills det nuvarande lilla målet är gjort innan du tar upp större problem och tankar kring designförbättringar.  Anteckna dessa så att föraren kan vara fokuserad på den här lilla uppgiften. Om du till exempel ser att den nuvarande koden inte tar hänsyn till en nollinmatning, skriv ner på en bit papper, "Kontrollera nollinmatning."
-När du är observatören, diktera inte koden. Föraren bör aktivt tänka ut lösningen på den aktuella uppgiften och inte bara att skriva av kod. Och som observatör bör du inte fundera på detaljer. Du bör tänka på en högre nivå. Att säga "Det ser rätt ut. Vad sägs om att hantera om någon matar in noll i programmet?” är bättre än "OK, skriv nu ‘if(s == 0) { ...' "
-Lita på din partner och stödja din partner.
-När du är programmerare, slutför det nuvarande lilla målet så fort du kan, ignorera större problem. Lita på observatören som ditt säkerhetsnät.
+När du är observatör läser du koden medan föraren skriver den. Ditt jobb är kodgranskning. Ge koden hela din uppmärksamhet, så att inga uppenbara fel slinker igenom. Fokusera på fel, större problem och sätt att förenkla eller förbättra koden.
 
-<!-- Slide number: 5 -->
-Steg 4
+- Ta upp fel och kod du inte förstår direkt.
+- Vänta med större problem och idéer om designen tills det aktuella lilla målet är klart. Anteckna dem så att föraren kan fokusera på uppgiften. Ser du till exempel att koden inte hanterar att någon matar in noll, skriver du ned ”Kontrollera inmatning av noll”.
+- Diktera inte koden. Föraren ska själv tänka ut lösningen på uppgiften, inte bara skriva av. Tänk på en högre nivå i stället för på detaljer. ”Det ser rätt ut. Hur hanterar vi att någon matar in noll?” är bättre än ”Okej, skriv nu `if (s == 0) { …`”.
 
-Prata mycket! Säg vad du ska göra, be om en hjälp och/eller förslag, ta fram alternativa idéer, peka ut eventuella problem med koden, föreslå tydligare namn på variabler och metoder , föreslå sätt att skriva koden i mindre steg, ta upp saker ni måste fördjupa er i innan ni kan koda. Lyssna också mycket.
-Några vanliga frågor för att förenkla samtalet:
-"Ser det rätt ut för dig?"
-“Tror du vi behöver läsa på om metoder i Java/JavaScript?”
-"Vad kommer härnäst?"
-"Lita på mig" (när det är lättare att skriva en liten kod för att göra din punkt än att säga det högt)
+## Steg 4: Prata mycket
 
-<!-- Slide number: 6 -->
-Steg 5
+Säg vad du ska göra, be om hjälp eller förslag och kom med alternativa idéer. Peka ut möjliga problem i koden, föreslå tydligare namn på variabler och funktioner och föreslå hur koden kan skrivas i mindre steg. Ta upp sådant ni behöver läsa på om innan ni kan koda. Lyssna också mycket.
 
-Om du spenderar fem minuter (eller mer) osynkroniserad kan du lika bra kodande ensam, eftersom det är den frekventa synkroniseringen som skapar mervärdet vid parprogrammering.
-Säg vad du ska göra innan du gör det. Fråga din partner; till exempel, "Ska vi skriva kod som tar han om noll-division nu?" Ibland måste du skriva kod för att förstå din tanke, och det är okej. Då kan du säga: "Jag måste skriva detta för att se om det är en bra idé." Den här typen av undersökning bör ta under en minut.
-När din partner frågar om du håller med något, som "Ska vi testa för nollinmatning nu?" eller "Jag tror att den här metoden kan raderas nu. håller du med?". Svara alltid "Ja" eller "Nej" tydligt och omedelbart.
-Det är okej att skicka tangentbordet fram och tillbaka mellan er. Det är ibland mycket lättare att "säga" något genom att skriva det i kod än genom att försöka förklara det högt.
-Synkronisera ofta. Synkronisera innebär här att bägge är med på vad som händer och sker. När du jobbar i par kommer du komma ur fas med din partner: bli osäker på vad din partner gör, eller är otydlig om den aktuella uppgiften. Detta är normalt. När det händer, synkronisera igen. Nyckeln till bra parning är att synkronisera ofta - inom några sekunder eller en minut då du märker att du inte är synkroniserad med din partner.
+Några vanliga frågor gör samtalet enklare:
 
-<!-- Slide number: 7 -->
-Steg 6
+- ”Ser det rätt ut för dig?”
+- ”Behöver vi läsa på om funktioner i JavaScript?”
+- ”Vad gör vi härnäst?”
+- ”Lita på mig.” (när det är lättare att skriva lite kod än att förklara din idé)
 
-Byt roller ofta - åtminstone varje halva timmen. Det är svårt att behålla den vaksamhet som krävs av observatörrollen längre än en halvtimme. Att växla roll gör att du får ny energi.
+## Steg 5: Synkronisera ofta
+
+Att synkronisera betyder här att ni båda vet vad som händer. När ni arbetar i par kommer ni ibland ur fas med varandra. Du blir osäker på vad din partner gör eller på vad den aktuella uppgiften är. Det är normalt. Synkronisera igen inom några sekunder eller en minut när du märker det. Det är den täta synkroniseringen som gör parprogrammering värdefull. Är ni osynkroniserade i fem minuter eller mer kan ni lika gärna programmera var för sig.
+
+- Säg vad du ska göra innan du gör det. Fråga din partner, till exempel ”Ska vi skriva kod som hanterar division med noll nu?”.
+- Ibland behöver du skriva kod för att förstå din egen tanke, och det är okej. Säg då till exempel ”Jag måste skriva det här för att se om det är en bra idé.” Den sortens undersökning bör ta mindre än en minut.
+- När din partner frågar om du håller med, till exempel ”Ska vi testa inmatning av noll nu?” eller ”Jag tror att vi kan ta bort den här funktionen nu, håller du med?”, svarar du alltid tydligt och direkt ja eller nej.
+- Det är okej att skicka tangentbordet fram och tillbaka. Ibland är det mycket lättare att ”säga” något i kod än att förklara det högt.
+
+## Steg 6: Byt roller ofta
+
+Byt roller ofta, minst varje halvtimme. Det är svårt att vara så uppmärksam som observatören behöver vara i mer än en halvtimme. När ni byter roller får ni ny energi.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+
+Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow.[^java]
+
+[^java]: Originalet var ett bildspel med illustrationer från wikiHow. Exemplen nämnde metoder i Java eller JavaScript. Här används funktioner i JavaScript, som i kursen.

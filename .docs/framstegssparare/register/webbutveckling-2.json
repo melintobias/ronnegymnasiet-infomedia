@@ -155,21 +155,18 @@
         },
         {
           "id": "webbutveckling-2/01-sass/sa-fungerar-parprogrammering",
-          "titel": "Så fungerar parprogrammering",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Parprogrammering",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-sass/parprogrammering.md",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing"
             },
             {
-              "titel": "Kursöversikt i repot",
-              "fil": "webbutveckling-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "webbutveckling-2/01-sass/README.md"
+              "titel": "Sparat original (797a9a1)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/797a9a1/webbutveckling-2/01-sass/parprogrammering.pptx"
             }
           ]
         },
