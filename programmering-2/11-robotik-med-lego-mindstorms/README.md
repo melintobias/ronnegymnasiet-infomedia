@@ -8,16 +8,13 @@ Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med leJOS
 
 - [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) (genomgång)
 - [Uppgifter i robotik med Lego Mindstorms](uppgifter.md) (uppgift)
+- [Förmågor och innehåll i robotik med Lego Mindstorms](formagor-och-innehall.md) (bedömningsstöd)
 
 ## Läs mer
 
 ### Filmer
 
 - 🎞️ [Installation av leJOS-tillägget](https://youtu.be/Em6k-41A1Eg) visar hur tillägget installeras i Eclipse.
-
-### Dokument
-
-- 🌐 [Förmågor och innehåll](https://docs.google.com/document/d/1d4HlitwY2Vbso14bqa0Z7GZu8k-4zr5eIIsPIFCpf5Q/edit) beskriver vad momentet tränar.
 
 ### Kod och filer
 

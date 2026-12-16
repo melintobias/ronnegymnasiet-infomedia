@@ -444,21 +444,18 @@
         },
         {
           "id": "programmering-2/11-robotprogrammering/formagor-och-innehall",
-          "titel": "Förmågor och innehåll",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Förmågor och innehåll i robotik med Lego Mindstorms",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/11-robotik-med-lego-mindstorms/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1d4HlitwY2Vbso14bqa0Z7GZu8k-4zr5eIIsPIFCpf5Q/edit?usp=sharing"
             },
             {
-              "titel": "Kursöversikt i repot",
-              "fil": "programmering-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/11-robotik-med-lego-mindstorms/README.md"
+              "titel": "Sparat original (27bc276)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/27bc276/programmering-2/11-robotik-med-lego-mindstorms/formagor-och-innehall.docx"
             }
           ]
         },

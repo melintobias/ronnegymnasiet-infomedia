@@ -1,69 +1,48 @@
-# Centralt innehåll som momentet behandlar
+---
+titel: Förmågor och innehåll i robotik med Lego Mindstorms
+kurs: programmering-2
+moment: 11-robotik-med-lego-mindstorms
+typ: bedömningsstöd
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [programmering, robotik, bedömning, gy25]
+---
 
-- Grunderna för klasserna, objekt, egenskaper och metoder.
+# Förmågor och innehåll i robotik med Lego Mindstorms
 
-- Variablers och metoders synlighet och livslängd.
+_Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-- Det valda programspråkets kontrollstrukturer.
+Kursens gemensamma kriterier finns i [Betygskriterier för kursen](../01-repetition-av-java/betygskriterier.md).[^gy11]
 
-# Förmågor som tränas på momentet
+## Förmågor
 
-<table>
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 27%" />
-<col style="width: 30%" />
-<col style="width: 29%" />
-</colgroup>
-<tbody>
-<tr>
-<td><p><strong>Förmåga/kunskap</strong></p></td>
-<td style="text-align: center;"><p><strong>E</strong></p></td>
-<td style="text-align: center;"><p><strong>C</strong></p></td>
-<td style="text-align: center;"><p><strong>A</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>Planera</strong><br />
-(pseudokod och diagramteknik)</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>i samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>viss säkerhet</strong> lämpliga programspråk.</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>efter samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>viss säkerhet</strong> lämpliga programspråk.</p></td>
-<td style="text-align: center;"><p>Eleven formulerar och planerar <strong>efter samråd</strong> med handledare programmeringsuppgifter och väljer <strong>med</strong> <strong>säkerhet</strong> lämpliga programspråk.</p></td>
-</tr>
-<tr>
-<td><p><strong>Begrepp</strong></p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med viss säkerhet</strong> datavetenskapliga begrepp.</p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med viss säkerhet</strong> datavetenskapliga begrepp.</p></td>
-<td style="text-align: center;"><p>Eleven kommunicerar om programutvecklingen och dess utvärdering och använder då <strong>med säkerhet</strong> datavetenskapliga begrepp.</p></td>
-</tr>
-<tr>
-<td><p><strong>programspråk, programmeringsparadigm</strong></p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust i program av <strong>enkel</strong> karaktär.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>tillfredsställande</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust.</p></td>
-<td style="text-align: center;"><p>Produkten är av <strong>god</strong> kvalitet i ett eller flera programspråk och innehåller objektorienterad programmering som är stabil och robust i program av <strong>komplex</strong> karaktär.</p></td>
-</tr>
-<tr>
-<td><p><strong>Skriva, läsa, strukturera, analysera, dokumentera, kommentera</strong></p></td>
-<td style="text-align: center;"><p>Eleven analyserar och modellerar <strong>enklare</strong> uppgifter <strong>i samråd</strong> med handledare.</p>
-<p>Eleven designar <strong>med viss säkerhet</strong> utifrån den analyserade uppgiften en <strong>enkel</strong> lösning och dokumenterar denna med ett <strong>enkelt</strong> klassdiagram.</p>
-<p>I sin programmering skriver eleven med konsekvent kodningsstil och tydlig namngivning en korrekt, strukturerad och <strong>enkelt</strong> kommenterad källkod med <strong>tillfredsställande</strong> resultat.</p></td>
-<td style="text-align: center;"><p>Eleven analyserar och modellerar uppgifter <strong>efter samråd</strong> med handledare.</p>
-<p>Eleven designar <strong>med viss säkerhet</strong> utifrån den analyserade uppgiften en lösning och dokumenterar denna med ett klassdiagram.</p>
-<p>I sin programmering skriver eleven med konsekvent kodningsstil och tydlig namngivning en korrekt, strukturerad och <strong>noggrant</strong> kommenterad källkod med <strong>tillfredsställande</strong> resultat.</p></td>
-<td style="text-align: center;"><p>Eleven analyserar och modellerar <strong>komplexa</strong> uppgifter <strong>efter samråd</strong> med handledare.</p>
-<p>Eleven designar <strong>med säkerhet</strong> utifrån den analyserade uppgiften en <strong>komplex</strong> lösning och dokumenterar denna med ett <strong>avancerat</strong> klassdiagram.</p>
-<p>I sin programmering skriver eleven med konsekvent kodningsstil och tydlig namngivning en korrekt, strukturerad och <strong>noggrant och utförligt</strong> kommenterad källkod med <strong>gott</strong> resultat.</p></td>
-</tr>
-<tr>
-<td><p><strong>Felsökning</strong> och undantagshantering</p></td>
-<td style="text-align: center;"><p>Eleven anpassar <strong>med viss säkerhet</strong> sin planering av programutvecklingsprocessen och utför felsökning av <strong>enkla</strong> syntaxfel.</p></td>
-<td style="text-align: center;"><p>Eleven anpassar <strong>med viss säkerhet</strong> sin planering av programutvecklingsprocessen och utför <strong>på ett systematiskt sätt</strong> felsökning av syntaxfel, <strong>körtidsfel och programmeringslogiska fel</strong>.</p></td>
-<td style="text-align: center;"><p>Eleven anpassar <strong>med säkerhet</strong> sin planering av programutvecklingsprocessen, <strong>anpassar polymorfi</strong> och utför <strong>på ett systematiskt och effektivt sätt</strong> felsökning av syntaxfel, <strong>körtidsfel och programmeringslogiska fel</strong>.</p></td>
-</tr>
-<tr>
-<td><p><strong>Samspelet</strong> mellan program, exekveringsmiljö, operativsystem och hårdvara</p></td>
-<td style="text-align: center;"><p>Innan programutvecklingen avslutas utvärderar eleven med <strong>enkla</strong> omdömen programmets prestanda och ändamålsenlighet i <strong>någon</strong> situation och i <strong>något</strong> sammanhang.</p></td>
-<td style="text-align: center;"><p>Innan programutvecklingen avslutas utvärderar eleven med <strong>nyanserade</strong> omdömen programmets prestanda och ändamålsenlighet i <strong>några</strong> situationer och sammanhang.</p></td>
-<td style="text-align: center;"><p>Innan programutvecklingen avslutas utvärderar eleven med <strong>nyanserade</strong> omdömen <strong>och ger förslag på förbättringar</strong> av programmets prestanda och ändamålsenlighet i <strong>flera</strong> situationer och sammanhang.</p></td>
-</tr>
-</tbody>
-</table>
+- Planera robotens uppgifter tillsammans med läraren, till exempel med pseudokod eller diagram.
+- Använd datavetenskapliga begrepp när du beskriver och utvärderar programmet.
+- Skriv objektorienterade program som är stabila och robusta.
+- Analysera och modellera uppgiften, designa en lösning och dokumentera den med ett klassdiagram. Skriv korrekt och strukturerad kod med konsekvent kodstil, tydliga namn och kommentarer.
+- Anpassa planeringen under arbetet och felsök syntaxfel, körtidsfel och logiska fel systematiskt.
+- Utvärdera innan du avslutar hur väl programmet fungerar tillsammans med robotens hårdvara, sensorer och motorer, och föreslå förbättringar.
+
+## Centralt innehåll
+
+Momentet anknyter till följande delar av Programmering nivå 2 (PROG2000X).
+
+- Det objektorienterade programmeringsparadigmet.
+- Programmering i objektorienterat programspråk.
+- Skapande och användning av klasser och objekt utifrån gjord analys och design.
+- Metoder för att förebygga, finna, analysera, åtgärda och förhindra syntaxfel, programmeringslogiska fel och exekveringsfel.
+
+## Läs mer
+
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+
+### Dokument
+
+- 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
+
+[^gy11]: Originalet använde en matris med kunskapskraven för Programmering 2 (PRRPRR02) enligt Gy11, uppdelade per förmåga: planering, begrepp, programspråk och programmeringsparadigm, analys och dokumentation, felsökning och undantagshantering samt samspelet mellan program, exekveringsmiljö, operativsystem och hårdvara. Som centralt innehåll angav originalet grunderna för klasser, objekt, egenskaper och metoder, variablers och metoders synlighet och livslängd samt programspråkets kontrollstrukturer. Det här bedömningsstödet utgår från ämnesplanen för Gy25 och beskriver vad du tränar på i momentet.
