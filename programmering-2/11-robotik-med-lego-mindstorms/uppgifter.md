@@ -17,7 +17,7 @@ taggar: [java, robotik, lejos, lego-mindstorms, ev3, sensorer, pid]
 
 _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) innan du börjar.
+Läs [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -60,7 +60,7 @@ if (colorSample[0] >= THRESHOLD) {
 
 ### Uppgift 4
 
-Gör [Miniprojekt 3.1](../../programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md) om linjeföljning med PID. Visa upp och förklara hur PID-regulatorn fungerar.
+**C-nivå.** Gör [Miniprojekt 3.1](../../programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md) om linjeföljning med PID. Visa upp och förklara hur PID-regulatorn fungerar.
 
 ## Läs mer
 
