@@ -24,5 +24,5 @@ Planeringen gäller TE3INF läsåret 2026–2027. 🌐 [Publicerad originalplane
 
 ### Dokument
 
-- [Betygskriterier](01-sass/betygskriterier-for-kursen.md) beskriver vad som bedöms i kursen.
+- 🌐 [Skolverkets ämnesplan för Webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf) innehåller centralt innehåll och betygskriterier för nivå 2.
 - [Centralt innehåll](01-sass/centralt-innehall.md) beskriver vad kursen tar upp.

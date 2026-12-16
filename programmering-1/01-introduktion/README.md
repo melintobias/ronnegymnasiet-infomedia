@@ -7,7 +7,6 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Introduktion till Programmering 1](introduktion-till-programmering.md) (genomgång)
 - [Uppgifter i introduktionen](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen](formagor-och-innehall.md) (bedömningsstöd)
-- [Betygskriterier för kursen](betygskriterier.md) (bedömningsstöd)
 - [Centralt innehåll för kursen](centralt-innehall.md) (bedömningsstöd)
 - [Begrepp i kursen](begrepp.md) (instuderingsfrågor)
 - [Bedömningsmall för praktisk programmering](bedomningsmall.md) (bedömningsstöd)
