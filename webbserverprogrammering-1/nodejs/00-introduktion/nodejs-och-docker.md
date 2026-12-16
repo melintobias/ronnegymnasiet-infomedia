@@ -299,6 +299,20 @@ Exekveringsmiljön är den plats där koden körs. När vi skriver JavaScript b�
 - **Frontend** är utveckling för klientsidan, det användaren ser och använder i webbläsaren: HTML, CSS och klient-JavaScript.
 - **Backend** är utveckling på serversidan med Node.js, Express, EJS och databashanterare som MariaDB. Hit hör också servermiljön och säkerheten.
 
+Nästan alla programspråk kan användas för backend. Oftast används ett ramverk med färdiga funktioner för till exempel routning och databaser. Några vanliga kombinationer:
+
+| Språk | Ramverk |
+| --- | --- |
+| C# | ASP.NET Core |
+| Go | Gin |
+| Java och Kotlin | Spring Boot |
+| JavaScript | Express |
+| PHP | Laravel |
+| Python | Flask, Django och FastAPI |
+| Rust | Actix Web och Axum |
+
+Med ett ovanligt språk blir arbetet svårare, eftersom det ofta saknas färdiga bibliotek. Oavsett språk används SQL för att hämta och ändra data i databasen. Kursen använder JavaScript med Express.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.

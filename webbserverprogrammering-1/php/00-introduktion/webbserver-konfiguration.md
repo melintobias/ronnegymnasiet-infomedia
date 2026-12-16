@@ -281,6 +281,49 @@ Lägg till en rad längst ned med din servers IP-adress:
 
 Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>. Nu kan du skriva `http://calc.test` eller `http://data.test` i webbläsaren i stället för IP-adressen.[^test-doman] Använd påhittade uppgifter över HTTP. Riktiga inloggningsuppgifter kräver HTTPS.
 
+## Publicera med git push (fördjupning)
+
+Vanligtvis klonar du projektet från GitHub till servern och hämtar nya versioner med `git pull`. Du kan också pusha direkt till servern. Då skapar du ett _bart repo_ (_bare repository_) på servern, alltså ett repo utan arbetskatalog. En krok i repot kopierar sedan den pushade grenen till katalogen som webbservern använder.[^bart-repo]
+
+1. Anslut till servern med ssh. Skapa det bara repot och katalogen för filerna i din hemkatalog:
+
+   ```sh
+   cd ~
+   git init --bare server.git
+   mkdir server
+   ```
+
+2. Öppna kroken `post-receive` i nano:
+
+   ```sh
+   nano server.git/hooks/post-receive
+   ```
+
+3. Klistra in skriptet. Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och avsluta med <kbd>Ctrl</kbd>+<kbd>X</kbd>.
+
+   ```sh
+   #!/bin/sh
+   while read oldrev newrev ref; do
+     branch=${ref#refs/heads/}
+     git --work-tree="$HOME/server" --git-dir="$HOME/server.git" switch -f "$branch"
+   done
+   ```
+
+4. Gör kroken körbar:
+
+   ```sh
+   chmod 755 server.git/hooks/post-receive
+   ```
+
+5. Gå till projektet på din dator. Lägg till servern som fjärr-repo med namnet `server` och pusha grenen `main`:
+
+   ```sh
+   git remote add server te3-1xx@172.17.50.1xx:server.git
+   git push server main
+   ```
+
+Efter varje `git push server main` finns den senaste versionen i `~/server` på servern.
+
 [^systempaket]: Frivillig fördjupning: apt är pakethanteraren i Debian och Ubuntu och installerar program för hela systemet. Andra system har egna pakethanterare, till exempel pacman i Arch Linux och Manjaro, dnf i Fedora, 🌐⭐ [Homebrew](https://brew.sh/) i macOS och 📖⭐ [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) i Windows. Ubuntu har även 🌐⭐ [Snap](https://snapcraft.io/docs), och 🌐⭐ [Flatpak](https://flatpak.org/) fungerar i de flesta Linuxdistributioner. Se 🌐⭐ [apt i Debian-wikin](https://wiki.debian.org/Apt).
 
 [^docker-ubuntu]: Ubuntus eget paket är ofta en äldre version. Kommandona följer 📖 [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Tidigare lades nyckeln till med `apt-key`, som numera är avvecklat.
@@ -300,5 +343,7 @@ Spara med <kbd>Ctrl</kbd>+<kbd>O</kbd> och <kbd>Enter</kbd> och avsluta med <kbd
 [^https-port]: Äldre versioner av docker-lemp öppnade även port 443 och monterade `./config/ssl`. Ta bort de raderna om de finns.
 
 [^env]: Se 📖 [Compose om variabelinterpolering](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 💻 [MariaDB:s avbildning](https://hub.docker.com/_/mariadb).
+
+[^bart-repo]: 📖 [Dokumentationen för Git-krokar](https://git-scm.com/docs/githooks#post-receive) beskriver `post-receive`. Originalet pushade grenen `master` till ett repo på skolans Gitea-server och hänvisade till en artikel på Hackernoon. Skriptet läste bara den första grenen i varje push. Det här skriptet går igenom alla grenar som pushas.
 
 [^test-doman]: Tidigare användes domäner som slutar på `.local`. De är reserverade för mDNS (📖 [RFC 6762](https://www.rfc-editor.org/rfc/rfc6762)) och kan krocka med tjänster som Avahi. `.test` är reserverad för test och används aldrig på internet (📖 [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).
