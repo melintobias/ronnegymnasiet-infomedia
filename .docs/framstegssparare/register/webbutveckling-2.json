@@ -1003,9 +1003,9 @@
           "barn": [
             {
               "id": "webbutveckling-2/03-javascript/grunder-i-javascript/planeringen-for-webbutveckling-1",
-              "titel": "planeringen för Webbutveckling 1",
+              "titel": "DOM och JavaScript i Webbutveckling 1",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1015,7 +1015,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbutveckling-2/03-javascript/js-grunder.md"
                 }
-              ]
+              ],
+              "repofil": "webbutveckling-1/06-javascript/README.md"
             },
             {
               "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-1-teori",

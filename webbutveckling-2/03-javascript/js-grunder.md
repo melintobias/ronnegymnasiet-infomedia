@@ -17,7 +17,7 @@ taggar: [javascript, dom, händelser, funktioner, array]
 
 _Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i 🌐 [planeringen för Webbutveckling 1](https://docs.google.com/document/d/e/2PACX-1vRLJW7HpWTz_s5udj12GiLSgeEBowSaVVRnwsAGxxpaQylvYAtn6U5AnHQ5OowWJ50SsCoYmjGJc1Uo/pub).
+Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i momentet [DOM och JavaScript](../../webbutveckling-1/06-javascript/README.md) i Webbutveckling 1.
 
 Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:
 
