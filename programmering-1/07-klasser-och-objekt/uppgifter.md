@@ -17,7 +17,7 @@ taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, lejos]
 
 _Programmering 1 · Moment 7 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](klasser-och-objekt.md). Uppgifter markerade med ↗ eller ↑ är svårare. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med leJOS. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
+Använd [genomgången](klasser-och-objekt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med leJOS. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md).
 
 ## Teoriuppgifter
 
@@ -65,9 +65,9 @@ classDiagram
 
 Skriv också en testklass, `PersonTest`, som testar klassen `Person`.
 
-### Uppgift 4 ↗
+### Uppgift 4
 
-Utgå från klassen `Person` i exemplen [konstruktor med parametrar](klasser-och-objekt.md#exempel-konstruktor-med-parametrar) och [privata instansvariabler](klasser-och-objekt.md#exempel-privata-instansvariabler). Gör om klassen så att den följer klassdiagrammet nedan.
+**C-nivå.** Utgå från klassen `Person` i exemplen [konstruktor med parametrar](klasser-och-objekt.md#exempel-konstruktor-med-parametrar) och [privata instansvariabler](klasser-och-objekt.md#exempel-privata-instansvariabler). Gör om klassen så att den följer klassdiagrammet nedan.
 
 ```mermaid
 classDiagram
@@ -87,9 +87,9 @@ Konstruktorn tar emot parametrarna `name`, `ssn` och `phone`.
 
 Skriv också en testklass, `PersonTest`, som testar klassen `Person`. Alla metoder ska testas.
 
-### Uppgift 5 ↗
+### Uppgift 5
 
-Utgå från programmet i [exemplet med ett eget fönster](klasser-och-objekt.md#exempel-ett-eget-fönster). Skapa klassen `Square` enligt klassdiagrammet nedan. Metoden `draw` ritar en fylld kvadrat med sin färg, sin position och sin sida.
+**C-nivå.** Utgå från programmet i [exemplet med ett eget fönster](klasser-och-objekt.md#exempel-ett-eget-fönster). Skapa klassen `Square` enligt klassdiagrammet nedan. Metoden `draw` ritar en fylld kvadrat med sin färg, sin position och sin sida.
 
 ```mermaid
 classDiagram
@@ -147,9 +147,9 @@ public class SquareTest extends JFrame {
 }
 ```
 
-### Uppgift 6 ↗
+### Uppgift 6
 
-Framför väggen finns en svart linje. När färgsensorn upptäcker linjen ska roboten stanna.
+**C-nivå.** Framför väggen finns en svart linje. När färgsensorn upptäcker linjen ska roboten stanna.
 
 Mät först vad sensorn ger för olika underlag. Använd rödljusläget, som i avsnittet [Sensorer](../01-introduktion/lejos-med-lego-mindstorms-ev3.md#sensorer) i guiden om leJOS.[^ambient]
 
@@ -167,9 +167,9 @@ if (colorSample[0] <= ...) {
 }
 ```
 
-### Uppgift 7 ↗
+### Uppgift 7
 
-Programmera roboten att följa en linje med en PID-regulator. Använd [Miniprojekt 3.1](miniprojekt-3-1.md).
+**C-nivå.** Programmera roboten att följa en linje med en PID-regulator. Använd [Miniprojekt 3.1](miniprojekt-3-1.md).
 
 Visa upp roboten och förklara hur PID-regleringen fungerar.
 

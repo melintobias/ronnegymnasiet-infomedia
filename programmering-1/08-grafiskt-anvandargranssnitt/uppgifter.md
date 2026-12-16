@@ -17,7 +17,7 @@ taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering]
 
 _Programmering 1 · Moment 8 · Grafiskt användargränssnitt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter markerade med ↗ eller ↑ är svårare.
+Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -40,9 +40,9 @@ Skriv ett program som summerar två tal. Gränssnittet ska se ut som på bilden.
 
 Gör om [uppgift 3](../06-metoder/uppgifter.md#uppgift-3) i momentet om metoder, omvandlingen från Fahrenheit till Celsius, till ett program med grafiskt användargränssnitt.
 
-### Uppgift 3 ↑
+### Uppgift 3
 
-Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-miniräknare).
+**A-nivå.** Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-miniräknare).
 
 **Obs!** Uppgiften tar tid men ger goda kunskaper i att programmera grafiska gränssnitt på avancerad nivå. Gör den bara om du har tid över.
 
@@ -53,9 +53,9 @@ Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-
 3. Lägg till en knapp för kvadrering, x².
 4. Skapa händelselyssnare till knapparna som beräknar resultatet och visar det i displayen.
 
-### Uppgift 4 ↑
+### Uppgift 4
 
-Genomgången visar metoden `addDigit`, som tar emot siffran som text. Skriv i stället en metod som tar emot siffran som ett heltal och visar den i displayen:
+**A-nivå.** Genomgången visar metoden `addDigit`, som tar emot siffran som text. Skriv i stället en metod som tar emot siffran som ett heltal och visar den i displayen:
 
 ```java
 public void digitToDisplay(int digit) {
@@ -75,9 +75,9 @@ Skriv ett program där användaren kan mata in personer med namn, personnummer o
 
 ![Ett fönster med textfälten Namn, Personnummer och Telefon, knappen Lägg till och en lista med personer till höger.](../.img/08-grafiskt-anvandargranssnitt/uppgifter-personer.png)
 
-### Uppgift 6 ↗
+### Uppgift 6
 
-Uppgiften bygger vidare på uppgift 5 här och på [uppgift 4](../07-klasser-och-objekt/uppgifter.md#uppgift-4-) i momentet om klasser och objekt. Där skapade du klassen `Person` enligt klassdiagrammet nedan.
+**C-nivå.** Uppgiften bygger vidare på uppgift 5 här och på [uppgift 4](../07-klasser-och-objekt/uppgifter.md#uppgift-4) i momentet om klasser och objekt. Där skapade du klassen `Person` enligt klassdiagrammet nedan.
 
 ```mermaid
 classDiagram

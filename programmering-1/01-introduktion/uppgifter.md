@@ -24,7 +24,7 @@ _Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https
 
 ## Teoriuppgifter
 
-Använd [genomgången](introduktion-till-programmering.md). Uppgifter markerade med ↗ eller ↑ är svårare.
+Använd [genomgången](introduktion-till-programmering.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 1. Vad kallas de instruktioner som datorns processor kan tolka?
 2. Vad är assembler?
@@ -42,11 +42,11 @@ Använd [genomgången](introduktion-till-programmering.md). Uppgifter markerade 
     - läser in två tal,
     - beräknar summan av talen och
     - skriver ut summan.
-11. ↗ Rita ett flödesschema för ett program som
+11. **C-nivå.** Rita ett flödesschema för ett program som
     - läser in en täljare och en nämnare,
     - skriver ut ”Nolldivision” och avslutas om nämnaren är 0,
     - annars beräknar kvoten och skriver ut den.
-12. ↑ Vilken matematisk beräkning gör flödesschemat nedan?
+12. **A-nivå.** Vilken matematisk beräkning gör flödesschemat nedan?
 
     ```mermaid
     flowchart TD
@@ -62,6 +62,6 @@ Använd [genomgången](introduktion-till-programmering.md). Uppgifter markerade 
         skriv --> stopp([Stopp])
     ```
 
-13. ↑ Flödesschemat i uppgift 12 fungerar inte som tänkt om *n* är negativt. Ändra flödesschemat så att det fungerar även då.
+13. **A-nivå.** Flödesschemat i uppgift 12 fungerar inte som tänkt om *n* är negativt. Ändra flödesschemat så att det fungerar även då.
 
 [^robot]: Tidigare turades eleverna även om att programmera skolans Alpha 1S-robot i grupper om två. Roboten används inte längre.

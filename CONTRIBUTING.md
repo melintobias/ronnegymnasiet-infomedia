@@ -145,6 +145,20 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 
 Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån adressen. Kör `python .verktyg/lankmarkorer.py <fil>` från repots rot och granska resultatet, särskilt ⭐ och gränsen mellan 📖 och 🌐. Med `--check` listar skriptet omärkta länkar utan att ändra något. Kontrollen körs före varje push.
 
+### Betygsnivåer
+
+Märk en uppgift som ger möjlighet att visa kunnande på C- eller A-nivå med `**C-nivå.**` respektive `**A-nivå.**` först i uppgiftens text, det vill säga i första stycket under uppgiftens rubrik eller först i listpunkten. Märk inte rubriker, eftersom märkningen ändrar rubrikens ankare. Börjar uppgiften med en lista eller ett kodblock står märkningen i ett eget stycke.
+
+```markdown
+### Uppgift 6
+
+**C-nivå.** Skriv ett program som läser in ett belopp i kronor och …
+
+11. **A-nivå.** Rita ett flödesschema för ett program som …
+```
+
+Avsluta inledningen i ett dokument med märkta uppgifter med meningen ”Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.”
+
 ## Konventioner
 
 - Skriv kursdokument i Markdown.

@@ -17,7 +17,7 @@ taggar: [java, spelprogrammering, keylistener, gränssnitt]
 
 _Programmering 2 · Moment 2 · Spelprogrammering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Grunderna i spelprogrammering del 1](spelprogrammering.md) innan du börjar.
+Läs [Grunderna i spelprogrammering del 1](spelprogrammering.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -38,7 +38,7 @@ Se till att
 - `player` även kan förflytta sig i y-led,
 - `player` inte kan åka utanför skärmen (gör det i metoden `update`),
 - spelet avslutas med `System.exit(0)` när du trycker på Esc,
-- ↗ beräkningarna av skärmens kanter använder bredden och höjden från `GameScreen` (`getWidth()` och `getHeight()`). Om spelfönstrets storlek ändras ska punkten ovan fungera utan att du ändrar koden. Spelet blir med andra ord skalbart.
+- **C-nivå.** Låt beräkningarna av skärmens kanter använda bredden och höjden från `GameScreen` (`getWidth()` och `getHeight()`). Om spelfönstrets storlek ändras ska punkten ovan fungera utan att du ändrar koden. Spelet blir med andra ord skalbart.
 
 ### Uppgift 3
 

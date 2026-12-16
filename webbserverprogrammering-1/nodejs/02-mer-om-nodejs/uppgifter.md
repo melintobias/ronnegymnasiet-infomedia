@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, teckenkodning, loopar, objekt, moduler, json, inl
 
 _Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Uppgifter markerade med ↗ eller ↑ är svårare.
+Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -92,13 +92,13 @@ Gör bara den här uppgiften om du inte vill göra de svårare uppgifterna nedan
 - Låt `POST`-routen i `www/server.js` jämföra uppgifterna med ett hårdkodat användarnamn och lösenord.
 - Visa en välkomstsida om uppgifterna stämmer. Skicka annars tillbaka användaren till formuläret.
 
-### Uppgift 7 ↗ · Inloggning med ett objekt
+### Uppgift 7 · Inloggning med ett objekt
 
-Gör samma inloggning som i uppgiften ovan, men lagra användarens uppgifter i ett JavaScript-objekt med egenskaper som `firstName`, `surName`, `userName` och `passWord`.
+**C-nivå.** Gör samma inloggning som i uppgiften ovan, men lagra användarens uppgifter i ett JavaScript-objekt med egenskaper som `firstName`, `surName`, `userName` och `passWord`.
 
-### Uppgift 8 ↑ · Inloggning med en JSON-fil
+### Uppgift 8 · Inloggning med en JSON-fil
 
-Här får du stor frihet i hur du löser uppgiften.
+**A-nivå.** Här får du stor frihet i hur du löser uppgiften.
 
 - Använd vanliga JavaScript-objekt med minst egenskaperna `userName` och `passWord`.
 - Skapa en JSON-fil (`www/data/users.json`) med några användare. Se exemplet i slutet av ⭐ [genomgången](mer-om-nodejs.md#objekt-och-filhantering-med-json-i-nodejs-fördjupning). Blir det för svårt kan du skapa en array med användarobjekt direkt i koden eller i en separat modul.

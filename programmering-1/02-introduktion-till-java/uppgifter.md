@@ -17,7 +17,7 @@ taggar: [java, variabler, datatyper, operatorer, inmatning]
 
 _Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](introduktion-till-java.md). Uppgifter markerade med ↗ är svårare.
+Använd [genomgången](introduktion-till-java.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -91,9 +91,9 @@ Ange ålder för 3 personer
 Medelåldern = 12.666666666666666 år
 ```
 
-### Uppgift 6 ↗
+### Uppgift 6
 
-Skriv ett program som läser in ett belopp i kronor och skriver ut hur många sedlar och mynt av valörerna 200, 100, 50, 20, 5 och 1 kr som behövs för beloppet.[^valorer] Utgå från programmet i uppgift 4. Rita också ett flödesschema för programmet.
+**C-nivå.** Skriv ett program som läser in ett belopp i kronor och skriver ut hur många sedlar och mynt av valörerna 200, 100, 50, 20, 5 och 1 kr som behövs för beloppet.[^valorer] Utgå från programmet i uppgift 4. Rita också ett flödesschema för programmet.
 
 Exempel på körning:
 
