@@ -29,7 +29,7 @@ Momentet behandlar och bedömer följande delar av Webbutveckling nivå 2 (WEBB2
 
 ## Betygskriterier
 
-I momentet tränar du framför allt förmågan att skapa webblösningar med anpassning till syfte, användare och tillgänglighet. Se [Betygskriterier för Webbutveckling 2](betygskriterier-for-kursen.md).
+I momentet tränar du framför allt förmågan att skapa webblösningar med anpassning till syfte, användare och tillgänglighet. Betygskriterierna finns i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 ## Kursplanen enligt Gy11
 

@@ -43,7 +43,7 @@ Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling
 
 ## Betygskriterier
 
-Kriterierna finns i [Betygskriterier för Webbutveckling 2](../01-sass/betygskriterier-for-kursen.md).
+Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 ## Läs mer
 

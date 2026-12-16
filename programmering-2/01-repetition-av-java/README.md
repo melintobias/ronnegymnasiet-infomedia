@@ -7,7 +7,6 @@ Momentet repeterar grunderna i Java från Programmering 1 och avslutas med en di
 ## Innehåll
 
 - [Uppgifter i repetitionen av Java](uppgifter.md) (uppgift)
-- [Betygskriterier för kursen](betygskriterier.md) (bedömningsstöd)
 - [Centralt innehåll för kursen](centralt-innehall.md) (bedömningsstöd)
 - [Begrepp i kursen](begrepp.md) (instuderingsfrågor)
 - [Länkade listor](lankade-listor.md) (uppgift)

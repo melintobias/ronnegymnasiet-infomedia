@@ -144,9 +144,12 @@
           "id": "webbutveckling-1/01-introduktion/betygskriterier-for-kursen",
           "titel": "Betygskriterier för kursen",
           "typ": "Bedömningsstöd",
-          "läge": "i-repot",
-          "repofil": "webbutveckling-1/01-introduktion/betygskriterier.md",
+          "läge": "länkad",
           "källor": [
+            {
+              "titel": "Skolverkets ämnesplan",
+              "url": "https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4"
+            },
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/10CXIWZGcN4kloC8UlqATd5o4SSpDZUZj2uKrinbqJHo/edit?usp=sharing"
@@ -159,7 +162,8 @@
               "titel": "Hänvisning i materialet",
               "fil": "webbutveckling-1/01-introduktion/introduktion-till-webbutveckling.md"
             }
-          ]
+          ],
+          "anteckning": "Dokumentet ersattes av länkar till betygskriterierna i Skolverkets ämnesplan, så att kriterierna alltid är aktuella."
         },
         {
           "id": "webbutveckling-1/01-introduktion/terminologi-och-begrepp-i-kursen",

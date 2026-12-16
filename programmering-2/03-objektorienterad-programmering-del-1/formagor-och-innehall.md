@@ -17,7 +17,7 @@ taggar: [java, objektorientering, bedömning, gy25]
 
 _Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Bedömningsstödet gäller moment 3 och 5. Kursens gemensamma kriterier finns i [Betygskriterier för kursen](../01-repetition-av-java/betygskriterier.md).[^gy11]
+Bedömningsstödet gäller moment 3 och 5. Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).[^gy11]
 
 ## Förmågor
 

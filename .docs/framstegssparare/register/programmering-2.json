@@ -43,14 +43,20 @@
           "id": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen",
           "titel": "Betygskriterier för kursen",
           "typ": "Bedömningsstöd",
-          "läge": "i-repot",
-          "repofil": "programmering-2/01-repetition-av-java/betygskriterier.md",
+          "läge": "länkad",
           "barn": [
             {
               "id": "programmering-2/01-repetition-av-java/betygskriterier-for-kursen/kursens-centrala-innehall",
               "titel": "kursens centrala innehåll",
               "typ": "Hänvisning",
               "hänvisning": "programmering-2/01-repetition-av-java/centralt-innehall-for-kursen"
+            }
+          ],
+          "anteckning": "Dokumentet ersattes av länkar till betygskriterierna i Skolverkets ämnesplan, så att kriterierna alltid är aktuella.",
+          "källor": [
+            {
+              "titel": "Skolverkets ämnesplan",
+              "url": "https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3"
             }
           ]
         },
