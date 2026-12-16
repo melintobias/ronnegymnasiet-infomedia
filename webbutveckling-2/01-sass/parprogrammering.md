@@ -17,7 +17,7 @@ taggar: [parprogrammering, arbetsmetod, samarbete]
 
 _Webbutveckling 2 · Moment 1 · Sass · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Parprogrammering är en arbetsmetod där två personer programmerar tillsammans vid en dator. Den ena personen, _föraren_, skriver koden. Den andra, _observatören_ (eller _navigatören_), granskar varje rad medan den skrivs, letar efter fel och tänker på den övergripande designen.
+Parprogrammering är en arbetsmetod där två personer programmerar tillsammans vid en dator. Den ena personen, _föraren_, skriver koden. Den andra, _observatören_ (eller _navigatören_), granskar varje rad medan den skrivs, letar efter fel och tänker på den övergripande designen.[^wikihow]
 
 Några fördelar du kan förvänta dig:
 
@@ -72,6 +72,4 @@ Byt roller ofta, minst varje halvtimme. Det är svårt att vara så uppmärksam 
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow.[^java]
-
-[^java]: Originalet var ett bildspel med illustrationer från wikiHow. Exemplen nämnde metoder i Java eller JavaScript. Här används funktioner i JavaScript, som i kursen.
+[^wikihow]: Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow. Originalet var ett bildspel med illustrationer från wikiHow. Exemplen nämnde metoder i Java eller JavaScript. Här används funktioner i JavaScript, som i kursen.
