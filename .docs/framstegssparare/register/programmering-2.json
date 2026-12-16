@@ -409,7 +409,7 @@
           "id": "programmering-2/11-robotprogrammering/robotprogrammering-med-lego-mindstorms",
           "titel": "Robotik med Lego Mindstorms",
           "typ": "Resurs",
-          "läge": "länkad",
+          "hänvisning": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel",
           "källor": [
             {
               "titel": "Källa",
@@ -2055,7 +2055,7 @@
           "id": "programmering-2/10-kommunikation-over-internet/gameclient-jar-for-test-mot-servern",
           "titel": "GameClient.jar för test mot servern",
           "typ": "Resurs",
-          "läge": "länkad",
+          "hänvisning": "programmering-2/10-kommunikation-over-internet/spelklient",
           "källor": [
             {
               "titel": "Källa",
@@ -2065,7 +2065,8 @@
               "titel": "Kursöversikt i repot",
               "fil": "programmering-2/README.md"
             }
-          ]
+          ],
+          "anteckning": "Planeringen länkar till klientens källkod i stället för den kompilerade JAR-filen."
         },
         {
           "id": "programmering-2/10-kommunikation-over-internet/introduktion",
