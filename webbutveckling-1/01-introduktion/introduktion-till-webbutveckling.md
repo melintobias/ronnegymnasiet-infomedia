@@ -159,7 +159,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Dokument
 
 - [Centralt innehåll](centralt-innehall.md) ger en översikt över kursens innehåll enligt planeringen.
-- [Betygskriterier](betygskriterier.md) är planeringens underlag om bedömning.
+- 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4) innehåller betygskriterierna, som är underlaget för bedömningen.
 - [Terminologi och begrepp](terminologi-och-begrepp.md) samlar begrepp för repetition.
 
 ### Externa resurser

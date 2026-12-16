@@ -19,4 +19,4 @@ Om tid blir över kan du fördjupa dig i spelprogrammering eller tävlingsprogra
 
 ### Dokument
 
-- [Kursens gemensamma betygskriterier](../01-repetition-av-java/betygskriterier.md) beskriver vad som bedöms.
+- 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3) innehåller betygskriterierna, som beskriver vad som bedöms.

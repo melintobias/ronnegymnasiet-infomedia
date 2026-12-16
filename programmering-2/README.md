@@ -35,7 +35,7 @@ Planeringen gäller 2025–2026. 🌐 [Publicerad originalplanering](https://doc
 
 ### Dokument
 
-- [Betygskriterier](01-repetition-av-java/betygskriterier.md) beskriver vad som bedöms i kursen.
+- 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) innehåller centralt innehåll och betygskriterier för nivå 2.
 - [Centralt innehåll](01-repetition-av-java/centralt-innehall.md) beskriver vad kursen tar upp.
 
 ### Kod och filer

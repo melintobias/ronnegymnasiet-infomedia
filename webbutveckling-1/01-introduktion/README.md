@@ -8,7 +8,6 @@ _Webbutveckling 1 · Moment 1 · Introduktion_
 - [Introduktionsuppgifter i webbutveckling](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för introduktionen](formagor-och-innehall.md) (bedömningsstöd)
 - [Centralt innehåll för kursen](centralt-innehall.md) (bedömningsstöd)
-- [Betygskriterier för kursen](betygskriterier.md) (bedömningsstöd)
 - [Terminologi och begrepp i kursen](terminologi-och-begrepp.md) (instuderingsfrågor)
 - [Installation av PhpStorm](installation-av-phpstorm.md) (genomgång)
 

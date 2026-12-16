@@ -64,8 +64,14 @@
           "id": "programmering-1/01-introduktion/betygskriterier-for-kursen",
           "titel": "Betygskriterier för kursen",
           "typ": "Bedömningsstöd",
-          "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/betygskriterier.md"
+          "läge": "länkad",
+          "anteckning": "Dokumentet ersattes av länkar till betygskriterierna i Skolverkets ämnesplan, så att kriterierna alltid är aktuella.",
+          "källor": [
+            {
+              "titel": "Skolverkets ämnesplan",
+              "url": "https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3"
+            }
+          ]
         },
         {
           "id": "programmering-1/01-introduktion/centralt-innehall-for-kursen",
@@ -390,8 +396,6 @@
           "id": "programmering-1/01-introduktion/kunskapskrav-for-kursen",
           "titel": "Kunskapskrav för kursen",
           "typ": "Resurs",
-          "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/betygskriterier.md",
           "hänvisning": "programmering-1/01-introduktion/betygskriterier-for-kursen",
           "källor": [
             {
