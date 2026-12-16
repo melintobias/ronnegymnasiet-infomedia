@@ -6,7 +6,7 @@ Kursen Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS o
 
 ## Moment
 
-Planeringen gäller från höstterminen 2026 till vårterminen 2027. 🌐 [Publicerad originalplanering](https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub).
+Planeringen gäller från höstterminen 2026 till vårterminen 2027.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

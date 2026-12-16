@@ -26,7 +26,7 @@ Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-
 
 Lägg kursens aktuella planering under `## Moment` i kursens `README.md`. Har kursen flera spår läggs planeringen för ett alternativt spår under samma rubrik i spårets `README.md`, som i `webbserverprogrammering-1/nodejs/README.md`.
 
-- Ange före tabellen vilken period planeringen gäller och länka till originalplaneringen om den är publicerad.
+- Ange före tabellen vilken period planeringen gäller. Länka inte till originalplaneringen.
 - Ange momentens ordning, veckor, prov och resurser i en tabell med kolumnerna `Vecka`, `Moment` och `Filmer och länkar`.
 - Inled momentcellen med en länk i fetstil till momentets `README.md`, som i `**[Moment 2 · HTML-grunder](02-html-grunder/README.md)**`. Lista därefter momentets dokument och prov.
 - Skriv varje uppgift en gång. Länkar som redan finns under `Läs mer` i samma `README.md` upprepas inte i tabellen.
@@ -36,6 +36,7 @@ Skriv avbrott och andra notiser som inte hör till momenten i planeringen med ku
 ## Material
 
 - Repositoriet är den kanoniska källan för kursmaterialet. Här ingår materialet i kursplaneringen och det som behövs för att använda det, till exempel tillhörande kod.
+- Länka inte till originalmaterialet, till exempel Google-dokument, bildspel och filer på Google Drive, om det inte är absolut nödvändigt. Länka i stället till motsvarande fil i repot. Nödvändiga undantag är resurser som inte kan ligga i repot, till exempel kursfilmer, API:er i drift och projektmallar med läget `externt`.
 - Bildspel ska inte finnas i repositoriet. Granska befintliga bildspel och för över väsentlig information till lämpliga kursdokument innan bildspelen tas bort. Uppdatera länkar och framstegsspåraren så att de hänvisar till det bevarade innehållet.
 - Bearbeta alla länkade Google-dokument rekursivt under migrationen, även Google-dokument som länkas från andra Google-dokument. Kontrollera först om innehållet redan finns i repot och återanvänd i så fall den lokala motsvarigheten. Påbörja saknad migration autonomt när nästa åtgärd är tydlig. Avsiktligt externa beroenden omfattas av undantaget för `externt` i [framstegsspåraren](#framstegsspårare).
 - Länka till fördjupning under [`Läs mer`](#läs-mer).
@@ -305,4 +306,4 @@ pandoc "<källfil>" -t gfm --wrap=none --extract-media="<bildkatalog>" --lua-fil
 
 Pandoc extraherar bilderna till den angivna katalogen. Filtret [`markdown-bilder.lua`](.verktyg/markdown-bilder.lua) namnger de extraherade bilderna enligt `<källfilens basnamn>-<nummer>.<filändelse>` och skriver bildreferenser i Markdown.
 
-Vid migration av en publicerad kursplanering sparar du källfilen som `<kurs>/planering.html`. Kör konverteringen från kursroten med `--extract-media=.img/planering` och `-o planering.md`. `planering.md` är en tillfällig fil. För i den tredje commiten in tabellen i kursens `README.md` enligt [`Ny kurs`](#ny-kurs) och ta bort filen. Ersätt länkar till material som har migrerats med relativa länkar. Behåll källans länkar till material som fortfarande ligger utanför repositoriet.
+Vid migration av en publicerad kursplanering sparar du källfilen som `<kurs>/planering.html`. Kör konverteringen från kursroten med `--extract-media=.img/planering` och `-o planering.md`. `planering.md` är en tillfällig fil. För i den tredje commiten in tabellen i kursens `README.md` enligt [`Ny kurs`](#ny-kurs) och ta bort filen. Ersätt länkar till material som har migrerats med relativa länkar. Övriga länkar till originalmaterial behålls bara när de är nödvändiga enligt [`Material`](#material).

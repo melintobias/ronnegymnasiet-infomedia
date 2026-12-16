@@ -6,7 +6,7 @@ Du bygger webbapplikationer med Sass, JavaScript och SvelteKit. Du arbetar med b
 
 ## Moment
 
-Planeringen gäller TE3INF läsåret 2026–2027. 🌐 [Publicerad originalplanering](https://docs.google.com/document/d/e/2PACX-1vTLBIA05yBYxWq7oHigqVB0cZqzDC7-QCw2o0HzlTKLl1wB9b_tUsRaLBwGfJhz7ZMxpUDruoHiSMxk/pub).
+Planeringen gäller TE3INF läsåret 2026–2027.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

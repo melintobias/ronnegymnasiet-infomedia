@@ -6,7 +6,7 @@ Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] Du b
 
 ## Moment
 
-Planeringen gäller TE3INF läsåret 2026–2027 och beskriver kursen med PHP. 🌐 [Publicerad originalplanering](https://docs.google.com/document/d/e/2PACX-1vQuJ1a18TBW_cMH-Nr3js71CweetSN5E1mNE3ilZ9B9jrc6iV67YAyNaMBQeMVZhNoccluRBsRthgFC/pub). Planeringen med Node.js finns i [spårets översikt](nodejs/README.md).
+Planeringen gäller TE3INF läsåret 2026–2027 och beskriver kursen med PHP. Planeringen med Node.js finns i [spårets översikt](nodejs/README.md).
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

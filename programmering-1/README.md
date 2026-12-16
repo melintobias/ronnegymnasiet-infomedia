@@ -6,7 +6,7 @@ Programmering nivå 1 (PROG1000X). Du skriver program i Java och arbetar med bla
 
 ## Moment
 
-Planeringen gäller 2025–2026. 🌐 [Publicerad originalplanering](https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub).
+Planeringen gäller 2025–2026.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
