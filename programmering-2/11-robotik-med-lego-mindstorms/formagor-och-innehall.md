@@ -17,7 +17,7 @@ taggar: [programmering, robotik, bedömning, gy25]
 
 _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kursens gemensamma kriterier finns i [Betygskriterier för kursen](../01-repetition-av-java/betygskriterier.md).[^gy11]
+Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).[^gy11]
 
 ## Förmågor
 
