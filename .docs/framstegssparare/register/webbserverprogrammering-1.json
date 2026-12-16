@@ -994,7 +994,11 @@
               "läge": "länkad",
               "källor": [
                 {
-                  "titel": "Källa",
+                  "titel": "Skolverkets ämnesplan för webbserverprogrammering",
+                  "url": "https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf"
+                },
+                {
+                  "titel": "Original",
                   "url": "https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub"
                 },
                 {
@@ -1005,7 +1009,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument, som återgav Gy11."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/centralt-innehall",
@@ -1014,7 +1019,11 @@
               "läge": "länkad",
               "källor": [
                 {
-                  "titel": "Källa",
+                  "titel": "Skolverkets ämnesplan för webbserverprogrammering",
+                  "url": "https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf"
+                },
+                {
+                  "titel": "Original",
                   "url": "https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub"
                 },
                 {
@@ -1025,7 +1034,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument, som återgav Gy11."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/kursplanering-for-webbutveckling-1",
