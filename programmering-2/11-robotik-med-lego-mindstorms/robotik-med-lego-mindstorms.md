@@ -309,7 +309,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^i-robot]: Rekommenderad fördjupning: ”Liar!” ingår i Asimovs novellsamling _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
 
-[^lejos]: Tidigare användes 📖 [leJOS](https://lejos.sourceforge.io/ev3.php) och ett särskilt Eclipse-tillägg. [Den historiska bilagan](../../programmering-1/01-introduktion/historik-lejos.md#eclipse-i-programmering-2) visar installationen, Java 8 och överföringen.
+[^lejos]: Tidigare användes 📖 [leJOS](https://lejos.sourceforge.io/ev3.php) och ett särskilt Eclipse-tillägg.
 
 [^track3r]: Originalet länkade till Legos webbsida för TRACK3R, som inte längre finns. Byggbeskrivningen finns nu som pdf bland 🌐 [byggbeskrivningarna för set 31313](https://www.lego.com/sv-se/service/building-instructions/31313). Sidnumren i stegen gäller den tidigare webbsidan och kan skilja sig från pdf-filen.
 

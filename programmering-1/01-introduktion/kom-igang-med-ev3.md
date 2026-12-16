@@ -55,7 +55,7 @@ flowchart TD
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^historik]: Tidigare användes leJOS, Oracles Java-miljö och ett tillägg till Eclipse. Se [den historiska bilagan](historik-lejos.md).
+[^historik]: Tidigare användes leJOS, Oracles Java-miljö och ett tillägg till Eclipse.
 
 [^program]: Originalet visade hela programmet, `LeJosTest.java`, i guiden. `Sensorer.java` är samma program utan gyrosensorn. Det använder färgsensorns rödljusläge i stället för läget för omgivande ljus och stoppar motorerna när programmet avslutas. Gränsvärdet för ändrad reflektion är 5 procentenheter i stället för originalets 2. Se [ev3dev med LEGO Mindstorms EV3](ev3dev-med-lego-mindstorms-ev3.md#sensorer). Originalet hämtade dessutom gyrosensorns vinkelläge utan att använda det, så programmet skrev ut vinkelhastigheten i stället för vinkeln. `Gyro.java` läser vinkelläget.
 

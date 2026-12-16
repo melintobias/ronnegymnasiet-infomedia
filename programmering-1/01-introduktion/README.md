@@ -14,7 +14,6 @@ _Programmering 1 · Moment 1 · Introduktion_
 - [Git med Eclipse](git-med-eclipse.md) (genomgång)
 - [Kom igång med EV3](kom-igang-med-ev3.md) (genomgång)
 - [ev3dev med LEGO Mindstorms EV3](ev3dev-med-lego-mindstorms-ev3.md) (genomgång)
-- [Historisk bilaga om leJOS](historik-lejos.md) (äldre installation och skärmbilder)
 
 ## Läs mer
 

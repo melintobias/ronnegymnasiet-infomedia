@@ -191,13 +191,6 @@
           ]
         },
         {
-          "id": "programmering-1/01-introduktion/historik-lejos",
-          "titel": "Historisk bilaga om leJOS",
-          "typ": "Genomgång",
-          "läge": "i-repot",
-          "repofil": "programmering-1/01-introduktion/historik-lejos.md"
-        },
-        {
           "id": "programmering-1/01-introduktion/lejos-ev3",
           "titel": "ev3dev",
           "typ": "Kod och filer",

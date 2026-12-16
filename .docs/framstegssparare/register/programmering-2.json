@@ -472,26 +472,6 @@
           ]
         },
         {
-          "id": "programmering-2/11-robotprogrammering/installation-av-tillagget-lejos",
-          "titel": "Installation av tillägget leJOS (historisk film)",
-          "typ": "Resurs",
-          "läge": "länkad",
-          "källor": [
-            {
-              "titel": "Källa",
-              "url": "https://youtu.be/Em6k-41A1Eg"
-            },
-            {
-              "titel": "Kursöversikt i repot",
-              "fil": "programmering-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/11-robotik-med-lego-mindstorms/README.md"
-            }
-          ]
-        },
-        {
           "id": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel",
           "titel": "Robotikhandledning och ev3dev-exempel",
           "typ": "Genomgång",

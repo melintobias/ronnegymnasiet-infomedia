@@ -11,10 +11,6 @@ Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med ev3de
 
 ## Läs mer
 
-### Filmer
-
-- 🎞️ [Installation av leJOS-tillägget](https://youtu.be/Em6k-41A1Eg) visar den äldre installationen i Eclipse. Använd guiden om ev3dev i dag.
-
 ### Dokument
 
 - 🌐 [Uppgifter](https://docs.google.com/document/d/1-ZfBR07J8Q6KdHe1nGWsnvGjjT9rxntfF-SDD3CC4lE/edit) innehåller momentets teorifrågor och praktiska uppgifter.

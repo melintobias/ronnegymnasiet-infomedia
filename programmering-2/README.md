@@ -42,4 +42,4 @@ Planeringen gäller 2025–2026. 🌐 [Publicerad originalplanering](https://doc
 
 - 💻 [Grafik- och spelbiblioteket](02-spelprogrammering-del-1/kod/graphics/README.md) samlar biblioteket, dokumentationen och resurserna för spelmomenten.
 
-[^lejos]: Tidigare användes 🎞️ [Installation av tillägget leJOS](https://youtu.be/Em6k-41A1Eg). Filmen visar den äldre miljön i Eclipse.
+[^lejos]: Tidigare användes leJOS och ett tillägg till Eclipse.
