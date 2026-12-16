@@ -17,7 +17,7 @@ taggar: [java, nätverk, socket, trådar, synkronisering, undantag, överlagring
 
 _Programmering 2 · Moment 10 · Kommunikation över internet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Kommunikation över internet](kommunikation-over-internet.md) innan du börjar.
+Läs [Kommunikation över internet](kommunikation-over-internet.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -48,19 +48,19 @@ Om den egna spelaren hamnar utanför spelplanen ska den dö och spelet avslutas.
 - Servern meddelar alla klienter att spelaren ska tas bort. Kontrollera om det redan sker automatiskt.
 - Klienterna tar bort den döda spelaren ur sina spel. Kontrollera om det redan sker automatiskt.
 
-### ↑ Uppgift 4
+### Uppgift 4
 
 Välj en av uppgifterna nedan.
 
-#### ↗ Chattprogram
+#### Chattprogram
 
-Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i 💻 [`kod/chattklient`](kod/chattklient/ChatClient.java).[^stomme]
+**C-nivå.** Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i 💻 [`kod/chattklient`](kod/chattklient/ChatClient.java).[^stomme]
 
 ![Chattfönster med en meddelandelogg där fyra personer har skrivit, ett textfält med etiketten Meddelande och knappen Skicka.](../.img/10-kommunikation-over-internet/uppgifter-chattklient.png)
 
-#### ↑ Effektivisera spelet
+#### Effektivisera spelet
 
-Gör om spelet och byt ut `Socket` mot `DatagramSocket`. Det är enklast, och kanske bäst, att behålla en `Socket` för själva anslutningen till servern.
+**A-nivå.** Gör om spelet och byt ut `Socket` mot `DatagramSocket`. Det är enklast, och kanske bäst, att behålla en `Socket` för själva anslutningen till servern.
 
 🌐 [Föreläsningsanteckningar om TCP- och UDP-socketar i Java](https://phoenix.goucher.edu/~kelliher/s2011/cs325/feb25.html) från Goucher College visar hur `DatagramSocket` och `DatagramPacket` används.[^udp]
 

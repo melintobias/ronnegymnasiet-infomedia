@@ -17,7 +17,7 @@ taggar: [java, mvc, inkapsling, dubbelbuffring]
 
 _Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågorna muntligt tillsammans med det praktiska arbetet.
+Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågorna muntligt tillsammans med det praktiska arbetet. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -39,7 +39,7 @@ Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågor
 3. Följ anropen till de överlagrade `render`-metoderna. Samla upprepade delar i en gemensam metod i din egen lösning. Hämta grafikobjektet en gång per ritförsök och frigör det efteråt.
 4. Byt ut `GameScreen` i ett spel du redan har gjort mot `GameView` från genomgången. Gör först anpassningarna i styrenheten och startklassen. Stäm av med läraren om vyn behöver ytterligare funktioner.
 5. Utöka vyn så att den kan rita en valfri bakgrundsbild innan den ritar spelfigurerna.
-6. ↗ Implementera egna funktioner motsvarande `beginRender`, `openRender` och `show`. Testa genom att rita figurer och text i samma bild.
+6. **C-nivå.** Implementera egna funktioner motsvarande `beginRender`, `openRender` och `show`. Testa genom att rita figurer och text i samma bild.
 
 ## Läs mer
 

@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, säkerhet, bcrypt, sessioner, xss, csrf, path-tra
 
 _Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Uppgifter markerade med ↗ eller ↑ är svårare. Testa attackerna bara mot din egen lokala miljö.
+Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Testa attackerna bara mot din egen lokala miljö.
 
 ## Teoriuppgifter
 
@@ -56,9 +56,9 @@ Utgå från en tidigare uppgift med formulär och sessioner (express-session). B
 - **Skydda mot XSS i EJS:** Skriv ut all användardata med `<%= ... %>` i dina EJS-vyer. Se skillnaden mellan `<%= ... %>` och `<%- ... %>` i avsnittet [XSS](sakerhet.md#1-xss-cross-site-scripting).
 - **Försvåra sessionskapning:** Utgå från exemplen `app.post('/login', ...)` och `app.post('/logout', ...)` i avsnittet [Sessionskapning](sakerhet.md#sessionskapning). Förnya sessions-id:t vid inloggning med `req.session.regenerate()`. Förstör sessionen vid utloggning med `req.session.destroy()` och rensa cookien med `res.clearCookie('connect.sid')`. Ställ också in sessionscookien med `httpOnly: true` och `sameSite: 'lax'`.
 
-### Uppgift 3 ↗ · Skydda klotterplanket mot CSRF
+### Uppgift 3 · Skydda klotterplanket mot CSRF
 
-Skapa en slumpad token med `crypto.randomBytes(32).toString('hex')` och spara den i `req.session.csrfToken`. Skicka den i EJS-formuläret som
+**C-nivå.** Skapa en slumpad token med `crypto.randomBytes(32).toString('hex')` och spara den i `req.session.csrfToken`. Skicka den i EJS-formuläret som
 
 ```ejs
 <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
@@ -66,9 +66,9 @@ Skapa en slumpad token med `crypto.randomBytes(32).toString('hex')` och spara de
 
 och kontrollera den i `app.post(...)` innan inlägget sparas. Ändra värdet i det dolda fältet med webbläsarens utvecklarverktyg och kontrollera att servern svarar med status 403.
 
-### Uppgift 4 ↑ · Flera användare i en modul utanför webbroten
+### Uppgift 4 · Flera användare i en modul utanför webbroten
 
-Skapa ett objekt i `www/config/users.js`, utanför `www/public/`. Värdena är bcrypt-hashar av användarnas lösenord:
+**A-nivå.** Skapa ett objekt i `www/config/users.js`, utanför `www/public/`. Värdena är bcrypt-hashar av användarnas lösenord:
 
 ```js
 export const users = { admin: '...', hank: '...', elev: '...' };

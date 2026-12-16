@@ -17,7 +17,7 @@ taggar: [java, spelprogrammering, selektion, kollisionshantering]
 
 _Programmering 1 · Moment 3 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-**Projektet bygger vidare på [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen 💻 [kod/miniprojekt-1](../02-introduktion-till-java/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Uppgifter markerade med ↑ är svårare.
+**Projektet bygger vidare på [Miniprojekt 1.1](../02-introduktion-till-java/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen 💻 [kod/miniprojekt-1](../02-introduktion-till-java/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Programmet
 
@@ -53,9 +53,9 @@ När du styr planen märker du att de kan flyga utanför skärmen.
 
 Se till att planen inte kan lämna skärmen. Då behöver du veta hur breda och höga bilderna av planen är. Ta reda på det, till exempel genom att öppna bilderna i mappen `res`.
 
-## Uppgift 2 ↑
+## Uppgift 2
 
-Kollisionshantering är viktigt i spelprogrammering. Programmet måste kunna avgöra när två föremål krockar.
+**A-nivå.** Kollisionshantering är viktigt i spelprogrammering. Programmet måste kunna avgöra när två föremål krockar.
 
 Ett sätt är att undersöka om bilderna överlappar varandra. Bilderna är rektangulära, så det räcker att jämföra två rektanglar.
 

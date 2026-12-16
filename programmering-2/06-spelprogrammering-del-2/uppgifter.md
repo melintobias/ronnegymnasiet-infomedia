@@ -17,7 +17,7 @@ taggar: [java, spelprogrammering, arv, bildfrekvens]
 
 _Programmering 2 · Moment 6 · Spelprogrammering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från spelexemplet i [genomgången](spelprogrammering.md). Redovisa teorifrågan muntligt tillsammans med uppgifterna. Förklara vad den abstrakta klassen `Entity` bidrar med och varför olika spelfigurer kan förflytta sig på olika sätt.
+Utgå från spelexemplet i [genomgången](spelprogrammering.md). Redovisa teorifrågan muntligt tillsammans med uppgifterna. Förklara vad den abstrakta klassen `Entity` bidrar med och varför olika spelfigurer kan förflytta sig på olika sätt. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Praktiska uppgifter
 
@@ -47,7 +47,7 @@ Använd begränsningen från genomgången och prova 30 respektive 60 FPS. Mät d
 
 ### Uppgift 7. Undersök positionens typ
 
-↗ Förklara varför positionerna lagras som `double`. Prova i en kopia av projektet att använda `int` och jämför vad som händer med små förflyttningar per uppdatering.
+**C-nivå.** Förklara varför positionerna lagras som `double`. Prova i en kopia av projektet att använda `int` och jämför vad som händer med små förflyttningar per uppdatering.
 
 Visa spelet för läraren och förklara hur arv och dynamisk bindning används när figurerna uppdateras och ritas.
 
