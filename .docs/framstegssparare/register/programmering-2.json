@@ -427,21 +427,18 @@
         },
         {
           "id": "programmering-2/11-robotprogrammering/uppgifter",
-          "titel": "Uppgifter",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Uppgifter i robotik med Lego Mindstorms",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/11-robotik-med-lego-mindstorms/uppgifter.md",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1-ZfBR07J8Q6KdHe1nGWsnvGjjT9rxntfF-SDD3CC4lE/edit?usp=sharing"
             },
             {
-              "titel": "Kursöversikt i repot",
-              "fil": "programmering-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/11-robotik-med-lego-mindstorms/README.md"
+              "titel": "Sparat original (89d12d4)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/89d12d4/programmering-2/11-robotik-med-lego-mindstorms/uppgifter.docx"
             }
           ]
         },

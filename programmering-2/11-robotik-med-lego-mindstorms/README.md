@@ -7,6 +7,7 @@ Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med leJOS
 ## Innehåll
 
 - [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) (genomgång)
+- [Uppgifter i robotik med Lego Mindstorms](uppgifter.md) (uppgift)
 
 ## Läs mer
 
@@ -16,7 +17,6 @@ Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med leJOS
 
 ### Dokument
 
-- 🌐 [Uppgifter](https://docs.google.com/document/d/1-ZfBR07J8Q6KdHe1nGWsnvGjjT9rxntfF-SDD3CC4lE/edit) innehåller momentets teorifrågor och praktiska uppgifter.
 - 🌐 [Förmågor och innehåll](https://docs.google.com/document/d/1d4HlitwY2Vbso14bqa0Z7GZu8k-4zr5eIIsPIFCpf5Q/edit) beskriver vad momentet tränar.
 
 ### Kod och filer

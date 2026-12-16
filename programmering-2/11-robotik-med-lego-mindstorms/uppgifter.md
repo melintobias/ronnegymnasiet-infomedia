@@ -1,52 +1,71 @@
-<!-- cspell:ignore ingenjörsdisipliner -->
-<!-- Stavfelet ovan kommer från originalet och rättas i bearbetningen. -->
+---
+titel: Uppgifter i robotik med Lego Mindstorms
+kurs: programmering-2
+moment: 11-robotik-med-lego-mindstorms
+typ: uppgift
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+taggar: [java, robotik, lejos, lego-mindstorms, ev3, sensorer, pid]
+---
 
-# Teoriuppgifter
+# Uppgifter i robotik med Lego Mindstorms
 
-1.  Robotik handlar inte enbart om programmering. Vilka fler ingenjörsdisipliner ingår?
+_Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-2.  Vilka är de viktigaste delarna som måste finnas för att få en fungerande robot.
+Läs [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) innan du börjar.
 
-3.  Ge exempel på vardagsmaskiner som faller in under robotik.
+## Teoriuppgifter
 
-4.  Varför är efterfrågan på personer som har kunskaper i robotik stor.
+1. Robotik handlar inte enbart om programmering. Vilka fler ingenjörsdiscipliner ingår?
+2. Vilka är de viktigaste delarna i en fungerande robot?
+3. Ge exempel på maskiner i vardagen som räknas till robotik.
+4. Varför är efterfrågan stor på personer med kunskaper i robotik?
 
-# Praktiska uppgifter
+## Praktiska uppgifter
 
 ### Uppgift 1
 
-Fullfölj exemplen i teorin. Visa upp och förklara hur koden fungerar i exempel **5.4.1**.
+Gör klart exemplen i genomgången. Visa upp och förklara hur koden i exemplet [Undvik hinder genom att mäta avståndet](robotik-med-lego-mindstorms.md#undvik-hinder-genom-att-mäta-avståndet) fungerar.
 
 ### Uppgift 2
 
-Roboten skall gå rakt fram till en vägg på väggen finns en markör. Under färden kommer ett hinder dyka upp (ca 40 cm brett). Då skall roboten väja för detta hinder för att sedan återgå till sin tänkta rutt.
+Roboten ska köra rakt fram mot en vägg med en markör. På vägen dyker ett hinder upp som är ungefär 40 cm brett. Roboten ska väja för hindret och sedan återgå till sin planerade rutt.
 
-![](../.img/11-robotik-med-lego-mindstorms/uppgifter-1.png)
+![Roboten kör mot väggen, svänger runt hindret och återvänder till den streckade linjen.](../.img/11-robotik-med-lego-mindstorms/uppgifter-hinder.png)
 
 ### Uppgift 3
 
-Framför väggen finns en svart linje. När ljussensorn (color sensor) känner av det svarta strecket skall roboten stanna.
+Framför väggen finns en svart linje. När ljussensorn (färgsensorn) upptäcker linjen ska roboten stanna.
 
-Testa ljussensorn för olika underlag och se vad den ger för värde. Använd ambient-mode som exemplet i avsnitt 5.4 (Övriga Sensorer)
+Testa ljussensorn på olika underlag och se vilka värden den ger. Använd läget för omgivande ljus som i exemplet [Övriga sensorer](robotik-med-lego-mindstorms.md#övriga-sensorer).[^lage]
 
-**Kortfattat**
+Skissen visar de delar du behöver. Byt `THRESHOLD` mot ett gränsvärde som du har mätt fram.[^skiss]
 
-float\[\] colorSample = new float\[3\];
-
+```java
 EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
+SampleProvider light = colorSensor.getAmbientMode();
+float[] colorSample = new float[light.sampleSize()];
 
-colorSensor.getAmbientMode();
-
-I while-loopen
-
-colorSensor.fetchSample(colorSample, 0);
-
-if(colorSample\[0\] \>= ...){
-
+// I while-loopen
+light.fetchSample(colorSample, 0);
+if (colorSample[0] >= THRESHOLD) {
+    // Stanna roboten.
 }
+```
 
-### ↗Uppgift 4
+### Uppgift 4
 
-Gör Line “Following medPID”: [<u>https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit?usp=sharing</u>](https://docs.google.com/document/d/1y2jvwXx-wpjCrOMlYjsh1cwLjJu4Iwi3Q0yObKq-vDs/edit?usp=sharing)
+Gör [Miniprojekt 3.1](../../programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md) om linjeföljning med PID. Visa upp och förklara hur PID-regulatorn fungerar.
 
-Visa upp och förklara PID.
+## Läs mer
+
+Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+
+[^lage]: Läget för omgivande ljus, `getAmbientMode()`, mäter ljuset runt sensorn. Rödljusläget, `getRedMode()`, mäter i stället hur mycket rött ljus underlaget reflekterar och fungerar ofta bättre för att upptäcka en svart linje. 📖 [API-dokumentationen för EV3ColorSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3ColorSensor.html) beskriver lägena.
+
+[^skiss]: Originalet läste värdet direkt från sensorn med `colorSensor.fetchSample(colorSample, 0)` efter anropet `colorSensor.getAmbientMode()` och använde en array med tre platser. Anropet byter inte sensorns läge, så skissen läser i stället från den `SampleProvider` som metoden returnerar. Arrayens storlek hämtas med `sampleSize()`. Se även fotnoten om lägen i [genomgången](robotik-med-lego-mindstorms.md#sensorer).
