@@ -227,7 +227,7 @@
               "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/originalguiden-om-eclipse-och-lejos",
               "titel": "Originalguiden om Eclipse och leJOS",
               "typ": "Resurs",
-              "läge": "länkad",
+              "hänvisning": "programmering-2/11-robotprogrammering/robotikhandledning-och-lejos-exempel",
               "källor": [
                 {
                   "titel": "Källa",
@@ -237,7 +237,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3.md"
                 }
-              ]
+              ],
+              "anteckning": "Genomgången i Programmering 2 behandlar samma steg som originalguiden."
             },
             {
               "id": "programmering-1/01-introduktion/lejos-med-lego-mindstorms-ev3/installera-lejos-pa-ev3",
@@ -642,7 +643,7 @@
               "id": "programmering-1/02-introduktion-till-java/miniprojekt-1-1/originalprojektet-som-zip-fil",
               "titel": "Originalprojektet som zip-fil",
               "typ": "Resurs",
-              "läge": "länkad",
+              "hänvisning": "programmering-1/02-introduktion-till-java/miniprojekt-1",
               "källor": [
                 {
                   "titel": "Källa",
@@ -652,7 +653,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "programmering-1/02-introduktion-till-java/miniprojekt-1-1.md"
                 }
-              ]
+              ],
+              "anteckning": "Projektet i repot motsvarar zip-filen. Bilderna är identiska."
             }
           ]
         },

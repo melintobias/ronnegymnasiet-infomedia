@@ -76,7 +76,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 ### Dokument
 
-- 🌐 [Originalguiden om Eclipse och leJOS](https://docs.google.com/document/d/1erB5PuZXfYeyYBXxIXI6ypXawuc6Yxpbuxdh8tcgihg/edit) visar den äldre macOS-miljön.
+- [Robotik med Lego Mindstorms](../../programmering-2/11-robotik-med-lego-mindstorms/robotik-med-lego-mindstorms.md) i Programmering 2 visar hur du förbereder Eclipse för leJOS, bygger roboten och programmerar motorer och sensorer.
 
 ### Externa resurser
 
