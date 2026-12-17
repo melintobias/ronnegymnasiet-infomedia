@@ -22,7 +22,7 @@ _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [H
 
 ## Vad är robotik?
 
-Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^asimov][^i-robot]
+Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^i-robot]
 
 Robotik handlar om robotar och omfattar flera ingenjörsområden, till exempel maskinteknik, datavetenskap, ellära och elektronik.
 
@@ -65,7 +65,7 @@ Bygg först en robot efter beskrivningen nedan. Då är det lättare att följa 
 
 ### Hämta leJOS
 
-1. Gå till 💻 [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) och hämta filen 💻 [`leJOS_EV3_0.9.1-beta.tar.gz`](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/leJOS_EV3_0.9.1-beta.tar.gz/download). Det är den senaste versionen.[^version]
+1. Gå till 💻 [leJOS EV3 0.9.1-beta](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/) och hämta filen 💻 [`leJOS_EV3_0.9.1-beta.tar.gz`](https://sourceforge.net/projects/ev3.lejos.p/files/0.9.1-beta/leJOS_EV3_0.9.1-beta.tar.gz/download). Det är den senaste versionen.
 2. Packa upp filen på ett lämpligt ställe på datorn. Eclipse behöver sökvägen dit senare.
 
 ### Förbered Eclipse för leJOS
@@ -96,7 +96,7 @@ I det här avsnittet programmerar du roboten. Syftet är att du ska lära dig st
 > [!IMPORTANT]
 > Det är viktigt att veta vilka portar motorerna och sensorerna är kopplade till. Du kan behöva ändra i koden om du har använt andra portar än exemplen.
 
-Koden finns som körbara filer i mappen 💻 [`kod`](kod/).[^kod]
+Koden finns som körbara filer i mappen 💻 [`kod`](kod/).
 
 ### Koppla ihop datorn med EV3
 
@@ -467,26 +467,20 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^mindstorms]: Lego meddelade i oktober 2022 att Mindstorms-serien skulle utgå vid årets slut och hänvisade i stället till Spike Prime från Lego Education. 🌐 [LEGO Mindstorms to be discontinued](https://brickset.com/article/84219/lego-mindstorms-to-be-discontinued).
 
-[^asimov]: Asimov använde ordet i novellen ”Liar!”, som publicerades 1941. Enligt Oxford English Dictionary är det första belagda användningen av ordet. Originalet beskrev novellen som en bok. 🌐 [Liar! (short story), Wikipedia](https://en.wikipedia.org/wiki/Liar!_(short_story)).
+[^i-robot]: Rekommenderad fördjupning: Asimov använde ordet i novellen ”Liar!”, som ingår i novellsamlingen _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
 
-[^i-robot]: Rekommenderad fördjupning: ”Liar!” ingår i Asimovs novellsamling _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
+[^lejos]: leJOS är ett öppet projekt som bygger på en liten Java Virtual Machine. På EV3 körs det från ett microSD-kort. 📖 [leJOS](https://lejos.sourceforge.io/ev3.php).
 
-[^lejos]: Originalet beskrev leJOS som ett operativsystem utvecklat av universitet och högskolor. leJOS är ett öppet projekt som bygger på en liten Java Virtual Machine. På EV3 körs det från ett microSD-kort. 📖 [leJOS](https://lejos.sourceforge.io/ev3.php).
-
-[^track3r]: Originalet länkade till Legos webbsida för TRACK3R, som inte längre finns. Byggbeskrivningen finns nu som pdf bland 🌐 [byggbeskrivningarna för set 31313](https://www.lego.com/sv-se/service/building-instructions/31313). Sidnumren i stegen gäller den tidigare webbsidan och kan skilja sig från pdf-filen.
-
-[^version]: Originalet bad dig välja den senaste versionen om det fanns en nyare. leJOS EV3 0.9.1-beta från 2015 är fortfarande den senaste versionen.
+[^track3r]: Byggbeskrivningen finns även bland 🌐 [byggbeskrivningarna för set 31313](https://www.lego.com/sv-se/service/building-instructions/31313). Sidnumren i stegen kan skilja sig från pdf-filen.
 
 [^tillagg]: Adressen till tillägget ger i dag HTTP 404, även den adress som Eclipse Marketplace hänvisar till (kontrollerat 2026-12-09). Om installationen inte går kan du kompilera och föra över programmet utan Eclipse. Kompilera mot leJOS-biblioteket i den uppackade katalogen, till exempel `javac --release 8 -cp <EV3_HOME>/lib/ev3/ev3classes.jar -d bin LeJosMotorTest.java`. Packa klasserna i en jar-fil vars manifest anger huvudklassen (`Main-Class`) och robotens leJOS-bibliotek (`Class-Path: /home/root/lejos/lib/ev3classes.jar /home/root/lejos/libjna/usr/share/java/jna.jar`), så som leJOS egna exempelprojekt gör. För över och starta programmet med verktyget `ev3scpupload` i katalogens `bin`: `ev3scpupload -n 10.0.1.1 -r LeJosMotorTest.jar /home/lejos/programs/LeJosMotorTest.jar`. Programmet hamnar då i menyn **Programs** på roboten.
 
-[^kod]: Ändringar jämfört med originalet: stavningen av variablerna `leftWheel` och `rightWheel` är rättad, kommentarerna är vanliga kommentarer i stället för Javadoc-kommentarer, och motorerna och sensorerna stängs med `close` när programmet är klart. Sensorerna läses via `SampleProvider`, se [Sensorer](#sensorer). I `LeJosTest` skapas nu avståndssensorn, som saknades så att programmet inte kompilerade, och det oanvända `EV3`-objektet är borttaget.
-
 [^java8]: leJOS EV3 kör Java 8 på roboten. Därför ska projektet kompileras för Java 8 även om datorn har en nyare JDK.
 
-[^lage]: Metoder som `getDistanceMode()` och `getAmbientMode()` returnerar läget som en `SampleProvider` men byter inte sensorns aktuella läge. Originalet anropade metoden och läste sedan värdet direkt från sensorn. Det fungerade för IR-sensorns avstånd, som är sensorns första läge, men inte för färgsensorns läge för omgivande ljus. Originalet kallade dessutom IR-sensorn för ultraljudssensorn i det här steget.
+[^lage]: Metoder som `getDistanceMode()` och `getAmbientMode()` returnerar läget som en `SampleProvider` men byter inte sensorns aktuella läge.
 
-[^ir]: Originalet beskrev värdet som centimeter. 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver avståndet som mycket ungefärligt. Det effektiva mätområdet är ungefär 5–50 cm. Under området returneras 0 och över det positiv oändlighet.
+[^ir]: 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver avståndet som mycket ungefärligt. Det effektiva mätområdet är ungefär 5–50 cm. Under området returneras 0 och över det positiv oändlighet.
 
-[^gyro]: Exemplet innehåller ingen gyrosensor. Det använder en trycksensor i port 1, en ultraljudssensor i port 2 och en färgsensor i port 3. Ultraljudssensorn mäter avståndet i meter, därför jämförs värdet med 0,2. Originalet angav inte vilken avståndssensor exemplet använde.
+[^gyro]: Exemplet innehåller ingen gyrosensor. Det använder en trycksensor i port 1, en ultraljudssensor i port 2 och en färgsensor i port 3. Ultraljudssensorn mäter avståndet i meter, därför jämförs värdet med 0,2.
 
-[^ev3dev]: Originalet listade länken under rubriken ”Länkar Problem”. ev3dev är ett annat operativsystem för EV3, men anvisningarna om nätverk över USB kan hjälpa även med leJOS.
+[^ev3dev]: ev3dev är ett annat operativsystem för EV3, men anvisningarna om nätverk över USB kan hjälpa även med leJOS.
