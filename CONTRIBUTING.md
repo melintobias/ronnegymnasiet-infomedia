@@ -147,7 +147,15 @@ Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån 
 
 ### Betygsnivåer
 
-Märk en uppgift som ger möjlighet att visa kunnande på C- eller A-nivå med `**C-nivå.**` respektive `**A-nivå.**` först i uppgiftens text, det vill säga i första stycket under uppgiftens rubrik eller först i listpunkten. Märk inte rubriker, eftersom märkningen ändrar rubrikens ankare. Börjar uppgiften med en lista eller ett kodblock står märkningen i ett eget stycke.
+En nivåangivelse har en av tre betydelser. Varje betydelse har en fast märkning.
+
+| Betydelse | Märkning | Används för |
+|-----------|----------|-------------|
+| Möjlighet | `**C-nivå.**`, `**A-nivå.**` | Uppgifter där eleven kan visa kunnande på motsvarande betygsnivå |
+| Krav | `**Krävs för betyget C.**`, `**Krävs för betygen B och A.**` | Det som krävs för ett visst betyg |
+| Frivillig fördjupning | `⭐ **Fördjupning.**` | Uppgifter som eleven gör om tid finns |
+
+Skriv märkningen först i uppgiftens text, det vill säga i första stycket under uppgiftens rubrik eller först i listpunkten. Märk inte rubriker, eftersom märkningen ändrar rubrikens ankare. Börjar uppgiften med en lista eller ett kodblock står märkningen i ett eget stycke. En uppgift som både ger möjlighet på en nivå och är frivillig får båda märkningarna, med nivån först.
 
 ```markdown
 ### Uppgift 6
@@ -155,9 +163,15 @@ Märk en uppgift som ger möjlighet att visa kunnande på C- eller A-nivå med `
 **C-nivå.** Skriv ett program som läser in ett belopp i kronor och …
 
 11. **A-nivå.** Rita ett flödesschema för ett program som …
+
+**A-nivå.** ⭐ **Fördjupning.** Skapa en sida där nya användare kan …
+
+**Krävs för betygen B och A.** Arbeta även i en egen `GameView`-klass.
 ```
 
-Avsluta inledningen i ett dokument med märkta uppgifter med meningen ”Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.”
+Avsluta inledningen i ett dokument med märkta uppgifter med meningen ”Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.” Har dokumentet uppgifter märkta som fördjupning, lägg till ”Uppgifter märkta ⭐ **Fördjupning** är frivilliga.”
+
+En detaljerad kravlista, till exempel de metoder som krävs för olika betyg i [Länkade listor](programmering-2/01-repetition-av-java/lankade-listor.md), får formuleras fritt.
 
 ## Konventioner
 

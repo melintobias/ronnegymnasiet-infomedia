@@ -17,7 +17,7 @@ taggar: [css, lådmodellen, selektorer, validering]
 
 _Webbutveckling 1 · Moment 3 · CSS-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teori
 
@@ -50,7 +50,7 @@ Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett elle
 
 ## Extrauppgift
 
-**C-nivå.**
+**C-nivå.** ⭐ **Fördjupning.**
 
 1. Ladda ner 💻 [projektet css-data.egyweb](https://data.egyweb.se/wu1/css-extra/css-data.egyweb.tar.gz) och packa upp det.[^tar]
 2. Öppna mappen i VS Code.

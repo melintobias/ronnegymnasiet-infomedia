@@ -21,7 +21,7 @@ _Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henri
 
 Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet enligt lärarens instruktioner. Läraren meddelar datum för provet.[^original]
 
-För betyg B–A arbetar du även i en egen `GameView`-klass. Se [MVC och separation av logik](mvc-och-separation-av-logik.md).
+**Krävs för betygen B och A.** Arbeta även i en egen `GameView`-klass. Se [MVC och separation av logik](mvc-och-separation-av-logik.md).
 
 Under provet ska du
 

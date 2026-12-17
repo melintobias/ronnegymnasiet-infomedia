@@ -17,7 +17,7 @@ taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering]
 
 _Programmering 1 · Moment 8 · Grafiskt användargränssnitt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
 
@@ -42,9 +42,9 @@ Gör om [uppgift 3](../06-metoder/uppgifter.md#uppgift-3) i momentet om metoder,
 
 ### Uppgift 3
 
-**A-nivå.** Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-miniräknare).
+**A-nivå.** ⭐ **Fördjupning.** Utgå från [exemplet med miniräknaren](grafiskt-anvandargranssnitt.md#exempel-miniräknare).
 
-**Obs!** Uppgiften tar tid men ger goda kunskaper i att programmera grafiska gränssnitt på avancerad nivå. Gör den bara om du har tid över.
+Uppgiften tar tid men ger goda kunskaper i att programmera grafiska gränssnitt på avancerad nivå.
 
 ![Miniräknaren med en ny sista rad: AC, kvadratrot, x² och likhetstecken. Nollan tar bara en ruta.](../.img/08-grafiskt-anvandargranssnitt/uppgifter-kalkylator.png)
 

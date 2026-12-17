@@ -19,7 +19,7 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Uppgift · [Henrik Bygr
 
 ## Betyg E–D
 
-Om du siktar på betyget E eller D räcker det att redovisa uppgifterna i moment 3, 5 och 6 muntligt:
+**Krävs för betygen E och D.** Redovisa uppgifterna i moment 3, 5 och 6 muntligt:
 
 - [Moment 3: Mallar, sessioner och filhantering](../03-mallar-och-sessioner/README.md)
 - [Moment 5: Databashantering](../05-databashantering/README.md)

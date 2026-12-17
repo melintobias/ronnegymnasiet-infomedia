@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, partials, sessioner, cookies, filhantering, json,
 
 _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
 
@@ -64,7 +64,7 @@ När användaren är inloggad ska ett nytt menyalternativ, Klotterplanket, visas
 
 ### Uppgift 6 · Registrering
 
-**A-nivå.** Gör bara den här uppgiften om du har tid.
+**A-nivå.** ⭐ **Fördjupning.**
 
 Utgå från uppgiften ovan.
 

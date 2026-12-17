@@ -19,7 +19,7 @@ _Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Bedömningsstöd · [
 
 Bedömningsstödet kopplar [genomgången](sakerhet.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
 
-Momentet behövs för att nå betyget C eller A på förmågan att identifiera och förebygga säkerhetsbrister.
+Momentet krävs för betygen C och A på förmågan att identifiera och förebygga säkerhetsbrister.
 
 ## Centralt innehåll i momentet
 

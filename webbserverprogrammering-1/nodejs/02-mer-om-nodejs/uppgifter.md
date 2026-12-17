@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, teckenkodning, loopar, objekt, moduler, json, inl
 
 _Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
 
@@ -106,7 +106,9 @@ Gör bara den här uppgiften om du inte vill göra de svårare uppgifterna nedan
 - Testa användarnamnet och lösenordet från formuläret. Om en användare med rätt lösenord finns i listan eller filen skriver du ut användarens uppgifter, utom lösenordet, i en EJS-vy. Annars skickar du tillbaka användaren till formuläret.
 - Tänk på säkerheten. Tvätta indata och skriv ut med `<%= ... %>`.
 
-#### Frivillig uppgift för bedömning enligt betygskriterierna C–A
+#### Registrering av nya användare
+
+**A-nivå.** ⭐ **Fördjupning.** *I uppgiften kan du visa kunnande på C- och A-nivå.*
 
 - Placera mappen med användarfilen (`www/data/`) utanför `www/public/`, så att filen inte kan nås direkt via webbläsaren.[^public]
 - Bygg vidare på applikationen så att nya användare kan läggas till i JSON-filen via ett registreringsformulär.

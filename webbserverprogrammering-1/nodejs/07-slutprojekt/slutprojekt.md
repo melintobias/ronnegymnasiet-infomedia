@@ -19,13 +19,15 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Uppgift · [Henrik Bygr
 
 ## Betyg E–D
 
-Om du siktar på betyget E eller D räcker det att redovisa uppgifterna i moment 3, 5 och 6 muntligt:
+**Krävs för betygen E och D.** Redovisa uppgifterna i moment 3, 5 och 6 muntligt:
 
 - [Moment 3: Mallar, sessioner och filhantering](../03-mallar-och-sessioner/README.md)
 - [Moment 5: Databashantering](../05-databashantering/README.md)
 - [Moment 6: Node.js, Express och MariaDB](../06-nodejs-och-mariadb/README.md)
 
-De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL. Om du siktar på C–A, eller vill visa dina kunskaper i ett sammanhållet projekt, gör du slutprojektet nedan.
+De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
+
+**Krävs för betygen C och A.** Gör slutprojektet nedan. Du kan också göra det för att visa dina kunskaper i ett sammanhållet projekt.
 
 ## Projektet
 

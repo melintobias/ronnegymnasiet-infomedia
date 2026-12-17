@@ -17,7 +17,7 @@ taggar: [php, include, page-controller, sessioner, cookies, filhantering]
 
 _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
 
@@ -61,7 +61,7 @@ När besökaren är inloggad ska menyalternativet **Klotterplanket** visas. Det 
 
 ### Uppgift 6
 
-**A-nivå.** _Gör den här uppgiften om du har tid._
+**A-nivå.** ⭐ **Fördjupning.**
 
 Utgå från uppgift 5.
 

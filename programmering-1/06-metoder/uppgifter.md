@@ -17,7 +17,7 @@ taggar: [java, metoder, parametrar, array, javadoc]
 
 _Programmering 1 · Moment 6 · Metoder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](metoder.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Använd [genomgången](metoder.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
 
@@ -105,9 +105,9 @@ Använd metoderna från uppgift 7.
 
 ### Uppgift 9
 
-**A-nivå.** *I uppgiften kan du visa kunnande på C- och A-nivå inom planering, begrepp och algoritmer samt i hur du skriver, strukturerar, analyserar och dokumenterar kod.*
+**A-nivå.** ⭐ **Fördjupning.** *I uppgiften kan du visa kunnande på C- och A-nivå inom planering, begrepp och algoritmer samt i hur du skriver, strukturerar, analyserar och dokumenterar kod.*
 
-Gör bara uppgiften om du har tid över. Problemet kommer tillbaka senare i kursen, i momentet Algoritmer.
+Problemet kommer tillbaka senare i kursen, i momentet Algoritmer.
 
 Algoritmen nedan sorterar talen i en array:
 
