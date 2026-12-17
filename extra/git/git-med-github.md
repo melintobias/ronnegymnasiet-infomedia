@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [git, github, versionshantering, terminal, ssh]
+taggar: [git, github, versionshantering, terminal, ssh, conventional-commits]
 ---
 
 # Git med GitHub
@@ -515,6 +515,80 @@ flowchart LR
   R -- "main eller release" --> W[Webbserver]
   D -. "FTP, scp eller push" .-> W
 ```
+
+## Fördjupning om standarder för Git-användning
+
+Git bestämmer inte hur du skriver commitmeddelanden, numrerar versioner eller organiserar grenar. Många projekt följer därför gemensamma standarder, så att historiken blir lätt att läsa och verktyg kan tolka den. Läs projektets `CONTRIBUTING.md` eller motsvarande innan du gör din första commit i någon annans projekt.
+
+### Commitmeddelanden
+
+Börja meddelandet med en kort sammanfattning, helst högst 50 tecken. Lämna en tom rad och förklara sedan i brödtexten varför ändringen behövs. Koden visar redan vad som har ändrats. Skriv sammanfattningen i imperativ, som `Lägg till kontaktsida` i stället för `Lade till kontaktsida`. 📖 [Gits riktlinjer för patchar](https://git-scm.com/docs/SubmittingPatches).
+
+Bryt brödtextens rader vid ungefär 72 tecken och gör varje commit till en avgränsad ändring. En commit som både rättar en bugg och byter färgschema blir svår att granska och att ångra med `git revert`. 📖 [Pro Git om riktlinjer för commits](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project#_commit_guidelines).
+
+Med flera `-m` blir varje värde ett eget stycke. Det första blir sammanfattningen och de följande brödtext:
+
+```bash
+git commit -m "Lägg till kontaktsida" -m "Besökarna saknade ett sätt att nå oss utan att öppna e-postprogrammet."
+```
+
+Utan `-m` öppnar Git textredigeraren som du har valt med `core.editor`. 📖 [git commit](https://git-scm.com/docs/git-commit).
+
+### Conventional Commits
+
+📖 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) är en spridd standard för hur commitmeddelanden ska se ut. Sammanfattningen inleds med en typ och kan ha ett scope inom parentes som anger vilken del av projektet ändringen gäller:
+
+```text
+<typ>[(scope)][!]: <beskrivning>
+
+[brödtext]
+
+[sidfötter]
+```
+
+| Typ | Används för |
+| --- | --- |
+| `feat` | En ny funktion. |
+| `fix` | En rättad bugg. |
+| `docs` | Ändringar som bara gäller dokumentationen. |
+| `style` | Formatering som inte ändrar kodens betydelse. |
+| `refactor` | Omstrukturerad kod som fungerar som tidigare. |
+| `perf` | Bättre prestanda. |
+| `test` | Nya eller rättade tester. |
+| `build`, `ci` och `chore` | Byggverktyg, automatiska kontroller och övrigt underhåll. |
+
+Standarden kräver bara `feat` och `fix`. Övriga typer är rekommendationer. Ett `!` efter typen eller sidfoten `BREAKING CHANGE:` markerar en ändring som inte är bakåtkompatibel, till exempel ett API som har bytt namn på ett fält.
+
+```text
+feat(kontakt): lägg till formulär för nyhetsbrev
+fix(meny): visa menyn på smala skärmar
+docs: beskriv installationen i README.md
+feat(api)!: byt namn på fältet email till epost
+```
+
+Eftersom meddelandena följer ett fast mönster kan verktyg skapa en ändringslogg automatiskt och kontrollera meddelandena innan de sparas. Det här kursmaterialet skrivs själv enligt Conventional Commits; se [`Commits`](../../CONTRIBUTING.md#commits) i `CONTRIBUTING.md`.
+
+### Versionsnummer och taggar
+
+Conventional Commits är anpassat till 📖 [Semantisk versionshantering](https://semver.org/) (SemVer), där ett versionsnummer har formen `MAJOR.MINOR.PATCH`, till exempel `1.4.2`. En `fix` ger en ny PATCH-version, en `feat` en ny MINOR-version och en ändring som inte är bakåtkompatibel en ny MAJOR-version.
+
+Märk en publicerad version med en tagg. Prefixet `v` är vanligt men ingår inte i själva versionsnumret.
+
+```bash
+git tag -a v1.4.2 -m "Version 1.4.2"
+git push origin v1.4.2
+```
+
+`git push` skickar inte taggar om du inte anger dem. 📖 [git tag](https://git-scm.com/docs/git-tag) och 📖 [Pro Git om taggar](https://git-scm.com/book/en/v2/Git-Basics-Tagging).
+
+### Strategier för grenar
+
+Modellen med `main` och `dev` i [Arbetsflöden med grenar](#arbetsflöden-med-grenar) liknar 🌐 [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/), som Vincent Driessen beskrev 2010. Git Flow har också särskilda grenar för releaser och snabbrättningar. År 2020 lade Driessen till att team som levererar kontinuerligt, till exempel webbappar, hellre bör välja ett enklare arbetsflöde.
+
+- I 📖 [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) skapar du en gren från `main` för varje ändring, öppnar en pull request och slår ihop grenen med `main` när ändringen har granskats.
+- I 🌐 [trunkbaserad utveckling](https://trunkbaseddevelopment.com/) arbetar alla mot samma huvudgren. Eventuella sidogrenar lever högst ett par dagar.
+
+Det finns ingen allmän standard för hur grenar namnges. Många projekt skriver dem med gemener och bindestreck och inleder med samma typer som i Conventional Commits, till exempel `feat/kontaktsida` eller `fix/trasig-meny`.
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
