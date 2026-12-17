@@ -274,6 +274,7 @@ sammanslagningscommit
 SDHL
 SDXC
 sekelskiftesår
+sel
 selektor
 selektorer
 selektorerna
