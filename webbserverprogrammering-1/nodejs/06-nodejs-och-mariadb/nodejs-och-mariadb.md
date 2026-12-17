@@ -586,13 +586,21 @@ app.post('/api/posts', async (req, res) => {
     return res.status(400).json({ error: 'uid och post_txt krävs.' });
   }
 
-  const sql = 'INSERT INTO post (uid, post_txt, date) VALUES (?, ?, NOW())';
-  const [result] = await pool.execute(sql, [uid, post_txt.trim()]);
+  try {
+    const sql = 'INSERT INTO post (uid, post_txt, date) VALUES (?, ?, NOW())';
+    const [result] = await pool.execute(sql, [uid, post_txt.trim()]);
 
-  res.status(201).json({
-    message: 'Inlägg skapat',
-    pid: result.insertId
-  });
+    res.status(201).json({
+      message: 'Inlägg skapat',
+      pid: result.insertId
+    });
+  } catch (err) {
+    // Användaren finns inte (främmande nyckel)
+    if (err.code === 'ER_NO_REFERENCED_ROW_2') {
+      return res.status(400).json({ error: 'Användaren finns inte.' });
+    }
+    throw err;
+  }
 });
 
 // READ – hämtar alla inlägg (GET /api/posts)
