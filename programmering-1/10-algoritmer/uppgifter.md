@@ -107,7 +107,7 @@ public class AlgorithmTest {
 
 ### Uppgift 5
 
-**A-nivå.** Jämför tidskomplexiteten för urvalssortering och bubbelsortering. Utgå från koden i [Tidskomplexitet](algoritmer.md#tidskomplexitet) och mät hur lång tid de båda metoderna tar för samma array.
+**A-nivå.** Jämför tidskomplexiteten för urvalssortering och bubbelsortering. Utgå från koden i [Tidskomplexitet](algoritmer.md#tidskomplexitet) och mät hur lång tid de båda metoderna tar för samma osorterade tal. Ge varje metod en egen kopia av arrayen, eftersom metoderna sorterar den array de får.
 
 ## Läs mer
 
