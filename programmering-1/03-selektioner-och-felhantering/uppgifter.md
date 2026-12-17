@@ -65,7 +65,7 @@ Utgå från [exemplet med division](selektioner-och-felhantering.md#exempel-divi
 
 ### Uppgift 3
 
-Skriv ett program som läser in en ålder. Om åldern är mellan 35 och 50 år ska programmet skriva ut ”Medelålders”. Annars ska det skriva ut ”Du är inte medelålders”.
+Skriv ett program som läser in en ålder. Om åldern är från och med 35 till och med 50 år ska programmet skriva ut ”Medelålders”. Annars ska det skriva ut ”Du är inte medelålders”.
 
 ### Uppgift 4
 
