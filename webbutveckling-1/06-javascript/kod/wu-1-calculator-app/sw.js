@@ -51,25 +51,26 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Svarar med filen från cachen och uppdaterar cachen från servern
+// Hämtar filen från servern och uppdaterar cachen. Utan nätverk används cachen.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
     return;
   }
   event.respondWith(
     caches.open(cacheKey).then(async (cache) => {
-      const cached = await cache.match(event.request);
-      const fromNetwork = fetch(event.request).then((response) => {
+      try {
+        const response = await fetch(event.request);
         if (response.ok) {
-          cache.put(event.request, response.clone());
+          await cache.put(event.request, response.clone());
         }
         return response;
-      });
-      if (cached) {
-        event.waitUntil(fromNetwork.catch(() => {}));
-        return cached;
+      } catch (error) {
+        const cached = await cache.match(event.request);
+        if (cached) {
+          return cached;
+        }
+        throw error;
       }
-      return fromNetwork;
     }),
   );
 });
