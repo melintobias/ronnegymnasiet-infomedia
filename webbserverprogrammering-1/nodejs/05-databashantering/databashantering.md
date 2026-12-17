@@ -237,7 +237,7 @@ Felix (`fefe`) finns inte med i resultatet. Hans `uid` finns inte i tabellen `po
 
 ### Fler exempel med JOIN
 
-Hämta alla användare och deras inlägg i databasen `egytalk`:
+Hämta alla användare som har skrivit inlägg, tillsammans med inläggen, i databasen `egytalk`. Användare utan inlägg kommer inte med, se [`LEFT JOIN och RIGHT JOIN`](#left-join-och-right-join).
 
 ```sql
 SELECT * FROM user JOIN post ON user.uid = post.uid;
