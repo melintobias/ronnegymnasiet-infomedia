@@ -10,11 +10,11 @@
         <label for="ln">Efternamn</label>
         <input id="ln" type="text" name="surname" required>
 
-        <label for="usr">Användarnamn</label>
-        <input id="usr" type="text" name="user" required>
+        <label for="username">Användarnamn</label>
+        <input id="username" type="text" name="username" required>
 
-        <label for="pwd">Lösenord</label>
-        <input id="pwd" type="password" name="pwd" required>
+        <label for="password">Lösenord</label>
+        <input id="password" type="password" name="password" required>
 
         <input type="submit" value="Skapa konto">
     </form>
