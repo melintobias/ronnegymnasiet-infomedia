@@ -418,6 +418,7 @@ Det finns många AI-tillägg till utvecklingsmiljöer. De är mycket användbara
 - 📖 [GitHub Copilot](https://docs.github.com/en/copilot), även 🌐 [för Eclipse](https://marketplace.eclipse.org/content/github-copilot)
 - 🌐 [Google Antigravity](https://antigravity.google/), en egen utvecklingsmiljö med inbyggda AI-agenter[^ai-tillagg]
 - 🌐 [Devin Desktop](https://devin.ai/desktop), tidigare Windsurf och Codeium
+- 🌐 [T3 Code](https://t3.codes/), ett kostnadsfritt program med öppen källkod som styr AI-agenter som Claude Code och Codex från ett gemensamt gränssnitt. Minst en agent måste vara installerad och inloggad. 🌐 [T3 Code på GitHub](https://github.com/pingdotgg/t3code).
 
 **Använd dem med försiktighet i början.** Verktygen föreslår hela tiden färdig kod, och det kan hämma lärandet. Det är just att skriva koden själv som ger dig förståelsen. Låt inte AI göra det du ska göra.
 
