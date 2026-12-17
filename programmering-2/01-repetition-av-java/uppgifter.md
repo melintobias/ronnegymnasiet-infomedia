@@ -37,7 +37,7 @@ Programmet ska hantera division med noll och tala om det för användaren. Anvä
 
 ## Uppgift 4
 
-Skriv ett program som läser in en ålder. Om åldern ligger mellan 35 och 50 år ska ”Medelålder” skrivas ut. Annars ska ”Du är inte i medelåldern” skrivas ut.
+Skriv ett program som läser in en ålder. Om åldern är från och med 35 till och med 50 år ska ”Medelålders” skrivas ut. Annars ska ”Du är inte medelålders” skrivas ut.
 
 ## Uppgift 5
 
