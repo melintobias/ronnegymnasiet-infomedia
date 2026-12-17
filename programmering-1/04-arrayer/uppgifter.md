@@ -65,9 +65,11 @@ public class ArraySort {
 
 Se till att
 
-1. talen med index 0 och 1 byter plats.
+1. talen med index 0 och 1 byter plats. Gör den här punkten för sig.
 2. talen med index 0 och 1 byter plats om talet med index 1 är mindre än talet med index 0.
 3. talen med index 1 och 2 byter plats om talet med index 2 är mindre än talet med index 1.
+
+Utgå från den ursprungliga arrayen i punkt 2 och gör sedan punkt 3 i samma program. Punkterna är början på en bubbelsortering.
 
 ### Uppgift 3
 
