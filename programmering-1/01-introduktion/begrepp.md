@@ -42,7 +42,7 @@ Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som friv
 - Indentering
 - Teckentabell: vad är en teckentabell?
 
-## Moment 3
+## Moment 2
 
 - Selektionssatser: `if-else`, `switch`
 - Villkor
@@ -51,16 +51,16 @@ Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som friv
 - Datatypen `boolean`
 - Felhantering: `try-catch`, debugger
 
-## Moment 4
+## Moment 3
 
 - Array (vektor, matris, fält): vad är det?
 - Byta plats på två element (swap)
 
-## Moment 5
+## Moment 4
 
 - Repetitionssatser: `while`, `for`, `do-while`
 
-## Moment 6
+## Moment 5
 
 - Metod
 - Parameter och argument
@@ -70,7 +70,7 @@ Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som friv
 - Referens
 - Kommentarer och dokumentation
 
-## Moment 7
+## Moment 6
 
 - Klass
 - Objekt, instans av en klass
@@ -81,12 +81,12 @@ Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som friv
 - Arv
 - Klassdiagram
 
-## Moment 8
+## Moment 7
 
 - Grafiskt användargränssnitt (GUI)
 - Swing
 
-## Moment 9
+## Moment 8
 
 - Datastrukturer: vad är det?
 - `ArrayList`
@@ -94,7 +94,7 @@ Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som friv
 - Stack
 - Kö (queue)
 
-## Moment 10
+## Moment 9
 
 - Algoritm
 - Linjär sökning

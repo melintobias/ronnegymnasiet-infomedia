@@ -57,7 +57,7 @@ if (light.value() >= THRESHOLD) {
 
 ### Uppgift 4
 
-**C-nivå.** Gör [Miniprojekt 3.1](../../programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md) om linjeföljning med PID. Visa upp och förklara hur PID-regulatorn fungerar.
+**C-nivå.** Gör [Miniprojekt 3.1](../../programmering-1/06-klasser-och-objekt/miniprojekt-3-1.md) om linjeföljning med PID. Visa upp och förklara hur PID-regulatorn fungerar.
 
 ## Läs mer
 

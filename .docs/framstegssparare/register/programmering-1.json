@@ -831,16 +831,16 @@
     },
     {
       "id": "programmering-1/03-selektioner-och-felhantering",
-      "titel": "3 · Selektioner och felhantering",
+      "titel": "2 · Selektioner och felhantering",
       "typ": "Moment",
-      "repofil": "programmering-1/03-selektioner-och-felhantering/README.md",
+      "repofil": "programmering-1/02-selektioner-och-felhantering/README.md",
       "barn": [
         {
           "id": "programmering-1/03-selektioner-och-felhantering/formagor-och-innehall-for-selektioner-och-felhantering",
           "titel": "Förmågor och innehåll för selektioner och felhantering",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/formagor-och-innehall.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -853,14 +853,14 @@
           "titel": "miniprojekt-2-2",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/kod/miniprojekt-2-2/"
+          "repofil": "programmering-1/02-selektioner-och-felhantering/kod/miniprojekt-2-2/"
         },
         {
           "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2-2",
           "titel": "Miniprojekt 2.2",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2-2.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/miniprojekt-2-2.md",
           "källor": [
             {
               "titel": "Original: Miniprojekt 2.2",
@@ -881,7 +881,7 @@
           "titel": "Miniprojekt 2",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/miniprojekt-2.md",
           "barn": [
             {
               "id": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2/miniprojekt-1-1",
@@ -896,7 +896,7 @@
           "titel": "Villkorssatser i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/selektioner-och-felhantering.md",
           "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
         },
         {
@@ -904,7 +904,7 @@
           "titel": "Selektioner och felhantering",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/selektioner-och-felhantering.md",
           "källor": [
             {
               "titel": "Original: Selektioner och felhantering",
@@ -931,7 +931,7 @@
           "titel": "Uppgifter om selektioner och felhantering",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/uppgifter.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -963,7 +963,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/README.md"
             }
           ]
         },
@@ -990,7 +990,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/README.md"
             }
           ]
         },
@@ -1010,11 +1010,11 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/selektioner-och-felhantering.md"
             }
           ]
         },
@@ -1034,7 +1034,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/README.md"
             }
           ]
         },
@@ -1054,11 +1054,11 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/README.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/README.md"
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md"
+              "fil": "programmering-1/02-selektioner-och-felhantering/selektioner-och-felhantering.md"
             }
           ]
         },
@@ -1067,7 +1067,7 @@
           "titel": "Miniprojekt",
           "typ": "Resurs",
           "läge": "i-repot",
-          "repofil": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/miniprojekt-2.md",
           "hänvisning": "programmering-1/03-selektioner-och-felhantering/miniprojekt-2",
           "källor": [
             {
@@ -1099,7 +1099,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering.md",
+          "repofil": "programmering-1/02-selektioner-och-felhantering/selektioner-och-felhantering.md",
           "hänvisning": "programmering-1/03-selektioner-och-felhantering/selektioner-och-felhantering"
         }
       ],
@@ -1112,16 +1112,16 @@
     },
     {
       "id": "programmering-1/04-arrayer",
-      "titel": "4 · Arrayer",
+      "titel": "3 · Arrayer",
       "typ": "Moment",
-      "repofil": "programmering-1/04-arrayer/README.md",
+      "repofil": "programmering-1/03-arrayer/README.md",
       "barn": [
         {
           "id": "programmering-1/04-arrayer/arrayer-i-korthet",
           "titel": "Arrayer i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/04-arrayer/arrayer.md",
+          "repofil": "programmering-1/03-arrayer/arrayer.md",
           "hänvisning": "programmering-1/04-arrayer/arrayer"
         },
         {
@@ -1129,7 +1129,7 @@
           "titel": "Arrayer",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/04-arrayer/arrayer.md",
+          "repofil": "programmering-1/03-arrayer/arrayer.md",
           "källor": [
             {
               "titel": "Original: Arrayer",
@@ -1142,7 +1142,7 @@
           "titel": "Förmågor och innehåll för arrayer",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/04-arrayer/formagor-och-innehall.md",
+          "repofil": "programmering-1/03-arrayer/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -1155,7 +1155,7 @@
           "titel": "Uppgifter om arrayer",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/04-arrayer/uppgifter.md",
+          "repofil": "programmering-1/03-arrayer/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -1187,7 +1187,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/04-arrayer/README.md"
+              "fil": "programmering-1/03-arrayer/README.md"
             }
           ]
         },
@@ -1207,7 +1207,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/04-arrayer/README.md"
+              "fil": "programmering-1/03-arrayer/README.md"
             }
           ]
         },
@@ -1227,7 +1227,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/04-arrayer/README.md"
+              "fil": "programmering-1/03-arrayer/README.md"
             }
           ]
         },
@@ -1246,7 +1246,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/04-arrayer/arrayer.md",
+          "repofil": "programmering-1/03-arrayer/arrayer.md",
           "hänvisning": "programmering-1/04-arrayer/arrayer"
         }
       ],
@@ -1259,16 +1259,16 @@
     },
     {
       "id": "programmering-1/05-repetitionssatser",
-      "titel": "5 · Repetitionssatser",
+      "titel": "4 · Repetitionssatser",
       "typ": "Moment",
-      "repofil": "programmering-1/05-repetitionssatser/README.md",
+      "repofil": "programmering-1/04-repetitionssatser/README.md",
       "barn": [
         {
           "id": "programmering-1/05-repetitionssatser/formagor-och-innehall-for-repetitionssatser",
           "titel": "Förmågor och innehåll för repetitionssatser",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/05-repetitionssatser/formagor-och-innehall.md",
+          "repofil": "programmering-1/04-repetitionssatser/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -1281,7 +1281,7 @@
           "titel": "Repetitionssatser i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser.md",
+          "repofil": "programmering-1/04-repetitionssatser/repetitionssatser.md",
           "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
         },
         {
@@ -1289,7 +1289,7 @@
           "titel": "Repetitionssatser",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser.md",
+          "repofil": "programmering-1/04-repetitionssatser/repetitionssatser.md",
           "källor": [
             {
               "titel": "Original: Repetitionssatser",
@@ -1310,7 +1310,7 @@
           "titel": "Uppgifter om repetitionssatser",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/05-repetitionssatser/uppgifter.md",
+          "repofil": "programmering-1/04-repetitionssatser/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -1342,7 +1342,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/05-repetitionssatser/README.md"
+              "fil": "programmering-1/04-repetitionssatser/README.md"
             }
           ]
         },
@@ -1362,7 +1362,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/05-repetitionssatser/README.md"
+              "fil": "programmering-1/04-repetitionssatser/README.md"
             }
           ]
         },
@@ -1382,7 +1382,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/05-repetitionssatser/README.md"
+              "fil": "programmering-1/04-repetitionssatser/README.md"
             }
           ]
         },
@@ -1401,7 +1401,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/05-repetitionssatser/repetitionssatser.md",
+          "repofil": "programmering-1/04-repetitionssatser/repetitionssatser.md",
           "hänvisning": "programmering-1/05-repetitionssatser/repetitionssatser"
         }
       ],
@@ -1414,16 +1414,16 @@
     },
     {
       "id": "programmering-1/06-metoder",
-      "titel": "6 · Metoder",
+      "titel": "5 · Metoder",
       "typ": "Moment",
-      "repofil": "programmering-1/06-metoder/README.md",
+      "repofil": "programmering-1/05-metoder/README.md",
       "barn": [
         {
           "id": "programmering-1/06-metoder/formagor-och-innehall-for-metoder",
           "titel": "Förmågor och innehåll för metoder",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/06-metoder/formagor-och-innehall.md",
+          "repofil": "programmering-1/05-metoder/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -1436,7 +1436,7 @@
           "titel": "Metoder i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/06-metoder/metoder.md",
+          "repofil": "programmering-1/05-metoder/metoder.md",
           "hänvisning": "programmering-1/06-metoder/metoder"
         },
         {
@@ -1444,7 +1444,7 @@
           "titel": "Metoder",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/06-metoder/metoder.md",
+          "repofil": "programmering-1/05-metoder/metoder.md",
           "källor": [
             {
               "titel": "Original: Metoder",
@@ -1457,7 +1457,7 @@
           "titel": "Uppgifter om metoder",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/06-metoder/uppgifter.md",
+          "repofil": "programmering-1/05-metoder/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -1489,7 +1489,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/06-metoder/README.md"
+              "fil": "programmering-1/05-metoder/README.md"
             }
           ]
         },
@@ -1509,7 +1509,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/06-metoder/README.md"
+              "fil": "programmering-1/05-metoder/README.md"
             }
           ]
         },
@@ -1529,7 +1529,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/06-metoder/README.md"
+              "fil": "programmering-1/05-metoder/README.md"
             }
           ]
         },
@@ -1549,7 +1549,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/06-metoder/README.md"
+              "fil": "programmering-1/05-metoder/README.md"
             }
           ]
         },
@@ -1569,7 +1569,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/06-metoder/README.md"
+              "fil": "programmering-1/05-metoder/README.md"
             }
           ]
         },
@@ -1588,7 +1588,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/06-metoder/metoder.md",
+          "repofil": "programmering-1/05-metoder/metoder.md",
           "hänvisning": "programmering-1/06-metoder/metoder"
         }
       ],
@@ -1601,16 +1601,16 @@
     },
     {
       "id": "programmering-1/07-klasser-och-objekt",
-      "titel": "7 · Klasser och objekt",
+      "titel": "6 · Klasser och objekt",
       "typ": "Moment",
-      "repofil": "programmering-1/07-klasser-och-objekt/README.md",
+      "repofil": "programmering-1/06-klasser-och-objekt/README.md",
       "barn": [
         {
           "id": "programmering-1/07-klasser-och-objekt/formagor-och-innehall-for-klasser-och-objekt",
           "titel": "Förmågor och innehåll för klasser och objekt",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/formagor-och-innehall.md",
+          "repofil": "programmering-1/06-klasser-och-objekt/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -1623,7 +1623,7 @@
           "titel": "Klasser och objekt i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+          "repofil": "programmering-1/06-klasser-och-objekt/klasser-och-objekt.md",
           "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
         },
         {
@@ -1631,7 +1631,7 @@
           "titel": "Klasser och objekt",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+          "repofil": "programmering-1/06-klasser-och-objekt/klasser-och-objekt.md",
           "källor": [
             {
               "titel": "Original: Klasser och objekt",
@@ -1674,14 +1674,14 @@
           "titel": "line-following",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/kod/line-following/README.md"
+          "repofil": "programmering-1/06-klasser-och-objekt/kod/line-following/README.md"
         },
         {
           "id": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1",
           "titel": "Miniprojekt 3.1",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md",
+          "repofil": "programmering-1/06-klasser-och-objekt/miniprojekt-3-1.md",
           "källor": [
             {
               "titel": "Original: Miniprojekt 3.1",
@@ -1721,7 +1721,7 @@
                 },
                 {
                   "titel": "Hänvisning i materialet",
-                  "fil": "programmering-1/07-klasser-och-objekt/miniprojekt-3-1.md"
+                  "fil": "programmering-1/06-klasser-och-objekt/miniprojekt-3-1.md"
                 }
               ]
             },
@@ -1738,7 +1738,7 @@
           "titel": "Uppgifter om klasser och objekt",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/07-klasser-och-objekt/uppgifter.md",
+          "repofil": "programmering-1/06-klasser-och-objekt/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -1782,7 +1782,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+              "fil": "programmering-1/06-klasser-och-objekt/README.md"
             }
           ]
         },
@@ -1802,7 +1802,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+              "fil": "programmering-1/06-klasser-och-objekt/README.md"
             }
           ]
         },
@@ -1822,7 +1822,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/07-klasser-och-objekt/README.md"
+              "fil": "programmering-1/06-klasser-och-objekt/README.md"
             }
           ]
         },
@@ -1841,7 +1841,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/07-klasser-och-objekt/klasser-och-objekt.md",
+          "repofil": "programmering-1/06-klasser-och-objekt/klasser-och-objekt.md",
           "hänvisning": "programmering-1/07-klasser-och-objekt/klasser-och-objekt"
         }
       ],
@@ -1854,16 +1854,16 @@
     },
     {
       "id": "programmering-1/08-grafiskt-anvandargranssnitt",
-      "titel": "8 · Grafiskt användargränssnitt",
+      "titel": "7 · Grafiskt användargränssnitt",
       "typ": "Moment",
-      "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md",
+      "repofil": "programmering-1/07-grafiskt-anvandargranssnitt/README.md",
       "barn": [
         {
           "id": "programmering-1/08-grafiskt-anvandargranssnitt/formagor-och-innehall-for-grafiskt-anvandargranssnitt",
           "titel": "Förmågor och innehåll för grafiskt användargränssnitt",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/formagor-och-innehall.md",
+          "repofil": "programmering-1/07-grafiskt-anvandargranssnitt/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -1876,7 +1876,7 @@
           "titel": "GUI med Java i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
+          "repofil": "programmering-1/07-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
           "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
         },
         {
@@ -1884,7 +1884,7 @@
           "titel": "Grafiskt användargränssnitt",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
+          "repofil": "programmering-1/07-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
           "källor": [
             {
               "titel": "Original: Grafiskt användargränssnitt",
@@ -1897,7 +1897,7 @@
           "titel": "Uppgifter om grafiskt användargränssnitt",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/uppgifter.md",
+          "repofil": "programmering-1/07-grafiskt-anvandargranssnitt/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -1941,7 +1941,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md"
+              "fil": "programmering-1/07-grafiskt-anvandargranssnitt/README.md"
             }
           ]
         },
@@ -1961,7 +1961,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/08-grafiskt-anvandargranssnitt/README.md"
+              "fil": "programmering-1/07-grafiskt-anvandargranssnitt/README.md"
             }
           ]
         },
@@ -1980,7 +1980,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
+          "repofil": "programmering-1/07-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md",
           "hänvisning": "programmering-1/08-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt"
         }
       ],
@@ -1993,16 +1993,16 @@
     },
     {
       "id": "programmering-1/09-datastrukturer",
-      "titel": "9 · Datastrukturer",
+      "titel": "8 · Datastrukturer",
       "typ": "Moment",
-      "repofil": "programmering-1/09-datastrukturer/README.md",
+      "repofil": "programmering-1/08-datastrukturer/README.md",
       "barn": [
         {
           "id": "programmering-1/09-datastrukturer/datastrukturer-i-korthet",
           "titel": "Datastrukturer i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/09-datastrukturer/datastrukturer.md",
+          "repofil": "programmering-1/08-datastrukturer/datastrukturer.md",
           "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
         },
         {
@@ -2010,7 +2010,7 @@
           "titel": "Datastrukturer",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/09-datastrukturer/datastrukturer.md",
+          "repofil": "programmering-1/08-datastrukturer/datastrukturer.md",
           "källor": [
             {
               "titel": "Original: Datastrukturer",
@@ -2037,7 +2037,7 @@
           "titel": "Förmågor och innehåll för datastrukturer",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/09-datastrukturer/formagor-och-innehall.md",
+          "repofil": "programmering-1/08-datastrukturer/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -2050,7 +2050,7 @@
           "titel": "Uppgifter om datastrukturer",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/09-datastrukturer/uppgifter.md",
+          "repofil": "programmering-1/08-datastrukturer/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -2082,7 +2082,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/09-datastrukturer/README.md"
+              "fil": "programmering-1/08-datastrukturer/README.md"
             }
           ]
         },
@@ -2102,7 +2102,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/09-datastrukturer/README.md"
+              "fil": "programmering-1/08-datastrukturer/README.md"
             }
           ]
         },
@@ -2122,7 +2122,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/09-datastrukturer/README.md"
+              "fil": "programmering-1/08-datastrukturer/README.md"
             }
           ]
         },
@@ -2141,7 +2141,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/09-datastrukturer/datastrukturer.md",
+          "repofil": "programmering-1/08-datastrukturer/datastrukturer.md",
           "hänvisning": "programmering-1/09-datastrukturer/datastrukturer"
         }
       ],
@@ -2154,16 +2154,16 @@
     },
     {
       "id": "programmering-1/10-algoritmer",
-      "titel": "10 · Algoritmer",
+      "titel": "9 · Algoritmer",
       "typ": "Moment",
-      "repofil": "programmering-1/10-algoritmer/README.md",
+      "repofil": "programmering-1/09-algoritmer/README.md",
       "barn": [
         {
           "id": "programmering-1/10-algoritmer/algoritmer-i-korthet",
           "titel": "Algoritmer i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/10-algoritmer/algoritmer.md",
+          "repofil": "programmering-1/09-algoritmer/algoritmer.md",
           "hänvisning": "programmering-1/10-algoritmer/algoritmer"
         },
         {
@@ -2171,7 +2171,7 @@
           "titel": "Algoritmer",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/10-algoritmer/algoritmer.md",
+          "repofil": "programmering-1/09-algoritmer/algoritmer.md",
           "källor": [
             {
               "titel": "Original: Algoritmer",
@@ -2203,7 +2203,7 @@
                 },
                 {
                   "titel": "Hänvisning i materialet",
-                  "fil": "programmering-1/10-algoritmer/algoritmer.md"
+                  "fil": "programmering-1/09-algoritmer/algoritmer.md"
                 }
               ]
             }
@@ -2214,7 +2214,7 @@
           "titel": "Förmågor och innehåll för algoritmer",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/10-algoritmer/formagor-och-innehall.md",
+          "repofil": "programmering-1/09-algoritmer/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Original: Förmågor och innehåll",
@@ -2227,7 +2227,7 @@
           "titel": "Övningar på sökning och sortering",
           "typ": "Övning",
           "läge": "i-repot",
-          "repofil": "programmering-1/10-algoritmer/ovningar.md",
+          "repofil": "programmering-1/09-algoritmer/ovningar.md",
           "källor": [
             {
               "titel": "Original: Övningar på sökning och sortering",
@@ -2248,7 +2248,7 @@
           "titel": "Uppgifter om algoritmer",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/10-algoritmer/uppgifter.md",
+          "repofil": "programmering-1/09-algoritmer/uppgifter.md",
           "källor": [
             {
               "titel": "Original: Uppgifter",
@@ -2279,7 +2279,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/10-algoritmer/algoritmer.md",
+          "repofil": "programmering-1/09-algoritmer/algoritmer.md",
           "hänvisning": "programmering-1/10-algoritmer/algoritmer"
         }
       ],

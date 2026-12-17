@@ -17,7 +17,7 @@ taggar: [java, objektorientering, klasser, gränssnitt, polymorfism, javadoc]
 
 _Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Börja med att repetera [grundläggande objektorienterad programmering från Programmering 1](../../programmering-1/07-klasser-och-objekt/klasser-och-objekt.md).
+Börja med att repetera [grundläggande objektorienterad programmering från Programmering 1](../../programmering-1/06-klasser-och-objekt/klasser-och-objekt.md).
 
 ## Repetition av grundläggande OOP
 
