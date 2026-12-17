@@ -1112,7 +1112,10 @@ def authenticate_user(user_name, password):
     db = get_db()
     try:
         cursor = db.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM user WHERE username = %s", (user_name,))
+        cursor.execute(
+            "SELECT uid, firstname AS firstName, surname AS surName, username AS userName, password FROM user WHERE username = %s",
+            (user_name,),
+        )
         user = cursor.fetchone()
     finally:
         db.close()
@@ -1166,7 +1169,10 @@ def get_user_from_cookie(token):
     db = get_db()
     try:
         cursor = db.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM user WHERE uid = %s", (decoded_jwt["uid"],))
+        cursor.execute(
+            "SELECT uid, firstname AS firstName, surname AS surName, username AS userName, password FROM user WHERE uid = %s",
+            (decoded_jwt["uid"],),
+        )
         user = cursor.fetchone()
     finally:
         db.close()
