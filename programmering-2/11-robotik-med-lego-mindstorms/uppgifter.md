@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [java, robotik, lejos, lego-mindstorms, ev3, sensorer, pid]
+taggar: [java, robotik, ev3dev, lego-mindstorms, ev3, sensorer, pid]
 ---
 
 # Uppgifter i robotik med Lego Mindstorms
@@ -30,7 +30,7 @@ Läs [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) innan du bör
 
 ### Uppgift 1
 
-Gör klart exemplen i genomgången. Visa upp och förklara hur koden i exemplet [Undvik hinder genom att mäta avståndet](robotik-med-lego-mindstorms.md#undvik-hinder-genom-att-mäta-avståndet) fungerar.
+Gör klart exemplen i genomgången. Visa upp och förklara hur koden i exemplet [Undvik hinder genom att mäta avståndet](robotik-med-lego-mindstorms.md#undvik-hinder) fungerar.
 
 ### Uppgift 2
 
@@ -47,13 +47,10 @@ Testa ljussensorn på olika underlag och se vilka värden den ger. Använd läge
 Skissen visar de delar du behöver. Byt `THRESHOLD` mot ett gränsvärde som du har mätt fram.[^skiss]
 
 ```java
-EV3ColorSensor colorSensor = new EV3ColorSensor(SensorPort.S3);
-SampleProvider light = colorSensor.getAmbientMode();
-float[] colorSample = new float[light.sampleSize()];
+Ev3.Sensor light = new Ev3.Sensor(3, "color", "COL-AMBIENT");
 
 // I while-loopen
-light.fetchSample(colorSample, 0);
-if (colorSample[0] >= THRESHOLD) {
+if (light.value() >= THRESHOLD) {
     // Stanna roboten.
 }
 ```
@@ -66,6 +63,6 @@ if (colorSample[0] >= THRESHOLD) {
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^lage]: Läget för omgivande ljus, `getAmbientMode()`, mäter ljuset runt sensorn. Rödljusläget, `getRedMode()`, mäter i stället hur mycket rött ljus underlaget reflekterar och fungerar ofta bättre för att upptäcka en svart linje. 📖 [API-dokumentationen för EV3ColorSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3ColorSensor.html) beskriver lägena.
+[^lage]: Läget för omgivande ljus, `COL-AMBIENT`, mäter ljuset runt sensorn i procent. Läget för reflekterat ljus, `COL-REFLECT`, mäter i stället hur mycket rött ljus underlaget reflekterar och fungerar ofta bättre för att upptäcka en svart linje. 📖 [Mätlägen för EV3](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html) beskriver lägena. I leJOS hette lägena `getAmbientMode()` och `getRedMode()`.
 
-[^skiss]: Originalet läste värdet direkt från sensorn med `colorSensor.fetchSample(colorSample, 0)` efter anropet `colorSensor.getAmbientMode()` och använde en array med tre platser. Anropet byter inte sensorns läge, så skissen läser i stället från den `SampleProvider` som metoden returnerar. Arrayens storlek hämtas med `sampleSize()`. Se även fotnoten om lägen i [genomgången](robotik-med-lego-mindstorms.md#sensorer).
+[^skiss]: I leJOS lästes värdet med `fetchSample()` från den `SampleProvider` som `getAmbientMode()` returnerade. Med ev3dev anger du läget när du skapar `Ev3.Sensor`, och `value()` läser ett värde i taget. Se även fotnoten om lägen i [genomgången](robotik-med-lego-mindstorms.md#sensorer).

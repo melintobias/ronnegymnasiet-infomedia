@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [java, lejos, ev3, robotprogrammering, pid, linjeföljning]
+taggar: [java, ev3dev, ev3, robotprogrammering, pid, linjeföljning]
 ---
 
 # Miniprojekt 3.1
@@ -19,7 +19,7 @@ _Programmering 1 · Moment 7 · Klasser och objekt · Uppgift · [Henrik Bygren]
 
 **Linjeföljning (line following) är ett klassiskt robotproblem och aktuellt med tanke på all forskning om självkörande fordon. Målet är att roboten ska följa en svart linje så mjukt som möjligt.**
 
-Projektet kräver en LEGO Mindstorms EV3 med leJOS och en färgsensor. Se [leJOS med LEGO Mindstorms EV3](../01-introduktion/lejos-med-lego-mindstorms-ev3.md). Projektet har en koppling till derivator och integraler i Matematik 3.
+Projektet kräver en LEGO Mindstorms EV3 med ev3dev och en färgsensor. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md). Projektet har en koppling till derivator och integraler i Matematik 3.
 
 ## Vad är PID?
 
@@ -37,19 +37,18 @@ En PID-regulator kompenserar för tre sorters avvikelse:
 
 Först går vi igenom programmets delar och hur de fungerar. Hela programmet finns i 💻 [`LineFollowingEV3.java`](kod/line-following/LineFollowingEV3.java).[^lejos]
 
-Skapa en klass med namnet `LineFollowingEV3`.
+Skapa klassen `LineFollowingEV3` bredvid `Ev3.java` enligt ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md).
 
 ### Instansvariabler
 
-Klassen har två motorer, en färgsensor och en `SampleProvider`, som läser mätvärden från sensorn.
+Klassen har två motorer och en färgsensor. I läget `COL-REFLECT` mäter sensorn reflekterat rött ljus i procent.
 
 `offset` ska lagra sensorns idealvärde, alltså värdet när sensorn står precis på linjens kant och ser hälften vitt och hälften svart.
 
 ```java
-private final EV3ColorSensor lightSensor = new EV3ColorSensor(SensorPort.S1);
-private final SampleProvider light = lightSensor.getRedMode();
-private final UnregulatedMotor motorLeft = new UnregulatedMotor(MotorPort.B);
-private final UnregulatedMotor motorRight = new UnregulatedMotor(MotorPort.C);
+private final Ev3.Sensor light = new Ev3.Sensor(1, "color", "COL-REFLECT");
+private final Ev3.Motor motorLeft = new Ev3.Motor("B");
+private final Ev3.Motor motorRight = new Ev3.Motor("C");
 private float offset;
 ```
 
@@ -71,11 +70,10 @@ private final float motorPower = 25f;
 
 **run()**
 
-Först tänds sensorns röda lampa. Sensorn mäter sedan hur mycket av ljuset som reflekteras. Metoden `calibrate()` mäter svart och vitt underlag, och sedan startar `drive()` roboten. När roboten har stannat frigör `close()` motorerna och sensorn. Blocket `finally` gör att `close()` körs även om programmet avbryts av ett fel.[^konstruktor]
+När sensorobjektet skapas tänds sensorns röda lampa. Sensorn mäter sedan hur mycket av ljuset som reflekteras. Metoden `calibrate()` mäter svart och vitt underlag, och sedan startar `drive()` roboten. När `drive()` avslutas anropar `finally` metoden `close()` som stoppar båda motorerna. Det gäller även om ett undantag avbryter slingan.[^konstruktor]
 
 ```java
-public void run() {
-    lightSensor.setFloodlight(Color.RED); // Tänder lampan
+public void run() throws Exception {
     try {
         calibrate();
         drive();
@@ -90,14 +88,14 @@ public void run() {
 Mäter underlagets reflektion när sensorn står över vitt och sedan över svart underlag. Idealvärdet `offset` beräknas som medelvärdet av vitt och svart. Metoden använder `getAvgLightValue()` och `waitForUser()`.
 
 ```java
-private void calibrate() {
+private void calibrate() throws Exception {
     waitForUser("Calibrate WHITE!");
     float white = getAvgLightValue();
-    LCD.drawString("White: " + white, 0, 2);
+    System.out.println("White: " + white);
 
     waitForUser("Calibrate BLACK!");
     float black = getAvgLightValue();
-    LCD.drawString("Black: " + black, 0, 3);
+    System.out.println("Black: " + black);
 
     offset = (white + black) / 2; // Idealvärdet, används för att beräkna felet
 }
@@ -109,11 +107,9 @@ Läser fem värden från sensorn och returnerar medelvärdet. Det minskar påver
 
 ```java
 private float getAvgLightValue() {
-    float[] sample = new float[light.sampleSize()];
     float sum = 0f;
     for (int i = 0; i < NUMBER_OF_SAMPLES; i++) {
-        light.fetchSample(sample, 0);
-        sum += sample[0];
+        sum += light.value();
     }
     return sum / NUMBER_OF_SAMPLES;
 }
@@ -121,16 +117,14 @@ private float getAvgLightValue() {
 
 **waitForUser(String message)**
 
-Skriver ut meddelandet på skärmen, piper och väntar tills användaren trycker på Enter-knappen.
+Skriver ut meddelandet på skärmen, piper och väntar tills användaren trycker på mittknappen och släpper den.
 
 ```java
-private void waitForUser(String message) {
-    if (message != null) {
-        LCD.clear(1);
-        LCD.drawString(message, 0, 1);
-    }
-    Sound.twoBeeps();
-    Button.ENTER.waitForPressAndRelease();
+private void waitForUser(String message) throws Exception {
+    System.out.println(message);
+    Ev3.beep();
+    Ev3.beep();
+    Ev3.waitForEnter();
 }
 ```
 
@@ -145,19 +139,20 @@ Metoden kör roboten. Den använder följande variabler:
 | `derivative` | Skillnaden mellan den senaste och den föregående avvikelsen. |
 | `lastError` | Den föregående avvikelsen. |
 
-Slingan körs tills du håller in Escape-knappen. I varje varv beräknas en korrigering. Den läggs till den vänstra motorns effekt och dras från den högra, så att roboten svänger tillbaka mot linjen.
+Tryck på mittknappen och släpp den för att starta. Gör samma sak igen för att lämna slingan och stoppa motorerna. Med bakåtknappen kan du avbryta direkt. Då avslutar 💻 [`brickrun`](https://github.com/ev3dev/brickrun/blob/ev3dev-stretch/src/brickrun.vala) processen utan att Java kör `finally`. I varje varv beräknas en korrigering. Den läggs till den vänstra motorns effekt och dras från den högra, så att roboten svänger tillbaka mot linjen.
 
 Tänk på att `kp`, `ki` och `kd` måste trimmas in. Hur det går till står i nästa avsnitt.
 
 ```java
-private void drive() {
+private void drive() throws Exception {
     float integral = 0;
     float lastError = 0;
 
-    waitForUser("START/STOP ESC");
+    waitForUser("Start: mittknappen");
+    Ev3.stopOnEnter();
 
-    while (!Button.ESCAPE.isDown()) {
-        float error = 100f * (offset - getAvgLightValue());
+    while (!Ev3.stopped()) {
+        float error = offset - getAvgLightValue();
         integral += error;
         float derivative = error - lastError;
 
@@ -176,31 +171,26 @@ private void drive() {
 Korrigeringen kan ge en effekt som är större än 100 eller negativ. Metoden begränsar effekten till intervallet −100 till 100 och låter motorn backa när effekten är negativ.[^effekt]
 
 ```java
-private static void setPower(UnregulatedMotor motor, float power) {
+private static void setPower(Ev3.Motor motor, float power) {
     int limited = (int) Math.max(-100, Math.min(100, power));
-    motor.setPower(Math.abs(limited));
-    if (limited >= 0) {
-        motor.forward();
-    } else {
-        motor.backward();
-    }
+    motor.power(limited);
 }
 ```
 
 **close() och main()**
 
-`close()` stoppar motorerna och frigör portarna, så att nästa program kan använda dem. `main()` skapar ett objekt av klassen och anropar `run()`.
+`close()` försöker stoppa båda motorerna även om ett fel inträffar. `main()` skapar ett objekt av klassen och anropar `run()`.
 
 ```java
 private void close() {
-    motorLeft.stop();
-    motorRight.stop();
-    motorLeft.close();
-    motorRight.close();
-    lightSensor.close();
+    try {
+        motorLeft.close();
+    } finally {
+        motorRight.close();
+    }
 }
 
-public static void main(String[] args) {
+public static void main(String[] args) throws Exception {
     new LineFollowingEV3().run();
 }
 ```
@@ -214,7 +204,7 @@ public static void main(String[] args) {
 5. Sätt `kp` och `kd` till de senaste stabila värdena.
 6. Öka `ki` tills roboten kör helt utan svängningar.
 
-Originalets kommentar föreslår att börja kring `kp = 2.2`, `ki = 0.07` och `kd = 5`, men värdena beror på robot, sensor och underlag.
+I leJOS-versionen föreslogs `kp = 2.2`, `ki = 0.07` och `kd = 5`. Värdena är oprövade med ev3dev. Trimma om dem för din robot, sensor och bana. Programmet summerar felet och beräknar skillnaden per varv i slingan. Därför påverkar tiden för ett varv hur mycket I- och D-delen bidrar.
 
 ## Läs mer
 
@@ -231,8 +221,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^konstruktor]: Originalet gjorde detta i konstruktorn. Det fungerar, men en konstruktor bör bara göra objektet klart att använda. Se [Klasser och objekt](klasser-och-objekt.md#varför-kan-ett-program-startas-från-en-klass).
 
-[^effekt]: `setPower` tar en effekt mellan 0 och 100 procent, och riktningen styrs med `forward()` och `backward()`. Se 📖 [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html). Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet.
+[^effekt]: I leJOS tog `setPower` en effekt mellan 0 och 100 procent, och riktningen styrdes med `forward()` och `backward()`. Se 📖 [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html). Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet.
 
-[^lejos]: Programmet kräver leJOS-biblioteket och kan bara köras på en EV3. Det har kompilerats mot leJOS EV3 0.9.1-beta men inte provkörts på en EV3 i samband med revisionen. I originalet stod hela programmet sist i dokumentet. Klassen hette `LineFollowigEV3`, och programmet stannade inte motorerna när slingan avbröts.
+[^lejos]: Programmet har inte provkörts på en fysisk EV3 i samband med revisionen. I leJOS gav `getRedMode()` värden mellan 0 och 1. Med ev3dev får du redan procent och tar därför bort faktorn 100 i beräkningen av `error`. Se 📖 [mätlägen för EV3](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html). I originalet stod hela programmet sist i dokumentet. Klassen hette `LineFollowigEV3`, och programmet stannade inte motorerna när slingan avbröts.
 
 [^pio]: Kraschen 1989 orsakades av pilotinducerade svängningar: styrsystemet och pilotens korrigeringar förstärkte varandra i stället för att dämpa rörelsen. 🌐 [Saab JAS 39 Gripen på Wikipedia](https://sv.wikipedia.org/wiki/Saab_39_Gripen).

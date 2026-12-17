@@ -315,7 +315,7 @@ Filmen 🎞️ [Installation av Eclipse och JDK](https://youtu.be/Ahp1yKm42RU) v
 
 #### Lego Mindstorms
 
-I [leJOS med LEGO Mindstorms EV3](lejos-med-lego-mindstorms-ev3.md#förbered-eclipse-för-lejos) finns kursens äldre guide för robotprogrammering med Eclipse. Exemplen kräver en fysisk LEGO Mindstorms EV3 med leJOS.
+Med en LEGO Mindstorms EV3 kan du [prova att styra en robot](kom-igang-med-ev3.md). Börja med ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md).
 
 ### Kom igång med Eclipse
 
