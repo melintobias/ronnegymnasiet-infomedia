@@ -1676,9 +1676,10 @@
         },
         {
           "id": "programmering-2/08-spelprogrammering-del-3/tilemap-spelprogrammering",
-          "titel": "TileMap, Spelprogrammering",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Spelkartor med TileMap",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/08-spelprogrammering-del-3/tilemap.md",
           "källor": [
             {
               "titel": "Källa",

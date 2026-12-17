@@ -7,6 +7,7 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 ## Innehåll
 
 - [Grunderna i spelprogrammering del 3](spelprogrammering.md) (genomgång)
+- [Spelkartor med TileMap](tilemap.md) (genomgång)
 - [Uppgifter i spelprogrammering del 3](uppgifter.md) (uppgift)
 - [Förmågor och innehåll i spelprogrammering del 3](formagor-och-innehall.md) (bedömningsstöd)
 
@@ -19,7 +20,6 @@ Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelp
 
 ### Dokument
 
-- 📊 [TileMap, spelprogrammering](https://docs.google.com/presentation/d/1pzewL0rac_IV1Kvfq6EZcKjPgcwC2oGyXEtDLzQ-U4A/edit) beskriver kartfiler, rutornas värden och metoder som `getTileFromPx` och `setTile`.
 - [Spelprogrammering del 2](../06-spelprogrammering-del-2/README.md) innehåller spelets startkod.
 
 ### Kod och filer
