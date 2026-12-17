@@ -536,7 +536,7 @@ Utan `-m` öppnar Git textredigeraren som du har valt med `core.editor`. 📖 [g
 
 ### Conventional Commits
 
-📖 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) är en spridd standard för hur commitmeddelanden ska se ut. Sammanfattningen inleds med en typ och kan ha ett scope inom parentes som anger vilken del av projektet ändringen gäller:
+📖 [Conventional Commits](https://www.conventionalcommits.org/) är en spridd standard för hur commitmeddelanden ska se ut. Sammanfattningen inleds med en typ och kan ha ett scope inom parentes som anger vilken del av projektet ändringen gäller:
 
 ```text
 <typ>[(scope)][!]: <beskrivning>
@@ -566,7 +566,9 @@ docs: beskriv installationen i README.md
 feat(api)!: byt namn på fältet email till epost
 ```
 
-Eftersom meddelandena följer ett fast mönster kan verktyg skapa en ändringslogg automatiskt och kontrollera meddelandena innan de sparas. Det här kursmaterialet skrivs själv enligt Conventional Commits; se [`Commits`](../../CONTRIBUTING.md#commits) i `CONTRIBUTING.md`.
+Eftersom meddelandena följer ett fast mönster kan verktyg skapa en ändringslogg automatiskt och kontrollera meddelandena innan de sparas. Även det här kursmaterialet följer Conventional Commits. Se [`Commits`](../../CONTRIBUTING.md#commits) i `CONTRIBUTING.md`.
+
+Öppna 💻 [filens historik på GitHub](https://github.com/melintobias/ronnegymnasiet-infomedia/commits/main/extra/git/git-med-github.md) och leta efter `docs(extra,git)`. Vilken del av meddelandet anger typen av ändring och vilken anger vad ändringen gäller?
 
 ### Versionsnummer och taggar
 
