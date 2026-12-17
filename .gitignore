@@ -1,3 +1,4 @@
 /.obsidian/
 __pycache__/
 .pytest_cache/
+/.docs/prototyper/dokumentation.html
