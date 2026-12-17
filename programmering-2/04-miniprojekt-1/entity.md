@@ -39,7 +39,7 @@ Implementera `draw(Graphics2D g)` och märk metoden med `@Override`. Anropa `g.d
 
 ## Använd Entity i spelet
 
-Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `miniprojekt` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt `loadImages` med följande metod. Lägg till importerna bland klassens andra importer.[^bild]
+Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `miniprojekt` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt inläsningen av spelarens bild i `loadImages` med följande kod. Behåll metodens övriga kod, till exempel bakgrundsbilden från [uppgift 3](../02-spelprogrammering-del-1/uppgifter.md#uppgift-3) i moment 2. Lägg till importerna bland klassens andra importer.[^bild]
 
 ```java
 import java.awt.Image;
@@ -65,6 +65,8 @@ public void loadImages() {
     } catch (IOException e) {
         throw new IllegalStateException("Kunde inte läsa playerImg.png.", e);
     }
+
+    // Behåll övrig kod från moment 2 här, till exempel anropet av setBackground.
 }
 ```
 
