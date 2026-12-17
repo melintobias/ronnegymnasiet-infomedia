@@ -203,7 +203,7 @@ GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) under `fra
 
 Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid varje push till `main` och publicerar den på [GitHub Pages](https://melintobias.github.io/ronnegymnasiet-infomedia/). Startsidan är dokumentationssidan, som visar alla Markdown-filer som Git spårar. Framstegsspåraren ligger under `framstegssparare/`. Allt på webbplatsen är offentligt.
 
-Skriptet [`bygg.mjs`](.docs/prototyper/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/prototyper/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/prototyper/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/prototyper/dokumentation.html`, som inte versionshanteras.
+Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
 
 ## Commits
 

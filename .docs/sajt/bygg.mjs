@@ -1,4 +1,4 @@
-// Kör med node .docs/prototyper/bygg.mjs från repots rot.
+// Kör med node .docs/sajt/bygg.mjs från repots rot.
 import {execFile, execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync} from 'node:fs'
@@ -55,6 +55,6 @@ const parts={
   HLJSCSS:light+'\n@media(prefers-color-scheme:dark){\n'+dark+'}\n',
   DATA:'const D='+json(docs)+', images='+json(images)+';\n'
 }
-const dir='.docs/prototyper/'
+const dir='.docs/sajt/'
 writeFileSync(dir+'dokumentation.html',read(dir+'mall-dok.html.in').replace(/\/\*(\w+)\*\//g,(match,key)=>parts[key]??match))
 console.log(paths.length,'dokument,',Object.keys(images).length,'bilder')

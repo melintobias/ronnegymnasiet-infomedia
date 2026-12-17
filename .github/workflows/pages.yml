@@ -1,7 +1,7 @@
 name: Publicera GitHub Pages
 
-# Prototypen bygger på alla Markdown-filer, så webbplatsen byggs om vid varje
-# push till main. Framstegsspåraren publiceras under framstegssparare/.
+# Dokumentationssidan bygger på alla Markdown-filer, så webbplatsen byggs om
+# vid varje push till main. Framstegsspåraren publiceras under framstegssparare/.
 on:
   push:
     branches: [main]
@@ -35,13 +35,13 @@ jobs:
           sudo dpkg -i "$RUNNER_TEMP/$PANDOC_DEB"
           pandoc --version | head -n 1
 
-      - name: Build prototype
-        run: node .docs/prototyper/bygg.mjs
+      - name: Build documentation site
+        run: node .docs/sajt/bygg.mjs
 
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp .docs/prototyper/dokumentation.html _site/index.html
+          cp .docs/sajt/dokumentation.html _site/index.html
           cp -r .docs/framstegssparare _site/framstegssparare
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
