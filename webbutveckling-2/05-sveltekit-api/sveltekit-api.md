@@ -168,7 +168,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 ### Kod och filer
 
-- 💻 [Flaggarkiv](https://data.egyweb.se/graphics/flaggor/flaggor.tar.gz). Arkivet innehåller WebP-bilder som kan visas bredvid landsuppgifterna.
+- 💻 [Flaggor i exempelprojektet](kod/api-world/README.md#flaggor). Instruktionerna visar hur du lägger till WebP-bilder bredvid landsuppgifterna.
 
 [^load]: Se 📖 [SvelteKits guide till load och strömning av promises](https://svelte.dev/docs/kit/load). Det äldre kursexemplet hämtade länder med `fetch` direkt från sidkomponenten och använde en separat variabel för laddningsläget.
 

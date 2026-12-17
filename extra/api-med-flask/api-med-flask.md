@@ -611,7 +611,7 @@ Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` 
 
 ### Importera world till MariaDB
 
-1. Hämta 💻 [mariadb-world-db.tar.gz](https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz) och packa upp filen.
+1. Hämta _world database_ (Zip) under **Example Databases** på 📖 [MySQL:s dokumentationssida](https://dev.mysql.com/doc/index-other.html) och packa upp filen.[^world-db]
 2. Starta Docker-miljön i VS Codes terminal:
 
    ```bash
@@ -619,7 +619,7 @@ Containern installerar paketen när den byggs. Om du ändrar `requirements.txt` 
    ```
 
 3. Öppna `http://localhost:8080` och logga in i phpMyAdmin med användaren `root` och lösenordet `12345`.
-4. Skapa databasen `world` och importera `world.sql` från den uppackade katalogen.
+4. Importera `world.sql` från den uppackade katalogen. Filen skapar själv databasen `world`.
 5. Skapa användaren `world` med lösenordet `12345` och rättigheten `SELECT` till databasen `world`.
 
 ### Importera world till MongoDB
@@ -1297,3 +1297,5 @@ Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer
 [^jwt]: Se 📖 [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) och 📖 [PyJWT](https://pyjwt.readthedocs.io/).
 
 [^cookie]: Se 📖 [`Response.set_cookie()`](https://flask.palletsprojects.com/en/stable/api/#flask.Response.set_cookie) i Flask dokumentation och 📖 [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
+
+[^world-db]: Originalet hämtade en kopia av databasen från data.egyweb.se och skapade först en tom databas `world`. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).

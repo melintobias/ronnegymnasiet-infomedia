@@ -17,7 +17,7 @@ taggar: [java, array, undantag, string]
 
 _Programmering 1 · Moment 4 · Arrayer · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](arrayer.md). Uppgifter markerade med ↗ eller ↑ är svårare.
+Använd [genomgången](arrayer.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -75,7 +75,9 @@ Utgå från programmet i uppgift 2. Programmet ska låta användaren mata in ett
 
 Programmet ska hantera de fel som kan uppstå och meddela användaren.
 
-### Uppgift 4 ↗
+### Uppgift 4
+
+**C-nivå.**
 
 ```java
 String txt = "Jag heter Olle";
@@ -87,15 +89,15 @@ Skriv ett program som
 2. skriver ut ”lle”. Använd `substring`.
 3. skriver ut ”eter”. Använd `substring`.
 
-### Uppgift 5 ↑
+### Uppgift 5
 
-Utgå från uppgift 2 med `int[] talArray = {56, 12, 11, 25};`.
+**A-nivå.** Utgå från uppgift 2 med `int[] talArray = {56, 12, 11, 25};`.
 
 Sortera talen i arrayen i storleksordning med det minsta talet först. Skriv sedan ut talen.
 
-### Uppgift 6 ↑↑ (om du får tid över)
+### Uppgift 6
 
-Talen i arrayen ska kunna ändras, och programmet ska ändå skriva ut dem i storleksordning. Arrayen har fortfarande fyra tal.
+**A-nivå.** Talen i arrayen ska kunna ändras, och programmet ska ändå skriva ut dem i storleksordning. Arrayen har fortfarande fyra tal.
 
 ## Läs mer
 

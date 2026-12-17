@@ -17,7 +17,7 @@ taggar: [java, iteration, while, do-while, for, array]
 
 _Programmering 1 · Moment 5 · Repetitionssatser · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](repetitionssatser.md). Uppgifter markerade med ↗ eller ↑ är svårare.
+Använd [genomgången](repetitionssatser.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -99,18 +99,18 @@ Programmet ska skriva ut
 3. de tal i arrayen som är positiva.
 4. vartannat tal, med början på talet med index 0.
 
-### Uppgift 6 ↗
+### Uppgift 6
 
-Programmet ska skriva ut
+**C-nivå.** Programmet ska skriva ut
 
 1. det minsta talet i arrayen.
 2. det största talet i arrayen.
 
 Gör också ett aktivitetsdiagram eller skriv pseudokod för en av lösningarna.
 
-### Uppgift 7 ↗
+### Uppgift 7
 
-När talen i uppgift 4 är inmatade ska programmet visa en meny med följande val:
+**C-nivå.** När talen i uppgift 4 är inmatade ska programmet visa en meny med följande val:
 
 ```text
 [1] Mata in ett nytt tal
@@ -121,9 +121,9 @@ När talen i uppgift 4 är inmatade ska programmet visa en meny med följande va
 
 Variationsbredden är skillnaden mellan det största och det minsta talet.
 
-### Uppgift 8 ↗
+### Uppgift 8
 
-Skriv ett program som läser in höjden på en rätvinklig triangel och skriver ut triangeln med tecknet `*`. Basen ska vara lika lång som höjden.
+**C-nivå.** Skriv ett program som läser in höjden på en rätvinklig triangel och skriver ut triangeln med tecknet `*`. Basen ska vara lika lång som höjden.
 
 Exempel på körning:
 

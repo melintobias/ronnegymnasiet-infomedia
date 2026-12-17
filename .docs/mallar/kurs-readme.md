@@ -6,7 +6,7 @@ _{{Kursnamn}} · Planering · [{{Originalförfattare}}](https://github.com/{{anv
 
 ## Moment
 
-Planeringen gäller {{period}}. 🌐 [Publicerad originalplanering]({{länkmål}}).
+Planeringen gäller {{period}}.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

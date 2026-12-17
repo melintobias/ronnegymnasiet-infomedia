@@ -6,7 +6,7 @@ Kursen Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS o
 
 ## Moment
 
-Planeringen gäller från höstterminen 2026 till vårterminen 2027. 🌐 [Publicerad originalplanering](https://docs.google.com/document/d/e/2PACX-1vQb2Q3Hh1KxDxmmggjsKoRhfAaP1zWhuTqbh1rHz5cManecRqNubLaL1iywWnUlvkpC0dWpK_wmAuo5/pub).
+Planeringen gäller från höstterminen 2026 till vårterminen 2027.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Planeringen gäller från höstterminen 2026 till vårterminen 2027. 🌐 [Publi
 | 44 | *Höstlov* |  |
 | 45–46 | **[Moment 3 · CSS-grunder](03-css-grunder/README.md)**<br>Miniprojekt 1<br>Görs även på egen tid utöver lektioner.<br>[Miniprojekt 1](03-css-grunder/miniprojekt-1.md) (inlämning vecka 47)<br>💻 [Startmall för miniprojekt 1](03-css-grunder/kod/miniprojekt-1-mall/) |  |
 | 47–51 | **[Moment 4 · Responsiv webbdesign](04-responsiv-webbdesign/README.md)**<br>[Responsiv webbdesign](04-responsiv-webbdesign/responsiv-webbdesign.md)<br>[Uppgifter](04-responsiv-webbdesign/uppgifter.md)<br>[Förmågor och innehåll](04-responsiv-webbdesign/formagor-och-innehall.md)<br>[Miniprojekt 2](04-responsiv-webbdesign/miniprojekt-2.md) | 🎞️ [Responsiv webbdesign, Introduktion](https://youtu.be/RrA2tZnIIMY)<br>🎞️ [Responsiv webbdesign i praktiken, del 1, menyn](https://youtu.be/122GIiT5Qyw)<br>🎞️ [Responsiv webbdesign, i praktiken, del 2 kolumnsystemet](https://youtu.be/rNNEr5zDnXE)<br>🎞️ [Film från Coding Tech som visar css-grid i praktiken](https://youtu.be/dIrz8WNxNxE)<br>Gamla filmer<br>🎞️ [CSS-grid, Del 1](https://youtu.be/SftGZ5vrzjA)<br>🎞️ [CSS-grid, Del 2](https://youtu.be/gegr7Q75EMo) |
-| 52–01 | *Jullov* |  |
+| 52–1 | *Jullov* |  |
 | 2–4 | **[Moment 4 · Responsiv webbdesign](04-responsiv-webbdesign/README.md)**<br>Fortsättning |  |
 | 5–6 | Redovisning av [miniprojekt 2](04-responsiv-webbdesign/miniprojekt-2.md) |  |
 | 8 | *Sportlov* |  |

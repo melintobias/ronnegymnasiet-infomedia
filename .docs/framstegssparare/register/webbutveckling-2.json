@@ -155,21 +155,18 @@
         },
         {
           "id": "webbutveckling-2/01-sass/sa-fungerar-parprogrammering",
-          "titel": "Så fungerar parprogrammering",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Parprogrammering",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-sass/parprogrammering.md",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing"
             },
             {
-              "titel": "Kursöversikt i repot",
-              "fil": "webbutveckling-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "webbutveckling-2/01-sass/README.md"
+              "titel": "Sparat original (fd5c8fc)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/fd5c8fc/webbutveckling-2/01-sass/parprogrammering.pptx"
             }
           ]
         },
@@ -1003,9 +1000,9 @@
           "barn": [
             {
               "id": "webbutveckling-2/03-javascript/grunder-i-javascript/planeringen-for-webbutveckling-1",
-              "titel": "planeringen för Webbutveckling 1",
+              "titel": "DOM och JavaScript i Webbutveckling 1",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1015,7 +1012,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbutveckling-2/03-javascript/js-grunder.md"
                 }
-              ]
+              ],
+              "repofil": "webbutveckling-1/06-javascript/README.md"
             },
             {
               "id": "webbutveckling-2/03-javascript/grunder-i-javascript/dom-och-javascript-1-teori",
@@ -1634,9 +1632,10 @@
             },
             {
               "id": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik-med-javascript/originalbilder-till-canvasexemplet",
-              "titel": "Originalbilder till canvasexemplet",
+              "titel": "Bilderna till canvasexemplet",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/canvas-fagel/img/",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1646,7 +1645,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbutveckling-2/04-interaktiv-grafik/interaktiv-grafik.md"
                 }
-              ]
+              ],
+              "anteckning": "Arkivets två bilder finns i repot. bird.png är identisk med originalet."
             }
           ]
         },

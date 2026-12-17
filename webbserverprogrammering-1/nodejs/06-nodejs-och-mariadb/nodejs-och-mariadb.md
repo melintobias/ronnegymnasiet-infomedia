@@ -19,6 +19,13 @@ _Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomg
 
 I det här momentet kopplar du webbservern i Node.js och Express till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen i början är avskalade så att du kan fokusera på det viktigaste i varje steg. När du bygger en större webbplats, som slutprojektet EGY Talk, delar du upp koden i moduler enligt MVC.
 
+Webbapplikationen byggs i tre skikt. Klienten, alltså webbläsaren, visar gränssnittet med HTML, CSS och JavaScript. Servern innehåller logiken i Node.js och Express. Databashanteraren MariaDB lagrar data. Klienten kommunicerar bara med servern, och servern ansluter till databasen med ett eget databaskonto.
+
+```mermaid
+flowchart LR
+    K["Klient<br/>HTML, CSS, JavaScript"] <--> S["Server<br/>Node.js och Express"] <--> D[("Databas<br/>MariaDB")]
+```
+
 Node.js kommunicerar med MariaDB via npm-paketet 🌐 [mysql2](https://sidorares.github.io/node-mysql2/docs) och dess promise-gränssnitt `mysql2/promise`.[^pakethanterare] Med det kan du skriva asynkron kod med `async` och `await`. Paketet har också stöd för förberedda frågor (_prepared statements_) med platshållaren `?`, som skyddar mot SQL-injektioner.
 
 Du kommer att

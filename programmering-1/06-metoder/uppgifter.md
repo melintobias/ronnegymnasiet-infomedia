@@ -17,7 +17,7 @@ taggar: [java, metoder, parametrar, array, javadoc]
 
 _Programmering 1 · Moment 6 · Metoder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](metoder.md). Uppgifter markerade med ↗ eller ↑ är svårare.
+Använd [genomgången](metoder.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -72,9 +72,9 @@ Telefon: 0451-XX XX XX
 
 Skriv en metod som tar emot två heltal och returnerar det minsta av dem. Kalla metoden `min`.
 
-### Uppgift 6 ↗
+### Uppgift 6
 
-Skapa metoden `printRomb(int side)`, som skriver ut en romb av stjärnor.
+**C-nivå.** Skapa metoden `printRomb(int side)`, som skriver ut en romb av stjärnor.
 
 Anropet `printRomb(3);` ska ge utskriften:
 
@@ -88,22 +88,24 @@ Varje ny rad börjar med ett mellanslag mer än raden ovanför.
 
 Använd metoden `printStars` från [exemplet med stjärnor](metoder.md#exempel-stjärnor).
 
-### Uppgift 7 ↗
+### Uppgift 7
+
+**C-nivå.**
 
 1. Skriv en metod som tar emot en array med värden av typen `double` och ett heltal med antalet värden i arrayen. Metoden ska returnera det minsta talet i arrayen.
 2. Skriv en ny metod som i stället returnerar det största talet i arrayen.
 
-### Uppgift 8 ↑
+### Uppgift 8
 
-*I uppgiften kan du visa kunnande på C- och A-nivå inom begrepp och algoritmer.*
+**A-nivå.** *I uppgiften kan du visa kunnande på C- och A-nivå inom begrepp och algoritmer.*
 
 Skriv en metod som tar emot en array med värden av typen `double` och ett heltal med antalet värden i arrayen. Metoden ska returnera variationsbredden, alltså skillnaden mellan det största och det minsta värdet.
 
 Använd metoderna från uppgift 7.
 
-### Uppgift 9 ↑
+### Uppgift 9
 
-*I uppgiften kan du visa kunnande på C- och A-nivå inom planering, begrepp och algoritmer samt i hur du skriver, strukturerar, analyserar och dokumenterar kod.*
+**A-nivå.** *I uppgiften kan du visa kunnande på C- och A-nivå inom planering, begrepp och algoritmer samt i hur du skriver, strukturerar, analyserar och dokumenterar kod.*
 
 Gör bara uppgiften om du har tid över. Problemet kommer tillbaka senare i kursen, i momentet Algoritmer.
 

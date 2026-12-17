@@ -17,7 +17,7 @@ taggar: [java, arv, polymorfism, abstrakta klasser]
 
 _Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [miniprojektet](../04-miniprojekt-1/entity.md).
+Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [miniprojektet](../04-miniprojekt-1/entity.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -41,7 +41,7 @@ Gör instansfälten i `Shape` privata. Lägg till åtkomstmetoder för färg och
 
 ### Uppgift 4. Lägg till en ellips
 
-Skapa en klass `Ellipse` som ärver från `Shape` och har en diameter för vardera axeln. Använd `fillOval` för ritningen. Låt `a` och `b` vara halva längden av var sin diameter. Arean är π × a × b. För omkretsen kan du använda Ramanujans approximation med h = ((a − b) / (a + b))².[^ellips]
+**C-nivå.** Skapa en klass `Ellipse` som ärver från `Shape` och har en diameter för vardera axeln. Använd `fillOval` för ritningen. Låt `a` och `b` vara halva längden av var sin diameter. Arean är π × a × b. För omkretsen kan du använda Ramanujans approximation med h = ((a − b) / (a + b))².[^ellips]
 
 ```text
 omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
@@ -51,7 +51,7 @@ omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
 
 ### Uppgift 5. Gör Entity abstrakt
 
-Kopiera miniprojektet till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
+**C-nivå.** Kopiera miniprojektet till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
 
 | Typ | Fält | Innehåll |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Skriv en konstruktor med parametrarna `Image image, double xPos, double yPos, in
 
 ### Uppgift 6. Flytta ett skepp
 
-↗ Lägg 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i projektets resursmapp. Skapa `ShipEntity` som ärver från `Entity`. Ge den samma konstruktortyper som `Entity` och skicka argumenten vidare med `super`.
+**C-nivå.** Lägg 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i projektets resursmapp. Skapa `ShipEntity` som ärver från `Entity`. Ge den samma konstruktortyper som `Entity` och skicka argumenten vidare med `super`.
 
 Implementera `move()` så att positionen i x-led ökar med riktningen `dx` multiplicerad med hastigheten `speed`. Lägg vid behov till åtkomstmetoder i `Entity`. Ändra spelkoden så att `player` refererar till en `ShipEntity` med skeppets bild. Sätt riktningen till −1 för vänster, 1 för höger och 0 när du vill stanna. Anropa `move()` vid varje uppdatering och kontrollera att skeppet kan röra sig i båda riktningarna och stanna.
 

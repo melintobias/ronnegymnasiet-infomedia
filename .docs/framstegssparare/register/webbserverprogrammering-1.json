@@ -132,7 +132,8 @@
               "id": "webbserverprogrammering-1/node-js/00-introduktion/presentationer",
               "titel": "Presentationer i moment 0",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/00-introduktion/nodejs-och-docker.md",
               "källor": [
                 {
                   "titel": "M0 Presentation",
@@ -147,7 +148,7 @@
                   "url": "https://docs.google.com/presentation/d/1VozPsJcre34rOpJcj8zc_q5fURlvCgEz8RADjthwmPU/edit?usp=sharing"
                 }
               ],
-              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09."
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             }
           ]
         },
@@ -219,14 +220,15 @@
               "id": "webbserverprogrammering-1/node-js/01-formular-och-express/presentationer",
               "titel": "Presentationer i moment 1",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/01-formular-och-express/formular-och-express.md",
               "källor": [
                 {
                   "titel": "Formulär → Express & EJS",
                   "url": "https://docs.google.com/presentation/d/1LXCSOsqHN6a0YmSdR67yhN4D1GBJeUmILl7AUl_dgWo/edit?usp=sharing"
                 }
               ],
-              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09."
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             }
           ]
         },
@@ -298,14 +300,15 @@
               "id": "webbserverprogrammering-1/node-js/02-mer-om-nodejs/presentationer",
               "titel": "Presentationer i moment 2",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/02-mer-om-nodejs/mer-om-nodejs.md",
               "källor": [
                 {
                   "titel": "Teckenkoder",
                   "url": "https://docs.google.com/presentation/d/11Di8d_Ux7sg5h59kzW7DdUHGNfMZGcXu6EtFdod-DPs/edit?usp=sharing"
                 }
               ],
-              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09."
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             }
           ]
         },
@@ -390,7 +393,8 @@
               "id": "webbserverprogrammering-1/node-js/03-mallar-och-sessioner/presentationer",
               "titel": "Presentationer i moment 3",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/03-mallar-och-sessioner/mallar-och-sessioner.md",
               "källor": [
                 {
                   "titel": "Mallar & Routing med Node.js, Express och EJS",
@@ -401,7 +405,7 @@
                   "url": "https://docs.google.com/presentation/d/1JYB5E40YeRSGz27QLuh-kKZKctOdx8Pa9deTVv_06ZI/edit?usp=sharing"
                 }
               ],
-              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. Den andra heter Sessioner med PHP i Drive men Sessioner med Express i planeringen."
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             }
           ]
         },
@@ -575,7 +579,8 @@
               "id": "webbserverprogrammering-1/node-js/05-databashantering/presentationer",
               "titel": "Presentationer i moment 5",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/05-databashantering/databashantering.md",
               "källor": [
                 {
                   "titel": "Databashantering, grunder",
@@ -586,7 +591,7 @@
                   "url": "https://docs.google.com/presentation/d/1l6p-Pacr6G0s33-jTJ5gHPEJt5Yn1S65JekpU-m5wRQ/edit?usp=sharing"
                 }
               ],
-              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. SQL, fördjupning (pptx) finns bara i Drive-mappen och länkas inte från planeringen."
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             }
           ]
         },
@@ -659,7 +664,8 @@
               "id": "webbserverprogrammering-1/node-js/06-nodejs-och-mariadb/presentationer",
               "titel": "Presentationer i moment 6",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/nodejs-och-mariadb.md",
               "källor": [
                 {
                   "titel": "Express och API, grunder",
@@ -678,7 +684,7 @@
                   "url": "https://docs.google.com/presentation/d/1D0YiP1k_EgIB98BbdwhdSVajVUCeGoc8yBDQl0LvHqo/edit?usp=sharing"
                 }
               ],
-              "anteckning": "Presentationerna länkas externt enligt användarens beslut 2026-12-09. MVC och NodeJs och MySql, Grunder finns bara i Drive-mappen och länkas inte från planeringen. Express och API, grunder länkas från planeringen men ligger inte i mappen."
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             }
           ]
         },
@@ -951,7 +957,8 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-presentation",
               "titel": "Introduktion (Presentation)",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -965,13 +972,15 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/arbetsflodet-i-projekt",
               "titel": "Arbetsflödet i projekt",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "extra/git/git-med-github.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -985,7 +994,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/kunskapskrav-for-kursen",
@@ -994,7 +1004,11 @@
               "läge": "länkad",
               "källor": [
                 {
-                  "titel": "Källa",
+                  "titel": "Skolverkets ämnesplan för webbserverprogrammering",
+                  "url": "https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf"
+                },
+                {
+                  "titel": "Original",
                   "url": "https://docs.google.com/document/d/1go5GdUUX91gq7iljkcPNbQq-_4PoGCpeSo_L4Dee3VQ/pub"
                 },
                 {
@@ -1005,7 +1019,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument, som återgav Gy11."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/centralt-innehall",
@@ -1014,7 +1029,11 @@
               "läge": "länkad",
               "källor": [
                 {
-                  "titel": "Källa",
+                  "titel": "Skolverkets ämnesplan för webbserverprogrammering",
+                  "url": "https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf"
+                },
+                {
+                  "titel": "Original",
                   "url": "https://docs.google.com/document/d/1ZgwRg8J223mEcWClknp0DCwINAr0UwDk29QD8RzHhu4/pub"
                 },
                 {
@@ -1025,7 +1044,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument, som återgav Gy11."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/kursplanering-for-webbutveckling-1",
@@ -1092,7 +1112,8 @@
               "id": "webbserverprogrammering-1/php/00-introduktion/git-projekt-floden",
               "titel": "Git Projekt-flöden",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "extra/git/git-med-github.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1106,7 +1127,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
-              ]
+              ],
+              "anteckning": "Grenarna och arbetsflödet finns i repofilen. Alternativet med ett bart repo på servern finns i webbserverprogrammering-1/php/00-introduktion/webbserver-konfiguration.md. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/m-0-1-1-docker-som-webbserver-med-vs-code",
@@ -1425,7 +1447,8 @@
               "id": "webbserverprogrammering-1/php/01-formular-och-php/formular-php",
               "titel": "Formulär → PHP",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/01-formular-och-php/formular-och-php.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1439,7 +1462,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/01-formular-och-php/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/01-formular-och-php/m-1-1-formular-med-html",
@@ -1610,7 +1634,8 @@
               "id": "webbserverprogrammering-1/php/02-mer-om-php/teckenkodning-presentation",
               "titel": "Teckenkodning (Presentation)",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/02-mer-om-php/mer-om-php.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1624,7 +1649,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/02-mer-om-php/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/02-mer-om-php/m-2-1-teckenkodning",
@@ -1872,7 +1898,8 @@
               "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-och-pagecontroller",
               "titel": "Mallar och PageController",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-och-sessioner.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1886,13 +1913,15 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/sessioner-med-php",
               "titel": "Sessioner med PHP",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/mallar-och-sessioner.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -1906,7 +1935,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/03-mallar-och-sessioner/m-3-1-lanka-in-i-mall-med-php-page-controller",
@@ -2337,7 +2367,8 @@
               "id": "webbserverprogrammering-1/php/05-databashantering/databashantering-grunder-presentation",
               "titel": "Databashantering, grunder (Presentation)",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/05-databashantering/databashantering.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -2351,7 +2382,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/05-databashantering/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/05-databashantering/m-5-1-databashantering-grunderna",
@@ -2568,7 +2600,8 @@
               "id": "webbserverprogrammering-1/php/06-php-och-mysql/anslut-till-mysql-med-php",
               "titel": "Anslut till MySQL med PHP",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -2582,13 +2615,15 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/06-php-och-mysql/api-er-med-php",
               "titel": "API:er med PHP",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md",
               "källor": [
                 {
                   "titel": "Källa",
@@ -2602,7 +2637,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "webbserverprogrammering-1/php/06-php-och-mysql/README.md"
                 }
-              ]
+              ],
+              "anteckning": "Bildspelets väsentliga innehåll finns i repofilen. Kursmaterialet länkar inte till bildspelet."
             },
             {
               "id": "webbserverprogrammering-1/php/06-php-och-mysql/m-6-1-php-och-mysql-grunder",

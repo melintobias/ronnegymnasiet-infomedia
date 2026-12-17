@@ -17,7 +17,3 @@ _Webbserverprogrammering 1 · PHP · Moment 5 · Databashantering_
 - 🎞️ [Skapa databaser, tabeller och relationer](https://youtu.be/dlwscY4E0UE) visar hur du skapar `egytalk` och referensintegritet.
 - 🎞️ [SQL, grunder](https://youtu.be/C14NTSgiZlE) går igenom `SELECT`, `INSERT`, `UPDATE` och `DELETE`.
 - 🎞️⭐ [SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14) går igenom `JOIN`.
-
-### Dokument
-
-- 📊 [Databashantering, grunder](https://docs.google.com/presentation/d/1T1RC9HzGojyAhIrk7Rfcqcc84qwZk7TDwIu64bVx60g/edit?usp=sharing) sammanfattar momentet.

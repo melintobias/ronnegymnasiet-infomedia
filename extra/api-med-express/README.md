@@ -26,4 +26,4 @@ _Extra · API med Express_
 - 💻 [crud](kod/crud/) innehåller CRUD-exemplet med och utan routrar.
 - 💻 [docker-nodejs-auth-egytalk](kod/docker-nodejs-auth-egytalk/) innehåller autentiseringen med bcrypt, JWT och cookie.
 - 💻 [docker-nginx-node-mysql-mongo](https://github.com/ByHe/docker-nginx-node-mysql-mongo) är Docker-miljön till API:et mot MariaDB och MongoDB.
-- 💻 [Databasen world](https://data.egyweb.se/db) för MariaDB och MongoDB.
+- 📖 [Databasen world](https://dev.mysql.com/doc/index-other.html) för MariaDB finns under Example Databases hos MySQL. 💻 [Samlingarna för MongoDB](https://data.egyweb.se/db/mongodb/) innehåller samma data.

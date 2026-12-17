@@ -18,7 +18,3 @@ _Webbserverprogrammering 1 · PHP · Moment 2 · Mer om PHP_
 - 🎞️ [Säkerhet](https://youtu.be/rvcIzzxI8CY) introducerar säkerhet i PHP.
 - 🎞️ [Kontroll av formulärdata](https://youtu.be/-_OSbr5Zgq0) visar hur du kan kontrollera inskickade värden.
 - 🎞️ [Login med PHP](https://youtu.be/w87N5kpxzvQ) introducerar inloggning.
-
-### Dokument
-
-- 📊 [Teckenkodning](https://drive.google.com/open?id=1gmzcPTs4kku6X8W771ITPu7vG-leqaZpffmkyc5BGcw) går igenom kodningar och hur de används.

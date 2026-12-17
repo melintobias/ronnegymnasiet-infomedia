@@ -394,7 +394,7 @@ Vi fortsätter med [exemplet med kundregister](#exempel-kundregister).
 
 #### Exempel: egna objekt i en HashMap
 
-Nu ska objekt av en egen klass läggas i `customerMap`. Vi utgår från förra exemplet och klassen `Person` från [uppgift 4](../07-klasser-och-objekt/uppgifter.md#uppgift-4-) i momentet om klasser och objekt.
+Nu ska objekt av en egen klass läggas i `customerMap`. Vi utgår från förra exemplet och klassen `Person` från [uppgift 4](../07-klasser-och-objekt/uppgifter.md#uppgift-4) i momentet om klasser och objekt.
 
 ```mermaid
 classDiagram

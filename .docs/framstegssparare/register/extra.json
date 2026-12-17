@@ -54,12 +54,16 @@
             },
             {
               "id": "extra/api-med-express/api-med-express/mariadb-world-db-tar-gz",
-              "titel": "mariadb-world-db.tar.gz",
+              "titel": "Databasen world från MySQL",
               "typ": "Resurs",
               "läge": "länkad",
               "källor": [
                 {
-                  "titel": "Källa",
+                  "titel": "MySQL:s exempeldatabaser",
+                  "url": "https://dev.mysql.com/doc/index-other.html"
+                },
+                {
+                  "titel": "Original",
                   "url": "https://data.egyweb.se/db/mariadb/mariadb-world-db.tar.gz"
                 },
                 {
@@ -70,7 +74,8 @@
                   "titel": "Hänvisning i materialet",
                   "fil": "extra/api-med-flask/api-med-flask.md"
                 }
-              ]
+              ],
+              "anteckning": "Kursmaterialet hämtar databasen från MySQL i stället för originalets kopia på data.egyweb.se."
             },
             {
               "id": "extra/api-med-express/api-med-express/data-egyweb-se-db-mongodb",
@@ -223,7 +228,15 @@
           "läge": "länkad",
           "källor": [
             {
-              "titel": "Källa",
+              "titel": "MySQL:s exempeldatabaser",
+              "url": "https://dev.mysql.com/doc/index-other.html"
+            },
+            {
+              "titel": "Samlingar för MongoDB",
+              "url": "https://data.egyweb.se/db/mongodb/"
+            },
+            {
+              "titel": "Original",
               "url": "https://data.egyweb.se/db"
             },
             {
@@ -234,7 +247,8 @@
               "titel": "Hänvisning i materialet",
               "fil": "extra/api-med-flask/README.md"
             }
-          ]
+          ],
+          "anteckning": "MariaDB-versionen hämtas från MySQL. MongoDB-samlingarna finns bara på data.egyweb.se."
         },
         {
           "id": "extra/api-med-express/introduktion-till-node-js-och-npm",
@@ -1059,17 +1073,18 @@
           "id": "extra/ovrigt/inriktning-informations-och-medieteknik",
           "titel": "Inriktning Informations- och medieteknik",
           "typ": "Resurs",
-          "läge": "länkad",
+          "läge": "utgår",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/presentation/d/e/2PACX-1vRwtLQW1eLViOraWORjzl8nrWy0xvFF9x6n0FynVsRjOw5zNPH5ZVGcgrRODiYLVzzdBTYgU9-694EZ/pub?start=true&loop=true&delayms=10000"
             },
             {
-              "titel": "Hänvisning i materialet",
-              "fil": "extra/ovrigt/README.md"
+              "titel": "Regeln om originalmaterial",
+              "fil": "CONTRIBUTING.md"
             }
-          ]
+          ],
+          "anteckning": "Bildspelet presenterar inriktningen och hör inte till kursmaterialet. Enligt regeln i CONTRIBUTING.md länkas originalmaterial bara när det är nödvändigt."
         }
       ]
     }

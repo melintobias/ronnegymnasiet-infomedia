@@ -26,4 +26,4 @@ Filmerna visar Express, men går igenom samma begrepp och samma Docker-miljö so
 - 💻 [crud](kod/crud/) innehåller CRUD-exemplet med och utan blueprint.
 - 💻 [docker-flask-auth-egytalk](kod/docker-flask-auth-egytalk/) innehåller autentiseringen med bcrypt, JWT och cookie.
 - 💻 [docker-nginx-python-mysql-mongodb](https://github.com/ByHe/docker-nginx-python-mysql-mongodb) är Docker-miljön till API:et mot MariaDB och MongoDB.
-- 💻 [Databasen world](https://data.egyweb.se/db) för MariaDB och MongoDB.
+- 📖 [Databasen world](https://dev.mysql.com/doc/index-other.html) för MariaDB finns under Example Databases hos MySQL. 💻 [Samlingarna för MongoDB](https://data.egyweb.se/db/mongodb/) innehåller samma data.

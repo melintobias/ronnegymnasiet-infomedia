@@ -17,7 +17,7 @@ taggar: [java, uml, klassdiagram, generiska klasser]
 
 _Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teorifrågorna muntligt tillsammans med den praktiska uppgiften.
+Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teorifrågorna muntligt tillsammans med den praktiska uppgiften. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -62,7 +62,7 @@ public class CarTest {
 
 ### Uppgift 2. Följ anropet till toString
 
-↗ Förklara var `toString` deklareras i Javas klasshierarki och vad som händer när `println` får en `Person`. Använd dynamisk bindning och polymorfism i förklaringen.
+**C-nivå.** Förklara var `toString` deklareras i Javas klasshierarki och vad som händer när `println` får en `Person`. Använd dynamisk bindning och polymorfism i förklaringen.
 
 ## Läs mer
 

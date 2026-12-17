@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, partials, sessioner, cookies, filhantering, json,
 
 _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Uppgifter markerade med ↗ eller ↑ är svårare.
+Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -56,15 +56,15 @@ Gör uppgift 4 eller uppgift 5.
 
 Skapa ett enkelt klotterplank som det i genomgången, där inläggen sparas i en JSON-fil med `fs/promises`. Använd `.trim()` på indata innan det sparas. Se till att all utskrift i EJS görs med `<%= ... %>`, som HTML-kodar texten och förhindrar XSS.
 
-### Uppgift 5 ↗ · Klotterplank för inloggade
+### Uppgift 5 · Klotterplank för inloggade
 
-Utgå från uppgiften ovan.
+**C-nivå.** Utgå från uppgiften ovan.
 
 När användaren är inloggad ska ett nytt menyalternativ, Klotterplanket, visas i `nav.ejs`. Det länkar till klotterplanket (`/klotter`), som bara inloggade kan använda. Skydda både `GET`- och `POST`-routen i `server.js` så att användare som inte är inloggade skickas vidare till inloggningen. Använd den inloggade personens användarnamn från `req.session.user` som avsändare på meddelandena i klotterplanket.
 
-### Uppgift 6 ↑ · Registrering
+### Uppgift 6 · Registrering
 
-Gör bara den här uppgiften om du har tid.
+**A-nivå.** Gör bara den här uppgiften om du har tid.
 
 Utgå från uppgiften ovan.
 

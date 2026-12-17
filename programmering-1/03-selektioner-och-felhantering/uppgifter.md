@@ -17,7 +17,7 @@ taggar: [java, selektion, villkor, switch, undantag]
 
 _Programmering 1 · Moment 3 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](selektioner-och-felhantering.md). Uppgifter markerade med ↗ eller ↑ är svårare.
+Använd [genomgången](selektioner-och-felhantering.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -91,9 +91,9 @@ Skriv ett ord som ska översättas: Apa
 Apa finns inte i lexikonet
 ```
 
-### Uppgift 7 ↗
+### Uppgift 7
 
-Skriv ett program som läser in en ålder och skriver ut texten som hör till åldern:
+**C-nivå.** Skriv ett program som läser in en ålder och skriver ut texten som hör till åldern:
 
 | Ålder | Utskrift |
 | --- | --- |
@@ -102,9 +102,9 @@ Skriv ett program som läser in en ålder och skriver ut texten som hör till å
 | 40 ≤ *age* < 65 | Övre medelåldern |
 | *age* ≥ 65 | Gammal |
 
-### Uppgift 8 ↗
+### Uppgift 8
 
-Skriv ett program som läser in en insats och kastar två tärningar. Visa tärningarnas värden. Programmet ska sedan skriva ut:
+**C-nivå.** Skriv ett program som läser in en insats och kastar två tärningar. Visa tärningarnas värden. Programmet ska sedan skriva ut:
 
 1. ”Dubbelvinst” och vinsten, tre gånger insatsen, om den ena tärningen visar 1 och den andra 6.
 2. ”Vinst” och vinsten, två gånger insatsen, om tärningarnas summa är 7.
@@ -147,9 +147,9 @@ Tärning 2: 3
 Förlust
 ```
 
-### Uppgift 9 ↑
+### Uppgift 9
 
-I den gregorianska kalendern är ett år ett skottår om det är jämnt delbart med 4. Undantaget är sekelskiftesår, som bara är skottår om de är jämnt delbara med 400. År 1700, 1800, 1900 och 2100 är alltså inte skottår, men 1600, 2000 och 2400 är det. 🌐 [Skottår, Wikipedia](https://sv.wikipedia.org/wiki/Skott%C3%A5r).
+**A-nivå.** I den gregorianska kalendern är ett år ett skottår om det är jämnt delbart med 4. Undantaget är sekelskiftesår, som bara är skottår om de är jämnt delbara med 400. År 1700, 1800, 1900 och 2100 är alltså inte skottår, men 1600, 2000 och 2400 är det. 🌐 [Skottår, Wikipedia](https://sv.wikipedia.org/wiki/Skott%C3%A5r).
 
 1. Planera ett program som avgör om ett inmatat årtal är ett skottår. Använd pseudokod, ett aktivitetsdiagram eller liknande.
 2. Skriv programmet. Programmet ska hantera alla typer av felaktig inmatning.

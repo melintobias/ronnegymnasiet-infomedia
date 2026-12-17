@@ -23,6 +23,8 @@ I [Formulär och PHP](../01-formular-och-php/formular-och-php.md) skickade du v�
 
 En teckenkodning bestämmer hur text representeras som byte. ASCII omfattar 128 värden, bland annat engelska bokstäver, siffror och styrtecken. ISO-8859-1 och Windows-1252 är äldre kodningar som rymmer västeuropeiska bokstäver. De skiljer sig bland annat i området där Windows-1252 innehåller eurotecknet och typografiska citattecken. UTF-8 kodar Unicode och använder en till fyra byte per kodpunkt. ASCII-tecknen har samma representation i UTF-8. 📖 [WHATWG:s kodningsstandard](https://encoding.spec.whatwg.org/) beskriver hur webbläsare tolkar kodningar.
 
+Äldre Windowsverktyg sparar ofta text som Windows-1252 men anger felaktigt att den är ISO-8859-1. I UTF-8 lagras å, ä och ö som två byte. Tolkas texten med fel kodning, till exempel ISO-8859-1, visas två konstiga tecken för varje bokstav, som `Ã¥`, `Ã¤` och `Ã¶`.
+
 Spara källfiler som UTF-8, ange `<meta charset="utf-8">` i HTML och använd samma kodning när du läser eller skriver textfiler. Om PHP skickar HTML direkt kan du ange kodningen i HTTP-svaret med `header('Content-Type: text/html; charset=UTF-8')` före all utskrift.
 
 `strlen()` räknar byte. `mb_strlen()` räknar tecken enligt den kodning du anger och kräver PHP-tillägget 📖 [mbstring](https://www.php.net/manual/en/book.mbstring.php).[^tecken]

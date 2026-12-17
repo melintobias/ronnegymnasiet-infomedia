@@ -17,7 +17,7 @@ taggar: [php, include, page-controller, sessioner, cookies, filhantering]
 
 _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -51,17 +51,17 @@ _Gör uppgift 4 eller 5._
 
 Skapa ett enkelt [klotterplank](mallar-och-sessioner.md#klotterplank) som det i genomgången. Ta bort mellanslag i början och slutet av namn och meddelande med `trim()`, och skriv ut texten med `htmlspecialchars()`.[^stripslashes]
 
-### Uppgift 5 (svårare)
+### Uppgift 5
 
-Utgå från uppgift 4.
+**C-nivå.** Utgå från uppgift 4.
 
 När besökaren är inloggad ska menyalternativet **Klotterplanket** visas. Det länkar till klotterplanket, som bara inloggade kan använda. Använd den inloggade personens användarnamn som namn på meddelandena.
 
 ![Menyn med alternativen Hem, Blogg, Bilder, Kontakt och Klotterplanket.](../../.img/03-mallar-och-sessioner/uppgifter-meny-klotterplanket.png)
 
-### Uppgift 6 (svårast)
+### Uppgift 6
 
-_Gör den här uppgiften om du har tid._
+**A-nivå.** _Gör den här uppgiften om du har tid._
 
 Utgå från uppgift 5.
 

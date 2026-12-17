@@ -17,7 +17,7 @@ taggar: [java, algoritmer, sökning, sortering, tidskomplexitet]
 
 _Programmering 1 · Moment 10 · Algoritmer · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Använd [genomgången](algoritmer.md).
+Använd [genomgången](algoritmer.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -95,19 +95,19 @@ public class AlgorithmTest {
 
 ### Uppgift 2
 
-Skriv metoden `binarySearch` och testa den i testklassen. Kom ihåg att arrayen måste vara sorterad.
+**C-nivå.** Skriv metoden `binarySearch` och testa den i testklassen. Kom ihåg att arrayen måste vara sorterad.
 
 ### Uppgift 3
 
-Skriv metoden `selectionSort` och testa den i testklassen.
+**C-nivå.** Skriv metoden `selectionSort` och testa den i testklassen.
 
 ### Uppgift 4
 
-Skriv metoden `bubbleSort` och testa den i testklassen.
+**C-nivå.** Skriv metoden `bubbleSort` och testa den i testklassen.
 
 ### Uppgift 5
 
-Jämför tidskomplexiteten för urvalssortering och bubbelsortering. Utgå från koden i [Tidskomplexitet](algoritmer.md#tidskomplexitet) och mät hur lång tid de båda metoderna tar för samma array.
+**A-nivå.** Jämför tidskomplexiteten för urvalssortering och bubbelsortering. Utgå från koden i [Tidskomplexitet](algoritmer.md#tidskomplexitet) och mät hur lång tid de båda metoderna tar för samma array.
 
 ## Läs mer
 

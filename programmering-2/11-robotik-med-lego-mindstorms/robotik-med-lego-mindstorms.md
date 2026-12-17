@@ -22,7 +22,7 @@ _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [H
 
 ## Vad är robotik?
 
-Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^asimov][^i-robot]
+Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^i-robot]
 
 Robotik handlar om robotar och omfattar flera ingenjörsområden, till exempel maskinteknik, datavetenskap, ellära och elektronik.
 
@@ -301,24 +301,20 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 📖 [ev3dev:s mätlägen](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html) anger enhet och antal decimaler för varje sensor.
 - [ev3dev med LEGO Mindstorms EV3](../../programmering-1/01-introduktion/ev3dev-med-lego-mindstorms-ev3.md) i Programmering 1 innehåller fler exempel.
-- 📖 [Ansluta EV3 via USB](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/) kan hjälpa vid anslutningsproblem.[^ev3dev]
+- 📖 [Ansluta EV3 via USB](https://www.ev3dev.org/docs/tutorials/connecting-to-the-internet-via-usb/) kan hjälpa vid anslutningsproblem.
 
 [^mindstorms]: Lego meddelade i oktober 2022 att Mindstorms-serien skulle utgå vid årets slut och hänvisade i stället till Spike Prime från Lego Education. 🌐 [LEGO Mindstorms to be discontinued](https://brickset.com/article/84219/lego-mindstorms-to-be-discontinued).
 
-[^asimov]: Asimov använde ordet i novellen ”Liar!”, som publicerades 1941. Enligt Oxford English Dictionary är det första belagda användningen av ordet. Originalet beskrev novellen som en bok. 🌐 [Liar! (short story), Wikipedia](https://en.wikipedia.org/wiki/Liar!_(short_story)).
-
-[^i-robot]: Rekommenderad fördjupning: ”Liar!” ingår i Asimovs novellsamling _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
+[^i-robot]: Rekommenderad fördjupning: Asimov använde ordet i novellen ”Liar!”, som ingår i novellsamlingen _I, Robot_ (1950), på svenska _Jag, robot_. Novellerna handlar om hur robotar följer robotikens tre lagar och om vad som händer när lagarna kolliderar. 🌐⭐ [Jag, robot, Wikipedia](https://sv.wikipedia.org/wiki/Jag,_robot).
 
 [^lejos]: Tidigare användes 📖 [leJOS](https://lejos.sourceforge.io/ev3.php) och ett särskilt Eclipse-tillägg.
 
-[^track3r]: Originalet länkade till Legos webbsida för TRACK3R, som inte längre finns. Byggbeskrivningen finns nu som pdf bland 🌐 [byggbeskrivningarna för set 31313](https://www.lego.com/sv-se/service/building-instructions/31313). Sidnumren i stegen gäller den tidigare webbsidan och kan skilja sig från pdf-filen.
+[^track3r]: Byggbeskrivningen finns även bland 🌐 [byggbeskrivningarna för set 31313](https://www.lego.com/sv-se/service/building-instructions/31313). Sidnumren i stegen kan skilja sig från pdf-filen.
 
-[^kod]: I leJOS användes `SampleProvider` och `close()`. I dag läser `Ev3.Sensor` ett värde i taget. Motorerna stannar automatiskt när programmet lämnar `try`-blocket. I originalets sista exempel saknades avståndssensorn i koden. Här prioriteras kontakt före avstånd och ljus om flera sensorer reagerar samtidigt.
+[^kod]: I leJOS användes `SampleProvider` och `close()`. I dag läser `Ev3.Sensor` ett värde i taget. Motorerna stannar automatiskt när programmet lämnar `try`-blocket. Här prioriteras kontakt före avstånd och ljus om flera sensorer reagerar samtidigt.
 
-[^lage]: I leJOS returnerade metoder som `getDistanceMode()` och `getAmbientMode()` läget som en `SampleProvider` men bytte inte sensorns aktuella läge. Originalet anropade metoden och läste sedan värdet direkt från sensorn. Det fungerade för IR-sensorns avstånd, som är sensorns första läge, men inte för färgsensorns läge för omgivande ljus. Originalet kallade dessutom IR-sensorn för ultraljudssensorn i det här steget.
+[^lage]: I leJOS returnerade metoder som `getDistanceMode()` och `getAmbientMode()` läget som en `SampleProvider` men bytte inte sensorns aktuella läge.
 
-[^ir]: Originalet beskrev värdet som centimeter. 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver avståndet som mycket ungefärligt. Det effektiva mätområdet är ungefär 5–50 cm. I leJOS returnerades 0 under området och positiv oändlighet över det.
+[^ir]: 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver avståndet som mycket ungefärligt. Det effektiva mätområdet är ungefär 5–50 cm. I leJOS returnerades 0 under området och positiv oändlighet över det.
 
-[^gyro]: Originalet angav inte vilken avståndssensor som användes. I leJOS angavs ultraljudssensorns avstånd i meter. Har du tillgång till en gyrosensor kan du också prova 💻 [Gyro.java](../../programmering-1/01-introduktion/kod/ev3dev/Gyro.java) på port 2 i stället för ultraljudssensorn.
-
-[^ev3dev]: Originalet listade länken under rubriken ”Länkar Problem”.
+[^gyro]: I leJOS angavs ultraljudssensorns avstånd i meter. Har du tillgång till en gyrosensor kan du också prova 💻 [Gyro.java](../../programmering-1/01-introduktion/kod/ev3dev/Gyro.java) på port 2 i stället för ultraljudssensorn.

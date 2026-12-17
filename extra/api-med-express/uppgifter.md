@@ -17,7 +17,7 @@ taggar: [nodejs, express, rest-api, crud, bcrypt, jwt, cookie, mariadb]
 
 _Extra · API med Express · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -74,9 +74,9 @@ Exempelsvaren nedan är körda med Node.js 26 och MariaDB 11.8 mot testdata. Din
 1. Variablerna `response` och `result` i `www/server/router.mjs` har inte konsekventa namn. Ge dem konsekventa namn.
 2. Skapa funktionen `getUserFromUid(uid)`, som hämtar användaren med ett visst `uid` utan lösenordshashen. Låt `getUserFromCookie()` använda den, så att samma kod inte finns på två ställen.[^getuserfromuid]
 
-### Uppgift 2 (svårare)
+### Uppgift 2
 
-Bara tre middleware-funktioner ska fungera utan inloggning:
+**C-nivå.** Bara tre middleware-funktioner ska fungera utan inloggning:
 
 - `router.post('/users', ...)`
 - `router.post('/auth', ...)`
@@ -92,7 +92,9 @@ router.use(async function (req, res, next) {
 
 Kontrollera att cookien innehåller en giltig JWT. Anropa i så fall `next()`, så att resten av middleware-funktionerna körs. Annars svarar funktionen med `{ success: false }`.[^router-use]
 
-### Uppgift 3 (svårare)
+### Uppgift 3
+
+**C-nivå.**
 
 - **Ändpunkt:** `/api/users/:uid`
 - **Metod:** `GET`
@@ -119,7 +121,9 @@ Svaret kan se ut så här:
 }
 ```
 
-### Uppgift 4 (svårare)
+### Uppgift 4
+
+**C-nivå.**
 
 - **Ändpunkt:** `/api/posts/:uid`
 - **Metod:** `GET`
@@ -154,7 +158,9 @@ Svaret kan se ut så här:
 }
 ```
 
-### Uppgift 5 (svårast)
+### Uppgift 5
+
+**A-nivå.**
 
 - **Ändpunkt:** `/api/posts/:uid`
 - **Metod:** `GET`
@@ -224,7 +230,9 @@ Svaret kan se ut så här:
 }
 ```
 
-### Uppgift 6 (svårast)
+### Uppgift 6
+
+**A-nivå.**
 
 - **Ändpunkt:** `/api/posts`
 - **Metod:** `GET`

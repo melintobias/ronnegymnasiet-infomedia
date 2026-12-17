@@ -433,41 +433,35 @@
         },
         {
           "id": "programmering-2/11-robotprogrammering/uppgifter",
-          "titel": "Uppgifter",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Uppgifter i robotik med Lego Mindstorms",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/11-robotik-med-lego-mindstorms/uppgifter.md",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1-ZfBR07J8Q6KdHe1nGWsnvGjjT9rxntfF-SDD3CC4lE/edit?usp=sharing"
             },
             {
-              "titel": "Kursöversikt i repot",
-              "fil": "programmering-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/11-robotik-med-lego-mindstorms/README.md"
+              "titel": "Sparat original (4db14cd)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4db14cd/programmering-2/11-robotik-med-lego-mindstorms/uppgifter.docx"
             }
           ]
         },
         {
           "id": "programmering-2/11-robotprogrammering/formagor-och-innehall",
-          "titel": "Förmågor och innehåll",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Förmågor och innehåll i robotik med Lego Mindstorms",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/11-robotik-med-lego-mindstorms/formagor-och-innehall.md",
           "källor": [
             {
               "titel": "Källa",
               "url": "https://docs.google.com/document/d/1d4HlitwY2Vbso14bqa0Z7GZu8k-4zr5eIIsPIFCpf5Q/edit?usp=sharing"
             },
             {
-              "titel": "Kursöversikt i repot",
-              "fil": "programmering-2/README.md"
-            },
-            {
-              "titel": "Hänvisning i materialet",
-              "fil": "programmering-2/11-robotik-med-lego-mindstorms/README.md"
+              "titel": "Sparat original (23fadcf)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/23fadcf/programmering-2/11-robotik-med-lego-mindstorms/formagor-och-innehall.docx"
             }
           ]
         },
@@ -1668,9 +1662,10 @@
         },
         {
           "id": "programmering-2/08-spelprogrammering-del-3/tilemap-spelprogrammering",
-          "titel": "TileMap, Spelprogrammering",
-          "typ": "Resurs",
-          "läge": "länkad",
+          "titel": "Spelkartor med TileMap",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/08-spelprogrammering-del-3/tilemap.md",
           "källor": [
             {
               "titel": "Källa",
@@ -2047,7 +2042,7 @@
           "id": "programmering-2/10-kommunikation-over-internet/gameclient-jar-for-test-mot-servern",
           "titel": "GameClient.jar för test mot servern",
           "typ": "Resurs",
-          "läge": "länkad",
+          "hänvisning": "programmering-2/10-kommunikation-over-internet/spelklient",
           "källor": [
             {
               "titel": "Källa",
@@ -2057,7 +2052,8 @@
               "titel": "Kursöversikt i repot",
               "fil": "programmering-2/README.md"
             }
-          ]
+          ],
+          "anteckning": "Planeringen länkar till klientens källkod i stället för den kompilerade JAR-filen."
         },
         {
           "id": "programmering-2/10-kommunikation-over-internet/introduktion",

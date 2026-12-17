@@ -17,7 +17,7 @@ taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
 
 _Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [PHP och MySQL](php-och-mysql.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner.
+Läs [PHP och MySQL](php-och-mysql.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -38,9 +38,9 @@ Skapa en enkel webbplats där besökaren kan söka efter städer. Visa stadens n
 
 Skapa en enkel webbplats där besökaren kan lägga till användare i tabellen `user`.
 
-### Uppgift 4 (svårare)
+### Uppgift 4
 
-Utgå från en uppgift i moment 3 eller 4. Skapa en webbplats där olika användare kan logga in. Hämta användarna från tabellen `user` i databasen `egytalk`.
+**C-nivå.** Utgå från en uppgift i moment 3 eller 4. Skapa en webbplats där olika användare kan logga in. Hämta användarna från tabellen `user` i databasen `egytalk`.
 
 ## API:er med databasen world
 
@@ -70,15 +70,15 @@ Uppgifterna är användbara i slutprojektet i Webbutveckling 2 på de högre bet
 
 Utgå från ⭐ [MVC](php-och-mysql.md#mvc-separera-logiken-fördjupning). Modellen är klassen `DbEgyTalk` eller funktionerna i `dbFunctions.php` från genomgången. Kontrollerna är API:erna som du skapar.
 
-### Uppgift 8 (svårare)
+### Uppgift 8
 
-Skapa metoden `getUserFromUid($uid)` i `DbEgyTalk.php`, eller funktionen `getUserFromUid($db, $uid)` i `dbFunctions.php`. Den liknar metoden `auth()`, men returnerar inte lösenordshashen.
+**C-nivå.** Skapa metoden `getUserFromUid($uid)` i `DbEgyTalk.php`, eller funktionen `getUserFromUid($db, $uid)` i `dbFunctions.php`. Den liknar metoden `auth()`, men returnerar inte lösenordshashen.
 
 Metoden är svår att testa innan du har ett projekt som använder den. Den behövs för projekt som kräver inloggning, till exempel slutprojektet EGY Talk.
 
-### Uppgift 9 (svårare)
+### Uppgift 9
 
-Skapa ett API som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit. Svaret kan se ut så här:
+**C-nivå.** Skapa ett API som tar emot ett `uid` och returnerar alla inlägg som personen har skrivit. Svaret kan se ut så här:
 
 ```json
 [
@@ -97,9 +97,9 @@ Skapa ett API som tar emot ett `uid` och returnerar alla inlägg som personen ha
 ]
 ```
 
-### Uppgift 10 (svårast)
+### Uppgift 10
 
-Ändra API:et från uppgift 9 så att det även returnerar kommentarerna till varje inlägg. Svaret ska visa vem som skrev varje kommentar och när.
+**A-nivå.** Ändra API:et från uppgift 9 så att det även returnerar kommentarerna till varje inlägg. Svaret ska visa vem som skrev varje kommentar och när.
 
 Algoritm:
 
@@ -163,9 +163,9 @@ Svaret kan se ut så här:
 ]
 ```
 
-### Uppgift 11 (svårast)
+### Uppgift 11
 
-Skapa ett API som returnerar alla inlägg med kommentarer. Svaret ska visa vem som skrev varje inlägg och kommentar och när.
+**A-nivå.** Skapa ett API som returnerar alla inlägg med kommentarer. Svaret ska visa vem som skrev varje inlägg och kommentar och när.
 
 Anropet kan se ut så här:
 

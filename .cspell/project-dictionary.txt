@@ -1,3 +1,4 @@
+Actix
 AHCI
 Ajna
 aliaset
@@ -83,6 +84,7 @@ Goucher
 gyrosensor
 gyrosensorn
 gyrosensorns
+Hackernoon
 haev
 hasha
 hashade
@@ -141,6 +143,7 @@ Kvadrerare
 källrepot
 Lalan
 landkort
+Laravel
 legomindstorms
 lejos
 lejosimage
@@ -348,3 +351,5 @@ Xorg
 åtkomsttoken
 ättlingskombinator
 ättlingskombinatorn
+Driessen
+trunkbaserad

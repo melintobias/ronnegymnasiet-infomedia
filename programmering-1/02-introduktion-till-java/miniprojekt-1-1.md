@@ -95,7 +95,3 @@ För att testa programmet i andra miljöer kan du exportera det till en körbar 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-### Kod och filer
-
-- 💻 [Originalprojektet som zip-fil](https://drive.google.com/file/d/0BwuO1EwfSGcNWVlwX0lMRDlrU2M/view?usp=sharing&resourcekey=0-9nJi8MIm5gaychW78clDew): Det ursprungliga Eclipseprojektet från 2016, för Java 8.

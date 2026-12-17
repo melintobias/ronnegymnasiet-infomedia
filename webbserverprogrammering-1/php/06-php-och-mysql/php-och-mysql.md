@@ -19,6 +19,13 @@ _Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik
 
 I det här momentet kopplar du PHP till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen är avskalade så att du kan fokusera på databaskoden. Lägg själv till den HTML som behövs. När du bygger en riktig webbplats behöver du strukturera koden och dela upp den i flera filer.
 
+Webbapplikationen byggs i tre skikt. Klienten, alltså webbläsaren, visar gränssnittet med HTML, CSS och JavaScript. Servern innehåller logiken i PHP. Databashanteraren MariaDB lagrar data. Klienten kommunicerar bara med servern, och servern ansluter till databasen med ett eget databaskonto.
+
+```mermaid
+flowchart LR
+    K["Klient<br/>HTML, CSS, JavaScript"] <--> S["Server<br/>PHP"] <--> D[("Databas<br/>MariaDB")]
+```
+
 Du kommer att
 
 - hämta och söka efter data i databasen

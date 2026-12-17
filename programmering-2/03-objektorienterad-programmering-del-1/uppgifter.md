@@ -17,7 +17,7 @@ taggar: [java, objektorientering, gränssnitt, polymorfism]
 
 _Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet för uppgift 2–6.
+Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet för uppgift 2–6. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -31,7 +31,7 @@ Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbi
 8. Varför använder man åtkomstmetoder som börjar med `get` och `set`?
 9. Vad är ett gränssnitt i Java?
 10. Förklara nyckelorden `this` och `implements`.
-11. ↗ Förklara polymorfism med exempel från [uppgift 5](#uppgift-5-cirklar-och-rektanglar-i-samma-array). Använd gärna en kompletterande källa. Frågan är frivillig.
+11. **C-nivå.** Förklara polymorfism med exempel från [uppgift 5](#uppgift-5-cirklar-och-rektanglar-i-samma-array). Använd gärna en kompletterande källa. Frågan är frivillig.
 
 ## Praktiska uppgifter
 
@@ -77,11 +77,11 @@ Skapa en klass `Circle` som implementerar `Drawable`. Använd `Graphics2D.fillOv
 
 ### Uppgift 5. Cirklar och rektanglar i samma array
 
-↗ Skapa en array av typen `Drawable[]` och fyll den med två cirklar och två rektanglar. Skicka arrayen till `GameScreen.render`. Fundera på hur biblioteket kan anropa `draw` för varje element och ändå rita rätt figur.
+**C-nivå.** Skapa en array av typen `Drawable[]` och fyll den med två cirklar och två rektanglar. Skicka arrayen till `GameScreen.render`. Fundera på hur biblioteket kan anropa `draw` för varje element och ändå rita rätt figur.
 
 ### Uppgift 6. Flytta en rektangel
 
-↗ Bygg vidare på uppgift 3. Lägg till åtkomstmetoder för rektangelns x- och y-position. Vänta två sekunder efter den första renderingen. Flytta sedan en rektangel och rendera hela arrayen igen.
+**C-nivå.** Bygg vidare på uppgift 3. Lägg till åtkomstmetoder för rektangelns x- och y-position. Vänta två sekunder efter den första renderingen. Flytta sedan en rektangel och rendera hela arrayen igen.
 
 Använd `Thread.sleep(2_000)` i programmets huvudtråd. Lägg till `throws InterruptedException` i deklarationen av `main` så att ett avbrott kan avsluta testprogrammet.[^avbrott]
 

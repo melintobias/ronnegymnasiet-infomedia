@@ -89,6 +89,8 @@ erDiagram
     }
 ```
 
+En databas beskriver en del av verkligheten. En e-handel kan till exempel ha tabellerna `product`, `category` och `tag` för sortimentet, `cart`, `cart_item`, `order` och `order_item` för kundvagnar och beställningar samt `user` och `transaction` för kunder och betalningar. Primärnycklar och främmande nycklar beskriver hur tabellerna hänger ihop.
+
 ## MariaDB med phpMyAdmin i Docker
 
 Det här avsnittet blir tydligast på film. Se gärna filmerna i [momentets README](README.md#läs-mer) samtidigt som du läser.

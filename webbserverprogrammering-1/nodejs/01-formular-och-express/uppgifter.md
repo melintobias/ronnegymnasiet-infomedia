@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, formulär, get, post, quiz]
 
 _Webbserverprogrammering 1 · Moment 1 · Formulär och Express · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Formulär och Express](formular-och-express.md) innan du börjar. Uppgifter markerade med ↗ är svårare.
+Läs [Formulär och Express](formular-och-express.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -113,9 +113,9 @@ Skapa en sida med en länk som skickar ditt namn och födelseår till en `GET`-r
 
 Gör ett eget quiz med minst fyra frågor. Utgå från [quizexemplet i genomgången](formular-och-express.md#exempel-med-ett-quiz).
 
-### Uppgift 6 ↗ · Olika beröm beroende på poäng
+### Uppgift 6 · Olika beröm beroende på poäng
 
-Lägg till två frågor i quizet från uppgift 5. Låt quizet ge olika beröm beroende på antalet poäng, till exempel:
+**C-nivå.** Lägg till två frågor i quizet från uppgift 5. Låt quizet ge olika beröm beroende på antalet poäng, till exempel:
 
 | Poäng | Beröm |
 | --- | --- |
