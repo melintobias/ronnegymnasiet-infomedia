@@ -721,7 +721,7 @@ const response = await fetch(url, {
 
 #### Exempel 7 🛠️
 
-Exemplet ändrar `name` och `zipcode` för kunden med `id` 2. Byt gärna kund och vad som ska ändras.
+Exemplet ändrar `name` och `zipcode` för kunden med `id` 2 när sidan laddas. Skapa först en egen testkund med [exempel 6](#exempel-6-️) och byt `2` mot dess `id`, så att du inte ändrar någon annans kund. Byt gärna vad som ska ändras.
 
 > [!IMPORTANT]
 > Många använder samma API samtidigt, så det finns risk för krockar. Be din lärare att återställa API:et efter dina tester.
@@ -791,7 +791,7 @@ const response = await fetch(url, {
 
 #### Exempel 8 🛠️
 
-Exemplet tar bort kunden med `id` 1. Byt gärna `id`, och be din lärare att återställa API:et efter dina tester.
+Exemplet tar bort kunden med `id` 1 när sidan laddas. Skapa först en egen testkund med [exempel 6](#exempel-6-️) och byt `1` mot dess `id` innan du öppnar sidan, så att du inte tar bort någon annans kund. Be din lärare att återställa API:et efter dina tester.
 
 ```html
 <!doctype html>
