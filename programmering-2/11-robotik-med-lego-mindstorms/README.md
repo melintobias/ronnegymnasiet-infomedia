@@ -2,7 +2,7 @@
 
 _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms_
 
-Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med ev3dev. Du styr motorer och läser av sensorer. Momentet görs parallellt med moment 2–4.
+Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med ev3dev. Du styr motorer och läser av sensorer. Momentet görs efter moment 10.
 
 ## Innehåll
 
