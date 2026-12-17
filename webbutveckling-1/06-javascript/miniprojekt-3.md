@@ -32,7 +32,7 @@ Bygg en miniräknare som i första hand är anpassad för mobilen. Den ska även
 ![Kalkylatorn i mobilläge. Överst finns en svart display med gröna siffror. Under den finns knapparna 0–9, decimalkomma, de fyra räknesätten, likhetstecken och en bred CLEAR-knapp längst ned.](../.img/06-javascript/miniprojekt-3-kalkylator.png)
 
 - Arbeta enskilt eller i grupp om två. I en grupp om två bör den ena arbeta med CSS och den andra med JavaScript.
-- Utgå från startmallen 💻 [wu-1-calculator-app](kod/wu-1-calculator-app/README.md), som bygger på Henrik Bygrens 💻 [original på GitHub](https://github.com/ByHe/wu-1-calculator-app).[^typsnitt] Mallen innehåller också filer för att göra kalkylatorn till en installerbar webbapp (PWA). Dem behöver du först när kalkylatorn är klar.
+- Utgå från startmallen 💻 [wu-1-calculator-app](kod/wu-1-calculator-app/README.md).[^typsnitt] Mallen innehåller också filer för att göra kalkylatorn till en installerbar webbapp (PWA). Dem behöver du först när kalkylatorn är klar.
 - Arbeta bara i filerna `js/script.js` och `css/style.css`. Ändra ingenting i `index.html`.
 - Kalkylatorn ska likna den på bilden, som visar mobilläget.
 - Lägg projektet på GitHub och använd Git.

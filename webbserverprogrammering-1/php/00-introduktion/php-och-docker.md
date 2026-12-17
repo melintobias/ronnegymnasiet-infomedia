@@ -524,7 +524,7 @@ Med ett ovanligt språk blir arbetet svårare, eftersom det ofta saknas färdiga
 
 [^composer]: Tidigare ingick även pakethanteraren Composer i miljön.
 
-[^pma-port]: I den tidigare miljön 💻 [docker-lemp](https://github.com/ByHe/docker-lemp) publicerades phpMyAdmin på en egen port och nåddes via `localhost:8080`. Porten för webbservern stod direkt i `docker-compose.yml`.
+[^pma-port]: I den tidigare miljön `docker-lemp` publicerades phpMyAdmin på en egen port och nåddes via `localhost:8080`. Porten för webbservern stod direkt i `docker-compose.yml`.
 
 [^env]: `PORT` sätts in i raden `"${PORT}:80"` i `docker-compose.yml`, som då blir `"127.0.0.1:80:80"`.
 
