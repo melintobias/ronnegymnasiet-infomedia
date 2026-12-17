@@ -566,9 +566,9 @@ docs: beskriv installationen i README.md
 feat(api)!: byt namn på fältet email till epost
 ```
 
-Eftersom meddelandena följer ett fast mönster kan verktyg skapa en ändringslogg automatiskt och kontrollera meddelandena innan de sparas. Även det här kursmaterialet följer Conventional Commits. Se [`Commits`](../../CONTRIBUTING.md#commits) i `CONTRIBUTING.md`.
+Eftersom meddelandena följer ett fast mönster kan verktyg skapa en ändringslogg automatiskt och kontrollera meddelandena innan de sparas.
 
-Öppna 💻 [filens historik på GitHub](https://github.com/melintobias/ronnegymnasiet-infomedia/commits/main/extra/git/git-med-github.md) och leta efter `docs(extra,git)`. Vilken del av meddelandet anger typen av ändring och vilken anger vad ändringen gäller?
+I 💻 [historiken för `git-med-github.md` på GitHub](https://github.com/melintobias/ronnegymnasiet-infomedia/commits/main/extra/git/git-med-github.md) kan du se hur vi använder Conventional Commits i kursmaterialet. Leta efter `docs(extra,git)`. Vilken del av meddelandet anger typen av ändring och vilken anger vad ändringen gäller?
 
 ### Versionsnummer och taggar
 
