@@ -31,9 +31,6 @@ Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som friv
 - IDE: Eclipse, IntelliJ IDEA, NetBeans, Visual Studio Code
 - Exekveringsmiljö (runtime environment)
 - Syntaxfel, exekveringsfel (körtidsfel) och logiska fel
-
-## Moment 2
-
 - Klass
 - Primitiva datatyper: `int`, `double`, `float`, `char`
 - Klassen `String`

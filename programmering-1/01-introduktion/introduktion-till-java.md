@@ -1,7 +1,7 @@
 ---
 titel: Introduktion till Java
 kurs: programmering-1
-moment: 02-introduktion-till-java
+moment: 01-introduktion
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,9 +15,9 @@ taggar: [java, variabler, inmatning, aritmetik]
 
 # Introduktion till Java
 
-_Programmering 1 · Moment 2 · Introduktion till Java · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Du skriver små program som läser in värden, räknar och visar resultat. Kör exemplen i Eclipse eller med kommandot `java Filnamn.java` i en terminal. Ändra ett uttryck i taget. Försök förutsäga resultatet och kör sedan programmet igen. Programmera gärna i par och byt regelbundet vem som skriver koden. I [introduktionen](../01-introduktion/introduktion-till-programmering.md#ai-i-programmering) finns tips om hur du kan använda AI för att förstå kod och felmeddelanden.
+Du skriver små program som läser in värden, räknar och visar resultat. Kör exemplen i Eclipse eller med kommandot `java Filnamn.java` i en terminal. Hur du skapar ett projekt och kör ett program i Eclipse står i [Kom igång med Eclipse](introduktion-till-programmering.md#kom-igång-med-eclipse). Ändra ett uttryck i taget. Försök förutsäga resultatet och kör sedan programmet igen. Programmera gärna i par och byt regelbundet vem som skriver koden. I [introduktionen](introduktion-till-programmering.md#ai-i-programmering) finns tips om hur du kan använda AI för att förstå kod och felmeddelanden.
 
 ## Klasser och utskrifter
 
@@ -201,7 +201,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 ### Dokument
 
-- [Java i komprimerat format](../01-introduktion/java-i-komprimerat-format.md) sammanfattar Java med fler körbara exempel.
+- [Java i komprimerat format](java-i-komprimerat-format.md) sammanfattar Java med fler körbara exempel.
 
 ### Externa resurser
 

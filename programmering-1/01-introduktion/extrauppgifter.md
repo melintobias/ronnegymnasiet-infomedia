@@ -1,7 +1,7 @@
 ---
 titel: Extrauppgifter i introduktionen till Java
 kurs: programmering-1
-moment: 02-introduktion-till-java
+moment: 01-introduktion
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,23 +15,11 @@ taggar: [java, inmatning, typomvandling, operatorer, strängar]
 
 # Extrauppgifter i introduktionen till Java
 
-_Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Skriv uppgifterna i Java i Eclipse eller en liknande utvecklingsmiljö. Följ namnkonventionerna (camelCase för variabler, PascalCase för klasser), importera de klasser du behöver och kommentera koden enligt [Läsbar kod](introduktion-till-java.md#läsbar-kod). Testa programmen med olika indata. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Skriv uppgifterna i Java i Eclipse eller en liknande utvecklingsmiljö. Gör först [Kom igång](uppgifter.md#kom-igång) i momentets uppgifter, där du skriver ut `Hej världen!`. Följ namnkonventionerna (camelCase för variabler, PascalCase för klasser), importera de klasser du behöver och kommentera koden enligt [Läsbar kod](introduktion-till-java.md#läsbar-kod). Testa programmen med olika indata. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
-## Uppgift 1: Hej världen
-
-Underlag: [Klasser och utskrifter](introduktion-till-java.md#klasser-och-utskrifter).
-
-Skapa klassen `HelloWorld`. Programmet ska skriva ut `Hej världen!` med `System.out.println()`. Skriv en kommentar överst i klassen som beskriver programmet.
-
-```text
-Hej världen!
-```
-
-Tips: avsluta satserna med semikolon och omge `main`-metoden med klammerparenteser.
-
-## Uppgift 2: Namn och ålder
+## Uppgift 1: Namn och ålder
 
 Underlag: [Inmatning i terminalen](introduktion-till-java.md#inmatning-i-terminalen) och [Variabler och datatyper](introduktion-till-java.md#variabler-och-datatyper).
 
@@ -45,7 +33,7 @@ Ange din ålder:
 Namn: Anna, Ålder: 25 år
 ```
 
-## Uppgift 3: År kvar till pension
+## Uppgift 2: År kvar till pension
 
 Underlag: [Dialogrutor och typomvandling](introduktion-till-java.md#dialogrutor-och-typomvandling).
 
@@ -56,7 +44,7 @@ Skapa klassen `Pensionskalkyl`. Läs in användarens ålder med `JOptionPane` oc
 
 Tips: inmatning från en dialogruta är alltid en sträng.
 
-## Uppgift 4: Heltalsdivision och rest
+## Uppgift 3: Heltalsdivision och rest
 
 Underlag: [Aritmetik](introduktion-till-java.md#aritmetik).
 
@@ -68,7 +56,7 @@ Mata in två heltal:
 Kvot: 3, Rest: 1
 ```
 
-## Uppgift 5: Sekunder till timmar, minuter och sekunder
+## Uppgift 4: Sekunder till timmar, minuter och sekunder
 
 Underlag: exemplet med 3 725 sekunder i [Aritmetik](introduktion-till-java.md#aritmetik).
 
@@ -82,7 +70,7 @@ Ange sekunder:
 
 Tips: en timme är 3 600 sekunder och en minut 60 sekunder. Kommentera varje steg.
 
-## Uppgift 6: Jämförpris
+## Uppgift 5: Jämförpris
 
 Underlag: [Dialogrutor och typomvandling](introduktion-till-java.md#dialogrutor-och-typomvandling).
 
@@ -94,7 +82,7 @@ Skapa klassen `JamforPris`. Läs in vikt i kg och pris i kronor med `JOptionPane
 
 Vill du visa två decimaler kan du använda `String.format("%.2f", prisPerKg)`.[^format]
 
-## Uppgift 7: Tecken och Unicode
+## Uppgift 6: Tecken och Unicode
 
 Underlag: [Variabler och datatyper](introduktion-till-java.md#variabler-och-datatyper).
 
@@ -107,7 +95,7 @@ Tecken: B
 
 Experimentera också med specialtecken som `'\n'` och Unicode-notation som `'\u0042'`.
 
-## Uppgift 8: Namnanalys
+## Uppgift 7: Namnanalys
 
 **C-nivå.** Underlag: [Strängar](introduktion-till-java.md#strängar).
 
@@ -121,7 +109,7 @@ Tredje tecknet: n
 
 Tips: `indexOf(' ')` ger positionen för mellanslaget, och `substring` plockar ut en del av strängen. Positionerna börjar på 0. 📖 [API-dokumentationen för String](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html).
 
-## Uppgift 9: Tilldelningsoperatorer
+## Uppgift 8: Tilldelningsoperatorer
 
 Underlag: tabellen i [Aritmetik](introduktion-till-java.md#aritmetik).
 
@@ -134,7 +122,7 @@ Efter *= 2: 30
 …
 ```
 
-## Uppgift 10: Butikskalkyl
+## Uppgift 9: Butikskalkyl
 
 **C-nivå.** Underlag: hela [genomgången](introduktion-till-java.md).
 

@@ -477,8 +477,8 @@
           "titel": "Uppgifter",
           "typ": "Resurs",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/uppgifter.md",
-          "hänvisning": "programmering-1/02-introduktion-till-java/uppgifter-i-introduktionen-till-java",
+          "repofil": "programmering-1/01-introduktion/uppgifter.md",
+          "hänvisning": "programmering-1/01-introduktion/uppgifter-i-introduktionen",
           "källor": [
             {
               "titel": "Källa",
@@ -499,8 +499,8 @@
           "titel": "Förmågor och innehål",
           "typ": "Resurs",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/formagor-och-innehall.md",
-          "hänvisning": "programmering-1/02-introduktion-till-java/formagor-och-innehall-for-introduktionen-till-java",
+          "repofil": "programmering-1/01-introduktion/formagor-och-innehall.md",
+          "hänvisning": "programmering-1/01-introduktion/formagor-och-innehall-for-introduktionen",
           "källor": [
             {
               "titel": "Källa",
@@ -531,29 +531,15 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/988c028/programmering-1/planering.html"
             }
           ],
-          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java.md",
+          "repofil": "programmering-1/01-introduktion/introduktion-till-java.md",
           "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
-        }
-      ],
-      "källor": [
-        {
-          "titel": "Publicerad originalplanering",
-          "url": "https://docs.google.com/document/d/1zAb0eYpVGOouLdT9RIq_Obehv8NP8OfhcZHI1hiGMdY/pub"
-        }
-      ]
-    },
-    {
-      "id": "programmering-1/02-introduktion-till-java",
-      "titel": "2 · Introduktion till Java",
-      "typ": "Moment",
-      "repofil": "programmering-1/02-introduktion-till-java/README.md",
-      "barn": [
+        },
         {
           "id": "programmering-1/02-introduktion-till-java/extrauppgifter-i-introduktionen-till-java",
           "titel": "Extrauppgifter i introduktionen till Java",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/extrauppgifter.md",
+          "repofil": "programmering-1/01-introduktion/extrauppgifter.md",
           "källor": [
             {
               "titel": "Original: Extrauppgifter",
@@ -574,14 +560,22 @@
           "titel": "Förmågor och innehåll för introduktionen till Java",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/formagor-och-innehall.md"
+          "repofil": "programmering-1/01-introduktion/formagor-och-innehall.md",
+          "hänvisning": "programmering-1/01-introduktion/formagor-och-innehall-for-introduktionen",
+          "anteckning": "Momenten Introduktion och Introduktion till Java slogs ihop till ett moment, och dokumentet ingår nu i introduktionens motsvarande dokument.",
+          "källor": [
+            {
+              "titel": "Ärende #158: Överväg att slå ihop Introduktion och Introduktion till Java",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/158"
+            }
+          ]
         },
         {
           "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet",
           "titel": "Programmering i Java i korthet",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java.md",
+          "repofil": "programmering-1/01-introduktion/introduktion-till-java.md",
           "barn": [
             {
               "id": "programmering-1/02-introduktion-till-java/programmering-i-java-i-korthet/introduktion-till-programmering-1",
@@ -597,7 +591,7 @@
           "titel": "Introduktion till Java",
           "typ": "Genomgång",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/introduktion-till-java.md",
+          "repofil": "programmering-1/01-introduktion/introduktion-till-java.md",
           "källor": [
             {
               "titel": "Original: Introduktion till Java",
@@ -624,14 +618,14 @@
           "titel": "miniprojekt-1",
           "typ": "Kod och filer",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/kod/miniprojekt-1/"
+          "repofil": "programmering-1/01-introduktion/kod/miniprojekt-1/"
         },
         {
           "id": "programmering-1/02-introduktion-till-java/miniprojekt-1-1",
           "titel": "Miniprojekt 1.1",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/miniprojekt-1-1.md",
+          "repofil": "programmering-1/01-introduktion/miniprojekt-1-1.md",
           "källor": [
             {
               "titel": "Original: Miniprojekt 1.1",
@@ -651,7 +645,7 @@
                 },
                 {
                   "titel": "Hänvisning i materialet",
-                  "fil": "programmering-1/02-introduktion-till-java/miniprojekt-1-1.md"
+                  "fil": "programmering-1/01-introduktion/miniprojekt-1-1.md"
                 }
               ],
               "anteckning": "Projektet i repot motsvarar zip-filen. Bilderna är identiska."
@@ -663,13 +657,21 @@
           "titel": "Uppgifter i introduktionen till Java",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-1/02-introduktion-till-java/uppgifter.md",
+          "repofil": "programmering-1/01-introduktion/uppgifter.md",
           "barn": [
             {
               "id": "programmering-1/02-introduktion-till-java/uppgifter-i-introduktionen-till-java/genomgangen",
               "titel": "genomgången",
               "typ": "Hänvisning",
               "hänvisning": "programmering-1/02-introduktion-till-java/introduktion-till-java"
+            }
+          ],
+          "hänvisning": "programmering-1/01-introduktion/uppgifter-i-introduktionen",
+          "anteckning": "Momenten Introduktion och Introduktion till Java slogs ihop till ett moment, och dokumentet ingår nu i introduktionens motsvarande dokument.",
+          "källor": [
+            {
+              "titel": "Ärende #158: Överväg att slå ihop Introduktion och Introduktion till Java",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/158"
             }
           ]
         },
@@ -689,7 +691,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },
@@ -709,7 +711,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },
@@ -729,7 +731,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },
@@ -749,7 +751,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },
@@ -769,7 +771,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },
@@ -789,7 +791,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },
@@ -809,7 +811,7 @@
             },
             {
               "titel": "Hänvisning i materialet",
-              "fil": "programmering-1/02-introduktion-till-java/README.md"
+              "fil": "programmering-1/01-introduktion/README.md"
             }
           ]
         },

@@ -1,7 +1,7 @@
 ---
 titel: Miniprojekt 1.1
 kurs: programmering-1
-moment: 02-introduktion-till-java
+moment: 01-introduktion
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [java, spelprogrammering, variabler, eclipse]
 
 # Miniprojekt 1.1
 
-_Programmering 1 · Moment 2 · Introduktion till Java · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 **Projektet utgår från ett delvis färdigt 2D-spel. I större programmeringsprojekt arbetar ofta flera programmerare med olika delar. Din uppgift är att skapa rörelserna i spelet.**
 
@@ -27,7 +27,7 @@ Projektet finns i mappen 💻 [kod/miniprojekt-1](kod/miniprojekt-1/).
 2. Välj ***File › Import*** i Eclipse.
 3. Välj ***General › Existing Projects into Workspace*** och klicka på ***Next***.
 
-   ![Importdialogen i Eclipse med Existing Projects into Workspace markerat.](../.img/02-introduktion-till-java/miniprojekt-1-1-importera-projekt.png)
+   ![Importdialogen i Eclipse med Existing Projects into Workspace markerat.](../.img/01-introduktion/miniprojekt-1-1-importera-projekt.png)
 
 4. Välj ***Select root directory***. Klicka på ***Browse*** och välj mappen `miniprojekt-1`. Markera ***Copy projects into workspace*** och klicka på ***Finish***.
 
@@ -67,7 +67,7 @@ När du trycker på vänster piltangent får `greenX` värdet 10. Det gröna pla
 
 Skärmens koordinatsystem skiljer sig från det vanliga i matematiken. Origo ligger i det övre vänstra hörnet, och y-koordinaten ökar nedåt. I spelet har det nedre högra hörnet koordinaten (1024, 720).
 
-![Skärmens koordinatsystem med origo (0, 0) uppe till vänster, x-axeln till 1024 åt höger och y-axeln till 720 nedåt.](../.img/02-introduktion-till-java/miniprojekt-1-1-koordinatsystem.png)
+![Skärmens koordinatsystem med origo (0, 0) uppe till vänster, x-axeln till 1024 åt höger och y-axeln till 720 nedåt.](../.img/01-introduktion/miniprojekt-1-1-koordinatsystem.png)
 
 Det gröna planet styrs med piltangenterna och det grå med W, A, S och D. Esc avslutar spelet.
 
@@ -84,11 +84,11 @@ För att testa programmet i andra miljöer kan du exportera det till en körbar 
 
 1. Välj ***File › Export***. Markera ***Java › Runnable JAR file*** och klicka på ***Next***.
 
-   ![Exportdialogen i Eclipse med Runnable JAR file markerat.](../.img/02-introduktion-till-java/miniprojekt-1-1-exportera-jar.png)
+   ![Exportdialogen i Eclipse med Runnable JAR file markerat.](../.img/01-introduktion/miniprojekt-1-1-exportera-jar.png)
 
 2. Välj projektet och klassen med `main`-metoden, `GameCanvas`, under ***Launch configuration***.
 
-   ![Inställningarna för Runnable JAR File Export med startkonfiguration och sökväg för filen.](../.img/02-introduktion-till-java/miniprojekt-1-1-startkonfiguration.png)
+   ![Inställningarna för Runnable JAR File Export med startkonfiguration och sökväg för filen.](../.img/01-introduktion/miniprojekt-1-1-startkonfiguration.png)
 
 3. Kontrollera var filen sparas och klicka på ***Finish***.
 

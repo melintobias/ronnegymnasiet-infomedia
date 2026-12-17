@@ -319,7 +319,7 @@ Med en LEGO Mindstorms EV3 kan du [prova att styra en robot](kom-igang-med-ev3.m
 
 ### Kom igång med Eclipse
 
-Här är syftet att lära sig skapa och köra ett program i Eclipse. Själva Javaprogrammeringen börjar i nästa moment.
+Här är syftet att lära sig skapa och köra ett program i Eclipse. Själva Javaprogrammeringen börjar i [Introduktion till Java](introduktion-till-java.md).
 
 Första gången du startar Eclipse väljer du en *workspace*, mappen där alla projekt sparas. Stäng sedan välkomstfönstret. Bilden visar de viktigaste vyerna:
 
