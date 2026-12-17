@@ -20,6 +20,8 @@ _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [H
 > [!NOTE]
 > Lego slutade sälja Mindstorms vid utgången av 2022.[^mindstorms] Du behöver en Lego Mindstorms EV3 med ev3dev för att köra exemplen.
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Vad är robotik?
 
 Ordet robotik (robotics) användes första gången av science fiction-författaren Isaac Asimov 1941.[^i-robot]
@@ -138,7 +140,7 @@ public class RataUt {
 }
 ```
 
-### Mer styrning av motorer
+### Mer styrning av motorer 🛠️
 
 I det här exemplet kör roboten rakt fram en bestämd sträcka, angiven i grader, och byter sedan riktning. Därefter kör roboten framåt en bestämd sträcka innan den stannar och programmet avslutas.
 
@@ -185,7 +187,7 @@ if (proximity < 20) {
 }
 ```
 
-#### Undvik hinder
+#### Undvik hinder 🛠️
 
 En `while`-slinga upprepar kodblocket så länge villkoret är sant. Varje varv läser programmet ett nytt värde från IR-sensorn.
 

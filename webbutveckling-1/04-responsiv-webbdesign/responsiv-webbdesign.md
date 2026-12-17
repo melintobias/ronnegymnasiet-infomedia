@@ -19,6 +19,8 @@ _Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik B
 
 **Responsiv webbdesign** innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. Begreppet myntades av Ethan Marcotte 2010 och bygger på flexibla rutnät, flexibla bilder och media queries. 📖 [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Responsiva tekniker
 
 Ett **flytande rutnät** (*fluid grid*) låter sidan ändras efter skärmens bredd. Beroende på bredden placeras innehållet i olika många kolumner. Två centrala arbetssätt är ***mobile first*** och ***content first***: du gör först en sida som fungerar på en mobiltelefon och prioriterar innehållet.
@@ -232,7 +234,7 @@ Ge knappen en kantlinje och rundade hörn. Bakgrunden blir grå när muspekaren 
 }
 ```
 
-#### Den utfällda listan
+#### Den utfällda listan 🛠️
 
 En öppen popover visas överst på sidan. Webbläsaren centrerar den med egna standardregler, så skriv över dem för att placera listan under knappen.
 

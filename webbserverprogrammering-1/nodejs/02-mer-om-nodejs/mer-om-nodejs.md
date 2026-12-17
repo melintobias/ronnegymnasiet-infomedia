@@ -17,6 +17,8 @@ taggar: [nodejs, express, ejs, teckenkodning, utf-8, loopar, villkor, funktioner
 
 _Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Teckenkodning
 
 En dator förstår inte tecken, bara tal. Därför har varje tecken en egen sifferkod. Som programmerare behöver du känna till flera teckentabeller. Här beskrivs de viktigaste.
@@ -108,7 +110,7 @@ I EJS-mallar skriver du JavaScript direkt i HTML-strukturen med särskilda tagga
 - `<% ... %>` (_scriptlet tag_) kör JavaScript-kod utan att skriva ut något i HTML-koden. Den används till exempel för villkorssatser (`if`/`else`), loopar (`for`/`while`) och variabeldeklarationer.
 - `<%= ... %>` (_output tag_) räknar ut ett uttryck eller en variabel och skriver ut resultatet i HTML-koden. Värdet HTML-kodas automatiskt, vilket skyddar mot XSS-attacker.
 
-### Bryta kod och blanda EJS med HTML
+### Bryta kod och blanda EJS med HTML 🛠️
 
 Du behöver inte skriva hela block av HTML eller JavaScript i taget. Du kan bryta JavaScript-koden med `<% ... %>` mitt i strukturen och placera vanlig HTML eller utskriftstaggar (`<%= ... %>`) däremellan.
 

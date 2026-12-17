@@ -47,6 +47,8 @@ flowchart LR
     n3 --- n4["api/<br/>API:erna"]
 ```
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Kommunikation mellan PHP och MariaDB
 
 ### Ansluta till databasen
@@ -68,7 +70,7 @@ $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
 $db = new PDO($dsn, DB_USER, DB_PASSWORD);
 ```
 
-Använd samma användarnamn och lösenord som när du skapade användaren `world` i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter). I docker-lemp-v-2.x heter databasservern `mariadb`.[^localhost]
+Använd samma användarnamn och lösenord som när du skapade användaren `world` i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter-️). I docker-lemp-v-2.x heter databasservern `mariadb`.[^localhost]
 
 Anslut aldrig som `root` från PHP. Användarnamnet och lösenordet står i klartext i filen. Om någon kommer åt dem blir skadan mindre när användaren bara har rättigheter till en databas.
 
@@ -435,7 +437,7 @@ API:erna i momentet svarar med 📖 [JSON](https://developer.mozilla.org/en-US/d
 
 Med API:er kan du helt separera front-end och back-end. I Webbutveckling 2 skriver du webbsidorna med HTML, CSS och JavaScript. JavaScript eller ett ramverk som SvelteKit hämtar data och bygger sidan i stället för PHP. PHP skickar bara rådata som JSON via API:er.
 
-### Göra om en sida till ett API
+### Göra om en sida till ett API 🛠️
 
 Exemplet hämtar alla länder i databasen `world`. I stället för att skriva ut HTML gör API:et om resultatet till JSON med `json_encode()`. `JSON_UNESCAPED_UNICODE` gör att Å, Ä och Ö skrivs som de är.
 
@@ -457,7 +459,7 @@ echo json_encode($result, JSON_UNESCAPED_UNICODE);
 
 Testa genom att öppna `http://localhost/api/countries.php` i webbläsaren.
 
-### API med GET
+### API med GET 🛠️
 
 Ett API kan ta emot parametrar med GET. Exemplet returnerar alla länder som börjar på en eller flera bokstäver.
 
@@ -584,7 +586,7 @@ I steg 1 var vyn och kontrollern ihopslagna. Oftast är vyn en HTML-sida med Jav
 
 ![Vyn är en sida i EGY Talk med inlägg och kommentarer, byggd med HTML och JavaScript. Den kommunicerar med kontrollern på servern, som är skriven i PHP. Kontrollern anropar modellen, som består av dbFunctions eller DbEgyTalk och databasen egytalk.](../../.img/06-php-och-mysql/php-och-mysql-mvc.png)
 
-#### Ett första API
+#### Ett första API 🛠️
 
 Skapa mappen `api` i webbroten och lägg API:et där.
 

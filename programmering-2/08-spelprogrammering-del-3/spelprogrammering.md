@@ -19,6 +19,8 @@ _Programmering 2 · Moment 8 · Spelprogrammering del 3 · Genomgång · [Henrik
 
 Utgå från spelet och spelloopen i [moment 6](../06-spelprogrammering-del-2/README.md). Du lägger till en projektil, provar rektangelbaserad kollisionskontroll och ritar text ovanpå figurerna.
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Förbered Entity
 
 Lägg till ett privat fält `active` som börjar på `true`, med metoderna `isActive()` och `setActive(boolean active)`. Behåll de befintliga metoderna för position. Lägg också till `getWidth()` och `getHeight()` om du saknar dem. De returnerar `image.getWidth(null)` respektive `image.getHeight(null)`.
@@ -63,7 +65,7 @@ I skeppets `move` anropar du även projektilens `move` när den finns och är ak
 
 Lägg till en `volatile`-flagga för mellanslag på samma sätt som för piltangenterna. Vid varje uppdatering kan du anropa `tryToFire` om flaggan är satt. Om `missile.getY() + missile.getHeight() <= 0` ligger projektilen helt ovanför bilden och kan markeras som inaktiv.
 
-## Upptäck kollisioner
+## Upptäck kollisioner 🛠️
 
 En omslutande rektangel har samma position och storlek som figurens bild. Två figurer räknas som träffade när deras rektanglar överlappar. Om de bara nuddar varandra längs en kant finns ingen gemensam yta. Metoden kontrollerar hela bildrektangeln, inklusive genomskinliga hörn.[^rektangel]
 

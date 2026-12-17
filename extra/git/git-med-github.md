@@ -21,6 +21,8 @@ Git är ett versionshanteringssystem som håller reda på ändringar i filer. De
 
 GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. 📖 [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. 🌐 [GitLab](https://about.gitlab.com/) och 🌐 [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. 📖 [GitHub om vad GitHub är](https://docs.github.com/en/get-started/start-your-journey/what-is-github).
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Varför Git?
 
 - **Branschstandard.** I Stack Overflows enkät 2022 använde 94 procent av de svarande Git. 🌐 [Stack Overflow Developer Survey 2022](https://survey.stackoverflow.co/2022/#version-control-version-control-system).
@@ -287,7 +289,7 @@ Glöm inte `git pull` när du börjar och `git push` när du slutar.
 
 Om du vill prova något du är osäker på kan du skapa en gren. Du lämnar då huvudspåret och arbetar vidare i ett sidospår. Du kan växla mellan grenarna, och om du blir nöjd slår du ihop sidospåret med huvudspåret. Huvudgrenen heter oftast `main`.[^master] 📖 [Pro Git om grenar](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
-### Skapa och växla gren
+### Skapa och växla gren 🛠️
 
 Skapa grenen `cssextra`:
 
