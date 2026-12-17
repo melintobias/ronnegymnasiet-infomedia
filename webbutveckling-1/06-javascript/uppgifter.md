@@ -73,7 +73,7 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
 
 ### Uppgift 3: Bakgrundsfärg när muspekaren är över ett stycke
 
-**Från genomgången:** Gör exemplet i [Reagera på ett klick](dom-och-javascript.md#reagera-på-ett-klick), men låt `p1` få grå bakgrund när muspekaren är över stycket. Byt `click` mot händelserna `mouseenter` och `mouseleave` som i [Använd händelseobjektet](dom-och-javascript.md#använd-händelseobjektet).
+**Från genomgången:** Gör exemplet i [Reagera på ett klick](dom-och-javascript.md#reagera-på-ett-klick), men låt `p1` få grå bakgrund när muspekaren är över stycket. Byt `click` mot händelserna `mouseenter` och `mouseleave` som i [Använd händelseobjektet](dom-och-javascript.md#använd-händelseobjektet-️).
 
 **Beskrivning:** Skapa en webbsida där ett visst `p`-element får grå bakgrund när muspekaren är över det.
 

@@ -19,6 +19,8 @@ _Webbutveckling 1 · Moment 3 · CSS-grunder · Genomgång · [Henrik Bygren](ht
 
 CSS (*Cascading Style Sheets*) styr hur HTML-elementen presenteras, till exempel typsnitt, färger, mellanrum och layout.[^css3] På svenska kallas en fil med CSS för en **stilmall**. CSS kan också animera element. Många effekter och menyer som tidigare krävde JavaScript går i dag att göra med CSS. Animeringar av exempelvis `transform` kan ofta köras av grafikprocessorn, vilket ger jämnare rörelser; se 📖 [MDN om prestanda för animeringar](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance).
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Progressiv förbättring
 
 I förra momentet byggde du en webbplats med enbart HTML. Den fungerade men såg enkel ut. Det är ett bra sätt att börja. En sida med välstrukturerad HTML fungerar i alla webbläsare, även i äldre och textbaserade. Därefter kan du förbättra upplevelsen i moderna webbläsare och på olika enheter.
@@ -651,7 +653,7 @@ Samma färg kan skrivas `rgb(255 26 178)`; se 📖 [MDN om rgb()](https://develo
 | `teal` | `#008080` |
 | `aqua` | `#00ffff` |
 
-## CSS-variabler
+## CSS-variabler 🛠️
 
 I större projekt används samma värden, ofta färger och typsnitt, för många olika element. Om ett värde ska ändras måste du då ändra på många ställen. Med **CSS-variabler**, som formellt heter anpassade egenskaper (*custom properties*), anger du värdet på ett ställe. 📖 [MDN om anpassade egenskaper](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties).
 

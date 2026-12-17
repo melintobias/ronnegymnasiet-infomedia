@@ -30,7 +30,7 @@ Läs [Robotik med Lego Mindstorms](robotik-med-lego-mindstorms.md) innan du bör
 
 ### Uppgift 1
 
-Gör klart exemplen i genomgången. Visa upp och förklara hur koden i exemplet [Undvik hinder genom att mäta avståndet](robotik-med-lego-mindstorms.md#undvik-hinder) fungerar.
+Gör klart exemplen i genomgången. Visa upp och förklara hur koden i exemplet [Undvik hinder genom att mäta avståndet](robotik-med-lego-mindstorms.md#undvik-hinder-️) fungerar.
 
 ### Uppgift 2
 

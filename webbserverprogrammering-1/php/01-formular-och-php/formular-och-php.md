@@ -21,6 +21,8 @@ PHP är ett serverskriptspråk: koden körs på webbservern. PHP kan ta emot och
 
 Du kör PHP-koden i webbservermiljön 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../00-introduktion/php-och-docker.md).[^xampp]
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Formulär
 
 Ett formulär består oftast av några 📖 [inmatningselement](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) och en skicka-knapp.
@@ -72,7 +74,7 @@ I en textyta, `textarea`, skriver användaren längre texter på flera rader, ti
 </form>
 ```
 
-### Skicka formulärdata
+### Skicka formulärdata 🛠️
 
 När användaren klickar på **Skicka** ska formulärets data skickas och behandlas. I `form`-taggen anger du vart data ska skickas och med vilken metod:
 
@@ -358,7 +360,7 @@ Kom hem till mig
 
 Vill du ha en radbrytning på sidan använder du `<br>`.
 
-### Dubbla eller enkla citattecken
+### Dubbla eller enkla citattecken 🛠️
 
 Text kan skrivas mellan dubbla (`"`) eller enkla (`'`) citattecken:
 

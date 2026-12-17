@@ -36,7 +36,7 @@ Starta projektmiljön (💻 [docker-node-mysql-basic](https://github.com/ByHe/do
 
 ### Uppgift 1 · Databasanvändare och rättigheter
 
-Skapa databasanvändaren `world` i phpMyAdmin med värdnamnet `%`, så att även Node.js-containern `node-server` kan ansluta. Ställ in rättigheterna så att användaren `world` **inte** kan köra `DELETE` i databasen `world`. Se [Användare och rättigheter](databashantering.md#användare-och-rättigheter).
+Skapa databasanvändaren `world` i phpMyAdmin med värdnamnet `%`, så att även Node.js-containern `node-server` kan ansluta. Ställ in rättigheterna så att användaren `world` **inte** kan köra `DELETE` i databasen `world`. Se [Användare och rättigheter](databashantering.md#användare-och-rättigheter-️).
 
 ### Uppgift 2 · Skapa databasen egytalk och tabellerna user och post
 

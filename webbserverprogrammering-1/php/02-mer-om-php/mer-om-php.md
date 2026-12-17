@@ -19,6 +19,8 @@ _Webbserverprogrammering 1 · Moment 2 · Mer om PHP · Genomgång · [Henrik By
 
 I [Formulär och PHP](../01-formular-och-php/formular-och-php.md) skickade du värden från HTML till PHP. Här arbetar du vidare med text, upprepningar, villkor och funktioner. Sist får du skapa objekt och spara deras data i en fil.
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Teckenkodning
 
 En teckenkodning bestämmer hur text representeras som byte. ASCII omfattar 128 värden, bland annat engelska bokstäver, siffror och styrtecken. ISO-8859-1 och Windows-1252 är äldre kodningar som rymmer västeuropeiska bokstäver. De skiljer sig bland annat i området där Windows-1252 innehåller eurotecknet och typografiska citattecken. UTF-8 kodar Unicode och använder en till fyra byte per kodpunkt. ASCII-tecknen har samma representation i UTF-8. 📖 [WHATWG:s kodningsstandard](https://encoding.spec.whatwg.org/) beskriver hur webbläsare tolkar kodningar.
@@ -120,7 +122,7 @@ switch ($val) {
 }
 ```
 
-## Kontrollera formulärdata
+## Kontrollera formulärdata 🛠️
 
 Kontrollera indata på servern även om HTML-formuläret har egna kontroller. Ett namnfält kan exempelvis kräva en sträng som innehåller minst ett tecken efter att omgivande blanksteg tagits bort. Kontrollera UTF-8 när du behöver säkerställa att texten följer kodningen. När värdet skrivs i HTML-text kodar du det med `htmlspecialchars()`.[^indata]
 

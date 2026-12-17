@@ -53,6 +53,8 @@ Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://githu
 docker compose exec node-server npm install bcrypt
 ```
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Kommunikation mellan Node.js och MariaDB
 
 ### Ansluta till databasen
@@ -75,7 +77,7 @@ export const pool = mysql.createPool({
 
 Tänk på det här:
 
-- Användarnamnet och lösenordet ska vara desamma som för användaren `world` som du skapade i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter).
+- Användarnamnet och lösenordet ska vara desamma som för användaren `world` som du skapade i [moment 5](../05-databashantering/databashantering.md#användare-och-rättigheter-️).
 - I Docker är `host` namnet på databastjänsten i `docker-compose.yml`, alltså `mariadb`. Kör du Node.js utan Docker används `localhost`.
 - Anslut aldrig som `root` från webbapplikationen. Om någon kommer åt källkoden blir skadan mindre när användaren bara har rättigheter till en databas. I produktion ska uppgifterna dessutom hämtas från miljövariabler (`process.env`) i stället för att stå i koden.
 
@@ -524,7 +526,7 @@ sequenceDiagram
     S-->>W: API-svar: [{"Name": "Sweden"}]
 ```
 
-### API:er i Express
+### API:er i Express 🛠️
 
 I Express är det enkelt att skapa JSON-API:er. `res.json(data)` gör om objekt och arrayer till JSON och sätter rubriken `Content-Type: application/json; charset=utf-8`.
 
@@ -798,7 +800,7 @@ flowchart LR
 | Controller eller API | Tar emot HTTP-anrop, kontrollerar indata och session, anropar modellen och skickar ett svar (en vy eller JSON). | `www/routes/apiRoutes.js` (och eventuellt `www/controllers/`) |
 | View | Gränssnittet mot användaren (HTML, CSS och JavaScript). | `www/views/*.ejs` eller en fristående front-end, till exempel i SvelteKit |
 
-### Ett första API med en modell
+### Ett första API med en modell 🛠️
 
 Skapa modellen `www/models/egytalkModel.js`. Den importerar `pool` från `www/models/db.js`, som ska vara inställd på databasen `egytalk`, och innehåller återanvändbara databasfunktioner.
 

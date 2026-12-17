@@ -19,6 +19,8 @@ _Webbutveckling 1 · Moment 6 · DOM och JavaScript · Genomgång · [Henrik Byg
 
 Momentet ger en orientering om hur JavaScript fungerar och kan användas på en webbsida. Filmen 🎞️ [JavaScript och DOM, introduktion](https://youtu.be/BuRAzVTySSs) ger en överblick.
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## DOM
 
 **DOM** (*Document Object Model*, dokumentobjektsmodellen) beskriver ett HTML-dokument som objekt med egenskaper och metoder. När webbläsaren läser in en sida bygger den ett träd av noder där varje element är en nod. DOM standardiseras av WHATWG.[^w3c] 📖 [DOM-standarden](https://dom.spec.whatwg.org/) och 📖 [MDN om DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model).
@@ -307,7 +309,7 @@ document.querySelector("#h1").addEventListener("click", click);
 
 `addEventListener()` tar emot händelsens namn och den funktion som ska anropas. Skriv funktionens namn utan parenteser, eftersom funktionen ska anropas först när händelsen inträffar.[^onclick] 📖 [MDN om addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener).
 
-### Använd händelseobjektet
+### Använd händelseobjektet 🛠️
 
 Webbläsaren skickar ett händelseobjekt till funktionen. `event.currentTarget` är elementet som lyssnaren sitter på. `event.target` är elementet där händelsen började och kan till exempel vara en länk eller en bild inuti det.[^capture] 📖 [MDN om currentTarget](https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget).
 
@@ -548,7 +550,7 @@ Varje fält behöver ett namn som skärmläsare kan läsa upp. Här saknas synli
 
 Elementet `output` visar resultatet av en beräkning. `for` anger vilka fält resultatet bygger på. 📖 [MDN om output](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output).
 
-### JavaScript till formuläret
+### JavaScript till formuläret 🛠️
 
 Skriptet lyssnar efter händelsen `input` på formuläret. Händelsen inträffar varje gång värdet i något av fälten ändras, så beräkningen görs direkt. Skriptet beräknar summan av de två talen.
 

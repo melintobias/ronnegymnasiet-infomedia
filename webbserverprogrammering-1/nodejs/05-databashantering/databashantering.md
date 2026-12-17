@@ -19,6 +19,8 @@ _Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Hen
 
 En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). MariaDB är en relationsdatabashanterare (RDBMS) och en öppen vidareutveckling av MySQL.[^mariadb]
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Relationsdatabaser
 
 En relationsdatabas lagrar data i tabeller. En databas består av en eller flera tabeller som kan kopplas ihop med varandra.
@@ -118,7 +120,7 @@ Du ska kunna
 
 Filen skapar själv databasen `world` med alla tabeller.[^world]
 
-### Användare och rättigheter
+### Användare och rättigheter 🛠️
 
 Av säkerhetsskäl ska en applikation inte ansluta som `root` i produktion. Skapa en användare som bara har rättigheter till databasen `world`. Det är vanligt att ge användaren samma namn som databasen.
 

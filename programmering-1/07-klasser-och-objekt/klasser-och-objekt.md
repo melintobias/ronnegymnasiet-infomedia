@@ -21,6 +21,8 @@ _Programmering 1 · Moment 7 · Klasser och objekt · Genomgång · [Henrik Bygr
 
 Några exempel och uppgifter bygger på LEGO Mindstorms EV3. Följ i så fall guiden [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md): ⭐ [förbered Java och ev3dev](../../extra/java/ev3dev.md) och [bygg en modifierad TRACK3R](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#bygg-en-modifierad-track3r). Du kan tillgodogöra dig momentet även utan LEGO Mindstorms.
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Från klass till objekt
 
 > Ett **objekt** är en instans av en klass. En **referens** är en variabel som innehåller adressen till objektet i minnet. Genom referensen når du objektets publika medlemmar.
@@ -104,7 +106,7 @@ Med klassen `Ev3.Motor` styr du LEGO:s motorer. Några av metoderna:
 
 Fler metoder finns i 💻 [Ev3.java](../../extra/java/kod/ev3dev/Ev3.java).
 
-#### Exempel: kör och sväng
+#### Exempel: kör och sväng 🛠️
 
 Roboten ska
 
@@ -256,7 +258,7 @@ flowchart LR
 
 ### Konstruktorn
 
-När du skapade ett motorobjekt i [exemplet med roboten](#exempel-kör-och-sväng) skickade du med vilken port motorn är kopplad till. Det du skickar med går till klassens konstruktor.
+När du skapade ett motorobjekt i [exemplet med roboten](#exempel-kör-och-sväng-️) skickade du med vilken port motorn är kopplad till. Det du skickar med går till klassens konstruktor.
 
 ```java
 Ev3.Motor leftMotor = new Ev3.Motor("B");
@@ -375,7 +377,7 @@ Två frågor återstår:
 
 ### Varför kan man anropa metoder utan att skapa ett objekt?
 
-En klass är en ritning till ett objekt, så det borde inte gå. Med klassen `Person` går det inte heller. Men i [exemplet med roboten](#exempel-kör-och-sväng) skrev vi
+En klass är en ritning till ett objekt, så det borde inte gå. Med klassen `Person` går det inte heller. Men i [exemplet med roboten](#exempel-kör-och-sväng-️) skrev vi
 
 ```java
 Ev3.pause(3000);

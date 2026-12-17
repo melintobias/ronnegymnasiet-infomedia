@@ -24,6 +24,8 @@ Med selektioner kan programmet välja olika vägar beroende på ett tillstånd. 
 
 Sist i genomgången kommer felhantering med Eclipses debugger och `try-catch`.
 
+Exempel som du bör testa själv är markerade med 🛠️.
+
 ## Villkor och if-else-satsen
 
 Vid en selektion kontrollerar programmet om ett **villkor** är `true` eller `false` och kör olika kodblock beroende på svaret.
@@ -289,7 +291,7 @@ Använd inte `==` för att jämföra strängars innehåll. `==` jämför om två
 | `text1.equalsIgnoreCase(text2)` | Som ovan, men skiljer inte på gemener och versaler |
 | `text1.compareTo(text2)` | 0 om strängarna är lika, ett negativt tal om `text1` kommer före `text2` i teckenordning och annars ett positivt tal |
 
-#### Exempel: jämföra två ord
+#### Exempel: jämföra två ord 🛠️
 
 ```java
 import java.util.Scanner;
