@@ -74,10 +74,10 @@ $anvandare['hank'] = '$2y$12$NlmBLXAq9zA/OIIihVdtLeZ4ijAaSFIbN22NEFbee6dKaY7gQLe
 
 Gör om inloggningen så att flera personer kan logga in. Skriv ut den inloggades användarnamn på sidorna. Utgå helst från en tidigare uppgift.
 
-Skickar formuläret användarnamnet med nyckeln `usr` kontrollerar du att användaren finns med:
+Skickar formuläret användarnamnet med nyckeln `username` kontrollerar du att användaren finns med:
 
 ```php
-$namn = $_POST['usr'] ?? '';
+$namn = $_POST['username'] ?? '';
 if (isset($anvandare[$namn])) {
     // …
 }
