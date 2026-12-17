@@ -208,8 +208,8 @@ app.get('/session-test', (req, res) => {
 });
 
 app.post('/session-test', (req, res) => {
-  const { username, password } = req.body;
-  if (username === 'admin' && password === '12345') {
+  const { userName, password } = req.body;
+  if (userName === 'admin' && password === '12345') {
     req.session.inloggad = true;
   }
   res.redirect('/session-test');
@@ -231,8 +231,8 @@ app.post('/session-test', (req, res) => {
       <p>Alternativ sida för inloggad användare.</p>
     <% } else { %>
       <form method="post" action="/session-test">
-        <label for="username">Användarnamn:</label>
-        <input type="text" id="username" name="username" size="20">
+        <label for="userName">Användarnamn:</label>
+        <input type="text" id="userName" name="userName" size="20">
         <label for="password">Lösenord:</label>
         <input type="password" id="password" name="password" size="20">
         <input type="submit" value="Logga in">
@@ -265,10 +265,10 @@ app.get('/login', (req, res) => {
 });
 
 app.post('/login', (req, res) => {
-  const { username, password } = req.body;
-  if (password === '12345' && username === 'admin') {
+  const { userName, password } = req.body;
+  if (password === '12345' && userName === 'admin') {
     req.session.inloggad = true;
-    req.session.user = username;
+    req.session.user = userName;
     return res.redirect('/');
   }
   res.redirect('/login');
@@ -305,8 +305,8 @@ app.get('/logout', (req, res) => {
   </head>
   <body>
     <form method="post" action="/login">
-      <label for="username">Användarnamn:</label>
-      <input type="text" id="username" name="username" size="20"><br>
+      <label for="userName">Användarnamn:</label>
+      <input type="text" id="userName" name="userName" size="20"><br>
       <label for="password">Lösenord:</label>
       <input type="password" id="password" name="password" size="20"><br>
       <input type="submit" value="Logga in">
