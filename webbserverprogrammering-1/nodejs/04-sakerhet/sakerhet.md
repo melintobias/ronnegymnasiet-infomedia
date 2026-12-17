@@ -105,13 +105,13 @@ Inloggning med nytt sessions-id:
 
 ```js
 app.post('/login', async (req, res) => {
-  const { username, password } = req.body;
-  if (username === 'admin' && await bcrypt.compare(password, hashCode)) {
+  const { userName, password } = req.body;
+  if (userName === 'admin' && await bcrypt.compare(password, hashCode)) {
     // Förnya sessions-id:t för att motverka sessionsfixering och kapning
     req.session.regenerate((err) => {
       if (err) return res.status(500).send('Sessionsfel');
       req.session.inloggad = true;
-      req.session.user = username;
+      req.session.user = userName;
       res.redirect('/profil');
     });
   } else {

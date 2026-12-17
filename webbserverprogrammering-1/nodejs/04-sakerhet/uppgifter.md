@@ -74,7 +74,7 @@ och kontrollera den i `app.post(...)` innan inlägget sparas. Ändra värdet i d
 export const users = { admin: '...', hank: '...', elev: '...' };
 ```
 
-Kontrollera om användaren finns med `Object.hasOwn(users, usr)` och kontrollera lösenordet med `await bcrypt.compare(pwd, users[usr])`.
+Kontrollera om användaren finns med `Object.hasOwn(users, userName)` och kontrollera lösenordet med `await bcrypt.compare(password, users[userName])`.
 
 Fyll i de tomma delarna i skissen nedan:[^skiss]
 
@@ -83,7 +83,7 @@ import bcrypt from 'bcrypt';
 import { users } from './config/users.js';
 
 app.post('/login', async (req, res) => {
-  const { usr, pwd } = req.body;
+  const { userName, password } = req.body;
   // 1. Kontrollera att användaren finns och att lösenordet stämmer
   if (false /* Ersätt false med villkoret */) {
     // 2. Förnya sessions-id:t för att förhindra sessionskapning
