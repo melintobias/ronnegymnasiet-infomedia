@@ -203,7 +203,7 @@ Nu byter du till databasen `egytalk` från moment 5. Ändra `database` i `www/mo
 När en ny användare registreras i tabellen `user` händer två saker:
 
 - MariaDB skapar ett unikt användar-id med SQL-funktionen `UUID()`.
-- Lösenordet hashas med `bcrypt.hash(pwd, 10)` innan det sparas, så att det aldrig lagras i klartext.
+- Lösenordet hashas med `bcrypt.hash(password, 10)` innan det sparas, så att det aldrig lagras i klartext.
 
 **www/views/register.ejs**
 
@@ -223,7 +223,7 @@ När en ny användare registreras i tabellen `user` händer två saker:
     <label>Förnamn: <input type="text" name="firstName" required></label><br>
     <label>Efternamn: <input type="text" name="surName" required></label><br>
     <label>Användarnamn: <input type="text" name="userName" required></label><br>
-    <label>Lösenord: <input type="password" name="pwd" required></label><br>
+    <label>Lösenord: <input type="password" name="password" required></label><br>
     <button type="submit">Skapa konto</button>
   </form>
 </body>
@@ -240,15 +240,15 @@ app.get('/register', (req, res) => {
 });
 
 app.post('/register', async (req, res) => {
-  const { firstName, surName, userName, pwd } = req.body;
+  const { firstName, surName, userName, password } = req.body;
 
   // Kontrollerar att alla fält är ifyllda
-  if (!firstName?.trim() || !surName?.trim() || !userName?.trim() || !pwd) {
+  if (!firstName?.trim() || !surName?.trim() || !userName?.trim() || !password) {
     return res.status(400).render('register', { error: 'Alla fält måste fyllas i.' });
   }
 
   // Hashar lösenordet med kostnadsfaktorn 10
-  const hashedPassword = await bcrypt.hash(pwd, 10);
+  const hashedPassword = await bcrypt.hash(password, 10);
 
   try {
     const sql = 'INSERT INTO user (uid, firstname, surname, username, password) VALUES (UUID(), ?, ?, ?, ?)';
@@ -342,7 +342,7 @@ Vid inloggning hämtar servern användaren i tabellen `user` med hjälp av `user
     <p style="color: red;"><%= error %></p>
   <% } %>
   <form method="POST" action="/login">
-    <label>Användarnamn: <input type="text" name="user" required></label><br>
+    <label>Användarnamn: <input type="text" name="userName" required></label><br>
     <label>Lösenord: <input type="password" name="password" required></label><br>
     <button type="submit">Logga in</button>
   </form>
@@ -359,8 +359,8 @@ app.get('/login', (req, res) => {
 
 app.post('/login', async (req, res) => {
   // Tomma strängar om fälten saknas i anropet
-  const { user = '', password = '' } = req.body;
-  const [rows] = await pool.execute('SELECT * FROM user WHERE username = ?', [user]);
+  const { userName = '', password = '' } = req.body;
+  const [rows] = await pool.execute('SELECT * FROM user WHERE username = ?', [userName]);
 
   if (rows.length === 1) {
     const dbUser = rows[0];
@@ -387,7 +387,7 @@ app.post('/logout', (req, res) => {
 });
 ```
 
-Standardvärdena i `const { user = '', password = '' }` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och felet skulle krascha servern.[^async]
+Standardvärdena i `const { userName = '', password = '' }` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och felet skulle krascha servern.[^async]
 
 ### Visa inlägg och spara kommentarer
 
@@ -930,7 +930,7 @@ export async function auth(username, password) {
 
 `import`-raderna ska stå överst i filen, och raden som importerar `pool` finns redan där.
 
-Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `username` och `pwd` med `auth()`.
+Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`.
 
 **www/routes/apiRoutes.js**
 
@@ -951,8 +951,8 @@ router.post('/auth', async (req, res) => {
   // Om användaren redan är inloggad hämtas uppgifterna med sessionens uid
   if (req.session.uid) {
     user = await getUserFromUid(req.session.uid);
-  } else if (req.body.username && req.body.pwd) {
-    user = await auth(req.body.username, req.body.pwd);
+  } else if (req.body.userName && req.body.password) {
+    user = await auth(req.body.userName, req.body.password);
   }
 
   if (user) {
