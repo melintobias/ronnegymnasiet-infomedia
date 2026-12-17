@@ -1,0 +1,61 @@
+name: Publicera GitHub Pages
+
+# Prototypen bygger på alla Markdown-filer, så webbplatsen byggs om vid varje
+# push till main. Framstegsspåraren publiceras under framstegssparare/.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Pandoc
+        env:
+          PANDOC_DEB: pandoc-3.13-1-amd64.deb
+          PANDOC_SHA256: 7e3736f255090296ca5d1a14291a76b9b3c43cd385011b1621a4d0c16091a70f
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/$PANDOC_DEB" "https://github.com/jgm/pandoc/releases/download/3.13/$PANDOC_DEB"
+          echo "$PANDOC_SHA256  $RUNNER_TEMP/$PANDOC_DEB" | sha256sum --check
+          sudo dpkg -i "$RUNNER_TEMP/$PANDOC_DEB"
+          pandoc --version | head -n 1
+
+      - name: Build prototype
+        run: node .docs/prototyper/bygg.mjs
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp .docs/prototyper/dokumentation.html _site/index.html
+          cp -r .docs/framstegssparare _site/framstegssparare
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  publicera:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicering.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: publicering

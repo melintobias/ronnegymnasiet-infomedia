@@ -16,6 +16,6 @@ Kursmaterial för informations- och medieinriktningen vid Rönnegymnasiet. Repot
 
 ## Om repot
 
-[Framstegsspåraren](https://melintobias.github.io/ronnegymnasiet-infomedia/) visar vilket material som finns i repot, vilket arbete som återstår och vilka avvikelser som är belagda.
+[Webbplatsen](https://melintobias.github.io/ronnegymnasiet-infomedia/) visar kursmaterialet med sökning och läsårets planering. [Framstegsspåraren](https://melintobias.github.io/ronnegymnasiet-infomedia/framstegssparare/) visar vilket material som finns i repot, vilket arbete som återstår och vilka avvikelser som är belagda.
 
 Se [CONTRIBUTING.md](CONTRIBUTING.md) för arbetsflöde och konventioner.

@@ -197,7 +197,13 @@ Ange en avvikelse när en källa belägger en konkret brist eller skillnad som b
 
 Stöd `avvikelse.tidpunkt` med en daterad källa när det går. Ange när avvikelsen uppstod och använd `Tidpunkt ej belagd` när bara upptäckten kan dateras. För jämförelsen används [repots skapandetid på GitHub](https://api.github.com/repos/melintobias/ronnegymnasiet-infomedia), 7 december 2026 kl. 13.40 svensk tid.
 
-GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) när en ändring där når `main`. Registret ska bara innehålla uppgifter och källhänvisningar som kan visas offentligt.
+GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) under `framstegssparare/` på [webbplatsen](#webbplats). Registret ska bara innehålla uppgifter och källhänvisningar som kan visas offentligt.
+
+## Webbplats
+
+Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid varje push till `main` och publicerar den på [GitHub Pages](https://melintobias.github.io/ronnegymnasiet-infomedia/). Startsidan är dokumentationssidan, som visar alla Markdown-filer som Git spårar. Framstegsspåraren ligger under `framstegssparare/`. Allt på webbplatsen är offentligt.
+
+Skriptet [`bygg.mjs`](.docs/prototyper/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/prototyper/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/prototyper/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/prototyper/dokumentation.html`, som inte versionshanteras.
 
 ## Commits
 
