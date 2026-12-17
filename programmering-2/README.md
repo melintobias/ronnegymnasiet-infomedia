@@ -6,7 +6,7 @@ Du arbetar vidare med Java och utvecklar spel och nätverksprogram. Kursen tar u
 
 ## Moment
 
-Planeringen gäller 2025–2026.
+Planeringen gäller 2026–2027.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
