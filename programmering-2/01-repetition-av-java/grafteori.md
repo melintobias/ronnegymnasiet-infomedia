@@ -227,7 +227,7 @@ public class Graph<T> {
 }
 ```
 
-Alla vertex lagras i `vertexMap`, en `HashMap` där elementet är nyckeln och värdet är den vertex som lagrar elementet.[^skelett]
+Alla vertex lagras i `vertexMap`, en `HashMap` där elementet är nyckeln och värdet är den vertex som lagrar elementet.
 
 ### GraphTest
 
@@ -252,7 +252,7 @@ Bågarna har följande vikter:
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | Vikt | 5 | 2 | 4 | 1 | 6 | 2 | 3 |
 
-Kommentarerna i slutet av `run` testar Dijkstras algoritm från uppgift 3. Ta bort kommentarstecknen när du har gjort uppgiften. Kortaste vägen från A till C är 5 och går via E.[^vertexdistance]
+Kommentarerna i slutet av `run` testar Dijkstras algoritm från uppgift 3. Ta bort kommentarstecknen när du har gjort uppgiften. Kortaste vägen från A till C är 5 och går via E.
 
 ```java
 import java.util.ArrayDeque;
@@ -380,7 +380,7 @@ besök(A)
 
 ### Bredden först (breadth-first search)
 
-Bredden först-sökning besöker alla grannar till en nod innan den går vidare till grannarnas grannar. Den använder en kö. Filmen 🎞️ [Breadth-first search](https://youtu.be/X-zQxuQD3x8) visar hur sökningen fungerar.[^dfs]
+Bredden först-sökning besöker alla grannar till en nod innan den går vidare till grannarnas grannar. Den använder en kö. Filmen 🎞️ [Breadth-first search](https://youtu.be/X-zQxuQD3x8) visar hur sökningen fungerar.
 
 ```text
 bfs(start)
@@ -520,14 +520,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🎞️⭐ [Grafteori i praktiken](https://www.youtube.com/playlist?list=PLJV19S69MnZpT-6jzNDU7Je3qom7LQm2u) är en spellista med filmer om länkade listor och grafteori.
 
-[^skelett]: Originalets skelett innehöll metoderna `setVisited`, `isVisited`, `allVisited` och `setAllUnVisited` två gånger, och metoderna hette `removVertex` och `removerEdge`. Dubbletterna är borttagna och namnen rättade till `removeVertex`, `removeEdge` och `setAllUnvisited`.
+[^dijkstra]: Pseudokoden är en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se 📖 [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html) och 🌐 [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
 
-[^vertexdistance]: I originalet hette metoden `getPrevius`. Den heter nu `getPrevious`. Originalet testade Dijkstras algoritm direkt, så att `GraphTest` inte kompilerade förrän uppgift 3 var gjord.
-
-[^dfs]: I originalet stod den rekursiva pseudokoden under bredden först. Den beskriver djupet först-sökning och står nu där, och bredden först har fått egen pseudokod.
-
-[^dijkstra]: Originalets pseudokod tog bort `from` ur kön i stället för att uppdatera `to`, och satte inte avstånden till oändligheten från början. Här används en vanlig variant som lägger till noden i kön igen när ett kortare avstånd hittas och hoppar över noder som redan är besökta. Se 📖 [Javas dokumentation av `PriorityQueue`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html) och 🌐 [Dijkstra, ”A note on two problems in connexion with graphs” (1959)](https://doi.org/10.1007/BF01386390).
-
-[^astar]: Originalets pseudokod lade heuristiken till själva avståndet. Då summeras uppskattningarna för varje steg och avståndet blir fel. Heuristiken ska bara påverka prioriteten i kön. Se 🌐 [Hart, Nilsson och Raphael, ”A Formal Basis for the Heuristic Determination of Minimum Cost Paths” (1968)](https://doi.org/10.1109/TSSC.1968.300136).
+[^astar]: Heuristiken ska bara påverka prioriteten i kön. Läggs den till själva avståndet summeras uppskattningarna för varje steg och avståndet blir fel. Se 🌐 [Hart, Nilsson och Raphael, ”A Formal Basis for the Heuristic Determination of Minimum Cost Paths” (1968)](https://doi.org/10.1109/TSSC.1968.300136).
 
 [^karta]: A\* hittar garanterat kortaste vägen bara om heuristiken aldrig överskattar den verkliga sträckan. Bågarna f, n och o är kortare än fågelvägen mellan sina noder, så fågelvägen kan överskatta. I just det här exemplet hittar A\* ändå samma väg som Dijkstras algoritm.

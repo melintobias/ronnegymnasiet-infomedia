@@ -17,7 +17,7 @@ taggar: [programmering, bedömning, gy25]
 
 _Programmering 2 · Moment 1 · Repetition av Java · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kursen motsvarar Programmering nivå 2 (PROG2000X) i Gy25. Nivån bygger på nivå 1. Undervisningen ska behandla följande centrala innehåll.[^gy11] 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
+Kursen motsvarar Programmering nivå 2 (PROG2000X) i Gy25. Nivån bygger på nivå 1. Undervisningen ska behandla följande centrala innehåll. 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
 
 ## System
 
@@ -45,5 +45,3 @@ Kursen motsvarar Programmering nivå 2 (PROG2000X) i Gy25. Nivån bygger på niv
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^gy11]: Originaldokumentet återgav det centrala innehållet för kursen Programmering 2 (PRRPRR02) i Gy11. Det innehöll bland annat stark och svag samt statisk och dynamisk typning, identifierares synlighet och livslängd, och det valda programspråkets kontrollstrukturer. 🌐 [Skolverkets ämnesplan för Programmering (Gy11)](https://syllabuswebb.skolverket.se/subject/PRR/1/pdf).
