@@ -42,4 +42,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 💻 [App 1](kod/app-1/README.md). Exemplet innehåller en delad layout och navigering mellan sidorna.
 
-[^routing]: Se 📖 [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing), 📖 [projektstruktur](https://svelte.dev/docs/kit/project-structure) och 📖 [migrering till SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). Originalet använder `$lib`, som byttes till `#lib` i SvelteKit 3.
+[^routing]: Se 📖 [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing), 📖 [projektstruktur](https://svelte.dev/docs/kit/project-structure) och 📖 [migrering till SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). Äldre kod använder `$lib`, som byttes till `#lib` i SvelteKit 3.

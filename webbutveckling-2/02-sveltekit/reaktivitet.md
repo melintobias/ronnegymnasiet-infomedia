@@ -56,6 +56,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 💻 [Komponenten Reactive.svelte](kod/app-1/src/lib/components/Reactive.svelte). Öppna sidan `/course` i exempelprojektet för att prova komponenten.
 
-[^runor]: Se Sveltes dokumentation för 📖 [runor](https://svelte.dev/docs/svelte/what-are-runes), 📖 [$derived](https://svelte.dev/docs/svelte/$derived) och 📖 [$effect](https://svelte.dev/docs/svelte/$effect). Originalet visade också en effekt för att räkna ut kvadraten. Ett härlett värde uttrycker den beräkningen direkt.
+[^runor]: Se Sveltes dokumentation för 📖 [runor](https://svelte.dev/docs/svelte/what-are-runes), 📖 [$derived](https://svelte.dev/docs/svelte/$derived) och 📖 [$effect](https://svelte.dev/docs/svelte/$effect). Kvadraten kan också räknas ut i en effekt, men ett härlett värde uttrycker beräkningen direkt.
 
 [^server]: Se 📖 [tillståndshantering i SvelteKit](https://svelte.dev/docs/kit/state-management#Avoid-shared-state-on-the-server) och 📖 [Sveltes dokumentation om bind](https://svelte.dev/docs/svelte/bind).
