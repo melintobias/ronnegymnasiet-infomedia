@@ -95,6 +95,17 @@ def test_markorer_ignorerar_kodblock_och_ospårade_filer(repo, markorer):
     assert markorer("--check") == 0
 
 
+def test_markorer_egna_dokument_i_planeringens_resurskolumn(repo, markorer):
+    fil = "webbutveckling-1/README.md"
+    lank = "[HTML](02-html-grunder/html.md)"
+    tabell = "| Vecka | Moment | Filmer och länkar |\n| --- | --- | --- |\n"
+    repo.ersatt(fil, "Planering_\n", f"Planering_\n\n{tabell}| 33 | {lank} | Film<br>{lank} |\n\n{lank}\n")
+    assert markorer("--check") == 1
+    assert markorer() == 0
+    assert f"| 33 | {lank} | Film<br>📄 {lank} |\n\n{lank}\n" in repo.las(fil)
+    assert markorer("--check") == 0
+
+
 # --- Markdown ---------------------------------------------------------------
 
 

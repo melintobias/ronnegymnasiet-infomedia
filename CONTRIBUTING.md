@@ -128,6 +128,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 | 💻 | Kod och filer | GitHub-repon, `kod/`-kataloger, nedladdningsbara filer, paket och dataset |
 | 📖 | Officiell dokumentation, specifikation eller referens | MDN, Java-dokumentationen, php.net, WHATWG, RFC |
 | 🌐 | Övriga webbsidor | Artiklar, handledningar, verktyg, Google-dokument och lagtexter |
+| 📄 | Eget dokument | Kursmaterialets egna dokument i kolumnen `Filmer och länkar` i en planering |
 | ⭐ | Frivillig fördjupning | Dokument som beskriver sig som frivillig eller valfri fördjupning, till exempel i `extra/`, avsnitt som är märkta som fördjupning, länkar i fotnoter som inleds med ”Frivillig fördjupning:” eller ”Rekommenderad fördjupning:” |
 
 ```markdown
@@ -137,7 +138,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 - Som ⭐ [frivillig fördjupning](../../extra/api-med-express/api-med-express.md) kan du bygga ett REST API.
 ```
 
-- Länkar till kursens egna dokument får ingen markör, förutom ⭐ när de leder till fördjupning.
+- Länkar till kursmaterialets egna dokument får ingen markör, förutom ⭐ när de leder till fördjupning och 📄 i planeringarnas kolumn `Filmer och länkar`.
 - Skriv ⭐ direkt efter typmarkören när en film, presentation eller extern resurs är fördjupning.
 - Inled fotnoten med ”Rekommenderad fördjupning:” i stället för ”Frivillig fördjupning:” när läraren särskilt rekommenderar fördjupningen.
 - Märk varje länk för sig, även när flera länkar står i samma mening.

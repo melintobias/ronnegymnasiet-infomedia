@@ -27,8 +27,10 @@ PRESENTATION = "📊"
 KOD = "💻"
 DOKUMENTATION = "📖"
 WEBB = "🌐"
+EGET = "📄"
 FORDJUPNING = "⭐"
-TYPER = (FILM, PRESENTATION, KOD, DOKUMENTATION, WEBB)
+TYPER = (FILM, PRESENTATION, KOD, DOKUMENTATION, WEBB, EGET)
+RESURSKOLUMN = "Filmer och länkar"
 
 FILMDOMANER = {"youtu.be", "youtube.com", "vimeo.com", "svtplay.se", "urplay.se"}
 PRESENTATIONSDOMANER = {"slides.com", "prezi.com", "slideshare.net", "canva.com"}
@@ -240,18 +242,35 @@ def lankar(rad: str):
         i += 1
 
 
+def kolumnstart(rad: str, kolumn: int) -> int:
+    """Index där tabellcellen med numret kolumn börjar, eller radens längd."""
+    streck = [m.start() for m in re.finditer(r"(?<!\\)\|", rad)]
+    return streck[kolumn] if kolumn < len(streck) else len(rad)
+
+
 def behandla(fil: Path, valfria: set[Path], kontroll: bool) -> list[str]:
     innehall = fil.read_bytes().decode("utf-8")
     rader = innehall.splitlines(keepends=True)
     fynd = []
     prosa = {nr for nr, _ in Dokument(str(fil), innehall).prosarader}
+    resurskolumn = None
     for nr, rad in enumerate(rader):
+        if not rad.startswith("|"):
+            resurskolumn = None
+        elif resurskolumn is None and fil.name == "README.md":
+            celler = [cell.strip() for cell in rad.strip().strip("|").split("|")]
+            if RESURSKOLUMN in celler:
+                resurskolumn = celler.index(RESURSKOLUMN)
         if nr + 1 not in prosa or rad.lstrip().startswith("#"):
             continue
         ny = rad
         fordjupning_fran = FRIVILLIG.search(rad)
         for start, text, url in reversed(list(lankar(rad))):
             markor = klassificera(url, text, fil, valfria)
+            if markor is None and resurskolumn is not None and not urlsplit(url).scheme:
+                # Egna dokument märks bara bland planeringens filmer och länkar.
+                if kolumnstart(rad, resurskolumn) < start < kolumnstart(rad, resurskolumn + 1):
+                    markor = EGET
             if markor is None:
                 continue
             if fordjupning_fran and start > fordjupning_fran.start() and FORDJUPNING not in markor:
