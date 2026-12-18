@@ -72,4 +72,4 @@ Byt roller ofta, minst varje halvtimme. Det är svårt att vara så uppmärksam 
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^wikihow]: Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow. Originalet var ett bildspel med illustrationer från wikiHow. Exemplen nämnde metoder i Java eller JavaScript. Här används funktioner i JavaScript, som i kursen.
+[^wikihow]: Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow, som delas under 🌐 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
