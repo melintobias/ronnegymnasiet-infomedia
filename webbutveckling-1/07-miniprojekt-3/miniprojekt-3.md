@@ -94,10 +94,10 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [MDN om progressiva webbappar](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps) förklarar vad en PWA är och vad manifest och service worker gör.
 - 📖 [MDN om att göra en PWA installerbar](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) listar vad som krävs för att webbläsaren ska erbjuda installation.
 
-[^typsnitt]: Originalet använder typsnittet Subway Ticker, som bara är fritt för personligt bruk. Startmallen använder i stället 🌐 [Doto](https://fonts.google.com/specimen/Doto), som har den öppna licensen 🌐 [SIL Open Font License](https://openfontlicense.org/) och får delas vidare.
+[^typsnitt]: Startmallen använder typsnittet 🌐 [Doto](https://fonts.google.com/specimen/Doto), som har den öppna licensen 🌐 [SIL Open Font License](https://openfontlicense.org/) och får delas vidare.
 
 [^eval]: `eval()` kör en sträng som JavaScript-kod. Det är svårt att kontrollera vad som körs, och om strängen kan påverkas av någon annan kan det leda till att skadlig kod körs. `eval()` gör också koden långsammare och svårare att felsöka; se 📖 [MDN om eval](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_direct_eval!).
 
-[^android]: Originalet länkade till en guide om att aktivera utvecklarläget på Android. Utvecklaralternativ och USB-felsökning behövs bara om du vill felsöka appen i mobilen från datorns webbläsare; se 📖 [Androids utvecklaralternativ](https://developer.android.com/studio/debug/dev-options) och 🌐 [fjärrfelsökning med Chrome](https://developer.chrome.com/docs/devtools/remote-debugging).
+[^android]: Utvecklaralternativ och USB-felsökning behövs bara om du vill felsöka appen i mobilen från datorns webbläsare; se 📖 [Androids utvecklaralternativ](https://developer.android.com/studio/debug/dev-options) och 🌐 [fjärrfelsökning med Chrome](https://developer.chrome.com/docs/devtools/remote-debugging).
 
 [^gdpr]: Adress och telefonnummer är personuppgifter. [Lagar, bestämmelser och etik](../08-lagar-och-bestammelser/lagar-och-bestammelser.md) tar upp vad som gäller när personuppgifter publiceras.
