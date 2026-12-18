@@ -17,7 +17,7 @@ taggar: [programmering, robotik, bedömning, gy25]
 
 _Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).[^gy11]
+Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
 
 ## Förmågor
 
@@ -44,5 +44,3 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Dokument
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
-
-[^gy11]: Originalet använde en matris med kunskapskraven för Programmering 2 (PRRPRR02) enligt Gy11, uppdelade per förmåga: planering, begrepp, programspråk och programmeringsparadigm, analys och dokumentation, felsökning och undantagshantering samt samspelet mellan program, exekveringsmiljö, operativsystem och hårdvara. Som centralt innehåll angav originalet grunderna för klasser, objekt, egenskaper och metoder, variablers och metoders synlighet och livslängd samt programspråkets kontrollstrukturer. Det här bedömningsstödet utgår från ämnesplanen för Gy25 och beskriver vad du tränar på i momentet.
