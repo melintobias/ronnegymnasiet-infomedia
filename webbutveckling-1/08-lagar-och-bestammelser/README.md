@@ -25,7 +25,7 @@ I momentet arbetar vi med förmågan nedan och kopplar den till kursens centrala
 
 ## Förmåga
 
-”Förmåga att göra etiska överväganden och arbeta i enlighet med lagar och andra bestämmelser inom webbutveckling.”[^gy11]
+”Förmåga att göra etiska överväganden och arbeta i enlighet med lagar och andra bestämmelser inom webbutveckling.”[^amnesplan]
 
 ## Centralt innehåll
 
@@ -45,4 +45,4 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 
 [^fairuse]: Undantagen från upphovsrätten finns i 2 kap. upphovsrättslagen (1960:729).
 
-[^gy11]: Citaten kommer från Skolverkets 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf), nivå 1 (WEBB1000X). Tidigare citerade planeringen förmågan, det centrala innehållet och kunskapskraven ur den äldre ämnesplanen för Webbutveckling 1 (WEUWEB01) i 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). Det centrala innehållet nämnde då personuppgiftslagen och lagen om elektronisk kommunikation. Personuppgiftslagen ersattes den 25 maj 2018 av dataskyddsförordningen (GDPR) och dataskyddslagen (2018:218). Lagen (2003:389) om elektronisk kommunikation ersattes den 22 augusti 2022 av lagen (2022:482) om elektronisk kommunikation. Momentets innehåll finns även i [Förmågor och innehåll för lagar och bestämmelser](formagor-och-innehall.md).
+[^amnesplan]: Citaten kommer från Skolverkets 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf), nivå 1 (WEBB1000X). Momentets innehåll finns även i [Förmågor och innehåll för lagar och bestämmelser](formagor-och-innehall.md).
