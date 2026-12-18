@@ -30,6 +30,7 @@ committa
 committad
 connexion
 Consolas
+contentful
 cpio
 cssextra
 databaskoden
@@ -65,6 +66,7 @@ fjärrrepon
 flertrådad
 flertrådade
 flyttalsliteraler
+fokusmarkeringen
 formexp
 formulärdatan
 formulärvy
@@ -75,6 +77,7 @@ frontmatter
 fångstfasen
 fönsterkoden
 förkontroll
+förrendering
 getcities
 getcountries
 getposts
@@ -100,6 +103,7 @@ headern
 HHVM
 htmlspecialchars
 huvudfil
+hybridapp
 Hyperlegible
 ihopslagna
 ikonlänk
@@ -199,12 +203,16 @@ nästlingen
 oallokerat
 objektliteral
 ohanterat
+omtest
+omtestet
 robotikens
 routens
 routeparameter
 routeparametrar
 råvärdet
 siddelar
+sidkarta
+stängknappen
 Tacho
 Tricentis
 VisuAlgo

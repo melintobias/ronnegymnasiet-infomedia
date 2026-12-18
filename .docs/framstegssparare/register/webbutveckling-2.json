@@ -521,6 +521,27 @@
           ]
         },
         {
+          "id": "webbutveckling-2/02-sveltekit/kvalitetssakring",
+          "titel": "Kvalitetssäkring och test",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/kvalitetssakring.md"
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/tillganglighet",
+          "titel": "Tillgänglighet i webbapplikationer",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/tillganglighet.md"
+        },
+        {
+          "id": "webbutveckling-2/02-sveltekit/projektplan-och-utvardering",
+          "titel": "Projektplan och utvärdering",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/02-sveltekit/projektplan-och-utvardering.md"
+        },
+        {
           "id": "webbutveckling-2/02-sveltekit/1-installera-node-js-och-npm",
           "titel": "1 Installera Node.js och npm",
           "typ": "Resurs",
