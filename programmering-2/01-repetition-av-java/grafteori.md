@@ -510,7 +510,27 @@ Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 | o | E–L | 1 |
 | p | L–J | 3 |
 
-![Ett koordinatsystem med noderna A till L på sina koordinater och de oriktade bågarna a till p mellan dem.](../.img/01-repetition-av-java/grafteori-karta.png)
+Diagrammet visar hur noderna hänger ihop, med koordinaterna inom parentes. Det är inte skalenligt.
+
+```mermaid
+flowchart TD
+    B(("B<br>(3, 11)")) -- e --- D(("D<br>(8, 11)"))
+    B -- f --- C(("C<br>(1, 9)"))
+    B -- c --- A(("A<br>(5, 10)"))
+    D -- d --- A
+    B -- b --- L(("L<br>(7, 6)"))
+    A -- h --- J(("J<br>(9, 8)"))
+    C -- g --- I(("I<br>(3, 7)"))
+    I -- n --- E(("E<br>(5, 5)"))
+    E -- o --- L
+    J -- p --- L
+    I -- m --- G(("G<br>(3, 4)"))
+    J -- i --- H(("H<br>(9, 4)"))
+    G -- l --- K(("K<br>(6, 3)"))
+    H -- a --- K
+    H -- j --- F(("F<br>(10, 1)"))
+    K -- k --- F
+```
 
 ## Läs mer
 
