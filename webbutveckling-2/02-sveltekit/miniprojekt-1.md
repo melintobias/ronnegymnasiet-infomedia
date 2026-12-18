@@ -30,7 +30,7 @@ Tangentbordet i [teorin om SvelteKit](sveltekit.md#händelser), avsnitt 2.7, vis
 
 ## Centralt innehåll
 
-Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling nivå 2 (WEBB2000X):[^kursplan]
+Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling nivå 2 (WEBB2000X):[^amnesplan]
 
 - Användning av ramverk eller klassbibliotek inom design eller skriptspråk.
 - Användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod.
@@ -49,4 +49,4 @@ Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan 
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^kursplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3). Började du gymnasiet före den 1 juli 2025 läser du kursen Webbutveckling 2 (WEUWEB02) enligt Gy11. Motsvarande punkter finns under [Centralt innehåll enligt Gy11](../01-modern-css/centralt-innehall.md#centralt-innehåll-enligt-gy11).
+[^amnesplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3).
