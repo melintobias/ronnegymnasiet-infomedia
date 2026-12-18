@@ -311,8 +311,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 📖 [The Java Tutorials: Arrays](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html): Oracles genomgång av arrayer.
 
-[^excel]: Ett kalkylblad i Excel har 1 048 576 rader och 16 384 kolumner. Originalet talade om upp mot tusen värden. 🌐 [Specifikationer och begränsningar i Excel, Microsoft](https://support.microsoft.com/sv-se/office/specifikationer-och-begr%C3%A4nsningar-i-excel-1672b34d-7043-467e-8e27-269d656771c3).
+[^excel]: Ett kalkylblad i Excel har 1 048 576 rader och 16 384 kolumner. 🌐 [Specifikationer och begränsningar i Excel, Microsoft](https://support.microsoft.com/sv-se/office/specifikationer-och-begr%C3%A4nsningar-i-excel-1672b34d-7043-467e-8e27-269d656771c3).
 
 [^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. Med svenska inställningar skriver du decimalkomma, till exempel `2,5`. 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
-[^multicatch]: Ett `catch`-block för flera undantagstyper finns sedan Java 7. Originalet fångade i stället `Exception`, som fångar nästan alla undantag. Det fungerar, men döljer även fel du inte räknat med. 📖 [The Java Tutorials: The catch Blocks](https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html).
+[^multicatch]: Ett `catch`-block för flera undantagstyper finns sedan Java 7. Att fånga `Exception` fungerar också, men döljer även fel du inte räknat med. 📖 [The Java Tutorials: The catch Blocks](https://docs.oracle.com/javase/tutorial/essential/exceptions/catch.html).
