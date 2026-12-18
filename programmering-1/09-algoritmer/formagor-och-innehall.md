@@ -9,17 +9,17 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, bedömning, gy25]
 ---
 
 # Förmågor och innehåll för algoritmer
 
-_Programmering 1 · Moment 9 · Algoritmer · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 9 · Algoritmer · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Förmågor
 
-I momentet tränar du på att beskriva algoritmer med pseudokod och flödesscheman och att omsätta dem till program. Du skriver och jämför sök- och sorteringsalgoritmer och resonerar om hur valet av algoritm påverkar ett programs effektivitet.
+I momentet tränar du på att beskriva algoritmer med pseudokod och flödesscheman och att omsätta dem till program. Du skriver och jämför sök- och sorteringsalgoritmer och resonerar om hur valet av algoritm påverkar ett programs effektivitet och de människor som berörs.
 
 ## Centralt innehåll
 

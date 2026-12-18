@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, algoritmer, sökning, sortering, pseudokod, tidskomplexitet]
 ---
 
 # Algoritmer
 
-_Programmering 1 · Moment 9 · Algoritmer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 9 · Algoritmer · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Du har använt algoritmer genom hela kursen. När du skriver en metod som löser en bestämd uppgift, till exempel beräknar ett medelvärde, skapar du en algoritm. Metoden ger datorn instruktioner steg för steg om hur beräkningen ska göras.
 
@@ -375,6 +375,18 @@ Quicksort är här mellan 41 och 103 gånger snabbare. Tänk dig två företag m
 **Slutsats**
 
 Valet av algoritm kan få stora följder för både tid och pengar.
+
+#### När räcker inte datorns snabbhet?
+
+En snabb dator kan inte alltid väga upp en långsam algoritm. Tabellen visar ungefär hur lång tid det tar om datorn hinner med en miljard steg per sekund:
+
+| Antal element, *n* | *n* steg | *n* log₂ *n* steg | *n*² steg |
+| --- | --- | --- | --- |
+| 1 000 | 0,001 ms | 0,01 ms | 1 ms |
+| 1 000 000 | 1 ms | 20 ms | 17 minuter |
+| 1 000 000 000 | 1 s | 30 s | 32 år |
+
+Med *n*² steg tar det hundra gånger så lång tid när antalet element blir tio gånger så stort. En dubbelt så snabb dator halverar bara tiden.
 
 ## Läs mer
 
