@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [sveltekit, svelte, javascript, komponenter, reaktivitet]
 ---
 
 # SvelteKit
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
@@ -78,6 +78,40 @@ Webbläsare förstår bara ”ren” HTML, CSS och JavaScript. Det är dessa som
 ### Single Page Application (SPA)
 
 Många ramverk skapar så kallade _single page applications_ (SPA). Hela webbplatsen består då av en enda sida som laddar in olika innehåll beroende på hur besökaren navigerar. SvelteKit renderar som standard först sidan på servern och fungerar sedan som en SPA i webbläsaren. Det ger snabb första laddning och snabb navigering.[^rendering]
+
+### Webben som plattform
+
+Webben uppfanns 1989 som ett system för dokument med länkar.[^historia] I dag är den en _plattform_ för applikationer av många slag: samma webbläsare kan öppna en tidning, ett ordbehandlingsprogram, ett spel och en bank. Det som skiljer är var innehållet skapas och vad lösningen behöver kunna.
+
+| Typ | Så fungerar den | Passar till |
+| --- | --- | --- |
+| Statisk webbplats | Sidorna är färdiga filer som är lika för alla. | Portfolio, dokumentation, föreningssida |
+| Serverrenderad webbapplikation | Servern skapar sidan vid varje anrop. | Nyhetssajt, webbutik |
+| SPA | Webbläsaren skapar sidorna med JavaScript och hämtar data från ett API. | Verktyg där användaren arbetar länge på samma sida, till exempel en karta |
+| Progressiv webbapp (PWA) | En webbapplikation som går att installera och kan fungera utan nätverk.[^pwa] | Miniräknare, anteckningar, biljetter |
+| Hybridapp | Webbteknik som paketeras som ett vanligt program. | Samma program för flera operativsystem |
+
+Gränserna är inte skarpa. SvelteKit kan rendera en sida på servern, göra nästa sida statisk och fungera som en SPA mellan dem.
+
+Jämfört med ett vanligt program, en _native app_, har webben flera fördelar. Användaren behöver bara en adress, alla får den senaste versionen direkt och samma kod fungerar på olika enheter. I gengäld får en webbapplikation inte använda allt i datorn eller mobilen, och många funktioner kräver nätverk. Ställ fyra frågor när du väljer typ:
+
+1. Ändras innehållet ofta, eller är det olika för olika användare?
+2. Behöver sidan hittas av sökmotorer och visas snabbt första gången?
+3. Ska lösningen fungera utan nätverk?
+4. Vilka enheter har målgruppen, och vad på enheten behöver lösningen använda?
+
+#### Begrepp
+
+| Begrepp | Betydelse |
+| --- | --- |
+| Rendering | Att skapa HTML av komponenter och data. Det kan ske på servern (SSR), i webbläsaren (CSR) eller när projektet byggs (förrendering). |
+| Hydrering | När JavaScript i webbläsaren tar över en sida som servern har renderat och kopplar händelser till den. |
+| Routning | Att koppla en adress till en sida. I SvelteKit styrs det av katalogerna i `src/routes`. |
+| Endpoint | En adress som ett program anropar för att hämta eller skicka data. |
+| Adapter | Det som anpassar ett byggt SvelteKit-projekt till platsen där det ska köras, till exempel Node.js. |
+| Service worker | Ett skript som ligger mellan webbapplikationen och nätverket och till exempel kan spara filer för användning utan nätverk.[^sw] |
+
+Rendering, hydrering och routning förklaras även i 📖 [SvelteKits ordlista](https://svelte.dev/docs/kit/glossary).
 
 ### Bra att veta om kursen
 
@@ -1317,6 +1351,12 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^undersokning]: Stack Overflow, 🌐 [Developer Survey 2025: Technology](https://survey.stackoverflow.co/2025/technology).
 
 [^rendering]: SvelteKit, 📖 [Glossary](https://svelte.dev/docs/kit/glossary). Rich Harris kallar detta för _transitional apps_ i föredraget ovan.
+
+[^historia]: W3C, 🌐 [History](https://www.w3.org/about/history/).
+
+[^pwa]: MDN, 📖 [What is a progressive web app?](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app)
+
+[^sw]: MDN, 📖 [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API).
 
 [^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se 📖⭐ [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
 
