@@ -47,7 +47,7 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 - Responsiv webbdesign, flytande rutnät (*fluid grid*), *mobile first* och *desktop first*.
 - Marginalkollaps (*margin collapse*) och beräkning av rutors bredd i ett flytande rutnät.
 
-## Moment 5 · Versionshantering[^ordning]
+## Moment 5 · Versionshantering
 
 - Git, lokalt repo, fjärr-repo, gren och sammanslagning.
 - `git push`, `git pull`, GitHub och Gitea.
@@ -67,5 +67,3 @@ Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecomm
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^ordning]: Originalet hade JavaScript och DOM som moment 5 och versionshantering som moment 6. Begreppen följer här kursens nuvarande ordning.
