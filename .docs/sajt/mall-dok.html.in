@@ -211,7 +211,8 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 
  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px}
  .side .courses a{display:flex;align-items:center;justify-content:center;gap:4px;border:var(--edge);font-size:13px;font-weight:600;text-transform:uppercase}
- .side a,.side .leaf>span,.side summary>span{min-height:44px;padding-block:11px}
+ .side a,.side .leaf>span,.side summary>span{min-height:44px;padding-block:12px}
+ .side :is(summary,.leaf)>*{display:flex;align-items:center}
  .side summary::before{width:36px;font-size:20px;line-height:38px}
  .leaf::before{width:36px}
  .kids{margin-left:8px;padding-left:4px}
