@@ -526,7 +526,7 @@ Koordinatsystemet visar noderna A till L p√• sina koordinater och de oriktade b√
 ```mermaid
 ---
 config:
-  themeCSS: ".edge-pattern-dotted { stroke: #bdbdbd !important; stroke-opacity: 0.75; stroke-dasharray: 2 6; }"
+  themeCSS: ".edge-pattern-dotted { stroke: #bdbdbd !important; stroke-opacity: 0.75; stroke-dasharray: 4 16; }"
 ---
 block-beta
     columns 14
@@ -586,6 +586,8 @@ block-beta
     I -- "n" --- E
     E -- "o" --- L
     L -- "p" --- J
+    classDef nod fill:#c32c35,stroke:#ff7575,color:#fff
+    class A,B,C,D,E,F,G,H,I,J,K,L nod
     classDef axel fill:none,stroke:none
     class yTopp,origo,xSlut,y1,y2,y3,y4,y5,y6,y7,y8,y9,y10,y11,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11 axel
 ```
