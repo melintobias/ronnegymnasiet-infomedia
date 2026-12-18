@@ -73,4 +73,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [Object.toString](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()) beskriver vad en objektrepresentation ska innehålla.
 - 📖 [PrintStream.println](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/PrintStream.html#println(java.lang.Object)) beskriver hur ett objekt omvandlas till text vid utskrift.
 
-[^canvas]: Originalets figur visade `JFrame` och `Canvas` i stället för `GameScreen`, som kapslar in fönstret i spelprojektet. `Canvas` var dessutom kursiv, vilket i UML betyder att klassen är abstrakt, men 📖 [`java.awt.Canvas`](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Canvas.html) är en konkret klass. `Image` och `Entity` är abstrakta.
+[^canvas]: `GameScreen` kapslar in fönstret i spelprojektet. Kursiva klassnamn betyder i UML att klassen är abstrakt. `Image` och `Entity` är abstrakta.
