@@ -335,7 +335,7 @@ När användaren klickar på en siffra finns det två fall. Visar displayen `0` 
 | `0.0` | 7 | `0.07` |
 | `0` | 7 | `7` |
 
-Skriv en metod som lägger till en siffra, så slipper du upprepa samma kod för tio knappar:[^siffra]
+Skriv en metod som lägger till en siffra, så slipper du upprepa samma kod för tio knappar:
 
 ```java
 private void addDigit(String digit) {
@@ -427,7 +427,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^trust]: Originalet rådde att markera ***Trust all content*** under ***Window › Preferences › Install/Update › Trust***. Det gör att Eclipse litar på allt osignerat innehåll och bör undvikas.
 
 [^lambda]: Lambdauttryck finns sedan Java 8. `ActionListener` har bara en metod, och då kan ett lambdauttryck ersätta den anonyma klassen. 📖 [The Java Tutorials: Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
-
-[^siffra]: Originalet skrev samma kod i alla tio händelselyssnare och påpekade själv att en metod vore bättre. Originalet kontrollerade också om displayen visade värdet 0 med en enda siffra, vilket ger samma resultat som `equals("0")`.
 
 [^punkt]: Bilden visar ett kommatecken på knappen, men koden lägger till en punkt. Ge knappen texten `.` så att knappen och displayen stämmer överens.
