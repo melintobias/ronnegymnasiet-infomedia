@@ -178,6 +178,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^routing]: Se 📖 [SvelteKits guide till routing](https://svelte.dev/docs/kit/routing) och 📖 [referensen för $app/state](https://svelte.dev/docs/kit/$app-state).
 
-[^fetch]: Se 📖 [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel, formulärdata och cookies. Originalets formulär skickade användarnamn och lösenord till ett separat demonstrations-API.
+[^fetch]: Se 📖 [MDN:s Fetch-guide](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) för HTTP-fel, formulärdata och cookies.
 
 [^docker]: Sökvägarna och tjänsten `nginx` kommer från 💻 [kursmallens Compose-fil](https://github.com/ByHe/docker-lemp-sveltekit/blob/main/docker-compose.yml). Se även 📖 [Docker Compose-nätverk](https://docs.docker.com/compose/how-tos/networking/).
