@@ -42,4 +42,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Originalet använde en matris för Programmering 2 (PRRPRR02) enligt Gy11. Matrisen noterade att förmågan att skapa program som kommunicerar över internet även tränades i kurserna Webbserverprogrammering 1 och Webbutveckling 2. Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).

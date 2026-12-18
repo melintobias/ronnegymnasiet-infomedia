@@ -54,7 +54,7 @@ Välj en av uppgifterna nedan.
 
 #### Chattprogram
 
-**C-nivå.** Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i 💻 [`kod/chattklient`](kod/chattklient/ChatClient.java).[^stomme]
+**C-nivå.** Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i 💻 [`kod/chattklient`](kod/chattklient/ChatClient.java).
 
 ![Chattfönster med en meddelandelogg där fyra personer har skrivit, ett textfält med etiketten Meddelande och knappen Skicka.](../.img/10-kommunikation-over-internet/uppgifter-chattklient.png)
 
@@ -67,7 +67,5 @@ Välj en av uppgifterna nedan.
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^stomme]: Originalets stomme var ett Eclipse-projekt. Här är den en enda Java-fil som du kan öppna i valfri utvecklingsmiljö. Knappen använder ett lambdauttryck i stället för en anonym klass.
 
 [^udp]: Se även 📖 [Oracles handledning om datagram](https://docs.oracle.com/javase/tutorial/networking/datagrams/index.html).
