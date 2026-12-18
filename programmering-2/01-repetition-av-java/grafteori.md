@@ -542,6 +542,30 @@ block-beta
     space:2 x1["1"] x2["2"] x3["3"] x4["4"] x5["5"] x6["6"] x7["7"] x8["8"] x9["9"] x10["10"] x11["11"] space
     origo --> yTopp
     origo --> xSlut
+    x5 -.- A
+    y10 -.- A
+    x3 -.- B
+    y11 -.- B
+    x1 -.- C
+    y9 -.- C
+    x8 -.- D
+    y11 -.- D
+    x5 -.- E
+    y5 -.- E
+    x10 -.- F
+    y1 -.- F
+    x3 -.- G
+    y4 -.- G
+    x9 -.- H
+    y4 -.- H
+    x3 -.- I
+    y7 -.- I
+    x9 -.- J
+    y8 -.- J
+    x6 -.- K
+    y3 -.- K
+    x7 -.- L
+    y6 -.- L
     K -- "a" --- H
     B -- "b" --- L
     B -- "c" --- A
