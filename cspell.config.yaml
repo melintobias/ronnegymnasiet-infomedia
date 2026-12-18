@@ -50,9 +50,6 @@ patterns:
     pattern: /<[^>\n]+>/g
   - name: domain-name
     pattern: /\b(?:[\w-]+\.)+(?:se|com|org|net|io|dev|app)\b/g
-  # Skolverket course codes such as WEUWEB01.
-  - name: course-code
-    pattern: /\b[A-Z]{6}\d{2}\w*/g
   - name: git-commit-comment-lines
     pattern: /^#.*/gm
   - name: git-commit-scissors-and-below
@@ -65,7 +62,6 @@ ignoreRegExpList:
   - md-footnote-label
   - html-tag
   - domain-name
-  - course-code
   - Urls
 languageSettings:
   - languageId: git-commit,commit-msg
