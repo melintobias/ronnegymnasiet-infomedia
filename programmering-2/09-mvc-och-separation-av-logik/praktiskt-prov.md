@@ -19,7 +19,7 @@ _Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henri
 
 ## Praktiskt prov
 
-Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet enligt lärarens instruktioner. Läraren meddelar datum för provet.[^original]
+Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet enligt lärarens instruktioner. Läraren meddelar datum för provet.
 
 **Krävs för betygen B och A.** Arbeta även i en egen `GameView`-klass. Se [MVC och separation av logik](mvc-och-separation-av-logik.md).
 
@@ -107,8 +107,6 @@ Läraren bedömer hur lösningarna är gjorda. Två fungerande spel kan bedömas
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^original]: Originalet angav provdatum och utgick från ett Eclipse-projekt som skulle importeras, döpas om med Refactor och exporteras som Archive File.
-
-[^stomme]: Startprojektet kompilerar inte förrän du har gjort uppgift 2 och 4, eftersom `Entity` och fälten i `GameController` är ofullständiga. Paketen heter `game`, `game.model` och `game.controller` i stället för originalets `se.egy.game`. Spelloopen sover en millisekund mellan bilderna i stället för att belasta processorn till 100 procent. Originalets oanvända typsnitt och bild ingår inte.
+[^stomme]: Startprojektet kompilerar inte förrän du har gjort uppgift 2 och 4, eftersom `Entity` och fälten i `GameController` är ofullständiga.
 
 [^javadoc]: 🌐 [Oracles guide till Javadoc-kommentarer](https://web.archive.org/web/20261021021816/https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html), arkiverad version. Oracle har tagit bort sidan. Den aktuella regelsamlingen är 📖 [Javadoc-specifikationen för dokumentationskommentarer](https://docs.oracle.com/en/java/javase/25/docs/specs/javadoc/doc-comment-spec.html).

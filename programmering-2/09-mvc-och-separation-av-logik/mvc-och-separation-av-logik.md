@@ -90,5 +90,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [BufferStrategy](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferStrategy.html) beskriver hur ritbuffertar visas och hur programmet hanterar återställda och förlorade buffertar.
 - 📖 [Canvas.createBufferStrategy](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Canvas.html#createBufferStrategy(int)) förklarar hur buffertstrategin väljs.
 
-[^drawable]: Originalet föreslog ett nytt gränssnitt med samma namn och metod som bibliotekets. Java skiljer typer åt med bland annat paketnamnet, så de befintliga figurklasserna skulle behöva byta import. Exemplet återanvänder bibliotekets gränssnitt.
-[^buffert]: Originalet började med `Canvas.getGraphics()`. Det här exemplet ritar via `BufferStrategy` direkt. `show` kan kopiera buffertens innehåll eller växla vilken buffert som visas, beroende på miljön.
+[^drawable]: Skapar du ett eget gränssnitt med samma namn måste figurklasserna byta import, eftersom Java skiljer typer åt med bland annat paketnamnet.
+[^buffert]: `show` kan kopiera buffertens innehåll eller växla vilken buffert som visas, beroende på miljön.
