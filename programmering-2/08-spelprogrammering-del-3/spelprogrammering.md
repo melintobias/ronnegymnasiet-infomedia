@@ -69,7 +69,7 @@ Lägg till en `volatile`-flagga för mellanslag på samma sätt som för piltang
 
 En omslutande rektangel har samma position och storlek som figurens bild. Två figurer räknas som träffade när deras rektanglar överlappar. Om de bara nuddar varandra längs en kant finns ingen gemensam yta. Metoden kontrollerar hela bildrektangeln, inklusive genomskinliga hörn.[^rektangel]
 
-Lägg till metoderna i `Entity` och importera `java.awt.Rectangle`. Rektangeln beräknas från figurens aktuella läge, så du behöver inte hålla en separat position uppdaterad.[^position]
+Lägg till metoderna i `Entity` och importera `java.awt.Rectangle`. Rektangeln beräknas från figurens aktuella läge, så du behöver inte hålla en separat position uppdaterad.
 
 ```java
 public Rectangle getRectangle() {
@@ -144,6 +144,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [Font.createFont](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Font.html#createFont(int,java.io.InputStream)) beskriver hur Java läser in en typsnittsfil från en ström.
 
 [^rektangel]: En snabb figur kan passera en annan mellan två uppdateringar utan att rektanglarna överlappar vid de tidpunkter du testar. Prova små förflyttningar när du först testar kollisionslogiken.
-[^position]: Originalet lagrade rektangeln i ett fält och flyttade den inför varje kontroll. Det här exemplet beräknar rektangeln när den behövs.
-[^typsnitt]: Atkinson Hyperlegible ersätter originalets Droid Lover. Ersättaren har en dokumenterad 💻 [SIL Open Font License](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/OFL.txt). Inläsning via ström fungerar även när typsnittet ligger i en JAR-fil.
+[^typsnitt]: Atkinson Hyperlegible har licensen 💻 [SIL Open Font License](https://github.com/google/fonts/blob/main/ofl/atkinsonhyperlegible/OFL.txt). Inläsning via ström fungerar även när typsnittet ligger i en JAR-fil.
 [^entity]: Filmen kommer från en äldre version av materialet där spelfigurerna hette `Sprite` och låg i en vanlig array. Där var `collision` först en metod i `GameMain` som jämförde två figurer och flyttades sedan till `Sprite`. I Programmering 2 heter klassen `Entity`, och metoden jämför den egna figuren med en annan.
