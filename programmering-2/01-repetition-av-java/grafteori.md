@@ -526,7 +526,7 @@ Koordinatsystemet visar noderna A till L p√• sina koordinater och de oriktade b√
 ```mermaid
 ---
 config:
-  themeCSS: ".edge-pattern-dotted { stroke: #bdbdbd !important; stroke-opacity: 0.75; }"
+  themeCSS: ".edge-pattern-dotted { stroke: #bdbdbd !important; stroke-opacity: 0.75; stroke-dasharray: 2 6; }"
 ---
 block-beta
     columns 14
