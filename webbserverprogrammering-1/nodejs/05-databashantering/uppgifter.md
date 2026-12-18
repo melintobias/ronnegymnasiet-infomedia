@@ -17,11 +17,9 @@ taggar: [mariadb, phpmyadmin, sql, relationsdatabas, referensintegritet, join]
 
 _Webbserverprogrammering 1 · Moment 5 · Databashantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Databashantering med Node.js](databashantering.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Läs [Databashantering med Node.js](databashantering.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
-
-Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner.
 
 1. Ge exempel på tre andra relationsdatabashanterare än MariaDB och MySQL.
 2. Vad är en relationsdatabas?
@@ -32,7 +30,7 @@ Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner
 
 ## Praktiska uppgifter
 
-Starta projektmiljön (💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic)) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`. Redovisa uppgifterna för din lärare när du är klar.
+Starta projektmiljön (💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic)) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`.
 
 ### Uppgift 1 · Databasanvändare och rättigheter
 

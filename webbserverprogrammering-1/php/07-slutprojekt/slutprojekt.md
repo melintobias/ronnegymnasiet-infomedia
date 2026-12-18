@@ -25,7 +25,7 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Uppgift · [Henrik Bygr
 - [Moment 5: Databashantering](../05-databashantering/README.md)
 - [Moment 6: PHP och MySQL](../06-php-och-mysql/README.md)
 
-De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
+För betygen E och D ska även uppgifterna i moment 2 och 4 vara klara och redovisade. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. De övriga momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
 
 ## Projektet
 

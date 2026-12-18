@@ -17,11 +17,9 @@ taggar: [nodejs, express, ejs, säkerhet, bcrypt, sessioner, xss, csrf, path-tra
 
 _Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Testa attackerna bara mot din egen lokala miljö.
+Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Testa attackerna bara mot din egen lokala miljö.
 
 ## Teoriuppgifter
-
-Lämna in svaren enligt lärarens instruktioner.
 
 1. Vad är en XSS-attack, och hur motverkar EJS den automatiskt när du använder `<%= ... %>`?
 2. Varför ska känsliga filer, som `.env`, JSON-filer och EJS-mallar, ligga utanför mappen `www/public/`?
@@ -36,7 +34,7 @@ Lämna in svaren enligt lärarens instruktioner.
 
 ## Praktiska uppgifter
 
-Redovisa uppgifterna för din lärare när du är klar och se till att du blir markerad som klar.
+Se till att du blir markerad som klar när du har redovisat.
 
 ### Uppgift 1 · Inloggning med hashat lösenord
 

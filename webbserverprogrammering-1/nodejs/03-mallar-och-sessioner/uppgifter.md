@@ -17,11 +17,9 @@ taggar: [nodejs, express, ejs, partials, sessioner, cookies, filhantering, json,
 
 _Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
+Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
-
-Lämna in svaren digitalt enligt lärarens instruktioner.
 
 1. Beskriv skillnader och likheter mellan `<%- include(...) %>` (EJS-partials) i vyer och `import ... from '...'` (ES-moduler) i `server.js`.
 2. Hur ersätter routes i Express, till exempel `app.get('/blog', ...)`, det äldre mönstret med en page controller (`index.php?page=blogg`)? Vilka fördelar ger det för struktur och säkerhet?
@@ -31,8 +29,6 @@ Lämna in svaren digitalt enligt lärarens instruktioner.
 6. Vilka lagar och regler gäller för cookies och sessionsvariabler, till exempel lagen om elektronisk kommunikation och GDPR? Sök på nätet!
 
 ## Praktiska uppgifter
-
-Redovisa uppgifterna för din lärare när du är klar.
 
 ### Uppgift 1 · Bygg webbplatsen med partials
 

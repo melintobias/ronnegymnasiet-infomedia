@@ -17,18 +17,16 @@ taggar: [nodejs, express, mysql2, mariadb, sql-injektion, api, json, mvc]
 
 _Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
-
-Besvara frågorna skriftligt och lämna in svaren enligt lärarens instruktioner.
 
 1. Vad är en SQL-injektion?
 2. Hur skyddar du dig mot SQL-injektioner i Node.js när du använder `mysql2/promise` och `pool.execute()`?
 
 ## Praktiska uppgifter
 
-Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
+Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic).
 
 ### Uppgift 1: Städer på Z
 

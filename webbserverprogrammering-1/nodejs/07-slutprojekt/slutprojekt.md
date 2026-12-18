@@ -25,7 +25,7 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Uppgift · [Henrik Bygr
 - [Moment 5: Databashantering](../05-databashantering/README.md)
 - [Moment 6: Node.js, Express och MariaDB](../06-nodejs-och-mariadb/README.md)
 
-De andra momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
+För betygen E och D ska även uppgifterna i moment 2 och 4 vara klara och redovisade. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. De övriga momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
 
 **Krävs för betygen C och A.** Gör slutprojektet nedan. Du kan också göra det för att visa dina kunskaper i ett sammanhållet projekt.
 

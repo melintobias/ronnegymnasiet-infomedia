@@ -17,11 +17,9 @@ taggar: [nodejs, express, ejs, teckenkodning, loopar, objekt, moduler, json, inl
 
 _Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
+Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter
-
-Lämna in svaren digitalt enligt lärarens instruktioner.
 
 1. Beskriv likheter och skillnader mellan **UTF-8** och **ASCII**.
 2. Visa med kodexempel i JavaScript hur du
@@ -32,7 +30,7 @@ Lämna in svaren digitalt enligt lärarens instruktioner.
 
 ## Praktiska uppgifter
 
-Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Redovisa uppgifterna för din lärare när du är klar.
+Utgå från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic).
 
 ### Uppgift 1 · Tal i steg om 0,1
 
