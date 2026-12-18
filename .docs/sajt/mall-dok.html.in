@@ -140,6 +140,13 @@ article :is(.note,.tip,.important,.warning,.caution)>:last-child{margin-bottom:4
 .weeks a{font:11px/22px ui-monospace,monospace;text-align:center;color:var(--muted);border-radius:5px;margin:2px 3px}
 .weeks a.is-now{background:var(--accent);color:var(--bg);font-weight:700}
 .weeks .is-sel:not(.is-now){outline:1.5px solid var(--accent);color:var(--accent);font-weight:700}
+/* Månader och veckor följer med när hela kalendern får plats i bredd. */
+@media(min-width:1060px){
+ .cal-wrap{overflow:visible}
+ .months,.weeks{position:sticky;z-index:3;background:var(--bg)}
+ .months{top:60px;height:40px}
+ .weeks{top:100px}
+}
 .lane{position:relative;row-gap:4px;padding:10px 0}
 .lbl,.now,.lane .sel{grid-row:1/-1}
 .lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c)}
