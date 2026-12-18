@@ -4,7 +4,7 @@ _Extra · Övrigt_
 
 ## Innehåll
 
-Resurserna finns under [Läs mer](#läs-mer).
+- [Parprogrammering](parprogrammering.md) (genomgång)
 
 ## Läs mer
 

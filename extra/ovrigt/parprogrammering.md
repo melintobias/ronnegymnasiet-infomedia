@@ -1,7 +1,7 @@
 ---
 titel: Parprogrammering
-kurs: webbutveckling-2
-moment: 01-modern-css
+kurs: extra
+moment: ovrigt
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [parprogrammering, arbetsmetod, samarbete]
 
 # Parprogrammering
 
-_Webbutveckling 2 · Moment 1 · Modern CSS · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Extra · Övrigt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Parprogrammering är en arbetsmetod där två personer programmerar tillsammans vid en dator. Den ena personen, _föraren_, skriver koden. Den andra, _observatören_ (eller _navigatören_), granskar varje rad medan den skrivs, letar efter fel och tänker på den övergripande designen.[^wikihow]
 
@@ -70,6 +70,6 @@ Byt roller ofta, minst varje halvtimme. Det är svårt att vara så uppmärksam 
 
 ## Läs mer
 
-Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
+Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer) i gruppens `README.md`.
 
 [^wikihow]: Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow, som delas under 🌐 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).

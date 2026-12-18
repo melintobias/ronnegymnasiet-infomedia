@@ -1070,6 +1070,23 @@
       "repofil": "extra/ovrigt/README.md",
       "barn": [
         {
+          "id": "extra/ovrigt/parprogrammering",
+          "titel": "Parprogrammering",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "extra/ovrigt/parprogrammering.md",
+          "källor": [
+            {
+              "titel": "Källa",
+              "url": "https://docs.google.com/presentation/d/1bMlJ78iPthuQVmoDs79QAkl96jvoNqicTNrZRBeeVrw/edit?usp=sharing"
+            },
+            {
+              "titel": "Sparat original (fd5c8fc)",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/fd5c8fc/webbutveckling-2/01-sass/parprogrammering.pptx"
+            }
+          ]
+        },
+        {
           "id": "extra/ovrigt/inriktning-informations-och-medieteknik",
           "titel": "Inriktning Informations- och medieteknik",
           "typ": "Resurs",

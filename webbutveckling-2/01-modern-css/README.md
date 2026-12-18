@@ -5,7 +5,6 @@ _Webbutveckling 2 · Moment 1 · Modern CSS_
 ## Innehåll
 
 - [Modern CSS](modern-css.md) (genomgång)
-- [Parprogrammering](parprogrammering.md) (genomgång)
 - [Uppgifter i modern CSS](uppgifter.md) (uppgift)
 - [Kunskapskrav och centralt innehåll i modern CSS](kunskapskrav-och-innehall.md) (bedömningsstöd)
 - [Centralt innehåll i Webbutveckling 2](centralt-innehall.md) (bedömningsstöd)
