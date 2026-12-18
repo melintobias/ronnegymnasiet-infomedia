@@ -472,12 +472,12 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 📖 [The Java Tutorials: Collections](https://docs.oracle.com/javase/tutorial/collections/index.html): Oracles genomgång av Javas samlingsklasser.
 
-[^diamant]: Sedan Java 7 kan typen utelämnas efter `new`, så kallad diamantoperator (`<>`). Originalet skrev typen två gånger, till exempel `new ArrayList<String>()`.
+[^diamant]: Sedan Java 7 kan typen utelämnas efter `new`, så kallad diamantoperator (`<>`). I äldre kod skrivs typen två gånger, till exempel `new ArrayList<String>()`.
 
 [^stack]: Javas API-dokumentation rekommenderar gränssnittet `Deque`, till exempel `ArrayDeque`, framför den äldre klassen `Stack`. `ArrayDeque` har metoderna `push`, `pop` och `peek`. 📖 [API-dokumentationen för Stack](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Stack.html).
 
 [^foreach]: 📖 [The Java Tutorials: The for Statement](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html) beskriver for-each-slingan, som där kallas enhanced for.
 
-[^resurser]: `try` med resurser inom parentes stänger filen automatiskt, även om ett fel uppstår. Det finns sedan Java 7. Originalet stängde strömmen med `close()` i `try`-blocket och fångade `Exception`. 📖 [The Java Tutorials: The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
+[^resurser]: `try` med resurser inom parentes stänger filen automatiskt, även om ett fel uppstår. Det finns sedan Java 7. I äldre kod stängs strömmen i stället med `close()`. 📖 [The Java Tutorials: The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
 
-[^unchecked]: `readObject` returnerar `Object`, så resultatet måste typomvandlas. Kompilatorn kan inte kontrollera typen inuti `HashMap` och varnar för det. `@SuppressWarnings("unchecked")` tar bort varningen. Originalet typomvandlade till `HashMap` utan typparametrar.
+[^unchecked]: `readObject` returnerar `Object`, så resultatet måste typomvandlas. Kompilatorn kan inte kontrollera typen inuti `HashMap` och varnar för det. `@SuppressWarnings("unchecked")` tar bort varningen.

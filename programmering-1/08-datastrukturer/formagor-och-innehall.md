@@ -23,7 +23,7 @@ I momentet tränar du på att välja och använda datastrukturer som `ArrayList`
 
 ## Centralt innehåll
 
-Momentet behandlar följande centrala innehåll i Programmering nivå 1 (PROG1000X):[^gy11]
+Momentet behandlar följande centrala innehåll i Programmering nivå 1 (PROG1000X):
 
 - Programmering i ett eller flera programspråk, däribland minst ett textbaserat.
 - Programmeringens möjligheter och begränsningar utifrån datorns funktionssätt.
@@ -41,5 +41,3 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Dokument
 
 - 🌐 [Skolverkets ämnesplan för Programmering nivå 1 (PROG1000X)](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåns centrala innehåll och betygskriterierna.
-
-[^gy11]: Originalet utgick från kursen Programmering 1 (PRRPRR01) i Gy11, vars centrala innehåll uttryckligen tog upp grundläggande datastrukturer och algoritmer. I Gy25 ryms det i punkten om datavetenskapliga begrepp och principer.
