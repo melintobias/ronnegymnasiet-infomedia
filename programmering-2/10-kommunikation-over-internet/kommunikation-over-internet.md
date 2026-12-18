@@ -588,10 +588,11 @@ classDiagram
         +getID() int
         +toString() String
     }
-    GameServer "1" .. "0..n" PlayerThread
-    PlayerThread .. Command
-    PlayerThread "1" --o "0..n" PlayerThread
-    PlayerThread --* "1" Player
+    GameServer ..> PlayerThread : skapar
+    PlayerThread ..> Command
+    Thread <|-- PlayerThread
+    PlayerThread o-- "0..n" PlayerThread : playerMap
+    PlayerThread *-- "1" Player
 ```
 
 - **`GameServer`** är i stort sett samma som servern ovan. Den väntar på klienter som vill ansluta och skapar en ny tråd, `PlayerThread`, för varje klient.
@@ -865,9 +866,9 @@ classDiagram
         REMOVE
     }
     class GameMain {
-        +gameController : GameController
-        +gameFrame : GameFrame
-        +host : String
+        -gameController : GameController
+        -gameFrame : GameFrame
+        -host : String
         +GameMain()
         +main(String[])$
     }
@@ -876,11 +877,16 @@ classDiagram
         -communicator : Communicator
         -playerMap : HashMap~Integer, Player~
         -me : ClientPlayer
+        -lastUpdateTime : long
+        -gameRunning : boolean
+        -FRAME_TIME : long$
         +GameController(GameFrame, String)
+        +connect()
         +closeConnection()
-        +run()
+        +connectionLost(String)
         +update(long)
         +updatePlayerMap(String)
+        +run()
     }
     class Communicator {
         -socket : Socket
@@ -890,7 +896,8 @@ classDiagram
         -out : PrintWriter
         -gameController : GameController
         -quit : boolean
-        +Communicator(GameController, String, int)
+        +Communicator(String, int)
+        +connect(GameController)
         +notifyServer(Command, String)
         +notifyServer(Command)
         +closeConnection()
@@ -899,13 +906,15 @@ classDiagram
     class GameFrame {
         -gameCanvas : Canvas
         -backBuffer : BufferStrategy
-        -keyDown : HashMap~String, Boolean~
+        +keyDown : Map~String, Boolean~
         -canvasDimension : Dimension
         +GameFrame()
         +createWindow()
-        +render(HashMap~Integer, Player~)
+        +render(Map~Integer, Player~)
         +keyPressed(KeyEvent)
         +keyReleased(KeyEvent)
+        +keyTyped(KeyEvent)
+        -setKey(int, boolean)
         +getCanvasDimension() Dimension
     }
     class Player {
@@ -914,7 +923,7 @@ classDiagram
         #yPos : double
         -health : int
         -color : Color
-        +Player()
+        +Player(int, int, int, int)
         +setColor(Color)
         +update(int)
         +update(int, int)
@@ -925,23 +934,29 @@ classDiagram
     class ClientPlayer {
         -dx : int
         -dy : int
-        -xLast : int
-        -yLast : int
+        -xLast : double
+        -yLast : double
         -speed : int
         +ClientPlayer(int, int, int, int)
-        +update(double)
+        +update(long) boolean
         +setDirectionX(int)
         +setDirectionY(int)
     }
-    Command .. GameController
-    GameMain --* GameController
-    GameController --* Communicator
-    GameMain --* GameFrame
-    GameController --o GameFrame
-    GameController --o Player
-    GameController --* ClientPlayer
-    GameFrame -- Player
+    GameMain *-- "1" GameController
+    GameMain *-- "1" GameFrame
+    GameController o-- "1" GameFrame
+    GameController *-- "1" Communicator
+    Communicator --> "1" GameController
+    GameController *-- "0..n" Player : playerMap
+    GameController *-- "0..1" ClientPlayer : me
+    GameFrame ..> Player : ritar
+    GameController ..> Command
+    Communicator ..> Command
     Player <|-- ClientPlayer
+    GameController --|> Thread
+    Communicator --|> Thread
+    GameFrame --|> JFrame
+    GameFrame ..|> KeyListener
 ```
 
 - **`GameMain`** startar spelet. Först frågar en dialogruta efter spelserverns adress. Sedan skapas objekt av `GameFrame` och `GameController`.
