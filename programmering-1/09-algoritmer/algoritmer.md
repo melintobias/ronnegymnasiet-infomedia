@@ -385,22 +385,22 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 🌐 [Algoritm i IT-ord](https://it-ord.computersweden.se/ord/algoritm/) beskriver begreppet med exempel.
 - 📖 [API-dokumentationen för Arrays](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html) beskriver bland annat `sort` och `binarySearch`.
 
-[^netcraft]: 🌐 [Netcraft, November 2026 Web Server Survey](https://www.netcraft.com/blog/november-2026-web-server-survey): ”we received responses from 1,546,204,128 sites”. Originalet angav drygt 1 miljard webbplatser enligt Internet Live Stats.
+[^netcraft]: 🌐 [Netcraft, November 2026 Web Server Survey](https://www.netcraft.com/blog/november-2026-web-server-survey): ”we received responses from 1,546,204,128 sites”.
 
-[^google]: 🌐 [Google, Rigorous testing](https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/): ”In 2023, we ran over 700,000 experiments that resulted in more than 4,000 improvements to Search.” Originalet angav 500–600 ändringar per år, enligt en äldre sammanställning från Moz.
+[^google]: 🌐 [Google, Rigorous testing](https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/): ”In 2023, we ran over 700,000 experiments that resulted in more than 4,000 improvements to Search.”
 
-[^log2]: Högsta antalet jämförelser är ⌊log₂ *n*⌋ + 1. Originalet angav 4 respektive 10 jämförelser, vilket är för lite.
+[^log2]: Högsta antalet jämförelser är ⌊log₂ *n*⌋ + 1.
 
-[^stopp]: Originalet avslutade sökningen när mp = vp = hp. Det villkoret uppfylls inte alltid. Söker du till exempel 0 i arrayen `{1, 3}` blir hp = −1 medan vp och mp är 0, och då tar sökningen aldrig slut. Villkoret vp > hp fångar alla fall.
+[^stopp]: Villkoret mp = vp = hp räcker inte för att avsluta sökningen, eftersom det inte alltid uppfylls. Söker du till exempel 0 i arrayen `{1, 3}` blir hp = −1 medan vp och mp är 0, och då tar sökningen aldrig slut. Villkoret vp > hp fångar alla fall.
 
 [^overflow]: Om vp + hp blir större än det största värdet en `int` kan ha, drygt 2 miljarder, blir summan negativ. Felet fanns länge i Javas eget bibliotek. Ett säkert sätt är `int mp = vp + (hp - vp) / 2;`. Se 🌐 [Joshua Bloch, Extra, Extra – Read All About It: Nearly All Binary Searches and Mergesorts are Broken](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/).
 
-[^punkt]: Originalet hänvisade till punkt 2, vilket skulle nollställa pos, och fortsatte så länge pos < N. Det sista varvet behövs inte, eftersom det sista talet då redan ligger rätt.
+[^punkt]: Det sista varvet behövs inte, eftersom det sista talet då redan ligger rätt.
 
-[^static]: I originalet saknade metoderna `static`. Då måste de anropas via ett objekt av klassen. Se [Klassmetoder och klassvariabler](../06-klasser-och-objekt/klasser-och-objekt.md#klassmetoder-och-klassvariabler).
+[^static]: Utan `static` måste metoderna anropas via ett objekt av klassen. Se [Klassmetoder och klassvariabler](../06-klasser-och-objekt/klasser-och-objekt.md#klassmetoder-och-klassvariabler).
 
 [^arrayssort]: Enligt 📖 [API-dokumentationen för Arrays.sort(int[])](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html#sort(int%5B%5D)) används Dual-Pivot Quicksort, som ger O(*n* log *n*) för alla data.
 
-[^nanotime]: Se 📖 [API-dokumentationen för System.nanoTime()](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#nanoTime()). Originalet mätte med `System.currentTimeMillis()`.
+[^nanotime]: Se 📖 [API-dokumentationen för System.nanoTime()](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#nanoTime()).
 
-[^resultat]: Mätt 2026 på en vanlig dator. Resultaten varierar mellan datorer. I originalets mätning var urvalssortering 79 respektive 233 gånger långsammare.
+[^resultat]: Mätt 2026 på en vanlig dator. Resultaten varierar mellan datorer.

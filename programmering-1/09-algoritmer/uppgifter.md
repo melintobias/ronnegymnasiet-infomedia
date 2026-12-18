@@ -113,4 +113,4 @@ public class AlgorithmTest {
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^original]: I originalet hette klassen `Algoritms` på ett ställe, och `findMin` saknade `static`. Då går metoden inte att anropa från `selectionSort` utan ett objekt. Både `swap` och `findMin` är här `private`, eftersom de bara används inuti klassen.
+[^original]: Metoderna `swap` och `findMin` är `private`, eftersom de bara används inuti klassen.
