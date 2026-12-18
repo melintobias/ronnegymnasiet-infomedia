@@ -57,5 +57,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 🌐 [Kev Glass handledning om Java 2D](https://www.cokeandcode.com/info/tut2d.html) beskriver spelloopen och indelningen i spelfigurer som spelet bygger på.
 - 📖 [System.nanoTime](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html#nanoTime()) beskriver tidskällan för att mäta förfluten tid.
 
-[^trad]: Originalet delade tangentstatus i en `HashMap` mellan trådarna. Här används separata `volatile`-fält för de enskilda flaggorna. Se 📖 [Java Language Specification, §17.4.5](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5).
-[^vantan]: Originalet kontrollerade tiden i en loop utan paus. Här väntar programmet med 📖 [TimeUnit.NANOSECONDS.sleep](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html#sleep(long)) under den återstående delen av varje bildintervall.
+[^trad]: En vanlig `HashMap` är inte säker att dela mellan trådar. Därför används separata `volatile`-fält för flaggorna. Se 📖 [Java Language Specification, §17.4.5](https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4.5).
+[^vantan]: En loop utan paus belastar processorn i onödan. Här väntar programmet med 📖 [TimeUnit.NANOSECONDS.sleep](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/TimeUnit.html#sleep(long)) under den återstående delen av varje bildintervall.
