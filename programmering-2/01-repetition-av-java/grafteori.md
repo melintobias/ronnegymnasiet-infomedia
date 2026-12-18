@@ -510,26 +510,45 @@ Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 | o | E–L | 1 |
 | p | L–J | 3 |
 
-Diagrammet visar hur noderna hänger ihop, med koordinaterna inom parentes. Det är inte skalenligt.
+Koordinatsystemet visar noderna A till L på sina koordinater och de oriktade bågarna a till p mellan dem.
 
 ```mermaid
-flowchart TD
-    B(("B<br>(3, 11)")) -- e --- D(("D<br>(8, 11)"))
-    B -- f --- C(("C<br>(1, 9)"))
-    B -- c --- A(("A<br>(5, 10)"))
-    D -- d --- A
-    B -- b --- L(("L<br>(7, 6)"))
-    A -- h --- J(("J<br>(9, 8)"))
-    C -- g --- I(("I<br>(3, 7)"))
-    I -- n --- E(("E<br>(5, 5)"))
-    E -- o --- L
-    J -- p --- L
-    I -- m --- G(("G<br>(3, 4)"))
-    J -- i --- H(("H<br>(9, 4)"))
-    G -- l --- K(("K<br>(6, 3)"))
-    H -- a --- K
-    H -- j --- F(("F<br>(10, 1)"))
-    K -- k --- F
+block-beta
+    columns 14
+    space yTopp["y"] space:12
+    y11["11"] space:3 B(("B")) space:4 D(("D")) space:4
+    y10["10"] space:5 A(("A")) space:7
+    y9["9"] space C(("C")) space:11
+    y8["8"] space:9 J(("J")) space:3
+    y7["7"] space:3 I(("I")) space:9
+    y6["6"] space:7 L(("L")) space:5
+    y5["5"] space:5 E(("E")) space:7
+    y4["4"] space:3 G(("G")) space:5 H(("H")) space:3
+    y3["3"] space:6 K(("K")) space:6
+    y2["2"] space:13
+    y1["1"] space:10 F(("F")) space:2
+    space origo["0"] space:11 xSlut["x"]
+    space:2 x1["1"] x2["2"] x3["3"] x4["4"] x5["5"] x6["6"] x7["7"] x8["8"] x9["9"] x10["10"] x11["11"] space
+    origo --> yTopp
+    origo --> xSlut
+    K -- "a" --- H
+    B -- "b" --- L
+    B -- "c" --- A
+    A -- "d" --- D
+    B -- "e" --- D
+    C -- "f" --- B
+    C -- "g" --- I
+    A -- "h" --- J
+    J -- "i" --- H
+    H -- "j" --- F
+    K -- "k" --- F
+    G -- "l" --- K
+    I -- "m" --- G
+    I -- "n" --- E
+    E -- "o" --- L
+    L -- "p" --- J
+    classDef axel fill:none,stroke:none
+    class yTopp,origo,xSlut,y1,y2,y3,y4,y5,y6,y7,y8,y9,y10,y11,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11 axel
 ```
 
 ## Läs mer
