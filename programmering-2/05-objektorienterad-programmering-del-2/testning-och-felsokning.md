@@ -48,7 +48,6 @@ Ett enhetstest är kod som testar en liten del av programmet, oftast en metod. J
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.awt.Color;
-
 import org.junit.jupiter.api.Test;
 
 class ShapeAreaTest {
@@ -72,7 +71,7 @@ class ShapeAreaTest {
 }
 ```
 
-Varje metod med `@Test` är ett eget test. Metodnamnet berättar vad som ska gälla. Testet har tre delar: förbered objekten, kör metoden och kontrollera resultatet. I `assertEquals` står det förväntade värdet först och det verkliga sist.
+Varje metod med `@Test` är ett eget test. Metodnamnet berättar vad som ska gälla. Testet har tre delar: förbered objekten, kör metoden och kontrollera resultatet. I `assertEquals` är det förväntade värdet det första argumentet och det verkliga värdet det andra.
 
 Cirkelns area är ett avrundat decimaltal. Det tredje argumentet i `assertEquals` anger hur stor skillnad som godtas, här 0,01. Använd en sådan tolerans när du jämför beräknade värden av typen `double`.
 
@@ -141,7 +140,7 @@ Exception in thread "main" java.lang.NullPointerException: Cannot invoke "String
 ```
 
 1. Läs första raden. Den säger vilket undantag som kastades och varför: `name` är `null`.
-2. Leta uppifrån efter den första raden med en av dina egna klasser. Där inträffade felet, här på rad 9.
+2. Leta uppifrån efter den första raden med en av dina egna klasser. Det är en bra plats att börja felsöka på, här rad 9. Kommer raderna ovanför från ett bibliotek kastades undantaget där, men ofta beror det på hur din kod anropade biblioteket.
 3. Följ raderna nedåt för att se hur programmet kom dit. `printLength` anropades från `main` på rad 5.
 
 Felet inträffade på rad 9, men orsaken finns på ett annat ställe. `name` fick aldrig något värde. I Eclipse kan du klicka på radnumret för att komma till koden.
@@ -178,7 +177,7 @@ Det bästa är fel som aldrig uppstår, eller som upptäcks direkt.
 - Kontrollera argument tidigt och kasta ett undantag med ett tydligt meddelande, som i `setSalary`.
 - Åtgärda kompilatorns varningar i stället för att vänja dig vid dem.
 - Skriv korta metoder som gör en sak. De är lättare att testa och att felsöka.
-- Ändra lite i taget och kör testerna ofta. Då vet du att felet finns i det du nyss skrev.
+- Ändra lite i taget och kör testerna ofta. Då blir det lättare att avgränsa orsaken till ett fel.
 
 ## Läs mer
 
