@@ -129,6 +129,6 @@ Genomgången beskriver inte `if`-satsen, men den fungerar som i Java med `if`, `
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^aria-label]: Fälten saknade etiketter i originalet. `aria-label` ger varje fält ett namn som skärmläsare läser upp, utan att formulärets utseende ändras. Se 📖 [`aria-label` på MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
+[^aria-label]: `aria-label` ger varje fält ett namn som skärmläsare läser upp, utan att formulärets utseende ändras. Se 📖 [`aria-label` på MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
 
 [^alder]: Med bara födelseåret kan servern räkna ut hur gammal du fyller i år, men inte om du redan har fyllt år. Aktuellt år får du med `new Date().getFullYear()`.

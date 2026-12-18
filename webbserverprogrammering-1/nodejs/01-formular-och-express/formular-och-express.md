@@ -373,9 +373,9 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [Routing i Express](https://expressjs.com/en/guide/routing.html) beskriver routes, `req.query` och `req.body`.
 - 📖 [Template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) beskriver mall-literaler på MDN.
 
-[^port]: Originalet nämnde även `http://localhost:3000`. Express lyssnar på port 3000 inne i containern, men `docker-compose.yml` publicerar porten som `${PORT:-80}`. Från datorn nås servern därför bara på port 80. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
+[^port]: Express lyssnar på port 3000 inne i containern, men `docker-compose.yml` publicerar porten som `${PORT:-80}`. Från datorn nås servern därför bara på port 80. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
-[^label]: Exemplen kopplar varje `label` till sitt fält med `for` och `id`. Då flyttar ett klick på etiketten markören till fältet, och skärmläsare läser upp etiketten. I originalet saknades kopplingen. Se 📖 [`<label>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
+[^label]: Exemplen kopplar varje `label` till sitt fält med `for` och `id`. Då flyttar ett klick på etiketten markören till fältet, och skärmläsare läser upp etiketten. Se 📖 [`<label>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label).
 
 [^esm]: `require()` hör till det äldre modulsystemet CommonJS. Se 📖 [Modules: ECMAScript modules](https://nodejs.org/api/esm.html) i Node.js-dokumentationen.
 
@@ -383,4 +383,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^ejs-taggar]: `<%- ... %>` skriver ut värdet utan att koda om det och används bara för HTML som du själv litar på, till exempel `include`. Se 📖 [EJS-taggar](https://ejs.co/#docs).
 
-[^fieldset]: I originalet låg varje fråga och dess radioknappar i en enda `label`. En `label` får bara höra till ett formulärfält, så exemplet grupperar i stället frågorna med `fieldset` och `legend`. Se 📖 [`<fieldset>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset).
+[^fieldset]: En `label` får bara höra till ett formulärfält, så exemplet grupperar frågorna med `fieldset` och `legend`. Se 📖 [`<fieldset>` på MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset).
