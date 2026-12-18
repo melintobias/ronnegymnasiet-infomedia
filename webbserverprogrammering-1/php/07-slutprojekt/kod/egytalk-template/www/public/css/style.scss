@@ -6,13 +6,13 @@
 }
 
 @font-face {
-   font-family: saker;
-   src: url(./fonts/SakerSansMedium.ttf);
+   font-family: amatic;
+   src: url(./fonts/AmaticSC-Regular.ttf);
 }
 
 @font-face {
-   font-family: saker;
-   src: url(./fonts/SakerSansBold.ttf);
+   font-family: amatic;
+   src: url(./fonts/AmaticSC-Bold.ttf);
    font-weight: bold;
 }
 
@@ -43,10 +43,10 @@ header {
 
    h1 {
       display: inline-block;
-      font-family: saker, Arial;
+      font-family: amatic, Arial;
       letter-spacing: 3px;
-      font-size: 2.6rem;
-      margin-top: 1.8rem;
+      font-size: 3.6rem;
+      margin-top: 1rem;
       margin-left: 2.5rem;
    }
 
@@ -322,8 +322,8 @@ main {
    height: 100%;
 
    h1 {
-      font-family: saker, Arial, Helvetica, sans-serif;
-      font-size: 2.2rem;
+      font-family: amatic, Arial, Helvetica, sans-serif;
+      font-size: 3.2rem;
       letter-spacing: 0.4rem;
    }
 

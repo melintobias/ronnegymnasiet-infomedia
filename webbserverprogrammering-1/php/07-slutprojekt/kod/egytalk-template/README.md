@@ -25,6 +25,7 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 
 ## Ändringar från originalet
 
+- Typsnittet Saker Sans saknade känd licens. Det är ersatt av 🌐 [Amatic SC](https://fonts.google.com/specimen/Amatic+SC), som har den öppna licensen SIL Open Font License. Licensen finns i `www/public/css/fonts/OFL.txt`. Rubrikerna är större, eftersom Amatic SC är ett smalare typsnitt.
 - Tidigare innehöll mallen en egen Docker-miljö med nginx, PHP, MariaDB och phpMyAdmin. Den är ersatt av docker-lemp-v-2.x, som används i hela kursen.
 - Databasanslutningen använder `utf8mb4`, som klarar alla Unicode-tecken.[^utf8mb4]
 - Sidhuvud och sidfot visar namnet från `$_SESSION['firstname']` och `$_SESSION['surname']`. Tidigare läste de `$_SESSION['name']`, som aldrig sattes.
