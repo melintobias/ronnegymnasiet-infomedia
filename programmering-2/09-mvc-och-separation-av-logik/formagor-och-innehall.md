@@ -9,17 +9,17 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [programmering, mvc, bedömning, gy25]
 ---
 
 # Förmågor och innehåll i MVC och separation av logik
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 9 · MVC och separation av logik · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Förmågor
 
-Du analyserar vad olika klasser ansvarar för och delar upp ett spel i modell, vy och styrenhet. Du följer hur en tangenttryckning påverkar modellens tillstånd och vad vyn sedan visar. Du jämför egen rendering med ett färdigt bibliotek, testar dubbelbuffring och förklarar hur inkapsling, gränssnitt och överlagring används.[^betygskriterier]
+Du analyserar vad olika klasser ansvarar för och delar upp ett spel i modell, vy och styrenhet. Du följer hur en tangenttryckning påverkar modellens tillstånd och vad vyn sedan visar. Du jämför egen rendering med ett färdigt bibliotek, testar dubbelbuffring och förklarar hur inkapsling, gränssnitt och överlagring används. Du anpassar spelet efter syfte, användare och tillgänglighet och låter någon annan prova det.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -29,7 +29,7 @@ Momentet anknyter till följande delar av Programmering nivå 2 (PROG2000X).
 - Objektorienterad programmering och strukturering av kod och klasshierarkier.
 - Generiska samlingar och val av gränssnitt för samarbete mellan klasser.
 - Testning, felsökning, undantagshantering och läsbar kod.
-- Utveckling av ett användargränssnitt som hanterar inmatning och återkoppling.
+- Skapande av användarvänliga gränssnitt som hanterar inmatning, ger återkoppling och är anpassade för tillgänglighet.
 
 ## Läs mer
 

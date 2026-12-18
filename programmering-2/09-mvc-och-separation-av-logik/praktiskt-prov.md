@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, mvc, arv, abstrakt-klass, javadoc, prov]
 ---
 
 # Praktiskt prov i objektorienterad spelprogrammering med MVC
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Praktiskt prov
 
@@ -99,7 +99,7 @@ Du ska förstå vilken funktion `GameScreen` eller `GameView` har i MVC. För h�
 
 ### Dina lösningar
 
-Visa att du kan dela upp olika funktioner, bland annat med hjälp av nya metoder. Skriv kod enligt vedertagen praxis.
+Visa att du kan dela upp olika funktioner, bland annat med hjälp av nya metoder. Skriv kod enligt vedertagen praxis, det vill säga [kodstandarden i moment 3](../03-objektorienterad-programmering-del-1/objektorienterad-programmering.md#följ-en-kodstandard).
 
 Läraren bedömer hur lösningarna är gjorda. Två fungerande spel kan bedömas helt olika beroende på hur du har löst uppgifterna och med vilken teknik.
 

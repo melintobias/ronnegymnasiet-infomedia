@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, mvc, inkapsling, dubbelbuffring]
+    roll: original
+taggar: [java, mvc, inkapsling, dubbelbuffring, användbarhet, tillgänglighet]
 ---
 
 # MVC och separation av logik
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 9 · MVC och separation av logik · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Modell, vy och styrenhet
 
@@ -81,6 +81,73 @@ Programmet bygger fönstret på Swings händelsetråd. Spelloopen körs på en s
 
 Rita varje bild färdigt i en bakre buffert innan den visas. `Canvas.createBufferStrategy(2)` skapar en strategi med två buffertar när fönstret har en visningsbar rityta. Vid rendering hämtar vyn ett grafikobjekt, rensar bakgrunden och anropar `draw` för varje figur. Vyn frigör grafikobjektet med `dispose` och presenterar bilden med `show`. Om Java rapporterar att bufferten återskapats eller gått förlorad ritas bilden om.[^buffert]
 
+## Gör vyn användbar och tillgänglig
+
+Ett program kan vara rätt programmerat och ändå svårt att använda. När logiken är skild från vyn kan du förbättra det användaren ser utan att ändra spelets regler.
+
+### Utgå från användaren
+
+Svara på tre frågor innan du bestämmer hur vyn ska se ut:
+
+- **Syfte:** Vad ska användaren kunna göra?
+- **Användare:** Vilka är de, och vad kan de sedan tidigare?
+- **Situation:** Var och hur används programmet, till exempel på en liten skärm eller i ett rum där ljudet är avstängt?
+
+Ett spel för förskolebarn behöver stora figurer och bilder i stället för text. I en chatt för personalen på ett företag är det viktigare att det går snabbt att skriva och läsa.
+
+### Ge tydlig återkoppling
+
+Användaren ska alltid förstå vad som händer och vad som går att göra.
+
+- Visa hur spelet styrs innan det börjar.
+- Visa läget, till exempel poäng, liv och om spelet är pausat.
+- Skriv felmeddelanden som säger vad användaren kan göra. ”Kunde inte ansluta. Kontrollera att servern är igång.” hjälper mer än ”IOException”.
+
+Vyn kan rita text med `TxtContainer` från [moment 8](../08-spelprogrammering-del-3/spelprogrammering.md#rita-text-på-spelplanen). Styrenheten bestämmer när texten visas. Här är en paus i styrenheten. Flaggan `paused` ändras av tangentbordslyssnaren och är därför `volatile`.
+
+```java
+private volatile boolean paused;
+
+private void update(long deltaTime) {
+    if (paused) {
+        return;
+    }
+    // Flytta figurerna som tidigare
+}
+```
+
+Spelloopen fortsätter att rita under pausen. Därför kan vyn visa texten ”Paus. Tryck P för att fortsätta.”
+
+### Gör programmet tillgängligt
+
+Tillgänglighet betyder att programmet går att använda även för den som ser, hör, rör sig eller förstår på ett annat sätt än du. 📖 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) är en standard för tillgängligt webbinnehåll. Flera av kraven är bra riktlinjer också för spel och andra program.
+
+| Riktlinje | I ett spel eller program |
+| --- | --- |
+| Använd inte bara färg för att förmedla information (1.4.1). | Ge fiender och vänner olika form och inte bara rött och grönt. |
+| Ha tydlig kontrast mellan text och bakgrund, minst 4,5:1 och minst 3:1 för stor text (1.4.3). | Rita en mörk platta bakom ljus text på en rörlig bakgrund. |
+| Låt allt gå att göra med tangentbordet (2.1.1). | Gör alla knappar i en chatt möjliga att nå utan mus. |
+| Låt användaren pausa det som rör sig (2.2.2). | Lägg pausen på en tangent som är lätt att nå. |
+
+I spel kan du också låta spelaren välja mellan piltangenterna och W, A, S och D, eller ändra hastigheten.
+
+I ett fönster med Swing hjälper du skärmläsare och den som använder tangentbordet så här:[^swing]
+
+```java
+JLabel lblMsg = new JLabel("Meddelande");
+JTextField txtFieldMsg = new JTextField(20);
+lblMsg.setLabelFor(txtFieldMsg); // Kopplar etiketten till textfältet
+lblMsg.setDisplayedMnemonic('M'); // Alt+M flyttar till textfältet
+
+JButton btnSend = new JButton("Skicka");
+btnSend.setMnemonic('S'); // Alt+S trycker på knappen
+getRootPane().setDefaultButton(btnSend); // Enter skickar
+```
+
+### Prova med en användare
+
+Du vet redan hur ditt program fungerar och märker därför inte vad som är otydligt. Låt någon som inte har sett programmet prova det. Be personen att göra en bestämd sak och tänka högt. Hjälp inte till, utan anteckna var det går fel. Ändra sedan det som ställde till mest problem.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
@@ -92,3 +159,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^drawable]: Skapar du ett eget gränssnitt med samma namn måste figurklasserna byta import, eftersom Java skiljer typer åt med bland annat paketnamnet.
 [^buffert]: `show` kan kopiera buffertens innehåll eller växla vilken buffert som visas, beroende på miljön.
+[^swing]: 📖 [How to Support Assistive Technologies](https://docs.oracle.com/javase/tutorial/uiswing/misc/access.html) i Oracles handledning beskriver fler sätt, till exempel verktygstips och beskrivningar. Vilken tangent som används tillsammans med bokstaven beror på operativsystemet. I Windows och Linux är det Alt.
