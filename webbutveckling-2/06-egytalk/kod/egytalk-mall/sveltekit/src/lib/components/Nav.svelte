@@ -17,9 +17,15 @@
 </script>
 
 <form>
-  <input type="text" name="searchUsr" placeholder="Sök vänner" size="30" />
+  <input
+    type="text"
+    name="searchUsr"
+    aria-label="Sök vänner"
+    placeholder="Sök vänner"
+    size="30"
+  />
   <button class="search">
-    <img src="/images/searchIcon.png" alt="Search" />
+    <img src="/images/searchIcon.png" alt="Sök" />
   </button>
 </form>
 
@@ -115,7 +121,7 @@
       }
 
       &:hover {
-        background-color: gray;
+        background-color: dimgray;
       }
 
       &::after {

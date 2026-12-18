@@ -17,14 +17,8 @@
   <div class="blur">
     <div>
       <hr />
-      <button>
-        <img
-          src="images/close.png"
-          alt="close"
-          width="32"
-          onclick={() => (result.success = false)}
-          role="none"
-        />
+      <button type="button" onclick={() => (result.success = false)}>
+        <img src="/images/close.png" alt="Stäng" width="32" />
       </button>
       <h1>Ditt konto är skapat!</h1>
       <p>Stäng fönstret och logga in.</p>

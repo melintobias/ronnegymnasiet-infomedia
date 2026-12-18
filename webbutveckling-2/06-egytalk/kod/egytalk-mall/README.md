@@ -21,4 +21,5 @@ Kör `docker compose logs -f node` i mallens rotkatalog om du behöver se loggen
 
 ## Ändringar från originalet
 
+- Tillgängligheten är förbättrad: sidans språk är angivet som svenska, sidan har en titel, sökfältet har ett namn för skärmläsare, meddelanderutan i `Signup.svelte` går att stänga med tangentbordet och knapparna har tillräcklig kontrast.
 - Typsnittet Saker Sans saknade känd licens. Det är ersatt av 🌐 [Amatic SC](https://fonts.google.com/specimen/Amatic+SC), som har den öppna licensen SIL Open Font License. Licensen finns i `sveltekit/static/fonts/OFL.txt`. Rubrikerna är större, eftersom Amatic SC är ett smalare typsnitt.

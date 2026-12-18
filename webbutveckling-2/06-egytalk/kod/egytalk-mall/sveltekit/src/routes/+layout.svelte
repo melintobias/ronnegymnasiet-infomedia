@@ -6,9 +6,9 @@
   const { children } = $props();
 </script>
 
-<head:title>
+<svelte:head>
   <title>EGY Talk</title>
-</head:title>
+</svelte:head>
 
 <Header />
 <main>
