@@ -19,7 +19,7 @@ _Webbutveckling 2 · Moment 1 · Modern CSS · Genomgång · [Henrik Bygren](htt
 
 ## Varför variabler och nästling
 
-Kursens centrala innehåll omfattar ”användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod”.[^kursplan] I den här genomgången lär du dig tre sätt att göra stilmallar mer strukturerade och lättare att underhålla:
+Kursens centrala innehåll omfattar ”användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod”.[^amnesplan] I den här genomgången lär du dig tre sätt att göra stilmallar mer strukturerade och lättare att underhålla:
 
 - **CSS-variabler** samlar värden som används på flera ställen.
 - **Nästlade regler** håller ihop det som hör till samma del av sidan.
@@ -297,7 +297,7 @@ Webbläsaren hämtar varje fil för sig och hittar de importerade filerna först
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^kursplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3), nivå 2 (WEBB2000X). I Gy11 heter kursen Webbutveckling 2 (WEUWEB02) och motsvarande innehåll är ”språk med stöd för variabler för att förenkla CSS-generering”, enligt 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). Gy11 gäller elever som började gymnasiet före den 1 juli 2025.
+[^amnesplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3), nivå 2 (WEBB2000X).
 
 [^preprocessor]: Tidigare krävdes en _preprocessor_, till exempel Sass, för variabler och nästling. En preprocessor är ett program som översätter ett eget språk till vanlig CSS. Du kan fortfarande stöta på sådana filer, ofta med filändelsen `.scss`, i äldre projekt.
 

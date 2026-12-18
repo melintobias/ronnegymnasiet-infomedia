@@ -34,10 +34,10 @@
       "barn": [
         {
           "id": "webbutveckling-2/01-sass/kunskapskrav-och-centralt-innehall-i-sass",
-          "titel": "Kunskapskrav och centralt innehåll i modern CSS",
+          "titel": "Betygskriterier och centralt innehåll i modern CSS",
           "typ": "Bedömningsstöd",
           "läge": "i-repot",
-          "repofil": "webbutveckling-2/01-modern-css/kunskapskrav-och-innehall.md"
+          "repofil": "webbutveckling-2/01-modern-css/betygskriterier-och-innehall.md"
         },
         {
           "id": "webbutveckling-2/01-sass/sass-och-scss",
@@ -197,7 +197,7 @@
         },
         {
           "id": "webbutveckling-2/01-sass/kunskapskrav-och-innehall",
-          "titel": "Kunskapskrav och innehåll",
+          "titel": "Betygskriterier och innehåll",
           "typ": "Resurs",
           "läge": "i-repot",
           "källor": [
@@ -210,7 +210,7 @@
               "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/blob/4df2cc1/webbutveckling-2/planering.html"
             }
           ],
-          "repofil": "webbutveckling-2/01-modern-css/kunskapskrav-och-innehall.md",
+          "repofil": "webbutveckling-2/01-modern-css/betygskriterier-och-innehall.md",
           "hänvisning": "webbutveckling-2/01-sass/kunskapskrav-och-centralt-innehall-i-sass"
         }
       ],
@@ -291,7 +291,7 @@
             },
             {
               "id": "webbutveckling-2/02-sveltekit/miniprojekt-1-front-end-ramverk-och-scss/kunskapskrav-for-kursen",
-              "titel": "Kunskapskrav för kursen",
+              "titel": "Betygskriterier för kursen",
               "typ": "Hänvisning",
               "hänvisning": "webbutveckling-2/01-sass/betygskriterier-for-kursen"
             }
