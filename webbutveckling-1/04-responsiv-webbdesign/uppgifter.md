@@ -47,6 +47,17 @@ Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-ge
 
 **C-nivå.** Skapa en CSS-fil med ett flytande rutnät med 12 kolumner. Visa att reglerna fungerar med en HTML-sida som använder CSS-filen och har många olika rutor.
 
+### Uppgift 3
+
+Lägg till en kort video med textning på en webbsida. Använd [avsnittet om bilder och media](tillganglighet.md#bilder-och-media).
+
+1. Spela in en egen film på 10–20 sekunder där någon säger något, eller använd en film som du har rätt att publicera. Be om lov av den som syns eller hörs.
+2. Välj videoformat och exportera filmen i en lämplig storlek. Motivera valet med en eller två meningar om webbläsarstöd och filstorlek.
+3. Visa filmen med `video`, `controls` och `track`. Skriv textningen i en WebVTT-fil och ta med både tal och viktiga ljud.
+4. Spela upp filmen med ljudet avstängt i minst två webbläsare via en lokal webbserver. Kontrollera att textningen syns i rätt tid och att kontrollerna går att använda med tangentbordet.
+
+Lämna in sidan, filerna och motiveringen enligt lärarens instruktioner.
+
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer

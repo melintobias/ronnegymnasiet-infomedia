@@ -48,7 +48,7 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 ## Moment 4 · Responsiv webbdesign
 
 - Responsiv webbdesign, flytande rutnät (*fluid grid*), *mobile first* och *desktop first*.
-- Tillgänglighet, skärmläsare, alternativtext, textning och fokus.
+- Tillgänglighet, skärmläsare, alternativtext, textning, kodek och fokus.
 - Ramverk, publiceringssystem (CMS), visuella verktyg och generator för statiska webbplatser.
 - Målgrupp, sidkarta, projektplan och utvärdering.
 - Marginalkollaps (*margin collapse*) och beräkning av rutors bredd i ett flytande rutnät.

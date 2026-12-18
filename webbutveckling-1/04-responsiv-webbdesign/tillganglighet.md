@@ -69,6 +69,16 @@ Fråga vad besökaren går miste om utan bilden. Svaret är bildens alternativte
 
 Skriv alltid ut attributet `alt`, även när värdet är tomt. Det tomma värdet talar om att bilden kan hoppas över.
 
+Välj ett format som besökarnas webbläsare kan spela upp.
+
+| Format | Vanlig användning |
+| --- | --- |
+| MP4 | Video. Fungerar i de flesta webbläsare och på de flesta enheter. |
+| WebM | Video med effektiv komprimering i ett öppet format. Kan erbjudas tillsammans med MP4. |
+| MP3 | Ljud, till exempel en podd. |
+
+Ett filformat är en behållare för ljud och bild som har komprimerats med en **kodek**. Därför kan två MP4-filer fungera olika i samma webbläsare. Prova filen i flera webbläsare och ange flera `source`-element om det behövs. Webbläsaren använder det första som den kan spela upp. 📖 [MDN om format för ljud och video](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers).
+
 En video behöver textning för den som inte hör ljudet. Textningen återger både tal och andra ljud som har betydelse. Har filen bara ljud, till exempel en podd, skriver du en utskrift av innehållet. 📖 [W3C om textning](https://www.w3.org/WAI/media/av/captions/) och 📖 [MDN om track](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track).
 
 ```html
@@ -98,7 +108,7 @@ Välkommen till nybörjarkursen!
 
 Låt inte ljud eller video starta av sig själv. Ljudet kan överrösta skärmläsaren.
 
-Prova textningen via en lokal webbserver, till exempel Live Server. Webbläsaren läser normalt inte in textfilen om du öppnar sidan direkt från en mapp.
+Prova textningen via en lokal webbserver, till exempel Live Server.[^live] Webbläsaren läser normalt inte in textfilen om du öppnar sidan direkt från en mapp.
 
 ## Tangentbord, fokus och zoom
 
@@ -130,9 +140,10 @@ Kontrollistan bygger på 📖 [W3C:s enkla kontroller](https://www.w3.org/WAI/te
 | Tangentbord | Lägg undan musen och använd Tab, Enter och mellanslag | Allt går att nå och fokus syns hela tiden |
 | Zoom | Zooma till 200 och 400 procent i ett fönster som är 1280 pixlar brett | Inget innehåll försvinner och du slipper rulla i sidled |
 | Formulär | Klicka på varje etikett | Rätt fält får fokus |
-| Media | Spela upp med ljudet avstängt | Textningen återger innehållet |
+| Video | Spela upp med ljudet avstängt | Textningen återger talet och viktiga ljud |
+| Ljud utan bild | Läs textutskriften utan att lyssna | Utskriften finns intill ljudet och återger innehållet |
 
-Komplettera med ett automatiskt verktyg, till exempel 📖 [Lighthouse](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) i Chromes utvecklarverktyg. Verktyget ser om en bild saknar `alt`, men kan inte avgöra om texten beskriver rätt sak. Därför behövs både verktyget och din egen granskning. 📖 [W3C om vad verktygen klarar](https://www.w3.org/WAI/test-evaluate/tools/selecting/).
+Komplettera med ett automatiskt verktyg, till exempel 📖 [Lighthouse](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) i Chromes utvecklarverktyg.[^axe] Verktyget ser om en bild saknar `alt`, men kan inte avgöra om texten beskriver rätt sak. Därför behövs både verktyget och din egen granskning. 📖 [W3C om vad verktygen klarar](https://www.w3.org/WAI/test-evaluate/tools/selecting/).
 
 Du kan också prova sidan med en skärmläsare. 🌐 [NVDA](https://www.nvaccess.org/download/) är gratis för Windows, Orca finns till Linux och VoiceOver ingår i macOS och iOS. Blunda och försök hitta en viss uppgift på sidan.
 
@@ -143,3 +154,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Externa resurser
 
 - 📖 [W3C:s handledningar om tillgänglighet](https://www.w3.org/WAI/tutorials/) visar tillgänglig kod för bland annat bilder, tabeller, menyer och formulär.
+
+[^live]: Frivillig fördjupning: 🌐⭐ [Live Preview](https://marketplace.visualstudio.com/items?itemName=ms-vscode.live-server) är ett alternativ som visar sidan inne i VS Code.
+[^axe]: Frivillig fördjupning: 🌐⭐ [axe DevTools](https://www.deque.com/axe/devtools/) är ett alternativ som installeras som ett webbläsartillägg.

@@ -29,7 +29,7 @@ Momentet fokuserar på introduktionen till responsiv design.
 - HTML och CSS: deras roller, syntax och semantik och hur de används för att skapa webbsidor.
 - **Introduktion till responsiv design** med rutnät, media queries och anpassade menyer.
 - Översikt över andra sätt att skapa webbsidor, till exempel ramverk som Bootstrap, publiceringssystem och visuella verktyg.
-- Bilder och media i lämpliga format för webben.
+- Bilder och media i lämpliga format för webben. Du väljer videoformat och lägger till textning.
 - Kontroll av webbplatsens funktion och validering av koden.
 - Teckenkodning.
 - Grundläggande val av typsnitt, färger och layout för gränssnittet.
