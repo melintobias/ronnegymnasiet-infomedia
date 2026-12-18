@@ -1,7 +1,7 @@
 ---
 titel: Entity – en klass för spelfigurer
 kurs: programmering-2
-moment: 04-miniprojekt-1
+moment: 04-entity
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [java, spelprogrammering, objektorientering, gränssnitt]
 
 # Entity – en klass för spelfigurer
 
-_Programmering 2 · Moment 4 · Miniprojekt 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 4 · Klassen Entity · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Bygg vidare på spelet från [Spelprogrammering del 1](../02-spelprogrammering-del-1/README.md) och använd det du lärde dig om gränssnitt i [moment 3](../03-objektorienterad-programmering-del-1/README.md). Du ska ersätta spelbibliotekets `ImgContainer` med en egen klass och behålla spelets beteende.
 
@@ -39,7 +39,7 @@ Implementera `draw(Graphics2D g)` och märk metoden med `@Override`. Anropa `g.d
 
 ## Använd Entity i spelet
 
-Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `miniprojekt` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt inläsningen av spelarens bild i `loadImages` med följande kod. Behåll metodens övriga kod, till exempel bakgrundsbilden från [uppgift 3](../02-spelprogrammering-del-1/uppgifter.md#uppgift-3) i moment 2. Lägg till importerna bland klassens andra importer.[^bild]
+Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `entity` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt inläsningen av spelarens bild i `loadImages` med följande kod. Behåll metodens övriga kod, till exempel bakgrundsbilden från [uppgift 3](../02-spelprogrammering-del-1/uppgifter.md#uppgift-3) i moment 2. Lägg till importerna bland klassens andra importer.[^bild]
 
 ```java
 import java.awt.Image;
@@ -51,9 +51,9 @@ import javax.imageio.ImageIO;
 
 ```java
 public void loadImages() {
-    URL resource = Game.class.getResource("/miniprojekt/playerImg.png");
+    URL resource = Game.class.getResource("/entity/playerImg.png");
     if (resource == null) {
-        throw new IllegalStateException("Bildresursen miniprojekt/playerImg.png saknas.");
+        throw new IllegalStateException("Bildresursen entity/playerImg.png saknas.");
     }
 
     try {

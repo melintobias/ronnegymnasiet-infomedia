@@ -1001,16 +1001,16 @@
     },
     {
       "id": "programmering-2/04-miniprojekt-1",
-      "titel": "4 · Miniprojekt 1",
+      "titel": "4 · Klassen Entity",
       "typ": "Moment",
-      "repofil": "programmering-2/04-miniprojekt-1/README.md",
+      "repofil": "programmering-2/04-entity/README.md",
       "barn": [
         {
           "id": "programmering-2/04-miniprojekt-1/entity-en-klass-for-spelfigurer",
           "titel": "Entity – en klass för spelfigurer",
           "typ": "Uppgift",
           "läge": "i-repot",
-          "repofil": "programmering-2/04-miniprojekt-1/entity.md",
+          "repofil": "programmering-2/04-entity/entity.md",
           "källor": [
             {
               "titel": "Original: Klassen Entity representerar en spelfigur",
@@ -1158,7 +1158,7 @@
             },
             {
               "id": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter-i-objektorienterad-programmering-del-2/miniprojektet",
-              "titel": "miniprojektet",
+              "titel": "uppgiften om Entity",
               "typ": "Hänvisning",
               "hänvisning": "programmering-2/04-miniprojekt-1/entity-en-klass-for-spelfigurer"
             },

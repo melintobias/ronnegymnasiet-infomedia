@@ -17,7 +17,7 @@ taggar: [java, arv, polymorfism, abstrakta klasser]
 
 _Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [miniprojektet](../04-miniprojekt-1/entity.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [uppgiften om Entity](../04-entity/entity.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
@@ -51,7 +51,7 @@ omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
 
 ### Uppgift 5. Gör Entity abstrakt
 
-**C-nivå.** Kopiera miniprojektet till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
+**C-nivå.** Kopiera lösningen från moment 4 till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
 
 | Typ | Fält | Innehåll |
 | --- | --- | --- |

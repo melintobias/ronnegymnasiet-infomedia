@@ -252,6 +252,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `diagramteknik-och-generiska-klasser` | `diagram` |
 | `docker` | `docker` |
 | `egytalk` | `egytalk` |
+| `entity` | `entity` |
 | `formular-och-express` | `formexp` |
 | `formular-och-php` | `form` |
 | `frontend` | `front` |
@@ -271,7 +272,6 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `mer-om-php` | `php` |
 | `mer-om-nodejs` | `node` |
 | `metoder` | `metod` |
-| `miniprojekt-1` | `mini1` |
 | `miniprojekt-3` | `mini3` |
 | `mvc-och-separation-av-logik` | `mvc` |
 | `nodejs-och-mariadb` | `nodedb` |

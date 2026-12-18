@@ -2,7 +2,7 @@
 
 _Programmering 2 · Moment 6 · Spelprogrammering del 2_
 
-Du bygger en spelloop som uppdaterar figurer efter förfluten tid och begränsar bildfrekvensen. Planeringen anger ett test på begreppen i moment 1–6 och ett praktiskt test kopplat till [miniprojektet](../04-miniprojekt-1/README.md).
+Du bygger en spelloop som uppdaterar figurer efter förfluten tid och begränsar bildfrekvensen. Vecka 51 har du prov på begrepp i moment 1–6 med särskilt fokus på [uppgiften om Entity i moment 4](../04-entity/entity.md).
 
 ## Innehåll
 
