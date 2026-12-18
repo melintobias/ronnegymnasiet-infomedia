@@ -17,7 +17,7 @@ taggar: [php, säkerhet, xss, csrf, lfi, sessioner, lösenord, https]
 
 _Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Momentet behövs för att nå betygen C och A på förmågan att identifiera hot och sårbarheter.
+Momentet krävs för betyget E och uppåt på förmågan att identifiera hot och sårbarheter.
 
 ## Säkerhet i allmänhet
 
