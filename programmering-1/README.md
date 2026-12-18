@@ -24,9 +24,8 @@ Planeringen gäller 2026–2027. Filmernas nummer följer kursens tidigare indel
 | 12 | *Påsklov* |  |
 | 14–16 | **[Moment 8 · Datastrukturer](08-datastrukturer/README.md)**<br>[Datastrukturer](08-datastrukturer/datastrukturer.md)<br>[Uppgifter](08-datastrukturer/uppgifter.md)<br>[Förmågor och innehåll](08-datastrukturer/formagor-och-innehall.md) | 🎞️ [M 9.1 Intro Datastrukturer och ArrayList](https://youtu.be/2xp5lIm9vTk)<br>🎞️ [M 9.2 HashMap](https://youtu.be/Pb2cJxHtp4A)<br>🎞️ [M 9.3 Queue och Stack](https://youtu.be/RlfsNe_l0Pg) |
 | 17–20 | **[Moment 9 · Algoritmer](09-algoritmer/README.md)**<br>[Algoritmer](09-algoritmer/algoritmer.md)<br>[Övningar på sökning och sortering](09-algoritmer/ovningar.md)<br>[Uppgifter](09-algoritmer/uppgifter.md)<br>[Förmågor och innehåll](09-algoritmer/formagor-och-innehall.md) |  |
-| 19–22 | **Fördjupning, slutprov och betyg**<br><br>- Lego Mindstorms<br>- Repetition<br>- Spelprogrammering<br>- Tävlingsprogrammering |  |
+| 19–22 | **Fördjupning och slutprov**<br><br>- Lego Mindstorms<br>- Repetition<br>- Spelprogrammering<br>- Tävlingsprogrammering |  |
 | 20 | Praktiskt slutprov |  |
-| 21 | *Betyg* |  |
 
 ## Läs mer
 
