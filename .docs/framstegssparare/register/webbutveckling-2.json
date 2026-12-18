@@ -1757,6 +1757,13 @@
           ]
         },
         {
+          "id": "webbutveckling-2/04-interaktiv-grafik/ljud-och-video",
+          "titel": "ljud-och-video",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/04-interaktiv-grafik/kod/ljud-och-video/"
+        },
+        {
           "id": "webbutveckling-2/04-interaktiv-grafik/m-4-1-spelprogrammering",
           "titel": "M 4.1 Spelprogrammering",
           "typ": "Resurs",

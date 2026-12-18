@@ -10,6 +10,7 @@ arrayerna
 arrowfunktioner
 Asimovs
 autokomplettering
+autoplay
 Avahi
 bakåtfnuttar
 bcdedit

@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [javascript, canvas, spel, klasser]
 ---
 
 # Praktiska uppgifter i interaktiv grafik
 
-_Webbutveckling 2 · Moment 4 · Interaktiv grafik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 4 · Interaktiv grafik · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -32,6 +32,17 @@ Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande
 ### Uppgift 2
 
 Gör ett eget enkelt spel där figurer försvinner när de kolliderar. Använd `const` och `let` när du skriver eller bearbetar spelkoden.
+
+Lägg även till [ljud och video](interaktiv-grafik.md#ljud-och-video):
+
+1. Spela en ljudeffekt när figurerna kolliderar. Ljudet ska gå att stänga av med en knapp som även fungerar med tangentbordet. Visa kollisionen på skärmen också.
+2. Spela in skärmen i 20–30 sekunder medan du förklarar hur spelet fungerar. Visa filmen på en sida med `video`, med undertexter i en WebVTT-fil som du har skrivit eller rättat själv.
+3. Ange källa och licens på sidan för alla bilder och ljud som du inte har gjort själv.
+4. Testa sidan med ljudet avstängt. Går det att förstå både spelet och filmen?
+
+**C-nivå.** Anpassa filmen till sidan: rätt storlek, två format och en startbild. Jämför filstorleken före och efter och förklara valen.
+
+**A-nivå.** Låt någon annan spela med ljudet avstängt. Förbättra det som var oklart och motivera hur du har vägt upplevelse, filstorlek och tillgänglighet mot varandra.
 
 ### Uppgift 3
 
