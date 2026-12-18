@@ -53,7 +53,7 @@ await Promise.all(Array.from({length:6},worker))
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c')
 const parts={
   MERMAID, HLJS:js+ps+nginx,
-  HLJSCSS:light+'\n@media(prefers-color-scheme:dark){\n'+dark+'}\n',
+  HLJSCSS:light+'\n.dark{\n'+dark+'}\n',
   DATA:'const D='+json(docs)+', images='+json(images)+';\n'
 }
 const dir='.docs/sajt/'
