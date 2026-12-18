@@ -444,7 +444,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^modul]: Om Eclipse frågar om du vill skapa filen `module-info.java`, välj **Don't Create**. Utan den hamnar biblioteket på klassvägen (classpath) och programmet fungerar som i genomgången. Med en modulfil måste du lägga jar-filen under **Modulepath** och ange `requires` för biblioteket. 📖 [Oracles beskrivning av moduler](https://dev.java/learn/modules/intro/).
 
-[^sleep]: Originalet fångade `InterruptedException` utan att göra något. Här avbryts loopen i stället, och trådens avbrottsflagga återställs med `Thread.currentThread().interrupt()`, vilket är det rekommenderade sättet. 📖 [Oracles handledning om avbrott](https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html). I `GameTest` kastas undantaget vidare från `main` med `throws InterruptedException`.
+[^sleep]: När `InterruptedException` fångas avbryts loopen, och trådens avbrottsflagga återställs med `Thread.currentThread().interrupt()`, vilket är det rekommenderade sättet. 📖 [Oracles handledning om avbrott](https://docs.oracle.com/javase/tutorial/essential/concurrency/interrupt.html). I `GameTest` kastas undantaget vidare från `main` med `throws InterruptedException`.
 
 [^tradar]: Tangenthändelserna hanteras i Swings händelsetråd, medan spelloopen körs i huvudtråden. Två trådar delar alltså `keyDown`. Det fungerar i praktiken här, men en trådsäker samling som `ConcurrentHashMap` är säkrare. Trådar tas upp i moment 10.
 
