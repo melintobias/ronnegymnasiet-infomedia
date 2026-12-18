@@ -78,7 +78,7 @@ Skriv ett program där användaren kan mata in personer med namn, personnummer o
 
 Använd påhittade personer när du testar. Lägg projektet i ett repo enligt [Git med Eclipse](../01-introduktion/git-med-eclipse.md) och gör en commit varje gång en del fungerar.
 
-Anpassa programmet efter en användare som du själv bestämmer, till exempel en ledare som registrerar medlemmar i en förening. Följ [Anpassa gränssnittet efter användaren](grafiskt-anvandargranssnitt.md#anpassa-gränssnittet-efter-användaren).
+Anpassa programmet efter en användare som du själv bestämmer, till exempel en ledare som registrerar medlemmar i en förening. Följ [Anpassa gränssnittet efter användaren](grafiskt-anvandargranssnitt.md#anpassa-gränssnittet-efter-användaren). Listan ska bara visa text, så anropa `setEditable(false)` på din `JTextArea`. Då kan användaren lämna den med Tab.
 
 - **Krävs för betyget E.** Varje textfält har en kopplad etikett, programmet går att använda utan mus och användaren får ett begripligt meddelande om ett fält är tomt.
 - **C-nivå.** Programmet har kortkommandon och god kontrast. Det kontrollerar också minst två andra sorters felaktig inmatning, till exempel bokstäver i telefonnumret.

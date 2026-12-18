@@ -266,7 +266,7 @@ Temperaturprogrammet kan till exempel användas av någon som är van vid decima
 
 ### Tangentbord och skärmläsare
 
-Alla funktioner ska gå att nå utan mus. Användaren flyttar mellan komponenterna med Tab och Skift+Tab. Swing har metoder som gör resten enklare:
+Alla funktioner ska gå att nå utan mus. Användaren flyttar mellan komponenterna med Tab och Skift+Tab. Ett undantag är `JTextArea`, där Tab skriver en tabulator så länge texten går att redigera. Anropa `setEditable(false)` om rutan bara ska visa text, så fungerar Tab som vanligt. Swing har metoder som gör resten enklare:
 
 | Metod | Funktion |
 | --- | --- |
