@@ -102,7 +102,9 @@ Lämna in enligt lärarens instruktioner:
 
 Visa också spelet för läraren. Välj en av dina commits och förklara vad du ändrade och varför.
 
-**Krävs för betyget E.** Spelet fungerar och historiken har minst tre commits med beskrivande meddelanden.
+Förklara till sist hur samma jar-fil kan köras på datorer med olika operativsystem. Ta med vilken uppgift programmet, exekveringsmiljön (JVM), operativsystemet och hårdvaran har. Läs om dem i [Java](introduktion-till-programmering.md#java) och [Exekveringsmiljö](introduktion-till-programmering.md#exekveringsmiljö-runtime-environment).
+
+**Krävs för betyget E.** Spelet fungerar, historiken har minst tre commits med beskrivande meddelanden och du kan beskriva i stora drag hur programmet, JVM, operativsystemet och hårdvaran samspelar.
 
 ## Läs mer
 

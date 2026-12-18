@@ -215,7 +215,7 @@ public class NumberLimits {
 false
 ```
 
-- **Heltal har ett begränsat talområde.** När resultatet inte ryms i en `int` blir det *overflow*: räkningen börjar om från det minsta värdet. Programmet varnar inte. Använd `long` när talen kan bli större än drygt 2 miljarder. Minst ett av talen måste vara `long` redan när beräkningen görs, som i `(long) max + 1`.[^addexact]
+- **Heltal har ett begränsat talområde.** När resultatet inte ryms i en `int` blir det *overflow*, och svaret blir fel utan att programmet varnar. Adderar du 1 till det största värdet får du till exempel det minsta. Använd `long` när talen kan bli större än drygt 2 miljarder. Minst ett av talen måste vara `long` redan när beräkningen görs, som i `(long) max + 1`.[^addexact]
 - **Flyttal har begränsad precision.** Talet 0,1 går inte att skriva exakt med ettor och nollor, ungefär som 1/3 inte går att skriva exakt med decimaler. Små avrundningsfel kan därför synas i resultatet. Jämför inte flyttal med `==`, och räkna pengar i hela ören med heltal.[^bigdecimal]
 
 Gränserna kan få stora följder. År 1996 förstördes raketen Ariane 5 under sin första flygning. Ett program försökte omvandla ett 64-bitars flyttal till ett 16-bitars heltal, men talet var för stort. 🌐 [Haverikommissionens rapport](https://people.eecs.berkeley.edu/~demmel/ma221_Fall04/ariane5rep.html).

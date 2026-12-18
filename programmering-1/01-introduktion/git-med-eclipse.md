@@ -25,7 +25,10 @@ Eclipse har inbyggt stöd för Git (EGit), men det fungerar bara i Eclipse. Här
 
 ## Förberedelser
 
-Gå igenom [Git med GitHub](../../extra/git/git-med-github.md) i Extra. Skapa en SSH-nyckel för GitHub på din dator enligt [GitHub med SSH-nycklar](../../extra/git/github-med-ssh-nycklar.md). Har du läst momentet om versionshantering i Webbutveckling 1 är det redan gjort.
+Välj ett av alternativen:
+
+- **Med GitHub:** Gå igenom [Git med GitHub](../../extra/git/git-med-github.md) i Extra. Skapa en SSH-nyckel för GitHub på din dator enligt [GitHub med SSH-nycklar](../../extra/git/github-med-ssh-nycklar.md). Har du läst momentet om versionshantering i Webbutveckling 1 är det redan gjort.
+- **Med ett lokalt repo:** Saknar du GitHub-konto räcker det att du [installerar Git och anger namn och e-postadress](../../extra/git/git-med-github.md#installera-git). Versionerna sparas då bara på din dator.
 
 ## Ladda upp ett projekt till GitHub
 
@@ -56,7 +59,7 @@ Gå igenom [Git med GitHub](../../extra/git/git-med-github.md) i Extra. Skapa en
 
 Var noga med att stå i projektets mapp i terminalen när du arbetar med Git.
 
-Saknar du GitHub-konto kan du arbeta med ett lokalt repo. Hoppa då över steg 1 och de två sista kommandona i steg 7, `git remote` och `git push`. Versionerna sparas på din dator.
+Arbetar du med ett lokalt repo hoppar du över steg 1 och de två sista kommandona i steg 7, `git remote` och `git push`.
 
 ## Arbeta vidare och se historiken
 
