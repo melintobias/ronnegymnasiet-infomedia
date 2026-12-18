@@ -5,6 +5,7 @@ _Programmering 1 · Moment 1 · Introduktion_
 ## Innehåll
 
 - [Introduktion till Programmering 1](introduktion-till-programmering.md) (genomgång)
+- [Programmering i samhället](programmering-i-samhallet.md) (genomgång)
 - [Introduktion till Java](introduktion-till-java.md) (genomgång)
 - [Uppgifter i introduktionen](uppgifter.md) (uppgift)
 - [Extrauppgifter i introduktionen till Java](extrauppgifter.md) (uppgift)

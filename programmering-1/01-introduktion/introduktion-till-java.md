@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, variabler, inmatning, aritmetik]
 ---
 
 # Introduktion till Java
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Du skriver små program som läser in värden, räknar och visar resultat. Kör exemplen i Eclipse eller med kommandot `java Filnamn.java` i en terminal. Hur du skapar ett projekt och kör ett program i Eclipse står i [Kom igång med Eclipse](introduktion-till-programmering.md#kom-igång-med-eclipse). Ändra ett uttryck i taget. Försök förutsäga resultatet och kör sedan programmet igen. Programmera gärna i par och byt regelbundet vem som skriver koden. I [introduktionen](introduktion-till-programmering.md#ai-i-programmering) finns tips om hur du kan använda AI för att förstå kod och felmeddelanden.
 
@@ -189,6 +189,37 @@ public class IntegerArithmetic {
 }
 ~~~
 
+### Talområde och precision
+
+Datorn lagrar varje tal med ett bestämt antal bitar. Därför finns det gränser för vilka tal ett program kan räkna med.
+
+~~~java
+public class NumberLimits {
+    public static void main(String[] args) {
+        int max = Integer.MAX_VALUE;
+        System.out.println(max);
+        System.out.println(max + 1);
+        System.out.println((long) max + 1);
+
+        System.out.println(0.1 + 0.2);
+        System.out.println(0.1 + 0.2 == 0.3);
+    }
+}
+~~~
+
+```text
+2147483647
+-2147483648
+2147483648
+0.30000000000000004
+false
+```
+
+- **Heltal har ett begränsat talområde.** När resultatet inte ryms i en `int` blir det *overflow*: räkningen börjar om från det minsta värdet. Programmet varnar inte. Använd `long` när talen kan bli större än drygt 2 miljarder. Minst ett av talen måste vara `long` redan när beräkningen görs, som i `(long) max + 1`.[^addexact]
+- **Flyttal har begränsad precision.** Talet 0,1 går inte att skriva exakt med ettor och nollor, ungefär som 1/3 inte går att skriva exakt med decimaler. Små avrundningsfel kan därför synas i resultatet. Jämför inte flyttal med `==`, och räkna pengar i hela ören med heltal.[^bigdecimal]
+
+Gränserna kan få stora följder. År 1996 förstördes raketen Ariane 5 under sin första flygning. Ett program försökte omvandla ett 64-bitars flyttal till ett 16-bitars heltal, men talet var för stort. 🌐 [Haverikommissionens rapport](https://people.eecs.berkeley.edu/~demmel/ma221_Fall04/ariane5rep.html).
+
 ## Läsbar kod
 
 - Ge variabler namn som förklarar vad de innehåller, till exempel `totalSeconds`. Klassnamn börjar normalt med versal, som `TimeParts`. Variabel- och metodnamn börjar normalt med gemen, som `pricePerKilo`. Sammanfogade ord markeras med versal.
@@ -210,3 +241,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^scanner]: Resurshanteringen med `try (...)` stänger läsaren vid blockets slut. Det passar här eftersom programmet har läst färdigt från standardindata. Kodningen anges uttryckligen enligt API-dokumentationens exempel.
 [^swing]: `SwingUtilities.invokeLater` kör dialogkoden på Swings händelsetråd. 📖 [Oracle om händelsetråden](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html).
 [^avrundning]: Att addera 0,5 och omvandla till `int` fungerar bara för positiva tal. Metoden ger till exempel −12 för −12,78. `Math.round(-12.78)` ger −13.
+[^addexact]: `Math.addExact` adderar två heltal och kastar `ArithmeticException` vid overflow i stället för att ge fel svar. 📖 [API-dokumentationen för Math.addExact](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#addExact(int,int)).
+[^bigdecimal]: Klassen `BigDecimal` räknar exakt med decimaltal och används ofta för pengar i större program. 📖 [API-dokumentationen för BigDecimal](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html).

@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [programmering, java, bedömning]
 ---
 
 # Bedömningsmall för praktisk programmering
 
-_Programmering 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Mallen används för att bedöma programmeringsteknik i praktiska prov och projekt. Varje nivå bygger på nivån under: ”E +” betyder att kraven för E är uppfyllda och att eleven dessutom visar det som står efter plustecknet. Mallen är kursens egen och kompletterar betygskriterierna i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
 
@@ -61,7 +61,7 @@ Namn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Klass: \_\_\_\_\_\_\_\_ Projekt: 
 
 | E | C | A |
 | --- | --- | --- |
-| Skapar enkla program med ett användarvänligt gränssnitt. Tar hänsyn till felaktig inmatning i någon situation. | E + skapar program med ett användarvänligt grafiskt gränssnitt. Tar hänsyn till felaktig inmatning i några situationer. | C + tar hänsyn till felaktig inmatning i de flesta situationer. |
+| Skapar enkla program med ett användarvänligt gränssnitt. Tar hänsyn till felaktig inmatning i någon situation. Viss anpassning till syfte, användare och tillgänglighet, till exempel tydliga etiketter och begripliga felmeddelanden. | E + skapar program med ett användarvänligt grafiskt gränssnitt. Tar hänsyn till felaktig inmatning i några situationer. God anpassning till syfte, användare och tillgänglighet, till exempel styrning med tangentbord och god kontrast. | C + tar hänsyn till felaktig inmatning i de flesta situationer. Mycket god anpassning till syfte, användare och tillgänglighet, till exempel förbättringar utifrån test med användare. |
 
 ## Algoritmer
 

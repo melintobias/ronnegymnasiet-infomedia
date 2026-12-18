@@ -9,15 +9,17 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [git, github, eclipse, versionshantering]
 ---
 
 # Git med Eclipse
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
-Guiden visar hur du laddar upp ett Eclipseprojekt till GitHub och hur du klonar ett projekt från GitHub till Eclipse. Filmen 🎞️ [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar samma sak.
+Guiden visar hur du laddar upp ett Eclipseprojekt till GitHub och hur du klonar ett projekt från GitHub till Eclipse. Filmen 🎞️ [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar samma sak. Du får också se hur du sparar nya versioner och läser historiken.
+
+Med versionshantering kan du gå tillbaka till en version som fungerade, se vad som har ändrats och arbeta flera personer i samma projekt. Skälen beskrivs närmare i [Varför Git?](../../extra/git/git-med-github.md#varför-git)
 
 Eclipse har inbyggt stöd för Git (EGit), men det fungerar bara i Eclipse. Här använder vi i stället Git i terminalen, eftersom det fungerar likadant oavsett utvecklingsmiljö och på samma sätt som i webbutvecklingskurserna. Vill du använda EGit finns en guide i [Läs mer](#läs-mer).
 
@@ -53,6 +55,49 @@ Gå igenom [Git med GitHub](../../extra/git/git-med-github.md) i Extra. Skapa en
    Flaggan `-b main` gör att huvudgrenen heter `main`, som på GitHub.[^init]
 
 Var noga med att stå i projektets mapp i terminalen när du arbetar med Git.
+
+Saknar du GitHub-konto kan du arbeta med ett lokalt repo. Hoppa då över steg 1 och de två sista kommandona i steg 7, `git remote` och `git push`. Versionerna sparas på din dator.
+
+## Arbeta vidare och se historiken
+
+Gör en commit varje gång en avgränsad del fungerar, till exempel när en metod är klar.
+
+1. Ändra koden, spara filen och kör programmet.
+2. Se vilka filer som har ändrats:
+
+   ```sh
+   git status
+   ```
+
+3. Spara en ny version och ladda upp den. Hoppa över `git push` om repot bara är lokalt.
+
+   ```sh
+   git add .
+   git commit -m "Lägg till mjuk rörelse åt vänster"
+   git push
+   ```
+
+4. Visa historiken med den senaste versionen först:
+
+   ```sh
+   git log --oneline
+   ```
+
+   ```text
+   8c1f0de Lägg till mjuk rörelse åt vänster
+   41b7a92 Första versionen
+   ```
+
+   Varje rad visar början av versionens id och meddelandet.
+
+Meddelandet ska säga vad som har ändrats, så att du hittar rätt version senare.
+
+| Meddelande | Kommentar |
+| --- | --- |
+| `Lägg till mjuk rörelse åt vänster` | Bra. Det framgår vad versionen innehåller. |
+| `fix`, `ändringar` eller `asdf` | Dåligt. Du måste öppna versionen för att förstå den. |
+
+Hur du hämtar tillbaka en äldre version står i [Återställ äldre versioner](../../extra/git/git-med-github.md#återställ-äldre-versioner).
 
 ## Klona ett projekt från GitHub
 

@@ -178,6 +178,20 @@
           ]
         },
         {
+          "id": "programmering-1/01-introduktion/programmering-i-samhallet",
+          "titel": "Programmering i samhället",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-1/01-introduktion/programmering-i-samhallet.md",
+          "anteckning": "Nytt material som täcker sociala aspekter av hur programmering används i Gy25.",
+          "källor": [
+            {
+              "titel": "Ärende #165: luckor mot Gy25",
+              "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/165"
+            }
+          ]
+        },
+        {
           "id": "programmering-1/01-introduktion/java-i-komprimerat-format",
           "titel": "Java i komprimerat format",
           "typ": "Genomgång",
