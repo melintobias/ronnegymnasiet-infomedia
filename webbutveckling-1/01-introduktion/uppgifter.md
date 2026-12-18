@@ -9,13 +9,15 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [webbteknik, html, begrepp]
 ---
 
 # Introduktionsuppgifter i webbutveckling
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teori
 
@@ -29,6 +31,16 @@ Använd [genomgången](introduktion-till-webbutveckling.md). Förklara begreppen
 6. Vad skiljer kod som körs på klienten från kod som körs på servern? Ge exempel på vad JavaScript, ett ramverk, ett webb-API och JSON kan användas till.
 7. Vad använder du Git och GitHub till? Förklara lokalt repo, fjärr-repo samt vad kommandona `git push` och `git pull` gör.
 8. Vad skiljer öppen källkod (open source) från proprietär programvara?
+
+## Webben i samhället
+
+Välj en samhällstjänst som helt eller delvis har flyttat till webben, till exempel vårdens tidsbokning, kollektivtrafikens biljetter, bankärenden eller skolvalet. Använd avsnittet [Webben och samhället](introduktion-till-webbutveckling.md#webben-och-samhället) och minst en egen källa.
+
+1. Beskriv hur tjänsten fungerade tidigare och hur den fungerar nu. Ge exempel på en fördel och en nackdel med förändringen.
+2. **C-nivå.** Jämför hur förändringen påverkar två grupper, till exempel unga och äldre eller boende i stad och på landsbygd. Förklara vad skillnaderna beror på.
+3. **A-nivå.** Väg för- och nackdelarna för samhället mot varandra. Föreslå en förbättring av tjänsten och motivera varför den skulle göra störst nytta.
+
+Skriv en halv till en sida, ange dina källor och lämna in texten enligt lärarens instruktioner. Diskutera sedan era exempel i grupp: vilka grupper gynnas och vilka riskerar att hamna utanför?
 
 ## Praktisk uppgift
 

@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [webbteknik, html, http, git]
 ---
 
 # Introduktion till Webbutveckling 1
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se hur en webbläsare hämtar en sida, hur webbplatsens olika delar samarbetar och hur du sparar ändringar med Git.
 
@@ -25,6 +25,35 @@ I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se h
 2. Gör teoriuppgifterna för att träna på att förklara begreppen med egna ord.
 3. Gör och redovisa de praktiska uppgifterna. Använd responsen för att förbättra arbetet.
 4. Följ [kursöversikten](../README.md) för projekt, redovisningar och begreppsprov.
+
+## Webben och samhället
+
+### Från dokument till plattform
+
+Tim Berners-Lee skrev det första förslaget till webben i mars 1989, när han arbetade på forskningsorganisationen CERN. Forskare på olika platser skulle kunna dela information med varandra. Den 30 april 1993 gjorde CERN källkoden fri att använda utan licensavgift. I slutet av samma år fanns över 500 kända webbservrar. 🌐 [CERN om webbens historia](https://home.cern/science/computing/the-birth-of-the-web/short-history-web/).
+
+I dag är webben en **plattform**, det vill säga en gemensam grund som andra kan bygga tjänster på. Banken, skolan och en förening kan använda samma tekniker, och besökaren behöver bara en webbläsare.
+
+### Så påverkar webben samhället
+
+Samma förändring kan vara en fördel för en grupp och ett problem för en annan.
+
+| Vem | Möjlighet | Problem |
+| --- | --- | --- |
+| Individen | Kan lära sig, handla och hålla kontakt oberoende av plats. | Lämnar uppgifter om sig själv och kan möta falsk eller vilseledande information. |
+| Myndigheten | Kan ta emot ansökningar och ge information dygnet runt. | Behöver nå även den som inte kan använda e-tjänsten. |
+| Företaget | Kan nå kunder i hela världen utan en fysisk butik. | Konkurrerar med hela världen och kan bli beroende av stora plattformar. |
+| Föreningen | Kan sprida sitt budskap och samla medlemmar till låg kostnad. | Kan drabbas av hot, hat och felaktiga uppgifter som sprids snabbt. |
+
+### Alla har inte samma möjlighet att delta
+
+År 2025 använde 97 procent av svenskarna internet, och 95 procent använde en e-legitimation. De som står utanför är inte jämnt fördelade: praktiskt taget alla som inte använder e-legitimation är 65 år eller äldre. 🌐 [Svenskarna och internet 2025](https://svenskarnaochinternet.se/app/uploads/2025/09/svenskarna-och-internet-2025-sammanfattning.pdf).
+
+**Digital delaktighet** handlar om att kunna använda de digitala tjänster som samhället bygger på. Den som saknar e-legitimation kan få svårt att till exempel boka tid, betala räkningar eller läsa sin post när sådant flyttar till webben. Även en dålig uppkoppling, en gammal mobil, en funktionsnedsättning eller ett svårt språk kan stänga ute någon.
+
+### Utvecklarens ansvar
+
+Den som bygger en webbplats påverkar vem som kan använda den och vilka uppgifter den samlar in. I kursen lär du dig att göra [tillgängliga sidor](../04-responsiv-webbdesign/tillganglighet.md) och att ta hänsyn till [lagar och etik](../08-lagar-och-bestammelser/lagar-och-bestammelser.md).
 
 ## Från webbserver till webbläsare
 

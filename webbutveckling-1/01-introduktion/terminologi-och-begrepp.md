@@ -9,18 +9,19 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [terminologi, repetition]
 ---
 
 # Terminologi och begrepp i kursen
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 1 · Introduktion · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd listan för att repetera. Försök förklara varje begrepp med egna ord och ge ett exempel.
 
 ## Moment 1 · Introduktion
 
+- Webben som plattform och digital delaktighet.
 - Klient och server som både maskinvara och programvara.
 - IP-adress, port, domännamn, toppdomän, subdomän, DNS, DNS-server och rotnamnserver.
 - HTTP, HTTPS, FTP och FTPS.
@@ -40,11 +41,16 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 
 - Progressiv förbättring, lådmodellen och pseudoklasser.
 - Typsnittsfamiljerna serif och sans-serif.
+- Typsnitt, radavstånd, färgschema, accentfärg och kontrast.
+- Layoutprinciperna hierarki, närhet, linjering, upprepning och balans.
 - Textelement som ligger på samma rad (*inline*) och element som bildar block (*block*).
 
 ## Moment 4 · Responsiv webbdesign
 
 - Responsiv webbdesign, flytande rutnät (*fluid grid*), *mobile first* och *desktop first*.
+- Tillgänglighet, skärmläsare, alternativtext, textning och fokus.
+- Ramverk, publiceringssystem (CMS), visuella verktyg och generator för statiska webbplatser.
+- Målgrupp, sidkarta, projektplan och utvärdering.
 - Marginalkollaps (*margin collapse*) och beräkning av rutors bredd i ett flytande rutnät.
 
 ## Moment 5 · Versionshantering
@@ -60,7 +66,7 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 
 ## Moment 8 · Lagar och bestämmelser
 
-Begrepp för momentet finns i [genomgången](../08-lagar-och-bestammelser/lagar-och-bestammelser.md).
+Begrepp för momentet finns i [genomgången](../08-lagar-och-bestammelser/lagar-och-bestammelser.md) och i [momentöversikten](../08-lagar-och-bestammelser/README.md#begrepp).
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
