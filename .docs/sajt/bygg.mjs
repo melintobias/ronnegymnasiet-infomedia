@@ -37,7 +37,8 @@ async function worker(){
     docs[p]={title,tag} // Behåll Git-ordningen oavsett när Pandoc blir klart.
     const job=run('pandoc',args,{windowsHide:true,maxBuffer:Infinity})
     job.child.stderr.pipe(process.stderr)
-    job.child.stdin.end(text)
+    // Dollartecken i länkar, som [$effect](https://…/$effect), är inte matematik. Kod i länktexten lämnas orörd.
+    job.child.stdin.end(text.replace(/\[[^\]\n]*\]\(https?:[^)\s]*\)/g,link=>link.replace(/`[^`]*`|\$/g,x=>x==='$'?'\\$':x)))
     docs[p].html=(await job).stdout
     for(const [,src] of docs[p].html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
       if(/^(https?:|data:)/.test(src)) continue
