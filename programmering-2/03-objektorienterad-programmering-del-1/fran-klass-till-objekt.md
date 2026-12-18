@@ -109,4 +109,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 📖 [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html) beskriver klasser, fält, metoder och konstruktorer.
 
-[^swing]: Originalet skapade fönstret direkt i `main`. Med 📖 [SwingUtilities.invokeLater](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) körs fönsterkoden på Swings händelsetråd.
+[^swing]: Med 📖 [SwingUtilities.invokeLater](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) körs fönsterkoden på Swings händelsetråd.

@@ -95,4 +95,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [Graphics.fillOval](https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Graphics.html#fillOval(int,int,int,int)) visar hur du anger ovalens begränsningsrektangel.
 - 📖 [Thread.sleep](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html#sleep(long)) beskriver paustiden i millisekunder och när metoden kastar `InterruptedException`.
 
-[^avbrott]: Originalet fångade alla undantag med ett tomt `catch`-block och tappade därmed information om att pausen avbröts.
+[^avbrott]: Ett tomt `catch`-block som fångar alla undantag döljer informationen om att pausen avbröts.

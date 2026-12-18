@@ -563,4 +563,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^protected]: `protected` ger också åtkomst för klasser i samma paket. Utan nyckelord blir synligheten _paketsynlig_ (package-private). 📖 [Oracles handledning om åtkomstnivåer](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).
 
-[^interface]: Originalet skrev `public` framför metoderna i gränssnitten. Det är tillåtet men överflödigt, och 📖 [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4) avråder från det.
+[^interface]: Att skriva `public` framför metoderna i ett gränssnitt är tillåtet men överflödigt, och 📖 [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4) avråder från det.
