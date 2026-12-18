@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [programmering, nätverk, bedömning, gy25]
 ---
 
 # Förmågor och innehåll i kommunikation över internet
 
-_Programmering 2 · Moment 10 · Kommunikation över internet · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 10 · Kommunikation över internet · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Förmågor
 
@@ -32,7 +32,7 @@ Momentet anknyter till följande delar av Programmering nivå 2 (PROG2000X).
 - Utveckling av program som nyttjar kommunikation över internet.
 - Metoder för att förebygga, finna, analysera, åtgärda och förhindra syntaxfel, programmeringslogiska fel och exekveringsfel.
 - Testning och undantagshantering.
-- Skapande av användarvänliga gränssnitt.
+- Skapande av användarvänliga gränssnitt, till exempel i chattklienten.
 
 ## Läs mer
 
