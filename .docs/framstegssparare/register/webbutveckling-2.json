@@ -69,7 +69,8 @@
               "id": "webbutveckling-2/01-sass/uppgifter-i-sass/scss-egytalk",
               "titel": "scss-egytalk",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-2/01-sass/kod/scss-egytalk/",
               "källor": [
                 {
                   "titel": "Källa",

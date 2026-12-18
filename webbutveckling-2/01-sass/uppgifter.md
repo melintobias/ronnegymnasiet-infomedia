@@ -21,8 +21,8 @@ Uppgifterna redovisas. Läs [genomgången av Sass och SCSS](sass-scss.md) innan 
 
 ## Uppgift 1
 
-1. Hämta projektet 💻 [scss-egytalk](https://github.com/ByHe/scss-egytalk) från GitHub, till exempel med **Code → Download ZIP**. Spara en orörd kopia av projektet som facit.
-2. Ta bort stilmallen `css/style.css` från din arbetskopia. Låt typsnittsfilerna i mappen `css` ligga kvar.
+1. Hämta startmallen 💻 [scss-egytalk](kod/scss-egytalk/README.md). Spara en orörd kopia av projektet som facit.
+2. Ta bort stilmallen `css/style.css` från din arbetskopia. Låt typsnittsfilerna i mappen `css/fonts` ligga kvar.
 3. Återskapa samma layout med SCSS. Använd en eller gärna flera scss-filer som du läser in med `@use`.
 
 ## Uppgift 2

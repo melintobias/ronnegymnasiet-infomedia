@@ -21,6 +21,10 @@ _Webbutveckling 2 · Moment 1 · Sass_
 - 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4): Betygskriterierna för betygen E, C och A i Webbutveckling 2.
 - [Centralt innehåll](centralt-innehall.md): Det centrala innehåll som undervisningen i Webbutveckling 2 ska behandla.
 
+### Kod och filer
+
+- 💻 [Startmallen scss-egytalk](kod/scss-egytalk/README.md): HTML-sida, bilder och stilmall till uppgifterna i Sass.
+
 ### Externa resurser
 
 - 📖 [Sass-guiden](https://sass-lang.com/guide): Officiell introduktion till Sass med exempel på variabler, nästling, partials, moduler, mixins och arv.

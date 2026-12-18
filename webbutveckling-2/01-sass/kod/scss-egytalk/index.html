@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGY Talk</title>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <img src="images/logo.svg" alt="Logotyp" id="logga">
+            <h1>EGY Talk</h1>
+            <form id="searchForm">
+                <input type="text" name="searchUsr" placeholder="Sök vänner" size="30">
+                <input type="submit" value="🔍" class="fontSize">
+            </form>
+            <nav>
+            <ul>
+                <li><a href="/">No Name</a></li>
+                <li><a href="/flow">Flöde</a></li>
+                <li><a href="/friends">Vänner</a></li>
+                <li><a href="/preferences">Inställningar</a></li>
+            </ul>
+            </nav>
+            <a href="api/logout" id="loggOutButton">Logga ut</a>
+        </header>
+        <!-- END HEADER -->
+
+        <main>
+            <section>
+                <aside style="display: inline-block; margin-right: 10px;">
+                    <img class="login" src="images/mobil.svg" alt="Mobiltelefon" width="180">
+                </aside>
+                <section class="login">
+                    <h2>Skapa konto på EGY Talk</h2>
+                    <form action="api/post/user" method="post">
+                        <p>
+                            <label for="firstName">Förnamn</label><br>
+                            <input type="text" id="firstName" name="firstName">
+                        </p>
+                        <p>
+                            <label for="surName">Efternamn</label><br>
+                            <input type="text" id="surName" name="surName">
+                        </p>
+                        <p>
+                            <label for="userName">Användarnamn</label><br>
+                            <input type="text" id="userName" name="userName">
+                        </p>
+                        <p>
+                            <label for="pwd">Lösenord</label><br>
+                            <input type="password" id="pwd" name="pwd">
+                        </p>
+                        <input type="submit" value="Skapa konto">
+                    </form>
+                </section>
+            </section>
+        </main>
+        <!-- END MAIN -->
+        <footer>
+            <p id="footerRight">&#xa9; EGY Talk</p>
+        </footer>
+        <!-- END FOOTER -->
+    </div>
+</body>
+</html>
