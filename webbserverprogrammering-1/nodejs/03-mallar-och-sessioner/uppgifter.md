@@ -24,7 +24,7 @@ Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du bör
 Lämna in svaren digitalt enligt lärarens instruktioner.
 
 1. Beskriv skillnader och likheter mellan `<%- include(...) %>` (EJS-partials) i vyer och `import ... from '...'` (ES-moduler) i `server.js`.
-2. Hur ersätter routes i Express, till exempel `app.get('/blog', ...)`, det äldre mönstret med en page controller (`index.php?page=blogg`)? Vilka fördelar ger det för struktur och säkerhet?[^route]
+2. Hur ersätter routes i Express, till exempel `app.get('/blog', ...)`, det äldre mönstret med en page controller (`index.php?page=blogg`)? Vilka fördelar ger det för struktur och säkerhet?
 3. Vad är en cookie? Sök på nätet och förklara kort hur den lagras i webbläsaren.
 4. Vad är en sessionsvariabel (`req.session` i Express med express-session)?
 5. Hur samverkar en cookie med sessionsvariabler på servern när en användare loggar in? Sök på nätet!
@@ -75,5 +75,3 @@ Kontrollera inloggningsuppgifterna mot användarna i JSON-filen. Använd det du 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^route]: Originalet skrev `app.get('/blogg', ...)`. Projektmallen och genomgången använder `/blog`.

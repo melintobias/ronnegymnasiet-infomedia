@@ -28,7 +28,7 @@ En partial infogas i en EJS-mall med taggen `<%- include('partials/filnamn') %>`
 ### Mappstruktur i www/
 
 - `www/server.js`: huvudfilen med Express-konfigurationen och våra routes.
-- `www/public/css/styleSheet.css`: statisk CSS-fil som lämnas ut automatiskt via `express.static`.[^mallnamn]
+- `www/public/css/styleSheet.css`: statisk CSS-fil som lämnas ut automatiskt via `express.static`.
 - `www/public/img/`: bilder till projektet.
 - `www/views/partials/`: återanvändbara delar, `header.ejs`, `nav.ejs`, `aside.ejs` och `footer.ejs`.
 - `www/views/`: huvudsidorna som våra routes renderar, `index.ejs`, `blog.ejs`, `images.ejs` och `contact.ejs`.
@@ -431,9 +431,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall): Projektmallen med Docker-miljön som genomgången och uppgifterna bygger på.
 
-[^mallnamn]: Originalet använde `style.css` och routerna `/blogg`, `/bilder` och `/kontakt` med vyerna `blogg.ejs`, `bilder.ejs` och `kontakt.ejs`. Exemplen använder här samma namn som projektmallen, där CSS-filen heter `styleSheet.css` och menyn länkar till `/blog`, `/images` och `/contact`. Originalets lista nämnde dessutom CSS-filen två gånger.
-
 [^env]: Docker Compose läser `.env` och skickar variablerna till containern via `env_file` i `docker-compose.yml`. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
-
-[^rattigheter]: Originalet angav att du slipper problem med filrättigheter eftersom Node.js körs i containern. Det stämmer på Mac och Windows, där Docker Desktop översätter rättigheterna. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se 📖 [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).
+[^rattigheter]: På Mac och Windows översätter Docker Desktop filernas rättigheter. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se 📖 [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).
