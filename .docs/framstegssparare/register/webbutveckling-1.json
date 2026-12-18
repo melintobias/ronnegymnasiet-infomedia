@@ -699,6 +699,13 @@
           "repofil": "webbutveckling-1/03-css-grunder/formagor-och-innehall.md"
         },
         {
+          "id": "webbutveckling-1/03-css-grunder/formgivning",
+          "titel": "formgivning",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/03-css-grunder/kod/formgivning/"
+        },
+        {
           "id": "webbutveckling-1/03-css-grunder/css-exempel",
           "titel": "css-exempel",
           "typ": "Kod och filer",
