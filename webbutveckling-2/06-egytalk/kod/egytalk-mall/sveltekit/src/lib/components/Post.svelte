@@ -6,7 +6,7 @@
   <!-- Egen kod! -->
 </article>
 
-<style lang="scss">
+<style>
   article {
     border-bottom: 1px solid black;
     display: block;
@@ -16,9 +16,11 @@
     margin-bottom: 6px;
     background-color: white;
 
-    // Aktivera stilen när du har lagt till motsvarande HTML.
-    // p {
-    // font-size: 1.6rem;
-    // }
+    /* Aktivera stilen när du har lagt till motsvarande HTML. */
+    /*
+    p {
+      font-size: 1.6rem;
+    }
+    */
   }
 </style>

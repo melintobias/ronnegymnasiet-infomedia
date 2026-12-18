@@ -6,7 +6,7 @@ _Webbutveckling 2 · Moment 2 · SvelteKit_
 
 - [SvelteKit](sveltekit.md) (genomgång)
 - [Snabbguide till SvelteKit](snabbguide.md) (genomgång)
-- ["Miniprojekt 1: Front-end-ramverk och SCSS"](miniprojekt-1.md) (uppgift)
+- ["Miniprojekt 1: Front-end-ramverk och modern CSS"](miniprojekt-1.md) (uppgift)
 - [Komponenter och navigering i SvelteKit](komponenter-och-navigering.md) (genomgång)
 - [Reaktivitet i Svelte](reaktivitet.md) (genomgång)
 
@@ -17,7 +17,7 @@ _Webbutveckling 2 · Moment 2 · SvelteKit_
 - 🎞️ [Snabbguide](https://youtu.be/6uW4EicvPnA): Genomgång av stegen för att starta ett nytt SvelteKit-projekt.
 - 🎞️ [1 Installera NodeJS och NPM](https://youtu.be/LQHJAWjGMZg): Installation av Node.js och npm, som behövs för att skapa och köra SvelteKit-projekt.
 - 🎞️ [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ): Hur du skapar ett projekt, testkör det och bygger det med Node-adaptern.
-- 🎞️ [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY): Genomgång av projektmallens filer och kataloger och hur du lägger till stöd för SCSS.
+- 🎞️ [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY): Genomgång av projektmallens filer och kataloger och hur du lägger till en global stilmall. Filmen använder SCSS, men kursen använder vanlig CSS.
 - 🎞️ [4 Sidor, komponenter och layout](https://youtu.be/VAZvWe9LhUw): Hur sidor, komponenter och `+layout.svelte` hänger ihop.
 - 🎞️ [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds): Bygget av den första webbapplikationen med sidor, sidhuvud och sidfot.
 - 🎞️ [5.2 SvelteKit-projekt, del 2 (menyn)](https://youtu.be/Jm100ml3q_8): Menyn som fälls ut på små skärmar och markerar den aktiva sidan.

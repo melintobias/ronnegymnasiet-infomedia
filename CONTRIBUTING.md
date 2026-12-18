@@ -112,7 +112,7 @@ Länka till momentets egna dokument under `Läs mer` endast när länken pekar p
 
 ### Externa resurser
 
-- 📖 [Sass-guiden](https://sass-lang.com/guide) introducerar Sass-syntaxen.
+- 📖 [Using CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using) visar hur du nästlar CSS-regler.
 ```
 
 Ge varje länk en beskrivande titel och en mening om vad den tar upp.
@@ -273,6 +273,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `mer-om-nodejs` | `node` |
 | `metoder` | `metod` |
 | `miniprojekt-3` | `mini3` |
+| `modern-css` | `modcss` |
 | `mvc-och-separation-av-logik` | `mvc` |
 | `nodejs-och-mariadb` | `nodedb` |
 | `objektorienterad-programmering-del-1` | `oop1` |
@@ -284,7 +285,6 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `responsiv-webbdesign` | `resweb` |
 | `robotik-med-lego-mindstorms` | `robot` |
 | `sakerhet` | `sak` |
-| `sass` | `sass` |
 | `selektioner-och-felhantering` | `sel` |
 | `slutprojekt` | `slut` |
 | `spelprogrammering-del-1` | `spel1` |

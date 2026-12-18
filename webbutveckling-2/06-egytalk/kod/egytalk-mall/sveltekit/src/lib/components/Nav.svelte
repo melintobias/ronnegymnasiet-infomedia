@@ -55,7 +55,7 @@
   <img src="/images/logout.png" alt="Logga Ut" />
 </button>
 
-<style lang="scss">
+<style>
   nav {
     position: relative;
     display: inline;

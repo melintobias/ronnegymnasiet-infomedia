@@ -39,7 +39,7 @@
   </ul>
 </nav>
 
-<style lang="scss">
+<style>
   nav {
     display: flex;
     color: #e2e3db;

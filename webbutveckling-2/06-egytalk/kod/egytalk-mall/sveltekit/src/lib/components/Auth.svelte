@@ -16,31 +16,35 @@
   <!-- Egen kod! -->
 </form>
 
-<style lang="scss">
-  // Aktivera stilen när du har lagt till motsvarande HTML.
-  // label {
-  // display: block;
-  // }
+<style>
+  /* Aktivera stilen när du har lagt till motsvarande HTML. */
+  /*
+  label {
+    display: block;
+  }
+  */
 
-  // Aktivera stilen när du har lagt till motsvarande HTML.
-  // input {
-  // width: 100%;
+  /* Aktivera stilen när du har lagt till motsvarande HTML. */
+  /*
+  input {
+    width: 100%;
 
-  // &.red {
-  // background-color: rgb(247, 129, 129);
-  // }
+    &.red {
+      background-color: rgb(247, 129, 129);
+    }
 
-  // &[type="submit"] {
-  // color: white;
-  // background-color: #42b72a;
-  // border: none;
-  // margin: 10px 10px 0 0;
-  // padding: 0.7rem;
-  // border-radius: 6px;
+    &[type="submit"] {
+      color: white;
+      background-color: #42b72a;
+      border: none;
+      margin: 10px 10px 0 0;
+      padding: 0.7rem;
+      border-radius: 6px;
 
-  // &:hover {
-  // background-color: green;
-  // }
-  // }
-  // }
+      &:hover {
+        background-color: green;
+      }
+    }
+  }
+  */
 </style>

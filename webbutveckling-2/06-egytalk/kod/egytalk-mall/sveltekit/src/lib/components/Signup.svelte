@@ -48,7 +48,7 @@
   <input type="submit" value="Skapa Konto" />
 </form>
 
-<style lang="scss">
+<style>
   /* Meddelanderuta */
   div {
     position: fixed;

@@ -252,7 +252,7 @@ node build/index.js
 
 Film: 🎞️ [3 SvelteKit-mallen, filer och kataloger](https://youtu.be/VrNsiurWDRY)
 
-Här går vi igenom de viktigaste katalogerna och filerna, med fokus på att snabbt komma igång. I slutet lägger vi till några kataloger och filer i mallen och installerar stöd för SCSS.
+Här går vi igenom de viktigaste katalogerna och filerna, med fokus på att snabbt komma igång. I slutet lägger vi till några kataloger och filer i mallen, bland annat en global stilmall.[^film-scss]
 
 ### Filstrukturen
 
@@ -340,21 +340,13 @@ Det här avsnittet skapar kataloger och filer som vi behöver i de flesta Svelte
 
 Skapa katalogen `components` i `src/lib`. Där lägger vi senare våra komponenter.
 
-#### Filen global.scss (src/lib/global.scss)
+#### Filen global.css (src/lib/global.css)
 
-Skapa filen `global.scss` direkt i `src/lib`. Ibland används namnet `app.scss` i stället, vilket inte spelar någon roll.
+Skapa filen `global.css` direkt i `src/lib`. Ibland används namnet `app.css` i stället, vilket inte spelar någon roll.
 
-#### Installera stöd för SCSS
+Gör ett test för att se att allt fungerar. Skriv in följande i `global.css`:
 
-Skriv i terminalen:[^sass]
-
-```sh
-npm install -D sass-embedded
-```
-
-Gör ett test för att se att allt fungerar. Skriv in följande i `global.scss`:
-
-```scss
+```css
 section {
   p {
     color: green;
@@ -362,12 +354,12 @@ section {
 }
 ```
 
-Importera `global.scss` i `src/routes/+layout.svelte`, som redan finns i mallen:
+Importera `global.css` i `src/routes/+layout.svelte`, som redan finns i mallen:
 
 ```svelte
 <script>
   import favicon from "#lib/assets/favicon.svg";
-  import "#lib/global.scss";
+  import "#lib/global.css";
 
   let { children } = $props();
 </script>
@@ -454,9 +446,9 @@ Ofta har flera sidor samma komponenter, till exempel sidhuvud och sidfot. I stä
 
 `+layout.svelte` renderar de gemensamma komponenterna. Sidan länkas in i mallen med `let { children } = $props()` och `{@render children()}`, och resultatet renderas i `app.html`.
 
-Bilden visar hur komponenterna `Header.svelte` och `Footer.svelte`, sidan `+page.svelte` och stilmallen `global.scss` länkas in i `+layout.svelte`.[^bild-lib]
+Bilden visar hur komponenterna `Header.svelte` och `Footer.svelte`, sidan `+page.svelte` och stilmallen `global.css` länkas in i `+layout.svelte`.[^bild-lib]
 
-![Header, Footer, sidan och global.scss länkas in i +layout.svelte, som renderas i app.html](../.img/02-sveltekit/sveltekit-layout.png)
+![Header, Footer, sidan och global.css länkas in i +layout.svelte, som renderas i app.html](../.img/02-sveltekit/sveltekit-layout.png)
 
 ## 2.5 Första webbapplikationen
 
@@ -466,13 +458,13 @@ Hämta bilderna till projektet från 🌐 [sveltekit.egyweb.se/images](https://s
 
 Hela koden finns i exempelprojektet 💻 [app-1](kod/app-1/). Där det blir för mycket kod att visa här länkar jag till filerna i projektet.
 
-Fokus ligger på att lära sig arbeta med SvelteKit. Därför förklarar jag inte ren HTML och CSS/SCSS, som du redan kan, utan bara kod som är specifik för SvelteKit. Titta framför allt på filmen.
+Fokus ligger på att lära sig arbeta med SvelteKit. Därför förklarar jag inte ren HTML och CSS, som du redan kan, utan bara kod som är specifik för SvelteKit. Titta framför allt på filmen.
 
 På 🌐 [sveltekit.egyweb.se](https://sveltekit.egyweb.se) ser du hur webbapplikationen är tänkt att se ut. Innehållet bestämmer du själv.
 
-### Stilmallen global.scss
+### Stilmallen global.css
 
-Öppna `src/lib/global.scss` från avsnitt 2.3 (skapa den om den saknas) och ersätt innehållet med koden i 💻 [global.scss](kod/app-1/src/lib/global.scss).
+Öppna `src/lib/global.css` från avsnitt 2.3 (skapa den om den saknas) och ersätt innehållet med koden i 💻 [global.css](kod/app-1/src/lib/global.css).
 
 ### Skapa sidor
 
@@ -649,7 +641,7 @@ Stilmallen finns i 💻 [Footer.svelte](kod/app-1/src/lib/components/Footer.svel
   import favicon from "#lib/assets/favicon.svg";
   import Footer from "#lib/components/Footer.svelte";
   import Header from "#lib/components/Header.svelte";
-  import "#lib/global.scss";
+  import "#lib/global.css";
 
   let { children } = $props();
 </script>
@@ -663,7 +655,7 @@ Stilmallen finns i 💻 [Footer.svelte](kod/app-1/src/lib/components/Footer.svel
 <Footer />
 ```
 
-Överst importeras Header (med Nav), Footer och `global.scss`. Header och Footer placeras sedan ut i HTML-koden. `{@render children()}` placerar själva sidan på rätt plats tillsammans med `let { children } = $props()`.
+Överst importeras Header (med Nav), Footer och `global.css`. Header och Footer placeras sedan ut i HTML-koden. `{@render children()}` placerar själva sidan på rätt plats tillsammans med `let { children } = $props()`.
 
 Nu bör sidorna fungera, men menyn fungerar ännu inte på mobiler. Det kräver lite mer JavaScript.
 
@@ -696,9 +688,9 @@ Till sist ska menyn fungera så här:
 
 Den reaktiva variabeln `show` är `true` eller `false` och styr om menyn (`ul`) visas.
 
-**SCSS.** Skapa klassen `show` för små skärmar. Den visar menyn, som annars är dold:
+**CSS.** Skapa klassen `show` för små skärmar. Den visar menyn, som annars är dold:
 
-```scss
+```css
 @media only screen and (max-width: 768px) {
   nav {
     ul {
@@ -759,7 +751,7 @@ Lösningen bygger på `class:`-direktivet och modulen `$app/state`. Modulen har 
 
 När en ny sida har laddats jämför vi varje länks adress med sidans sökväg, `page.url.pathname`. Länken som stämmer får klassen `active`. Klassen finns redan om du har kopierat stilmallen i 💻 [Nav.svelte](kod/app-1/src/lib/components/Nav.svelte):
 
-```scss
+```css
 a {
   &.active {
     background-color: #ff3e00;
@@ -1023,7 +1015,7 @@ Skapa komponenten `Name.svelte` i `src/lib/components` med följande kod:
 <button type="button" onclick={() => (name = "Henrik")}>Mitt namn</button>
 <p>Inskriven text: <strong>{name}</strong></p>
 
-<style lang="scss">
+<style>
   input {
     margin-bottom: 1rem;
   }
@@ -1181,7 +1173,7 @@ En komponent kan ta emot värden från sidan eller komponenten där den placeras
 <button type="button" onclick={() => (name = "Henrik")}>Mitt namn</button>
 <p>Inskriven text: <strong>{name}</strong></p>
 
-<style lang="scss">
+<style>
   input {
     margin-bottom: 1rem;
   }
@@ -1346,7 +1338,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^lib]: I SvelteKit 2 hette aliaset `$lib`. Se fotnoten om versioner i början av dokumentet. `#lib` bygger på fältet `imports` i `package.json`.
 
-[^sass]: Vite stöder både paketet `sass` och det snabbare `sass-embedded`. Se Vite, 📖 [CSS Pre-processors](https://vite.dev/guide/features.html#css-pre-processors).
+[^film-scss]: Filmerna använder SCSS och installerar stöd för det. Det behövs inte, eftersom kursen använder vanlig CSS med [nästlade regler](../01-modern-css/modern-css.md#nästlade-regler).
 
 [^svelte-head]: Svelte, 📖 [`<svelte:head>`](https://svelte.dev/docs/svelte/svelte-head).
 

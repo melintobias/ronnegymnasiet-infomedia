@@ -12,7 +12,7 @@
   {/if}
 </header>
 
-<style lang="scss">
+<style>
   header {
     width: 100%;
     font-size: 1.2rem;

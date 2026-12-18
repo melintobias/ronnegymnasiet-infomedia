@@ -1,7 +1,7 @@
 ---
 titel: Centralt innehåll i Webbutveckling 2
 kurs: webbutveckling-2
-moment: 01-sass
+moment: 01-modern-css
 typ: bedömningsstöd
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [centralt-innehåll, webbutveckling]
 
 # Centralt innehåll i Webbutveckling 2
 
-_Webbutveckling 2 · Moment 1 · Sass · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 1 · Modern CSS · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Kursen motsvarar Webbutveckling nivå 2 (WEBB2000X) i Gy25. Nivån bygger på nivå 1. Undervisningen ska behandla följande centrala innehåll. 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3).
 

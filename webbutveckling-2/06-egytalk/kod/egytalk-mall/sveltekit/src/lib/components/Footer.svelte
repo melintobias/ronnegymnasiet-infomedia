@@ -12,7 +12,7 @@
   </p>
 </footer>
 
-<style lang="scss">
+<style>
   footer {
     height: 45px;
     width: 100%;

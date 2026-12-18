@@ -19,7 +19,7 @@
   </button>
 </section>
 
-<style lang="scss">
+<style>
   section {
     display: grid;
     grid-template-rows: repeat(4, 1fr);

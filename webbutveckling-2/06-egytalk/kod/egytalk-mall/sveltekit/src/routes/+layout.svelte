@@ -1,5 +1,5 @@
 <script>
-  import "#lib/global.scss";
+  import "#lib/global.css";
   import Header from "#lib/components/Header.svelte";
   import Footer from "#lib/components/Footer.svelte";
 

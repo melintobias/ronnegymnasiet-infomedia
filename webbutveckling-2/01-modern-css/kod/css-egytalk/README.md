@@ -1,6 +1,6 @@
-# scss-egytalk – startmall
+# css-egytalk – startmall
 
-Startmall till [uppgifterna i Sass](../../uppgifter.md). Mallen bygger på 💻 [Henrik Bygrens scss-egytalk](https://github.com/ByHe/scss-egytalk/tree/5ed7b7a94afa6091160a49754f4cf4f2b9e1c804).
+Startmall till [uppgifterna i modern CSS](../../uppgifter.md). Mallen bygger på 💻 [Henrik Bygrens scss-egytalk](https://github.com/ByHe/scss-egytalk/tree/5ed7b7a94afa6091160a49754f4cf4f2b9e1c804).
 
 Öppna `index.html` i webbläsaren för att se layouten som du ska återskapa.
 

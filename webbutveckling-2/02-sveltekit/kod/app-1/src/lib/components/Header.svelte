@@ -10,7 +10,7 @@
   <Nav />
 </header>
 
-<style lang="scss">
+<style>
   header {
     display: flex;
     background-color: #333;

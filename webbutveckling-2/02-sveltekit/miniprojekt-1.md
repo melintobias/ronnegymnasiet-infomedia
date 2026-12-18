@@ -1,5 +1,5 @@
 ---
-titel: "Miniprojekt 1: Front-end-ramverk och SCSS"
+titel: "Miniprojekt 1: Front-end-ramverk och modern CSS"
 kurs: webbutveckling-2
 moment: 02-sveltekit
 typ: uppgift
@@ -10,10 +10,10 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [sveltekit, scss, komponenter, git, miniprojekt]
+taggar: [sveltekit, css, komponenter, git, miniprojekt]
 ---
 
-# Miniprojekt 1: Front-end-ramverk och SCSS
+# Miniprojekt 1: Front-end-ramverk och modern CSS
 
 _Webbutveckling 2 · Moment 2 · SvelteKit · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
@@ -23,7 +23,7 @@ Gör om ditt sista projekt från Webbutveckling 1 till ett SvelteKit-projekt, el
 
 - Dela upp koden i lämpliga **komponenter**, till exempel med tangentbordet separerat från displayen.
 - Använd **SvelteKit-specifik JavaScript**, till exempel reaktiva variabler, props och händelser. Om du bara kopierar in den gamla JavaScript-koden blir lösningen mindre effektiv och utnyttjar inte det SvelteKit kan.
-- Skriv CSS-koden som **SCSS**.
+- Skriv stilmallarna med **CSS-variabler** och **nästlade regler**, som i [genomgången av modern CSS](../01-modern-css/modern-css.md).
 - Använd **Git** med ett fjärr-repo på **Gitea** eller **GitHub**. Se till att läraren kan se koden.
 
 Tangentbordet i [teorin om SvelteKit](sveltekit.md#händelser), avsnitt 2.7, visar hur en komponent skickar knapptryckningar vidare till föräldern.
@@ -49,4 +49,4 @@ Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan 
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^kursplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3). Började du gymnasiet före den 1 juli 2025 läser du kursen Webbutveckling 2 (WEUWEB02) enligt Gy11. Motsvarande punkter finns under [Centralt innehåll enligt Gy11](../01-sass/centralt-innehall.md#centralt-innehåll-enligt-gy11).
+[^kursplan]: Skolverket, 🌐 [ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3). Började du gymnasiet före den 1 juli 2025 läser du kursen Webbutveckling 2 (WEUWEB02) enligt Gy11. Motsvarande punkter finns under [Centralt innehåll enligt Gy11](../01-modern-css/centralt-innehall.md#centralt-innehåll-enligt-gy11).

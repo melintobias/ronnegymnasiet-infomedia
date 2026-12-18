@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [sveltekit, egytalk, api, projekt, scss]
+taggar: [sveltekit, egytalk, api, projekt, css]
 ---
 
 # Projektbeskrivning för SvelteKit och EGY Talk
@@ -33,7 +33,7 @@ Bygg en webbplats med en eller flera sidor som hämtar och visar data från ett 
 
 ## Genomförande
 
-Använd asynkrona anrop för att hämta eller skicka data utan att ladda om hela sidan. Skriv stilmallarna i SCSS. Namnge filer och kataloger konsekvent och använd en struktur som gör koden lätt att hitta. Indentera koden konsekvent och kommentera sådant som behöver förklaras. Anpassa bildfiler och annan media till den storlek och kvalitet webbplatsen behöver.
+Använd asynkrona anrop för att hämta eller skicka data utan att ladda om hela sidan. Skriv stilmallarna med CSS-variabler och [nästlade regler](../01-modern-css/modern-css.md#nästlade-regler). Namnge filer och kataloger konsekvent och använd en struktur som gör koden lätt att hitta. Indentera koden konsekvent och kommentera sådant som behöver förklaras. Anpassa bildfiler och annan media till den storlek och kvalitet webbplatsen behöver.
 
 ## Bedömning vid muntlig redovisning
 

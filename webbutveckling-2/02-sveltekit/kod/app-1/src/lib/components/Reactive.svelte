@@ -119,7 +119,7 @@
   </fieldset>
 </article>
 
-<style lang="scss">
+<style>
   p.react,
   output {
     font-weight: bold;

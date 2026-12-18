@@ -6,7 +6,7 @@
 <button type="button" onclick={() => (name = "Henrik")}>Mitt namn</button>
 <p>Inskriven text: <strong>{name}</strong></p>
 
-<style lang="scss">
+<style>
   input {
     margin-bottom: 1rem;
   }

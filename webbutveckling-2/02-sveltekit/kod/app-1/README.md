@@ -2,7 +2,7 @@
 
 Fullständig kod till kapitel 2 i [teorin om SvelteKit](../../sveltekit.md): webbapplikationen från avsnitt 2.5 och exemplen från avsnitt 2.6 och 2.7 i komponenten 💻 [`Reactive.svelte`](src/lib/components/Reactive.svelte), som visas på sidan `/course`.
 
-Projektet är skapat med `npx sv create` (mallen _SvelteKit minimal_, utan TypeScript) och använder SvelteKit 3, Svelte 5, Sass och `@sveltejs/adapter-node`.
+Projektet är skapat med `npx sv create` (mallen _SvelteKit minimal_, utan TypeScript) och använder SvelteKit 3, Svelte 5 och `@sveltejs/adapter-node`.
 
 ## Kör projektet
 
@@ -30,7 +30,7 @@ Bilderna ingår inte i projektet. Hämta dem från 🌐 [sveltekit.egyweb.se/ima
 
 | Fil                                  | Innehåll                                                 |
 | ------------------------------------ | -------------------------------------------------------- |
-| `src/lib/global.scss`                | Globala stilar                                           |
+| `src/lib/global.css`                 | Globala stilar                                           |
 | `src/lib/components/Header.svelte`   | Sidhuvud med logotyp och meny                            |
 | `src/lib/components/Nav.svelte`      | Meny som fälls ut på små skärmar och markerar aktiv sida |
 | `src/lib/components/Footer.svelte`   | Sidfot med licens och kontaktuppgifter                   |

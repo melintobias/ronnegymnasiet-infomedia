@@ -13,7 +13,7 @@
   <button onclick={() => goto("/createaccount")}>Skapa Konto</button>
 </section>
 
-<style lang="scss">
+<style>
   aside,
   section {
     display: inline-block;

@@ -20,7 +20,7 @@
   </fieldset>
 </form>
 
-<style lang="scss">
+<style>
   form {
     fieldset {
       padding: 0.5rem;
@@ -29,11 +29,13 @@
       }
     }
 
-    // Aktivera stilen när du har lagt till motsvarande HTML.
-    // label {
-    // margin-top: 0.5rem;
-    // display: inline-block;
-    // }
+    /* Aktivera stilen när du har lagt till motsvarande HTML. */
+    /*
+    label {
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+    */
 
     input {
       display: block;
@@ -52,22 +54,26 @@
         }
       }
 
-      // Aktivera stilen när du har lagt till motsvarande HTML.
-      // &.missMatch {
-      // background-color: rgb(250, 129, 129);
-      // }
+      /* Aktivera stilen när du har lagt till motsvarande HTML. */
+      /*
+      &.missMatch {
+        background-color: rgb(250, 129, 129);
+      }
+      */
     }
 
     --color: white;
-    // Aktivera stilen när du har lagt till motsvarande HTML.
-    // div {
-    // display: inline-block;
-    // border: 1px solid black;
-    // margin-left: 1rem;
-    // margin-bottom: -0.1rem;
-    // width: 1.1rem;
-    // height: 1.1rem;
-    // background-color: var(--color);
-    // }
+    /* Aktivera stilen när du har lagt till motsvarande HTML. */
+    /*
+    div {
+      display: inline-block;
+      border: 1px solid black;
+      margin-left: 1rem;
+      margin-bottom: -0.1rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      background-color: var(--color);
+    }
+    */
   }
 </style>

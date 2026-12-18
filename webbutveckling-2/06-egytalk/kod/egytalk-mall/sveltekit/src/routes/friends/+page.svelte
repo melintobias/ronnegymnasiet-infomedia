@@ -27,7 +27,7 @@
   </ul>
 </section>
 
-<style lang="scss">
+<style>
   section {
     max-width: 540px;
   }

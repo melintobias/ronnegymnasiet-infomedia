@@ -18,7 +18,7 @@
   <p>Kontakt: Mitt Namn<br />&lt;mitt.namn@engelholm.se&gt;</p>
 </footer>
 
-<style lang="scss">
+<style>
   footer {
     box-sizing: border-box;
     display: flex;

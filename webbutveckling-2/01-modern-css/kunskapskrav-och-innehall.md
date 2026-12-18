@@ -1,7 +1,7 @@
 ---
-titel: Kunskapskrav och centralt innehåll i Sass
+titel: Kunskapskrav och centralt innehåll i modern CSS
 kurs: webbutveckling-2
-moment: 01-sass
+moment: 01-modern-css
 typ: bedömningsstöd
 författare:
   - namn: Henrik Bygren
@@ -13,9 +13,9 @@ författare:
 taggar: [kunskapskrav, centralt-innehåll, bedömning]
 ---
 
-# Kunskapskrav och centralt innehåll i Sass
+# Kunskapskrav och centralt innehåll i modern CSS
 
-_Webbutveckling 2 · Moment 1 · Sass · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 1 · Modern CSS · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 Momentet behandlar och bedömer följande delar av Webbutveckling nivå 2 (WEBB2000X) i Gy25. 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=3) innehåller nivåns hela centrala innehåll och betygskriterier.
 

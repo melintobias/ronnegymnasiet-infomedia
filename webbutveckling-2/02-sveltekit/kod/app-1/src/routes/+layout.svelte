@@ -2,7 +2,7 @@
   import favicon from "#lib/assets/favicon.svg";
   import Footer from "#lib/components/Footer.svelte";
   import Header from "#lib/components/Header.svelte";
-  import "#lib/global.scss";
+  import "#lib/global.css";
 
   let { children } = $props();
 </script>

@@ -27,20 +27,24 @@
   <!-- Rendera flödet för alla användare -->
 </section>
 
-<style lang="scss">
+<style>
   section {
     max-width: 540px;
 
-    // Aktivera stilen när du har lagt till motsvarande HTML.
-    // hr {
-    // margin-bottom: 16px;
-    // margin-top: 8px;
-    // }
+    /* Aktivera stilen när du har lagt till motsvarande HTML. */
+    /*
+    hr {
+      margin-bottom: 16px;
+      margin-top: 8px;
+    }
+    */
 
-    // Aktivera stilen när du har lagt till motsvarande HTML.
-    // div {
-    // border-left: 2px solid green;
-    // padding-left: 4px;
-    // }
+    /* Aktivera stilen när du har lagt till motsvarande HTML. */
+    /*
+    div {
+      border-left: 2px solid green;
+      padding-left: 4px;
+    }
+    */
   }
 </style>

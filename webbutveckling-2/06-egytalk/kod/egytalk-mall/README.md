@@ -16,7 +16,7 @@ Kör `docker compose logs -f node` i mallens rotkatalog om du behöver se loggen
 
 - `sveltekit/src/routes/` innehåller sidorna och `sveltekit/src/lib/components/` innehåller komponenterna.
 - `www/public/api/` innehåller PHP-endpoints och `www/model/DbEgyTalk.php` hanterar databasåtkomsten.
-- Kommentarerna i koden markerar de delar du fyller i som elev. I några komponenter kan du aktivera de förberedda SCSS-reglerna när tillhörande HTML har lagts till.
+- Kommentarerna i koden markerar de delar du fyller i som elev. I några komponenter kan du aktivera de förberedda CSS-reglerna när tillhörande HTML har lagts till.
 - För att behålla inloggningen mellan sidor fyller du i `getUserFromUid()` i databasmodellen. API:t använder metoden när det redan finns ett användar-ID i sessionen.
 
 ## Ändringar från originalet

@@ -13,7 +13,7 @@
   <button onclick={() => goto("/login")}>Logga In</button>
 </section>
 
-<style lang="scss">
+<style>
   aside,
   section {
     display: inline-block;

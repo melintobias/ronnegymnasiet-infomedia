@@ -10,7 +10,7 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
-taggar: [sveltekit, npm, scss, alias, snabbguide]
+taggar: [sveltekit, npm, css, alias, snabbguide]
 ---
 
 # Snabbguide till SvelteKit
@@ -35,20 +35,14 @@ En kort sammanfattning av hur du startar ett nytt SvelteKit-projekt. Stegen för
    npx sv create
    ```
 
-2. Installera stöd för SCSS:
+2. Skapa filen `global.css` i katalogen `src/lib` och lägg till en regel, till exempel för `h1`.
 
-   ```sh
-   npm install -D sass-embedded
-   ```
-
-3. Skapa filen `global.scss` i katalogen `src/lib` och lägg till en regel, till exempel för `h1`.
-
-4. Importera `global.scss` i `src/routes/+layout.svelte`. Den nya raden är markerad med en kommentar:
+3. Importera `global.css` i `src/routes/+layout.svelte`. Den nya raden är markerad med en kommentar:
 
    ```svelte
    <script>
      import favicon from "#lib/assets/favicon.svg";
-     import "#lib/global.scss"; // Ny rad
+     import "#lib/global.css"; // Ny rad
 
      let { children } = $props();
    </script>
@@ -60,13 +54,13 @@ En kort sammanfattning av hur du startar ett nytt SvelteKit-projekt. Stegen för
    {@render children()}
    ```
 
-5. Installera Node-adaptern om applikationen ska kunna köras fristående, till exempel på en server. Det kan du lika gärna göra senare.
+4. Installera Node-adaptern om applikationen ska kunna köras fristående, till exempel på en server. Det kan du lika gärna göra senare.
 
    ```sh
    npm install -D @sveltejs/adapter-node
    ```
 
-6. Öppna `vite.config.js` och byt `adapter-auto` mot `adapter-node` på första raden. Gör det bara om du har installerat Node-adaptern.
+5. Öppna `vite.config.js` och byt `adapter-auto` mot `adapter-node` på första raden. Gör det bara om du har installerat Node-adaptern.
 
    ```js
    import adapter from "@sveltejs/adapter-node"; // Var adapter-auto
@@ -124,13 +118,13 @@ Därefter startar du appen med `node build/index.js` som ovan.
 SvelteKit-mallen har aliaset `#lib`, som pekar på katalogen `src/lib`. Det underlättar arbetet. I stället för en relativ sökväg som
 
 ```js
-import "../../lib/scss/global.scss";
+import "../../lib/css/global.css";
 ```
 
 kan du skriva
 
 ```js
-import "#lib/scss/global.scss";
+import "#lib/css/global.css";
 ```
 
 Sökvägen blir densamma var filen som importerar den ligger. Det gör det också enklare att flytta filer.
@@ -161,7 +155,7 @@ import Nav from "#components/Nav.svelte";
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^versioner]: Filmen visar SvelteKit 2, där aliaset hette `$lib` och konfigurationen låg i `svelte.config.js`. Se 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+[^versioner]: Filmen visar SvelteKit 2, där aliaset hette `$lib` och konfigurationen låg i `svelte.config.js`. Filmen installerar också stöd för SCSS. Det behövs inte, eftersom kursen använder vanlig CSS. Se 📖 [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
 
 [^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. `sv create` frågar vilken pakethanterare du vill använda. Se 📖⭐ [Svelte CLI: sv create](https://svelte.dev/docs/cli/sv-create). Kursen använder npm eftersom det följer med Node.js.
 
