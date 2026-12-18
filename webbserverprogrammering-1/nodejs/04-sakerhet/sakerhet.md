@@ -240,7 +240,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^installera]: `npm install` lägger till paketet i `www/package.json`. Containern kör `npm install` vid varje start, så paketet följer med projektet. bcrypt har färdigbyggda versioner för Alpine Linux, som containern `node:lts-alpine` bygger på. Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
-[^hash]: I originalet saknades tecknen `$` i hashen. En bcrypt-hash börjar med `$2b$` följt av kostnadsfaktorn, här `10$`, och är 60 tecken lång.
+[^hash]: En bcrypt-hash börjar med `$2b$` följt av kostnadsfaktorn, här `10$`, och är 60 tecken lång.
 
 [^cookie]: express-session sätter `httpOnly: true` som standard, medan `sameSite` saknas om du inte anger det. Exemplet med inställningarna är tillagt här. Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
 
@@ -248,6 +248,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^timing]: Jämförelsen med `!==` avbryts vid första tecknet som skiljer sig, så tiden avslöjar i teorin hur stor del av token som stämmer. I produktion jämförs hemliga värden därför med `crypto.timingSafeEqual()`, som tar lika lång tid oavsett var skillnaden finns. Funktionen kräver två buffertar med samma längd, så kontrollera längden först. Se 📖 [`crypto.timingSafeEqual()`](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b).
 
-[^traversal]: Originalet visade anropet `?vy=../../.env`. `res.render()` lägger till `.ejs` när filnamnet saknar ändelse och kan därför bara visa `.ejs`-filer, till exempel `hemlig.ejs` utanför `views/`. En route som läser filer med `fs.readFile()` eller `res.sendFile()` utifrån parametern kan däremot lämna ut `.env` eller `/etc/passwd`.
+[^traversal]: `res.render()` lägger till `.ejs` när filnamnet saknar ändelse och kan därför bara visa `.ejs`-filer, till exempel `hemlig.ejs` utanför `views/`. En route som läser filer med `fs.readFile()` eller `res.sendFile()` utifrån parametern kan däremot lämna ut `.env` eller `/etc/passwd`.
 
 [^lag]: Dataintrång är ett brott enligt 4 kap. 9 c § brottsbalken. Se 🌐 [brottsbalken på riksdagen.se](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/brottsbalk-1962700_sfs-1962-700/).

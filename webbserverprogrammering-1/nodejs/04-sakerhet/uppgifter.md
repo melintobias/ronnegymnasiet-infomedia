@@ -106,6 +106,6 @@ Skriv ut den inloggades användarnamn i EJS-mallen med `<%= user %>`.
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^hash]: I originalet saknades det inledande `$` i hashen. En bcrypt-hash börjar med `$2b$`.
+[^hash]: En bcrypt-hash börjar med `$2b$`.
 
-[^skiss]: I originalet saknades måsvingen som avslutar `else`-blocket. Villkoret är tillfälligt `false`, så att skissen är giltig JavaScript innan du fyller i den.
+[^skiss]: Villkoret är tillfälligt `false`, så att skissen är giltig JavaScript innan du fyller i den.
