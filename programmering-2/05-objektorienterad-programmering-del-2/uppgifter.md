@@ -77,4 +77,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Ellipsens omkrets i NIST:s Digital Library of Mathematical Functions](https://dlmf.nist.gov/19.9.E10) beskriver Ramanujans approximation och en korrektion för mycket avlånga ellipser.
 
-[^ellips]: Formeln i originalets export var ofullständig. Approximationen här ger cirkelns vanliga omkrets när halvaxlarna är lika långa.
+[^ellips]: Approximationen här ger cirkelns vanliga omkrets när halvaxlarna är lika långa.
