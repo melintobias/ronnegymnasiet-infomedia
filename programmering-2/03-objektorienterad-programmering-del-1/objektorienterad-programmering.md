@@ -708,7 +708,7 @@ public static double getTotalPrice(double unitPrice, double quantity) {
 
 ### Skriv kod som går att testa
 
-Kod är testbar när du kan köra en liten del för sig och jämföra resultatet med ett förväntat värde. Det går inte med en metod som både räknar och skriver ut, eftersom resultatet bara syns på skärmen:
+Kod är testbar när du kan köra en liten del för sig och jämföra resultatet med ett förväntat värde. Det är svårare med en metod som både räknar och skriver ut, eftersom testet då måste fånga upp och tolka utskriften:
 
 ```java
 public static void printAverage(double a, double b) {
