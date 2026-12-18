@@ -9,15 +9,15 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, spelprogrammering, selektion, kollisionshantering]
 ---
 
 # Miniprojekt 2
 
-_Programmering 1 · Moment 2 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 2 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
-**Projektet bygger vidare på [Miniprojekt 1.1](../01-introduktion/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen 💻 [kod/miniprojekt-1](../01-introduktion/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+**Projektet bygger vidare på [Miniprojekt 1.1](../01-introduktion/miniprojekt-1-1.md), och nu ska spelet förbättras. Har du inte importerat projektet finns det i mappen 💻 [kod/miniprojekt-1](../01-introduktion/kod/miniprojekt-1/). Instruktioner finns i Miniprojekt 1.1.** Fortsätt i samma repo och gör en commit när en uppgift fungerar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Programmet
 
