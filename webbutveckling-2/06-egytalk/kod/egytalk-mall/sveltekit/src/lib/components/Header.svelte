@@ -27,10 +27,10 @@
 
     h1 {
       display: inline-block;
-      font-family: saker, Arial;
+      font-family: amatic, Arial;
       letter-spacing: 3px;
-      font-size: 2.6rem;
-      margin-top: 1.8rem;
+      font-size: 3.6rem;
+      margin-top: 1rem;
       margin-left: 2.5rem;
     }
 

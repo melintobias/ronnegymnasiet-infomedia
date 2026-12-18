@@ -18,3 +18,7 @@ Kör `docker compose logs -f node` i mallens rotkatalog om du behöver se loggen
 - `www/public/api/` innehåller PHP-endpoints och `www/model/DbEgyTalk.php` hanterar databasåtkomsten.
 - Kommentarerna i koden markerar de delar du fyller i som elev. I några komponenter kan du aktivera de förberedda SCSS-reglerna när tillhörande HTML har lagts till.
 - För att behålla inloggningen mellan sidor fyller du i `getUserFromUid()` i databasmodellen. API:t använder metoden när det redan finns ett användar-ID i sessionen.
+
+## Ändringar från originalet
+
+- Typsnittet Saker Sans saknade känd licens. Det är ersatt av 🌐 [Amatic SC](https://fonts.google.com/specimen/Amatic+SC), som har den öppna licensen SIL Open Font License. Licensen finns i `sveltekit/static/fonts/OFL.txt`. Rubrikerna är större, eftersom Amatic SC är ett smalare typsnitt.
