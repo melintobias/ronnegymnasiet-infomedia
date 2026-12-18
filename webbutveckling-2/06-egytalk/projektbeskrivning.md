@@ -37,7 +37,7 @@ Använd asynkrona anrop för att hämta eller skicka data utan att ladda om hela
 
 ## Bedömning vid muntlig redovisning
 
-Visa hur lösningen fungerar, förklara dina teknikval och resonera om kodens styrkor, svagheter och möjliga förbättringar. Beskriv hur du planerade arbetet och vilka tester du gjorde. Projektet bedöms mot betygskriterierna för Webbutveckling nivå 2 (WEBB2000X).[^kursplan] Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
+Visa hur lösningen fungerar, förklara dina teknikval och resonera om kodens styrkor, svagheter och möjliga förbättringar. Beskriv hur du planerade arbetet och vilka tester du gjorde. Projektet bedöms mot betygskriterierna för Webbutveckling nivå 2 (WEBB2000X). Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 ## Läs mer
 
@@ -53,5 +53,3 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 🌐 [OMDb API](https://www.omdbapi.com/). API:et ger åtkomst till filmdata och kräver en nyckel.
 - 🌐 [NASA Open APIs](https://api.nasa.gov/). NASA samlar flera API:er och beskriver hur du hämtar en nyckel.
 - 🌐 [RapidAPI](https://rapidapi.com/). Katalogen samlar API:er från olika leverantörer med egna villkor.
-
-[^kursplan]: Tidigare sammanfattade en tabell originalets bedömningsstöd, som byggde på kursen Webbutveckling 2 i Gy11, Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). I bedömningsstödet var kraven på dokumentation efter genomfört arbete och delen om DOM-skript, interaktiv grafik och animation överstrukna för projektet.
