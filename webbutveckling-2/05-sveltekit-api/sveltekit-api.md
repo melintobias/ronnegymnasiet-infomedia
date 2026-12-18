@@ -39,7 +39,7 @@ World-API:et svarar med uppgifter från exempeldatabasen World. Bland annat är 
 
 Landsposten har bland annat fälten `Name`, `LocalName`, `Population`, `SurfaceArea`, `Code` och `Code2`. `Code` används för att slå upp städer, medan `Code2` används för att matcha landets flagga med en WebP-fil. Exempelprojektets 💻 [CountryList.svelte](kod/api-world/src/lib/CountryList.svelte) använder landets `Code` som nyckel i en `each`-loop och visar en flagga när motsvarande bildfil finns. 💻 [Projektets instruktioner](kod/api-world/README.md#flaggor) visar var bilderna ska ligga.
 
-![Ett landkort i originalversionen av API World med namn, flagga, landskod, folkmängd och yta.](../.img/05-sveltekit-api/sveltekit-api-landkort.png)
+![Ett landkort i API World med namn, flagga, landskod, folkmängd och yta.](../.img/05-sveltekit-api/sveltekit-api-landkort.png)
 
 ### Visa en lista med await-block
 
