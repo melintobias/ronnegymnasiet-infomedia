@@ -35,7 +35,7 @@ Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande
 ## Digital tillgänglighet
 
 1. Vilka tillgänglighetslagar kan gälla för en kommuns webbplats respektive för en webbutik som säljer till konsumenter? Ta upp vilken roll WCAG har.
-2. Ge exempel på en brist som du hittade när du granskade din webbplats i [miniprojekt 2](../04-responsiv-webbdesign/miniprojekt-2.md#granska-tillgängligheten). Vem kan den stänga ute?
+2. Ge exempel på en brist som du hittade när du granskade din webbplats i [miniprojekt 2](../04-responsiv-webbdesign/miniprojekt-2.md#granska-tillgängligheten). Hittade du ingen brist väljer du en som kunde ha funnits. Vem kan bristen stänga ute?
 
 🌐 [PTS om tillgänglighetslagen](https://pts.se/digital-inkludering/lagen-om-vissa-produkters-och-tjansters-tillganglighet/vanliga-fragor-och-svar-om-tillganglighetslagen/) och 🌐 [Digg om DOS-lagen](https://www.digg.se/analys-och-uppfoljning/lagen-om-tillganglighet-till-digital-offentlig-service-dos-lagen).
 
