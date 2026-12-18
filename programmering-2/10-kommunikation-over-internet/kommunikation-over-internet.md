@@ -561,22 +561,21 @@ classDiagram
         -socket : Socket
         -in : BufferedReader
         -out : PrintWriter
-        -playerMap : HashMap~Integer, Player~$
-        -newPlayerID : int
+        -playerMap : HashMap~Integer, PlayerThread~$
+        -newPlayerID : int$
         -quit : boolean
         +PlayerThread(Socket)
-        +notifyAllClients(Command)
-        +notifyMyClient(Command)
-        +exeCommand()
-        +getPrintWriter() PrintWriter
-        +run()
+        +notifyMyClient(Command, String)
+        +notifyAllClients(Command, String)
         +closeConnection()
+        +run()
+        +exeCommand(String)
         +toString() String
     }
     class Player {
         -playerID : int
-        -xPos : int
-        -yPos : int
+        -xPos : double
+        -yPos : double
         -health : int
         -area : Rectangle
         +Player(int, int, int, int)
@@ -594,8 +593,6 @@ classDiagram
     PlayerThread "1" --o "0..n" PlayerThread
     PlayerThread --* "1" Player
 ```
-
-Diagrammet visar originalets klasser. Koden nedan skiljer sig på några punkter, som fotnoterna beskriver.
 
 - **`GameServer`** är i stort sett samma som servern ovan. Den väntar på klienter som vill ansluta och skapar en ny tråd, `PlayerThread`, för varje klient.
 - **`Player`** är modellen för en spelare. `PlayerThread` skapar en instans för varje klient som ansluter.
