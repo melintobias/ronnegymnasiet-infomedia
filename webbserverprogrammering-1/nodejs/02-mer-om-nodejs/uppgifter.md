@@ -44,7 +44,7 @@ Använd `.toFixed(1)` för att undvika avrundningsfel med decimaltal i JavaScrip
 
 ### Uppgift 2 · Skriv ut en array
 
-Skriv ut innehållet i arrayen nedan på en `.ejs`-sida.[^numrering]
+Skriv ut innehållet i arrayen nedan på en `.ejs`-sida.
 
 ```js
 const personArray = ['Henrik', 'Lisa', 'Jan', 'Eva'];
@@ -127,9 +127,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^flyttal]: Datorn lagrar decimaltal binärt, så 0.1 kan inte lagras exakt. Om du lägger ihop 0.1 flera gånger kan du till exempel få 1.2000000000000002. Se 📖 [`toFixed()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed).
 
-[^numrering]: Uppgiften var numrerad som uppgift 1 i originalet.
-
-[^snedstreck]: Originalet tog även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
+[^snedstreck]: Äldre kod tar ofta även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
 
 [^losenord]: Tidigare skulle även lösenordet skrivas ut. Ett lösenord ska aldrig visas eller sparas i klartext.
 

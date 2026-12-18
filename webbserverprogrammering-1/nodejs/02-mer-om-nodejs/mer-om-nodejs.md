@@ -135,7 +135,7 @@ Looparna i JavaScript fungerar som i Java och de flesta andra språk.
 
 ### for-loop i EJS
 
-När du skriver villkor eller loopar i EJS stänger du ofta `<% ... %>` för att kunna skriva vanliga HTML-element. Sedan skriver du ut värden med `<%= ... %>` och öppnar en ny `<% ... %>` för att stänga måsvingen (`}`):[^for]
+När du skriver villkor eller loopar i EJS stänger du ofta `<% ... %>` för att kunna skriva vanliga HTML-element. Sedan skriver du ut värden med `<%= ... %>` och öppnar en ny `<% ... %>` för att stänga måsvingen (`}`):
 
 ```ejs
 <p>
@@ -526,27 +526,25 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [JavaScript-moduler på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) beskriver `import` och `export`.
 - 📖 [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api) beskriver hur du läser och skriver filer.
 
-[^ascii]: Originalet angav 127 tecken. Med 7 bitar finns 2⁷ = 128 koder, 0–127, varav 33 är styrtecken.
+[^ascii]: Med 7 bitar finns 2⁷ = 128 koder, 0–127, varav 33 är styrtecken.
 
-[^unicode]: Originalet angav mer än 100 000 tecken. Unicode 17.0 från 2025 omfattar drygt 159 000 tecken. Se 📖 [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/).
+[^unicode]: Unicode 17.0 från 2025 omfattar drygt 159 000 tecken. Se 📖 [Unicode 17.0.0](https://www.unicode.org/versions/Unicode17.0.0/).
 
 [^utf16]: JavaScript lagrar strängar internt som UTF-16, och `length` räknar UTF-16-enheter. Det ger rätt antal för å, ä och ö, men till exempel en emoji räknas som 2. Node.js använder UTF-8 när text läses och skrivs. Se 📖 [`String.length` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).
 
 [^php-byte]: Tidigare stod det att PHP skapades före UTF-8. UTF-8 togs fram 1992 och PHP 1994, men PHP:s strängfunktioner räknar byte. Se 📖 [`strlen()`](https://www.php.net/manual/en/function.strlen.php), 📖 [History of PHP](https://www.php.net/manual/en/history.php.php) och 📖 [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629).
 
-[^for]: Exemplet med `for`-loopen saknades i originalet och är tillagt här.
-
 [^require]: `require()` hör till det äldre modulsystemet CommonJS. Se 📖 [Modules: ECMAScript modules](https://nodejs.org/api/esm.html).
 
-[^konsol]: Originalet hänvisade till fliken Console under Inspektera i webbläsaren. Där syns bara utskrifter från JavaScript som körs i webbläsaren.
+[^konsol]: I fliken Console under Inspektera i webbläsaren syns bara utskrifter från JavaScript som körs i webbläsaren.
 
-[^values]: Originalet loopade direkt över objektet med `for (const value of property)`. Vanliga objekt går inte att loopa igenom med `for...of`, och koden ger felet `property is not iterable`. Se 📖 [`Object.values()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values).
+[^values]: Vanliga objekt går inte att loopa igenom med `for...of`, och koden ger felet `property is not iterable`. Se 📖 [`Object.values()` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values).
 
 [^likhet]: `==` omvandlar datatyperna innan jämförelsen, så `'5' == 5` är sant. Se 📖 [Equality comparisons and sameness på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness).
 
 [^rensa]: Att ta bort taggar räcker inte som enda skydd mot XSS. Skriv alltid ut användardata med `<%= %>`. Se 📖 [OWASP:s vägledning om XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
 
-[^snedstreck]: Originalet tog även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
+[^snedstreck]: Äldre kod tar ofta även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
 
 [^losenord]: Exemplen sparar lösenord i klartext för att visa hur objekt och filer fungerar. I riktiga applikationer sparas bara hashade lösenord. Det tas upp i moment 4.
 
