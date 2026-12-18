@@ -19,7 +19,7 @@ _Programmering 2 · Moment 6 · Spelprogrammering del 2 · Bedömningsstöd · [
 
 ## Förmågor
 
-Du skriver och testar en spelloop som tar emot inmatning, uppdaterar spelfigurerna och ritar den nya spelbilden. Du använder en abstrakt klass och arv för att dela gemensam kod mellan figurerna. Med en generisk lista kan du uppdatera och rita olika slags figurer via samma typ. Vid redovisningen förklarar du hur rörelsehastighet, förfluten tid och bildfrekvens hänger ihop.[^gy11]
+Du skriver och testar en spelloop som tar emot inmatning, uppdaterar spelfigurerna och ritar den nya spelbilden. Du använder en abstrakt klass och arv för att dela gemensam kod mellan figurerna. Med en generisk lista kan du uppdatera och rita olika slags figurer via samma typ. Vid redovisningen förklarar du hur rörelsehastighet, förfluten tid och bildfrekvens hänger ihop.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -39,4 +39,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^betygskriterier]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).

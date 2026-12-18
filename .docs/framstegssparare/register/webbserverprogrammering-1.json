@@ -848,7 +848,7 @@
                 },
                 {
                   "id": "webbserverprogrammering-1/php/00-introduktion/introduktion-till-php-och-docker/kunskapskrav-for-kursen",
-                  "titel": "Kunskapskrav för kursen",
+                  "titel": "Betygskriterier för kursen",
                   "typ": "Hänvisning",
                   "hänvisning": "webbserverprogrammering-1/php/00-introduktion/kunskapskrav-for-kursen"
                 },
@@ -999,7 +999,7 @@
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/kunskapskrav-for-kursen",
-              "titel": "Kunskapskrav för kursen",
+              "titel": "Betygskriterier för kursen",
               "typ": "Resurs",
               "läge": "länkad",
               "källor": [
@@ -1020,7 +1020,7 @@
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
               ],
-              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument, som återgav Gy11."
+              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/centralt-innehall",
@@ -1045,7 +1045,7 @@
                   "fil": "webbserverprogrammering-1/php/00-introduktion/php-och-docker.md"
                 }
               ],
-              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument, som återgav Gy11."
+              "anteckning": "Kursmaterialet länkar till Skolverkets ämnesplan i stället för originalets Google-dokument."
             },
             {
               "id": "webbserverprogrammering-1/php/00-introduktion/kursplanering-for-webbutveckling-1",

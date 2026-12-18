@@ -19,7 +19,7 @@ _Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Bedömnin
 
 ## Förmågor
 
-Du läser och ritar klassdiagram som visar hur klasser samarbetar. Du använder diagrammet för att förklara arv, ägarskap och beroenden i ett program. I Java utvecklar och testar du en generisk klass med olika typargument och förklarar hur typkontroll och dynamisk bindning används.[^gy11]
+Du läser och ritar klassdiagram som visar hur klasser samarbetar. Du använder diagrammet för att förklara arv, ägarskap och beroenden i ett program. I Java utvecklar och testar du en generisk klass med olika typargument och förklarar hur typkontroll och dynamisk bindning används.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -39,4 +39,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^betygskriterier]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).

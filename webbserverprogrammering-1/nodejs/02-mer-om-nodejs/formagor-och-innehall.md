@@ -17,7 +17,7 @@ taggar: [nodejs, express, ejs, teckenkodning, moduler, säkerhet, bedömning]
 
 _Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Bedömningsstödet kopplar [genomgången](mer-om-nodejs.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] Momentet handlar om JavaScript, Express och EJS med teckenkodning, moduler och säkerhet. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
+Bedömningsstödet kopplar [genomgången](mer-om-nodejs.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Momentet handlar om JavaScript, Express och EJS med teckenkodning, moduler och säkerhet. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet
 
@@ -47,5 +47,3 @@ Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskrive
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^gy11]: Började du gymnasiet före den 1 juli 2025 läser du kursen Webbserverprogrammering 1 (WESWEB01) enligt Gy11. Då gäller det centrala innehållet och betygskriterierna i 🌐 [den äldre ämnesplanen](https://syllabuswebb.skolverket.se/subject/WES/2/pdf).

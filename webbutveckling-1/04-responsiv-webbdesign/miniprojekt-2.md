@@ -41,12 +41,10 @@ Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
 
 ## Bedömning
 
-Miniprojektet bedöms mot betygskriterierna för Webbutveckling nivå 1 (WEBB1000X).[^gy11] Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
+Miniprojektet bedöms mot betygskriterierna för Webbutveckling nivå 1 (WEBB1000X). Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^gy11]: Tidigare utgick bedömningen från en matris med kunskapskraven för kursen Webbutveckling 1 (WEUWEB01) i den äldre ämnesplanen, Skolverket, 🌐 [SKOLFS 2017:51](https://skolfs.skolverket.se/api/document/GRUNDFORFATTNING/2017:51/pdf). Delarna om webbens historia och påverkan på samhället bedömdes inte i miniprojektet.

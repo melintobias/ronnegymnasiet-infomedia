@@ -19,7 +19,7 @@ _Programmering 2 · Moment 2 · Spelprogrammering del 1 · Bedömningsstöd · [
 
 ## Förmågor
 
-I momentet tränar du på att skriva strukturerad och kommenterad kod med konsekvent kodstil och tydliga namn. Du bygger ett enkelt interaktivt spel med klasser, ett gränssnitt och en generisk samlingsklass, och du anpassar spelet efter användaren och spelfönstrets storlek. Du felsöker också syntaxfel, körtidsfel och logiska fel i din kod.[^gy11]
+I momentet tränar du på att skriva strukturerad och kommenterad kod med konsekvent kodstil och tydliga namn. Du bygger ett enkelt interaktivt spel med klasser, ett gränssnitt och en generisk samlingsklass, och du anpassar spelet efter användaren och spelfönstrets storlek. Du felsöker också syntaxfel, körtidsfel och logiska fel i din kod.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -39,4 +39,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^betygskriterier]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).

@@ -19,7 +19,7 @@ _Programmering 2 · Moment 10 · Kommunikation över internet · Bedömningsstö
 
 ## Förmågor
 
-Du skapar program som kommunicerar över internet med socketar och ett eget protokoll. Du delar upp en klient och en server i klasser utifrån ett klassdiagram och använder arv, överlagring och generiska samlingar som `HashMap`. Du använder trådar och synkronisering och hanterar undantag när anslutningen bryts. Du felsöker program som körs på flera datorer samtidigt och värderar hur väl spelet fungerar, till exempel om TCP eller UDP passar bäst.[^gy11]
+Du skapar program som kommunicerar över internet med socketar och ett eget protokoll. Du delar upp en klient och en server i klasser utifrån ett klassdiagram och använder arv, överlagring och generiska samlingar som `HashMap`. Du använder trådar och synkronisering och hanterar undantag när anslutningen bryts. Du felsöker program som körs på flera datorer samtidigt och värderar hur väl spelet fungerar, till exempel om TCP eller UDP passar bäst.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -42,4 +42,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^betygskriterier]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
