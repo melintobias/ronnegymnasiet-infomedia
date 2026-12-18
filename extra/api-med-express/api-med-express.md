@@ -1328,4 +1328,4 @@ Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer
 
 [^cookie]: Tidigare skapades cookien med funktionen `serialize()` i paketet `cookie` och skickades med `res.setHeader('Set-Cookie', ...)`. Cookien lästes med `parse(req.headers.cookie)`. Express inbyggda `res.cookie()` och `res.clearCookie()` tillsammans med `cookie-parser` gör samma sak med mindre kod. Se 📖 [`res.cookie()`](https://expressjs.com/en/5x/api/response/#rescookie) och 📖 [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
 
-[^world-db]: Originalet hämtade en kopia av databasen från data.egyweb.se och skapade först en tom databas `world`. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
+[^world-db]: Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
