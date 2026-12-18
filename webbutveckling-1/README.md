@@ -24,8 +24,8 @@ Planeringen gäller från höstterminen 2026 till vårterminen 2027.
 | 8 | *Sportlov* |  |
 | 9–13 | **[Moment 6 · DOM och JavaScript](06-javascript/README.md)**<br>[DOM och JavaScript](06-javascript/dom-och-javascript.md)<br>[Uppgifter](06-javascript/uppgifter.md)<br>[Extrauppgifter](06-javascript/extrauppgifter.md)<br>[Förmågor och innehåll](06-javascript/formagor-och-innehall.md) | 🎞️ [JavaScript och DOM introduktion](https://youtu.be/BuRAzVTySSs)<br>🎞️ [Praktisk JavaScript 1, Funktioner](https://youtu.be/cGwtrT4RTlE)<br>🎞️ [Praktisk JavaScript 2, DOM](https://youtu.be/Q_q3p4p-Ywg)<br>🎞️ [Praktisk JavaScript 3, Händelselyssnare](https://youtu.be/7TFl8qlUtuE)<br>🎞️ [Praktisk JavaScript 3, Bildvisare](https://youtu.be/GZfYuJ4o-n0)<br>🎞️ [Praktisk JavaScript 4, Formulär](https://youtu.be/fVACfq265L4) |
 | 12 | *Påsklov* |  |
-| 14–20 | **[Moment 7 · Miniprojekt 3](07-miniprojekt-3/README.md)**<br>[Miniprojekt 3 – kalkylator](07-miniprojekt-3/miniprojekt-3.md)<br>Prov i JavaScript (datum enligt överenskommelse) | 🎞️ [Beskrivning av miniprojektet som PWA](https://youtu.be/5euEH5anvP8) |
-| 21–22 | **[Moment 8 · Lagar och bestämmelser](08-lagar-och-bestammelser/README.md)**<br>[Lagar och bestämmelser](08-lagar-och-bestammelser/lagar-och-bestammelser.md)<br>[Uppgifter](08-lagar-och-bestammelser/uppgifter.md)<br>[Förmågor och innehåll](08-lagar-och-bestammelser/formagor-och-innehall.md) |  |
+| 14–19 | **[Moment 7 · Miniprojekt 3](07-miniprojekt-3/README.md)**<br>[Miniprojekt 3 – kalkylator](07-miniprojekt-3/miniprojekt-3.md)<br>Prov i JavaScript (datum enligt överenskommelse) | 🎞️ [Beskrivning av miniprojektet som PWA](https://youtu.be/5euEH5anvP8) |
+| 20 | **[Moment 8 · Lagar och bestämmelser](08-lagar-och-bestammelser/README.md)**<br>[Lagar och bestämmelser](08-lagar-och-bestammelser/lagar-och-bestammelser.md)<br>[Uppgifter](08-lagar-och-bestammelser/uppgifter.md)<br>[Förmågor och innehåll](08-lagar-och-bestammelser/formagor-och-innehall.md) |  |
 | 21–22 | *Redovisningar och betyg*<br>Prov i terminologi och begrepp, moment 1–8 |  |
 
 ## Läs mer
