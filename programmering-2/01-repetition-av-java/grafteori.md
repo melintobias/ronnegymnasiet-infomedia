@@ -476,6 +476,10 @@ Skriv metoden `shortestPath(T from, T to)`, som hittar kortaste vägen mellan tv
 
 Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 
+<table>
+<tr>
+<td valign="top">
+
 | Nod | Koordinat |
 | :-: | --- |
 | A | (5, 10) |
@@ -490,6 +494,9 @@ Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 | J | (9, 8) |
 | K | (6, 3) |
 | L | (7, 6) |
+
+</td>
+<td valign="top">
 
 | Båge | Mellan | Längd |
 | :-: | :-: | :-: |
@@ -509,6 +516,10 @@ Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 | n | I–E | 2 |
 | o | E–L | 1 |
 | p | L–J | 3 |
+
+</td>
+</tr>
+</table>
 
 Koordinatsystemet visar noderna A till L på sina koordinater och de oriktade bågarna a till p mellan dem.
 
