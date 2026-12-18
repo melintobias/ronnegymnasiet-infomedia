@@ -1,7 +1,7 @@
 ---
 titel: Förmågor och innehåll för lagar och bestämmelser
 kurs: webbutveckling-1
-moment: 07-lagar-och-bestammelser
+moment: 08-lagar-och-bestammelser
 typ: bedömningsstöd
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [upphovsrätt, personuppgifter, etik]
 
 # Förmågor och innehåll för lagar och bestämmelser
 
-_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Förmågor
 

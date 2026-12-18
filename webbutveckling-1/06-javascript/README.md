@@ -8,7 +8,6 @@ _Webbutveckling 1 · Moment 6 · DOM och JavaScript_
 - [Uppgifter om DOM och JavaScript](uppgifter.md) (uppgift)
 - [Extrauppgifter om DOM och JavaScript](extrauppgifter.md) (uppgift)
 - [Förmågor och innehåll för DOM och JavaScript](formagor-och-innehall.md) (bedömningsstöd)
-- [Miniprojekt 3: Kalkylator](miniprojekt-3.md) (uppgift)
 
 ## Läs mer
 
@@ -27,4 +26,3 @@ _Webbutveckling 1 · Moment 6 · DOM och JavaScript_
 - 💻 [dynamisk-meny](kod/dynamisk-meny/index.html) visar och döljer en meny med en knapp.
 - 💻 [bildvisare](kod/bildvisare/index.html) är bildvisaren med exempelbilder.
 - 💻 [kalkylator-formular](kod/kalkylator-formular/index.html) är formuläret som adderar två tal, med felet som rättas i uppgift 6.
-- 💻 [wu-1-calculator-app](kod/wu-1-calculator-app/README.md) är startmallen till kalkylatorn i miniprojekt 3.

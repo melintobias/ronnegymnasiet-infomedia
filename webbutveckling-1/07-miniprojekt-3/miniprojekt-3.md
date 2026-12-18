@@ -1,7 +1,7 @@
 ---
 titel: "Miniprojekt 3: Kalkylator"
 kurs: webbutveckling-1
-moment: 06-javascript
+moment: 07-miniprojekt-3
 typ: uppgift
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [javascript, css, responsiv-design, pwa, git, miniprojekt]
 
 # Miniprojekt 3: Kalkylator
 
-_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 7 · Miniprojekt 3 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Välj projekt
 
@@ -29,7 +29,7 @@ Du redovisar all kod och visar att du förstår den. Fokus ligger på den kod du
 
 Bygg en miniräknare som i första hand är anpassad för mobilen. Den ska även fungera på en vanlig dator.
 
-![Kalkylatorn i mobilläge. Överst finns en svart display med gröna siffror. Under den finns knapparna 0–9, decimalkomma, de fyra räknesätten, likhetstecken och en bred CLEAR-knapp längst ned.](../.img/06-javascript/miniprojekt-3-kalkylator.png)
+![Kalkylatorn i mobilläge. Överst finns en svart display med gröna siffror. Under den finns knapparna 0–9, decimalkomma, de fyra räknesätten, likhetstecken och en bred CLEAR-knapp längst ned.](../.img/07-miniprojekt-3/miniprojekt-3-kalkylator.png)
 
 - Arbeta enskilt eller i grupp om två. I en grupp om två bör den ena arbeta med CSS och den andra med JavaScript.
 - Utgå från startmallen 💻 [wu-1-calculator-app](kod/wu-1-calculator-app/README.md).[^typsnitt] Mallen innehåller också filer för att göra kalkylatorn till en installerbar webbapp (PWA). Dem behöver du först när kalkylatorn är klar.
@@ -100,4 +100,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^android]: Originalet länkade till en guide om att aktivera utvecklarläget på Android. Utvecklaralternativ och USB-felsökning behövs bara om du vill felsöka appen i mobilen från datorns webbläsare; se 📖 [Androids utvecklaralternativ](https://developer.android.com/studio/debug/dev-options) och 🌐 [fjärrfelsökning med Chrome](https://developer.chrome.com/docs/devtools/remote-debugging).
 
-[^gdpr]: Adress och telefonnummer är personuppgifter. [Lagar, bestämmelser och etik](../07-lagar-och-bestammelser/lagar-och-bestammelser.md) tar upp vad som gäller när personuppgifter publiceras.
+[^gdpr]: Adress och telefonnummer är personuppgifter. [Lagar, bestämmelser och etik](../08-lagar-och-bestammelser/lagar-och-bestammelser.md) tar upp vad som gäller när personuppgifter publiceras.

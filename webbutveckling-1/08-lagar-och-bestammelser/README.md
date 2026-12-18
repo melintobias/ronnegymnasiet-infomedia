@@ -1,6 +1,6 @@
 # Lagar och bestämmelser
 
-_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 I momentet arbetar vi med förmågan nedan och kopplar den till kursens centrala innehåll och betygskriterier. Tillsammans bestämmer vi hur vi arbetar för att nå kunskaperna och hur du redovisar dem.
 

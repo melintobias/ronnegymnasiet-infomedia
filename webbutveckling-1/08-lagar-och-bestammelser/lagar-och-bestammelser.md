@@ -1,7 +1,7 @@
 ---
 titel: Lagar, bestämmelser och etik
 kurs: webbutveckling-1
-moment: 07-lagar-och-bestammelser
+moment: 08-lagar-och-bestammelser
 typ: genomgång
 författare:
   - namn: Henrik Bygren
@@ -15,7 +15,7 @@ taggar: [tillgänglighet, gdpr, upphovsrätt, licenser]
 
 # Lagar, bestämmelser och etik
 
-_Webbutveckling 1 · Moment 7 · Lagar och bestämmelser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 När du bygger en webbplats behöver du tänka på vem som kan använda den, vilka personuppgifter den behandlar och vilka rättigheter du har till bilder, text och kod.
 

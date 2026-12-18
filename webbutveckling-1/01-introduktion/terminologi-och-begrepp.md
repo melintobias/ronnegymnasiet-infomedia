@@ -58,9 +58,9 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 - Klientskript, ECMAScript och JavaScript.
 - Händelselyssnare och formulär.
 
-## Moment 7 · Lagar och bestämmelser
+## Moment 8 · Lagar och bestämmelser
 
-Begrepp för momentet finns i [genomgången](../07-lagar-och-bestammelser/lagar-och-bestammelser.md).
+Begrepp för momentet finns i [genomgången](../08-lagar-och-bestammelser/lagar-och-bestammelser.md).
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

@@ -271,6 +271,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 | `mer-om-nodejs` | `node` |
 | `metoder` | `metod` |
 | `miniprojekt-1` | `mini1` |
+| `miniprojekt-3` | `mini3` |
 | `mvc-och-separation-av-logik` | `mvc` |
 | `nodejs-och-mariadb` | `nodedb` |
 | `objektorienterad-programmering-del-1` | `oop1` |
