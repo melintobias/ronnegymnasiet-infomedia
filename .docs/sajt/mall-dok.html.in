@@ -132,8 +132,10 @@ article :is(.note,.tip,.important,.warning,.caution)>:last-child{margin-bottom:4
 .lg-l{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 7px)}
 .lg-n,.now{background:var(--tint)}
 .lg-n{border:1px solid var(--accent)}
-.cal-wrap{overflow-x:auto;border:var(--edge);border-radius:14px;background:var(--bg);margin-top:18px}
-.cal{min-width:980px;padding:4px 14px 8px}
+.cal-wrap{overflow:clip;border:var(--edge);border-radius:14px;background:var(--bg);margin-top:18px}
+.cal{min-width:980px;padding:0 14px}
+.cal-head .cal{padding-top:4px}
+.cal-body .cal{padding-bottom:8px}
 .cal>div{display:grid;grid-template-columns:128px repeat(var(--n),1fr)}
 .months span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 6px 2px;border-left:var(--edge)}
 .months .tname{border:0;color:var(--fg);font-size:13px;letter-spacing:.04em;text-transform:none;padding-left:0}
@@ -141,12 +143,14 @@ article :is(.note,.tip,.important,.warning,.caution)>:last-child{margin-bottom:4
 .weeks a{font:11px/22px ui-monospace,monospace;text-align:center;color:var(--muted);border-radius:5px;margin:2px 3px}
 .weeks a.is-now{background:var(--accent);color:var(--bg);font-weight:700}
 .weeks .is-sel:not(.is-now){outline:1.5px solid var(--accent);color:var(--accent);font-weight:700}
-/* Månader och veckor följer med när hela kalendern får plats i bredd. */
-@media(min-width:1060px){
- .cal-wrap{overflow:visible}
- .months,.weeks{position:sticky;z-index:3;background:var(--bg)}
- .months{top:60px;height:40px}
- .weeks{top:100px}
+/* Månader och veckor ligger kvar under sidhuvudet när sidan skrollas. Huvudet och raderna
+   rullar i sidled var för sig, eftersom en gemensam rullyta hindrar sticky, och hålls ihop i home(). */
+.cal-head{position:sticky;top:60px;z-index:3;background:var(--bg)}
+@media(max-width:1074.98px){
+ .cal-head,.cal-body{overflow-x:auto}
+ .cal-head{scrollbar-width:none}
+ .cal-head::-webkit-scrollbar{display:none}
+ .tname,.weeks span{position:sticky;left:0;z-index:1;background:var(--bg)}
 }
 .lane{position:relative;row-gap:4px;padding:10px 0}
 .lbl,.now,.lane .sel{grid-row:1/-1}
@@ -219,9 +223,9 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
  .pager{grid-template-columns:minmax(0,1fr)}
  .pager .next{grid-column:1}
 
- .cal{padding:4px 8px 8px 0}
+ .cal{padding-inline:0 8px}
  .cal>div{grid-template-columns:92px repeat(var(--n),1fr)}
- .months .tname{position:sticky;left:0;z-index:3;background:var(--bg);padding-left:10px;font-size:12px;line-height:1.3}
+ .months .tname{padding-left:10px;font-size:12px;line-height:1.3}
  .weeks a{line-height:40px}
  .btn{min-height:44px;display:inline-flex;align-items:center}
  .week-h h2{order:-1;flex:1 0 100%;margin:0}
@@ -505,7 +509,7 @@ function home(p){
   }
   const links=each(weeks.slice(from,to+1),w=>link('vecka/'+w,w,
    (w===week?'is-now':'')+' '+(w===weeks[sel]?'is-sel':''),` title="Vecka ${w}"`))
-  return `<div class="cal-wrap"><div class="cal" style="--n:${to-from+1}"><div class="months">${head}</div><div class="weeks"><span></span>${links}</div>${each(lanes,l=>lane(l,from,to,sel,now))}</div></div>`
+  return `<div class="cal-wrap" style="--n:${to-from+1}"><div class="cal-head"><div class="cal"><div class="months">${head}</div><div class="weeks"><span></span>${links}</div></div></div><div class="cal-body"><div class="cal">${each(lanes,l=>lane(l,from,to,sel,now))}</div></div></div>`
  }
  const cards=each(lanes,({path,label,track,color,items})=>{
   const active=items.filter(x=>x.a<=sel&&sel<=x.b)
@@ -523,8 +527,11 @@ function home(p){
  <div class="week-grid">${cards}</div></section>`
  // Visa den valda veckan i den termin som ryms på skärmen.
  for(const wrap of all('.cal-wrap',app)){
-  const a=$('.is-sel',wrap), label=$('.lbl',wrap)
-  if(a) wrap.scrollLeft+=a.getBoundingClientRect().left-label.getBoundingClientRect().right-a.offsetWidth
+  const head=$('.cal-head',wrap), body=$('.cal-body',wrap)
+  head.onscroll=()=>body.scrollLeft=head.scrollLeft
+  body.onscroll=()=>head.scrollLeft=body.scrollLeft
+  const a=$('.is-sel',head), label=$('.lbl',body)
+  if(a) head.scrollLeft=body.scrollLeft+=a.getBoundingClientRect().left-label.getBoundingClientRect().right-a.offsetWidth
  }
 }
 
