@@ -321,7 +321,7 @@ Filen du skapade i `cssextra` syns inte längre. `git branch` listar grenarna oc
 $ git branch
   cssextra
 * main
-  sass
+  meny
 ```
 
 📖 [git switch](https://git-scm.com/docs/git-switch) och 📖 [git branch](https://git-scm.com/docs/git-branch).
@@ -335,14 +335,14 @@ git switch cssextra
 git push -u origin cssextra
 ```
 
-Därefter räcker det med `git push`. Om grenen `sass` finns på GitHub men inte på din dator hämtar du den och växlar till den:
+Därefter räcker det med `git push`. Om grenen `meny` finns på GitHub men inte på din dator hämtar du den och växlar till den:
 
 ```bash
 git fetch
-git switch sass
+git switch meny
 ```
 
-`git switch` skapar då en lokal gren `sass` som följer grenen på GitHub.
+`git switch` skapar då en lokal gren `meny` som följer grenen på GitHub.
 
 ### Slå ihop grenar
 
