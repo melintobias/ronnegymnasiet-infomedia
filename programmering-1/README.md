@@ -21,11 +21,11 @@ Planeringen gäller 2026–2027. Filmernas nummer följer kursens tidigare indel
 | 5–9<br>(4v) | **[Moment 6 · Klasser och objekt](06-klasser-och-objekt/README.md)**<br>Robotprogrammering för alla fram till maj<br>[Klasser och objekt](06-klasser-och-objekt/klasser-och-objekt.md)<br>[Uppgifter](06-klasser-och-objekt/uppgifter.md)<br>[Förmågor och innehåll](06-klasser-och-objekt/formagor-och-innehall.md)<br>[Miniprojekt 3.1](06-klasser-och-objekt/miniprojekt-3-1.md) (Koppling till Matematik 3)<br>Prov om begrepp i moment 5–6 och praktiskt prov i programmeringsteknik (USB) | 🎞️ [M 7.1-2 Klasser och Objekt, Introduktion](https://youtu.be/ixCgetfZ9Ww)<br>🎞️ [M 7.3 Egna Klasser](https://youtu.be/nBvhdqaSGn8)<br>🎞️ [M 7.4 och 6 Klassmetoder och Klassdiagram](https://youtu.be/2p8aLvI6yHo) |
 | 8 | *Sportlov* |  |
 | 10–13<br>(3v) | **[Moment 7 · Grafiskt användargränssnitt](07-grafiskt-anvandargranssnitt/README.md)**<br><br>[Grafiskt användargränssnitt](07-grafiskt-anvandargranssnitt/grafiskt-anvandargranssnitt.md)<br>[Uppgifter](07-grafiskt-anvandargranssnitt/uppgifter.md)<br>[Förmågor och innehåll](07-grafiskt-anvandargranssnitt/formagor-och-innehall.md) | 🎞️ [M 8.1 GUI med Java, grunder](https://youtu.be/NG76qcQvSVA)<br>🎞️ [M 8.2 Kalkylatorn](https://youtu.be/8IQvKX3eL18) |
-| 14 | *Påsklov* |  |
-| 15–16<br>(2v) | **[Moment 8 · Datastrukturer](08-datastrukturer/README.md)**<br>[Datastrukturer](08-datastrukturer/datastrukturer.md)<br>[Uppgifter](08-datastrukturer/uppgifter.md)<br>[Förmågor och innehåll](08-datastrukturer/formagor-och-innehall.md) | 🎞️ [M 9.1 Intro Datastrukturer och ArrayList](https://youtu.be/2xp5lIm9vTk)<br>🎞️ [M 9.2 HashMap](https://youtu.be/Pb2cJxHtp4A)<br>🎞️ [M 9.3 Queue och Stack](https://youtu.be/RlfsNe_l0Pg) |
+| 12 | *Påsklov* |  |
+| 14–16<br>(3v) | **[Moment 8 · Datastrukturer](08-datastrukturer/README.md)**<br>[Datastrukturer](08-datastrukturer/datastrukturer.md)<br>[Uppgifter](08-datastrukturer/uppgifter.md)<br>[Förmågor och innehåll](08-datastrukturer/formagor-och-innehall.md) | 🎞️ [M 9.1 Intro Datastrukturer och ArrayList](https://youtu.be/2xp5lIm9vTk)<br>🎞️ [M 9.2 HashMap](https://youtu.be/Pb2cJxHtp4A)<br>🎞️ [M 9.3 Queue och Stack](https://youtu.be/RlfsNe_l0Pg) |
 | 17–18<br>(2v) | **[Moment 9 · Algoritmer](09-algoritmer/README.md)**<br>[Algoritmer](09-algoritmer/algoritmer.md)<br>[Övningar på sökning och sortering](09-algoritmer/ovningar.md)<br>[Uppgifter](09-algoritmer/uppgifter.md)<br>[Förmågor och innehåll](09-algoritmer/formagor-och-innehall.md) |  |
 | 19–22<br>(4v) | **Fördjupning, slutprov och betyg**<br><br>- Lego Mindstorms<br>- Repetition<br>- Spelprogrammering<br>- Tävlingsprogrammering |  |
-| 20 | Praktiskt slutprov den 15 maj |  |
+| 20 | Praktiskt slutprov |  |
 | 21 | *Betyg* |  |
 
 ## Läs mer
