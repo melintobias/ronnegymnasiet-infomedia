@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, klasser, objekt, konstruktor, inkapsling, static, arv, klassdiagram, ev3dev]
 ---
 
 # Klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 6 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 **Java är ett objektorienterat språk. Det innebär att programmen arbetar med objekt. Ett objekt skapas utifrån en klass. Java har många färdiga klasser, och flera av dem har du redan använt. Du kan också skapa egna klasser, vilket det här momentet tar upp. När du använder ett objekt anropar du dess metoder.**
 
@@ -610,6 +610,69 @@ classDiagram
     }
 ```
 
+## Programmeringsparadigm
+
+Ett **programmeringsparadigm** är ett sätt att tänka när man bygger upp ett program. Många språk, bland annat Java, stöder flera paradigm. 🌐 [Programmeringsparadigm i IT-ord](https://it-ord.computersweden.se/ord/programmeringsparadigm/).
+
+### Exempel: samma problem på tre sätt
+
+Programmet summerar de positiva talen i en array, först *imperativt*, sedan *objektorienterat* och sist *funktionellt*. Spara det som `Paradigms.java`.
+
+```java
+import java.util.Arrays;
+
+class PositiveSum {
+    private int sum = 0;
+
+    public void add(int number) {
+        if (number > 0) {
+            sum += number;
+        }
+    }
+
+    public int getSum() {
+        return sum;
+    }
+}
+
+public class Paradigms {
+
+    public static void main(String[] args) {
+        int[] numbers = {4, -2, 7, -5, 1};
+
+        // Imperativt: steg för steg
+        int sum = 0;
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] > 0) {
+                sum += numbers[i];
+            }
+        }
+        System.out.println("Imperativt: " + sum);
+
+        // Objektorienterat: ett objekt håller reda på summan
+        PositiveSum positiveSum = new PositiveSum();
+        for (int i = 0; i < numbers.length; i++) {
+            positiveSum.add(numbers[i]);
+        }
+        System.out.println("Objektorienterat: " + positiveSum.getSum());
+
+        // Funktionellt: beskriv vad som ska beräknas
+        int streamSum = Arrays.stream(numbers).filter(number -> number > 0).sum();
+        System.out.println("Funktionellt: " + streamSum);
+    }
+}
+```
+
+Alla tre ger summan 12.[^stream]
+
+| Paradigm | Så är programmet uppbyggt | Passar till exempel när | Nackdel |
+| --- | --- | --- | --- |
+| Imperativt | Satser som ändrar variabler steg för steg. | programmet är litet eller varje steg behöver styras. | Stora program blir svåra att överblicka. |
+| Objektorienterat | Objekt som har egna data och metoder. | programmet har många delar som hör ihop, till exempel konton eller spelfigurer. | Små program får mer kod än de behöver. |
+| Funktionellt | Funktioner som tar emot värden och returnerar nya, helst utan att ändra variabler. | en samling värden ska filtreras eller beräknas. | Kan vara svårare att följa i början. |
+
+Paradigmen blandas ofta i samma program. Metoden `add` är till exempel skriven imperativt. I nästa moment möter du *händelsestyrd* programmering, där användarens handlingar avgör vilken kod som körs.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
@@ -625,3 +688,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^konstruktor]: Programmets kod kan också ligga i konstruktorn, men en konstruktor bör bara göra objektet klart att använda.
 
 [^paint]: I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. 📖 [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).
+
+[^stream]: `Arrays.stream` gör arrayen till en ström av värden. `filter` släpper igenom de värden som uppfyller villkoret i lambdauttrycket `number -> number > 0`, och `sum` adderar dem. Du behöver bara kunna känna igen stilen. 📖 [API-dokumentationen för IntStream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/IntStream.html).

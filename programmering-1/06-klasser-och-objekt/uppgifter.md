@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, ev3dev]
 ---
 
 # Uppgifter om klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 6 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](klasser-och-objekt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med ev3dev. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md).
 
@@ -32,6 +32,11 @@ Använd [genomgången](klasser-och-objekt.md). Uppgifter märkta **C-nivå** ell
 9. Vilken regel gäller för konstruktorns namn?
 10. Vad innebär det att något deklareras med **`static`**?
 11. Varför använder man **set- och get-metoder** (åtkomstmetoder)?
+12. Vilket **programmeringsparadigm** visar varje exempel: imperativ, objektorienterad eller funktionell programmering? Motivera. Läs om dem i [Programmeringsparadigm](klasser-och-objekt.md#programmeringsparadigm).
+    1. `int count = (int) Arrays.stream(ages).filter(age -> age >= 18).count();`
+    2. `Account account = new Account("20080101-XXXX", "Kim"); account.deposit(500);`
+    3. `int i = 0; while (i < 10) { System.out.println(i); i++; }`
+13. **C-nivå.** Ett program ska hålla reda på bokningarna i en idrottshall. Jämför två paradigm. Vilka för- och nackdelar har de för det här programmet, och vilket skulle du välja?
 
 ## Praktiska uppgifter
 
