@@ -209,4 +209,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^scanner]: Resurshanteringen med `try (...)` stänger läsaren vid blockets slut. Det passar här eftersom programmet har läst färdigt från standardindata. Kodningen anges uttryckligen enligt API-dokumentationens exempel.
 [^swing]: `SwingUtilities.invokeLater` kör dialogkoden på Swings händelsetråd. 📖 [Oracle om händelsetråden](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html).
-[^avrundning]: Originalet föreslog att addera 0,5 och omvandla till `int`. Den metoden ger till exempel −12 för −12,78. `Math.round(-12.78)` ger −13.
+[^avrundning]: Att addera 0,5 och omvandla till `int` fungerar bara för positiva tal. Metoden ger till exempel −12 för −12,78. `Math.round(-12.78)` ger −13.

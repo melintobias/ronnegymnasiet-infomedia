@@ -65,5 +65,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^historik]: I leJOS skötte Eclipse överföringen och `SampleProvider` fyllde en array med mätvärden. Se 📖 [leJOS API](https://lejos.sourceforge.io/ev3/docs/).
 
-[^ir]: Originalet beskrev IR-mätningen som centimeter. 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver mätningen som grov och anger specialvärden utanför mätområdet.
+[^ir]: 📖 [API-dokumentationen för EV3IRSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3IRSensor.html) beskriver mätningen som grov och anger specialvärden utanför mätområdet.
 [^color]: 📖 [API-dokumentationen för EV3ColorSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3ColorSensor.html) beskriver mätlägena för bland annat rött och omgivande ljus. 📖 [API-dokumentationen för EV3UltrasonicSensor](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/sensor/EV3UltrasonicSensor.html) anger meter som enhet.

@@ -133,7 +133,7 @@ Skriv ett program som läser in en temperatur i grader Fahrenheit och skriver ut
 
 *C* = (*F* − 32) · 5 / 9
 
-Tänk på heltalsdivisionen: `5 / 9` blir `0` i Java om båda talen är heltal.[^celsius]
+Tänk på heltalsdivisionen: `5 / 9` blir `0` i Java om båda talen är heltal.
 
 ### Uppgift 5
 
@@ -174,7 +174,5 @@ Vilken typ av fel var vanligast när du gjorde uppgift 1–7: syntaxfel, exekver
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^robot]: Tidigare turades eleverna även om att programmera skolans Alpha 1S-robot i grupper om två. Roboten används inte längre.
-
-[^celsius]: Originalet använde faktorn 0,56, som är en avrundning av 5/9 ≈ 0,5556.
 
 [^valorer]: Uppgiften använder ett urval av valörerna. Sverige har i dag sedlarna 20, 50, 100, 200, 500 och 1 000 kr och mynten 1, 2, 5 och 10 kr. 🌐 [Riksbanken om sedlar](https://www.riksbank.se/sv/betalningar--kontanter/sedlar--mynt/sedlar/) och 🌐 [om mynt](https://www.riksbank.se/sv/betalningar--kontanter/sedlar--mynt/mynt/).
