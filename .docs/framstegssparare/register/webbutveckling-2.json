@@ -135,6 +135,20 @@
           "repofil": "webbutveckling-2/01-modern-css/centralt-innehall.md"
         },
         {
+          "id": "webbutveckling-2/01-sass/gestaltning",
+          "titel": "Gestaltning av gränssnitt",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-modern-css/gestaltning.md"
+        },
+        {
+          "id": "webbutveckling-2/01-sass/gestaltning-kod",
+          "titel": "gestaltning",
+          "typ": "Kod och filer",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/01-modern-css/kod/gestaltning/"
+        },
+        {
           "id": "webbutveckling-2/01-sass/repetition-av-html5",
           "titel": "Repetition av HTML5",
           "typ": "Resurs",
