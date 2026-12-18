@@ -30,7 +30,8 @@ FALT = {"titel", "kurs", "moment", "typ", "författare", "taggar"}
 OBLIGATORISKA = ("titel", "kurs", "typ", "författare")
 TYPER = ("genomgång", "uppgift", "övning", "instuderingsfrågor", "bedömningsstöd", "planering")
 FORFATTARFALT = {"namn", "github", "roll"}
-ROLLER = ("original", "revision")
+# bidrag visas inte i metadataraden.
+ROLLER = ("original", "revision", "bidrag")
 GITHUBNAMN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 
 
@@ -125,7 +126,7 @@ def kontrollera_dokument(rot: Path, sokvag: str) -> list[str]:
         if set(person) - FORFATTARFALT or not person.get("namn"):
             fel(f"författare ska ha fälten namn, github och roll: {person}")
         if person.get("roll") not in ROLLER:
-            fel(f"roll ska vara original eller revision: {person.get('namn')}")
+            fel(f"roll ska vara original, revision eller bidrag: {person.get('namn')}")
         if "github" in person and not GITHUBNAMN.match(person["github"]):
             fel(f"ogiltigt GitHub-namn: {person['github']}")
     if not any(p.get("roll") == "original" for p in personer):

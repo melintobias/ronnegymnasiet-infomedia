@@ -9,6 +9,18 @@ författare:
   - namn: Tobias Melin
     github: melintobias
     roll: revision
+  - namn: Alvin
+    roll: bidrag
+  - namn: Isac
+    roll: bidrag
+  - namn: Saleh
+    roll: bidrag
+  - namn: Theodor
+    roll: bidrag
+  - namn: Omar
+    roll: bidrag
+  - namn: Otto
+    roll: bidrag
 taggar: [gdpr, ipred, upphovsrätt, licenser]
 ---
 
@@ -19,8 +31,6 @@ _Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Uppgift · Elever i 
 Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med egna ord och ange vilka artiklar, paragrafer eller licensvillkor du stödjer svaret på. När en fråga ber dig resonera, visa hur svaret påverkas om en omständighet ändras.
 
 ## Personuppgifter och GDPR
-
-Frågorna om GDPR i originalet togs fram av Alvin och Isac.
 
 1. Vad står GDPR för och vad är syftet med förordningen?
 2. När började GDPR tillämpas? Vad stod PuL för och när upphävdes den svenska lagen?[^pul]
@@ -34,8 +44,6 @@ Frågorna om GDPR i originalet togs fram av Alvin och Isac.
 
 ## IPRED och fildelning
 
-Originalfrågorna togs fram av Saleh och Theodor.
-
 1. Vad står IPRED för? Förklara hur EU-direktivet hänger ihop med reglerna om informationsföreläggande i den svenska upphovsrättslagen.
 2. Får någon som hyr en film lägga upp den på en publik webbplats? Skulle svaret ändras om personen hade köpt filmen?
 3. Vad säger upphovsrättslagen om privat kopiering från en källa som har gjorts tillgänglig utan tillstånd?
@@ -45,8 +53,6 @@ Originalfrågorna togs fram av Saleh och Theodor.
 🌐 [Direktiv 2004/48/EG](https://eur-lex.europa.eu/eli/dir/2004/48/oj?locale=sv) och 🌐 [upphovsrättslagen, 2, 12, 53–54 §§ samt 53 c–f §§](https://data.riksdagen.se/dokument/sfs-1960-729.html).
 
 ## Upphovsrätt på webben
-
-Originalfrågorna togs fram av Omar och Otto.
 
 1. Vad skiljer ekonomiska rättigheter från ideella rättigheter? Ge ett exempel på varje.
 2. Hur klassas datorprogram i upphovsrättslagen? Vem får normalt rättigheterna till ett datorprogram som en anställd skapar inom sina arbetsuppgifter?

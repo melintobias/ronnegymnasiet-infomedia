@@ -269,7 +269,6 @@ råkonverterade
 räknesättsknapp
 Rönnegymnasiet
 sakriktighet
-Saleh
 sammanslagningscommit
 SDHL
 SDXC

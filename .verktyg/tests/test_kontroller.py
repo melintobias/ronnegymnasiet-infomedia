@@ -119,7 +119,7 @@ def test_lankar_i_kodblock_ignoreras(repo):
         ("kurs: webbutveckling-1", "kurs: webbutveckling-2", "kurs ska vara webbutveckling-1"),
         ("titel: Introduktion till HTML\n", "", "fältet titel saknas"),
         ("taggar:", "nyckelord:", "okänt fält nyckelord"),
-        ("roll: revision", "roll: granskare", "roll ska vara original eller revision"),
+        ("roll: revision", "roll: granskare", "roll ska vara original, revision eller bidrag"),
         ("# Introduktion till HTML\n", "# HTML\n", "huvudrubriken ska vara"),
         ("Moment 2 · HTML-grunder · Genomgång", "Moment 2 · HTML · Genomgång", "metadataraden ska vara"),
         (", reviderad av [Tobias Melin]", " och [Tobias Melin]", "metadataraden ska vara"),
@@ -129,6 +129,11 @@ def test_metadatafel(repo, gammal, ny, fel):
     repo.ersatt(DOK, gammal, ny)
     fynd = metadata.kontrollera(repo.rot)
     assert any(fel in f for f in fynd), fynd
+
+
+def test_bidrag_visas_inte_i_metadataraden(repo):
+    repo.ersatt(DOK, "    roll: revision\n", "    roll: revision\n  - namn: Elev\n    roll: bidrag\n")
+    assert metadata.kontrollera(repo.rot) == []
 
 
 def test_saknat_metadatablock(repo):

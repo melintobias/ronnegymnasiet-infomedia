@@ -77,6 +77,7 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 - Översikter saknar metadatablock. Innehåller en översikt bearbetat material, till exempel kursens planering, avslutas den synliga metadataraden med författarna, som i `_Webbutveckling 1 · Planering · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_`.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
+- Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet, till exempel elever som har tagit fram frågor. De anges bara i frontmatter och inte i den synliga metadataraden.
 - Varje namn länkar till personens GitHub-profil. En grupp eller person utan GitHub-profil anges utan länk och utan `github` i frontmatter.
 
 ### Läs mer
