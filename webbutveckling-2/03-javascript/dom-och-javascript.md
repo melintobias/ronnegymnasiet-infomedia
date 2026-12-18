@@ -62,4 +62,4 @@ Använd `prepend()` när den nya noden ska ligga först. En tabell kan byggas p�
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^dom]: Se MDN:s referenser för 📖 [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script), 📖 [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) och 📖 [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent). Originalets exempel använde bland annat `document.write()` och `innerHTML` för att visa vanlig text.
+[^dom]: Se MDN:s referenser för 📖 [script](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script), 📖 [addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) och 📖 [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent).
