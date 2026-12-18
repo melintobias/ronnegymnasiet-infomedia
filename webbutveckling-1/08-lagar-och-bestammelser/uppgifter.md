@@ -8,7 +8,7 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
   - namn: Alvin
     roll: bidrag
   - namn: Isac
@@ -26,9 +26,18 @@ taggar: [gdpr, ipred, upphovsrätt, licenser]
 
 # Uppgifter om lagar, bestämmelser och etik
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Uppgift · Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik, vårterminen 2021, reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Uppgift · Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik, vårterminen 2021 och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med egna ord och ange vilka artiklar, paragrafer eller licensvillkor du stödjer svaret på. När en fråga ber dig resonera, visa hur svaret påverkas om en omständighet ändras.
+
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
+## Digital tillgänglighet
+
+1. Vilka tillgänglighetslagar kan gälla för en kommuns webbplats respektive för en webbutik som säljer till konsumenter? Ta upp vilken roll WCAG har.
+2. Ge exempel på en brist som du hittade när du granskade din webbplats i [miniprojekt 2](../04-responsiv-webbdesign/miniprojekt-2.md#granska-tillgängligheten). Vem kan den stänga ute?
+
+🌐 [PTS om tillgänglighetslagen](https://pts.se/digital-inkludering/lagen-om-vissa-produkters-och-tjansters-tillganglighet/vanliga-fragor-och-svar-om-tillganglighetslagen/) och 🌐 [Digg om DOS-lagen](https://www.digg.se/analys-och-uppfoljning/lagen-om-tillganglighet-till-digital-offentlig-service-dos-lagen).
 
 ## Personuppgifter och GDPR
 
@@ -69,6 +78,18 @@ Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med
 3. En webbutik vill lägga till ett externt bibliotek för sitt bildgalleri. Vilka fördelar kan biblioteket ge och vilka risker bör utvecklaren bedöma? Ta upp licens, underhåll och vilka uppgifter besökarna kan lämna till leverantören om skriptet laddas från deras server.
 
 🌐 [Creative Commons licenser](https://creativecommons.org/cc-licenses/) och 🌐 [Open Source Initiatives definition av öppen källkod](https://opensource.org/osd).
+
+## Etiska överväganden
+
+En skola vill ha en webbplats där elever och vårdnadshavare loggar in och ser varje klass med namn, foto och dagens frånvaro. Skolan tror att det blir lättare att hålla ordning. Du får i uppdrag att bygga webbplatsen.
+
+Använd [de fyra frågorna](lagar-och-bestammelser.md#fyra-frågor-före-publicering) och skriv ett ställningstagande på högst en sida. Lämna in det enligt lärarens instruktioner.
+
+1. Beskriv minst ett etiskt problem med förslaget och vilka regler om personuppgifter som har betydelse. Föreslå en ändring.
+2. **C-nivå.** Ställ skolans intresse mot elevernas. Förklara hur din lösning tar hänsyn till båda.
+3. **A-nivå.** Visa hur din bedömning ändras dels om webbplatsen blir öppen för alla, dels om bara klassens lärare kan se frånvaron. Motivera var du drar gränsen.
+
+Barns personuppgifter förtjänar särskilt skydd enligt 🌐 [GDPR, skäl 38](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

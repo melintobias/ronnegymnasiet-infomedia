@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [tillgänglighet, gdpr, upphovsrätt, licenser]
 ---
 
 # Lagar, bestämmelser och etik
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 När du bygger en webbplats behöver du tänka på vem som kan använda den, vilka personuppgifter den behandlar och vilka rättigheter du har till bilder, text och kod.
 
@@ -35,6 +35,8 @@ WCAG bygger på fyra principer.
 Börja med HTML-element som redan har rätt beteende och betydelse. En knapp skapad med `<button>` är till exempel möjlig att fokusera och aktivera med tangentbordet. WAI-ARIA kan beskriva en komponents roll, namn eller tillstånd för hjälpmedel. Egenskapen `aria-expanded` kan ange om en meny är öppen. Koden måste också ändra tillståndet när menyn öppnas och stängs. 📖 [W3C:s vägledning om ARIA](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/).
 
 Förkortningen **a11y** står för *accessibility*. Talet 11 motsvarar bokstäverna mellan A och Y. 🌐 [The A11Y Project](https://www.a11yproject.com/).
+
+Hur du bygger och granskar tillgängliga sidor står i [Tillgänglighet i praktiken](../04-responsiv-webbdesign/tillganglighet.md).
 
 ## Personuppgifter och integritet
 
@@ -75,6 +77,35 @@ Tredjepartskod är kod från andra utvecklare, till exempel ett bibliotek som in
 | 🌐 [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Licensen innehåller en uttrycklig patentlicens. Vid distribution gäller bland annat krav på att bifoga licenstexten och markera ändrade filer. |
 
 För bilder och video används ofta Creative Commons-licenser. **CC BY** tillåter bland annat kommersiell användning och bearbetning med krav på erkännande. **CC BY-NC** begränsar användningen till icke-kommersiella ändamål. **CC BY-SA** kräver att delade bearbetningar har samma eller en kompatibel licens. Kontrollera villkoren vid originalkällan och ange upphovsperson, licens och eventuella ändringar. 🌐 [Creative Commons licensöversikt](https://creativecommons.org/cc-licenses/).
+
+## Etiska överväganden
+
+### Lagligt men ändå olämpligt?
+
+Lagen anger vad du måste och inte får göra. **Etik** handlar om vad som är rätt att göra, även när lagen lämnar ett val. En webbplats kan till exempel följa lagen och ändå locka besökare att stanna längre än de vill, eller vara så krångligt skriven att vissa inte förstår den. Ett gott syfte gör däremot inte en olaglig behandling av personuppgifter tillåten.
+
+### Vilseledande design
+
+Med **vilseledande design** (*dark patterns*, även kallat mörka mönster) får gränssnittet besökaren att göra något som hen inte hade tänkt, ofta till fördel för företaget. Vissa sådana metoder är alltid olagliga, medan andra behöver bedömas från fall till fall. 🌐 [Finlands konkurrens- och konsumentverk om mörka mönster](https://www.kkv.fi/sv/konsumentarenden/bedragerier/morka-monster/).
+
+| Vilseledande | Rättvist |
+| --- | --- |
+| Knappen ”Ja, skicka nyhetsbrev” är stor och grön. ”Nej” är liten, grå text. | Båda valen är lika tydliga. |
+| Det tar ett klick att starta en prenumeration men ett telefonsamtal att avsluta den. | Det är lika enkelt att avsluta som att starta. |
+| Rutan ”Dela mina uppgifter” är ikryssad från början. | Rutan är tom och texten förklarar vad valet innebär. |
+
+När en webbplats ber om samtycke till att behandla personuppgifter finns också lagkrav. Samtycket ska vara frivilligt, och det ska vara lika lätt att återkalla som att ge. 🌐 [GDPR, artikel 7](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv) och 🌐 [IMY om samtycke](https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/rattslig-grund/samtycke/).
+
+### Fyra frågor före publicering
+
+1. **Vem påverkas?** Tänk även på dem som inte själva använder webbplatsen, till exempel personer på en bild.
+2. **Vem stängs ute?** Finns det ett annat sätt för den som inte kan använda webbplatsen?
+3. **Vilka uppgifter behövs?** Skulle besökaren bli förvånad över vad du samlar in?
+4. **Vad kan gå fel?** Hur kan webbplatsen missbrukas, och vem drabbas då?
+
+Frågorna ger sällan ett enda rätt svar. Skriv ned vilka intressen som står mot varandra, vad du väljer och varför.
+
+Anta att en förening vill visa en topplista över medlemmarnas träningstider. Listan kan sporra den som ligger högt, men den som ligger lågt kan känna sig uthängd. Föreningen kan låta var och en välja om namnet ska synas och låta namnen vara dolda från början.
 
 ## Koppling till ämnesplanen
 
