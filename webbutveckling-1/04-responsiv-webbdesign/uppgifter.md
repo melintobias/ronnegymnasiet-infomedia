@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, responsiv-design, css-grid, media-queries]
 ---
 
 # Uppgifter om responsiv webbdesign
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -29,6 +29,10 @@ Använd [genomgången](responsiv-webbdesign.md) och svara med egna ord.
    - mobile first
    - desktop first.
 2. Ta reda på vad marginalkollaps (*margin collapse*) innebär och beskriv det. 📖 [MDN om marginalkollaps](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing).
+3. Välj två av fallen nedan. Jämför för varje fall minst två [metoder för att skapa webbplatsen](responsiv-webbdesign.md#andra-sätt-att-skapa-webbsidor) och motivera vilken du skulle välja.
+   - En frisörsalong vill visa priser, öppettider och kontaktuppgifter.
+   - En elevkår vill att flera personer ska kunna publicera nyheter.
+   - Ett museum vill ha en ovanlig, interaktiv sida om en utställning.
 
 ## Praktisk uppgift
 

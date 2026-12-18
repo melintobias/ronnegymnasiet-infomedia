@@ -139,6 +139,7 @@ konstruktorn
 konstruktorns
 konstruktortyper
 kontrollern
+kontrollistan
 Kvadrerare
 källrepot
 Lalan
@@ -205,6 +206,7 @@ routeparameter
 routeparametrar
 råvärdet
 siddelar
+sidkarta
 Tacho
 Tricentis
 VisuAlgo

@@ -9,15 +9,76 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, responsiv-design, miniprojekt, bedömning]
 ---
 
 # Miniprojekt 2: Responsiv webbplats
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
+
+Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
+## Arbetsgång
+
+**Krävs för betyget E.** Planera webbplatsen innan du börjar koda. Lämna in en projektplan på högst en sida och dina skisser senast vecka 50 enligt lärarens instruktioner.
+
+### Mål och målgrupp
+
+**Målgruppen** är de personer som webbplatsen är till för. Målet säger vad de ska kunna göra där. Skriv mål som går att kontrollera när du är klar.
+
+| Vagt mål | Mål som går att kontrollera |
+| --- | --- |
+| Webbplatsen ska vara bra och snygg. | En nybörjare ska kunna hitta tid och plats för nästa kanotkurs på mindre än en minut, även i mobilen. |
+
+### Struktur och design
+
+Rita en **sidkarta** som visar webbplatsens sidor och hur de hänger ihop. Skissa sedan startsidan för mobil, surfplatta och dator i [rutnätet](responsiv-webbdesign.md#designa-för-olika-enheter). Bestäm [typsnitt, färger och layout](../03-css-grunder/css-grunder.md#välj-typsnitt-färger-och-layout).
+
+```mermaid
+flowchart TB
+  S[Startsida] --> K[Kurser]
+  S --> T[Turer]
+  S --> B[Bilder]
+  S --> O[Om]
+```
+
+### Tidsplan
+
+Dela upp arbetet i delar som går att bli klar med på en vecka. Lämna tid för att testa och rätta.
+
+### Mall för projektplanen
+
+Kopiera mallen och byt ut exemplen mot dina egna uppgifter.
+
+```markdown
+# Projektplan: Kanotklubben
+
+## Mål och målgrupp
+
+Målgrupp: personer som aldrig har paddlat.
+Mål: besökaren ska hitta tid och plats för nästa kurs på mindre än en minut.
+
+## Struktur och design
+
+Sidor: startsida, kurser, turer, bilder och om.
+Typsnitt: Verdana.
+Färger: bakgrund #f5f7fa, text #1f2933 och accent #0b5c8a.
+Skisser: startsidan för mobil, surfplatta och dator (bifogas).
+
+## Innehåll från andra
+
+Bilder: två foton med licensen CC BY, resten egna.
+
+## Tidsplan
+
+Vecka 51: HTML för alla sidor.
+Vecka 2: layout för mobilen.
+Vecka 3: layout för surfplatta och dator.
+Vecka 4: test, granskning och rättning.
+```
 
 ## Krav
 
@@ -38,6 +99,35 @@ Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
 - **CSS.** Håll koden kort. Samma egenskap behöver ofta bara anges på ett ställe, även när den gäller flera element, klasser eller id. Undvik nödlösningar även här.
 - **Flera CSS-filer.** Dela upp CSS-koden i två eller fler filer, till exempel en för rutnätet och en för övrig formgivning.
 - **Symmetri.** Designen ska vara symmetrisk. Undvik till exempel många bilder i olika storlekar som stör symmetrin.
+
+## Granska tillgängligheten
+
+Granska webbplatsen vecka 4 med [kontrollistan](tillganglighet.md#granska-en-sida). Anteckna resultatet i ett protokoll och lämna in det tillsammans med projektet.
+
+| Kontroll | Resultat | Åtgärd | Nytt resultat |
+| --- | --- | --- | --- |
+| Kontrast | Sidfotens text har 3,95:1. | Mörkare textfärg. | 7,0:1, godkänt. |
+
+1. **Krävs för betyget E.** Gå igenom alla kontroller som gäller din webbplats. Rätta bristerna eller förklara varför någon av dem är kvar.
+2. **C-nivå.** Förklara vilka användare varje brist påverkar och motivera i vilken ordning du har rättat dem.
+3. **A-nivå.** Prova webbplatsen även med en skärmläsare och ett automatiskt verktyg. Bedöm vad du upptäckte på det sättet, vad verktyget missade och vad som återstår att förbättra.
+
+## Dokumentera och utvärdera
+
+**Krävs för betyget E.** Lämna in en kort dokumentation och en utvärdering när du redovisar.
+
+Skriv dokumentationen i filen `README.md` i projektmappen. Den ska innehålla
+
+- vad webbplatsen heter, vad den handlar om och vem den är till för
+- hur mapparna och filerna är ordnade
+- hur du har validerat koden och vilka webbläsare och enheter du har provat, minst två webbläsare och en mobil
+- källor, upphovspersoner och licenser för bilder, texter, typsnitt och kod som någon annan har gjort; se [Tredjepartskod och medier](../08-lagar-och-bestammelser/lagar-och-bestammelser.md#tredjepartskod-och-medier).
+
+I utvärderingen bedömer du både **processen**, alltså hur du arbetade, och **resultatet**, alltså webbplatsen. Att beskriva är att berätta vad du gjorde. Att utvärdera är att säga hur bra det blev och varför.
+
+1. Vilka mål i projektplanen har du nått? Vad gick bra i arbetet och vad skulle du göra annorlunda?
+2. **C-nivå.** Jämför resultatet och arbetet med projektplanen. Förklara vad skillnaderna beror på.
+3. **A-nivå.** Låt någon i målgruppen, eller en klasskamrat, prova webbplatsen mot dina mål. Använd det du såg och dina testresultat för att motivera vilka förbättringar som är viktigast.
 
 ## Bedömning
 

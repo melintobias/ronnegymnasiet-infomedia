@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, responsiv-design, tillgänglighet, validering]
 ---
 
 # Förmågor och innehåll för responsiv webbdesign
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Förmågor
 
@@ -28,14 +28,14 @@ Momentet fokuserar på introduktionen till responsiv design.
 - Grundläggande begrepp inom webbutveckling, till exempel flytande rutnät, brytpunkt och mobile first.
 - HTML och CSS: deras roller, syntax och semantik och hur de används för att skapa webbsidor.
 - **Introduktion till responsiv design** med rutnät, media queries och anpassade menyer.
-- Översikt över andra sätt att skapa webbsidor, till exempel ramverk som Bootstrap.
+- Översikt över andra sätt att skapa webbsidor, till exempel ramverk som Bootstrap, publiceringssystem och visuella verktyg.
 - Bilder och media i lämpliga format för webben.
 - Kontroll av webbplatsens funktion och validering av koden.
 - Teckenkodning.
 - Grundläggande val av typsnitt, färger och layout för gränssnittet.
-- God praxis och tillgänglighet, även för kod, bilder och media.
+- God praxis och tillgänglighet, även för kod, bilder och media. Du granskar din egen webbplats och rättar brister.
 - Standarder och test i olika webbläsare och på olika enheter.
-- Ett mindre webbprojekt med mål, planering, skiss av struktur och design, kodning, kontroll och dokumentation.
+- Ett mindre webbprojekt med mål, planering, skiss av struktur och design, kodning, kontroll och dokumentation. Du utvärderar också arbetsprocessen och resultatet.
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

@@ -1110,6 +1110,13 @@
           ]
         },
         {
+          "id": "webbutveckling-1/04-responsiv-webbdesign/tillganglighet-i-praktiken",
+          "titel": "Tillgänglighet i praktiken",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-1/04-responsiv-webbdesign/tillganglighet.md"
+        },
+        {
           "id": "webbutveckling-1/04-responsiv-webbdesign/uppgifter-om-responsiv-webbdesign",
           "titel": "Uppgifter om responsiv webbdesign",
           "typ": "Uppgift",
