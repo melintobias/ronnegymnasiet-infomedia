@@ -1304,4 +1304,4 @@ Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer
 
 [^cookie]: Se 📖 [`Response.set_cookie()`](https://flask.palletsprojects.com/en/stable/api/#flask.Response.set_cookie) i Flask dokumentation och 📖 [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) på MDN.
 
-[^world-db]: Originalet hämtade en kopia av databasen från data.egyweb.se och skapade först en tom databas `world`. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
+[^world-db]: Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
