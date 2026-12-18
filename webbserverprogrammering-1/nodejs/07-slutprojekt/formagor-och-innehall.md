@@ -17,7 +17,7 @@ taggar: [nodejs, express, mariadb, projekt, bedömning]
 
 _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] Slutprojektet täcker hela nivåns centrala innehåll. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller nivåns centrala innehåll och betygskriterier.
+Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Slutprojektet täcker hela nivåns centrala innehåll. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller nivåns centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet
 
@@ -50,20 +50,6 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 
 Betyget på kursens praktiska delar grundar sig på slutprojektet. Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
 
-### Betygskriterier enligt Gy11
-
-Läser du enligt Gy11 skiljer Skolverkets kriterier mellan betygen så här:
-
-- **Förklara tekniken:** E beskriver översiktligt. C beskriver utförligt. A beskriver utförligt och nyanserat.
-- **Planera och utvärdera:** E gör en enkel projektplan, en enkel dokumentation och en enkel utvärdering. C gör en genomarbetad plan som beskriver även arkitekturen, en noggrann dokumentation och en nyanserad utvärdering. A reviderar dessutom planen vid behov och beskriver mjukvarugränssnitten. A dokumenterar även utförligt och föreslår förbättringar.
-- **Separera logik:** E skiljer presentationslogiken från övrig logik i begränsad utsträckning och utvecklar i samråd med handledaren. C och A skiljer logiken åt och utvecklar efter samråd.
-- **Strukturera och skriva kod:** E skriver delvis läsbar, översiktligt kommenterad kod. C följer en given kodstandard och kontrollerar kvaliteten med några tester. A kommenterar utförligt och håller god kvalitet. Kvaliteten kontrolleras med flera tester, även manuella.
-- **Lagra data:** E lagrar data mellan sidvisningar på ett enkelt sätt. C lagrar data permanent på ett enkelt sätt. A driver en helt databaserad webbplats eller en jämförbart avancerad produkt med en datalagring av viss komplexitet.
-- **Identifiera hot:** E identifierar ett fåtal hot och vidtar enkla åtgärder. C identifierar hot och vidtar åtgärder. A identifierar flera hot och vidtar avancerade åtgärder.
-- **Använda fackspråk:** E använder enkel terminologi med viss säkerhet. C använder terminologi med viss säkerhet. A använder terminologi med säkerhet.
-
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
-
-[^gy11]: Började du gymnasiet före den 1 juli 2025 läser du kursen Webbserverprogrammering 1 (WESWEB01) enligt Gy11. Då gäller det centrala innehållet och betygskriterierna i 🌐 [den äldre ämnesplanen](https://syllabuswebb.skolverket.se/subject/WES/2/pdf).

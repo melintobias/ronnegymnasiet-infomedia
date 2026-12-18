@@ -2,7 +2,7 @@
 
 _Webbserverprogrammering 1 · Planering · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
-Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25.[^gy11] Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
+Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 
 ## Moment
 
@@ -36,5 +36,3 @@ De valfria fördjupningarna i moment 6 tar upp REST API:er, MongoDB och autentis
 ### Kod och filer
 
 - 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x) är webbservermiljön som används för PHP.
-
-[^gy11]: Började du gymnasiet före den 1 juli 2025 läser du kursen Webbserverprogrammering 1 (WESWEB01) enligt Gy11. Då gäller det centrala innehållet och betygskriterierna i 🌐 [den äldre ämnesplanen](https://syllabuswebb.skolverket.se/subject/WES/2/pdf).
