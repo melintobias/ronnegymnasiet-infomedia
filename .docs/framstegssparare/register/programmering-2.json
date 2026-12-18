@@ -1138,6 +1138,13 @@
           ]
         },
         {
+          "id": "programmering-2/05-objektorienterad-programmering-del-2/testning-och-felsokning",
+          "titel": "Testning och felsökning",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "programmering-2/05-objektorienterad-programmering-del-2/testning-och-felsokning.md"
+        },
+        {
           "id": "programmering-2/05-objektorienterad-programmering-del-2/uppgifter-i-objektorienterad-programmering-del-2",
           "titel": "Uppgifter i objektorienterad programmering del 2",
           "typ": "Uppgift",
@@ -2341,6 +2348,20 @@
       "typ": "Moment",
       "repofil": "programmering-2/12-slutprojekt/README.md",
       "barn": [
+        {
+          "id": "programmering-2/12-slutprojekt/projektbeskrivning",
+          "titel": "Slutprojekt i Programmering 2",
+          "typ": "Uppgift",
+          "läge": "i-repot",
+          "repofil": "programmering-2/12-slutprojekt/projektbeskrivning.md"
+        },
+        {
+          "id": "programmering-2/12-slutprojekt/formagor-och-innehall",
+          "titel": "Förmågor och innehåll i slutprojektet",
+          "typ": "Bedömningsstöd",
+          "läge": "i-repot",
+          "repofil": "programmering-2/12-slutprojekt/formagor-och-innehall.md"
+        },
         {
           "id": "programmering-2/12-slutprojekt/kommunikation-over-internet",
           "titel": "Kommunikation över internet",
