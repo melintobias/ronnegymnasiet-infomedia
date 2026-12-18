@@ -478,7 +478,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^tilldelning]: I språk som C är `if (age = 18)` tillåtet och ger ett logiskt fel som är svårt att hitta. I Java kompilerar det bara när variabeln är av typen `boolean`, till exempel `if (done = true)`.
 
-[^random]: Metoden `nextInt(från, till)` finns sedan Java 17. Originalet använde `(int) (Math.random() * 6) + 1`, som ger samma resultat. 📖 [API-dokumentationen för RandomGenerator](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/random/RandomGenerator.html#nextInt(int,int)).
+[^random]: Metoden `nextInt(från, till)` finns sedan Java 17. I äldre kod används ofta `(int) (Math.random() * 6) + 1`, som ger samma resultat. 📖 [API-dokumentationen för RandomGenerator](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/random/RandomGenerator.html#nextInt(int,int)).
 
 [^locale]: `Scanner` tolkar decimaltal enligt datorns språkinställning. 📖 [API-dokumentationen för Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html).
 
