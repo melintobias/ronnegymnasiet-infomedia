@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, objektorientering, gränssnitt, polymorfism]
+    roll: original
+taggar: [java, objektorientering, gränssnitt, polymorfism, paradigm, kodstandard]
 ---
 
 # Uppgifter i objektorienterad programmering del 1
 
-_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) i projektet för uppgift 2–6. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -32,6 +32,10 @@ Utgå från [genomgången](objektorienterad-programmering.md). Lägg till spelbi
 9. Vad är ett gränssnitt i Java?
 10. Förklara nyckelorden `this` och `implements`.
 11. **C-nivå.** Förklara polymorfism med exempel från [uppgift 5](#uppgift-5-cirklar-och-rektanglar-i-samma-array). Använd gärna en kompletterande källa. Frågan är frivillig.
+12. Varför använder man en kodstandard? Förklara också hur dokumentation och testbar kod hjälper den som ska ändra i programmet senare.
+13. Beskriv det objektorienterade paradigmet och ett annat programmeringsparadigm. Ge ett kort exempel på hur ett program delas upp i vart och ett av dem.
+14. **C-nivå.** Biografen i [genomgången](objektorienterad-programmering.md#samma-problem-med-olika-paradigm) ska börja sälja pensionärsbiljetter. Jämför vad som behöver ändras i den procedurella och den objektorienterade lösningen.
+15. **A-nivå.** Välj paradigm för två program: ett som räknar ut statistik ur en lång lista med mätvärden och ett som simulerar trafiken i en korsning. Motivera valen och ta upp nackdelar med dem.
 
 ## Praktiska uppgifter
 
@@ -46,6 +50,13 @@ javadoc -encoding UTF-8 -d api Physics.java
 ```
 
 Skapa en testklass och jämför resultaten för de tre metoderna med värden du har räknat ut för hand.
+
+Byt sedan kod med en klasskamrat och granska varandras lösningar med frågorna nedan. Skriv ner minst en sak som är bra och en som kan förbättras. Gör en förbättring i din egen kod och visa granskningen och ändringen för läraren.
+
+- Följer namn, indrag och klamrar [kodstandarden](objektorienterad-programmering.md#följ-en-kodstandard)?
+- Går det att förstå vad metoderna gör utan att fråga den som skrev dem?
+- Stämmer Javadoc-kommentarerna med koden, och framgår enheterna?
+- Returnerar metoderna sina resultat, så att de går att testa?
 
 ### Uppgift 2. Rektangelns konstruktor
 
