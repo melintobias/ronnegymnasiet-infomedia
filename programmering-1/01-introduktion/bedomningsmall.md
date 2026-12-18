@@ -61,7 +61,7 @@ Namn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Klass: \_\_\_\_\_\_\_\_ Projekt: 
 
 | E | C | A |
 | --- | --- | --- |
-| Skapar enkla program med ett användarvänligt gränssnitt. Tar hänsyn till felaktig inmatning i någon situation. Viss anpassning till syfte, användare och tillgänglighet, till exempel tydliga etiketter och begripliga felmeddelanden. | E + skapar program med ett användarvänligt grafiskt gränssnitt. Tar hänsyn till felaktig inmatning i några situationer. God anpassning till syfte, användare och tillgänglighet, till exempel styrning med tangentbord och god kontrast. | C + tar hänsyn till felaktig inmatning i de flesta situationer. Mycket god anpassning till syfte, användare och tillgänglighet, till exempel förbättringar utifrån test med användare. |
+| Skapar enkla program med ett användarvänligt gränssnitt. Tar hänsyn till felaktig inmatning i någon situation. Viss anpassning till syfte, användare och tillgänglighet, till exempel tydliga etiketter, begripliga felmeddelanden och att programmet går att använda utan mus. | E + skapar program med ett användarvänligt grafiskt gränssnitt. Tar hänsyn till felaktig inmatning i några situationer. God anpassning till syfte, användare och tillgänglighet, till exempel kortkommandon och god kontrast. | C + tar hänsyn till felaktig inmatning i de flesta situationer. Mycket god anpassning till syfte, användare och tillgänglighet, till exempel förbättringar utifrån test med användare. |
 
 ## Algoritmer
 

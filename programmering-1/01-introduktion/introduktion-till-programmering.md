@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [programmering, java, flödesschema, eclipse, felsökning, ai]
 ---
 
 # Introduktion till Programmering 1
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Programmering handlar om att ge instruktioner till en dator, eller mer exakt till dess processor. Utan program fungerar inte datorn alls. I dag finns program i de flesta maskiner omkring oss, till exempel i bilar, tvättmaskiner, spisar, leksaker, tv-apparater, telefoner och gräsklippare.
 
@@ -364,6 +364,15 @@ Första gången du startar Eclipse väljer du en *workspace*, mappen där alla p
 Den svenska termen är ***exekveringsmiljö***, men du bör också känna till den engelska termen ***runtime environment***. Begreppet handlar om i vilken miljö ett program körs.
 
 Ett program som har kompilerats till maskinkod körs direkt av operativsystemet. Andra språk körs i en särskild miljö. Java använder ***Java Runtime Environment*** (JRE), som består av JVM och Javas standardbibliotek. JDK innehåller JRE, så när du har installerat JDK kan du både kompilera och köra Javaprogram.
+
+När du kör ett Javaprogram samverkar fyra delar:
+
+- **Programmet**, byteskoden, anger vad som ska göras.
+- **Exekveringsmiljön**, JVM, kör byteskoden och omvandlar den till instruktioner för den aktuella datorn.
+- **Operativsystemet** startar JVM, fördelar minne och processortid mellan programmen och sköter kontakten med filer, tangentbord och skärm.
+- **Hårdvaran**, till exempel processorn och minnet, utför instruktionerna och lagrar data.
+
+Det finns en JVM för varje operativsystem och typ av processor. Därför kan samma program köras på olika datorer utan att kompileras om.
 
 | Språk | Exekveringsmiljö |
 | --- | --- |
