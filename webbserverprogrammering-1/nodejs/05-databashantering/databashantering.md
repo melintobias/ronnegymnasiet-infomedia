@@ -71,7 +71,7 @@ Ett samband kopplar en primärnyckel i en tabell till en främmande nyckel i en 
 
 Julia Mak har `uid` `faffa3ed-…` och har skrivit inlägg 1 och 3.
 
-Sambandet kallas _ett-till-många_ (1:N). En användare kan skriva många inlägg, men varje inlägg hör till en enda användare. Så här ser sambandet ut som diagram:[^bilder]
+Sambandet kallas _ett-till-många_ (1:N). En användare kan skriva många inlägg, men varje inlägg hör till en enda användare. Så här ser sambandet ut som diagram:
 
 ```mermaid
 erDiagram
@@ -306,18 +306,15 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^mariadb]: MariaDB skapades av MySQL:s grundare och fungerar på samma sätt för det du gör i kursen. Se 🌐 [About MariaDB](https://mariadb.org/about/).
 
-[^varchar]: Originalet angav 80 tecken för `password`. En bcrypt-hash är 60 tecken, men 255 tecken ger plats om du senare byter till en algoritm med längre hashar. Samma längd används i [Databashantering med PHP](../../php/05-databashantering/databashantering.md#tabeller).
-
-[^bilder]: Originalet visade tabellerna och sambandet som skärmbilder från phpMyAdmin. Här visas de som tabeller och ett ER-diagram, som i [Databashantering med PHP](../../php/05-databashantering/databashantering.md). Skärmbilderna av stegen i phpMyAdmin är ersatta med beskrivningar, utom de två formulär som visas.
+[^varchar]: En bcrypt-hash är 60 tecken, men 255 tecken ger plats om du senare byter till en algoritm med längre hashar. Samma längd används i [Databashantering med PHP](../../php/05-databashantering/databashantering.md#tabeller).
 
 [^pma-port]: `PMA_PORT` i `.env` styr porten. Med `PMA_PORT=127.0.0.1:8080` nås phpMyAdmin bara från den egna datorn. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
-
-[^world]: Originalet skapade först en tom databas `world` och importerade filen i den. Filen innehåller `CREATE DATABASE` och skapar databasen själv. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
+[^world]: Filen innehåller `CREATE DATABASE` och skapar databasen själv. Se 📖 [Setting Up the world Database](https://dev.mysql.com/doc/world-setup/en/).
 
 [^uuid]: Funktionen `UUID()` skapar ett 36 tecken långt id. Se 📖 [UUID](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/miscellaneous-functions/uuid) i MariaDB:s dokumentation.
 
-[^bcrypt]: bcrypt installerades i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt). Originalet angav att kommandot kunde köras i mappen `www/` på den egna datorn. Det kräver att Node.js och bcrypt finns installerade utanför containern.
+[^bcrypt]: bcrypt installerades i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt). Att köra kommandot i mappen `www/` på den egna datorn kräver att Node.js och bcrypt finns installerade utanför containern.
 
 [^fk]: Främmande nycklar med referensintegritet kräver lagringsmotorn InnoDB, som är standard i MariaDB. Se 📖 [Foreign Keys](https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimization-and-indexes/foreign-keys) i MariaDB:s dokumentation.
 
