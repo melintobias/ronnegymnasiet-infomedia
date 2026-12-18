@@ -622,6 +622,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^lejos]: Exemplet har inte provkörts på en fysisk EV3 i samband med revisionen. Tidigare användes `RegulatedMotor` och `Delay.msDelay` i leJOS. I exemplet anropar Java automatiskt `close()` på båda motorerna när `try`-blocket lämnas. Då stannar de även vid fel.
 
-[^konstruktor]: Originalet lade programmets kod i konstruktorn och skapade objektet med `new SquareCalc();`. Det fungerar, men en konstruktor bör bara göra objektet klart att använda.
+[^konstruktor]: Programmets kod kan också ligga i konstruktorn, men en konstruktor bör bara göra objektet klart att använda.
 
-[^paint]: Originalet saknade `super.paint(g)` och `@Override` och ställde in fönstret i konstruktorn. I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. 📖 [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).
+[^paint]: I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. 📖 [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).

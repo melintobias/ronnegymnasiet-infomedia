@@ -176,6 +176,6 @@ Visa upp roboten och förklara hur PID-regleringen fungerar.
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^square]: Originalet ställde in fönstret och anropade `test()` i konstruktorn och saknade `super.paint(g)`. Utan `super.paint(g)` raderas inte de gamla kvadraterna, och då kunde fyra kvadrater synas samtidigt.
+[^square]: Utan `super.paint(g)` raderas inte de gamla kvadraterna, och då kan flera kvadrater synas samtidigt.
 
-[^ambient]: Originalet använde `getAmbientMode()`, som mäter omgivande ljus. Rödljusläget mäter i stället hur mycket rött ljus underlaget reflekterar och skiljer därför bättre mellan svart tejp och ett ljust underlag.
+[^ambient]: Rödljusläget mäter hur mycket rött ljus underlaget reflekterar och skiljer därför bättre än läget för omgivande ljus mellan svart tejp och ett ljust underlag.

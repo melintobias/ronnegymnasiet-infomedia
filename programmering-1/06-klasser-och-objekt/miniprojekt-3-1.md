@@ -219,10 +219,10 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 🌐 [A PID Controller For Lego Mindstorms Robots](http://www.inpharmix.com/jps/PID_Controller_For_Lego_Mindstorms_Robots.html): J. Slukas förklaring av PID-reglering för LEGO-robotar, som programmet bygger på.
 - 🌐 [How to create a line following robot using Mindstorms](http://thetechnicgear.com/2014/03/howto-create-line-following-robot-using-mindstorms/): en guide till linjeföljning med LEGO Mindstorms.
 
-[^konstruktor]: Originalet gjorde detta i konstruktorn. Det fungerar, men en konstruktor bör bara göra objektet klart att använda. Se [Klasser och objekt](klasser-och-objekt.md#varför-kan-ett-program-startas-från-en-klass).
+[^konstruktor]: Koden kan också ligga i konstruktorn, men en konstruktor bör bara göra objektet klart att använda. Se [Klasser och objekt](klasser-och-objekt.md#varför-kan-ett-program-startas-från-en-klass).
 
-[^effekt]: I leJOS tog `setPower` en effekt mellan 0 och 100 procent, och riktningen styrdes med `forward()` och `backward()`. Se 📖 [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html). Originalet skickade korrigerade värden utan begränsning, och då kunde de hamna utanför intervallet.
+[^effekt]: I leJOS tog `setPower` en effekt mellan 0 och 100 procent, och riktningen styrdes med `forward()` och `backward()`. Se 📖 [API-dokumentationen för BasicMotor i leJOS](https://lejos.sourceforge.io/ev3/docs/lejos/hardware/motor/BasicMotor.html).
 
-[^lejos]: Programmet har inte provkörts på en fysisk EV3 i samband med revisionen. I leJOS gav `getRedMode()` värden mellan 0 och 1. Med ev3dev får du redan procent och tar därför bort faktorn 100 i beräkningen av `error`. Se 📖 [mätlägen för EV3](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html). I originalet stod hela programmet sist i dokumentet. Klassen hette `LineFollowigEV3`, och programmet stannade inte motorerna när slingan avbröts.
+[^lejos]: Programmet har inte provkörts på en fysisk EV3 i samband med revisionen. I leJOS gav `getRedMode()` värden mellan 0 och 1. Med ev3dev får du redan procent och tar därför bort faktorn 100 i beräkningen av `error`. Se 📖 [mätlägen för EV3](https://docs.ev3dev.org/projects/lego-linux-drivers/en/ev3dev-stretch/sensor_data.html).
 
 [^pio]: Kraschen 1989 orsakades av pilotinducerade svängningar: styrsystemet och pilotens korrigeringar förstärkte varandra i stället för att dämpa rörelsen. 🌐 [Saab JAS 39 Gripen på Wikipedia](https://sv.wikipedia.org/wiki/Saab_39_Gripen).
