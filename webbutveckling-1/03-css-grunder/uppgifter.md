@@ -52,9 +52,17 @@ Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett elle
 
 **C-nivå.** ⭐ **Fördjupning.**
 
-1. Ladda ner 💻 [projektet css-data.egyweb](https://data.egyweb.se/wu1/css-extra/css-data.egyweb.tar.gz) och packa upp det.[^tar]
+1. Hämta startmallen 💻 [css-data](kod/css-data/README.md).
 2. Öppna mappen i VS Code.
-3. Arbeta bara i stilmallen `css/style.css`. Gör sidan så lik 🌐 [data.egyweb.se](https://data.egyweb.se/) som möjligt.
+3. Arbeta bara i stilmallen `css/style.css`. Gör webbplatsens fyra sidor så lika bilderna nedan som möjligt.
+
+![Startsidan. Sidhuvudet är mörkgrått med logotyp, rubrik och kursiv underrubrik. Menyn är svart och den aktuella sidan är markerad med vitt. Innehållet är 600 pixlar brett med en bild till höger om texten. Sidfoten är mörkgrå.](../.img/03-css-grunder/uppgifter-css-data-hem.png)
+
+![Kurssidan med grå rubriker och en bild till höger om kurslistan.](../.img/03-css-grunder/uppgifter-css-data-kurser.png)
+
+![Resurssidan med en bred bild överst och listor där emojier ersätter punkterna.](../.img/03-css-grunder/uppgifter-css-data-resurser.png)
+
+![Kontaktsidan med ett inramat porträtt till vänster och kontaktuppgifter med små ikoner till höger.](../.img/03-css-grunder/uppgifter-css-data-kontakt.png)
 
 Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -65,5 +73,3 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 ### Externa resurser
 
 - 📖 [MDN om lådmodellen](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction) förklarar innehåll, utfyllnad, kantlinje och marginal samt hur `box-sizing` påverkar måtten.
-
-[^tar]: Filen är ett komprimerat tar-arkiv. Packa upp det i terminalen med `tar -xzf css-data.egyweb.tar.gz`. Kommandot finns i macOS och Linux och ingår i Windows sedan Windows 10; se 🌐 [Microsoft om tar i Windows](https://devblogs.microsoft.com/commandline/tar-and-curl-come-to-windows/).

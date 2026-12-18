@@ -811,7 +811,8 @@
               "id": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css/projektet-css-data-egyweb",
               "titel": "projektet css-data.egyweb",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-1/03-css-grunder/kod/css-data/",
               "källor": [
                 {
                   "titel": "Källa",
@@ -827,7 +828,9 @@
               "id": "webbutveckling-1/03-css-grunder/uppgifter-om-grunderna-i-css/data-egyweb-se",
               "titel": "data.egyweb.se",
               "typ": "Resurs",
-              "läge": "länkad",
+              "läge": "i-repot",
+              "repofil": "webbutveckling-1/03-css-grunder/uppgifter.md",
+              "anteckning": "Målsidan visas som skärmbilder av den anpassade mallen i uppgiften.",
               "källor": [
                 {
                   "titel": "Källa",
