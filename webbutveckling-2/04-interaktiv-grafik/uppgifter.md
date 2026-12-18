@@ -85,4 +85,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 💻 [Kod till film 4.3](kod/film-43/view.html). Här finns koden till den tredje filmen.
 - 💻 [Kodmall till AlienAttack](kod/alienattack/index.html). Mallen är utgångspunkt för de senare speluppgifterna.
 
-[^variabler]: Originalet föreslog `let` för alla tidigare `var`-deklarationer. Se 📖 [MDN:s guide om deklarationer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations) för hur `let`, `const` och `var` skiljer sig.
+[^variabler]: Se 📖 [MDN:s guide om deklarationer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declarations) för hur `let`, `const` och `var` skiljer sig.
