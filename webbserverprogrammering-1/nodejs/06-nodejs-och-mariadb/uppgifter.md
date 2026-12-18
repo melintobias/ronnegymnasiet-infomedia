@@ -110,7 +110,7 @@ Algoritm i modellen eller kontrollern:
 3. Hämta kommentarerna till varje inlägg (`post.pid`), med `user.firstname` och `user.surname` via `JOIN`.
 4. Lägg kommentarerna i inlägget med `post.comments = comments` innan du skickar svaret med `res.json(posts)`.
 
-Anropet kan se ut så här:[^url]
+Anropet kan se ut så här:
 
 ```text
 http://localhost/api/users/4f999910-585e-11ed-807c-0242ac1e0003/posts
@@ -339,6 +339,4 @@ Se till att API:ernas inlägg och kommentarer sorteras efter datum.
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
-[^route]: Originalet föreslog `GET /api/posts/:uid` eller `GET /api/posts?uid=...`. Den första krockar med `GET /api/posts/:pid` i genomgången, eftersom Express inte kan skilja ett `uid` från ett `pid` i adressen. Den andra krockar med `GET /api/posts` i uppgift 11 om routen inte kontrollerar parametern.
-
-[^url]: Originalet angav adresserna `http://localhost/api/getpostbyuid.php?uid=4f998b98-…` och `http://localhost/api/getallposts.php` från PHP-versionen. Det `uid` som angavs tillhörde dessutom en annan användare än den vars inlägg visades i svaret.
+[^route]: Även `GET /api/posts/:uid` och `GET /api/posts?uid=...` är tänkbara. Den första krockar med `GET /api/posts/:pid` i genomgången, eftersom Express inte kan skilja ett `uid` från ett `pid` i adressen. Den andra krockar med `GET /api/posts` i uppgift 11 om routen inte kontrollerar parametern.

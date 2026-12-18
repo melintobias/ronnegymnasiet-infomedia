@@ -1025,20 +1025,20 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
-[^npm]: Originalet installerade `mysql2`, `bcrypt` och `express-session` med `npm install`. Mallen har redan `mysql2` och `express-session`. I Docker körs kommandot i containern `node-server`, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt).
+[^npm]: I Docker körs kommandot i containern `node-server`, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt).
 
-[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation. Originalets inloggning läste `const { user, password } = req.body` utan standardvärden.
+[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
 
-[^register]: Originalet visade felmeddelandet om upptaget användarnamn för alla databasfel, och ett fält med bara mellanslag godtogs. Nu kontrolleras felkoden `ER_DUP_ENTRY`, och andra fel kastas vidare. Se 📖 [Error 1062: Duplicate entry for key](https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062) i MariaDB:s dokumentation.
+[^register]: Felkoden `ER_DUP_ENTRY` betyder att användarnamnet är upptaget. Andra fel kastas vidare. Se 📖 [Error 1062: Duplicate entry for key](https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062) i MariaDB:s dokumentation.
 
-[^session]: Originalet angav bara `httpOnly: true` och en fast nyckel. express-session sätter `httpOnly: true` som standard, men inte `sameSite`. Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
+[^session]: Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
 
-[^redirect]: Originalet skickade utloggade användare vidare med `res.status(401).redirect('/login')`. `res.redirect()` sätter själv statuskoden 302, så 401 skrevs över. Se 📖 [res.redirect()](https://expressjs.com/en/4x/api.html#res.redirect) i Express dokumentation.
+[^redirect]: `res.redirect()` sätter själv statuskoden 302. I `res.status(401).redirect('/login')` skrivs därför 401 över. Se 📖 [res.redirect()](https://expressjs.com/en/4x/api.html#res.redirect) i Express dokumentation.
 
-[^date]: Originalet skrev ut datumet direkt med `<%= post.date %>`. Då visas det i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se 📖 [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
+[^date]: Med bara `<%= post.date %>` visas datumet i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se 📖 [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
 
 [^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
 
-[^port]: Originalet nämnde även `http://localhost:3000/test-api.html`. Express lyssnar på port 3000 i containern, men `docker-compose.yml` i mallen kopplar den till port 80 på datorn (`${PORT:-80}:3000`). Port 3000 fungerar bara om du kör Node.js utan Docker.
+[^port]: Express lyssnar på port 3000 i containern, men `docker-compose.yml` i mallen kopplar den till port 80 på datorn (`${PORT:-80}:3000`). Port 3000 fungerar bara om du kör Node.js utan Docker.
 
-[^mvc]: Se 📖 [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN. I originalets figur stod det att kontrollern och modellen var skrivna i PHP.
+[^mvc]: Se 📖 [MVC](https://developer.mozilla.org/en-US/docs/Glossary/MVC) på MDN.
