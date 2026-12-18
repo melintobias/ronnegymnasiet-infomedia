@@ -344,6 +344,6 @@ Efter varje `git push server main` finns den senaste versionen i `~/server` på 
 
 [^env]: Se 📖 [Compose om variabelinterpolering](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 💻 [MariaDB:s avbildning](https://hub.docker.com/_/mariadb).
 
-[^bart-repo]: 📖 [Dokumentationen för Git-krokar](https://git-scm.com/docs/githooks#post-receive) beskriver `post-receive`. Originalet pushade grenen `master` till ett repo på skolans Gitea-server och hänvisade till en artikel på Hackernoon. Skriptet läste bara den första grenen i varje push. Det här skriptet går igenom alla grenar som pushas.
+[^bart-repo]: 📖 [Dokumentationen för Git-krokar](https://git-scm.com/docs/githooks#post-receive) beskriver `post-receive`. Skriptet går igenom alla grenar som pushas.
 
 [^test-doman]: Tidigare användes domäner som slutar på `.local`. De är reserverade för mDNS (📖 [RFC 6762](https://www.rfc-editor.org/rfc/rfc6762)) och kan krocka med tjänster som Avahi. `.test` är reserverad för test och används aldrig på internet (📖 [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606)).
