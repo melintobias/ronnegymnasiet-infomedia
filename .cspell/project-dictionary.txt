@@ -4,6 +4,7 @@ Ajna
 aliaset
 anroparen
 applikationskod
+Ariane
 arrayen
 arrayens
 arrayerna
@@ -206,6 +207,7 @@ routeparametrar
 råvärdet
 siddelar
 Tacho
+talområde
 Tricentis
 VisuAlgo
 Óliver
