@@ -19,7 +19,7 @@ _Programmering 2 · Moment 8 · Spelprogrammering del 3 · Bedömningsstöd · [
 
 ## Förmågor
 
-Du bygger vidare på ett befintligt program, använder arv för att lägga till nya spelfigurer och åsidosätter metoder för rörelse och rendering. Du testar kollisionslogiken i flera lägen och beskriver hur objekten och spelbiblioteket samverkar.[^gy11]
+Du bygger vidare på ett befintligt program, använder arv för att lägga till nya spelfigurer och åsidosätter metoder för rörelse och rendering. Du testar kollisionslogiken i flera lägen och beskriver hur objekten och spelbiblioteket samverkar.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -39,4 +39,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^betygskriterier]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).

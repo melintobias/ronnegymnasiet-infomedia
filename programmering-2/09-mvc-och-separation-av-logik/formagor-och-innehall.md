@@ -19,7 +19,7 @@ _Programmering 2 · Moment 9 · MVC och separation av logik · Bedömningsstöd 
 
 ## Förmågor
 
-Du analyserar vad olika klasser ansvarar för och delar upp ett spel i modell, vy och styrenhet. Du följer hur en tangenttryckning påverkar modellens tillstånd och vad vyn sedan visar. Du jämför egen rendering med ett färdigt bibliotek, testar dubbelbuffring och förklarar hur inkapsling, gränssnitt och överlagring används.[^gy11]
+Du analyserar vad olika klasser ansvarar för och delar upp ett spel i modell, vy och styrenhet. Du följer hur en tangenttryckning påverkar modellens tillstånd och vad vyn sedan visar. Du jämför egen rendering med ett färdigt bibliotek, testar dubbelbuffring och förklarar hur inkapsling, gränssnitt och överlagring används.[^betygskriterier]
 
 ## Centralt innehåll
 
@@ -39,4 +39,4 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf) anger ämnets syfte, nivåernas centrala innehåll och betygskriterierna.
 
-[^gy11]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+[^betygskriterier]: Kursens betygskriterier enligt Gy25 finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
