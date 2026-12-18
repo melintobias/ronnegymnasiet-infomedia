@@ -528,10 +528,19 @@ function home(p){
  // Visa den valda veckan i den termin som ryms på skärmen.
  for(const wrap of all('.cal-wrap',app)){
   const head=$('.cal-head',wrap), body=$('.cal-body',wrap)
-  head.onscroll=()=>body.scrollLeft=head.scrollLeft
-  body.onscroll=()=>head.scrollLeft=body.scrollLeft
+  let x=0
+  // Hoppa över händelser från skriptets egen rullning, annars bromsas svepet.
+  function sync(from,to){
+   if(Math.abs(from.scrollLeft-x)<1) return
+   to.scrollLeft=x=from.scrollLeft
+  }
+  head.onscroll=()=>sync(head,body)
+  body.onscroll=()=>sync(body,head)
   const a=$('.is-sel',head), label=$('.lbl',body)
-  if(a) head.scrollLeft=body.scrollLeft+=a.getBoundingClientRect().left-label.getBoundingClientRect().right-a.offsetWidth
+  if(a){
+   body.scrollLeft+=a.getBoundingClientRect().left-label.getBoundingClientRect().right-a.offsetWidth
+   head.scrollLeft=x=body.scrollLeft
+  }
  }
 }
 
