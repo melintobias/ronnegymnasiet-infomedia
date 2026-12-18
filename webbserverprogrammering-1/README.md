@@ -22,7 +22,6 @@ Planeringen gäller TE3INF läsåret 2026–2027 och beskriver kursen med PHP. P
 | 02–03 | **[Moment 6 · PHP och MySQL](php/06-php-och-mysql/README.md)**<br>Se planering före jullovet |  |
 | 04–07 | **[Moment 7 · Slutprojekt](php/07-slutprojekt/README.md)**<br>[Uppgift att redovisa](php/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](php/07-slutprojekt/formagor-och-innehall.md)<br>💻 [Startmall för EGY Talk](php/07-slutprojekt/kod/egytalk-template/README.md) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* |  |
-| 09–22 | *Betyg och bedömning* |  |
 
 Efter moment 7 går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
 

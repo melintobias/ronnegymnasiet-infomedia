@@ -22,7 +22,6 @@ Planeringen gäller TE3INF läsåret 2026–2027. Planeringen med PHP finns i [k
 | 02–03 | **[Moment 6 · Node.js, Express och MariaDB](06-nodejs-och-mariadb/README.md)**<br>Se planering före jullovet |  |
 | 04–07 | **[Moment 7 · Slutprojekt](07-slutprojekt/README.md)**<br>[M7 Slutprojekt](07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](07-slutprojekt/formagor-och-innehall.md)<br>💻 [Mall till EGY Talk](https://github.com/ByHe/egytalk-templet-nodejs) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* |  |
-| 09–22 | *Betyg och bedömning* |  |
 
 Efter moment 7 går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
 
