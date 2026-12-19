@@ -24,7 +24,7 @@ node build/index.js
 
 ## Bilder
 
-Bilderna ingår inte i projektet. Hämta dem från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i mappen `static`. De har licensen 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Upphovspersonen anges inte på webbplatsen. Sidorna använder `btn-menu.svg`, `svelteEGY.svg`, `evolution-js.webp` och `evolution-js.png`.
+Bilderna ingår inte i projektet. Hämta dem från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i mappen `static`. De har licensen 🌐 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Upphovspersonen anges inte på webbplatsen. Sidorna använder `btn-menu.svg`, `svelteEGY.svg`, `evolution-js.webp` och `evolution-js.png`.
 
 ## Filer
 
