@@ -8,6 +8,8 @@ _Webbutveckling 2 · Moment 6 · Slutprojekt (SvelteKit och EGY Talk)_
 - [Backend i EGY Talk](egytalk-backend.md) (genomgång)
 - [Frontend i EGY Talk](egytalk-frontend.md) (genomgång)
 
+- [Lagar och etik i ett webbprojekt](lagar-och-etik.md) (genomgång)
+
 ## Läs mer
 
 ### Filmer
