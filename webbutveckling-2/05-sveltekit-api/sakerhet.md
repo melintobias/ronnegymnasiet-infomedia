@@ -14,7 +14,7 @@ taggar: [säkerhet, xss, csrf, behörighet, csp, sveltekit]
 
 _Webbutveckling 2 · Moment 5 · SvelteKit och API · Genomgång · [Tobias Melin](https://github.com/melintobias)_
 
-En statisk sida visar samma innehåll för alla. En dynamisk lösning kan ta emot text, sparar den och visar den för andra. Då kan också en angripare skicka in något. Här lär du dig vilka hot det medför på klientsidan och mellan klienten och API:et. I Webbserverprogrammering 1 går du igenom skydd mot SQL-injektion, lösenordshantering och sessioner. Läs genomgången för [PHP](../../webbserverprogrammering-1/php/04-sakerhet/sakerhet.md) eller [Node.js](../../webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md).
+En statisk sida visar samma innehåll för alla. En dynamisk lösning kan ta emot text, spara den och visa den för andra. Då kan också en angripare skicka in något. Här lär du dig vilka hot det medför på klientsidan och mellan klienten och API:et. I Webbserverprogrammering 1 går du igenom skydd mot SQL-injektion, lösenordshantering och sessioner. Läs genomgången för [PHP](../../webbserverprogrammering-1/php/04-sakerhet/sakerhet.md) eller [Node.js](../../webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md).
 
 Utgå från EGY Talk när du granskar hur klienten visar data och hur servern kontrollerar anrop.
 
