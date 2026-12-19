@@ -81,7 +81,7 @@ På Windows och macOS installerar du 📖 [Docker Desktop](https://docs.docker.c
 Vår utvecklingsmiljö består av färdiga containrar som samverkar:
 
 - **Node.js med Express och EJS:** webbservern och vår applikationskod.
-- **Nodemon:** övervakar filerna och startar om servern varje gång du sparar en ändring.
+- **Nodemon:** övervakar `server.js`, `views` och `public` och startar om servern när du sparar en ändring i dem.
 - **MariaDB:** databashanteraren, som används i senare moment.
 - **phpMyAdmin:** webbgränssnitt för att administrera databasen. Du når det på `localhost:8080`.
 

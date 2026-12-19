@@ -778,7 +778,7 @@ class DbEgyTalk
 
 Skapa själv metoden `getUserFromUid()`, som `auth.php` använder. Den ska hämta användaren med ett visst `uid`, utan lösenordshashen. Lägg gärna till fler metoder för ett kommande projekt. I Webbutveckling 2 är tanken att du använder dem och skapar en front-end.
 
-Skydda alla API:er som bara inloggade ska komma åt. Du kan utgå från den här mallen:
+Skydda alla API:er som bara inloggade ska komma åt. Du kan utgå från den här mallen. Den svarar med statuskoden 401 om användaren inte är inloggad:
 
 ```php
 <?php
@@ -789,6 +789,8 @@ $response = ['auth' => false, 'userdata' => null];
 if (isset($_SESSION['uid'])) {
     $response['auth'] = true;
     // Din kod här. Lägg resultatet i $response['userdata'].
+} else {
+    http_response_code(401);
 }
 
 header('Content-Type: application/json');
@@ -811,6 +813,8 @@ if (isset($_SESSION['uid'])) {
     $db = new DbEgyTalk();
     $response['auth'] = true;
     $response['userdata'] = $db->getAllPosts();
+} else {
+    http_response_code(401);
 }
 
 header('Content-Type: application/json');
