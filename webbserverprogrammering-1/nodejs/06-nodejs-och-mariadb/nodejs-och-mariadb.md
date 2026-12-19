@@ -110,7 +110,13 @@ app.get('/countries', async (req, res) => {
   // Skickar resultatet till mallen views/countries.ejs
   res.render('countries', { countries: rows });
 });
+
+app.listen(3000, () => {
+  console.log('Servern lyssnar på port 3000');
+});
 ```
+
+De routes som visas i de följande exemplen lägger du före `app.listen()`.
 
 Så fungerar koden:
 
