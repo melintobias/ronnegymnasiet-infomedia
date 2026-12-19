@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, objektorientering, klasser, gränssnitt, polymorfism, javadoc]
+    roll: original
+taggar: [java, objektorientering, klasser, gränssnitt, polymorfism, paradigm, kodstandard, javadoc]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Objektorienterad programmering del 1
 
-_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Börja med att repetera [grundläggande objektorienterad programmering från Programmering 1](../../programmering-1/06-klasser-och-objekt/klasser-och-objekt.md).
 
@@ -558,10 +558,196 @@ public final class Physics {
 }
 ```
 
+## Programmeringsparadigm
+
+Ett programmeringsparadigm är ett sätt att tänka när du delar upp ett program. Grunderna finns i [moment 6 i Programmering 1](../../programmering-1/06-klasser-och-objekt/klasser-och-objekt.md#programmeringsparadigm). Här jämförs tre sätt att strukturera samma program.
+
+**Procedurell programmering är en typ av imperativ programmering.** I ett imperativt program beskriver du steg för steg *hur* datorn ska göra, och satserna ändrar variablernas värden. I ett procedurellt program delar du dessutom upp stegen i procedurer, som i Java är metoder. All procedurell kod är alltså imperativ, men imperativ kod är inte alltid procedurell. Även koden inuti ett objekts metoder är oftast imperativ.
+
+| Paradigm | Programmet delas upp i | Typiskt i Java |
+| --- | --- | --- |
+| Procedurellt (en typ av imperativt) | Metoder som körs steg för steg och arbetar med data de får in. | `static`-metoder, loopar och variabler |
+| Objektorienterat | Objekt som har både data och metoder och som samarbetar. | Klasser, gränssnitt och inkapsling |
+| Funktionellt | Funktioner som räknar ut nya värden utan att ändra de gamla. | Strömmar och lambdauttryck |
+
+Java är i grunden objektorienterat men ger stöd för alla tre sätten. I ett och samma program används de ofta tillsammans.
+
+### Samma problem med olika paradigm
+
+En biograf säljer biljetter för vuxna och barn och vill veta vad en bokning kostar. I den procedurella lösningen finns all kunskap om priser i en metod.
+
+```java
+import java.util.List;
+
+public class ProceduralBooking {
+    public static int getPrice(String type) {
+        return switch (type) {
+            case "vuxen" -> 120;
+            case "barn" -> 60;
+            default -> throw new IllegalArgumentException("Okänd biljettyp: " + type);
+        };
+    }
+
+    public static int getTotal(List<String> types) {
+        int total = 0;
+        for (String type : types) {
+            total += getPrice(type);
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(getTotal(List.of("vuxen", "vuxen", "barn"))); // 300
+    }
+}
+```
+
+I den objektorienterade lösningen vet varje biljett själv vad den kostar. Spara gränssnittet och klasserna i var sin fil.
+
+```java
+public interface Ticket {
+    int getPrice();
+}
+```
+
+```java
+public class AdultTicket implements Ticket {
+    @Override
+    public int getPrice() {
+        return 120;
+    }
+}
+```
+
+```java
+public class ChildTicket implements Ticket {
+    @Override
+    public int getPrice() {
+        return 60;
+    }
+}
+```
+
+```java
+import java.util.List;
+
+public class ObjectBooking {
+    public static void main(String[] args) {
+        List<Ticket> tickets = List.of(new AdultTicket(), new AdultTicket(), new ChildTicket());
+
+        int total = 0;
+        for (Ticket ticket : tickets) {
+            total += ticket.getPrice();
+        }
+        System.out.println(total); // 300
+    }
+}
+```
+
+Uträkningen av summan kan också skrivas i funktionell stil. Byt ut loopen och variabeln `total` mot en ström.[^strom] Varje steg ger nya värden, och listan med biljetter ändras inte.
+
+```java
+int total = tickets.stream()
+        .mapToInt(Ticket::getPrice)
+        .sum();
+```
+
+`Ticket::getPrice` är en metodreferens. Den betyder att `getPrice` ska anropas på varje biljett.
+
+### Välj paradigm efter problemet
+
+Lösningarna ger samma svar. Skillnaden märks när programmet ska ändras.
+
+- **En ny biljettyp, till exempel pensionär.** I den objektorienterade lösningen lägger du till en klass, och de befintliga klasserna behöver inte ändras. I den procedurella måste du ändra i `getPrice` och i alla andra metoder som skiljer på biljettyper.
+- **En ny beräkning, till exempel åldersgräns.** I den procedurella lösningen lägger du till en metod. Om du lägger till en ny abstrakt metod i `Ticket` måste båda biljettklasserna implementera den.
+- **Data som omvandlas i flera steg, till exempel filtrera, räkna om och summera.** Den funktionella stilen visar stegen i ordning och har inga variabler som ändras på vägen. När något ska förändras över tid, som en spelfigurs position, är det ofta enklare med objekt.
+
+Kursens spel är objektorienterade. Ett spel har många figurer som var och en har ett eget tillstånd, och nya sorters figurer läggs till efter hand. En enstaka beräkning, som metoderna i `Physics` ovan, behöver däremot inget objekt.
+
+## Läsbar och testbar kod
+
+Kod läses av fler än den som skrev den. Därför finns gemensamma normer för hur kod ska se ut och dokumenteras. De gör det lättare att samarbeta, hitta fel och ändra i programmet senare.
+
+### Följ en kodstandard
+
+En kodstandard är en överenskommelse om hur koden skrivs. Vilken standard ni väljer är mindre viktigt än att alla följer samma. I kursen följer du 📖 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html), med ett undantag: indraget är fyra blanksteg i stället för två.
+
+| Regel | Exempel |
+| --- | --- |
+| Klasser och gränssnitt börjar med stor bokstav. | `ShipEntity`, `Drawable` |
+| Metoder, fält, parametrar och lokala variabler börjar med liten bokstav. | `getArea`, `xPos` |
+| Konstanter skrivs med versaler och understreck. | `MAX_SPEED` |
+| `if`, `else`, `for`, `while` och `do` har alltid klamrar, även runt en enda sats. | `if (active) { move(); }` |
+| Varje sats står på en egen rad, och en rad är högst 100 tecken. | |
+| `@Override` skrivs alltid när en metod åsidosätter eller implementerar en annan.[^override] | |
+
+Klamrarna i tabellen står på samma rad för att få plats. I koden börjar en ny rad efter `{`.
+
+Eclipse kan formatera koden åt dig med **Source → Format**. Skapa först en egen profil under **Window → Preferences → Java → Code Style → Formatter**. Välj **Spaces only** som **Tab policy** och 4 som indrag. Formateringen rättar blanksteg och radbrytningar, men namnen måste du välja själv.
+
+Metoden nedan går att köra, men den är svår att läsa.
+
+```java
+public static double Calc(double a,double b){
+double X=a*b;
+if(X>1000) X=X*0.9;
+return X;}
+```
+
+Så här blir den med kodstandarden, tydliga namn och konstanter som förklarar talen:
+
+```java
+private static final double DISCOUNT_LIMIT = 1000;
+private static final double DISCOUNT_FACTOR = 0.9;
+
+public static double getTotalPrice(double unitPrice, double quantity) {
+    double total = unitPrice * quantity;
+    if (total > DISCOUNT_LIMIT) {
+        total *= DISCOUNT_FACTOR;
+    }
+    return total;
+}
+```
+
+### Skriv kod som går att testa
+
+Kod är testbar när du kan köra en liten del för sig och jämföra resultatet med ett förväntat värde. Det är svårare med en metod som både räknar och skriver ut, eftersom testet då måste fånga upp och tolka utskriften:
+
+```java
+public static void printAverage(double a, double b) {
+    System.out.println("Medelvärde: " + (a + b) / 2);
+}
+```
+
+Låt i stället metoden returnera resultatet, och skriv ut det på ett annat ställe:
+
+```java
+public static double getAverage(double a, double b) {
+    return (a + b) / 2;
+}
+```
+
+Samma princip gäller inmatning. En metod som får sina värden som parametrar är lättare att testa än en som själv läser från tangentbordet. I [moment 5](../05-objektorienterad-programmering-del-2/testning-och-felsokning.md) skriver du automatiska tester för metoder som returnerar sina resultat.
+
+### Dokumentera det som behövs
+
+Javadoc beskriver för den som använder metoden vad den gör, vilka parametrar den tar och vad den returnerar, som i `Physics` ovan. En vanlig kommentar förklarar i stället för den som ändrar i koden varför den ser ut som den gör. Upprepa inte sådant som redan framgår av koden.
+
+```java
+i++; // Ökar i med 1 (onödig kommentar)
+
+// Servern räknar spelare från 1, men listan börjar på 0.
+int index = playerId - 1;
+```
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
 
 [^protected]: `protected` ger också åtkomst för klasser i samma paket. Utan nyckelord blir synligheten _paketsynlig_ (package-private). 📖 [Oracles handledning om åtkomstnivåer](https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html).
+
+[^strom]: Strömmar och lambdauttryck finns sedan Java 8. En ström beskriver en följd av steg som ska utföras på elementen. 📖 [Paketet java.util.stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html).
+
+[^override]: Googles stilguide tillåter att `@Override` utelämnas när metoden i superklassen är märkt `@Deprecated`.
 
 [^interface]: Att skriva `public` framför metoderna i ett gränssnitt är tillåtet men överflödigt, och 📖 [Java Language Specification, avsnitt 9.4](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.4) avråder från det.

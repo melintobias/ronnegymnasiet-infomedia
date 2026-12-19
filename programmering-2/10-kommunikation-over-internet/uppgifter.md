@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, nätverk, socket, trådar, synkronisering, undantag, överlagring]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i kommunikation över internet
 
-_Programmering 2 · Moment 10 · Kommunikation över internet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 10 · Kommunikation över internet · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Kommunikation över internet](kommunikation-over-internet.md) innan du börjar. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -56,6 +56,12 @@ Välj en av uppgifterna nedan.
 #### Chattprogram
 
 **C-nivå.** Skapa en egen chatt med ett grafiskt gränssnitt i klienten. En stomme finns i 💻 [`kod/chattklient`](kod/chattklient/ChatClient.java).
+
+Gör klienten användarvänlig och tillgänglig enligt [genomgången i moment 9](../09-mvc-och-separation-av-logik/mvc-och-separation-av-logik.md#gör-programmet-tillgängligt):
+
+- Koppla etiketten till textfältet med `setLabelFor`.
+- Låt Enter skicka meddelandet.
+- Visa ett begripligt meddelande när anslutningen misslyckas eller bryts.
 
 ![Chattfönster med en meddelandelogg där fyra personer har skrivit, ett textfält med etiketten Meddelande och knappen Skicka.](../.img/10-kommunikation-over-internet/uppgifter-chattklient.png)
 

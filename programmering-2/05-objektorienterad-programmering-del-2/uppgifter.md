@@ -9,22 +9,24 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, arv, polymorfism, abstrakta klasser]
+    roll: original
+taggar: [java, arv, polymorfism, abstrakta klasser, testning, felsökning]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i objektorienterad programmering del 2
 
-_Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
-Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [uppgiften om Entity](../04-entity/entity.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [uppgiften om Entity](../04-entity/entity.md). Uppgift 7–8 bygger på [genomgången om testning och felsökning](testning-och-felsokning.md) och kan göras direkt efter uppgift 3. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter
 
 1. Vad innebär `protected` och `private` för åtkomst till fält och metoder?
 2. Förklara arv, åsidosättning av metoder, abstrakta klasser, polymorfism och dynamisk bindning.
 3. Förklara hur `this`, `super`, `extends` och `implements` används i Java.
+4. Vad är skillnaden mellan ett syntaxfel, ett exekveringsfel och ett logiskt fel? Ge ett eget exempel på varje.
+5. Vad är ett enhetstest, och varför räcker det inte att alla tester lyckas för att säga att programmet är felfritt?
 
 ## Praktiska uppgifter
 
@@ -69,6 +71,40 @@ Skriv en konstruktor med parametrarna `Image image, double xPos, double yPos, in
 **C-nivå.** Lägg 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i projektets resursmapp. Skapa `ShipEntity` som ärver från `Entity`. Ge den samma konstruktortyper som `Entity` och skicka argumenten vidare med `super`.
 
 Implementera `move()` så att positionen i x-led ökar med riktningen `dx` multiplicerad med hastigheten `speed`. Lägg vid behov till åtkomstmetoder i `Entity`. Ändra spelkoden så att `player` refererar till en `ShipEntity` med skeppets bild. Sätt riktningen till −1 för vänster, 1 för höger och 0 när du vill stanna. Anropa `move()` vid varje uppdatering och kontrollera att skeppet kan röra sig i båda riktningarna och stanna.
+
+### Uppgift 7. Skriv enhetstester
+
+Skriv testfallen i en tabell med anrop och förväntat resultat innan du skriver testkoden. Skriv sedan enhetstester med JUnit för
+
+- arean och omkretsen av en `Rectangle` och en `Square`
+- ett gränsfall, till exempel en rektangel där ena sidan är 0
+- lönen i `Employee`, både ett tillåtet värde och ett negativt värde som ska kasta ett undantag.
+
+Lämna in tabellen och testklasserna enligt lärarens instruktioner.
+
+**C-nivå.** Testa även `Circle` och, om du har gjort uppgift 4, `Ellipse`. Välj toleransen i `assertEquals` själv. Motivera valet av toleransen och av testfallen.
+
+### Uppgift 8. Hitta och rätta felen
+
+Klassen 💻 [ScoreStatistics](kod/felsokning/ScoreStatistics.java) räknar ut medelpoängen och den högsta poängen i ett spel. Den innehåller ett exekveringsfel och ett logiskt fel.
+
+1. Kör programmet. Läs stackspårningen och ta reda på vilken rad som orsakar kraschen.
+2. Räkna ut för hand vad programmet borde skriva ut. Jämför.
+3. Använd debuggern för att se variablernas värden precis innan felen inträffar.
+4. Rätta felen.
+5. Lägg till metoden nedan i klassen. Den innehåller ett syntaxfel. Läs felmeddelandet i Eclipse och rätta felet.
+
+```text
+public static boolean isNewRecord(int score, int[] scores) {
+    return score > getHighest(scores;
+}
+```
+
+För en felsökningslogg med tre kolumner: vad du såg, vad orsaken var och hur du rättade felet. Lämna in den rättade koden och loggen enligt lärarens instruktioner.
+
+**C-nivå.** Skriv för vart och ett av de två första felen ett enhetstest som misslyckas före rättningen och lyckas efter.
+
+**A-nivå.** Undersök vad metoderna gör med en tom array. Bestäm hur de borde fungera, ändra koden och Javadoc-kommentarerna, skriv tester och motivera ditt val.
 
 ## Läs mer
 

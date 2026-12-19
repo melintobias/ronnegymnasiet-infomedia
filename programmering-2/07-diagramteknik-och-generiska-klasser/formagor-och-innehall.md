@@ -9,28 +9,28 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [programmering, uml, bedömning, gy25]
+    roll: original
+taggar: [programmering, uml, användningsfall, bedömning, gy25]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i diagramteknik och generiska klasser
 
-_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Förmågor
 
-Du läser och ritar klassdiagram som visar hur klasser samarbetar. Du använder diagrammet för att förklara arv, ägarskap och beroenden i ett program. I Java utvecklar och testar du en generisk klass med olika typargument och förklarar hur typkontroll och dynamisk bindning används.[^betygskriterier]
+Du analyserar ett problem med användningsfall, delar upp det i delproblem och tar fram en egen design innan du skriver kod. Du läser och ritar klassdiagram som visar hur klasser samarbetar. Du använder diagrammet för att förklara arv, ägarskap och beroenden i ett program. I Java utvecklar och testar du generiska klasser och metoder med olika typargument och förklarar hur typkontroll och dynamisk bindning används.[^betygskriterier]
 
 ## Centralt innehåll
 
 Momentet anknyter till följande delar av Programmering nivå 2 (PROG2000X).
 
-- Analys, nedbrytning och modellering av problem och design av lösningar.
+- Analys, nedbrytning och modellering av problem med användningsfall och design av lösningar utifrån analysen.
 - Användning av modelleringsverktyg för att beskriva klasser och deras relationer.
-- Skapande och användning av klasser och objekt i ett objektorienterat programspråk.
+- Skapande och användning av klasser och objekt utifrån gjord analys och design.
 - Strukturering av kod och klasshierarkier.
-- Användning och testning av generiska klasser.
+- Användning och testning av generiska klasser och metoder.
 
 ## Läs mer
 

@@ -2,7 +2,7 @@
 
 _Programmering 2 · Moment 7 · Diagramteknik och generiska klasser_
 
-Du beskriver relationer mellan klasser med UML och skriver Java-kod som kan användas med olika typer genom generiska klasser.
+Du analyserar ett problem med användningsfall, tar fram en design med UML och skriver Java-kod som kan användas med olika typer genom generiska klasser och metoder.
 
 ## Innehåll
 
