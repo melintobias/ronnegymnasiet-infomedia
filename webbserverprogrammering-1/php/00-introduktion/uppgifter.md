@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, docker, include, git]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i introduktionen

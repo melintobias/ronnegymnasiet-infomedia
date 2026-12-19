@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [programmering, robotik, bedömning, gy25]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i robotik med Lego Mindstorms

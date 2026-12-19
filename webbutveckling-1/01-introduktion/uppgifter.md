@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [webbteknik, html, begrepp]
+licens: CC-BY-SA-4.0
 ---
 
 # Introduktionsuppgifter i webbutveckling
@@ -49,8 +50,6 @@ Skriv en halv till en sida, ange dina källor och lämna in texten enligt lärar
 3. Skriv en enkel webbsida med en titel, en synlig rubrik, ett textstycke och en länk. Öppna sidan i webbläsaren och kontrollera att länken fungerar.
 4. Ändra texten, spara filen och uppdatera sidan i webbläsaren.
 5. Visa läraren hur du skrev koden, öppnade sidan och kontrollerade ändringen.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

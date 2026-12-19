@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, databaser, sql, mariadb, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i Databashantering med Node.js

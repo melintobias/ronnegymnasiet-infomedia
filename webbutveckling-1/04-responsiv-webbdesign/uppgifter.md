@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [css, responsiv-design, css-grid, media-queries]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om responsiv webbdesign
@@ -57,8 +58,6 @@ Lägg till en kort video med textning på en webbsida. Använd [avsnittet om bil
 4. Spela upp filmen med ljudet avstängt i minst två webbläsare via en lokal webbserver. Kontrollera att textningen syns i rätt tid och att kontrollerna går att använda med tangentbordet.
 
 Lämna in sidan, filerna och motiveringen enligt lärarens instruktioner.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

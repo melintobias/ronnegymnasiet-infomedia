@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, selektion, villkor, switch, undantag]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om selektioner och felhantering

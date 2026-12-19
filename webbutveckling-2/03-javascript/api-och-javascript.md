@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [api, javascript, fetch]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # API-anrop med JavaScript

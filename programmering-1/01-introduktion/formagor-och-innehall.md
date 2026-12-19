@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [programmering, java, bedömning, gy25]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll för introduktionen

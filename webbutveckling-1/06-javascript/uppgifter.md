@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom, händelser, formulär]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om DOM och JavaScript
@@ -166,8 +167,6 @@ Lägg JavaScript-koden i en egen fil, `script.js`, och läs in den med `<script 
    - skapar ett nytt `li`-element med texten (`document.createElement("li")` och `textContent`) och lägger till det i listan med `append()`,
    - tömmer textfältet.
 3. Gör så att en uppgift tas bort när användaren klickar på den. Använd metoden `remove()`.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

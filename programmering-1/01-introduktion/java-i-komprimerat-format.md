@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, syntax, sammanfattning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Java i komprimerat format

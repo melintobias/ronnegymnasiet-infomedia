@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, include, page-controller, sessioner, cookies, filhantering]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i mallar, sessioner och filhantering

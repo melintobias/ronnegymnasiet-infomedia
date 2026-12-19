@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [css, lådmodellen, selektorer, typografi, färg, layout]
+licens: CC-BY-SA-4.0
 ---
 
 # Grunderna i CSS
@@ -1045,8 +1046,6 @@ Ett vanligt mönster är att ge en behållare `position: relative` och använda 
 ```
 
 Filmen 🎞️ [CSS position](https://youtu.be/kIDIATE3--w) visar hur värdena påverkar elementens placering.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

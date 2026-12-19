@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, robotik, ev3dev, lego-mindstorms, ev3, sensorer, pid]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i robotik med Lego Mindstorms

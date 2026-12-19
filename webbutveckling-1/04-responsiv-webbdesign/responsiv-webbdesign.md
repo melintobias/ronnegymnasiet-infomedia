@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [css, responsiv-design, css-grid, media-queries, mobile-first]
+licens: CC-BY-SA-4.0
 ---
 
 # Responsiv webbdesign
@@ -541,8 +542,6 @@ Vilken metod du än väljer ansvarar du för resultatet. Ett verktyg kan ge kod 
 ```
 
 I den första versionen är ”Öppettider” ingen rubrik för en skärmläsare. Kontrollera därför koden på samma sätt som din egen: validera den, granska [tillgängligheten](tillganglighet.md) och prova den på olika enheter.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

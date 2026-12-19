@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, teckenkodning, utf-8, loopar, villkor, funktioner, moduler, arrayer, objekt, json, xss]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer om Node.js

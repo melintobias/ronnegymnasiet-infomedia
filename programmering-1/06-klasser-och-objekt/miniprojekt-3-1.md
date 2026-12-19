@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, ev3dev, ev3, robotprogrammering, pid, linjeföljning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Miniprojekt 3.1

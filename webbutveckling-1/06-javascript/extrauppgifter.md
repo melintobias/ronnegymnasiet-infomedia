@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom, händelser]
+licens: CC-BY-SA-4.0
 ---
 
 # Extrauppgifter om DOM och JavaScript
@@ -102,8 +103,6 @@ Uppgifterna ger extra träning på det som tas upp i [genomgången](dom-och-java
 **Tips:** Hämta stycket och knappen med `document.querySelector()`.
 
 **Förväntat resultat:** Det första klicket visar texten. Nästa klick döljer den och så vidare.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

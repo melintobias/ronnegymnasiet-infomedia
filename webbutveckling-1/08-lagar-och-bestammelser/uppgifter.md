@@ -22,6 +22,7 @@ författare:
   - namn: Otto
     roll: bidrag
 taggar: [gdpr, ipred, upphovsrätt, licenser]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om lagar, bestämmelser och etik
@@ -90,8 +91,6 @@ Använd [de fyra frågorna](lagar-och-bestammelser.md#fyra-frågor-före-publice
 3. **A-nivå.** Visa hur din bedömning ändras dels om webbplatsen blir öppen för alla, dels om bara klassens lärare kan se frånvaron. Motivera var du drar gränsen.
 
 Barns personuppgifter förtjänar särskilt skydd enligt 🌐 [GDPR, skäl 38](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=sv).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

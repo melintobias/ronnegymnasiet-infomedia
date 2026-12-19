@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [tillgänglighet, html, css, testning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Tillgänglighet i praktiken

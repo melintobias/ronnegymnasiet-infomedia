@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom, händelser]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # DOM och JavaScript
