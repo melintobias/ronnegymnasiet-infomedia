@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [parprogrammering, arbetsmetod, samarbete]
+licens: CC-BY-NC-SA-3.0
 ---
 
 # Parprogrammering
@@ -72,4 +73,4 @@ Byt roller ofta, minst varje halvtimme. Det är svårt att vara så uppmärksam 
 
 Fler filmer och länkar för gruppen finns under [`Läs mer`](README.md#läs-mer) i gruppens `README.md`.
 
-[^wikihow]: Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow, som delas under 🌐 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+[^wikihow]: Texten är en översättning och bearbetning av 🌐 [How to Pair Program](https://www.wikihow.com/Pair-Program) på wikiHow.

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, mvc, arv, abstrakt-klass, javadoc, prov]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Praktiskt prov i objektorienterad spelprogrammering med MVC

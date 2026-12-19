@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [phpstorm, ide, installation]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Installation av PhpStorm

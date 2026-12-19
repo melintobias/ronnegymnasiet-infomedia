@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, html, validering, miniprojekt]
+licens: CC-BY-SA-4.0
 ---
 
 # Miniprojekt 1: Formge en webbplats med CSS
@@ -104,8 +105,6 @@ Eleven skapar webblösningar med **mycket god** anpassning till syfte, användar
 Eleven planerar och genomför webbutvecklingsprojekt med **god säkerhet**. Eleven utvärderar process och resultat med **välutvecklade** omdömen.
 
 Eleven gör med **god säkerhet** etiska överväganden samt arbetar i enlighet med lagar och andra bestämmelser inom webbutveckling.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

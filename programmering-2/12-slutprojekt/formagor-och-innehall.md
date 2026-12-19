@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [programmering, projekt, bedömning, gy25]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i slutprojektet

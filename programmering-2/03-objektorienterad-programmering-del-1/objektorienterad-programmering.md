@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, objektorientering, klasser, gränssnitt, polymorfism, paradigm, kodstandard, javadoc]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Objektorienterad programmering del 1

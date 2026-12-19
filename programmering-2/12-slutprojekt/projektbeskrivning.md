@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, projekt, användningsfall, klassdiagram, enhetstest, kodstandard, tillgänglighet]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Slutprojekt i Programmering 2

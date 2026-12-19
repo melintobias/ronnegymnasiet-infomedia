@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, spelprogrammering, spelloop, arv]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Grunderna i spelprogrammering del 2

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, objektorientering, testning, begrepp]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Begrepp i kursen

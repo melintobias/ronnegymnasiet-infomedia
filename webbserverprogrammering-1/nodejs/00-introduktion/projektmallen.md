@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, mariadb, docker, vs-code]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Hantera projektmallen

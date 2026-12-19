@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [programmering, bedömning, gy25]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Centralt innehåll för kursen

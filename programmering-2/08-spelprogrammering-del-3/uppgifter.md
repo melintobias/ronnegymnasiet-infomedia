@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, spelprogrammering, kollisioner, enhetstest]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i spelprogrammering del 3

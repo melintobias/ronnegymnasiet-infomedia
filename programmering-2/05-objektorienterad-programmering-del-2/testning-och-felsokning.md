@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, testning, enhetstest, junit, felsökning, debugger]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Testning och felsökning

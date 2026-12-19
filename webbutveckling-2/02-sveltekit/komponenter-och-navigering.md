@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [sveltekit, komponenter, routing]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Komponenter och navigering i SvelteKit

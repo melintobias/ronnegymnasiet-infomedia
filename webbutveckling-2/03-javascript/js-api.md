@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, api, json, fetch, rest]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # JavaScript och API

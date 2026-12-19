@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, responsiv-design, css-grid, media-queries]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om responsiv webbdesign
@@ -42,8 +43,6 @@ Gör klart [exemplet i genomgången](responsiv-webbdesign.md#responsiv-design-ge
 ### Uppgift 2
 
 **C-nivå.** Skapa en CSS-fil med ett flytande rutnät med 12 kolumner. Visa att reglerna fungerar med en HTML-sida som använder CSS-filen och har många olika rutor.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

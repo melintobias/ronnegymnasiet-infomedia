@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, datastrukturer, grafer, dijkstra, a-stjärna, generiska klasser]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Grafteori

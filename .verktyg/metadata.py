@@ -26,9 +26,11 @@ from gemensamt import (
     sparade_filer,
 )
 
-FALT = {"titel", "kurs", "moment", "typ", "författare", "taggar"}
-OBLIGATORISKA = ("titel", "kurs", "typ", "författare")
+FALT = {"titel", "kurs", "moment", "typ", "författare", "taggar", "licens"}
+OBLIGATORISKA = ("titel", "kurs", "typ", "författare", "licens")
 TYPER = ("genomgång", "uppgift", "övning", "instuderingsfrågor", "bedömningsstöd", "planering")
+# SPDX-beteckningar. Webbplatsen härleder licensens adress från beteckningen.
+LICENSER = ("CC-BY-NC-SA-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-3.0")
 FORFATTARFALT = {"namn", "github", "roll"}
 # bidrag visas inte i metadataraden.
 ROLLER = ("original", "revision", "bidrag")
@@ -113,6 +115,8 @@ def kontrollera_dokument(rot: Path, sokvag: str) -> list[str]:
         fel(f"moment ska vara {moment}, inte {data.get('moment')}")
     if data["typ"] not in TYPER:
         fel(f"typ {data['typ']} är inte tillåten; tillåtna värden: {', '.join(TYPER)}")
+    if data["licens"] not in LICENSER:
+        fel(f"licens {data['licens']} är inte tillåten; tillåtna värden: {', '.join(LICENSER)}")
     if "taggar" in data and not isinstance(data["taggar"], list):
         fel("taggar ska vara en lista")
     if not isinstance(data["titel"], str):

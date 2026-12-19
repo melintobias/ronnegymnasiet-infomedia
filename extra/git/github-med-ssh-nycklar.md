@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [git, github, ssh]
+licens: CC-BY-SA-4.0
 ---
 
 # GitHub med SSH-nycklar
@@ -124,8 +125,6 @@ Hi användarnamn! You've successfully authenticated, but GitHub does not provide
    ```
 
    `git branch -M main` ser till att grenen heter `main`.[^main] 📖 [GitHub om att lägga till ett lokalt projekt](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

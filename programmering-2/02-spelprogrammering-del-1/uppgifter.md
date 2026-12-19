@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, spelprogrammering, keylistener, gränssnitt]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i spelprogrammering del 1

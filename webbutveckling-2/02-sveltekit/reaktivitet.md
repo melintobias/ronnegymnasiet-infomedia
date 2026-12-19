@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [svelte, reaktivitet, runor]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Reaktivitet i Svelte

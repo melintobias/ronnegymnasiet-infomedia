@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom, api, fetch]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i DOM, API och JavaScript

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, mvc, inkapsling, dubbelbuffring, användbarhet, tillgänglighet]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i MVC och separation av logik

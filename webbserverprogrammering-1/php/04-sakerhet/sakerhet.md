@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, säkerhet, xss, csrf, lfi, sessioner, lösenord, https]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer säkerhet

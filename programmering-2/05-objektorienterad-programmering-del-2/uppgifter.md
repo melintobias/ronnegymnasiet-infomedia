@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, arv, polymorfism, abstrakta klasser, testning, felsökning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i objektorienterad programmering del 2

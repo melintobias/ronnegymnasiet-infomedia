@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, utf-8, arrayer, funktioner, objekt, json]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer om PHP

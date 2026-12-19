@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, uml, användningsfall, klassdiagram, generiska klasser, generiska metoder]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Diagramteknik och generiska klasser
