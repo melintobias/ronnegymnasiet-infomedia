@@ -349,6 +349,8 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
 
    Saknas en variabel används värdet efter `||`. Byt ut `egytalk` mot namnen i ditt projekt.
 
+   Bygger ditt projekt på docker-node-mysql-basic ändrar du också `DB_NAME`, `DB_USER` och `DB_PASSWORD` i `.env` till projektets databas och databaskonto. I mallen står annars `webbserver_db` och `root`. Kör sedan `docker compose up -d`, så att ändringen börjar gälla.
+
 2. **Sluta spåra `.env`.** Filen innehåller lösenorden och ska inte finnas i Git. Mallen skickar med den för att vara lätt att starta. Skapa exempelfilen `.env.example` i rotmappen, så att den visar vilka värden som behövs. Skriv inga riktiga lösenord där:
 
    ```dotenv
