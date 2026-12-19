@@ -613,15 +613,86 @@ classDiagram
 
 ## Programmeringsparadigm
 
-Ett **programmeringsparadigm** är ett sätt att tänka när man bygger upp ett program. Många språk, bland annat Java, stöder flera paradigm. 🌐 [Programmeringsparadigm i IT-ord](https://it-ord.computersweden.se/ord/programmeringsparadigm/).
+Ett **programmeringsparadigm** är ett grundläggande sätt att bygga upp ett program. 🌐 [Programmeringsparadigm i IT-ord](https://it-ord.computersweden.se/ord/programmeringsparadigm/). Två vanliga paradigm är *imperativ* och *funktionell* programmering. Skillnaden är vad koden beskriver:
 
-### Exempel: samma problem på tre sätt
+- **Imperativ programmering** beskriver *hur* datorn ska göra, steg för steg.
+- **Funktionell programmering** beskriver *vad* resultatet ska vara, med hjälp av funktioner.
 
-Programmet summerar de positiva talen i en array, först *imperativt*, sedan *objektorienterat* och sist *funktionellt*. Spara det som `Paradigms.java`.
+I exemplen nedan löser båda samma problem: att summera de positiva talen i en array.
+
+### Imperativ programmering
+
+Ett imperativt program är en följd av satser som körs i en bestämd ordning. Satserna ändrar programmets **tillstånd**, det vill säga de värden som variablerna har just då. Du har arbetat imperativt sedan du skrev ditt första program, med tilldelningar, `if`-satser och slingor.
+
+#### Exempel: summera imperativt
+
+```java
+public class ImperativeSum {
+
+    public static void main(String[] args) {
+        int[] numbers = {4, -2, 7, -5, 1};
+        int sum = 0;
+
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] > 0) {
+                sum += numbers[i];
+            }
+        }
+
+        System.out.println(sum);
+    }
+}
+```
+
+Programmet skriver ut `12`. Koden talar om hur summan räknas fram: börja på 0, gå igenom talen ett i taget och lägg till dem som är positiva. Variabeln `sum` ändras från 0 till 4, 11 och 12.
+
+### Funktionell programmering
+
+Ett funktionellt program byggs av funktioner som liknar matematiska funktioner. En funktion tar emot värden och returnerar ett nytt värde. Samma invärden ger alltid samma resultat, och funktionen ändrar inget utanför sig själv. Funktionerna kopplas ihop, så att resultatet från en funktion går vidare till nästa.
+
+#### Exempel: summera funktionellt
 
 ```java
 import java.util.Arrays;
 
+public class FunctionalSum {
+
+    public static void main(String[] args) {
+        int[] numbers = {4, -2, 7, -5, 1};
+
+        int sum = Arrays.stream(numbers)
+                .filter(number -> number > 0)
+                .sum();
+
+        System.out.println(sum);
+    }
+}
+```
+
+Även det här programmet skriver ut `12`. Koden talar om vad som ska beräknas: summan av de tal som är större än 0. Du skriver ingen slinga, och `sum` får sitt värde en enda gång.[^stream]
+
+### Jämför imperativ och funktionell programmering
+
+| | Imperativ | Funktionell |
+| --- | --- | --- |
+| Beskriver | *Hur* programmet ska göra. | *Vad* resultatet ska vara. |
+| Byggs av | Satser, till exempel tilldelningar och slingor. | Funktioner som kopplas ihop. |
+| Variabler | Får nya värden medan programmet körs. | Behåller helst sitt värde. Funktionerna returnerar nya värden i stället. |
+| Fördelar | Varje steg syns i koden och är lätt att styra. | Funktionerna är lätta att testa och återanvända, eftersom de inte påverkar varandra. |
+| Nackdelar | I stora program kan det vara svårt att se var en variabel ändras. | Kan vara ovant och svårare att följa i början. |
+| Exempel på språk | C, Pascal | Haskell, Clojure |
+
+Många språk, bland annat Java och Python, stöder flera paradigm. Därför kan du blanda dem i samma program. 🌐 [Jämförelse av funktionell och imperativ programmering hos GeeksforGeeks](https://www.geeksforgeeks.org/theory-of-computation/difference-between-functional-and-imperative-programming/) (på engelska).
+
+### Objektorienterad programmering
+
+Det här momentet handlar om ett tredje paradigm, **objektorienterad programmering**. Där byggs programmet av objekt som har egna data och metoder. I Java skrivs metoderna oftast imperativt. Metoden `add` nedan ändrar till exempel objektets tillstånd.
+
+#### Exempel: summera objektorienterat
+
+Spara programmet som `ObjectOrientedSum.java`.
+
+```java
 class PositiveSum {
     private int sum = 0;
 
@@ -636,43 +707,24 @@ class PositiveSum {
     }
 }
 
-public class Paradigms {
+public class ObjectOrientedSum {
 
     public static void main(String[] args) {
         int[] numbers = {4, -2, 7, -5, 1};
-
-        // Imperativt: steg för steg
-        int sum = 0;
-        for (int i = 0; i < numbers.length; i++) {
-            if (numbers[i] > 0) {
-                sum += numbers[i];
-            }
-        }
-        System.out.println("Imperativt: " + sum);
-
-        // Objektorienterat: ett objekt håller reda på summan
         PositiveSum positiveSum = new PositiveSum();
+
         for (int i = 0; i < numbers.length; i++) {
             positiveSum.add(numbers[i]);
         }
-        System.out.println("Objektorienterat: " + positiveSum.getSum());
 
-        // Funktionellt: beskriv vad som ska beräknas
-        int streamSum = Arrays.stream(numbers).filter(number -> number > 0).sum();
-        System.out.println("Funktionellt: " + streamSum);
+        System.out.println(positiveSum.getSum());
     }
 }
 ```
 
-Alla tre ger summan 12.[^stream]
+Programmet skriver ut `12`. Objektet `positiveSum` håller reda på summan, och resten av programmet kan bara ändra den genom metoden `add`. Det är en fördel i program med många delar som hör ihop, till exempel konton eller spelfigurer. En nackdel är att små program får mer kod än de behöver.
 
-| Paradigm | Så är programmet uppbyggt | Passar till exempel när | Nackdel |
-| --- | --- | --- | --- |
-| Imperativt | Satser som ändrar variabler steg för steg. | programmet är litet eller varje steg behöver styras. | Stora program blir svåra att överblicka. |
-| Objektorienterat | Objekt som har egna data och metoder. | programmet har många delar som hör ihop, till exempel konton eller spelfigurer. | Små program får mer kod än de behöver. |
-| Funktionellt | Funktioner som tar emot värden och returnerar nya, helst utan att ändra variabler. | en samling värden ska filtreras eller beräknas. | Kan vara svårare att följa i början. |
-
-Paradigmen blandas ofta i samma program. Metoden `add` är till exempel skriven imperativt. I nästa moment möter du *händelsestyrd* programmering, där användarens handlingar avgör vilken kod som körs.
+I nästa moment möter du *händelsestyrd* programmering, där användarens handlingar avgör vilken kod som körs.
 
 ## Läs mer
 
