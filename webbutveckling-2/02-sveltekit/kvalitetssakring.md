@@ -35,7 +35,7 @@ En sida kan alltså vara helt giltig och ändå räkna fel.
 
 En validator förstår inte Svelte-kod. Kontrollera i stället den HTML som användaren får:
 
-1. Bygg projektet med `npm run build` och starta det enligt [avsnitt 2.2](sveltekit.md#22-skapa-och-kör-ett-sveltekit-projekt).
+1. Bygg projektet med `npm run build`[^pakethanterare] och starta det enligt [avsnitt 2.2](sveltekit.md#22-skapa-och-kör-ett-sveltekit-projekt).
 2. Öppna sidan, högerklicka och välj att visa sidans källkod. Kopiera allt.
 3. Klistra in koden i 🌐 [Nu Html Checker](https://validator.w3.org/nu/#textarea).
 
@@ -130,7 +130,7 @@ Optimera inte på känsla. Mät, ändra en sak och mät igen. I Chrome finns ver
 Två av de mått som Google använder för användarupplevelse är:[^vitals]
 
 - **LCP** (_Largest Contentful Paint_): hur lång tid det tar innan sidans största bild eller textblock syns. Högst 2,5 sekunder räknas som bra.
-- **CLS** (_Cumulative Layout Shift_): hur mycket innehållet hoppar medan sidan laddas. Högst 0,1 räknas som bra.
+- **CLS** (_Cumulative Layout Shift_): hur mycket innehållet flyttas oväntat medan sidan används.[^cls] Högst 0,1 räknas som bra.
 
 Bilder påverkar ofta båda måtten. Spara dem i den storlek de visas, i formatet WebP eller AVIF, och ange `width` och `height` så att webbläsaren reserverar plats. Resultatet varierar mellan körningar. Kör därför mätningen tre gånger och jämför medianen före och efter ändringen.
 
@@ -184,6 +184,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 📖⭐ [Testing](https://svelte.dev/docs/svelte/testing): Sveltes guide till tester av funktioner och komponenter.
 
+[^pakethanterare]: Frivillig fördjupning: 🌐⭐ [pnpm](https://pnpm.io/motivation) och 🌐⭐ [Yarn](https://yarnpkg.com/) är alternativ till npm. De kör samma skript med `pnpm run build` och `yarn run build`. Kursen använder npm eftersom det följer med Node.js.
+
 [^varningar]: Svelte, 📖 [Compiler warnings](https://svelte.dev/docs/svelte/compiler-warnings).
 
 [^motor]: MDN, 📖 [Rendering engine](https://developer.mozilla.org/en-US/docs/Glossary/Engine/Rendering).
@@ -195,5 +197,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^lighthouse]: Chrome for Developers, 📖 [Introduction to Lighthouse](https://developer.chrome.com/docs/lighthouse/overview).
 
 [^vitals]: Google, 📖 [Web Vitals](https://web.dev/articles/vitals). Gränsvärdena gäller när minst 75 procent av sidvisningarna klarar dem. Det tredje måttet, INP, mäter hur snabbt sidan svarar när användaren klickar eller skriver.
+
+[^cls]: Google, 📖 [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls).
 
 [^vitest]: Vitest, 📖⭐ [Getting Started](https://vitest.dev/guide/). Frivillig fördjupning: 🌐⭐ [Jest](https://jestjs.io/) och Node.js inbyggda 📖⭐ [testkörare](https://nodejs.org/api/test.html) är vanliga alternativ. Vitest passar SvelteKit eftersom båda bygger på Vite.
