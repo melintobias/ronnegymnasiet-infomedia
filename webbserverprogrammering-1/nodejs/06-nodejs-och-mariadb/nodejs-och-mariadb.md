@@ -996,7 +996,7 @@ export async function auth(username, password) {
 
 `import`-raderna ska stå överst i filen, och raden som importerar `pool` finns redan där.
 
-Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`.
+Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`. Vid en ny inloggning sparar den samma uppgifter i sessionen som `POST /login`, eftersom startsidan använder dem.
 
 Ändra först raden som importerar modellfunktionerna:
 
@@ -1020,6 +1020,11 @@ router.post('/auth', async (req, res) => {
   // Om användaren redan är inloggad hämtas uppgifterna med sessionens uid
   if (req.session.uid) {
     user = await getUserFromUid(req.session.uid);
+    if (user) {
+      response.auth = true;
+      response.userdata = user;
+      return res.json(response);
+    }
   } else if (req.body.userName && req.body.password) {
     user = await auth(req.body.userName, req.body.password);
   }
@@ -1028,6 +1033,8 @@ router.post('/auth', async (req, res) => {
     return req.session.regenerate((err) => {
       if (err) return res.status(500).json({ error: 'Sessionsfel' });
       req.session.uid = user.uid;
+      req.session.username = user.username;
+      req.session.name = `${user.firstname} ${user.surname}`;
       response.auth = true;
       response.userdata = user;
       res.json(response);
@@ -1062,7 +1069,7 @@ router.get('/exempel', async (req, res) => {
 });
 ```
 
-Så här blir en skyddad variant av API:t som returnerar alla inlägg (`GET /api/posts`):
+Så här blir en skyddad variant av API:t som returnerar alla inlägg (`GET /api/posts`). Ersätt den tidigare routen med den. Express använder den första route som matchar, så om båda finns kvar är inläggen fortfarande oskyddade:
 
 ```js
 router.get('/posts', async (req, res) => {
