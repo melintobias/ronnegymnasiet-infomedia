@@ -117,7 +117,7 @@ Ljud som startar av sig självt och låter längre än tre sekunder måste gå a
 
 - `controls` visar knappar för uppspelning, ljud och undertexter.
 - Webbläsaren väljer den första `source` som den kan spela upp. WebM ger ofta en mindre fil. MP4 med H.264 fungerar i stort sett överallt.
-- `poster` visas innan filmen startar, och `preload="metadata"` gör att hela filmen inte hämtas i onödan.
+- `poster` visas innan filmen startar, och `preload="metadata"` ber webbläsaren att i förväg bara hämta metadata, till exempel filmens längd och mått.
 - `track` pekar på en textfil i formatet WebVTT.[^webvtt]
 
 En WebVTT-fil börjar med `WEBVTT`. Varje text har en start- och en sluttid:
