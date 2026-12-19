@@ -37,7 +37,26 @@ Gör klart exemplen i genomgången. Visa upp och förklara hur koden i exemplet 
 
 Roboten ska köra rakt fram mot en vägg med en markör. På vägen dyker ett hinder upp som är ungefär 40 cm brett. Roboten ska väja för hindret och sedan återgå till sin planerade rutt.
 
-![Roboten kör mot väggen, svänger runt hindret och återvänder till den streckade linjen.](../.img/11-robotik-med-lego-mindstorms/uppgifter-hinder.png)
+Pilarna visar robotens väg och den prickade linjen visar den ursprungliga rutten. Roboten svänger vid punkterna 1–4.
+
+```mermaid
+block-beta
+    columns 9
+    robot["🤖 Robot"] space p1(("1")) space hinder["Hinder<br>cirka 40 cm"] space p4(("4")) space vagg["Vägg med<br>markör"]
+    space:9
+    space:2 p2(("2")) space:3 p3(("3")) space:2
+
+    robot --> p1
+    p1 -.- hinder
+    hinder -.- p4
+    p1 --> p2
+    p2 --> p3
+    p3 --> p4
+    p4 --> vagg
+
+    style hinder stroke-width:3px
+    style vagg stroke-width:3px
+```
 
 ### Uppgift 3
 
