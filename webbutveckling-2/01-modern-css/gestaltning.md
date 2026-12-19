@@ -66,7 +66,7 @@ Litet avstånd inom en grupp och stort avstånd mellan grupper visar strukturen 
 _Typografi_ handlar om hur text formges för att bli läsbar och förmedla rätt känsla.
 
 - **Få typsnitt.** Ett typsnitt för brödtext och högst ett till för rubriker räcker långt. Typsnitt med seriffer, till exempel Georgia, har små klackar i bokstävernas ändar. Typsnitt utan seriffer, till exempel Verdana, saknar dem.
-- **Tydlig skala.** Bestäm textstorlekarna i förväg. I exemplet är varje steg 1,25 gånger större än det förra.
+- **Tydlig skala.** Bestäm textstorlekarna i förväg. I exemplet ökar de tre första textstorlekarna med ungefär 25 procent per steg.
 - **Lagom radlängd.** Ungefär 45–75 tecken per rad brukar vara bekvämt att läsa.[^radlangd] Skriv `max-width: 65ch`. Enheten `ch` är bredden på siffran 0 i det valda typsnittet, så måttet är ungefärligt.
 - **Luftiga rader.** Ge brödtext `line-height: 1.5`. Rubriker kan ha tätare rader.
 - **Vänsterställd text.** Marginaljusterad text får ojämna mellanrum mellan orden, som gör den svårare att läsa för en del.
