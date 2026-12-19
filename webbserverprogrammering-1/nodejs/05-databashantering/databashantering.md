@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [mariadb, phpmyadmin, sql, relationsdatabas, referensintegritet, join, docker, nodejs]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Databashantering med Node.js

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, canvas, spel, klasser]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Praktiska uppgifter i interaktiv grafik

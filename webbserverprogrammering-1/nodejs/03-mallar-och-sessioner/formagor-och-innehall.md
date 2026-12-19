@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, partials, sessioner, filhantering, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i mallar, sessioner och filhantering

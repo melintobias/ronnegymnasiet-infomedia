@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, mvc, inkapsling, dubbelbuffring]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # MVC och separation av logik

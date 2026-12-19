@@ -34,7 +34,8 @@ async function worker(){
     const raw=read(p), text=raw.replace(/^---\n[\s\S]*?\n---\n/,'')
     const tag=raw.match(/^typ: (.+)$/m)?.[1] || (p.includes('/kod/')?'Kod':p.endsWith('README.md')?'Översikt':'Dokument')
     const title=text.match(/^# (.+)$/m)?.[1]?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replaceAll('`','')||path.basename(p)
-    docs[p]={title,tag} // Behåll Git-ordningen oavsett när Pandoc blir klart.
+    const licens=raw.match(/^---\n[\s\S]*?\n---\n/)?.[0].match(/^licens: (.+)$/m)?.[1]
+    docs[p]={title,tag,licens} // Behåll Git-ordningen oavsett när Pandoc blir klart.
     const job=run('pandoc',args,{windowsHide:true,maxBuffer:Infinity})
     job.child.stderr.pipe(process.stderr)
     // Dollartecken i länkar, som [$effect](https://…/$effect), är inte matematik. Kod i länktexten lämnas orörd.

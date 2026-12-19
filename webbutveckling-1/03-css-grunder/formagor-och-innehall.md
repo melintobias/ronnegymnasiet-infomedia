@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, tillgänglighet, validering, typografi, layout]
+licens: CC-BY-SA-4.0
 ---
 
 # Förmågor och innehåll för CSS-grunder
@@ -33,8 +34,6 @@ I momentet tränar du på att formge webbsidor med CSS, skilja innehåll från p
 - Riktlinjer för god praxis och tillgänglighet samt anpassning av kod, bilder och medier för tillgänglighet.
 - Validering av koden och test av webbplatsens funktion i olika webbläsare och miljöer.
 - Planering, specifikation av struktur och design, kodning, kontroll av funktionen och dokumentation i ett mindre webbprojekt.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

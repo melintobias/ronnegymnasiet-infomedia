@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [git, github, versionshantering]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om versionshantering
@@ -41,8 +42,6 @@ Använd genomgången [Git med GitHub](../../extra/git/git-med-github.md) och sva
 Använd Git och GitHub i ett av dina projekt.
 
 När du redovisar visar du hur arbetet går till under utvecklingen. Visa att du kan använda kommandona i teorifråga 4 i praktiken.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

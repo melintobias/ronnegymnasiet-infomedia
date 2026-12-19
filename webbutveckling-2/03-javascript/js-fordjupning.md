@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom, async, fetch, moduler]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Fördjupning i JavaScript

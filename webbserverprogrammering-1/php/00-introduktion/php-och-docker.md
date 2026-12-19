@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, docker, docker-compose, webbserver, klient-server]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till PHP och Docker

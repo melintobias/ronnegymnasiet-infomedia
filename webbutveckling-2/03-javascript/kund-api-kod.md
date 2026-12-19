@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, api, formulär, fetch]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Skapa och uppdatera en kund med JavaScript

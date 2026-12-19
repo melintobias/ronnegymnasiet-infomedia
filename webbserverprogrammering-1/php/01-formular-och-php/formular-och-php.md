@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, formulär, html, post, get, variabler]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Formulär och PHP
