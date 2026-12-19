@@ -560,11 +560,13 @@ public final class Physics {
 
 ## Programmeringsparadigm
 
-Ett programmeringsparadigm är ett sätt att tänka när du delar upp ett program. Se även [moment 6 i Programmering 1](../../programmering-1/06-klasser-och-objekt/README.md). Här jämförs tre sätt att strukturera samma program. Procedurell programmering är en form av imperativ programmering där instruktionerna delas upp i metoder.
+Ett programmeringsparadigm är ett sätt att tänka när du delar upp ett program. Se även [moment 6 i Programmering 1](../../programmering-1/06-klasser-och-objekt/README.md). Här jämförs tre sätt att strukturera samma program.
+
+**Procedurell programmering är en typ av imperativ programmering.** I ett imperativt program beskriver du steg för steg *hur* datorn ska göra, och satserna ändrar variablernas värden. I ett procedurellt program delar du dessutom upp stegen i procedurer, som i Java är metoder. All procedurell kod är alltså imperativ, men imperativ kod är inte alltid procedurell. Även koden inuti ett objekts metoder är oftast imperativ.
 
 | Paradigm | Programmet delas upp i | Typiskt i Java |
 | --- | --- | --- |
-| Procedurellt | Metoder som körs steg för steg och arbetar med data de får in. | `static`-metoder, loopar och variabler |
+| Procedurellt (en typ av imperativt) | Metoder som körs steg för steg och arbetar med data de får in. | `static`-metoder, loopar och variabler |
 | Objektorienterat | Objekt som har både data och metoder och som samarbetar. | Klasser, gränssnitt och inkapsling |
 | Funktionellt | Funktioner som räknar ut nya värden utan att ändra de gamla. | Strömmar och lambdauttryck |
 

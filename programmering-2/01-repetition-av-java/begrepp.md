@@ -50,7 +50,7 @@ Du ska behärska begreppen nedan. Gå igenom dem inför proven. Som frivillig f�
 
 - Användningsfall och aktör
 - Klassdiagram
-- Programmeringsparadigm: procedurellt, objektorienterat och funktionellt
+- Programmeringsparadigm: procedurellt (en typ av imperativt), objektorienterat och funktionellt
 
 ## Kvalitet
 
