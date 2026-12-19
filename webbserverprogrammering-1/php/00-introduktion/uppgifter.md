@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, docker, include, git]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i introduktionen
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introduktion till PHP och Docker](php-och-docker.md) innan du börjar.
 
@@ -69,6 +69,8 @@ På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma p�
 1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
 2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x).
 3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git. Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. 📖 [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och 📖 [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+
+   Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i moment 7.
 4. Skapa grenen `dev` och pusha den till GitHub:
 
    ```sh
