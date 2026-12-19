@@ -1950,6 +1950,13 @@
       "repofil": "webbutveckling-2/05-sveltekit-api/README.md",
       "barn": [
         {
+          "id": "webbutveckling-2/05-sveltekit-api/sakerhet",
+          "titel": "Säkerhet i dynamiska webbapplikationer",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/05-sveltekit-api/sakerhet.md"
+        },
+        {
           "id": "webbutveckling-2/05-sveltekit-api/api-world",
           "titel": "api-world",
           "typ": "Kod och filer",
@@ -2274,6 +2281,13 @@
       "typ": "Moment",
       "repofil": "webbutveckling-2/06-egytalk/README.md",
       "barn": [
+        {
+          "id": "webbutveckling-2/06-egytalk/lagar-och-etik",
+          "titel": "Lagar och etik i ett webbprojekt",
+          "typ": "Genomgång",
+          "läge": "i-repot",
+          "repofil": "webbutveckling-2/06-egytalk/lagar-och-etik.md"
+        },
         {
           "id": "webbutveckling-2/06-egytalk/backend-i-egy-talk",
           "titel": "Backend i EGY Talk",
