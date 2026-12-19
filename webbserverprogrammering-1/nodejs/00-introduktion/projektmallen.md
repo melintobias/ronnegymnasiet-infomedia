@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, mariadb, docker, vs-code]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Hantera projektmallen
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Guiden beskriver installation, mappstruktur och arbetsflöde med kursens Docker-mall 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) för Node.js, Express, EJS och MariaDB.
 
@@ -113,6 +113,8 @@ Både koden i `www/` och databasen i `db/` sparas i projektmappen. Därför kan 
 1. Stoppa servern med `docker compose down`, så att inga databasfiler är låsta.
 2. Ta bort mappen `www/node_modules` om du vill göra filen mycket mindre. Den återskapas automatiskt nästa gång du kör `docker compose up -d`.
 3. Packa hela projektmappen som en zip-fil och lämna in den.
+
+Slutprojektet lämnar du in på ett annat sätt; se [Inlämning och redovisning](../07-slutprojekt/slutprojekt.md#inlämning-och-redovisning).
 
 [^komma]: Raden före det du klistrar in måste sluta med ett kommatecken, annars blir filen ogiltig.
 
