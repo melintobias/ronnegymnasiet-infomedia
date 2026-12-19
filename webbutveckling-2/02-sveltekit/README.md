@@ -6,9 +6,12 @@ _Webbutveckling 2 · Moment 2 · SvelteKit_
 
 - [SvelteKit](sveltekit.md) (genomgång)
 - [Snabbguide till SvelteKit](snabbguide.md) (genomgång)
+- [Projektplan och utvärdering](projektplan-och-utvardering.md) (genomgång)
 - ["Miniprojekt 1: Front-end-ramverk och modern CSS"](miniprojekt-1.md) (uppgift)
 - [Komponenter och navigering i SvelteKit](komponenter-och-navigering.md) (genomgång)
 - [Reaktivitet i Svelte](reaktivitet.md) (genomgång)
+- [Kvalitetssäkring och test](kvalitetssakring.md) (genomgång)
+- [Tillgänglighet i webbapplikationer](tillganglighet.md) (genomgång)
 
 ## Läs mer
 

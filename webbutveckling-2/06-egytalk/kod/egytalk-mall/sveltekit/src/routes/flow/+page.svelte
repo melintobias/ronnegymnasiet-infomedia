@@ -22,3 +22,7 @@
     await goto(resolve("/flow/[uid]", { uid }), { replaceState: true });
   });
 </script>
+
+<svelte:head>
+  <title>Flöde – EGY Talk</title>
+</svelte:head>

@@ -3,6 +3,10 @@
   import { goto } from "$app/navigation";
 </script>
 
+<svelte:head>
+  <title>Skapa konto – EGY Talk</title>
+</svelte:head>
+
 <aside>
   <img src="/images/mobile.png" alt="Mobiltelefon" width="240" />
 </aside>
@@ -34,14 +38,14 @@
   button {
     width: 100%;
     color: white;
-    background-color: grey;
+    background-color: #595959;
     border: none;
     margin: 10px 10px 0 0;
     padding: 0.7rem;
     border-radius: 6px;
 
     &:hover {
-      background-color: #aeaeae;
+      background-color: #404040;
     }
   }
 

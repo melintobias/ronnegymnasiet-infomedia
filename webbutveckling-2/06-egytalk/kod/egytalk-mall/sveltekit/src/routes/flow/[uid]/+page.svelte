@@ -28,6 +28,10 @@
   }
 </script>
 
+<svelte:head>
+  <title>Flöde – EGY Talk</title>
+</svelte:head>
+
 {#await getUser() then user}
   <h1>{user.firstname} {user.surname} TALK</h1>
 {/await}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestaltning</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gestaltning</h1>
+      <p>Samma innehåll kan vara lätt eller svårt att förstå. Det beror på hur det formges.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Närhet och gemensamt område</h2>
+        <div class="comparison">
+          <form class="flat">
+            <h3>Jämna avstånd</h3>
+            <label for="name-1">Namn</label>
+            <input id="name-1" />
+            <label for="mail-1">E-post</label>
+            <input id="mail-1" type="email" />
+            <label for="street-1">Gata</label>
+            <input id="street-1" />
+            <label for="city-1">Ort</label>
+            <input id="city-1" />
+            <button type="button">Spara</button>
+            <button type="button">Avbryt</button>
+          </form>
+
+          <form class="grouped">
+            <h3>Grupperat</h3>
+            <fieldset>
+              <legend>Kontakt</legend>
+              <label for="name-2">Namn</label>
+              <input id="name-2" />
+              <label for="mail-2">E-post</label>
+              <input id="mail-2" type="email" />
+            </fieldset>
+            <fieldset>
+              <legend>Adress</legend>
+              <label for="street-2">Gata</label>
+              <input id="street-2" />
+              <label for="city-2">Ort</label>
+              <input id="city-2" />
+            </fieldset>
+            <button type="button" class="primary">Spara</button>
+            <button type="button">Avbryt</button>
+          </form>
+        </div>
+      </section>
+
+      <section>
+        <h2>Samma kort i två sammanhang</h2>
+        <div class="context">
+          <div class="card-area">
+            <article class="card">
+              <div class="card-image"></div>
+              <div>
+                <h3>Skogsvandring</h3>
+                <p>En lätt runda på fem kilometer med utsikt över sjön.</p>
+              </div>
+            </article>
+          </div>
+          <aside class="card-area">
+            <article class="card">
+              <div class="card-image"></div>
+              <div>
+                <h3>Skogsvandring</h3>
+                <p>En lätt runda på fem kilometer med utsikt över sjön.</p>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

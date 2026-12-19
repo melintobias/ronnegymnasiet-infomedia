@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, responsiv-design, css-grid, media-queries, mobile-first]
 licens: CC-BY-SA-4.0
 ---
 
 # Responsiv webbdesign
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 **Responsiv webbdesign** innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. Begreppet myntades av Ethan Marcotte 2010 och bygger på flexibla rutnät, flexibla bilder och media queries. 📖 [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
 
@@ -497,6 +497,51 @@ Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att we
 ### Tänk på hur webbplatsen används
 
 Fundera på vad som är viktigast att få med på varje enhet. Besökare har ofta olika syften beroende på vilken enhet de använder.
+
+## Andra sätt att skapa webbsidor
+
+I kursen skriver du koden själv. I arbetslivet väljer du metod efter uppdraget, och flera metoder kan kombineras. Resultatet är alltid HTML, CSS och ofta JavaScript som webbläsaren läser.
+
+### Metoderna i översikt
+
+| Metod | Så arbetar du | Fördelar | Nackdelar |
+| --- | --- | --- | --- |
+| Egen kod | Skriver HTML, CSS och JavaScript i en kodredigerare. | Full kontroll och bara den kod som behövs. | Tar tid och kräver kunskaper. |
+| Ramverk, till exempel [Bootstrap](#bootstrap) | Skriver kod med färdiga klasser och komponenter. | Går snabbt och ger ett enhetligt utseende. | Webbplatser kan likna varandra, och ramverket behöver uppdateras. |
+| Publiceringssystem (*content management system*, CMS), till exempel WordPress | Loggar in och redigerar innehållet i ett gränssnitt. Systemet bygger sidorna. | Flera personer kan uppdatera innehållet utan att kunna koda. | Systemet och dess tillägg behöver säkerhetsuppdateras. |
+| Visuella verktyg | Drar och släpper färdiga delar på sidan. | Kräver små förkunskaper i kod. | Kan vara svårt att styra detaljer och att flytta webbplatsen till en annan leverantör. |
+| Generator för statiska webbplatser | Skriver innehållet i till exempel Markdown. Verktyget skapar färdiga HTML-filer. | Snabba sidor som inte behöver någon serverkod. | Servern skickar samma innehåll till alla, och du behöver kunna använda verktyget. |
+| AI-verktyg | Beskriver sidan i text och får ett förslag på kod. | Ger snabbt ett utkast att arbeta vidare med. | Koden kan vara fel, otillgänglig eller svår att underhålla. Du behöver kunna granska den. |
+
+📖 [MDN om publiceringssystem](https://developer.mozilla.org/en-US/docs/Glossary/CMS), 🌐 [WordPress om systemet](https://wordpress.org/about/) och 📖 [MDN om generatorer för statiska webbplatser](https://developer.mozilla.org/en-US/docs/Glossary/SSG).
+
+### Välj efter behov
+
+Fråga vem som ska uppdatera innehållet, hur ofta det ändras, vad webbplatsen får kosta och vem som sköter den om två år.
+
+- **En idrottsförening** där flera ledare skriver nyheter varje vecka kan ha nytta av ett publiceringssystem.
+- **En kampanjsida** som ska finnas i en månad kan byggas med egen kod eller ett visuellt verktyg.
+- **En kursbok på webben** med många sidor som sällan ändras passar för en generator för statiska webbplatser.
+
+### Granska koden
+
+Vilken metod du än väljer ansvarar du för resultatet. Ett verktyg kan ge kod som ser rätt ut på skärmen men saknar struktur.
+
+```html
+<!-- Kod som ett verktyg kan skapa -->
+<div class="w-full p-4">
+  <div class="text-xl bold">Öppettider</div>
+  <div>Måndag–fredag 9–17</div>
+</div>
+
+<!-- Samma innehåll med semantisk HTML -->
+<section class="oppettider">
+  <h2>Öppettider</h2>
+  <p>Måndag–fredag 9–17</p>
+</section>
+```
+
+I den första versionen är ”Öppettider” ingen rubrik för en skärmläsare. Kontrollera därför koden på samma sätt som din egen: validera den, granska [tillgängligheten](tillganglighet.md) och prova den på olika enheter.
 
 ## Läs mer
 

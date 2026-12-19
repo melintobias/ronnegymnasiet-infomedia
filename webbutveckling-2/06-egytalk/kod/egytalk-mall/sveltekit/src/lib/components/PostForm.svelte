@@ -36,7 +36,7 @@
     /*
     p {
       display: inline-block;
-      color: red;
+      color: #b00020;
       font-weight: bold;
       margin-right: 1rem;
     }
@@ -50,11 +50,11 @@
       padding: 5px 15px;
       text-decoration: none;
       color: white;
-      background-color: #42b72a;
+      background-color: #2b7a1b;
       margin-top: 0.2rem;
 
       &:enabled:hover {
-        background-color: green;
+        background-color: darkgreen;
         color: #ffffff;
       }
 
