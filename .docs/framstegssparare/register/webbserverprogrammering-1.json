@@ -701,6 +701,20 @@
           ],
           "barn": [
             {
+              "id": "webbserverprogrammering-1/node-js/07-slutprojekt/projektarbete",
+              "titel": "Projektarbete med Node.js",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/nodejs/07-slutprojekt/projektarbete.md",
+              "källor": [
+                {
+                  "titel": "Beslut om luckorna mot Gy25",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/165"
+                }
+              ],
+              "anteckning": "Nytt material för Gy25. Det finns ingen motsvarighet i originalmaterialet."
+            },
+            {
               "id": "webbserverprogrammering-1/node-js/07-slutprojekt/slutprojekt",
               "titel": "M7 Slutprojekt (Node.js & EJS)",
               "typ": "Uppgift",
@@ -2816,6 +2830,20 @@
           "typ": "Moment",
           "repofil": "webbserverprogrammering-1/php/07-slutprojekt/README.md",
           "barn": [
+            {
+              "id": "webbserverprogrammering-1/php/07-slutprojekt/projektarbete",
+              "titel": "Projektarbete",
+              "typ": "Genomgång",
+              "läge": "i-repot",
+              "repofil": "webbserverprogrammering-1/php/07-slutprojekt/projektarbete.md",
+              "källor": [
+                {
+                  "titel": "Beslut om luckorna mot Gy25",
+                  "url": "https://github.com/melintobias/ronnegymnasiet-infomedia/issues/165"
+                }
+              ],
+              "anteckning": "Nytt material för Gy25. Det finns ingen motsvarighet i originalmaterialet."
+            },
             {
               "id": "webbserverprogrammering-1/php/07-slutprojekt/formagor-och-innehall-i-slutprojekt",
               "titel": "Förmågor och innehåll i Slutprojekt",

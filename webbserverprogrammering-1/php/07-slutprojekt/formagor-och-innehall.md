@@ -9,29 +9,29 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, mariadb, projekt, bedömning]
 ---
 
 # Förmågor och innehåll i Slutprojekt
 
-_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
-Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Slutprojektet täcker hela nivåns centrala innehåll. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller nivåns centrala innehåll och betygskriterier.
+Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Slutprojektet krävs för betygen C och A och täcker hela nivåns centrala innehåll. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller nivåns centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet
 
 | Område | Så arbetar du med det |
 | --- | --- |
 | Lösningar och språk för dynamiska webbplatser | Förklara hur webbservern bygger sidorna dynamiskt och motivera ditt val av språk och databashanterare. |
-| Utvecklingsprocess | Gör en projektplan med mål, krav och begränsningar, och följ upp den medan du kodar, testar och driftsätter. |
-| Dokumentation | Dokumentera hur arbetet gick och hur den färdiga webbplatsen fungerar. |
+| Utvecklingsprocess | Gör en projektplan med mål, krav och begränsningar, och följ upp den varje vecka medan du kodar, testar och driftsätter. Visa planen och driftsättningens checklista. |
+| Dokumentation | Dokumentera arbetet i projektplanen och utvärderingen, och den färdiga webbplatsen i `README.md`. |
 | Programmering på serversidan | Använd variabler, villkor, loopar, funktioner eller klasser, formulär och sessioner i PHP. |
 | Webbserverns och webbplatsens funktionalitet: HTTP | Förklara hur webbläsaren och servern utbyter data med GET, POST, cookies och sessioner. |
 | Permanent datalagring i relationsdatabas | Lagra webbplatsens innehåll i en databas med minst två tabeller som hör ihop. |
 | God praxis: teckenkodning | Använd UTF-8 i sidorna och `utf8mb4` i databasen, så att Å, Ä, Ö och andra tecken visas rätt. |
 | Applikationsarkitektur och separation av logik | Följ en kodstandard och kommentera koden. Lägg databaskoden i en modell skild från sidorna. |
-| Kvalitetssäkring | Testa webbplatsens funktioner, säkerhet och kodkvalitet, både med tester och för hand. |
+| Kvalitetssäkring | Testa webbplatsens funktioner och säkerhet enligt ett testprotokoll och granska kodens kvalitet med en checklista. Automatiska tester är frivilliga. |
 | Säkerhet, hot och sårbarheter | Hitta hot som SQL-injektion, XSS och sessionskapning och skydda webbplatsen mot dem. |
 
 ## Förmågor som du tränar
@@ -46,9 +46,20 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 | Planera, genomföra och utvärdera projekt | Planera och utvärdera | Gör en projektplan och revidera den vid behov. Utvärdera arbetet och resultatet med förslag på förbättringar. |
 | Identifiera och förebygga säkerhetsbrister | Identifiera hot | Beskriv sårbarheter i webbplatsen och vilka åtgärder du har vidtagit mot dem. |
 
+## Så bedöms projektarbetet
+
+Ämnesplanen har ett kriterium om att planera, genomföra och utvärdera utvecklingsprojekt för varje betyg. Underlaget beror på vilket betyg du siktar på:
+
+| Betyg | Underlag | Det här visar du | Kriteriet |
+| --- | --- | --- | --- |
+| E och D | Den muntliga redovisningen av moment 3, 5 och 6 | Berätta hur du planerade uppgifterna, vad du ändrade på vägen, hur du testade lösningarna och vad du skulle förbättra. | E: ”med viss säkerhet” |
+| C och A | Slutprojektet | Visa projektplanen med uppföljning, testprotokollet, driftsättningen och utvärderingen, och motivera dina val. | C: ”med säkerhet”, A: ”med god säkerhet” |
+
+[Projektarbete](projektarbete.md) beskriver arbetssättet för alla betyg.
+
 ## Betygskriterier
 
-Betyget på kursens praktiska delar grundar sig på slutprojektet. Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
+För betygen C och A grundar sig betyget på kursens praktiska delar på slutprojektet. För betygen E och D grundar det sig på redovisningen av moment 3, 5 och 6. Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
 
 ## Läs mer
 

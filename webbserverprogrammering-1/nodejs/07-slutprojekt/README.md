@@ -4,6 +4,7 @@ _Webbserverprogrammering 1 · Node.js · Moment 7 · Slutprojekt_
 
 ## Innehåll
 
+- [Projektarbete med Node.js](projektarbete.md) (genomgång)
 - [Slutprojekt med Node.js](slutprojekt.md) (uppgift)
 - [Förmågor och innehåll i Slutprojekt med Node.js](formagor-och-innehall.md) (bedömningsstöd)
 

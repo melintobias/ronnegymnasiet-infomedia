@@ -33,6 +33,7 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 - Inloggningen byter sessions-id med `session_regenerate_id(true)`, som skyddar mot sessionsfixering.[^fixation]
 - Inmatning saneras inte längre när den sparas. Koda i stället texten med `htmlspecialchars()` när du skriver ut den.[^escape]
 - Inläggen hämtas med `JOIN ... ON` och sorteras med det senaste först. Tidigare användes `NATURAL JOIN` och äldst först.
+- Databaslösenordet läses från miljövariabeln `DB_PASSWORD` när den finns, och är annars `12345`. Då behöver produktionens lösenord inte stå i koden; se [Driftsätt webbplatsen](../../projektarbete.md#driftsätt-webbplatsen).
 - Klockslaget för ett nytt inlägg sätts av databasen med `NOW()`. Tidigare angav koden timmen med `h`, alltså 1–12 utan fm/em.
 
 [^utf8mb4]: MariaDB:s `utf8` är ett alias för `utf8mb3`, som bara klarar tecken på högst tre byte och därför inte till exempel emojier. Se 📖 [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.
