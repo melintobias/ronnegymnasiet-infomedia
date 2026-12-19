@@ -16,6 +16,8 @@ _Programmering 2 · Moment 12 · Slutprojekt · Uppgift · [Tobias Melin](https:
 
 Du planerar, bygger, testar och utvärderar ett eget program. Projektet samlar det du har lärt dig i kursen. Välj område bland [förslagen i momentets översikt](README.md#förslag-på-projekt) eller föreslå ett eget. Läraren ska godkänna planen innan du börjar programmera.
 
+Du kan vidareutveckla ett litet program som du redan har skrivit. Utgå till exempel från ett spel i kursen och avgränsa projektet till en poänglista som sparas mellan spelomgångarna. Planera hur spelaren startar en omgång, sparar sitt resultat och ser tidigare resultat. Testa poängberäkningen med enhetstester och låt någon prova att hitta poänglistan.
+
 Ni kan arbeta enskilt eller i grupp enligt överenskommelse med läraren. I en grupp ska var och en kunna förklara hela programmet och visa vad hen själv har gjort.
 
 Projektet bedöms med hjälp av [bedömningsstödet](formagor-och-innehall.md).
