@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering, eclipse]
+    roll: original
+taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering, eclipse, tillgänglighet]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Grafiskt användargränssnitt
 
-_Programmering 1 · Moment 7 · Grafiskt användargränssnitt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 7 · Grafiskt användargränssnitt · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 **I dag har de flesta program ett grafiskt användargränssnitt, GUI (graphical user interface). Momentet introducerar GUI med WindowBuilder i Eclipse, ett verktyg som gör det enklare att bygga program med grafiskt användargränssnitt.**
 
@@ -245,6 +245,85 @@ public class SwingTest extends JFrame {
 }
 ```
 
+## Anpassa gränssnittet efter användaren
+
+Ett program kan räkna rätt och ändå vara svårt att använda. *Tillgänglighet* innebär att även personer med funktionsnedsättning kan använda programmet, till exempel utan mus eller med *skärmläsare*, ett hjälpmedel som läser upp det som visas på skärmen.
+
+### Syfte och användare
+
+Svara på tre frågor innan du bygger gränssnittet:
+
+- **Syfte:** Vad ska programmet hjälpa användaren att göra?
+- **Användare:** Vem är användaren, och vad kan hen redan?
+- **Situation:** Var och hur används programmet? En kassa i en butik ställer andra krav än ett spel hemma.
+
+Temperaturprogrammet kan till exempel användas av någon som är van vid decimalkomma. Då bör programmet godta både `21,5` och `21.5`.
+
+### Etiketter och felmeddelanden
+
+- Ge varje textfält en etikett som säger vad användaren ska skriva, gärna med enhet: `Temperatur (°C)`.
+- Använd ord som användaren känner till.
+- Skriv felmeddelanden som säger vad som är fel och hur det rättas. ”Skriv ett tal, till exempel 21,5” hjälper mer än ”Fel inmatning”.
+
+### Tangentbord och skärmläsare
+
+Alla funktioner ska gå att nå utan mus. Användaren flyttar mellan komponenterna med Tab och Skift+Tab. Ett undantag är `JTextArea`, där Tab skriver en tabulator så länge texten går att redigera. Anropa `setEditable(false)` om rutan bara ska visa text, så fungerar Tab som vanligt. Swing har metoder som gör resten enklare:
+
+| Metod | Funktion |
+| --- | --- |
+| `label.setLabelFor(field)` | Kopplar etiketten till textfältet, så att en skärmläsare kan läsa upp den. |
+| `label.setDisplayedMnemonic('T')` | Ger etiketten ett kortkommando som flyttar markören till det kopplade fältet, i Windows Alt+T. |
+| `button.setMnemonic('K')` | Ger knappen ett kortkommando, i Windows Alt+K. |
+| `getRootPane().setDefaultButton(button)` | Gör att Enter aktiverar knappen. |
+| `getAccessibleContext().setAccessibleDescription("…")` | Ger skärmläsaren en längre beskrivning av komponenten. |
+
+📖 [The Java Tutorials: How to Support Assistive Technologies](https://docs.oracle.com/javase/tutorial/uiswing/misc/access.html).[^bridge]
+
+### Text, kontrast och färg
+
+- **Kontrast:** Texten ska synas tydligt mot bakgrunden. Riktlinjerna WCAG kräver en kontrast på minst 4,5:1 för vanlig text på nivå AA. De är skrivna för webben men fungerar bra som riktmärke även här. 📖 [WCAG 2.2](https://www.w3.org/TR/WCAG22/#contrast-minimum). Mät kontrasten med 🌐 [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/).
+- **Färg:** Låt inte enbart färg visa vad något betyder. Komplettera en röd ram med en text.
+- **Storlek:** Använd tillräckligt stor text och låt den få plats.
+
+#### Exempel: tillgängligare temperaturprogram
+
+Utgå från klassen `SwingTest` i [exemplet med temperatur](#exempel-temperatur). Byt först ut knappens händelselyssnare:
+
+```java
+btnGo.addActionListener(e -> {
+    try {
+        String celsiusTxt = txtCelsius.getText().trim().replace(',', '.');
+        double celsius = Double.parseDouble(celsiusTxt);
+        lblOutput.setText("Fahrenheit: " + celsiusToFahrenheit(celsius));
+    } catch (NumberFormatException ex) {
+        lblOutput.setText("Skriv ett tal, till exempel 21,5");
+        txtCelsius.requestFocusInWindow();
+    }
+});
+```
+
+Lägg sedan till följande rader i `createWindow`, precis före `setVisible(true)`:
+
+```java
+lblCelsius.setLabelFor(txtCelsius);
+lblCelsius.setDisplayedMnemonic('T');
+txtCelsius.getAccessibleContext().setAccessibleDescription("Skriv temperaturen i grader Celsius");
+btnGo.setMnemonic('K');
+getRootPane().setDefaultButton(btnGo);
+lblOutput.setFont(lblOutput.getFont().deriveFont(16f));
+```
+
+Nu kan användaren skriva en temperatur och trycka på Enter. Vid fel får hen veta hur inmatningen ska se ut, och markören hamnar i textfältet igen.
+
+### Checklista
+
+1. Kan programmet användas utan mus, och går Tab i en logisk ordning?
+2. Har varje textfält en kopplad etikett?
+3. Säger felmeddelandena hur felet rättas?
+4. Är texten tillräckligt stor, och är kontrasten minst 4,5:1?
+5. Går programmet att förstå även utan färger?
+6. Har någon annan än du provat programmet?
+
 ## Avancerad layout
 
 Avsnittet är en fördjupning. Som exempel bygger vi en enkel miniräknare.
@@ -430,3 +509,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^lambda]: Lambdauttryck finns sedan Java 8. `ActionListener` har bara en metod, och då kan ett lambdauttryck ersätta den anonyma klassen. 📖 [The Java Tutorials: Lambda Expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
 
 [^punkt]: Bilden visar ett kommatecken på knappen, men koden lägger till en punkt. Ge knappen texten `.` så att knappen och displayen stämmer överens.
+
+[^bridge]: I Windows läser skärmläsare Javaprogram genom Java Access Bridge, som är avstängd från början. Den slås på med kommandot `jabswitch -enable`, som finns i mappen `bin` i JDK. 📖 [Oracle om Java Access Bridge](https://docs.oracle.com/en/java/javase/25/access/enabling-and-testing-java-access-bridge.html).

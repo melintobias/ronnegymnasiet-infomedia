@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, klasser, objekt, konstruktor, inkapsling, static, arv, klassdiagram, ev3dev]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 6 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 **Java är ett objektorienterat språk. Det innebär att programmen arbetar med objekt. Ett objekt skapas utifrån en klass. Java har många färdiga klasser, och flera av dem har du redan använt. Du kan också skapa egna klasser, vilket det här momentet tar upp. När du använder ett objekt anropar du dess metoder.**
 
@@ -611,6 +611,121 @@ classDiagram
     }
 ```
 
+## Programmeringsparadigm
+
+Ett **programmeringsparadigm** är ett grundläggande sätt att bygga upp ett program. 🌐 [Programmeringsparadigm i IT-ord](https://it-ord.computersweden.se/ord/programmeringsparadigm/). Två vanliga paradigm är *imperativ* och *funktionell* programmering. Skillnaden är vad koden beskriver:
+
+- **Imperativ programmering** beskriver *hur* datorn ska göra, steg för steg.
+- **Funktionell programmering** beskriver *vad* resultatet ska vara, med hjälp av funktioner.
+
+I exemplen nedan löser båda samma problem: att summera de positiva talen i en array.
+
+### Imperativ programmering
+
+Ett imperativt program är en följd av satser som körs i en bestämd ordning. Satserna ändrar programmets **tillstånd**, det vill säga de värden som variablerna har just då. Du har arbetat imperativt sedan du skrev ditt första program, med tilldelningar, `if`-satser och slingor.
+
+#### Exempel: summera imperativt
+
+```java
+public class ImperativeSum {
+
+    public static void main(String[] args) {
+        int[] numbers = {4, -2, 7, -5, 1};
+        int sum = 0;
+
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] > 0) {
+                sum += numbers[i];
+            }
+        }
+
+        System.out.println(sum);
+    }
+}
+```
+
+Programmet skriver ut `12`. Koden talar om hur summan räknas fram: börja på 0, gå igenom talen ett i taget och lägg till dem som är positiva. Variabeln `sum` ändras från 0 till 4, 11 och 12.
+
+### Funktionell programmering
+
+Ett funktionellt program byggs av funktioner som liknar matematiska funktioner. En funktion tar emot värden och returnerar ett nytt värde. Samma invärden ger alltid samma resultat, och funktionen ändrar inget utanför sig själv. Funktionerna kopplas ihop, så att resultatet från en funktion går vidare till nästa.
+
+#### Exempel: summera funktionellt
+
+```java
+import java.util.Arrays;
+
+public class FunctionalSum {
+
+    public static void main(String[] args) {
+        int[] numbers = {4, -2, 7, -5, 1};
+
+        int sum = Arrays.stream(numbers)
+                .filter(number -> number > 0)
+                .sum();
+
+        System.out.println(sum);
+    }
+}
+```
+
+Även det här programmet skriver ut `12`. Koden talar om vad som ska beräknas: summan av de tal som är större än 0. Du skriver ingen slinga, och `sum` får sitt värde en enda gång.[^stream]
+
+### Jämför imperativ och funktionell programmering
+
+| | Imperativ | Funktionell |
+| --- | --- | --- |
+| Beskriver | *Hur* programmet ska göra. | *Vad* resultatet ska vara. |
+| Byggs av | Satser, till exempel tilldelningar och slingor. | Funktioner som kopplas ihop. |
+| Variabler | Får nya värden medan programmet körs. | Behåller helst sitt värde. Funktionerna returnerar nya värden i stället. |
+| Fördelar | Varje steg syns i koden och är lätt att styra. | Funktionerna är lätta att testa och återanvända, eftersom de inte påverkar varandra. |
+| Nackdelar | I stora program kan det vara svårt att se var en variabel ändras. | Kan vara ovant och svårare att följa i början. |
+| Exempel på språk | C, Pascal | Haskell, Clojure |
+
+Många språk, bland annat Java och Python, stöder flera paradigm. Därför kan du blanda dem i samma program. 🌐 [Jämförelse av funktionell och imperativ programmering hos GeeksforGeeks](https://www.geeksforgeeks.org/theory-of-computation/difference-between-functional-and-imperative-programming/) (på engelska).
+
+### Objektorienterad programmering
+
+Det här momentet handlar om ett tredje paradigm, **objektorienterad programmering**. Där byggs programmet av objekt som har egna data och metoder. I Java skrivs metoderna oftast imperativt. Metoden `add` nedan ändrar till exempel objektets tillstånd.
+
+#### Exempel: summera objektorienterat
+
+Spara programmet som `ObjectOrientedSum.java`.
+
+```java
+class PositiveSum {
+    private int sum = 0;
+
+    public void add(int number) {
+        if (number > 0) {
+            sum += number;
+        }
+    }
+
+    public int getSum() {
+        return sum;
+    }
+}
+
+public class ObjectOrientedSum {
+
+    public static void main(String[] args) {
+        int[] numbers = {4, -2, 7, -5, 1};
+        PositiveSum positiveSum = new PositiveSum();
+
+        for (int i = 0; i < numbers.length; i++) {
+            positiveSum.add(numbers[i]);
+        }
+
+        System.out.println(positiveSum.getSum());
+    }
+}
+```
+
+Programmet skriver ut `12`. Objektet `positiveSum` håller reda på summan, och resten av programmet kan bara ändra den genom metoden `add`. Det är en fördel i program med många delar som hör ihop, till exempel konton eller spelfigurer. En nackdel är att små program får mer kod än de behöver.
+
+I nästa moment möter du *händelsestyrd* programmering, där användarens handlingar avgör vilken kod som körs.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
@@ -626,3 +741,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^konstruktor]: Programmets kod kan också ligga i konstruktorn, men en konstruktor bör bara göra objektet klart att använda.
 
 [^paint]: I momentet om grafiska användargränssnitt ritar du i stället i en `JPanel` genom att ersätta metoden `paintComponent`. 📖 [The Java Tutorials: Performing Custom Painting](https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html).
+
+[^stream]: `Arrays.stream` gör arrayen till en ström av värden. `filter` släpper igenom de värden som uppfyller villkoret i lambdauttrycket `number -> number > 0`, och `sum` adderar dem. Du behöver bara kunna känna igen stilen. 📖 [API-dokumentationen för IntStream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/IntStream.html).
