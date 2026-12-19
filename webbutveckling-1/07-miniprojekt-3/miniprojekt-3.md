@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, css, responsiv-design, pwa, git, miniprojekt]
+licens: CC-BY-SA-4.0
 ---
 
 # Miniprojekt 3: Kalkylator
@@ -78,8 +79,6 @@ Bygg ett digitalt kontaktkort för mobilen.
   - två rutor med adresser, till exempel ”Arbete” och ”Hem”, med en knapp som visar vägen i en kartapp,
   - en sidfot med knappar för att ringa, skicka sms och skicka e-post.
 - Byt logotyp och övrigt innehåll så att kortet passar dig. Webbplatsen är offentlig, så använd påhittade uppgifter i stället för din riktiga adress och ditt riktiga telefonnummer.[^gdpr]
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

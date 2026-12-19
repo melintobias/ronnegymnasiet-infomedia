@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, partials, sessioner, cookies, filhantering, json, inloggning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i mallar, sessioner och filhantering

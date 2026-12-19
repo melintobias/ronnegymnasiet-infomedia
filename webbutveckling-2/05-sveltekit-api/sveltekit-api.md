@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [sveltekit, svelte, api, fetch, docker]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # SvelteKit och API

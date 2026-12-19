@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, teckenkodning, moduler, säkerhet, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i Mer om Node.js

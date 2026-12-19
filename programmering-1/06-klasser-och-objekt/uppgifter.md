@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, ev3dev]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om klasser och objekt

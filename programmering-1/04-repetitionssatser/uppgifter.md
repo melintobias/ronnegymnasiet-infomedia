@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, iteration, while, do-while, for, array]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om repetitionssatser

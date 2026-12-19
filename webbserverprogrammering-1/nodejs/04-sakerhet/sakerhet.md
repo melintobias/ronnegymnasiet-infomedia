@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, säkerhet, validering, bcrypt, sessioner, tls, xss, csrf, path-traversal]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer säkerhet med Node.js

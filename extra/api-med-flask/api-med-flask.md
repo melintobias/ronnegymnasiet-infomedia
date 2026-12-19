@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [python, flask, rest-api, crud, mariadb, mongodb, bcrypt, jwt, cookie]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # API med Flask

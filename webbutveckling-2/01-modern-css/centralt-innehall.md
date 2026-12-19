@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [centralt-innehåll, webbutveckling]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Centralt innehåll i Webbutveckling 2

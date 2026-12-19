@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [programmering, java, flödesschema, eclipse, begrepp, variabler, datatyper, operatorer, inmatning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i introduktionen

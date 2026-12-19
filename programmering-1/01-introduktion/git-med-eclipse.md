@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [git, github, eclipse, versionshantering]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Git med Eclipse

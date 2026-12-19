@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, objektorientering, gränssnitt, polymorfism]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i objektorienterad programmering del 1

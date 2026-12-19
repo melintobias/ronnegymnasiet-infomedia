@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, datastrukturer, länkad lista, generiska klasser, javadoc]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Länkade listor

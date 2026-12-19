@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, ejs, formulär, get, post, http, javascript]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Formulär och Express

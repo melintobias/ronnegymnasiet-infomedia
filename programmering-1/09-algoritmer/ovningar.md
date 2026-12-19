@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [algoritmer, sökning, sortering, datalogiskt tänkande, parövning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Övningar på sökning och sortering

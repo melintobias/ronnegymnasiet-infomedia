@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, uml, klassdiagram, generiska klasser]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i diagramteknik och generiska klasser

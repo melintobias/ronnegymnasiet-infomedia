@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [html, php, formulär, get, post]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i formulär och PHP

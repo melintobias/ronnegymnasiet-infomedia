@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, responsiv-design, tillgänglighet, validering]
+licens: CC-BY-SA-4.0
 ---
 
 # Förmågor och innehåll för responsiv webbdesign
@@ -36,8 +37,6 @@ Momentet fokuserar på introduktionen till responsiv design.
 - God praxis och tillgänglighet, även för kod, bilder och media.
 - Standarder och test i olika webbläsare och på olika enheter.
 - Ett mindre webbprojekt med mål, planering, skiss av struktur och design, kodning, kontroll och dokumentation.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

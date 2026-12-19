@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering, eclipse, tillgänglighet]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Grafiskt användargränssnitt

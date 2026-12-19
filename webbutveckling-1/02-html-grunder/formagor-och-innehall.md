@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [html, semantik, tillgänglighet, validering]
+licens: CC-BY-SA-4.0
 ---
 
 # Förmågor och innehåll för HTML-grunder
@@ -29,8 +30,6 @@ I momentet tränar du på att strukturera webbinnehåll med HTML och använda st
 - Tillgänglig HTML och anpassning av bilder och medier.
 - Validering av HTML-kod och test av webbplatsens funktion i olika webbläsare och miljöer.
 - Planering, skiss, kodning, kontroll och dokumentation i ett mindre webbprojekt.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

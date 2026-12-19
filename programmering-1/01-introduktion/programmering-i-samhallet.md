@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [programmering, samhälle, genus, kultur, socioekonomi, algoritmer, ai]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Programmering i samhället

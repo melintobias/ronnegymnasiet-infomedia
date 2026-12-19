@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [html, semantik, validering]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om grunderna i HTML
@@ -36,8 +37,6 @@ Bygg en webbplats om ett ämne du väljer. Börja med en skiss som visar varje s
 - Använd flera av momenten i genomgången, exempelvis rubriker, listor, länkar, bilder och tabeller där de passar innehållet. Ljud, video och grafikelement är frivilliga.
 - Kontrollera alla sidor med 🌐 [Nu Html Checker](https://validator.w3.org/nu/) och rätta de fel som verktyget hittar.
 - Prova att öppna sidorna i mer än en webbläsare. Kontrollera att navigeringen fungerar och att innehållet går att läsa. Prova också med mobil eller surfplatta, eller genomför ett eller flera automatiserade tester.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

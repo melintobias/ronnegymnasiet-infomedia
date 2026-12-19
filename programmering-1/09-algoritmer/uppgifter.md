@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, algoritmer, sökning, sortering, tidskomplexitet]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om algoritmer

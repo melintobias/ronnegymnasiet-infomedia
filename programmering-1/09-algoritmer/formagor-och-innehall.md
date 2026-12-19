@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [java, bedömning, gy25]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll för algoritmer

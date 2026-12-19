@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [manjaro, linux, installation, dual-boot, uefi, eduroam]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Installation av Manjaro
