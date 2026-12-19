@@ -14,7 +14,7 @@ taggar: [säkerhet, xss, csrf, behörighet, csp, sveltekit]
 
 _Webbutveckling 2 · Moment 5 · SvelteKit och API · Genomgång · [Tobias Melin](https://github.com/melintobias)_
 
-En statisk sida visar samma innehåll för alla. En dynamisk lösning tar emot text, sparar den och visar den för andra. Då kan också en angripare skicka in något. Här lär du dig vilka hot det medför på klientsidan och mellan klienten och API:et. Skydd på servern, som SQL-injektion, lösenord och sessioner, behandlas i Webbserverprogrammering 1: [PHP](../../webbserverprogrammering-1/php/04-sakerhet/sakerhet.md) eller [Node.js](../../webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md).
+En statisk sida visar samma innehåll för alla. En dynamisk lösning tar emot text, sparar den och visar den för andra. Då kan också en angripare skicka in något. Här lär du dig vilka hot det medför på klientsidan och mellan klienten och API:et. I Webbserverprogrammering 1 går du igenom skydd mot SQL-injektion, lösenordshantering och sessioner. [PHP](../../webbserverprogrammering-1/php/04-sakerhet/sakerhet.md) eller [Node.js](../../webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md).
 
 Utgå från EGY Talk när du granskar hur klienten visar data och hur servern kontrollerar anrop.
 
@@ -118,7 +118,9 @@ Gå igenom lösningen på ett ordnat sätt innan du säger att den är säker. S
 3. Vad är det värsta som kan hända, och hur troligt är det?
 4. Vilket skydd finns, och hur har jag testat det?
 
-| Hot | Var | Konsekvens | Risk | Skydd | Test |
+Tabellen visar en tänkt lösning där visning av inlägg och ändring av inställningar är färdigbyggda. I startmallen kan du läsa modellkoden. Funktionstesta respektive flöde när det har byggts färdigt.
+
+| Hot | Var | Konsekvens | Risk | Föreslaget skydd | Funktionstest efter ändring |
 | --- | --- | --- | --- | --- | --- |
 | XSS i inlägg | Startsidan | Angriparen agerar som andra användare. | Hög | Svelte kodar texten, ingen `{@html}`. | Testa att texten Tom & Jerry visas med ett vanligt och-tecken. |
 | Någon ändrar andras inställningar | `updatesettings.php` | Kontot kan tas över. | Hög | Användar-ID hämtas från sessionen. | Kontrollera att testkontot bara kan ändra sina egna inställningar. |
