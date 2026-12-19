@@ -20,7 +20,7 @@ I en webbapplikation ändras innehållet utan att sidan laddas om. Det ställer 
 
 _Web Content Accessibility Guidelines_ (WCAG) är W3C:s riktlinjer för tillgängligt webbinnehåll. De bygger på fyra principer. Innehållet ska vara möjligt att uppfatta, hanterbart, begripligt och robust.[^wcag]
 
-Varje kriterium har en nivå: A, AA eller AAA. Nivån AA innebär att alla kriterier på både A och AA är uppfyllda. Den är målet i kursen och brukar vara kravet i lagstiftning. AAA är den högsta nivån. W3C rekommenderar inte AAA som krav för hela webbplatser, eftersom det inte går att uppnå för allt innehåll.
+Varje kriterium har en nivå: A, AA eller AAA. Nivån AA innebär att alla kriterier på både A och AA är uppfyllda. I kursen är målet WCAG 2.2 på nivå AA. För digital offentlig service i Sverige hänvisar Diggs föreskrifter till bilaga A i EN 301 549. Den innehåller krav som bygger på WCAG 2.1 AA samt ytterligare krav.[^digg] AAA är den högsta nivån. W3C rekommenderar inte AAA som krav för hela webbplatser, eftersom det inte går att uppnå för allt innehåll.
 
 Tillgänglighet behövs även för den som bryter armen, sitter i starkt solljus eller har stängt av ljudet på bussen.
 
@@ -169,3 +169,5 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^rorelse]: MDN, 📖 [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
 
 [^verktyg]: W3C, 📖 [Selecting Web Accessibility Evaluation Tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/).
+
+[^digg]: Digg, 🌐 [På Webbriktlinjer finns lagkrav och rekommendationer](https://www.digg.se/kunskap-och-stod/regler-och-rekommendationer/regler-och-rekommendationer/pa-webbriktlinjer-finns-lagkrav-och-rekommendationer).
