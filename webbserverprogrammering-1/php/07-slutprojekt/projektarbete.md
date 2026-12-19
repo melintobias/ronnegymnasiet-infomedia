@@ -358,7 +358,7 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
    $this->db = new PDO($dsn, self::DB_USER, $password);
    ```
 
-2. **Skriv en exempelfil.** Filen `.env` innehåller lösenorden och ska inte finnas i Git. Mallens `.gitignore` utesluter den. Uppdatera i stället exempelfilen `.env-rename`, så att den visar vilka värden som behövs. Skriv inga riktiga lösenord där:
+2. **Skriv en exempelfil.** Filen `.env` innehåller lösenorden och ska inte finnas i Git. Mallens `.gitignore` utesluter den. Använd i stället exempelfilen `.env-rename` i rotmappen, som visar vilka värden som behövs. Saknas den skapar du den. Skriv inga riktiga lösenord där:
 
    ```dotenv
    # Port som nginx lyssnar på
