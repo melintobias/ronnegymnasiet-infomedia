@@ -29,7 +29,7 @@ Följ mallens README för att starta utvecklingsmiljön och importera databasen 
 
 ### Webbplats med externa API:er (E–C)
 
-Bygg en webbplats med en eller flera sidor som hämtar och visar data från ett eller flera externa API:er. Prova ditt API innan du väljer det. Kontrollera vilken data du får och om du behöver registrera en nyckel. Under Läs mer finns exempel på var du kan hitta API:er.
+Bygg en webbplats med en eller flera sidor som hämtar och visar data från ett eller flera externa API:er. Prova ditt API innan du väljer det. Kontrollera vilken data du får och om du behöver registrera en nyckel. Under [`Läs mer`](#läs-mer) finns exempel på var du kan hitta API:er.
 
 ## Projektplan
 
@@ -53,7 +53,7 @@ Lämna in koden, en README med startinstruktioner och en utvärdering på en til
 
 ## Bedömning vid muntlig redovisning
 
-Visa hur lösningen fungerar, förklara dina teknikval och resonera om kodens styrkor, svagheter och möjliga förbättringar. Beskriv hur du planerade arbetet och vilka tester du gjorde. Ta med projektplanen, kartläggningen, testprotokollet och utvärderingen som stöd för redovisningen. Projektet bedöms mot betygskriterierna för Webbutveckling nivå 2 (WEBB2000X). Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
+Visa hur lösningen fungerar, förklara dina teknikval och resonera om kodens styrkor, svagheter och möjliga förbättringar. Beskriv hur du planerade arbetet och vilka tester du gjorde. Ta med projektplanen, kartläggningen, testprotokollet och utvärderingen som stöd för redovisningen. Projektet bedöms mot betygskriterierna för Webbutveckling nivå 2 (WEBB2000X). Kriterierna finns under rubriken `Betygskriterier` i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 ## Läs mer
 
