@@ -386,6 +386,8 @@ app.get('/', (req, res) => {
 });
 ```
 
+Vyn `private.ejs` skapar du i avsnittet [Visa inlägg och spara kommentarer](#visa-inlägg-och-spara-kommentarer). Innan dess visar startsidan ett fel när du har loggat in.
+
 Inställningarna för sessionscookien är desamma som i [moment 4](../04-sakerhet/sakerhet.md#sessionskapning).[^session]
 
 **www/views/public.ejs** (visas för utloggade)
@@ -473,7 +475,7 @@ Standardvärdena i `const { userName = '', password = '' }` behövs om någon sk
 
 ### Visa inlägg och spara kommentarer
 
-Nu bygger du ut startsidan. I stället för en tom array hämtar routen den inloggade användarens inlägg med en `JOIN` mellan `post` och `user`. För varje inlägg hämtar den sedan kommentarerna, som är kopplade via `pid`. Kommentarerna läggs i arrayen `post.comments` innan allt skickas till `views/private.ejs`.
+Nu bygger du ut startsidan. I stället för en tom array hämtar routen den inloggade användarens inlägg med en `JOIN` mellan `post` och `user`. För varje inlägg hämtar den sedan kommentarerna, som är kopplade via `pid`. Kommentarerna läggs i arrayen `post.comments` innan allt skickas till `views/private.ejs`. Ersätt den tidigare routen `GET /` med den här. Ligger båda kvar svarar den som registrerades först, och då visas inga inlägg.
 
 **www/server.js**
 
