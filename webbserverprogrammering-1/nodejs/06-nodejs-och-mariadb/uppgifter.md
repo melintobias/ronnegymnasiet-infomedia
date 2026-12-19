@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, mysql2, mariadb, sql-injektion, api, json, mvc]
 ---
 
 # Uppgifter i Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -23,6 +23,7 @@ Läs [Node.js, Express och MariaDB](nodejs-och-mariadb.md) innan du börjar. Lä
 
 1. Vad är en SQL-injektion?
 2. Hur skyddar du dig mot SQL-injektioner i Node.js när du använder `mysql2/promise` och `pool.execute()`?
+3. Varför är det bra att lägga databaskoden i en egen fil i stället för i routen som visar resultatet?
 
 ## Praktiska uppgifter
 
@@ -35,6 +36,8 @@ Skapa en route i Express och en EJS-vy som hämtar och skriver ut alla städer i
 ### Uppgift 2: Sök efter städer
 
 Skapa en enkel webbplats där besökaren kan söka efter städer i databasen `world`. Du behöver ett formulär i EJS och en POST-route i `server.js`. Visa stadens namn och antal invånare, sorterat efter namn. Använd förberedda frågor med `?` som i [Söka i databasen](nodejs-och-mariadb.md#söka-i-databasen).
+
+Lägg SQL-frågan i en egen funktion, till exempel `getCitiesByName()`, i `www/models/worldModel.js`. Routen ska anropa funktionen och får inte innehålla någon SQL. Se [Lägg databaskoden i en egen fil](nodejs-och-mariadb.md#lägg-databaskoden-i-en-egen-fil-️). Förklara vid redovisningen vad varje fil ansvarar för.
 
 ### Uppgift 3: Registrera användare i egytalk
 

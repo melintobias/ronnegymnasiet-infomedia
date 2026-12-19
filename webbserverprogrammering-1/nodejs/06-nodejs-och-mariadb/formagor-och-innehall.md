@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, mysql2, mariadb, api, mvc, bedömning]
 ---
 
 # Förmågor och innehåll i Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Bedömningsstödet kopplar [genomgången](nodejs-och-mariadb.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
 
@@ -29,7 +29,7 @@ Bedömningsstödet kopplar [genomgången](nodejs-och-mariadb.md) och [uppgiftern
 | Webbserverns och webbplatsens funktionalitet: HTTP | Skicka data till API:er med frågeparametrar, routeparametrar och JSON i `GET`, `POST`, `PUT` och `DELETE`, och förklara hur svaret når klienten som JSON. |
 | Permanent datalagring i relationsdatabas | Hämta, sök efter, lägg till, ändra och ta bort poster i `world` och `egytalk` från Node.js. |
 | God praxis: teckenkodning | Anslut med `charset: 'utf8mb4'` så att å, ä och ö skickas rätt mellan Node.js och MariaDB. |
-| Applikationsarkitektur och separation av logik | Använd ES-moduler med `import` och `export` och läs hemliga uppgifter från miljövariabler (`process.env`). Lägg databaskoden i en modell och skilj den från vyerna och routes enligt MVC. |
+| Applikationsarkitektur och separation av logik | Använd ES-moduler med `import` och `export` och läs hemliga uppgifter från miljövariabler (`process.env`). Lägg databaskoden i en egen modul, som i uppgift 2. På högre nivåer delar du upp koden i modell, vy och kontroller enligt MVC. |
 | Kvalitetssäkring | Testa API:erna i webbläsaren, med `curl` eller testsidan, och prova inloggningen med rätt och fel uppgifter. |
 | Säkerhet, hot och sårbarheter | Skydda mot SQL-injektioner med platshållare, hasha lösenord med bcrypt och skydda API:er med sessioner. |
 
@@ -39,7 +39,7 @@ Bedömningsstödet kopplar [genomgången](nodejs-och-mariadb.md) och [uppgiftern
 | --- | --- | --- |
 | Kunskaper om tekniker | Förklara tekniken | Förklara hur anslutningspoolen, förberedda frågor och JSON fungerar och hur de hänger ihop med front-end. |
 | Kunskaper om tekniker | Använda fackspråk | Använd begrepp som anslutningspool, förberedd fråga, SQL-injektion, REST API, CRUD, JSON och MVC när du redovisar. |
-| Skapa dynamiska webbplatser | Separera logik | Dela upp koden i modell, vy och kontroller, så att databaskoden bara finns i modellen. |
+| Skapa dynamiska webbplatser | Separera logik | Lägg SQL-frågorna i funktioner i `www/models`, så att routen bara anropar dem och väljer vy. |
 | Skapa dynamiska webbplatser | Strukturera och skriva kod | Skriv funktioner med tydliga namn och dokumentationskommentarer (JSDoc). |
 | Skapa dynamiska webbplatser | Lagra data mellan sidvisningar | Spara användare, inlägg och kommentarer permanent i databasen och inloggningen i sessionen. |
 | Planera, genomföra och utvärdera projekt | Planera och utvärdera | Planera vilka API:er och modellfunktioner EGY Talk behöver och utvärdera hur väl de fungerar. |

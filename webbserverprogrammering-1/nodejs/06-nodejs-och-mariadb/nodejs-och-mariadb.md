@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, mysql2, mariadb, sql-injektion, sessioner, api, json, crud, mvc]
 ---
 
 # Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I det här momentet kopplar du webbservern i Node.js och Express till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen i början är avskalade så att du kan fokusera på det viktigaste i varje steg. När du bygger en större webbplats, som slutprojektet EGY Talk, delar du upp koden i moduler enligt MVC.
 
@@ -32,6 +32,7 @@ Du kommer att
 
 - skapa en återanvändbar databasanslutning med en anslutningspool
 - hämta och söka efter data i databasen `world` och visa resultatet i EJS-vyer
+- lägga databaskoden i en egen modul
 - registrera användare med hashade lösenord i databasen `egytalk`
 - bygga inloggning med sessioner och visa och spara inlägg och kommentarer
 - skapa REST API:er som svarar med JSON
@@ -43,7 +44,7 @@ Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://githu
 |---|---|
 | `www/server.js` | Startar Express, ställer in middleware (`express.urlencoded`, `express-session`, EJS) och kopplar in routes. |
 | `www/models/db.js` | Skapar och exporterar anslutningspoolen till MariaDB. |
-| `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
+| `www/models/worldModel.js` och `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
 | `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:t i MVC). |
 | `www/views/` | EJS-mallar och delmallar (_partials_) som skapar HTML till webbläsaren (vyn i MVC). |
 
@@ -197,6 +198,58 @@ app.post('/search', async (req, res) => {
 ```
 
 Om användaren skriver `Sw` skickas strängen `Sw%` som värde till platshållaren. Om frågan har flera `?` ersätts de i samma ordning som värdena står i arrayen.
+
+### Lägg databaskoden i en egen fil 🛠️
+
+I exemplet ligger SQL-frågan direkt i routen. Behöver en annan route samma sökning måste du kopiera frågan, och ändras tabellen måste du rätta på flera ställen. Därför samlar du databaskoden i egna moduler och anropar den med funktioner.
+
+Skapa modulen `worldModel.js` i `www/models` och lägg frågan i en funktion där.
+
+**www/models/worldModel.js**
+
+```js
+import { pool } from './db.js';
+
+/**
+ * Hämtar länder vars namn börjar på en viss text.
+ * @param {string} name Början av landets namn
+ * @returns {Promise<Array>} Ländernas namn och antal invånare
+ */
+export async function getCountriesByName(name) {
+  const sql = 'SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
+  const [rows] = await pool.execute(sql, [`${name}%`]);
+  return rows;
+}
+```
+
+Importera funktionen överst i `server.js` och ändra routen så att den anropar funktionen.
+
+**www/server.js**
+
+```js
+import { getCountriesByName } from './models/worldModel.js';
+
+// Tar emot sökningen och anropar modellen (POST)
+app.post('/search', async (req, res) => {
+  const country = req.body.country?.trim() || '';
+  const countries = await getCountriesByName(country);
+
+  res.render('search', { countries, searchWord: country });
+});
+```
+
+Nu har filerna olika ansvar:
+
+| Fil | Ansvar |
+| --- | --- |
+| `www/models/db.js` | Ansluter till databasen. |
+| `www/models/worldModel.js` | Kör SQL-frågor och returnerar data, men skapar ingen HTML. |
+| `www/server.js` | Tar emot sökordet, anropar funktionen och väljer vy. Routen innehåller ingen SQL. |
+| `www/views/search.ejs` | Visar resultatet. |
+
+Att hålla isär olika slags logik kallas _separation av logik_ och gör koden lättare att ändra, testa och återanvända. Modulen i `www/models` motsvarar modellen i _Model-View-Controller_ (MVC), ett vanligt sätt att bygga upp webbapplikationer. Slutet av genomgången visar ⭐ [MVC](#renodlad-back-end-med-mvc-fördjupning) i sin helhet.
+
+De följande exemplen har SQL-frågorna direkt i `server.js` för att vara korta. Lägg dem i funktioner när du bygger en egen webbplats.
 
 ### Lägga till data i en tabell
 
