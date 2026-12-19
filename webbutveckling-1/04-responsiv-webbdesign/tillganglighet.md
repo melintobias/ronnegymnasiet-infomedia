@@ -94,6 +94,15 @@ En video behöver textning för den som inte hör ljudet. Textningen återger b�
 </video>
 ```
 
+Lägg till följande regler i stilmallen. Videon ryms då på en smal skärm och behåller sina proportioner.
+
+```css
+video {
+  max-width: 100%;
+  height: auto;
+}
+```
+
 Byt filnamnen mot dina egna. Filen `kanotkurs-sv.vtt` är en textfil i formatet WebVTT. Varje textblock har en starttid och en sluttid.
 
 ```text
