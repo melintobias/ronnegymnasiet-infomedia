@@ -182,7 +182,7 @@ $stmt = $db->prepare('SELECT Name, Population FROM country WHERE Name LIKE :coun
 $stmt->bindValue(':country', "$country%", PDO::PARAM_STR);
 ```
 
-Det här kallas _förberedda frågor_ (_prepared statements_). Databasen tar emot frågan och värdena var för sig, så värdet tolkas alltid som data och aldrig som SQL. Det förhindrar _SQL-injektioner_, där en angripare skriver SQL-kod i ett formulär för att ändra frågan. Filmen om interaktivitet och SQL-injektioner under [Läs mer](#läs-mer) visar hur en attack går till.[^sanitize]
+Det här kallas _förberedda frågor_ (_prepared statements_). Du skriver frågan och värdena var för sig, så värdet tolkas alltid som data och aldrig som SQL.[^emulering] Det förhindrar _SQL-injektioner_, där en angripare skriver SQL-kod i ett formulär för att ändra frågan. Filmen om interaktivitet och SQL-injektioner under [Läs mer](#läs-mer) visar hur en attack går till.[^sanitize]
 
 Sätt aldrig ihop en fråga med text från besökaren, som `"... WHERE Name LIKE '$country%'"`. Använd alltid platshållare.
 
@@ -834,6 +834,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^errmode]: Sedan PHP 8.0 kastar PDO undantag som standard. Tidigare misslyckades frågor tyst om du inte själv ändrade felhanteringen. Se 📖 [PHP 8.0: Backward Incompatible Changes](https://www.php.net/manual/en/migration80.incompatible.php).
 
 [^header]: Tidigare angav exemplen teckenkodningen med `header('Content-Type: text/html; charset=utf-8')`. PHP skickar UTF-8 som standard sedan version 5.6, så raden behövs inte. Se 📖 [`default_charset`](https://www.php.net/manual/en/ini.core.php#ini.default-charset).
+
+[^emulering]: PDO skickar som standard inte frågan och värdena var för sig till MariaDB. PDO sätter själv in värdena i frågan och skyddar då specialtecken, så att de inte kan ändra den. Ange `charset=utf8mb4` i anslutningen, så att det görs med rätt teckenkodning. Se 📖 [PDO MySQL](https://www.php.net/manual/en/ref.pdo-mysql.php).
 
 [^sanitize]: Tidigare filtrerades sökordet med `FILTER_SANITIZE_SPECIAL_CHARS` innan det användes i frågan. Filtret gör om tecken som `'` och `&` till HTML-koder, så sökningar på sådana tecken slutar fungera. Platshållare skyddar databasen, och `htmlspecialchars()` vid utskrift skyddar mot XSS. Se 📖 [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
 
