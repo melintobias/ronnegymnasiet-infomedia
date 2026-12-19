@@ -218,6 +218,12 @@ Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid 
 
 Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
 
+### Förhandsgranska lokalt
+
+Öppna `.docs/sajt/dokumentation.html` i webbläsaren efter bygget. Filen är fristående och kräver ingen server. Den hämtar Mermaid och highlight.js från nätet, så du behöver vara ansluten.
+
+Vill du servera sidan som på GitHub Pages kör du `python -m http.server -d .docs/sajt` och öppnar <http://localhost:8000/dokumentation.html>. Själva publiceringen sker bara i GitHub Actions och går inte att köra lokalt.
+
 ## Commits
 
 Skriv commitmeddelanden på svenska enligt [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) och använd `kurs,moment` som scope.
