@@ -268,7 +268,7 @@ Exemplet kontrollerar texten i ett inlägg.
  * @returns {string} Ett felmeddelande, eller en tom sträng om texten är giltig
  */
 export function kontrolleraInlagg(text) {
-  const rensadText = text.trim();
+  const rensadText = typeof text === 'string' ? text.trim() : '';
 
   if (rensadText === '') {
     return 'Skriv något i inlägget.';
