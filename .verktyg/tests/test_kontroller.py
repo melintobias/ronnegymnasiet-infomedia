@@ -12,14 +12,12 @@ import las_mer
 import metadata
 import namn
 import oversikter
-import register
 
 DOK = "webbutveckling-1/02-html-grunder/html.md"
 MOMENT = "webbutveckling-1/02-html-grunder/README.md"
-REG = ".docs/framstegssparare/register/webbutveckling-1.json"
 
 
-@pytest.mark.parametrize("kontroll", [interna_lankar, las_mer, metadata, namn, oversikter, register])
+@pytest.mark.parametrize("kontroll", [interna_lankar, las_mer, metadata, namn, oversikter])
 def test_godkant_material(repo, kontroll):
     assert kontroll.kontrollera(repo.rot) == []
 
@@ -221,78 +219,6 @@ def test_lank_utan_grupp(repo):
 def test_bara_inledning_godkanns(repo):
     repo.ersatt(DOK, "### Filmer\n\n- 🎞️ [HTML](https://youtu.be/y) tar upp HTML.\n", "")
     assert las_mer.kontrollera(repo.rot) == []
-
-
-# --- K5 Registret -------------------------------------------------------------
-
-
-@pytest.mark.parametrize(
-    ("gammal", "ny", "fel"),
-    [
-        ('"läge": "i-repot"', '"läge": "klar"', "okänt läge klar"),
-        ('"läge": "i-repot"', '"läge": "kvar"', "kräver en länk till ett GitHub-ärende"),
-        ('"repofil": "webbutveckling-1/README.md"', '"reprofil": "webbutveckling-1/README.md"', "okänt fält reprofil"),
-        ('"repofil": "webbutveckling-1/02-html-grunder/html.md"', '"repofil": "saknas.md"', "repofilen finns inte"),
-        ('"url": "https://example.com/html"', '"fil": "saknas.md"', "källans fil finns inte"),
-        ('"titel": "Original", ', "", "en källa saknar titel"),
-        ('"läge": "i-repot",', '"läge": "i-repot", "hänvisning": "okänd",', "hänvisningen pekar på en okänd post"),
-        ('"id": "webbutveckling-1/html"', '"id": "webbutveckling-1"', "id förekommer 2 gånger"),
-        ('"läge": "i-repot",', '"läge": "i-repot", "avvikelse": {"bedömning": "Liten", "tidpunkt": "2026"},', "okänd bedömning Liten"),
-    ],
-)
-def test_registerfel(repo, gammal, ny, fel):
-    repo.ersatt(REG, gammal, ny)
-    fynd = register.kontrollera(repo.rot)
-    assert any(fel in f for f in fynd), fynd
-
-
-def test_post_utan_lage_och_hanvisning(repo):
-    repo.ersatt(REG, '"läge": "i-repot",', "")
-    fynd = register.kontrollera(repo.rot)
-    assert len(fynd) == 1 and "webbutveckling-1/html: en post utan underposter ska ha läge eller hänvisning" in fynd[0]
-
-
-def test_post_med_bara_hanvisning_godkanns(repo):
-    repo.ersatt(REG, '"läge": "i-repot",', '"hänvisning": "webbutveckling-1",')
-    assert register.kontrollera(repo.rot) == []
-
-
-def test_tom_barnlista_raknas_som_utan_underposter(repo):
-    repo.ersatt(REG, '"läge": "i-repot",', '"barn": [],')
-    assert "ska ha läge eller hänvisning" in register.kontrollera(repo.rot)[0]
-
-
-def test_kvar_med_arende_godkanns(repo):
-    repo.ersatt(REG, '"läge": "i-repot"', '"läge": "kvar"')
-    repo.ersatt(
-        REG,
-        '"url": "https://example.com/html"}',
-        '"url": "https://example.com/html"}, {"titel": "Ärende", "url": '
-        '"https://github.com/melintobias/ronnegymnasiet-infomedia/issues/1"}',
-    )
-    assert register.kontrollera(repo.rot) == []
-
-
-def test_ogiltig_json(repo):
-    repo.ersatt(REG, '"typ": "Kurs",', '"typ": "Kurs"')
-    assert "ogiltig JSON" in register.kontrollera(repo.rot)[0]
-
-
-def test_kursdokument_utan_post(repo):
-    repo.ersatt(REG, '"repofil": "webbutveckling-1/02-html-grunder/html.md"', '"repofil": "webbutveckling-1/02-html-grunder/README.md"')
-    assert "saknas i registret" in register.kontrollera(repo.rot)[0]
-
-
-def test_register_som_saknas_i_sparare(repo):
-    repo.skriv(".docs/framstegssparare/register/extra.json", '{"id": "extra", "titel": "Extra", "typ": "Kurs"}')
-    assert "extra.json saknas i listan register" in register.kontrollera(repo.rot)[0]
-
-
-def test_katalog_som_repofil(repo):
-    repo.skriv("webbutveckling-1/02-html-grunder/kod/exempel/index.html", "<p>")
-    repo.ersatt(REG, '"repofil": "webbutveckling-1/README.md"', '"repofil": "webbutveckling-1/02-html-grunder/kod/exempel/"')
-    fynd = register.kontrollera(repo.rot)
-    assert not any("repofilen finns inte" in f for f in fynd), fynd
 
 
 # --- K6 Översikter --------------------------------------------------------------

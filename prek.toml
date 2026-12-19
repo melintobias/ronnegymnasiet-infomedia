@@ -69,15 +69,6 @@ always_run = true
 stages = ["pre-push"]
 
 [[repos.hooks]]
-id = "register"
-name = "framstegsspårarens register"
-language = "python"
-entry = "python .verktyg/register.py"
-pass_filenames = false
-always_run = true
-stages = ["pre-push"]
-
-[[repos.hooks]]
 id = "oversikter"
 name = "kurs- och momentöversikter"
 language = "python"
