@@ -19,7 +19,7 @@ Planeringen gäller 2026–2027.
 | 44 | *Höstlov* |  |
 | 47–51 | **[Moment 6 · Spelprogrammering del 2](06-spelprogrammering-del-2/README.md)**<br>[Grunderna i spelprogrammering del 2](06-spelprogrammering-del-2/spelprogrammering.md)<br>[Uppgifter](06-spelprogrammering-del-2/uppgifter.md)<br>[Förmågor och innehåll](06-spelprogrammering-del-2/formagor-och-innehall.md)<br>💻 [ship.png](02-spelprogrammering-del-1/kod/graphics/ship.png)<br>💻 [alien.png](02-spelprogrammering-del-1/kod/graphics/alien.png) | 🎞️ [Entity och ShipEntity](https://youtu.be/P1tgU2ebp_o)<br>🎞️ [GameMain, Spellogiken](https://youtu.be/36OI4ZlJrfU)<br>🎞️ [FPS](https://youtu.be/pMpCAbiLeww) |
 | 51 | Prov på begrepp i moment 1–6 med särskilt fokus på [uppgiften om Entity i moment 4](04-entity/entity.md) |  |
-| 52–1 | *Jullov* |  |
+| 52–01 | *Jullov* |  |
 | 02–04 | **[Moment 7 · Diagramteknik och generiska klasser](07-diagramteknik-och-generiska-klasser/README.md)**<br>[Diagramteknik och generiska klasser](07-diagramteknik-och-generiska-klasser/diagramteknik-och-generiska-klasser.md)<br>[Uppgifter](07-diagramteknik-och-generiska-klasser/uppgifter.md)<br>[Förmågor och innehåll](07-diagramteknik-och-generiska-klasser/formagor-och-innehall.md) |  |
 | 05–09 | **[Moment 8 · Spelprogrammering del 3](08-spelprogrammering-del-3/README.md)**<br>[Grunderna i spelprogrammering del 3](08-spelprogrammering-del-3/spelprogrammering.md)<br>[Uppgifter](08-spelprogrammering-del-3/uppgifter.md)<br>[Förmågor och innehåll](08-spelprogrammering-del-3/formagor-och-innehall.md)<br>Test: Begrepp M 7-8 |  |
 | 08 | *Sportlov* |  |
