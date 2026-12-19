@@ -497,7 +497,7 @@ _Bild: Henrik Bygren, bearbetad av Tobias Melin. Källa: kursmaterialet 🌐 [Sv
 
 Film: 🎞️ [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds)
 
-Hämta bilderna till projektet från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i katalogen `static`. Bilderna har licensen 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Upphovspersonen anges inte på webbplatsen.
+Hämta bilderna till projektet från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i katalogen `static`. Bilderna har licensen 🌐 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Upphovspersonen anges inte på webbplatsen.
 
 Hela koden finns i exempelprojektet 💻 [app-1](kod/app-1/). Där det blir för mycket kod att visa här länkar jag till filerna i projektet.
 
