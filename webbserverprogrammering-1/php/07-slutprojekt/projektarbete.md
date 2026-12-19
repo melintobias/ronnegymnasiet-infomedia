@@ -17,7 +17,7 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Genomgång · [Tobias M
 
 Genomgången visar hur du planerar, dokumenterar, testar och driftsätter en webbplats. Den gäller alla, oavsett vilket betyg du siktar på:
 
-- **Inför redovisningen av moment 3, 5 och 6:** Läs [Planera projektet](#planera-projektet), [Dokumentera och utvärdera](#dokumentera-och-utvärdera), [Testa webbplatsen](#testa-webbplatsen) och [Utveckling och produktion](#utveckling-och-produktion). Använd dem för att berätta hur du har arbetat.
+- **När du arbetar med moment 3, 5 och 6, och inför redovisningen av dem:** Läs [Planera projektet](#planera-projektet), [Dokumentera och utvärdera](#dokumentera-och-utvärdera), [Testa webbplatsen](#testa-webbplatsen) och [Utveckling och produktion](#utveckling-och-produktion). Använd dem för att berätta hur du har arbetat.
 - **I [slutprojektet](slutprojekt.md):** Följ hela genomgången medan du arbetar. Planera innan du börjar koda, testa under hela arbetet och driftsätt när webbplatsen fungerar på din dator.
 
 Exemplen handlar om EGY Talk, men arbetssättet är detsamma i andra projekt. Exempel som du bör testa själv är markerade med 🛠️.
@@ -64,9 +64,9 @@ Bestäm webbplatsens delar innan du kodar. Lista webbplatsens sidor, skissa de v
 
 | Sida | Innehåll | Kräver inloggning |
 | --- | --- | --- |
-| `index.php` | Inloggning, eller användarens egna inlägg | Nej |
+| `index.php` | Registrering, eller användarens egna inlägg | Nej |
 | `flow/index.php` | Allas inlägg med kommentarer | Ja |
-| `register.php` | Formulär för ett nytt konto | Nej |
+| `login.php` | Inloggning | Nej |
 
 Ett ER-diagram visar tabellerna och hur de hör ihop. I EGY Talk kan en användare skriva flera inlägg och kommentarer, och ett inlägg kan ha flera kommentarer:
 
@@ -435,7 +435,9 @@ Läser du TE3INF driftsätter du i första hand på din egen server. Anslut till
 
    Ange `PORT=80` om projektet är det enda på servern. Kör du flera projekt behöver vart och ett en egen port; se [Flera webbapplikationer på en server](../00-introduktion/webbserver-konfiguration.md#flera-webbapplikationer-på-en-server). Ersätt varje `byt-mig` med ett eget slumpat värde. Kommandot `openssl rand -hex 32` skapar ett.
 
-3. Starta webbplatsen med båda Compose-filerna:
+3. Kör servern redan ett projekt från samma mall, till exempel från moment 0? Gå till det projektets mapp och stoppa det med `docker compose down`. Mallen ger containrarna fasta namn, så projekten kan inte köras samtidigt. Vill du köra båda tar du bort raderna med `container_name` i `docker-compose.yml`.
+
+   Starta webbplatsen med båda Compose-filerna:
 
    ```sh
    docker compose -f docker-compose.yml -f compose.production.yaml up -d

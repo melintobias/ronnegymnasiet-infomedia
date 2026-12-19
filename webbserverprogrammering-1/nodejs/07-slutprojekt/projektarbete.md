@@ -17,7 +17,7 @@ _Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Genomgång · [Tobias M
 
 Genomgången visar hur du planerar, dokumenterar, testar och driftsätter en webbplats. Den gäller alla, oavsett vilket betyg du siktar på:
 
-- **Inför redovisningen av moment 3, 5 och 6:** Läs [Planera projektet](#planera-projektet), [Dokumentera och utvärdera](#dokumentera-och-utvärdera), [Testa webbplatsen](#testa-webbplatsen) och [Utveckling och produktion](#utveckling-och-produktion). Använd dem för att berätta hur du har arbetat.
+- **När du arbetar med moment 3, 5 och 6, och inför redovisningen av dem:** Läs [Planera projektet](#planera-projektet), [Dokumentera och utvärdera](#dokumentera-och-utvärdera), [Testa webbplatsen](#testa-webbplatsen) och [Utveckling och produktion](#utveckling-och-produktion). Använd dem för att berätta hur du har arbetat.
 - **I [slutprojektet](slutprojekt.md):** Följ hela genomgången medan du arbetar. Planera innan du börjar koda, testa under hela arbetet och driftsätt när webbplatsen fungerar på din dator.
 
 Exemplen handlar om EGY Talk, men arbetssättet är detsamma i andra projekt. Exempel som du bör testa själv är markerade med 🛠️.
@@ -64,7 +64,8 @@ Bestäm webbplatsens delar innan du kodar. Lista webbplatsens routes och vyer, s
 
 | Route | Vy | Innehåll | Kräver inloggning |
 | --- | --- | --- | --- |
-| `GET /` | `index.ejs` | Inloggning, eller användarens egna inlägg | Nej |
+| `GET /` | `index.ejs` | Registrering, eller användarens egna inlägg | Nej |
+| `GET /login` | `login.ejs` | Inloggning | Nej |
 | `GET /flow` | `flow.ejs` | Allas inlägg med kommentarer | Ja |
 | `POST /comment` | – | Sparar en kommentar och visar flödet igen | Ja |
 
@@ -326,7 +327,7 @@ På din dator är miljön anpassad för utveckling. I _produktionsmiljön_ anvä
 | Fel i koden | Visas på sidan, så att du hittar dem | Skrivs bara i loggen, eftersom de kan avslöja hur webbplatsen är byggd |
 | Lösenord och nycklar | Enkla, till exempel `12345` | Långa och slumpade, och aldrig i Git |
 | phpMyAdmin | Används för att administrera databasen | Är avstängt |
-| Start | `npm run dev` startar om servern när du sparar en fil | `npm start` kör servern utan Nodemon |
+| Start | `npm run dev`[^pakethanterare] startar om servern när du sparar en fil | `npm start` kör servern utan Nodemon |
 | Data | Testdata som du kan ta bort | Användarnas data, som inte får försvinna |
 
 ### Förbered projektet
@@ -430,7 +431,9 @@ Läser du TE3INF driftsätter du i första hand på din egen server. Anslut till
 
    Ange `PORT=80` om projektet är det enda på servern. Kör du flera projekt behöver vart och ett en egen port; se [Flera webbapplikationer på en server](../../php/00-introduktion/webbserver-konfiguration.md#flera-webbapplikationer-på-en-server). Ersätt varje `byt-mig` med ett eget slumpat värde. Kommandot `openssl rand -hex 32` skapar ett.
 
-3. Starta webbplatsen med båda Compose-filerna:
+3. Kör servern redan ett projekt från samma mall, till exempel från moment 0? Gå till det projektets mapp och stoppa det med `docker compose down`. Mallen ger containrarna fasta namn, så projekten kan inte köras samtidigt. Vill du köra båda tar du bort raderna med `container_name` i `docker-compose.yml`.
+
+   Starta webbplatsen med båda Compose-filerna:
 
    ```sh
    docker compose -f docker-compose.yml -f compose.production.yaml up -d
@@ -522,6 +525,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^import]: `-T` gör att kommandot kan läsa från en fil i stället för från terminalen. Kör det i Bash. PowerShell saknar stöd för `<`, så använd Git Bash eller WSL i Windows. Se 📖 [docker compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/).
 
 [^check]: Se 📖 [node --check](https://nodejs.org/api/cli.html#-c---check) i Node.js dokumentation.
+
+[^pakethanterare]: Frivillig fördjupning: npm är inte den enda pakethanteraren för JavaScript. 🌐⭐ [pnpm](https://pnpm.io/motivation) sparar varje paketversion en gång på datorn och delar den mellan projekten, vilket sparar tid och diskutrymme. 🌐⭐ [Yarn](https://yarnpkg.com/) är ett äldre alternativ som många befintliga projekt använder. 🌐⭐ [Bun](https://bun.sh/) och 🌐⭐ [Deno](https://deno.com/) är egna JavaScript-körmiljöer med inbyggd pakethanterare. Alla läser `package.json` men har egna kommandon och låsfiler, till exempel `pnpm-lock.yaml` i stället för `package-lock.json`. Kursen använder npm eftersom det följer med Node.js.
 
 [^npmci]: Se 📖 [npm ci](https://docs.npmjs.com/cli/commands/npm-ci).
 
