@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Mer om PHP
 
-_Webbserverprogrammering 1 · Moment 2 · Mer om PHP · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 I [Formulär och PHP](../01-formular-och-php/formular-och-php.md) skickade du värden från HTML till PHP. Här arbetar du vidare med text, upprepningar, villkor och funktioner. Sist får du skapa objekt och spara deras data i en fil.
 
 Exempel som du bör testa själv är markerade med 🛠️.

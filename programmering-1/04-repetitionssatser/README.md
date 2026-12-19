@@ -1,7 +1,5 @@
 # Repetitionssatser
 
-_Programmering 1 · Moment 4 · Repetitionssatser_
-
 ## Innehåll
 
 - [Repetitionssatser](repetitionssatser.md) (genomgång)

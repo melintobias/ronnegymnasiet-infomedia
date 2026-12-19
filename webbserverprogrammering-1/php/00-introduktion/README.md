@@ -1,7 +1,5 @@
 # Introduktion
 
-_Webbserverprogrammering 1 · PHP · Moment 0 · Introduktion_
-
 ## Innehåll
 
 - [Introduktion till PHP och Docker](php-och-docker.md) (genomgång)

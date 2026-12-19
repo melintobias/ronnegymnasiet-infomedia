@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Programmering i samhället
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 Program används när vi betalar, söker jobb, bokar läkartid och ansöker om ersättning. Den som skriver programmet bestämmer vad som går att göra och för vem det fungerar. Här får du se hur programmering hänger ihop med genus, kultur och socioekonomisk bakgrund, det vill säga människors inkomst, utbildning och yrke.
 
 ## Vem påverkas av ett program?

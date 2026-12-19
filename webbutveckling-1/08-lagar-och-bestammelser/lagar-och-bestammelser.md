@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Lagar, bestämmelser och etik
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 När du bygger en webbplats behöver du tänka på vem som kan använda den, vilka personuppgifter den behandlar och vilka rättigheter du har till bilder, text och kod.
 
 ## Digital tillgänglighet

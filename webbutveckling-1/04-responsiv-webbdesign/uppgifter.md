@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Uppgifter om responsiv webbdesign
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teori

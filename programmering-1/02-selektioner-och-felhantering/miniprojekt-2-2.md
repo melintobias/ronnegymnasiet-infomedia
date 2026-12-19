@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Miniprojekt 2.2
 
-_Programmering 1 · Moment 2 · Selektioner och felhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 **I projektet programmerar ni logiken i en del av ett spel. En grön kvadrat jagar en röd kvadrat. När den gröna kvadraten träffar den röda visar spelet hur många uppdateringar jakten tog. Er uppgift är att skapa den artificiella intelligensen (AI) för den gröna kvadraten. Den måste fatta beslut utifrån vad den röda kvadraten gör.**
 
 ![Spelplanen, ett rutnät med 40 kolumner (0–39) och 30 rader (0–29). En grön och en röd kvadrat står på rad 10.](../.img/02-selektioner-och-felhantering/miniprojekt-2-2-spelplan.png)

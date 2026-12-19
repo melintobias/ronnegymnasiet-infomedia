@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Introduktion till Webbutveckling 1
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 I kursen bygger du webbplatser med HTML, CSS och JavaScript. Du får också se hur en webbläsare hämtar en sida, hur webbplatsens olika delar samarbetar och hur du sparar ändringar med Git.
 
 ## Så arbetar du med kursens moment

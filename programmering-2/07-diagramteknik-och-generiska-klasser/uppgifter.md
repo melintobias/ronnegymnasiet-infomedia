@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i diagramteknik och generiska klasser
 
-_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teorifrågorna muntligt tillsammans med de praktiska uppgifterna. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Arrayer
 
-_Programmering 1 · Moment 3 · Arrayer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 **När användaren matar in uppgifter sparar programmet dem i variabler, en variabel per uppgift. I ett kalkylark som Excel kan det finnas miljontals värden, och alla måste sparas i datorns minne.[^excel] Med en variabel per värde vore det omöjligt. Här kommer arrayer in. De gör det enkelt att hantera stora mängder data.**
 
 > En **array** är en datastruktur som samlar flera värden av samma datatyp. Varje värde kallas ett *element* och identifieras med ett *index*. Det första elementet har alltid index 0. En variabel kan bara innehålla ett värde, medan en array kan innehålla så många värden som du väljer när du skapar den.

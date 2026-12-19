@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Databashantering
 
-_Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). MariaDB är en relationsdatabashanterare (RDBMS) och en vidareutveckling av MySQL.[^mariadb]
 
 Exempel som du bör testa själv är markerade med 🛠️.

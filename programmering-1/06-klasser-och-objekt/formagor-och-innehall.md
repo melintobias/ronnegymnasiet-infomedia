@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att använda färdiga klasser, att skriva egna klasser med konstruktorer och åtkomstmetoder och att tolka klassdiagram. Du jämför också programmeringsparadigm. Du tränar också på att skilja mellan instansmedlemmar och klassmedlemmar och, om ni har tillgång till LEGO Mindstorms, på att styra en robot med motorer och sensorer.

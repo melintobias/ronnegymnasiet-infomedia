@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Responsiv webbdesign
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 **Responsiv webbdesign** innebär att en webbplats visas tydligt oavsett vilken skärm eller webbläsare besökaren använder. Sidan ska fungera på mobil, surfplatta och dator utan att funktionen eller användbarheten försämras nämnvärt. Begreppet myntades av Ethan Marcotte 2010 och bygger på flexibla rutnät, flexibla bilder och media queries. 📖 [MDN om responsiv design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design).
 
 Exempel som du bör testa själv är markerade med 🛠️.

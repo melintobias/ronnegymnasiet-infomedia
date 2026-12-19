@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Begrepp i kursen
 
-_Programmering 2 · Moment 1 · Repetition av Java · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Du ska behärska begreppen nedan. Gå igenom dem inför proven. Som frivillig förberedelse kan du skapa ett eget dokument där du förklarar varje begrepp med egna ord och gärna ger ett exempel.
 
 ## Klasser och objekt

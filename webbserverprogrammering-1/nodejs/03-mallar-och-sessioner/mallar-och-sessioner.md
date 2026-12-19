@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Länka in sidor i en färdig mall
 
 Ladda ner eller klona projektmallen 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med Docker-miljön som avsnittet bygger på. Mallen saknar från början logiken vi bygger här. Du skapar alltså nya vyer (`.ejs`) och routes i `www/server.js`.

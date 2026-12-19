@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Bedömningsstödet kopplar [genomgången](nodejs-och-mariadb.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet

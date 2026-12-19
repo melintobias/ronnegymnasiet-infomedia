@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i MVC och separation av logik
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 Du analyserar vad olika klasser ansvarar för och delar upp ett spel i modell, vy och styrenhet. Du följer hur en tangenttryckning påverkar modellens tillstånd och vad vyn sedan visar. Du jämför egen rendering med ett färdigt bibliotek, testar dubbelbuffring och förklarar hur inkapsling, gränssnitt och överlagring används. Du anpassar spelet efter syfte, användare och tillgänglighet och låter någon annan prova det.[^betygskriterier]

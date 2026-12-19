@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Förmågor och innehåll för responsiv webbdesign
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att bygga webbsidor med HTML och CSS som fungerar på mobil, surfplatta och dator, och på att planera, koda och kontrollera en responsiv webbplats.

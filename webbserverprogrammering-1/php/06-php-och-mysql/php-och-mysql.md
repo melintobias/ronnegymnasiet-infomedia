@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # PHP och MySQL
 
-_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 I det här momentet kopplar du PHP till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen är avskalade så att du kan fokusera på databaskoden. Lägg själv till den HTML som behövs. När du bygger en riktig webbplats behöver du strukturera koden och dela upp den i flera filer.
 
 Webbapplikationen byggs i tre skikt. Klienten, alltså webbläsaren, visar gränssnittet med HTML, CSS och JavaScript. Servern innehåller logiken i PHP. Databashanteraren MariaDB lagrar data. Klienten kommunicerar bara med servern, och servern ansluter till databasen med ett eget databaskonto.

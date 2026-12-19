@@ -87,6 +87,17 @@ def ar_kursdokument(sokvag: str) -> bool:
     )
 
 
+def ar_oversikt(sokvag: str) -> bool:
+    """`README.md` för en kurs, ett spår, ett moment eller en grupp i `extra/`."""
+    delar = PurePosixPath(sokvag).parts
+    return (
+        kurs(sokvag) is not None
+        and delar[-1] == "README.md"
+        and "kod" not in delar
+        and not delar[1].startswith(".")
+    )
+
+
 def momentkatalog(sokvag: str) -> str | None:
     """Närmaste katalog med nummerprefix ovanför filen, eller gruppen i `extra/`."""
     delar = PurePosixPath(sokvag).parts[:-1]

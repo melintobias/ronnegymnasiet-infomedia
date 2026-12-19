@@ -1,7 +1,5 @@
 # Grafiskt användargränssnitt
 
-_Programmering 1 · Moment 7 · Grafiskt användargränssnitt_
-
 ## Innehåll
 
 - [Grafiskt användargränssnitt](grafiskt-anvandargranssnitt.md) (genomgång)

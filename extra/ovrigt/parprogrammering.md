@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-3.0
 
 # Parprogrammering
 
-_Extra · Övrigt · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Parprogrammering är en arbetsmetod där två personer programmerar tillsammans vid en dator. Den ena personen, _föraren_, skriver koden. Den andra, _observatören_ (eller _navigatören_), granskar varje rad medan den skrivs, letar efter fel och tänker på den övergripande designen.[^wikihow]
 
 Några fördelar du kan förvänta dig:

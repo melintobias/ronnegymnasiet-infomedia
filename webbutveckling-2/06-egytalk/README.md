@@ -1,7 +1,5 @@
 # Slutprojekt (SvelteKit och EGY Talk)
 
-_Webbutveckling 2 · Moment 6 · Slutprojekt (SvelteKit och EGY Talk)_
-
 ## Innehåll
 
 - [Projektbeskrivning för SvelteKit och EGY Talk](projektbeskrivning.md) (uppgift)

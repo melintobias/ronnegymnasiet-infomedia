@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Frontend i EGY Talk
 
-_Webbutveckling 2 · Moment 6 · Slutprojekt (SvelteKit och EGY Talk) · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 SvelteKit gör en sida tillgänglig genom `+page.svelte` i rätt ruttmapp. Mindre delar av sidan finns i `src/lib/components/`. Återanvänd samma komponenter för startsidans flöde och för flödet för en enskild användare.
 
 | Sökväg                | Svelte-fil                                                 | Komponenter                                                                                      |

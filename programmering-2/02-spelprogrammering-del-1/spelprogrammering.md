@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Grunderna i spelprogrammering del 1
 
-_Programmering 2 · Moment 2 · Spelprogrammering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 I momentet lär du dig att skapa animeringar och interaktiv grafik med Java. Det är grunden i all spelprogrammering.
 
 Du använder ett grafikbibliotek, `se.egy.graphics`, som är framtaget för kursen och förenklar renderingen.

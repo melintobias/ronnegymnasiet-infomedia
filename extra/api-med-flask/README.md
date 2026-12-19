@@ -1,7 +1,5 @@
 # API med Flask
 
-_Extra · API med Flask_
-
 ## Innehåll
 
 - [API med Flask](api-med-flask.md) (genomgång)

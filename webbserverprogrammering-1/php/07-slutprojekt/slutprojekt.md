@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Slutprojekt
 
-_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Betyg E–D
 
 **Krävs för betygen E och D.** Redovisa uppgifterna i moment 3, 5 och 6 muntligt:

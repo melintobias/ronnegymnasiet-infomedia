@@ -1,7 +1,5 @@
 # PHP och MySQL
 
-_Webbserverprogrammering 1 · PHP · Moment 6 · PHP och MySQL_
-
 ## Innehåll
 
 - [PHP och MySQL](php-och-mysql.md) (genomgång)

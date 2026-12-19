@@ -1,6 +1,18 @@
-# Webbutveckling 2
+---
+titel: Webbutveckling 2
+kurs: webbutveckling-2
+typ: planering
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Webbutveckling 2 · Planering · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Webbutveckling 2
 
 Du bygger webbapplikationer med modern CSS, JavaScript och SvelteKit. Du arbetar med bland annat interaktiv grafik, API:er och ett avslutande webbprojekt.
 

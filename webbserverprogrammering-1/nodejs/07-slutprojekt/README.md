@@ -1,7 +1,5 @@
 # Slutprojekt
 
-_Webbserverprogrammering 1 · Node.js · Moment 7 · Slutprojekt_
-
 ## Innehåll
 
 - [Projektarbete med Node.js](projektarbete.md) (genomgång)

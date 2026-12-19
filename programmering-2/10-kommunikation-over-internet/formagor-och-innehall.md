@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i kommunikation över internet
 
-_Programmering 2 · Moment 10 · Kommunikation över internet · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 Du skapar program som kommunicerar över internet med socketar och ett eget protokoll. Du delar upp en klient och en server i klasser utifrån ett klassdiagram och använder arv, överlagring och generiska samlingar som `HashMap`. Du använder trådar och synkronisering och hanterar undantag när anslutningen bryts. Du felsöker program som körs på flera datorer samtidigt och värderar hur väl spelet fungerar, till exempel om TCP eller UDP passar bäst.[^betygskriterier]

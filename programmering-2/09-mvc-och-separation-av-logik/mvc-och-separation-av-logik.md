@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # MVC och separation av logik
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Modell, vy och styrenhet
 
 MVC står för *Model–View–Controller*. Modellen beskriver tillståndet som programmet hanterar. Vyn presenterar tillståndet för användaren. Styrenheten hanterar inmatning och samordnar uppdatering och presentation. I ett webbprogram kan formuläret vara en del av vyn. En styrenhet kan hantera en begäran. Modellen kan använda en databas för lagring.

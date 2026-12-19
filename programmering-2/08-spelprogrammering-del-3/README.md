@@ -1,7 +1,5 @@
 # Spelprogrammering del 3
 
-_Programmering 2 · Moment 8 · Spelprogrammering del 3_
-
 Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelplanen. Planeringen anger ett test på begreppen i moment 7–8.
 
 ## Innehåll

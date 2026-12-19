@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Backend i EGY Talk
 
-_Webbutveckling 2 · Moment 6 · Slutprojekt (SvelteKit och EGY Talk) · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Klienten skickar HTTP-anrop till PHP-filerna i `www/public/api/`. Databaslogiken ligger i `www/model/DbEgyTalk.php`. Tabellen beskriver vad endpoints ska göra när du har fyllt i kursmallen.
 
 | Metod och endpoint             | Uppgift                                                                        | Data i svar                                              |

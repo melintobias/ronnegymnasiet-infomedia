@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Java på LEGO Mindstorms EV3 med ev3dev
 
-_Extra · Java · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Du skriver och kompilerar programmet på datorn. Roboten kör det själv. Börja med en hälsning på skärmen. Prova sedan att styra en motor med en trycksensor. 🛠️ markerar sådant du ska testa själv.
 
 Har läraren redan förberett kortet och Java? Gå till [Anslut datorn](#anslut-datorn) och sedan direkt till avsnittet `Visa en hälsning`.

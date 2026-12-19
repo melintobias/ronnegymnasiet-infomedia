@@ -1,6 +1,18 @@
-# Webbserverprogrammering 1
+---
+titel: Webbserverprogrammering 1
+kurs: webbserverprogrammering-1
+typ: planering
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Webbserverprogrammering 1 · Planering · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Webbserverprogrammering 1
 
 Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Du bygger dynamiska webbplatser med MariaDB och antingen [PHP](php/README.md) i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 

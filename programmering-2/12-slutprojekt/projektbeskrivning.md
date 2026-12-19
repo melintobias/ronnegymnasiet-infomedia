@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Slutprojekt i Programmering 2
 
-_Programmering 2 · Moment 12 · Slutprojekt · Uppgift · [Tobias Melin](https://github.com/melintobias)_
-
 Du planerar, bygger, testar och utvärderar ett eget program. Projektet samlar det du har lärt dig i kursen. Välj område bland [förslagen i momentets översikt](README.md#förslag-på-projekt) eller föreslå ett eget. Läraren ska godkänna planen innan du börjar programmera.
 
 Du kan vidareutveckla ett litet program som du redan har skrivit. Utgå till exempel från ett spel i kursen och avgränsa projektet till en poänglista som sparas mellan spelomgångarna. Planera hur spelaren startar en omgång, sparar sitt resultat och ser tidigare resultat. Testa poängberäkningen med enhetstester och låt någon prova att hitta poänglistan.

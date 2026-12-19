@@ -1,6 +1,18 @@
-# Webbutveckling 1
+---
+titel: Webbutveckling 1
+kurs: webbutveckling-1
+typ: planering
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Webbutveckling 1 · Planering · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Webbutveckling 1
 
 Kursen Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS och JavaScript, arbetar med versionshantering och lär dig vilka lagar som gäller för webben.
 

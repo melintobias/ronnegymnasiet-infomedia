@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Konfigurera din webbserver
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Varje elev i TE3inf har en egen Ubuntu-server i skolans EDT-nät. Här installerar du Docker på servern och lär dig köra flera webbapplikationer på den samtidigt.
 
 ## Anslut till webbservern med ssh

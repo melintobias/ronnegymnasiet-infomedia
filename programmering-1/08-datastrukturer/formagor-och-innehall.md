@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för datastrukturer
 
-_Programmering 1 · Moment 8 · Datastrukturer · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att välja och använda datastrukturer som `ArrayList`, `Stack`, `Queue` och `HashMap` utifrån hur programmet ska hantera data. Du tränar också på att spara en datastruktur i en fil och läsa in den igen.

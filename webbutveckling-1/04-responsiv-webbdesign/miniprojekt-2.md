@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Miniprojekt 2: Responsiv webbplats
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
 
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.

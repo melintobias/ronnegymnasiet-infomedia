@@ -1,7 +1,5 @@
 # Java
 
-_Extra · Java_
-
 ## Innehåll
 
 - [Java på LEGO Mindstorms EV3 med ev3dev](ev3dev.md) visar hur du förbereder roboten och kör två Java-mallar.

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för metoder
 
-_Programmering 1 · Moment 5 · Metoder · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att dela upp program i metoder med parametrar och returvärden, att förstå variablers räckvidd och hur arrayer skickas till metoder. Du tränar också på att kommentera och dokumentera kod med Javadoc.

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Repetitionssatser
 
-_Programmering 1 · Moment 4 · Repetitionssatser · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 **Repetitionssatser utför iterationer, det vill säga upprepningar. Avsnittet handlar om hur samma kod kan köras flera gånger med små förändringar. Repetitionssatser kallas också slingor eller, på engelska, loopar.**
 
 **Ska ett program läsa in tusen uppgifter skulle det behövas minst tusen rader kod. Dessutom kanske en annan användare bara vill mata in några få värden. Med repetitionssatser löser du det med några få rader kod.**

@@ -1,6 +1,17 @@
-# Node.js
+---
+titel: Node.js
+kurs: webbserverprogrammering-1
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Webbserverprogrammering 1 · Node.js · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Node.js
 
 Kursen kan läsas med Node.js, Express och EJS i stället för PHP.
 

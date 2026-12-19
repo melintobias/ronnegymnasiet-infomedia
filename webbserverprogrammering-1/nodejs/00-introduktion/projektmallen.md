@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Hantera projektmallen
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Guiden beskriver installation, mappstruktur och arbetsflöde med kursens Docker-mall 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) för Node.js, Express, EJS och MariaDB.
 
 ## Hämta och packa upp projektmallen

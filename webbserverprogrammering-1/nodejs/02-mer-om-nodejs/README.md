@@ -1,7 +1,5 @@
 # Mer om Node.js
 
-_Webbserverprogrammering 1 · Node.js · Moment 2 · Mer om Node.js_
-
 ## Innehåll
 
 - [Mer om Node.js](mer-om-nodejs.md) (genomgång)

@@ -1,7 +1,5 @@
 # Git, Gitea och GitHub
 
-_Extra · Git, Gitea och GitHub_
-
 ## Innehåll
 
 - [Git med GitHub](git-med-github.md) (genomgång)

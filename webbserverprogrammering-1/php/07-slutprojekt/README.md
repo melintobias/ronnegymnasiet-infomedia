@@ -1,7 +1,5 @@
 # Slutprojekt
 
-_Webbserverprogrammering 1 · PHP · Moment 7 · Slutprojekt_
-
 ## Innehåll
 
 - [Projektarbete](projektarbete.md) (genomgång)

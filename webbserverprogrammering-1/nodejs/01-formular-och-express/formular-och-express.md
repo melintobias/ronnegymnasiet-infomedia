@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Formulär och Express
 
-_Webbserverprogrammering 1 · Moment 1 · Formulär och Express · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Vad är Node.js, Express och EJS?
 
 - **Node.js** är en exekveringsmiljö som kör JavaScript på webbservern och inte bara i webbläsaren.

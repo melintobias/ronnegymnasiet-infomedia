@@ -33,6 +33,6 @@ Rapportera PR-länk och bedömningspunkter per moment.
 - **Kod.** Kör varje körbart kodexempel och formatera med områdets verktyg. Kod som inte går att köra är ett fel.
 - **Länkar.** Hämta varje extern länk. Död eller omdirigerad till annat innehåll: ersätt med aktuell källa eller arkiverad version. Kontrollera att källan fortfarande stöder påståendet.
 - **Interna referenser.** Varje relativ länk och ankare pekar på en befintlig fil eller rubrik.
-- **Metadata.** Blocket följer CONTRIBUTING.md: fälten finns, `kurs` och `moment` motsvarar mapparna, `typ` är ett tillåtet värde, den synliga raden stämmer med frontmatter.
+- **Metadata.** Blocket följer CONTRIBUTING.md: fälten finns, `kurs` och `moment` motsvarar mapparna, `typ` är ett tillåtet värde, uppgifterna upprepas inte under huvudrubriken.
 - **Läs mer.** Avsnittet följer CONTRIBUTING.md. Länkar till material som migrerats till repot görs relativa.
 - **Terminologi.** Samma begrepp heter samma sak i hela kursen.

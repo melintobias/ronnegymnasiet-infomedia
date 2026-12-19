@@ -1,7 +1,5 @@
 # Objektorienterad programmering del 2
 
-_Programmering 2 · Moment 5 · Objektorienterad programmering del 2_
-
 Du bygger klasshierarkier för geometriska figurer och spelfigurer. Du använder arv, abstrakta klasser och dynamisk bindning för att samla gemensam kod. Du skriver också enhetstester och felsöker systematiskt.
 
 ## Innehåll

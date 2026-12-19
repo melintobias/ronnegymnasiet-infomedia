@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i spelprogrammering del 2
 
-_Programmering 2 · Moment 6 · Spelprogrammering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Utgå från spelexemplet i [genomgången](spelprogrammering.md). Redovisa teorifrågan muntligt tillsammans med uppgifterna. Förklara vad den abstrakta klassen `Entity` bidrar med och varför olika spelfigurer kan förflytta sig på olika sätt. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Praktiska uppgifter

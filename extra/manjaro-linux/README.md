@@ -1,7 +1,5 @@
 # Manjaro Linux
 
-_Extra · Manjaro Linux_
-
 ## Innehåll
 
 - [Installation av Manjaro](installation-av-manjaro.md) (genomgång)

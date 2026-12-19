@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i spelprogrammering del 3
 
-_Programmering 2 · Moment 8 · Spelprogrammering del 3 · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Utgå från spelet i [moment 6](../06-spelprogrammering-del-2/README.md) och följ [genomgången](spelprogrammering.md) när du lägger till projektiler. Om du redan gjort uppgift 2–6 i moment 6 kan du återanvända och kontrollera den koden. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Praktiska uppgifter

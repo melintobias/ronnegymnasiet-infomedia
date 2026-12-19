@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Modern CSS
 
-_Webbutveckling 2 · Moment 1 · Modern CSS · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Varför variabler och nästling
 
 Kursens centrala innehåll omfattar ”användning av verktyg och metoder för att effektivisera kodskapande, till exempel variabler för att förenkla CSS-kod”.[^amnesplan] I den här genomgången lär du dig tre sätt att göra stilmallar mer strukturerade och lättare att underhålla:

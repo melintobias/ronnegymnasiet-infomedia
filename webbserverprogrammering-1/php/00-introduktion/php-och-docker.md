@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Introduktion till PHP och Docker
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 PHP står för _PHP: Hypertext Preprocessor_.[^akronym] I kursens webbexempel kör servern PHP-koden och skickar resultatet till webbläsaren. JavaScript används här för kod i webbläsaren, men kan även köras på servern, till exempel med Node.js. PHP kan också köras från terminalen. 📖 [Node.js](https://nodejs.org/en/about) och 📖 [PHP:s kommandoradsgränssnitt](https://www.php.net/manual/en/features.commandline.php).
 
 Genomgången ger en översikt över vad serverprogrammering är och hur det fungerar.

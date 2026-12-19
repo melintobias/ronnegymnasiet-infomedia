@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i slutprojektet
 
-_Programmering 2 · Moment 12 · Slutprojekt · Bedömningsstöd · [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 Du formulerar ett eget problem, analyserar det och tar fram en design innan du programmerar. Du bygger, testar och dokumenterar ett objektorienterat program som är anpassat efter sitt syfte och sina användare. Du förklarar och utvärderar din lösning.

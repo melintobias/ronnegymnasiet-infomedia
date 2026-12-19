@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Skapa och uppdatera en kund med JavaScript
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Exemplen har två formulär med gemensam JavaScript och CSS. Servera mappen `kod/kund-api/` med en lokal webbserver och använd en testnyckel du fått för kursens kund-API. Skriv nyckeln i formuläret när du kör exemplet. Testa bara med egna testposter.
 
 - 💻 [Skapa kund](kod/kund-api/index.html) skickar namn, adress och telefon till `createCustomer.php` med `POST`. `FormData` samlar fälten och webbläsaren sätter innehållstypen.

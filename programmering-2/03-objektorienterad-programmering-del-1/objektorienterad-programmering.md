@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Objektorienterad programmering del 1
 
-_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Börja med att repetera [grundläggande objektorienterad programmering från Programmering 1](../../programmering-1/06-klasser-och-objekt/klasser-och-objekt.md).
 
 ## Repetition av grundläggande OOP

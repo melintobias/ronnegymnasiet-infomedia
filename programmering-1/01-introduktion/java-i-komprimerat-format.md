@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Java i komprimerat format
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 En kort sammanfattning av grunderna i Java. Varje exempel är ett komplett program som går att köra.
 
 ## Programmens grundstrukturer

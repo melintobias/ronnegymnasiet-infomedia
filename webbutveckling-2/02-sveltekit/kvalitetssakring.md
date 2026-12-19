@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Kvalitetssäkring och test
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 En webbapplikation kan se klar ut på din egen dator och ändå vara trasig för andra. Här lär du dig att kontrollera koden, planera tester och prova lösningen i olika webbläsare. Metoderna använder du i [Miniprojekt 1](miniprojekt-1.md) och i slutprojektet.
 
 ## Validering och test är olika saker

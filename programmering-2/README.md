@@ -1,6 +1,18 @@
-# Programmering 2
+---
+titel: Programmering 2
+kurs: programmering-2
+typ: planering
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Programmering 2 · Planering · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Programmering 2
 
 Du arbetar vidare med Java och utvecklar spel och nätverksprogram. Kursen tar upp bland annat objektorienterad programmering, analys och design, testning, generiska klasser och hur program delas upp i modell, vy och styrenhet (MVC). Kursen avslutas med ett eget projekt.
 

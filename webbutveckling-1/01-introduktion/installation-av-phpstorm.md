@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Installation av PhpStorm
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 PhpStorm är en integrerad utvecklingsmiljö för PHP. Den kan även användas för att skriva HTML, CSS och JavaScript i kursen.[^kurs] 🌐 [JetBrains om PhpStorm](https://www.jetbrains.com/phpstorm/).
 
 ## Ansök om utbildningslicens och installera

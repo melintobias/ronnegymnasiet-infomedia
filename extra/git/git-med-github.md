@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Git med GitHub
 
-_Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Git är ett versionshanteringssystem som håller reda på ändringar i filer. Det började utvecklas 2005 av Linux-utvecklarna med Linus Torvalds i spetsen. Varje gång du sparar en version, en *commit*, sparar Git en ögonblicksbild av projektet. Du kan gå tillbaka till en äldre version och arbeta i sidospår, så kallade *grenar*. 📖 [Pro Git om Gits historia](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
 
 GitHub är en webbtjänst som lagrar Git-repon och har verktyg för samarbete. 📖 [Gitea](https://docs.gitea.com/) är en motsvarande tjänst med öppen källkod som en skola eller ett företag kan köra på en egen server. 🌐 [GitLab](https://about.gitlab.com/) och 🌐 [Bitbucket](https://bitbucket.org/) är också alternativ. Git fungerar på samma sätt mot alla fyra. 📖 [GitHub om vad GitHub är](https://docs.github.com/en/get-started/start-your-journey/what-is-github).

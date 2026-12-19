@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # JavaScript och API
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Vi kommer att arbeta mycket med formatet JSON i momentet. Firefox visar JSON formaterat och sökbart direkt, och Chromium har en kryssruta för att formatera texten (_Pretty print_).
 
 Exempel som du bör testa själv är markerade med 🛠️.

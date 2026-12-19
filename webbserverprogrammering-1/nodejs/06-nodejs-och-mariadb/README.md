@@ -1,7 +1,5 @@
 # Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Node.js · Moment 6 · Node.js, Express och MariaDB_
-
 ## Innehåll
 
 - [Node.js, Express och MariaDB](nodejs-och-mariadb.md) (genomgång)

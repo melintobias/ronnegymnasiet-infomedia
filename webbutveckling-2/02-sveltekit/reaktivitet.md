@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Reaktivitet i Svelte
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Uttryck och händelser
 
 Skriv ett JavaScript-uttryck innanför `{` och `}` för att visa dess värde i en Svelte-komponent. En händelse kan anropa en funktion, till exempel `onclick={changeName}`, eller en pilfunktion direkt i mallen. I Svelte 5 anger runor hur komponenten ska reagera på ändringar.[^runor]

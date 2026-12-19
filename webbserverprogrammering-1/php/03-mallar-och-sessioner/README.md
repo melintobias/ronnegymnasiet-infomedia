@@ -1,7 +1,5 @@
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · PHP · Moment 3 · Mallar, sessioner och filhantering_
-
 ## Innehåll
 
 - [Mallar, sessioner och filhantering](mallar-och-sessioner.md) (genomgång)

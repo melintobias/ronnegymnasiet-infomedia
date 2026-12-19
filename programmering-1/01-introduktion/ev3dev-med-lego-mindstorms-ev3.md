@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # ev3dev med LEGO Mindstorms EV3
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Följ först ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md). Du behöver en EV3, två stora drivmotorer och sensorerna för det exempel du väljer.[^historik]
 
 ## Bygg en modifierad TRACK3R

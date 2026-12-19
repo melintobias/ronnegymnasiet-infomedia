@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Extrauppgifter om DOM och JavaScript
 
-_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifterna ger extra träning på det som tas upp i [genomgången](dom-och-javascript.md). Skapa en HTML-fil, `index.html`, och en JavaScript-fil, `script.js`, för varje uppgift. Läs in skriptet med `<script src="script.js" defer></script>` i `head`.[^aldre]
 
 ## Uppgift 1: Färgväljare för text

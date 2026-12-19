@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Centralt innehåll för kursen
 
-_Programmering 2 · Moment 1 · Repetition av Java · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Kursen motsvarar Programmering nivå 2 (PROG2000X) i Gy25. Nivån bygger på nivå 1. Undervisningen ska behandla följande centrala innehåll. 🌐 [Skolverkets ämnesplan för Programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf).
 
 ## System

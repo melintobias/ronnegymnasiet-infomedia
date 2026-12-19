@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Robotik med Lego Mindstorms
 
-_Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 > [!NOTE]
 > Lego slutade sälja Mindstorms vid utgången av 2022.[^mindstorms] Du behöver en Lego Mindstorms EV3 med ev3dev för att köra exemplen.
 

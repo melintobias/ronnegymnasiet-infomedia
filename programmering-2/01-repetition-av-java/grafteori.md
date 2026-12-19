@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Grafteori
 
-_Programmering 2 · Moment 1 · Repetition av Java · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 En graf består av ett antal noder, _vertex_, med bågar mellan sig. Varje båge kan ha en vikt. Läs [Länkade listor](lankade-listor.md) först, eftersom en vertex fungerar ungefär som en nod i en länkad lista.
 
 ```mermaid

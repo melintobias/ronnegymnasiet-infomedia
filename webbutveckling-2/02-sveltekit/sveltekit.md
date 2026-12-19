@@ -16,8 +16,6 @@ licens: CC-BY-NC-4.0
 
 # SvelteKit
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Genomgången bygger på Svelte 5 och SvelteKit 3.[^versioner] Kapitel 3, om API:er och backend med SvelteKit, finns i [momentet SvelteKit och API](../05-sveltekit-api/sveltekit-api.md).
 
 ## 1 Om SvelteKit

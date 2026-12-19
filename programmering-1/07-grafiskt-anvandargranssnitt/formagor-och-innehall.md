@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för grafiskt användargränssnitt
 
-_Programmering 1 · Moment 7 · Grafiskt användargränssnitt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att bygga grafiska användargränssnitt med Swing och WindowBuilder, att skriva händelsestyrd kod och att välja layout. Du tränar också på att anpassa gränssnittet efter syfte, användare och tillgänglighet, att hantera felaktig inmatning och att versionshantera ditt projekt.

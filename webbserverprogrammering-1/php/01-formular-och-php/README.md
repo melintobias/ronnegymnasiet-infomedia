@@ -1,7 +1,5 @@
 # Formulär och PHP
 
-_Webbserverprogrammering 1 · PHP · Moment 1 · Formulär och PHP_
-
 ## Innehåll
 
 - [Formulär och PHP](formular-och-php.md) (genomgång)

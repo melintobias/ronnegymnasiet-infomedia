@@ -1,7 +1,5 @@
 # Arrayer
 
-_Programmering 1 · Moment 3 · Arrayer_
-
 ## Innehåll
 
 - [Arrayer](arrayer.md) (genomgång)

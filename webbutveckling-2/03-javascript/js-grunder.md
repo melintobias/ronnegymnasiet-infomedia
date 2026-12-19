@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Grunder i JavaScript
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Momentet börjar med repetition av JavaScript från Webbutveckling 1. Behöver du repetera mer finns det i momentet [DOM och JavaScript](../../webbutveckling-1/06-javascript/README.md) i Webbutveckling 1.
 
 Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:

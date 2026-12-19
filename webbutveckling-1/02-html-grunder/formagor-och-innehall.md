@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Förmågor och innehåll för HTML-grunder
 
-_Webbutveckling 1 · Moment 2 · HTML-grunder · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att strukturera webbinnehåll med HTML och använda standarder för att göra webbplatsen tillgänglig och möjlig att använda i olika webbläsare.

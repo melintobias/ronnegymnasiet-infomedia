@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Uppgifter om grunderna i HTML
 
-_Webbutveckling 1 · Moment 2 · HTML-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Teori
 
 Använd [genomgången](html-grunder.md) och svara med egna ord.

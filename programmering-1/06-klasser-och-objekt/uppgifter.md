@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter om klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Använd [genomgången](klasser-och-objekt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med ev3dev. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md).
 
 ## Teoriuppgifter

@@ -1,7 +1,5 @@
 # Mer om PHP
 
-_Webbserverprogrammering 1 · PHP · Moment 2 · Mer om PHP_
-
 ## Innehåll
 
 - [Mer om PHP](mer-om-php.md) (genomgång)

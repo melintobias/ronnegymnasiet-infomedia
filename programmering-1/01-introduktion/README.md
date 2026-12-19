@@ -1,7 +1,5 @@
 # Introduktion
 
-_Programmering 1 · Moment 1 · Introduktion_
-
 ## Innehåll
 
 - [Introduktion till Programmering 1](introduktion-till-programmering.md) (genomgång)

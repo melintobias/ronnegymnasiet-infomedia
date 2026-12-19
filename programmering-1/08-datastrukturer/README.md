@@ -1,7 +1,5 @@
 # Datastrukturer
 
-_Programmering 1 · Moment 8 · Datastrukturer_
-
 ## Innehåll
 
 - [Datastrukturer](datastrukturer.md) (genomgång)

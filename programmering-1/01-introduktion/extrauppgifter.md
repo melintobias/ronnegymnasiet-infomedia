@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Extrauppgifter i introduktionen till Java
 
-_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Skriv uppgifterna i Java i Eclipse eller en liknande utvecklingsmiljö. Gör först [Kom igång](uppgifter.md#kom-igång) i momentets uppgifter, där du skriver ut `Hej världen!`. Följ namnkonventionerna (camelCase för variabler, PascalCase för klasser), importera de klasser du behöver och kommentera koden enligt [Läsbar kod](introduktion-till-java.md#läsbar-kod). Testa programmen med olika indata. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift 1: Namn och ålder

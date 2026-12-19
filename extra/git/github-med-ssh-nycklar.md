@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # GitHub med SSH-nycklar
 
-_Extra · Git, Gitea och GitHub · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Med en SSH-nyckel kan datorn ansluta till GitHub utan att du loggar in varje gång. Du skapar ett nyckelpar: en privat nyckel som stannar på datorn och en publik nyckel som du lägger in på GitHub. Gör stegen en gång för varje dator du använder. 📖 [GitHub om SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh).
 
 Skriv kommandona i Bash: terminalen i Linux och macOS eller Git Bash i Windows. Git Bash följer med Git for Windows.

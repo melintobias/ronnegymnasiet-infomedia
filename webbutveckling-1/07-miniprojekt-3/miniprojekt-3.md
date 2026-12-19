@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Miniprojekt 3: Kalkylator
 
-_Webbutveckling 1 · Moment 7 · Miniprojekt 3 · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Välj projekt
 
 Välj ett av projekten nedan. Det andra projektet, kontaktkortet, är mer grundläggande.

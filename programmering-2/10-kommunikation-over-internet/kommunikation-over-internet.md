@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Kommunikation över internet
 
-_Programmering 2 · Moment 10 · Kommunikation över internet · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Nätverkskommunikation
 
 I momentet bygger du ett enkelt nätverksspel. Flera klienter ansluter till en spelserver och spelar mot varandra.

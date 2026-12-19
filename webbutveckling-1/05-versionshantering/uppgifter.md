@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Uppgifter om versionshantering
 
-_Webbutveckling 1 · Moment 5 · Versionshantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Teori
 
 Använd genomgången [Git med GitHub](../../extra/git/git-med-github.md) och svara med egna ord.

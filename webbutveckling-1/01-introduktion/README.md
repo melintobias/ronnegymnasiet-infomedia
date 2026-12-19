@@ -1,7 +1,5 @@
 # Introduktion
 
-_Webbutveckling 1 · Moment 1 · Introduktion_
-
 ## Innehåll
 
 - [Introduktion till Webbutveckling 1](introduktion-till-webbutveckling.md) (genomgång)

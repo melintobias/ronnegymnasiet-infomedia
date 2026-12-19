@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Testning och felsökning
 
-_Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 Hittills har du testat dina klasser genom att skriva ut resultat och jämföra dem med vad du väntade dig. Här lär du dig att låta datorn göra jämförelsen och att leta efter fel steg för steg. Exemplen använder `Rectangle`, `Circle` och `Employee` från [genomgången om arv](objektorienterad-programmering.md).
 
 Exempel som du bör testa själv är markerade med 🛠️.

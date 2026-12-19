@@ -1,7 +1,5 @@
 # Klassen Entity
 
-_Programmering 2 · Moment 4 · Klassen Entity_
-
 Du ersätter bildbehållaren i spelet från moment 2 med en klass som du själv skriver och visar hur den fungerar vid en muntlig redovisning.
 
 ## Innehåll

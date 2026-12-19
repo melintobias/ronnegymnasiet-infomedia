@@ -1,7 +1,5 @@
 # Spelprogrammering del 2
 
-_Programmering 2 · Moment 6 · Spelprogrammering del 2_
-
 Du bygger en spelloop som uppdaterar figurer efter förfluten tid och begränsar bildfrekvensen. Vecka 51 har du prov på begrepp i moment 1–6 med särskilt fokus på [uppgiften om Entity i moment 4](../04-entity/entity.md).
 
 ## Innehåll

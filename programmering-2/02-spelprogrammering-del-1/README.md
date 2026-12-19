@@ -1,7 +1,5 @@
 # Spelprogrammering del 1
 
-_Programmering 2 · Moment 2 · Spelprogrammering del 1_
-
 Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning.
 
 ## Innehåll

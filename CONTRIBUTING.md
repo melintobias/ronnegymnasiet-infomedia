@@ -12,7 +12,7 @@ En vanlig sökväg för ett moment är `<kurs>/<nn>-<moment>/`, till exempel `we
 
 Ge varje momentkatalog ett tvåsiffrigt nummerprefix, som i `01-formular-och-php`. Använd varje nummer en gång per kurs, eller en gång per spår om kursen är uppdelad. Stäm av nya momentnummer före första commit. Använd momentkatalogens fullständiga namn för dess bildkatalog under `<kurs>/.img/`. Spåren delar kursens bildkatalog.
 
-Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/moment-readme.md). Momentöversikten skrivs utan frontmatter. I ett spår står spårets namn före momentnumret i metadataraden, som i `_Webbserverprogrammering 1 · Node.js · Moment 2 · Mer om Node.js_`.
+Skapa momentets `README.md` från [mallen för momentöversikter](.docs/mallar/moment-readme.md). Momentöversikten får frontmatter bara när den innehåller bearbetat material, se [`Metadata`](#metadata).
 
 ### Extra
 
@@ -22,7 +22,7 @@ Använd `extra/<grupp>/` för kursöverskridande material som kurserna länkar t
 
 Namnge kurskatalogen `<kurs>-<nivå>`, till exempel `webbutveckling-1`. Kursöverskridande material ligger i `extra/`. Andra kataloger i repots rot ska vara dolda, det vill säga ha namn som börjar med punkt.
 
-Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-readme.md). Kursöversikten skrivs utan frontmatter.
+Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-readme.md). Ange författarna till planeringen i frontmatter enligt [`Metadata`](#metadata).
 
 Lägg kursens aktuella planering under `## Moment` i kursens `README.md`. Har kursen flera spår läggs planeringen för ett alternativt spår under samma rubrik i spårets `README.md`, som i `webbserverprogrammering-1/nodejs/README.md`.
 
@@ -50,7 +50,7 @@ Skriv avbrott och andra notiser som inte hör till momenten i planeringen med ku
 
 ### Metadata
 
-Inled kursdokumentet med ett metadatablock i YAML. Lägg till den synliga metadataraden under dokumentets huvudrubrik.
+Inled kursdokumentet med ett metadatablock i YAML. Upprepa inte uppgifterna under huvudrubriken. Webbplatsen visar dokumentets typ, författare och licens där och hämtar dem från blocket.
 
 ```markdown
 ---
@@ -70,16 +70,14 @@ licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till HTML
-
-_Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 ```
 
-- Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`, även i ett spår. Skriv momentnumret utan inledande nolla i den synliga raden. Kursens och momentets namn i raden är huvudrubrikerna i deras `README.md`.
-- Översikter saknar metadatablock. Innehåller en översikt bearbetat material, till exempel kursens planering, avslutas den synliga metadataraden med författarna, som i `_Webbutveckling 1 · Planering · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_`.
+- Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`, även i ett spår.
+- Översikter har ett metadatablock bara när de innehåller bearbetat material, till exempel kursens planering. Ange `typ: planering` i kursens översikt och utelämna `typ` i översikter för spår, moment och grupper. Utelämna `moment` i översikter för kurser och spår.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
-- Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet, till exempel elever som har tagit fram frågor. De anges bara i frontmatter och inte i den synliga metadataraden.
-- Varje namn länkar till personens GitHub-profil. En grupp eller person utan GitHub-profil anges utan länk och utan `github` i frontmatter.
+- Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet, till exempel elever som har tagit fram frågor. Webbplatsen visar originalförfattarna först utan roll och övriga med rollen inom parentes, som i `Henrik Bygren, Tobias Melin (revision)`.
+- Ange personens användarnamn på GitHub i `github`. Webbplatsen länkar då namnet till profilen. Utelämna `github` för en grupp eller person utan GitHub-profil.
 - Ange dokumentets licens i `licens` enligt [`Licenser`](#licenser).
 
 ### Licenser
@@ -96,7 +94,7 @@ Nytt material har som standard licensen CC BY-NC-SA 4.0. Detsamma gäller befint
 - Värdena är [SPDX-beteckningar](https://spdx.org/licenses/). Behövs en annan licens läggs den till i tabellen och i [`metadata.py`](.verktyg/metadata.py).
 - Ange licensen för hela dokumentet bara i frontmatter, inte i löptexten. Webbplatsen visar den under huvudrubriken.
 - Ange licensen för en enskild bild eller ett annat verk i anslutning till verket, tillsammans med upphovsperson och källa. Den licensen gäller i stället för dokumentets licens.
-- Översikter har ingen licensuppgift, eftersom de saknar metadatablock.
+- Översikter utan metadatablock har ingen licensuppgift.
 
 ### Läs mer
 
@@ -160,7 +158,7 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 - Skriv ⭐ direkt efter typmarkören när en film, presentation eller extern resurs är fördjupning.
 - Inled fotnoten med ”Rekommenderad fördjupning:” i stället för ”Frivillig fördjupning:” när läraren särskilt rekommenderar fördjupningen.
 - Märk varje länk för sig, även när flera länkar står i samma mening.
-- Märk inte länkar i rubriker, eftersom markören ändrar rubrikens ankare. Märk inte heller bilder, fotnotshänvisningar, länkar i metadataraden eller adresser till `localhost`.
+- Märk inte länkar i rubriker, eftersom markören ändrar rubrikens ankare. Märk inte heller bilder, fotnotshänvisningar eller adresser till `localhost`.
 - Markera exempel som eleven bör testa själv med 🛠️ i rubriken och förklara markeringen i dokumentets inledning.
 
 Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån adressen. Kör `python .verktyg/lankmarkorer.py <fil>` från repots rot och granska resultatet, särskilt ⭐ och gränsen mellan 📖 och 🌐. Med `--check` listar skriptet omärkta länkar utan att ändra något. Kontrollen körs före varje push.

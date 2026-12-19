@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # API med Flask
 
-_Extra · API med Flask · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Det här är en valfri fördjupning till moment 6 i Webbserverprogrammering 1, [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) eller [Node.js, Express och MariaDB](../../webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/nodejs-och-mariadb.md). Samma innehåll finns med JavaScript i [API med Express](../api-med-express/api-med-express.md). Du bygger REST API:er i Python med ramverket Flask. Du kommer att
 
 - köra Python-program och installera paket

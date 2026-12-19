@@ -1,7 +1,5 @@
 # Repetition av Java
 
-_Programmering 2 · Moment 1 · Repetition av Java_
-
 Momentet repeterar grunderna i Java från Programmering 1 och avslutas med en diagnos. Här finns också dokument som gäller hela kursen.
 
 ## Innehåll

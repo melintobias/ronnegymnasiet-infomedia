@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i modern CSS
 
-_Webbutveckling 2 · Moment 1 · Modern CSS · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifterna redovisas. Läs [genomgången av modern CSS](modern-css.md) innan du börjar. Läs även [genomgången av gestaltning](gestaltning.md) före uppgift 3. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift 1

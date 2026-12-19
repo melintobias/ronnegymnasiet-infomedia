@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Entity – en klass för spelfigurer
 
-_Programmering 2 · Moment 4 · Klassen Entity · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Bygg vidare på spelet från [Spelprogrammering del 1](../02-spelprogrammering-del-1/README.md) och använd det du lärde dig om gränssnitt i [moment 3](../03-objektorienterad-programmering-del-1/README.md). Du ska ersätta spelbibliotekets `ImgContainer` med en egen klass och behålla spelets beteende.
 
 ## Förbered projektet

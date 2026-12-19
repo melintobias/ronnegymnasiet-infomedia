@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Datastrukturer
 
-_Programmering 1 · Moment 8 · Datastrukturer · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Vad är en datastruktur?
 
 Java har ett antal samlingsklasser, datastrukturer, för att organisera data. Arrayen, som du redan har använt, är en effektiv och enkel datastruktur. De nya datastrukturerna kan ses som ett komplement till den.

@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Tillgänglighet i praktiken
 
-_Webbutveckling 1 · Moment 4 · Responsiv webbdesign · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 En **tillgänglig** webbplats går att använda även för den som ser, hör, rör sig eller läser på ett annat sätt än du. Här lär du dig de vanligaste anpassningarna och hur du granskar en sida. Granskningen använder du sedan i [miniprojekt 2](miniprojekt-2.md#granska-tillgängligheten).
 
 Riktlinjerna kommer från WCAG, som är en internationell standard. Principerna bakom den och lagkraven finns i [Lagar, bestämmelser och etik](../08-lagar-och-bestammelser/lagar-och-bestammelser.md#digital-tillgänglighet).

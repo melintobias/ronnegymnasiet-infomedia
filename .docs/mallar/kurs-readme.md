@@ -1,6 +1,18 @@
-# {{Kursnamn}}
+---
+titel: {{Kursnamn}}
+kurs: {{kurskatalog}}
+typ: planering
+författare:
+  - namn: {{Originalförfattare}}
+    github: {{användarnamn}}
+    roll: original
+  - namn: {{Namn}}
+    github: {{användarnamn}}
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_{{Kursnamn}} · Planering · [{{Originalförfattare}}](https://github.com/{{användarnamn}}), reviderad av [{{Namn}}](https://github.com/{{användarnamn}})_
+# {{Kursnamn}}
 
 {{Kort beskrivning av kursen}}
 

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Interaktiv grafik med JavaScript
 
-_Webbutveckling 2 · Moment 4 · Interaktiv grafik · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 I exemplet styr du en fågel på en rityta med piltangenterna. Öppna 💻 [index.html](kod/canvas-fagel/index.html) i en webbläsare och klicka på spelytan eller fokusera den med Tab. Exemplet består av HTML-filen, 💻 [game.js](kod/canvas-fagel/game.js) och `img/bird.png`, som ska ligga kvar i sina respektive mappar.
 
 ## Spelytan

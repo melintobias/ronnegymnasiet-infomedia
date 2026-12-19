@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Diagramteknik och generiska klasser
 
-_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Läs ett klassdiagram
 
 UML står för *Unified Modeling Language*. Ett klassdiagram visar klasser och deras relationer. En klassruta kan ha tre delar med klassnamn, fält och metoder. Minustecknet betyder privat och plustecknet betyder publik. Fältets typ står efter fältnamnet. En metod kan också visa parametrar och returtyp.[^uml]
