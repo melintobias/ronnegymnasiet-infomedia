@@ -37,7 +37,7 @@ Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introdukt
 
 ### Uppgift 0: Installation
 
-Installera VS Code eller en annan utvecklingsmiljö samt Docker och Docker Compose. Klona eller ladda ned startmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) och starta miljön med `docker compose up -d`. Se [Installera Docker och Docker Compose](nodejs-och-docker.md#installera-docker-och-docker-compose).
+Installera VS Code eller en annan utvecklingsmiljö samt Docker och Docker Compose. Klona eller ladda ned startmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) och bind portarna till `127.0.0.1` i `.env`; se [Webbservermiljön docker-node-mysql-basic](nodejs-och-docker.md#webbservermiljön-docker-node-mysql-basic). Starta sedan miljön med `docker compose up -d`. Se även [Installera Docker och Docker Compose](nodejs-och-docker.md#installera-docker-och-docker-compose).
 
 ### Uppgift 1: Utöka matematiktestet
 

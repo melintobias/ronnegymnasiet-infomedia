@@ -106,6 +106,10 @@ Projektmallen använder fasta containernamn (`node-server`, `mariadb` och `pma`)
 2. Ladda ned en ny zip-fil från GitHub, packa upp den och döp mappen efter nästa moment, till exempel `moment-2`.
 3. Öppna den nya mappen i VS Code och kör `docker compose up -d`. Containrarna använder nu den nya mappen.
 
+Bind portarna till `127.0.0.1` i `.env` innan du startar en ny mall första gången; se [Webbservermiljön docker-node-mysql-basic](nodejs-och-docker.md#webbservermiljön-docker-node-mysql-basic).
+
+Moment 4–6 bygger på varandra. Fortsätt i samma projektmapp genom de momenten, så att bcrypt, databaserna och databasanvändarna finns kvar.
+
 ## Lämna in uppgifter
 
 Både koden i `www/` och databasen i `db/` sparas i projektmappen. Därför kan du lämna in eller redovisa hela arbetet:
@@ -116,6 +120,6 @@ Både koden i `www/` och databasen i `db/` sparas i projektmappen. Därför kan 
 
 Slutprojektet lämnar du in på ett annat sätt; se [Inlämning och redovisning](../07-slutprojekt/slutprojekt.md#inlämning-och-redovisning).
 
-[^komma]: Raden före det du klistrar in måste sluta med ett kommatecken, annars blir filen ogiltig.
+[^komma]: Raden före det du klistrar in måste sluta med ett kommatecken. Annars blir filen ogiltig.
 
 [^terminal]: <kbd>Ctrl</kbd>+<kbd>Ö</kbd> gäller svensk tangentbordslayout. Med engelsk layout är kortkommandot <kbd>Ctrl</kbd>+<kbd>`</kbd>.

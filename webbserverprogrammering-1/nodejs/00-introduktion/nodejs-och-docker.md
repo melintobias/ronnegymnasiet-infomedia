@@ -53,7 +53,7 @@ På Linux (Manjaro):
    newgrp docker
    ```
 
-4. Byt Dockers interna nät till `172.30.0.0/16` i `/etc/docker/daemon.json`. Behåll filens övriga inställningar:
+4. Kontrollera om skolans adresser krockar med Dockers nät; se [Byt Dockers interna nät](../../php/00-introduktion/php-och-docker.md#byt-dockers-interna-nät). Krockar de nät som Compose skapar lägger du till `default-address-pools` i `/etc/docker/daemon.json`. Krockar standardbryggan `docker0` ändrar du i stället `bip`, som avsnittet visar. Behåll filens övriga inställningar:
 
    ```json
    {
@@ -67,7 +67,7 @@ På Linux (Manjaro):
    sudo systemctl restart docker
    ```
 
-   Hur du kontrollerar att adresserna inte krockar beskrivs i [Byt Dockers interna nät](../../php/00-introduktion/php-och-docker.md#byt-dockers-interna-nät).
+   Redan skapade Compose-nät behåller sina adresser tills du kör `docker compose down` och `docker compose up -d` i projektet.
 
 På Windows och macOS installerar du 📖 [Docker Desktop](https://docs.docker.com/desktop/), där Docker Compose ingår.
 

@@ -265,7 +265,7 @@ networks:
   app-network:
 ```
 
-Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden saknas eller är tomt.[^env]
+Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Ange även `DB_USER=webbapp` och databasens namn i `DB_NAME`. I docker-node-mysql-basic står annars `DB_USER=root`, så att applikationen får fulla rättigheter. MariaDB skapar databasen och kontot bara första gången, när mappen `db` är tom. Finns databasen redan skapar du kontot själv. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden saknas eller är tomt.[^env]
 
 ### Använd domännamnen från Manjaro
 
