@@ -73,7 +73,7 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
    - Ta bort de tre raderna från och med `env_file:` under `node-server` i `docker-compose.yml`. De skickar hela `.env`, även databasens root-lösenord, till webbapplikationen. Behöver din kod ett värde ur `.env` lägger du till just det under `environment`, till exempel `- DB_PASSWORD=${DB_PASSWORD}`.[^env-file]
    - Gör en commit och pusha. Kontrollera på GitHub att `.env` inte finns med.
 4. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås.
-   - Skapa `.env` på servern med `cp .env.example .env` och öppna den med `nano .env`. Ange egna lösenord. Skriv `PMA_PORT=127.0.0.1:8080`, så att phpMyAdmin inte kan nås från andra datorer.
+   - Skapa `.env` på servern med `cp .env.example .env` och öppna den med `nano .env`. Ange egna lösenord. Skriv `PORT=80`, eller den port som skolan anvisar, så att webbplatsen kan nås från andra datorer. Skriv `PMA_PORT=127.0.0.1:8080`, så att phpMyAdmin inte kan nås från andra datorer.
    - Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
    - Om projektet använder en databas, ge applikationen ett eget databaskonto. Använd påhittade uppgifter så länge webbplatsen använder HTTP.
 
