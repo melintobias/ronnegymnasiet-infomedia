@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [programmering, java, flödesschema, eclipse, felsökning, ai]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till Programmering 1

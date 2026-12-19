@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [sveltekit, svelte, api, fetch, php]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Praktiska uppgifter i SvelteKit och API

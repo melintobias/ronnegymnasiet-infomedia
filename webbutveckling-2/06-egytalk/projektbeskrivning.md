@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [sveltekit, egytalk, api, projekt, css]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Projektbeskrivning för SvelteKit och EGY Talk

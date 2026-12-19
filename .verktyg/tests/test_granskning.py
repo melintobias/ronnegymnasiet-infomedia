@@ -76,7 +76,7 @@ def test_markorer_check(repo, markorer, capsys):
     repo.ersatt(DOK, "📖 [MDN]", "[MDN]")
     fore = repo.las(DOK)
     assert markorer("--check") == 1
-    assert f"{DOK}:22: 📖 MDN" in capsys.readouterr().out
+    assert f"{DOK}:23: 📖 MDN" in capsys.readouterr().out
     assert repo.las(DOK) == fore
 
 

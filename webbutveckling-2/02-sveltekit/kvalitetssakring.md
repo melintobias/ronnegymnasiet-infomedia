@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [kvalitetssäkring, validering, test, interoperabilitet, optimering]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Kvalitetssäkring och test

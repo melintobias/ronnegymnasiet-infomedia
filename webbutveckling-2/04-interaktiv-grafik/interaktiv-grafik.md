@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [javascript, canvas, animation, spel, ljud, video]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Interaktiv grafik med JavaScript

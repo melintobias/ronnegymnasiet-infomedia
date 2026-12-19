@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, utf-8, arrayer, funktioner, formulär, klasser, inloggning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i Mer om PHP

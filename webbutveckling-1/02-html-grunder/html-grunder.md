@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [html, semantik, tillgänglighet, validering]
+licens: CC-BY-SA-4.0
 ---
 
 # Grunderna i HTML
@@ -165,8 +166,6 @@ Använd CSS för placering, mellanrum, färg och typografi.[^aldre] Använd indr
 2. Prova navigeringen med tangentbordet. Kontrollera att fokus syns och att sidans länkar går att nå.
 3. Prova sidan i olika webbläsare och i olika fönsterbredder. Utvecklarverktygens enhetsläge hjälper dig att prova olika bredder. Komplettera med prov på en riktig enhet när det går.
 4. Använd automatiska kontroller för sådant som går att testa upprepade gånger. Läs felmeddelandena och kontrollera manuellt att sidan fungerar för besökaren.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

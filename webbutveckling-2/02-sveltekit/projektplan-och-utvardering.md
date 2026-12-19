@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [projektplan, kravspecifikation, dokumentation, utvärdering]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Projektplan och utvärdering

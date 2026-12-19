@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [säkerhet, xss, csrf, behörighet, csp, sveltekit]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Säkerhet i dynamiska webbapplikationer

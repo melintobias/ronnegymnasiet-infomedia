@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [etik, personuppgifter, kakor, upphovsrätt]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Lagar och etik i ett webbprojekt

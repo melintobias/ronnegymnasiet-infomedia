@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [betygskriterier, centralt-innehåll, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Betygskriterier och centralt innehåll i modern CSS

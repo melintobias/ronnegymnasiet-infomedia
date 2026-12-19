@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [tillgänglighet, wcag, tangentbord, skärmläsare, sveltekit]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Tillgänglighet i webbapplikationer

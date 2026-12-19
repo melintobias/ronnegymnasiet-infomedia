@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, teckenkodning, säkerhet, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i Mer om PHP

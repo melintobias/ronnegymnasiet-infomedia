@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, nätverk, socket, trådar, synkronisering, undantag, överlagring]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Kommunikation över internet

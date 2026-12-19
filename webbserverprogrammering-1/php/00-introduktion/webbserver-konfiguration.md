@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [ssh, ubuntu, docker, nginx, reverse-proxy, te3inf]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Konfigurera din webbserver

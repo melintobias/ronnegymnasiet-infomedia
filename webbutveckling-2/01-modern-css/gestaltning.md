@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [gestaltning, gestaltprinciper, typografi, färglära, responsiv-design, css]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Gestaltning av gränssnitt
