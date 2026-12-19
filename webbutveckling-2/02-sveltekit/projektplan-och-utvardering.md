@@ -131,8 +131,8 @@ I betygskriterierna skiljer sig nivåerna åt i hur utvecklade omdömena är.[^k
 | Nivå | Exempel |
 | --- | --- |
 | E, enkla omdömen | ”Formuläret fungerar bra. Sorteringen hann jag inte med.” |
-| C, utvecklade omdömen | ”Alla krav som var måste är klara enligt testprotokollet. Sorteringen hann jag inte med, eftersom det tog två lektioner i stället för en att spara listan. Nästa gång provar jag ny teknik först.” |
-| A, välutvecklade omdömen | ”Alla krav som var måste är klara, men två av tre testpersoner letade efter knappen för att spara. Jag flyttade den närmare fälten, och vid omtestet hittade alla den direkt. Att jag testade först i slutet gjorde rättningen dyr. Med ett test av skissen hade jag upptäckt problemet före kodningen, men då hade jag behövt lägga till en halv lektion i början.” |
+| C, utvecklade omdömen | ”Alla obligatoriska krav är uppfyllda enligt testprotokollet. Sorteringen hann jag inte med, eftersom det tog två lektioner i stället för en att spara listan. Nästa gång provar jag ny teknik först.” |
+| A, välutvecklade omdömen | ”Alla obligatoriska krav är uppfyllda, men två av tre testpersoner letade efter knappen för att spara. Jag flyttade den närmare fälten, och vid omtestet hittade alla den direkt. Att jag testade först i slutet gjorde rättningen dyr. Med ett test av skissen hade jag upptäckt problemet före kodningen, men då hade jag behövt lägga till en halv lektion i början.” |
 
 Det sista exemplet väger fördelar mot nackdelar och bygger på något som går att kontrollera.
 
