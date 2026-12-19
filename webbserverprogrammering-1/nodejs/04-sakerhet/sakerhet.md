@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, säkerhet, validering, bcrypt, sessioner, tls, xss, csrf, path-traversal]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer säkerhet med Node.js
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Säkerhet allmänt
 
@@ -107,7 +107,8 @@ Inloggning med nytt sessions-id:
 ```js
 app.post('/login', async (req, res) => {
   const { userName, password } = req.body;
-  if (userName === 'admin' && await bcrypt.compare(password, hashCode)) {
+  // bcrypt.compare() kastar ett fel om lösenordet saknas eller inte är text
+  if (userName === 'admin' && typeof password === 'string' && await bcrypt.compare(password, hashCode)) {
     // Förnya sessions-id:t för att motverka sessionsfixering och kapning
     req.session.regenerate((err) => {
       if (err) return res.status(500).send('Sessionsfel');

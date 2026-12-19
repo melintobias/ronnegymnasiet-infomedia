@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, säkerhet, bcrypt, sessioner, xss, csrf, path-traversal]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i Mer säkerhet med Node.js
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Testa attackerna bara mot din egen lokala miljö.
 
@@ -83,7 +83,7 @@ import { users } from './config/users.js';
 
 app.post('/login', async (req, res) => {
   const { userName, password } = req.body;
-  // 1. Kontrollera att användaren finns och att lösenordet stämmer
+  // 1. Kontrollera att lösenordet är text, att användaren finns och att lösenordet stämmer
   if (false /* Ersätt false med villkoret */) {
     // 2. Förnya sessions-id:t för att förhindra sessionskapning
   } else {
