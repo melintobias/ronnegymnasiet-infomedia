@@ -656,7 +656,7 @@ int total = tickets.stream()
 Lösningarna ger samma svar. Skillnaden märks när programmet ska ändras.
 
 - **En ny biljettyp, till exempel pensionär.** I den objektorienterade lösningen lägger du till en klass, och de befintliga klasserna behöver inte ändras. I den procedurella måste du ändra i `getPrice` och i alla andra metoder som skiljer på biljettyper.
-- **En ny beräkning, till exempel åldersgräns.** I den procedurella lösningen lägger du till en metod. I den objektorienterade måste gränssnittet och alla klasser som implementerar det ändras.
+- **En ny beräkning, till exempel åldersgräns.** I den procedurella lösningen lägger du till en metod. Om du lägger till en ny abstrakt metod i `Ticket` måste båda biljettklasserna implementera den.
 - **Data som omvandlas i flera steg, till exempel filtrera, räkna om och summera.** Den funktionella stilen visar stegen i ordning och har inga variabler som ändras på vägen. När något ska förändras över tid, som en spelfigurs position, är det ofta enklare med objekt.
 
 Kursens spel är objektorienterade. Ett spel har många figurer som var och en har ett eget tillstånd, och nya sorters figurer läggs till efter hand. En enstaka beräkning, som metoderna i `Physics` ovan, behöver däremot inget objekt.
