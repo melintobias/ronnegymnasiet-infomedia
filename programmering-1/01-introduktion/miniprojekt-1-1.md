@@ -75,7 +75,7 @@ Det gröna planet styrs med piltangenterna och det grå med W, A, S och D. Esc a
 
 När du kör programmet och styr planen hoppar de mellan några fasta positioner. Det beror på att koordinaterna får fasta värden.
 
-1. Lägg projektet i ett repo innan du ändrar något. Följ [Git med Eclipse](git-med-eclipse.md#ladda-upp-ett-projekt-till-github). Saknar du GitHub-konto räcker ett lokalt repo.
+1. Lägg projektet i ett repo innan du ändrar något. Börja med [förberedelserna i Git med Eclipse](git-med-eclipse.md#förberedelser). Saknar du GitHub-konto räcker ett lokalt repo.
 2. Ändra metoderna i `GameUpdate` så att planen rör sig mjukt över skärmen när du håller ned tangenterna. Gör en commit varje gång en del fungerar. När du är klar ska repot ha minst tre commits, inklusive den första versionen, med meddelanden som beskriver ändringarna.
 3. Testa programmet på datorer med olika operativsystem. Följ instruktionerna nedan.
 
@@ -102,9 +102,9 @@ Lämna in enligt lärarens instruktioner:
 
 Visa också spelet för läraren. Välj en av dina commits och förklara vad du ändrade och varför.
 
-Förklara till sist hur samma jar-fil kan köras på datorer med olika operativsystem. Ta med vilken uppgift programmet, exekveringsmiljön (JVM), operativsystemet och hårdvaran har. Läs om dem i [Java](introduktion-till-programmering.md#java) och [Exekveringsmiljö](introduktion-till-programmering.md#exekveringsmiljö-runtime-environment).
+Förklara till sist hur samma jar-fil kan köras på datorer med olika operativsystem. Beskriv hur programmet, exekveringsmiljön, operativsystemet och hårdvaran samspelar. Förklara också vad JVM gör i exekveringsmiljön. Läs om dem i [Java](introduktion-till-programmering.md#java) och [Exekveringsmiljö](introduktion-till-programmering.md#exekveringsmiljö-runtime-environment).
 
-**Krävs för betyget E.** Spelet fungerar, historiken har minst tre commits med beskrivande meddelanden och du kan beskriva i stora drag hur programmet, JVM, operativsystemet och hårdvaran samspelar.
+**Krävs för betyget E.** Spelet fungerar, historiken har minst tre commits med beskrivande meddelanden och du kan beskriva i stora drag hur programmet, exekveringsmiljön med JVM, operativsystemet och hårdvaran samspelar.
 
 ## Läs mer
 

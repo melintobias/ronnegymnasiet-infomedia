@@ -368,11 +368,11 @@ Ett program som har kompilerats till maskinkod körs direkt av operativsystemet.
 När du kör ett Javaprogram samverkar fyra delar:
 
 - **Programmet**, byteskoden, anger vad som ska göras.
-- **Exekveringsmiljön**, JVM, kör byteskoden och omvandlar den till instruktioner för den aktuella datorn.
+- **Exekveringsmiljön** tillhandahåller Javas standardbibliotek och JVM, som kör byteskoden.
 - **Operativsystemet** startar JVM, fördelar minne och processortid mellan programmen och sköter kontakten med filer, tangentbord och skärm.
 - **Hårdvaran**, till exempel processorn och minnet, utför instruktionerna och lagrar data.
 
-Det finns en JVM för varje operativsystem och typ av processor. Därför kan samma program köras på olika datorer utan att kompileras om.
+Samma Javaprogram kan köras på olika datorer utan att kompileras om, förutsatt att de har en kompatibel exekveringsmiljö.
 
 | Språk | Exekveringsmiljö |
 | --- | --- |
