@@ -522,9 +522,11 @@ app.get('/', async (req, res) => {
 app.post('/comment', async (req, res) => {
   if (!req.session.uid) return res.redirect('/login');
 
-  const { pid, comment } = req.body;
+  const { comment } = req.body;
+  const pid = Number(req.body.pid);
 
-  if (!Number.isInteger(Number(pid))) {
+  // pid är INT UNSIGNED i databasen och kan vara högst 4294967295
+  if (!Number.isInteger(pid) || pid < 1 || pid > 4294967295) {
     return res.status(400).send('Ogiltigt inlägg.');
   }
 
@@ -978,7 +980,7 @@ app.use('/api', apiRoutes);
 Routern ersätter `GET /api/posts` i `server.js` från avsnittet om CRUD. Ta bort den routen därifrån, annars är det den som svarar, eftersom Express använder den route som registrerades först. De övriga CRUD-routerna kan ligga kvar i `server.js`.
 
 > [!NOTE]
-> När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningen `credentials: true`.
+> När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningarna `origin`, med adressen till front-end, och `credentials: true`. I front-end skickar `fetch()` med cookies när du anger `credentials: 'include'`. 📖 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
 
 Vad skiljer då API:et, alltså kontrollern, från modellen, förutom att kontrollern skickar resultatet som JSON med `res.json()` i stället för `return`? Kontrollern kontrollerar också att inkommande data i `req.query`, `req.params` eller `req.body` är korrekt och att användaren är inloggad. Vid fel svarar den med en lämplig statuskod, till exempel 400 eller 401, och ett felmeddelande som JSON.
 
