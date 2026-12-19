@@ -39,7 +39,7 @@ Du kommer att
 - skapa REST API:er som svarar med JSON
 - dela upp koden enligt MVC.
 
-Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Den här mappstrukturen rekommenderas:
+Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Fortsätt i projektmappen från moment 5, så att databaserna och databasanvändarna finns kvar. Den här mappstrukturen rekommenderas:
 
 | Fil eller mapp | Ansvar |
 |---|---|
@@ -207,6 +207,12 @@ Använd i stället en förberedd fråga. Skriv ett frågetecken (`?`) som platsh
 **www/server.js**
 
 ```js
+// Ger värdet som text utan blanksteg i början och slutet,
+// eller en tom sträng om värdet saknas eller inte är text
+function toText(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 // Visar sökformuläret (GET)
 app.get('/search', (req, res) => {
   res.render('search', { countries: [], searchWord: '' });
@@ -214,7 +220,7 @@ app.get('/search', (req, res) => {
 
 // Tar emot sökningen och frågar databasen (POST)
 app.post('/search', async (req, res) => {
-  const country = req.body.country?.trim() || '';
+  const country = toText(req.body.country);
 
   // ? är en platshållare som ersätts med värdet i arrayen
   const sql = 'SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
@@ -223,6 +229,8 @@ app.post('/search', async (req, res) => {
   res.render('search', { countries: rows, searchWord: country });
 });
 ```
+
+Ett anrop kan innehålla annat än text, till exempel en lista. `trim()` finns bara på strängar och skulle då kasta ett fel. Därför går all text från besökaren genom `toText()`. Du använder funktionen i flera routes nedan.
 
 Om användaren skriver `Sw` skickas strängen `Sw%` som värde till platshållaren. Om frågan har flera `?` ersätts de i samma ordning som värdena står i arrayen.
 
@@ -258,7 +266,7 @@ import { getCountriesByName } from './models/worldModel.js';
 
 // Tar emot sökningen och anropar modellen (POST)
 app.post('/search', async (req, res) => {
-  const country = req.body.country?.trim() || '';
+  const country = toText(req.body.country);
   const countries = await getCountriesByName(country);
 
   res.render('search', { countries, searchWord: country });
@@ -322,10 +330,13 @@ app.get('/register', (req, res) => {
 });
 
 app.post('/register', async (req, res) => {
-  const { firstName, surName, userName, password } = req.body;
+  const firstName = toText(req.body.firstName);
+  const surName = toText(req.body.surName);
+  const userName = toText(req.body.userName);
+  const { password } = req.body;
 
   // Kontrollerar att alla fält är ifyllda
-  if (!firstName?.trim() || !surName?.trim() || !userName?.trim() || !password) {
+  if (!firstName || !surName || !userName || !password || typeof password !== 'string') {
     return res.status(400).render('register', { error: 'Alla fält måste fyllas i.' });
   }
 
@@ -334,7 +345,7 @@ app.post('/register', async (req, res) => {
 
   try {
     const sql = 'INSERT INTO user (uid, firstname, surname, username, password) VALUES (UUID(), ?, ?, ?, ?)';
-    await pool.execute(sql, [firstName.trim(), surName.trim(), userName.trim(), hashedPassword]);
+    await pool.execute(sql, [firstName, surName, userName, hashedPassword]);
 
     // Registreringen lyckades, skicka användaren till inloggningen
     res.redirect('/login');
@@ -442,11 +453,11 @@ app.get('/login', (req, res) => {
 });
 
 app.post('/login', async (req, res) => {
-  // Tomma strängar om fälten saknas i anropet
-  const { userName = '', password = '' } = req.body;
+  const userName = toText(req.body.userName);
+  const { password } = req.body;
   const [rows] = await pool.execute('SELECT * FROM user WHERE username = ?', [userName]);
 
-  if (rows.length === 1) {
+  if (rows.length === 1 && typeof password === 'string') {
     const dbUser = rows[0];
     const match = await bcrypt.compare(password, dbUser.password);
 
@@ -471,7 +482,7 @@ app.post('/logout', (req, res) => {
 });
 ```
 
-Standardvärdena i `const { userName = '', password = '' }` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och felet skulle krascha servern.[^async]
+`toText()` och `typeof` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och `bcrypt.compare()` kräver text. Felen skulle krascha servern.[^async]
 
 ### Visa inlägg och spara kommentarer
 
@@ -524,7 +535,7 @@ app.get('/', async (req, res) => {
 app.post('/comment', async (req, res) => {
   if (!req.session.uid) return res.redirect('/login');
 
-  const { comment } = req.body;
+  const comment = toText(req.body.comment);
   const pid = Number(req.body.pid);
 
   // pid är INT UNSIGNED i databasen och kan vara högst 4294967295
@@ -532,10 +543,10 @@ app.post('/comment', async (req, res) => {
     return res.status(400).send('Ogiltigt inlägg.');
   }
 
-  if (comment?.trim()) {
+  if (comment) {
     try {
       const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
-      await pool.execute(sql, [pid, req.session.uid, comment.trim()]);
+      await pool.execute(sql, [pid, req.session.uid, comment]);
     } catch (err) {
       // Inlägget finns inte (främmande nyckel)
       if (err.code === 'ER_NO_REFERENCED_ROW_2') {
@@ -640,7 +651,7 @@ app.get('/api/countries', async (req, res) => {
 
 // GET /api/countries/search?name=sw – läser parametern name i adressen
 app.get('/api/countries/search', async (req, res) => {
-  const name = req.query.name?.trim() || '';
+  const name = toText(req.query.name);
   const sql = 'SELECT Code, Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
   const [rows] = await pool.execute(sql, [`${name}%`]);
   res.json(rows);
@@ -680,15 +691,16 @@ Exemplet nedan är ett komplett CRUD-API för inlägg i databasen `egytalk`. I e
 ```js
 // CREATE – skapar ett nytt inlägg (POST /api/posts)
 app.post('/api/posts', async (req, res) => {
-  const { uid, post_txt } = req.body;
+  const uid = toText(req.body.uid);
+  const post_txt = toText(req.body.post_txt);
 
-  if (!uid || !post_txt?.trim()) {
+  if (!uid || !post_txt) {
     return res.status(400).json({ error: 'uid och post_txt krävs.' });
   }
 
   try {
     const sql = 'INSERT INTO post (uid, post_txt, date) VALUES (?, ?, NOW())';
-    const [result] = await pool.execute(sql, [uid, post_txt.trim()]);
+    const [result] = await pool.execute(sql, [uid, post_txt]);
 
     res.status(201).json({
       message: 'Inlägg skapat',
@@ -726,14 +738,14 @@ app.get('/api/posts/:pid', async (req, res) => {
 // UPDATE – ändrar texten i ett inlägg (PUT /api/posts/:pid)
 app.put('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
-  const { post_txt } = req.body;
+  const post_txt = toText(req.body.post_txt);
 
-  if (!post_txt?.trim()) {
+  if (!post_txt) {
     return res.status(400).json({ error: 'post_txt krävs.' });
   }
 
   const sql = 'UPDATE post SET post_txt = ? WHERE pid = ?';
-  const [result] = await pool.execute(sql, [post_txt.trim(), pid]);
+  const [result] = await pool.execute(sql, [post_txt, pid]);
 
   if (result.affectedRows === 0) {
     return res.status(404).json({ error: 'Inlägget hittades inte.' });
@@ -952,7 +964,7 @@ export async function getCommentsByPid(pid) {
 }
 ```
 
-Skapa sedan mappen `www/routes/` och filen `www/routes/apiRoutes.js`. Med Express inbyggda `Router()` skapar du routen `GET /posts`, som blir `/api/posts` när routern kopplas in i `server.js`.
+Skapa sedan filen `www/routes/apiRoutes.js`. Med Express inbyggda `Router()` skapar du routen `GET /posts`, som blir `/api/posts` när routern kopplas in i `server.js`.
 
 **www/routes/apiRoutes.js**
 
@@ -979,7 +991,7 @@ import apiRoutes from './routes/apiRoutes.js';
 app.use('/api', apiRoutes);
 ```
 
-Routern ersätter `GET /api/posts` i `server.js` från avsnittet om CRUD. Ta bort den routen därifrån, annars är det den som svarar, eftersom Express använder den route som registrerades först. De övriga CRUD-routerna kan ligga kvar i `server.js`.
+Routern ersätter `GET /api/posts` i `server.js` från avsnittet om CRUD. Ta bort den routen därifrån. Annars är det den som svarar, eftersom Express använder den route som registrerades först. De övriga CRUD-routerna är övningsexempel utan krav på inloggning. Ta bort eller skydda dem innan du använder projektet vidare; se [Skydda API:er som kräver inloggning](#skydda-apier-som-kräver-inloggning).
 
 > [!NOTE]
 > När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningarna `origin`, med adressen till front-end, och `credentials: true`. I front-end skickar `fetch()` med cookies när du anger `credentials: 'include'`. 📖 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
@@ -1005,7 +1017,7 @@ import { pool } from './db.js';
  * @returns {Promise<Object|null>} Användardata eller null vid fel uppgifter
  */
 export async function auth(username, password) {
-  const cleanUser = username?.trim() || '';
+  const cleanUser = username.trim();
   const sql = 'SELECT * FROM user WHERE username = ?';
   const [rows] = await pool.execute(sql, [cleanUser]);
 
@@ -1059,7 +1071,7 @@ router.post('/auth', async (req, res) => {
       response.userdata = user;
       return res.json(response);
     }
-  } else if (req.body.userName && req.body.password) {
+  } else if (typeof req.body.userName === 'string' && typeof req.body.password === 'string') {
     user = await auth(req.body.userName, req.body.password);
   }
 
@@ -1125,6 +1137,47 @@ router.get('/posts', async (req, res) => {
 });
 ```
 
+För ett API som ändrar eller tar bort data räcker det inte att användaren är inloggad. Kontrollera också att inlägget är användarens eget. Det gör du med ett villkor för `uid` i SQL-frågan:
+
+**www/models/egytalkModel.js**
+
+```js
+/**
+ * Tar bort ett inlägg om det tillhör användaren.
+ * @param {string} pid Inläggets id
+ * @param {string} uid Den inloggade användarens id
+ * @returns {Promise<boolean>} true om inlägget togs bort
+ */
+export async function deletePost(pid, uid) {
+  const sql = 'DELETE FROM post WHERE pid = ? AND uid = ?';
+  const [result] = await pool.execute(sql, [pid, uid]);
+  return result.affectedRows > 0;
+}
+```
+
+Importera `deletePost` i routern och lägg till routen:
+
+**www/routes/apiRoutes.js**
+
+```js
+// DELETE /api/posts/:pid – tar bort ett av användarens egna inlägg
+router.delete('/posts/:pid', async (req, res) => {
+  if (!req.session.uid) {
+    return res.status(401).json({ error: 'Du måste logga in.' });
+  }
+
+  const deleted = await deletePost(req.params.pid, req.session.uid);
+
+  if (!deleted) {
+    return res.status(404).json({ error: 'Du har inget sådant inlägg.' });
+  }
+
+  res.json({ message: 'Inlägg borttaget' });
+});
+```
+
+Ta bort motsvarande CRUD-route i `server.js`. Skydda routerna för `POST`, `PUT` och `GET /api/posts/:pid` på samma sätt. Hämta alltid `uid` från `req.session.uid` och aldrig från anropet, så att ingen kan skriva eller ändra i någon annans namn.
+
 ## Läs mer
 
 Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-mer) i momentets `README.md`.
@@ -1139,7 +1192,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^npm]: I Docker körs kommandot i containern `node-server`, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt).
 
-[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
+[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Lägg till parametern `next` i routen, omslut koden med `try`/`catch` och anropa `next(err)` i `catch`, så svarar Express med statuskoden 500 i stället. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
 
 [^register]: Felkoden `ER_DUP_ENTRY` betyder att användarnamnet är upptaget. Andra fel kastas vidare. Se 📖 [Error 1062: Duplicate entry for key](https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062) i MariaDB:s dokumentation.
 
