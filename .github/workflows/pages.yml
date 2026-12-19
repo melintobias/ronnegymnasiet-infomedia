@@ -1,7 +1,7 @@
 name: Publicera GitHub Pages
 
 # Dokumentationssidan bygger på alla Markdown-filer, så webbplatsen byggs om
-# vid varje push till main. Framstegsspåraren publiceras under framstegssparare/.
+# vid varje push till main.
 on:
   push:
     branches: [main]
@@ -42,7 +42,6 @@ jobs:
         run: |
           mkdir -p _site
           cp .docs/sajt/dokumentation.html _site/index.html
-          cp -r .docs/framstegssparare _site/framstegssparare
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

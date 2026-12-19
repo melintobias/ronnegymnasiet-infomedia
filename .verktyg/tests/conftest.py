@@ -89,24 +89,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 🎞️ [HTML](https://youtu.be/y) tar upp HTML.
 """
-REGISTER = """{
-  "id": "webbutveckling-1",
-  "titel": "Webbutveckling 1",
-  "typ": "Kurs",
-  "repofil": "webbutveckling-1/README.md",
-  "barn": [
-    {
-      "id": "webbutveckling-1/html",
-      "titel": "Introduktion till HTML",
-      "typ": "Genomgång",
-      "läge": "i-repot",
-      "repofil": "webbutveckling-1/02-html-grunder/html.md",
-      "källor": [{"titel": "Original", "url": "https://example.com/html"}]
-    }
-  ]
-}
-"""
-SPARARE = "const register = [\n  'webbutveckling-1',\n];\n"
 
 
 def git(rot: Path, *argument: str) -> str:
@@ -138,8 +120,6 @@ class Repo:
         self.skriv("webbutveckling-1/README.md", KURS_README)
         self.skriv("webbutveckling-1/02-html-grunder/README.md", MOMENT_README)
         self.skriv("webbutveckling-1/02-html-grunder/html.md", DOKUMENT)
-        self.skriv(".docs/framstegssparare/register/webbutveckling-1.json", REGISTER)
-        self.skriv(".docs/framstegssparare/sparare.js", SPARARE)
 
     def skriv(self, sokvag: str, innehall: str | bytes) -> None:
         fil = self.rot / sokvag
