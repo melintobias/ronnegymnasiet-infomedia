@@ -36,9 +36,9 @@ Skriv avbrott och andra notiser som inte hör till momenten i planeringen med ku
 ## Material
 
 - Repositoriet är den kanoniska källan för kursmaterialet. Här ingår materialet i kursplaneringen och det som behövs för att använda det, till exempel tillhörande kod.
-- Länka inte till originalmaterialet, till exempel Google-dokument, bildspel och filer på Google Drive, om det inte är absolut nödvändigt. Länka i stället till motsvarande fil i repot. Nödvändiga undantag är resurser som inte kan ligga i repot, till exempel kursfilmer, API:er i drift och projektmallar med läget `externt`.
-- Bildspel ska inte finnas i repositoriet. Granska befintliga bildspel och för över väsentlig information till lämpliga kursdokument innan bildspelen tas bort. Uppdatera länkar och framstegsspåraren så att de hänvisar till det bevarade innehållet.
-- Bearbeta alla länkade Google-dokument rekursivt under migrationen, även Google-dokument som länkas från andra Google-dokument. Kontrollera först om innehållet redan finns i repot och återanvänd i så fall den lokala motsvarigheten. Påbörja saknad migration autonomt när nästa åtgärd är tydlig. Avsiktligt externa beroenden omfattas av undantaget för `externt` i [framstegsspåraren](#framstegsspårare).
+- Länka inte till originalmaterialet, till exempel Google-dokument, bildspel och filer på Google Drive, om det inte är absolut nödvändigt. Länka i stället till motsvarande fil i repot. Nödvändiga undantag är resurser som inte kan ligga i repot, till exempel kursfilmer, API:er i drift och projektmallar som avsiktligt ligger i ett separat repo.
+- Bildspel ska inte finnas i repositoriet. Granska befintliga bildspel och för över väsentlig information till lämpliga kursdokument innan bildspelen tas bort. Uppdatera länkar så att de hänvisar till det bevarade innehållet.
+- Bearbeta alla länkade Google-dokument rekursivt under migrationen, även Google-dokument som länkas från andra Google-dokument. Kontrollera först om innehållet redan finns i repot och återanvänd i så fall den lokala motsvarigheten. Påbörja saknad migration autonomt när nästa åtgärd är tydlig. Avsiktligt externa beroenden, till exempel projektmallar i separata repon, migreras inte.
 - Länka till fördjupning under [`Läs mer`](#läs-mer).
 - Lägg kod i `<momentkatalog>/kod/<namn>/` och gör den körbar när det går.
 
@@ -212,30 +212,9 @@ Skriv ut ord och uttryck i löptext. Använd vid behov de förkortningar som rek
 
 Använder materialet ett verktyg med vanliga alternativ, till exempel en pakethanterare, nämner du alternativen i en fotnot som inleds med ”Frivillig fördjupning:”. Lägg fotnoten vid verktygets första omnämnande i dokumentet. Har den platsen redan en fotnot lägger du texten sist i den.
 
-## Framstegsspårare
-
-Uppdatera [registret](.docs/framstegssparare/register/) när en verifierad migrering, resurs eller avvikelse ändrar lägesbilden. Det finns en JSON-fil per kurs och en för Extra. Varje post har ett stabilt `id`, en `titel` och en `typ`. Lägg underposter i `barn`, ange repofiler med sökväg från repots rot och lägg till `källor` med `titel` och antingen `fil` (sökväg från repots rot) eller `url`. Om samma resurs används på flera ställen, ange huvudpostens `id` i fältet `hänvisning`. En post utan underposter ska ha `läge` eller `hänvisning`.
-
-| `läge` | Betydelse |
-|---------|-----------|
-| `i-repot` | Den kanoniska filen eller koden finns på `main`. Ange sökvägen och verifiera att innehållet motsvarar posten. En uppföljning kan fortfarande behövas. |
-| `länkad` | Kursmaterialet använder en extern länk för resursen, till exempel en kursfilm eller fördjupning. Instruktioner och kod som behövs i kursen ska finnas i repot. Väsentlig information från bildspel ska ingå i kursdokumenten. |
-| `okontrollerat` | Det återstår att kontrollera källans innehåll, dess roll i kursen eller om motsvarande material redan finns i repot. Ange vad som behöver jämföras. |
-| `kvar` | Nästa åtgärd är känd, till exempel att lägga till en saknad bilaga, hämta ett original med behörighet eller slutföra en migrering som ännu ligger på en separat gren. |
-| `externt` | Kursen använder avsiktligt ett separat repo som källa för ett beroende. Dokumentera beslutet i ett ärende, en wiki eller motsvarande och ange källrepot i registret. |
-| `utgår` | Materialet ska enligt beslut inte migreras. Förklara beslutet i `anteckning` och ange källan till beslutet i `källor`. |
-
-För `kvar` och `okontrollerat`, länka till ett GitHub-ärende i `källor`. Återanvänd ärendet när flera poster gäller samma arbete. Beskriv uppföljning och konsekvens i `anteckning`. Ett sakfel i ett externt beroende kan ha ett eget ärende.
-
-Ange en avvikelse när en källa belägger en konkret brist eller skillnad som behöver följas upp. Bedöm den oberoende av postens läge. Använd `Allvarlig` när bristen hindrar ett obligatoriskt moment, till exempel när en saknad SQL-export hindrar eleven från att starta kursens projekt. Använd `Övrig` när skillnaden går att hantera och momentet fortfarande kan genomföras. Använd `Bedömning återstår` när skillnaden är belagd och konsekvensen ännu behöver bedömas.
-
-Stöd `avvikelse.tidpunkt` med en daterad källa när det går. Ange när avvikelsen uppstod och använd `Tidpunkt ej belagd` när bara upptäckten kan dateras. För jämförelsen används [repots skapandetid på GitHub](https://api.github.com/repos/melintobias/ronnegymnasiet-infomedia), 7 december 2026 kl. 13.40 svensk tid.
-
-GitHub Pages publicerar [spårarens katalog](.docs/framstegssparare/) under `framstegssparare/` på [webbplatsen](#webbplats). Registret ska bara innehålla uppgifter och källhänvisningar som kan visas offentligt.
-
 ## Webbplats
 
-Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid varje push till `main` och publicerar den på [GitHub Pages](https://melintobias.github.io/ronnegymnasiet-infomedia/). Startsidan är dokumentationssidan, som visar alla Markdown-filer som Git spårar. Framstegsspåraren ligger under `framstegssparare/`. Allt på webbplatsen är offentligt.
+Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid varje push till `main` och publicerar den på [GitHub Pages](https://melintobias.github.io/ronnegymnasiet-infomedia/). Startsidan är dokumentationssidan, som visar alla Markdown-filer som Git spårar. Allt på webbplatsen är offentligt.
 
 Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
 
@@ -330,7 +309,6 @@ Versionen av prek är densamma lokalt och i CI. Ändra den samtidigt i det här 
 | `interna_lankar.py` | Relativa länkar och ankare enligt [`Konventioner`](#konventioner) |
 | `metadata.py` | [`Metadata`](#metadata) |
 | `las_mer.py` | [`Läs mer`](#läs-mer) |
-| `register.py` | [Registret](#framstegsspårare) mot filerna i repot |
 | `oversikter.py` | Kurs-, spår- och momentöversikter enligt [`Katalogstruktur`](#katalogstruktur) |
 | `namn.py` | Katalognamn, momentnummer och bildernas placering |
 | `commits.py` | Commitmeddelanden enligt [`Commits`](#commits) |
