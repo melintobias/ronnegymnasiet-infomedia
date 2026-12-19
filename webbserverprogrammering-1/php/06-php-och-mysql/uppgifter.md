@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
 ---
 
 # Uppgifter i PHP och MySQL
 
-_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [PHP och MySQL](php-och-mysql.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -23,6 +23,7 @@ Läs [PHP och MySQL](php-och-mysql.md) innan du börjar. Lämna in teorisvaren o
 
 1. Vad är en SQL-injektion?
 2. Hur kan du skydda dig mot SQL-injektioner?
+3. Varför är det bra att lägga databaskoden i en egen fil i stället för på sidan som visar resultatet?
 
 ## Praktiska uppgifter
 
@@ -33,6 +34,8 @@ Skriv ett PHP-program som skriver ut alla städer i databasen `world` som börja
 ### Uppgift 2
 
 Skapa en enkel webbplats där besökaren kan söka efter städer. Visa stadens namn och antal invånare, sorterat efter namn.
+
+Lägg SQL-frågan i en egen funktion, till exempel `getCitiesByName()`, i `www/model/worldFunctions.php`. Sidan ska anropa funktionen och får inte innehålla någon SQL. Se [Lägg databaskoden i en egen fil](php-och-mysql.md#lägg-databaskoden-i-en-egen-fil-️). Förklara vid redovisningen vad varje fil ansvarar för.
 
 ### Uppgift 3
 

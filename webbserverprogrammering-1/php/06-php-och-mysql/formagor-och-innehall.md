@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, pdo, mariadb, api, mvc, bedömning]
 ---
 
 # Förmågor och innehåll i PHP och MySQL
 
-_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
 
@@ -27,7 +27,7 @@ Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](up
 | Programmering på serversidan | Anslut till databasen med PDO och använd förberedda frågor, loopar, sessioner och funktioner eller klasser. |
 | Webbserverns och webbplatsens funktionalitet: HTTP | Skicka parametrar till API:er med GET och POST och förklara hur svaret når klienten som JSON. |
 | Permanent datalagring i relationsdatabas | Hämta, sök efter och lägg till poster i `world` och `egytalk` från PHP. |
-| Applikationsarkitektur och separation av logik | Lägg databaskoden i en modell och skilj den från vyn och kontrollern enligt MVC. Kommentera funktionerna. |
+| Applikationsarkitektur och separation av logik | Lägg databaskoden i en egen fil, som i uppgift 2. På högre nivåer delar du upp koden i modell, vy och kontroller enligt MVC. Kommentera funktionerna. |
 | Kvalitetssäkring | Testa API:erna i webbläsaren eller med `curl`, och prova inloggningen med rätt och fel uppgifter. |
 
 ## Förmågor som du tränar
@@ -36,7 +36,7 @@ Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](up
 | --- | --- | --- |
 | Kunskaper om tekniker | Förklara tekniken | Förklara hur PDO, förberedda frågor och JSON fungerar och hur de hänger ihop med front-end. |
 | Kunskaper om tekniker | Använda fackspråk | Använd begrepp som PDO, förberedd fråga, SQL-injektion, API, JSON och MVC när du redovisar. |
-| Skapa dynamiska webbplatser | Separera logik | Dela upp koden i modell, vy och kontroller, så att databaskoden bara finns i modellen. |
+| Skapa dynamiska webbplatser | Separera logik | Lägg SQL-frågorna i funktioner i `www/model`, så att sidan bara anropar dem och visar resultatet. |
 | Skapa dynamiska webbplatser | Strukturera och skriva kod | Skriv funktioner eller metoder med tydliga namn och dokumentationskommentarer. |
 | Skapa dynamiska webbplatser | Lagra data mellan sidvisningar | Spara användare, inlägg och kommentarer permanent i databasen och inloggningen i sessionen. |
 | Planera, genomföra och utvärdera projekt | Planera och utvärdera | Planera vilka API:er och modellmetoder EGY Talk behöver och utvärdera hur väl de fungerar. |

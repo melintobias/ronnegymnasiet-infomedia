@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
 ---
 
 # PHP och MySQL
 
-_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I det här momentet kopplar du PHP till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen är avskalade så att du kan fokusera på databaskoden. Lägg själv till den HTML som behövs. När du bygger en riktig webbplats behöver du strukturera koden och dela upp den i flera filer.
 
@@ -29,6 +29,7 @@ flowchart LR
 Du kommer att
 
 - hämta och söka efter data i databasen
+- lägga databaskoden i en egen fil
 - lägga till användare via ett formulär
 - logga in användare och visa inlägg
 - skapa API:er som skickar data som JSON
@@ -42,7 +43,7 @@ Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.c
 flowchart LR
     n0["www/"]
     n0 --- n1["inc/<br/>filer som bara inkluderas, till exempel inloggning till databasen"]
-    n0 --- n2["model/<br/>modellen i MVC, se slutet av genomgången"]
+    n0 --- n2["model/<br/>filer med databaskod, alltså modellen i MVC"]
     n0 --- n3["public/<br/>webbroten"]
     n3 --- n4["api/<br/>API:erna"]
 ```
@@ -183,6 +184,65 @@ $stmt->bindValue(':country', "$country%", PDO::PARAM_STR);
 Det här kallas _förberedda frågor_ (_prepared statements_). Databasen tar emot frågan och värdena var för sig, så värdet tolkas alltid som data och aldrig som SQL. Det förhindrar _SQL-injektioner_, där en angripare skriver SQL-kod i ett formulär för att ändra frågan. Filmen om interaktivitet och SQL-injektioner under [Läs mer](#läs-mer) visar hur en attack går till.[^sanitize]
 
 Sätt aldrig ihop en fråga med text från besökaren, som `"... WHERE Name LIKE '$country%'"`. Använd alltid platshållare.
+
+### Lägg databaskoden i en egen fil 🛠️
+
+I `showCountries.php` ligger SQL-frågan och utskriften i samma fil. Behöver en annan sida samma sökning måste du kopiera frågan, och ändras tabellen måste du rätta på flera ställen. Därför samlar du databaskoden i egna filer och anropar den med funktioner.
+
+Skapa mappen `www/model` och lägg frågan i en funktion där.
+
+**www/model/worldFunctions.php**
+
+```php
+<?php
+
+/**
+ * Hämtar länder vars namn börjar på en viss text.
+ *
+ * @param PDO $db Anslutningen till databasen
+ * @param string $name Början av landets namn
+ * @return array Ländernas namn och antal invånare
+ */
+function getCountriesByName(PDO $db, string $name): array
+{
+    $stmt = $db->prepare('SELECT Name, Population FROM country WHERE Name LIKE :name ORDER BY Name');
+    $stmt->bindValue(':name', "$name%");
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+```
+
+Ändra sedan sidan så att den anropar funktionen.
+
+**www/public/showCountries.php**
+
+```php
+<?php
+require __DIR__ . '/../inc/db.inc.php';
+require __DIR__ . '/../model/worldFunctions.php';
+
+$country = trim($_POST['country'] ?? '');
+
+if ($country !== '') {
+    foreach (getCountriesByName($db, $country) as $row) {
+        echo '<p><strong>Land:</strong> ' . htmlspecialchars($row['Name']);
+        echo ' <strong>Antal invånare:</strong> ' . $row['Population'] . '</p>';
+    }
+}
+```
+
+Nu har filerna olika ansvar:
+
+| Fil | Ansvar |
+| --- | --- |
+| `www/inc/db.inc.php` | Ansluter till databasen. |
+| `www/model/worldFunctions.php` | Kör SQL-frågor och returnerar data, men skriver inte ut någon HTML. |
+| `www/public/showCountries.php` | Tar emot sökordet, anropar funktionen och skriver ut resultatet. Filen innehåller ingen SQL. |
+
+Att hålla isär olika slags logik kallas _separation av logik_ och gör koden lättare att ändra, testa och återanvända. Filen i `www/model` motsvarar modellen i _Model-View-Controller_ (MVC), ett vanligt sätt att bygga upp webbapplikationer. Slutet av genomgången visar ⭐ [MVC](#mvc-separera-logiken-fördjupning) i sin helhet.
+
+De följande exemplen har SQL-frågorna direkt i sidorna för att vara korta. Lägg dem i funktioner när du bygger en egen webbplats.
 
 ### Lägga till data i en tabell
 
