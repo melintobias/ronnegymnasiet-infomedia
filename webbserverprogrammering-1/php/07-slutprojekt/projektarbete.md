@@ -48,7 +48,7 @@ Formulera kraven så att de går att testa. Då vet du när de är uppfyllda.
 
 | Otydligt krav | Krav som går att testa |
 | --- | --- |
-| Inloggningen ska fungera bra. | En användare med rätt lösenord kommer till flödet. Med fel lösenord visas ett felmeddelande. |
+| Inloggningen ska fungera bra. | En användare med rätt lösenord loggas in och kommer till startsidan. Med fel lösenord visas ett felmeddelande. |
 | Webbplatsen ska vara säker. | Den som inte är inloggad kan inte läsa flödet, inte ens genom att skriva in adressen. |
 | Det ska gå att kommentera. | En inloggad användare kan kommentera ett inlägg. En tom kommentar sparas inte. |
 
@@ -211,7 +211,7 @@ Samla testfallen i ett testprotokoll, i slutprojektet `docs/testprotokoll.md`:
 
 | Nr | Testfall | Förväntat resultat | Faktiskt resultat | Godkänt |
 | --- | --- | --- | --- | --- |
-| 1 | Logga in med rätt användarnamn och lösenord | Flödet visas | Som förväntat | Ja |
+| 1 | Logga in med rätt användarnamn och lösenord | Användaren är inloggad och startsidan visas | Som förväntat | Ja |
 | 2 | Logga in med fel lösenord | Ett felmeddelande visas | Formuläret visas igen utan felmeddelande | Nej |
 | 3 | Skriv inlägget ”Åka båt på sjön i kväll” | Inlägget visas med rätt å, ä och ö | Som förväntat | Ja |
 | 4 | Skicka en kommentar med bara mellanslag | Kommentaren sparas inte | Som förväntat | Ja |
