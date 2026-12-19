@@ -61,7 +61,7 @@ Punkterna är viktiga för betygen C–A.
 - **Användarhantering:** Användare kan till exempel skapa konto, logga in och logga ut.
 - **Dynamiskt innehåll:** Användare kan påverka innehållet i databasen, till exempel skriva inlägg, kommentera, söka efter användare eller ändra och ta bort sitt eget innehåll.
 - **Lösenord, sessioner och behörighet:** Hasha lösenord med `bcrypt.hash()` och kontrollera dem med `bcrypt.compare()`. Skicka aldrig lösenordshashen till klienten. Skapa ett nytt sessions-id vid inloggning med `req.session.regenerate()` och skydda sessionscookien med `httpOnly` och `sameSite`. Anslut med en egen databasanvändare, inte `root`. Validera indata, och lägg serverkod och vyer utanför `www/public/`.
-- **Frivillig fördjupning (A):** Lägg gärna till skyddade REST API:er i `www/routes/apiRoutes.js` som svarar med JSON, CSRF-skydd i formulären eller mer avancerad databaslogik.
+- **A-nivå.** ⭐ **Fördjupning.** Lägg till skyddade REST API:er i `www/routes/apiRoutes.js` som svarar med JSON, CSRF-skydd i formulären eller mer avancerad databaslogik.
 
 Genomgångarna i [moment 4](../04-sakerhet/sakerhet.md) och [moment 6](../06-nodejs-och-mariadb/nodejs-och-mariadb.md) visar hur du gör.
 
@@ -89,7 +89,7 @@ Lämna in projektet enligt lärarens instruktioner. Inlämningen ska innehålla:
 - projektplanen med uppföljning, testprotokollet, driftsättningens checklista och utvärderingen i mappen `docs`
 - databasen som en `.sql`-fil med påhittade användare.
 
-Stoppa Docker-miljön med `docker compose down` innan du packar eller lämnar in projektet, så att inga databasfiler är låsta. Ta bort mappen `www/node_modules` om du lämnar in projektet som en zip-fil. Se till att databasen följer med, antingen i mappen `db/` eller som en `.sql`-fil som du har exporterat från phpMyAdmin.
+Stoppa Docker-miljön med `docker compose down` innan du packar eller lämnar in projektet, så att inga databasfiler är låsta. Lämnar du in projektet som en zip-fil tar du först bort mappen `www/node_modules`, mappen `db/` och filen `.env` ur kopian som du packar. Databasen följer i stället med som `.sql`-filen som du har exporterat från phpMyAdmin.
 
 Du redovisar projektet muntligt. Visa webbplatsen och förklara hur koden, MVC-strukturen, databasen, sessionerna och säkerhetsåtgärderna fungerar. Berätta också hur du planerade, testade och utvärderade arbetet.
 

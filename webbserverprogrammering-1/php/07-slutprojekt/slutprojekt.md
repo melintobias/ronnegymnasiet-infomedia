@@ -84,6 +84,8 @@ Lämna in projektet enligt lärarens instruktioner. Inlämningen ska innehålla:
 - projektplanen med uppföljning, testprotokollet, driftsättningens checklista och utvärderingen i mappen `docs`
 - databasen som en `.sql`-fil med påhittade användare.
 
+Lämnar du in projektet som en zip-fil utelämnar du mappen `db/` och filen `.env`.
+
 Du redovisar projektet muntligt. Visa webbplatsen och förklara hur koden, databasen, sessionerna och säkerhetsåtgärderna fungerar. Berätta också hur du planerade, testade och utvärderade arbetet.
 
 ## Läs mer

@@ -229,10 +229,10 @@ Säkerhetstesten prövar skydden från [moment 4](../04-sakerhet/sakerhet.md) oc
 | Nr | Testfall | Förväntat resultat |
 | --- | --- | --- |
 | 5 | Skriv `Jag fick < 10 poäng & vill prova igen` i ett inlägg och granska HTML-svaret | Texten visas som skriven. I HTML-svaret är tecknen kodade som `&lt;` och `&amp;` |
-| 6 | Granska databasfrågan som hämtar användaren vid inloggning | Frågan har en platshållare för användarnamnet, som skickas separat |
+| 6 | Granska databasfrågan som hämtar användaren vid inloggning | Frågan har en platshållare för användarnamnet, och värdet skickas i en array till `pool.execute()` |
 | 7 | Skriv in adressen till flödet som utloggad | Flödet visas inte |
 
-Kontrollera även i övriga delar av koden att användardata kodas när den skrivs ut som HTML och skickas separat till förberedda databasfrågor.
+Kontrollera även i övriga delar av koden att användardata kodas när den skrivs ut som HTML och att alla databasfrågor använder platshållare.
 
 ### Granska koden 🛠️
 
@@ -336,10 +336,12 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
 1. **Läs hemliga värden från miljön.** Projektmallen till EGY Talk läser redan databaslösenordet och sessionsnyckeln från `.env`. I ett eget projekt använder du `process.env` på samma sätt i `www/models/db.js`:
 
    ```js
+   user: process.env.DB_USER || 'egytalk',
    password: process.env.DB_PASSWORD || '12345',
+   database: process.env.DB_NAME || 'egytalk',
    ```
 
-   Saknas variabeln används utvecklingsmiljöns lösenord.
+   Saknas en variabel används värdet efter `||`. Byt ut `egytalk` mot namnen i ditt projekt.
 
 2. **Sluta spåra `.env`.** Filen innehåller lösenorden och ska inte finnas i Git. Mallen skickar med den för att vara lätt att starta. Skapa exempelfilen `.env.example` i rotmappen, så att den visar vilka värden som behövs. Skriv inga riktiga lösenord där:
 
@@ -349,7 +351,6 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
    PMA_PORT=127.0.0.1:8080
 
    # Databasanslutning
-   DB_HOST=mariadb
    DB_NAME=egytalk
    DB_USER=egytalk
    DB_PASSWORD=byt-mig
@@ -374,14 +375,21 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
      node-server:
        restart: unless-stopped
        command: sh -c "npm ci --omit=dev && exec npm start"
+       env_file: !reset null
        environment:
          NODE_ENV: production
+         DB_HOST: mariadb
+         DB_NAME: ${DB_NAME:?Ange DB_NAME i .env}
+         DB_USER: ${DB_USER:?Ange DB_USER i .env}
+         DB_PASSWORD: ${DB_PASSWORD:?Ange DB_PASSWORD i .env}
          SESSION_SECRET: ${SESSION_SECRET:?Ange SESSION_SECRET i .env}
 
      mariadb:
        restart: unless-stopped
        environment:
          MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Ange DB_ROOT_PASSWORD i .env}
+         MYSQL_DATABASE: ${DB_NAME:?Ange DB_NAME i .env}
+         MYSQL_USER: ${DB_USER:?Ange DB_USER i .env}
          MYSQL_PASSWORD: ${DB_PASSWORD:?Ange DB_PASSWORD i .env}
 
      phpmyadmin:
@@ -389,11 +397,12 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
    ```
 
    - `npm ci` installerar exakt de versioner som står i `package-lock.json`. `--omit=dev` utelämnar utvecklingsverktyg som Nodemon.[^npmci]
+   - `env_file: !reset null` gör att Node.js inte får hela `.env`. Annars skulle webbapplikationen även få databasens root-lösenord. Under `environment` står i stället bara de värden som den behöver.[^reset] Använder din kod fler variabler lägger du till dem där.
    - `NODE_ENV: production` gör bland annat att Express inte visar felens detaljer för besökaren.[^nodeenv]
    - `restart: unless-stopped` startar om containern om den kraschar eller om servern startas om.
    - `profiles` gör att phpMyAdmin inte startar.[^profiles]
 
-   MariaDB skapar databasen och användaren i `.env` när databasen startas första gången.[^mariadb] Heter din databas något annat än `egytalk` ändrar du namnet i `.env` och i kommandot som importerar databasen.
+   MariaDB skapar databasen och användaren i `.env` när databasen startas första gången.[^mariadb] Heter din databas något annat än `egytalk` ändrar du `DB_NAME` och `DB_USER` i `.env` och namnen i kommandot som importerar databasen. `DB_USER` får inte vara `root`.
 
 4. **Exportera databasen.** Databasfilerna i mappen `db` sparas inte i Git. Exportera därför `egytalk` i phpMyAdmin och spara filen som `sql/egytalk.sql`. Ta bara med påhittade användare.
 
@@ -479,7 +488,15 @@ Gå igenom checklistan när webbplatsen är igång. Spara den ifylld som `docs/d
 Vad ändrades, och fungerade det efteråt?
 ```
 
-Prova sedan att uppdatera webbplatsen. Gör en liten ändring i utvecklingsmappen, till exempel i sidfoten. Testa den, gör en commit och pusha. Hämta ändringen i produktionsmiljön:
+Prova sedan att uppdatera webbplatsen. Gör en liten ändring i utvecklingsmappen, till exempel i sidfoten. Testa den, gör en commit och pusha.
+
+Kör du alternativ 2 kan bara en av miljöerna vara igång åt gången. Byt miljö så här:
+
+1. Stoppa produktionsmiljön med `docker compose down` i dess mapp. Databasen finns kvar i mappen `db`.
+2. Starta utvecklingsmiljön med `docker compose up -d` i utvecklingsmappen och testa ändringen.
+3. Stoppa utvecklingsmiljön med `docker compose down`.
+
+Hämta sedan ändringen i produktionsmiljöns mapp och starta webbplatsen med båda Compose-filerna:
 
 ```sh
 git pull
@@ -507,6 +524,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^check]: Se 📖 [node --check](https://nodejs.org/api/cli.html#-c---check) i Node.js dokumentation.
 
 [^npmci]: Se 📖 [npm ci](https://docs.npmjs.com/cli/commands/npm-ci).
+
+[^reset]: `!reset` tar bort en inställning från den första Compose-filen. Se 📖 [Merge Compose files](https://docs.docker.com/reference/compose-file/merge/#reset-value).
 
 [^nodeenv]: Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
 

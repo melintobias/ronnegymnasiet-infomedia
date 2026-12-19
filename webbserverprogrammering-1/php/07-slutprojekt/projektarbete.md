@@ -229,10 +229,10 @@ Säkerhetstesten prövar skydden från [moment 4](../04-sakerhet/sakerhet.md) oc
 | Nr | Testfall | Förväntat resultat |
 | --- | --- | --- |
 | 5 | Skriv `Jag fick < 10 poäng & vill prova igen` i ett inlägg och granska HTML-svaret | Texten visas som skriven. I HTML-svaret är tecknen kodade som `&lt;` och `&amp;` |
-| 6 | Granska databasfrågan som hämtar användaren vid inloggning | Frågan har en platshållare för användarnamnet, som skickas separat |
+| 6 | Granska databasfrågan som hämtar användaren vid inloggning | Frågan har en platshållare för användarnamnet, och värdet kopplas med `bindValue()` eller `execute()` |
 | 7 | Skriv in adressen till flödet som utloggad | Flödet visas inte |
 
-Kontrollera även i övriga delar av koden att användardata kodas när den skrivs ut som HTML och skickas separat till förberedda databasfrågor.
+Kontrollera även i övriga delar av koden att användardata kodas när den skrivs ut som HTML och att alla databasfrågor använder platshållare.
 
 ### Granska koden 🛠️
 
@@ -349,6 +349,13 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
    ```
 
    `getenv()` läser en miljövariabel. Saknas den används utvecklingsmiljöns lösenord.[^define]
+
+   Har du i stället lösenordet som en konstant i en klass, som i `DbEgyTalk` i ⭐ [moment 6](../06-php-och-mysql/php-och-mysql.md#mvc-separera-logiken-fördjupning), tar du bort konstanten `DB_PASSWORD` och läser värdet i konstruktorn:
+
+   ```php
+   $password = getenv('DB_PASSWORD') ?: '12345';
+   $this->db = new PDO($dsn, self::DB_USER, $password);
+   ```
 
 2. **Skriv en exempelfil.** Filen `.env` innehåller lösenorden och ska inte finnas i Git. Mallens `.gitignore` utesluter den. Uppdatera i stället exempelfilen `.env-rename`, så att den visar vilka värden som behövs. Skriv inga riktiga lösenord där:
 
@@ -486,7 +493,15 @@ Gå igenom checklistan när webbplatsen är igång. Spara den ifylld som `docs/d
 Vad ändrades, och fungerade det efteråt?
 ```
 
-Prova sedan att uppdatera webbplatsen. Gör en liten ändring i utvecklingsmappen, till exempel i sidfoten. Testa den, gör en commit och pusha. Hämta ändringen i produktionsmiljön:
+Prova sedan att uppdatera webbplatsen. Gör en liten ändring i utvecklingsmappen, till exempel i sidfoten. Testa den, gör en commit och pusha.
+
+Kör du alternativ 2 kan bara en av miljöerna vara igång åt gången. Byt miljö så här:
+
+1. Stoppa produktionsmiljön med `docker compose down` i dess mapp. Databasen finns kvar i mappen `db`.
+2. Starta utvecklingsmiljön med `docker compose up -d` i utvecklingsmappen och testa ändringen.
+3. Stoppa utvecklingsmiljön med `docker compose down`.
+
+Hämta sedan ändringen i produktionsmiljöns mapp och starta webbplatsen med båda Compose-filerna:
 
 ```sh
 git pull
