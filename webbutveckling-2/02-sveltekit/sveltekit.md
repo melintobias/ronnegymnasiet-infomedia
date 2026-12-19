@@ -93,7 +93,7 @@ Webben uppfanns 1989 som ett system för dokument med länkar.[^historia] I dag 
 
 Gränserna är inte skarpa. SvelteKit kan rendera en sida på servern, göra nästa sida statisk och fungera som en SPA mellan dem.
 
-Jämfört med ett vanligt program, en _native app_, har webben flera fördelar. Användaren behöver bara en adress, alla får den senaste versionen direkt och samma kod fungerar på olika enheter. I gengäld får en webbapplikation inte använda allt i datorn eller mobilen, och många funktioner kräver nätverk. Ställ fyra frågor när du väljer typ:
+Jämfört med ett vanligt program, en _native app_, har webben flera fördelar. Användaren behöver bara en adress, uppdateringar kan normalt distribueras utan manuell installation och samma kod fungerar på olika enheter. I gengäld får en webbapplikation inte använda allt i datorn eller mobilen, och många funktioner kräver nätverk. Ställ fyra frågor när du väljer typ:
 
 1. Ändras innehållet ofta, eller är det olika för olika användare?
 2. Behöver sidan hittas av sökmotorer och visas snabbt första gången?
