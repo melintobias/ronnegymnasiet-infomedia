@@ -5,6 +5,7 @@ _Webbutveckling 1 · Moment 4 · Responsiv webbdesign_
 ## Innehåll
 
 - [Responsiv webbdesign](responsiv-webbdesign.md) (genomgång)
+- [Tillgänglighet i praktiken](tillganglighet.md) (genomgång)
 - [Uppgifter om responsiv webbdesign](uppgifter.md) (uppgift)
 - [Förmågor och innehåll för responsiv webbdesign](formagor-och-innehall.md) (bedömningsstöd)
 - [Miniprojekt 2: Responsiv webbplats](miniprojekt-2.md) (uppgift)

@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, algoritmer, sökning, sortering, tidskomplexitet]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om algoritmer
 
-_Programmering 1 · Moment 9 · Algoritmer · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 9 · Algoritmer · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](algoritmer.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -30,6 +30,8 @@ Använd [genomgången](algoritmer.md). Uppgifter märkta **C-nivå** eller **A-n
 6. Beskriv kort med egna ord hur **urvalssortering** fungerar.
 7. Vad innebär **tidskomplexitet**?
 8. Vilka följder kan en dåligt vald algoritm få?
+9. **C-nivå.** I [genomgångens test](algoritmer.md#exempel-urvalssortering-mot-quicksort) tog det 1 375 ms att sortera 100 000 tal med urvalssortering. Uppskatta hur lång tid 1 000 000 tal skulle ta på samma dator. Visa hur du räknar.
+10. En algoritm väljer ut vilka som ska få en extra kontroll. Hur kan den påverka grupper av människor olika, även om den ofta hittar rätt? Utgå från [Programmering i samhället](../01-introduktion/programmering-i-samhallet.md#när-program-bedömer-människor).
 
 ## Praktiska uppgifter
 

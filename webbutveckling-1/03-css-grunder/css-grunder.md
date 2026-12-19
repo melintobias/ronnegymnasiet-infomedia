@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, lådmodellen, selektorer, typografi, färg, layout]
 licens: CC-BY-SA-4.0
 ---
 
 # Grunderna i CSS
 
-_Webbutveckling 1 · Moment 3 · CSS-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 3 · CSS-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 CSS (*Cascading Style Sheets*) styr hur HTML-elementen presenteras, till exempel typsnitt, färger, mellanrum och layout.[^css3] På svenska kallas en fil med CSS för en **stilmall**. CSS kan också animera element. Många effekter och menyer som tidigare krävde JavaScript går i dag att göra med CSS. Animeringar av exempelvis `transform` kan ofta köras av grafikprocessorn, vilket ger jämnare rörelser; se 📖 [MDN om prestanda för animeringar](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance).
 
@@ -683,6 +683,77 @@ body {
 ```
 
 Prova ett 💻 [färdigt exempel med CSS-variabler på CodeSandbox](https://codesandbox.io/p/sandbox/reverent-moon-7dv5rr).
+
+## Välj typsnitt, färger och layout
+
+Nu kan du tekniken för att ändra text, färg och placering. Här får du enkla principer för att välja. Utgå från vem som ska använda sidan och vad besökaren ska göra där.
+
+### Typsnitt som går att läsa
+
+- Använd ett eller två typsnitt, till exempel ett för rubriker och ett för brödtext.
+- Låt storleken visa vad som är viktigast. Huvudrubriken är störst, underrubriker är mindre och brödtexten minst.
+- Ge brödtexten ett radavstånd på minst 1,5. Skriv värdet utan enhet, så följer avståndet med när texten blir större. 📖 [MDN om line-height](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height).
+- Håll raderna korta, gärna högst 80 tecken. Långa rader är svåra att följa, särskilt för den som har svårt att läsa. 📖 [W3C om hur text visas](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html).
+
+```css
+body {
+  font-family: Verdana, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 65ch; /* ch är bredden på siffran 0 i typsnittet */
+}
+```
+
+### Ett enkelt färgschema
+
+Ett **färgschema** är de färger som webbplatsen använder och vad de används till. Börja med tre: en bakgrundsfärg, en textfärg och en **accentfärg** som framhäver det besökaren kan göra, till exempel länkar och knappar. Använder du accentfärgen överallt framhäver den ingenting. Spara färgerna i CSS-variabler.
+
+```css
+:root {
+  --bakgrund: #f5f7fa;
+  --text: #1f2933;
+  --accent: #0b5c8a;
+}
+```
+
+### Kontrast
+
+**Kontrast** är skillnaden i ljushet mellan till exempel text och bakgrund. Den anges som ett förhållande från 1:1, ingen skillnad, till 21:1, svart mot vitt. Riktlinjerna i WCAG kräver på nivå AA minst
+
+- 4,5:1 för vanlig text
+- 3:1 för stor text, det vill säga minst 18 punkter (24 pixlar) eller minst 14 punkter (ungefär 18,7 pixlar) i fetstil.
+
+| Text på vit bakgrund | Kontrast | Räcker för vanlig text? |
+| --- | --- | --- |
+| `#999999` | 2,85:1 | Nej |
+| `#808080` | 3,95:1 | Nej |
+| `#595959` | 7,0:1 | Ja |
+
+Mät dina färger med 🌐 [WebAIM:s kontrastverktyg](https://webaim.org/resources/contrastchecker/) eller med färgväljaren i webbläsarens utvecklarverktyg. Låt inte heller färgen vara det enda som bär information. Skriv till exempel ”Fel: fyll i din e-postadress” i stället för att bara göra fältet rött, och låt länkar i löptext vara understrukna. 📖 [WCAG 2.2, kriterierna 1.4.1 och 1.4.3](https://www.w3.org/TR/WCAG22/).
+
+### Principer för layout
+
+| Princip | Innebär | Exempel i CSS |
+| --- | --- | --- |
+| **Hierarki** | Det viktigaste syns först. | Större `font-size` på huvudrubriken och accentfärg på den viktigaste knappen |
+| **Närhet** | Det som hör ihop står nära varandra, med luft till resten. | Liten `margin` mellan rubrik och text, stor `margin` mellan grupperna |
+| **Linjering** | Delarna ligger längs gemensamma linjer. | Samma vänsterkant för rubriker, text och bilder |
+| **Upprepning** | Samma slags innehåll ser likadant ut på alla sidor. | En klass för alla knappar och en gemensam stilmall |
+| **Balans** | Delarnas storlek och placering väger upp varandra, så att ingen del av sidan känns överlastad. | Lika breda kolumner eller bilder i samma storlek |
+
+Symmetri är ett enkelt sätt att skapa balans: samma storlekar och avstånd till vänster och höger. Det sättet använder du i [miniprojekt 2](../04-responsiv-webbdesign/miniprojekt-2.md). Balans går också att skapa på andra sätt, till exempel när en stor bild vägs upp av en rubrik och ett textstycke.
+
+### Före och efter 🛠️
+
+De två sidorna nedan har samma innehåll men olika stilmallar. Öppna 💻 [sidan före](kod/formgivning/fore.html) och 💻 [sidan efter](kod/formgivning/efter.html) i webbläsaren och jämför.
+
+![Sidan före. Texten är ljusgrå och centrerad, rubrikerna är röda och gröna och tiderna står i orange till höger. Länkarna går inte att skilja från texten.](../.img/03-css-grunder/css-grunder-formgivning-fore.png)
+
+![Sidan efter. Texten är mörk och vänsterställd. Varje aktivitet har en egen vit ruta med rubrik, beskrivning, tid i fetstil och en blå knapp.](../.img/03-css-grunder/css-grunder-formgivning-efter.png)
+
+Den andra stilmallen har ett typsnitt, få färger med god kontrast och ett gemensamt avstånd, `--luft`. Närheten visar vilken tid och vilken knapp som hör till vilken aktivitet. Prova att byta `--accent` i 💻 [stilmallen](kod/formgivning/css/efter.css) och mät kontrasten mot den vita texten på knappen.
 
 ## Praktiskt exempel
 

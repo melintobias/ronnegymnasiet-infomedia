@@ -4,6 +4,7 @@ Ajna
 aliaset
 anroparen
 applikationskod
+Ariane
 arrayen
 arrayens
 arrayerna
@@ -79,6 +80,7 @@ fångstfasen
 fönsterkoden
 förkontroll
 förrendering
+GeeksforGeeks
 getcities
 getcountries
 getposts
@@ -144,6 +146,7 @@ konstruktorn
 konstruktorns
 konstruktortyper
 kontrollern
+kontrollistan
 Kvadrerare
 källrepot
 Lalan
@@ -215,6 +218,7 @@ siddelar
 sidkarta
 stängknappen
 Tacho
+talområde
 Tricentis
 VisuAlgo
 Óliver

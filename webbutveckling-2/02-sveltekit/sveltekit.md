@@ -170,6 +170,8 @@ Installera tillägget 🌐 [Svelte for VS Code](https://marketplace.visualstudio
 
 ![Tillägget Svelte for VS Code i VS Code](../.img/02-sveltekit/sveltekit-vscode-svelte.png)
 
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
+
 ## 2.2 Skapa och kör ett SvelteKit-projekt
 
 Film: 🎞️ [2 Skapa och distribuera SvelteKit-projekt](https://youtu.be/0-b58iWLPZQ)
@@ -197,6 +199,8 @@ Jag svarar nej på TypeScript eftersom vi inte använder det i kursen. TypeScrip
 Nu bör projektkatalogen se ut så här. Katalogerna och filerna går vi igenom i avsnitt 2.3.
 
 ![Projektkatalogen i VS Code efter npx sv create](../.img/02-sveltekit/sveltekit-projektmapp.png)
+
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
 
 ### Testkör projektet under utveckling
 
@@ -268,6 +272,8 @@ Den byggda appen påverkas inte när du ändrar koden och testkör med `npm run 
 För att köra appen på en server eller en annan dator flyttar du katalogen `build` och filerna `package.json` och `package-lock.json`.
 
 ![Katalogen build och filen package.json som ska flyttas](../.img/02-sveltekit/sveltekit-distribuera-build.png)
+
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
 
 Installera sedan de paket som appen behöver i drift. Kör kommandot i samma katalog som `package.json`:[^distribuera]
 
@@ -465,6 +471,8 @@ Sidorna renderas i `app.html`. Du kan tänka dig att sidans kod klistras in där
 
 ![En sida i +page.svelte renderas i app.html: svelte:head hamnar i head och resten i body](../.img/02-sveltekit/sveltekit-app-html.png)
 
+_Bild: Henrik Bygren, bearbetad av Tobias Melin. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
+
 En sida är bara en del av dokumentet och har ingen egen `head`. Med `<svelte:head>` lägger du till element i dokumentets `head`, till exempel sidans titel:[^svelte-head]
 
 ```svelte
@@ -483,11 +491,13 @@ Bilden visar hur komponenterna `Header.svelte` och `Footer.svelte`, sidan `+page
 
 ![Header, Footer, sidan och global.css länkas in i +layout.svelte, som renderas i app.html](../.img/02-sveltekit/sveltekit-layout.png)
 
+_Bild: Henrik Bygren, bearbetad av Tobias Melin. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
+
 ## 2.5 Första webbapplikationen
 
 Film: 🎞️ [5.1 Första applikationen](https://youtu.be/ovea2Lhcbds)
 
-Hämta bilderna till projektet från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i katalogen `static`. Bilderna får bara användas för icke-kommersiellt personligt bruk.
+Hämta bilderna till projektet från 🌐 [sveltekit.egyweb.se/images](https://sveltekit.egyweb.se/images) och spara dem i katalogen `static`. Bilderna har licensen 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Upphovspersonen anges inte på webbplatsen.
 
 Hela koden finns i exempelprojektet 💻 [app-1](kod/app-1/). Där det blir för mycket kod att visa här länkar jag till filerna i projektet.
 
@@ -709,6 +719,8 @@ Till sist ska menyn fungera så här:
 
 ![Den utfällda menyn på en smal skärm](../.img/02-sveltekit/sveltekit-meny-mobil.png)
 
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
+
 #### Visa och dölj menyn
 
 **JavaScript.** Lägg till följande överst i `Nav.svelte`:
@@ -771,6 +783,8 @@ Attributet `aria-expanded` talar om för skärmläsare om menyn är utfälld.
 Menyalternativet för sidan som visas ska ha röd bakgrund (`#ff3e00`).
 
 ![Menyalternativet Kurs är markerat med röd bakgrund](../.img/02-sveltekit/sveltekit-meny-aktiv.png)
+
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
 
 Lösningen bygger på `class:`-direktivet och modulen `$app/state`. Modulen har det reaktiva objektet `page`, som bland annat innehåller adressen till den aktuella sidan.[^app-state] Importera den överst i `script`-taggen i `Nav.svelte`:
 
@@ -930,6 +944,8 @@ Kanske det vanligaste exemplet, som bland annat finns i SvelteKits egen demo. Tv
 
 ![Räknare med knapparna minus och plus och värdet 5 emellan](../.img/02-sveltekit/sveltekit-raknare.png)
 
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
+
 ```svelte
 <script>
   let num = $state(0);
@@ -959,6 +975,8 @@ Kanske det vanligaste exemplet, som bland annat finns i SvelteKits egen demo. Tv
 Variabeln `name` får värdet ”Henrik”. Den ena knappen anropar en funktion som ger `name` värdet ”Jan”. Den andra knappen använder en pilfunktion som ger `name` värdet ”Eva”. Längst ner visas `name` i ett `p`-element.
 
 ![Knapparna Byt namn [Jan] och Byt namn [Eva] och texten Namn: Henrik](../.img/02-sveltekit/sveltekit-byt-namn.png)
+
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
 
 ```svelte
 <script>
@@ -1082,6 +1100,8 @@ I webbläsaren kan flera komponenter dela tillstånd för till exempel en varuko
 #### Räknare med ett delat reaktivt värde
 
 ![Den globala räknaren med knapparna plus och minus och värdet 0](../.img/02-sveltekit/sveltekit-global-raknare.png)
+
+_Bild: Henrik Bygren. Källa: kursmaterialet 🌐 [SvelteKit Tutorial](https://sveltekit.egyweb.se/). Licens: 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)._
 
 Vi behöver:
 

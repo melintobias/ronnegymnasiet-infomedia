@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering]
+    roll: original
+taggar: [java, gui, swing, windowbuilder, händelsestyrd-programmering, tillgänglighet, git]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om grafiskt användargränssnitt
 
-_Programmering 1 · Moment 7 · Grafiskt användargränssnitt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 7 · Grafiskt användargränssnitt · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
@@ -28,6 +28,7 @@ Använd [genomgången](grafiskt-anvandargranssnitt.md). Uppgifter märkta **C-ni
 4. Vilken metod använder man för att ändra en komponents text?
 5. Vilken metod använder man för att hämta en komponents text?
 6. Hur omvandlar man text, `String`, till ett tal av typen `double`?
+7. Vad innebär tillgänglighet i ett program? Ge två exempel på hur du kan förbättra den.
 
 ## Praktiska uppgifter
 
@@ -75,6 +76,19 @@ buttonPanel.getB_7().addActionListener(e -> digitToDisplay(7));
 Skriv ett program där användaren kan mata in personer med namn, personnummer och telefonnummer. När användaren klickar på ***Lägg till*** ska uppgifterna visas i en `JTextArea`. Text läggs till i en `JTextArea` med metoden `append(String text)`.
 
 ![Ett fönster med textfälten Namn, Personnummer och Telefon, knappen Lägg till och en lista med personer till höger.](../.img/07-grafiskt-anvandargranssnitt/uppgifter-personer.png)
+
+Använd påhittade personer när du testar. Lägg projektet i ett repo enligt [Git med Eclipse](../01-introduktion/git-med-eclipse.md) och gör en commit varje gång en del fungerar.
+
+Anpassa programmet efter en användare som du själv bestämmer, till exempel en ledare som registrerar medlemmar i en förening. Följ [Anpassa gränssnittet efter användaren](grafiskt-anvandargranssnitt.md#anpassa-gränssnittet-efter-användaren). Listan ska bara visa text, så anropa `setEditable(false)` på din `JTextArea`. Då kan användaren lämna den med Tab.
+
+- **Krävs för betyget E.** Varje textfält har en kopplad etikett, programmet går att använda utan mus och användaren får ett begripligt meddelande om ett fält är tomt.
+- **C-nivå.** Programmet har kortkommandon och god kontrast. Det kontrollerar också minst två andra sorters felaktig inmatning, till exempel bokstäver i telefonnumret.
+- **A-nivå.** Låt en annan person prova programmet utan hjälp. Förbättra det utifrån testet och motivera dina val.
+
+Lämna in enligt lärarens instruktioner:
+
+- koden och utskriften från `git log --oneline`
+- en beskrivning på ungefär en halv sida av syftet, användaren, dina anpassningar och hur det gick att använda programmet utan mus.
 
 ### Uppgift 6
 
