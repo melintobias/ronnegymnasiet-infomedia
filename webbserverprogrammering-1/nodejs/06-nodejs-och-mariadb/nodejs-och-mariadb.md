@@ -98,7 +98,9 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
+app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.get('/countries', async (req, res) => {
   // SQL-frågan
@@ -589,6 +591,8 @@ sequenceDiagram
 ### API:er i Express 🛠️
 
 I Express är det enkelt att skapa JSON-API:er. `res.json(data)` gör om objekt och arrayer till JSON och sätter rubriken `Content-Type: application/json; charset=utf-8`.
+
+De två första exemplen hämtar länder ur databasen `world`. Ändrade du `www/models/db.js` till `egytalk` byter du tillbaka databas, användare och lösenord till `world` medan du provar dem. CRUD-exemplen längre ned använder `egytalk` igen.
 
 **www/server.js**
 
