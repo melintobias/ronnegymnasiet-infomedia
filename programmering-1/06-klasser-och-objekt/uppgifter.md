@@ -42,7 +42,26 @@ Läs avsnittet [Sensorer](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#s
 
 Roboten ska köra rakt fram mot en vägg med en markering. På vägen står ett ungefär 40 cm brett hinder. Roboten ska väja för hindret och sedan återvända till sin rutt.
 
-![Roboten kör längs en streckad linje mot en vägg, svänger runt ett hinder och återvänder till linjen.](../.img/06-klasser-och-objekt/uppgifter-hinder.png)
+Pilarna visar robotens väg och den prickade linjen visar den ursprungliga rutten. Roboten svänger vid punkterna 1–4.
+
+```mermaid
+block-beta
+    columns 9
+    robot["🤖 Robot"] space p1(("1")) space hinder["Hinder<br>cirka 40 cm"] space p4(("4")) space vagg["Vägg med<br>markering"]
+    space:9
+    space:2 p2(("2")) space:3 p3(("3")) space:2
+
+    robot --> p1
+    p1 -.- hinder
+    hinder -.- p4
+    p1 --> p2
+    p2 --> p3
+    p3 --> p4
+    p4 --> vagg
+
+    style hinder stroke-width:3px
+    style vagg stroke-width:3px
+```
 
 ### Uppgift 2
 
