@@ -83,7 +83,7 @@ Uppgiften behandlar följande delar av det centrala innehållet i Webbutveckling
 
 ## Betygskriterier
 
-Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
+Kriterierna finns under rubriken `Betygskriterier` i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
 
 ## Läs mer
 
