@@ -33,10 +33,13 @@ Tabellen visar hur ämnesplanens betygskriterier kan synas i projektet.[^betygsk
 
 Projektet kan pröva följande delar av Programmering nivå 2 (PROG2000X).
 
+- Det objektorienterade programmeringsparadigmet.
+- Programmering i ett objektorienterat programspråk.
 - Analys, nedbrytning och modellering av problem med användningsfall och design av en lösning.
 - Användning av relevanta verktyg för programutveckling, till exempel modelleringsverktyg.
 - Skapande och användning av klasser och objekt utifrån gjord analys och design.
 - Skrivning och läsning av lagrad data i filer och databaser.
+- Utveckling av program som kommunicerar över internet, om projektet använder nätverk.
 - Metoder för att förebygga, finna, analysera, åtgärda och förhindra fel.
 - Testning och undantagshantering.
 - Normer och värden inom programmering: läsbarhet, dokumentation, testbarhet och nyttan av kodstandard.
