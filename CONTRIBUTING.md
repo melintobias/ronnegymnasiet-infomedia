@@ -243,17 +243,7 @@ Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mall
 
 Öppna `.docs/sajt/dokumentation.html` i webbläsaren efter bygget. Filen är fristående och kräver ingen server. Den hämtar Mermaid och highlight.js från nätet, så du behöver vara ansluten.
 
-Bygget ger bara dokumentationssidan. Arbetsflödet lägger dessutom till framstegsspåraren. Vill du förhandsgranska hela webbplatsen sätter du ihop den på samma sätt som steget `Assemble site` i [`pages.yml`](.github/workflows/pages.yml) och serverar katalogen:
-
-```
-node .docs/sajt/bygg.mjs
-mkdir _site
-cp .docs/sajt/dokumentation.html _site/index.html
-cp -r .docs/framstegssparare _site/framstegssparare
-python -m http.server -d _site
-```
-
-Öppna sedan <http://localhost:8000/>. Katalogen `_site` är en tillfällig byggkatalog. Radera den när du är klar. Själva publiceringen sker bara i GitHub Actions och går inte att köra lokalt.
+Vill du servera sidan som på GitHub Pages kör du `python -m http.server -d .docs/sajt` och öppnar <http://localhost:8000/dokumentation.html>. Själva publiceringen sker bara i GitHub Actions och går inte att köra lokalt.
 
 ## Commits
 
