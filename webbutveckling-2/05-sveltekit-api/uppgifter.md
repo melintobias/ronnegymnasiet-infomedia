@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [sveltekit, svelte, api, fetch, php]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Praktiska uppgifter i SvelteKit och API
 
-_Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -36,6 +36,25 @@ Läs [kapitel 3.3](sveltekit-api.md#33-parametrar-i-sökvägen) och se filmen om
 ## Uppgift 4 – Två API-anrop till EGY Talk
 
 **A-nivå.** Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som lägger till en användare med `POST` och en endpoint som returnerar publicerade inlägg med `GET`. I SvelteKit eller ett annat ramverk skapar du en sida med ett formulär för nya användare och en sida som listar inläggen. Kontrollera båda flödena med testdata.
+
+Du kan använda de här API-anropen som en första del av slutprojektet om de passar ditt projekt. Stäm av omfattningen med läraren.
+
+## Uppgift 5 – Granska och skydda
+
+Du provar inloggningen i EGY Talk-mallen och granskar koden som sparar inlägg. Du behöver bara köra inloggningsflödet. För inläggen räcker kodgranskning. Följ stegen i ordning, eftersom `auth.php` inte prövar lösenordet om sessionen redan är inloggad.
+
+1. Läs [säkerhetsgenomgången](sakerhet.md). Starta 💻 [EGY Talk-mallen](../06-egytalk/kod/egytalk-mall/README.md) och använd ett eget testkonto i den importerade databasen.
+2. Läs `www/public/api/auth.php` och följ hur servern knyter en lyckad inloggning till en session.
+3. Använd en HTTP-klient som sparar sessionskakor i utvecklingsmiljön. Skicka ett POST-anrop med innehållstypen `application/x-www-form-urlencoded` till `/api/auth.php` med fälten `username` och `pwd`. Börja med fel lösenord i en ny session och kontrollera att `auth` är `false`.
+4. Skicka rätt lösenord och kontrollera att `auth` är `true`.
+5. Anropa mallens `GET /api/signout.php` med samma kaka för att avsluta testet. Beskriv utloggningen utifrån svaret och sessionskakan.
+6. Läs `DbEgyTalk::addPost()` i `www/model/DbEgyTalk.php`. Förklara hur texten sparas och hur du skulle visa den som text i Svelte.
+
+Lämna in en tabell med hot, konsekvens, skydd och testresultat enligt lärarens instruktioner. På en grundläggande nivå beskriver du riskerna och redovisar vad funktionstestet och kodgranskningen visar.
+
+**C-nivå.** Förklara hur sessionskakans inställningar påverkar skyddet.
+
+**A-nivå.** Prioritera ett ytterligare skydd för slutprojektet och motivera prioriteringen.
 
 ## Läs mer
 

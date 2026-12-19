@@ -1,6 +1,6 @@
 # Lagar och bestämmelser
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I momentet arbetar vi med förmågan nedan och kopplar den till kursens centrala innehåll och betygskriterier. Tillsammans bestämmer vi hur vi arbetar för att nå kunskaperna och hur du redovisar dem.
 
@@ -16,6 +16,8 @@ I momentet arbetar vi med förmågan nedan och kopplar den till kursens centrala
 - **Citaträtt** innebär att du får citera ett offentliggjort verk i enlighet med god sed och i den omfattning som ändamålet motiverar. Ange källan. 🌐 [Citaträtt på Wikipedia](https://sv.wikipedia.org/wiki/Citatr%C3%A4tt) och 🌐 [22 § upphovsrättslagen](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1960729-om-upphovsratt-till-litterara-och_sfs-1960-729/).
 - **Återgivningsrätt** gäller konstverk och fotografier som återges i anslutning till texten i en kritisk eller vetenskaplig framställning. 🌐 [Återgivningsrätt på Wikipedia](https://sv.wikipedia.org/wiki/Citatr%C3%A4tt#%C3%85tergivningsr%C3%A4tt).
 - **Fair use** är en regel i amerikansk upphovsrätt. Svensk lag saknar en motsvarande allmän regel och anger i stället särskilda undantag, till exempel citaträtten.[^fairuse] 🌐 [Fair use på Wikipedia](https://sv.wikipedia.org/wiki/Fair_use).
+- **Etik** handlar om vad som är rätt att göra, även när lagen lämnar ett val.
+- **Vilseledande design** (*dark patterns*) är gränssnitt som får besökaren att göra något som hen inte hade tänkt. 🌐 [Finlands konkurrens- och konsumentverk om mörka mönster](https://www.kkv.fi/sv/konsumentarenden/bedragerier/morka-monster/).
 - **Upphovsrätt** ger den som skapar ett verk ensamrätt att framställa exemplar av verket och göra det tillgängligt för allmänheten. 🌐 [Upphovsrätt på Wikipedia](https://sv.wikipedia.org/wiki/Upphovsr%C3%A4tt).
 - **Verkshöjd** är kravet på att ett verk ska vara tillräckligt självständigt och originellt för att skyddas av upphovsrätt. 🌐 [Verkshöjd på Wikipedia](https://sv.wikipedia.org/wiki/Verksh%C3%B6jd).
 - **Licenser för bilder, film och musik** anger hur du får använda ett verk som någon annan har skapat.

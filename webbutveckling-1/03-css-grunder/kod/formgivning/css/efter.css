@@ -1,0 +1,60 @@
+/* Efter: typsnitt, färger och avstånd är valda i förväg och sparade i variabler. */
+:root {
+  --typsnitt: Verdana, Arial, sans-serif;
+  --bakgrund: #f5f7fa;
+  --yta: #ffffff;
+  --text: #1f2933; /* 13,7:1 mot bakgrunden */
+  --accent: #0b5c8a; /* 7,2:1 mot vitt */
+  --luft: 1.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: var(--luft);
+  font-family: var(--typsnitt);
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bakgrund);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* Varje aktivitet är en egen grupp med luft omkring. */
+section {
+  margin-top: var(--luft);
+  padding: var(--luft);
+  background-color: var(--yta);
+  border-left: 0.25rem solid var(--accent);
+}
+
+.fakta {
+  font-weight: bold;
+}
+
+.knapp {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  color: var(--yta);
+  background-color: var(--accent);
+}
+
+.knapp:hover,
+.knapp:focus-visible {
+  outline: 0.2rem solid var(--text);
+  outline-offset: 0.2rem;
+}

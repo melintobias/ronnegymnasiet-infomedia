@@ -9,16 +9,16 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, css-variabler, nästling]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i modern CSS
 
-_Webbutveckling 2 · Moment 1 · Modern CSS · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 1 · Modern CSS · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
-Uppgifterna redovisas. Läs [genomgången av modern CSS](modern-css.md) innan du börjar.
+Uppgifterna redovisas. Läs [genomgången av modern CSS](modern-css.md) innan du börjar. Läs även [genomgången av gestaltning](gestaltning.md) före uppgift 3. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift 1
 
@@ -32,6 +32,23 @@ Uppgifterna redovisas. Läs [genomgången av modern CSS](modern-css.md) innan du
 
 1. Skapa minst en [CSS-variabel](modern-css.md#variabler) i `:root`, till exempel för en färg, och använd den på minst två ställen.
 2. Ge variabeln ett annat värde i en del av sidan eller i en mediefråga. Förklara vid redovisningen var de olika värdena gäller.
+
+## Uppgift 3
+
+Ge sidan från uppgift 1 en egen formgivning för ett nytt syfte, till exempel en lokal förening eller ett evenemang. Behåll HTML-strukturen så långt det går, men byt gärna text och bilder.
+
+1. Skriv ner webbplatsens syfte, målgrupp och det viktigaste som besökaren ska kunna göra.
+2. Välj ett [färgschema](gestaltning.md#färgscheman), högst två typsnitt och en skala för textstorlekar och avstånd. Samla värdena som CSS-variabler i `:root`.
+3. Mät kontrasten för all text, även när muspekaren hålls över knappar och länkar. Rätta det som inte når minst 4,5:1, eller 3:1 för stor text.
+4. Kontrollera att sidan fungerar från 320 pixlars bredd till ett brett fönster. Använd `clamp()` eller en container query på minst ett ställe.
+5. Validera stilmallen med 🌐 [W3C:s CSS-validator](https://jigsaw.w3.org/css-validator/#validate_by_input). Rätta felen. Tjänsten kan underkänna nyare CSS, till exempel `@container`. Kontrollera då på MDN att koden är rätt skriven och notera det.
+6. Motivera formgivningen på ungefär en halv sida. Utgå från målgruppen och använd minst två begrepp från genomgången, till exempel närhet, visuell hierarki eller komplementfärger.
+
+**C-nivå.** Ta fram två olika förslag på en del av sidan, till exempel sidhuvudet eller formuläret. Jämför dem med hjälp av gestaltprinciperna och förklara varför det ena passar målgruppen bättre.
+
+**A-nivå.** Låt minst två personer lösa samma uppgift på sidan utan att du hjälper till. Beskriv var de tvekade, förbättra formgivningen utifrån det och bedöm om ändringen gav resultat. Ta även upp en avvägning där två mål stod emot varandra, till exempel uttryck och läsbarhet.
+
+Lämna in koden och motiveringen enligt lärarens instruktioner.
 
 ## Läs mer
 

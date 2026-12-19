@@ -4,12 +4,14 @@ Ajna
 aliaset
 anroparen
 applikationskod
+Ariane
 arrayen
 arrayens
 arrayerna
 arrowfunktioner
 Asimovs
 autokomplettering
+autoplay
 Avahi
 bakåtfnuttar
 bcdedit
@@ -30,6 +32,7 @@ committa
 committad
 connexion
 Consolas
+contentful
 cpio
 cssextra
 databaskoden
@@ -65,6 +68,7 @@ fjärrrepon
 flertrådad
 flertrådade
 flyttalsliteraler
+fokusmarkeringen
 formexp
 formulärdatan
 formulärvy
@@ -75,6 +79,8 @@ frontmatter
 fångstfasen
 fönsterkoden
 förkontroll
+förrendering
+GeeksforGeeks
 getcities
 getcountries
 getenv
@@ -101,6 +107,7 @@ headern
 HHVM
 htmlspecialchars
 huvudfil
+hybridapp
 Hyperlegible
 ihopslagna
 ikonlänk
@@ -140,6 +147,7 @@ konstruktorn
 konstruktorns
 konstruktortyper
 kontrollern
+kontrollistan
 Kvadrerare
 källrepot
 Lalan
@@ -200,6 +208,8 @@ nästlingen
 oallokerat
 objektliteral
 ohanterat
+omtest
+omtestet
 produktionslik
 robotikens
 routens
@@ -207,7 +217,10 @@ routeparameter
 routeparametrar
 råvärdet
 siddelar
+sidkarta
+stängknappen
 Tacho
+talområde
 Tricentis
 VisuAlgo
 Óliver

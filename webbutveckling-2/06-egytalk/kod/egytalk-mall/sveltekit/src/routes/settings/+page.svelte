@@ -16,6 +16,10 @@
   });
 </script>
 
+<svelte:head>
+  <title>Inställningar – EGY Talk</title>
+</svelte:head>
+
 <h1>Inställningar</h1>
 <section>
   <Contact />

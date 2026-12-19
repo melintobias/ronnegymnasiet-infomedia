@@ -6,10 +6,6 @@
   const { children } = $props();
 </script>
 
-<head:title>
-  <title>EGY Talk</title>
-</head:title>
-
 <Header />
 <main>
   {@render children?.()}

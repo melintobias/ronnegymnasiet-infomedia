@@ -5,6 +5,7 @@ _Webbutveckling 2 · Moment 1 · Modern CSS_
 ## Innehåll
 
 - [Modern CSS](modern-css.md) (genomgång)
+- [Gestaltning av gränssnitt](gestaltning.md) (genomgång)
 - [Uppgifter i modern CSS](uppgifter.md) (uppgift)
 - [Betygskriterier och centralt innehåll i modern CSS](betygskriterier-och-innehall.md) (bedömningsstöd)
 - [Centralt innehåll i Webbutveckling 2](centralt-innehall.md) (bedömningsstöd)
@@ -23,6 +24,7 @@ _Webbutveckling 2 · Moment 1 · Modern CSS_
 ### Kod och filer
 
 - 💻 [Startmallen css-egytalk](kod/css-egytalk/README.md): HTML-sida, bilder och stilmall till uppgifterna i modern CSS.
+- 💻 [Kodexemplet om gestaltning](kod/gestaltning/index.html): Två formulär och ett kort som visar gestaltprinciper, färgschema och container queries.
 
 ### Externa resurser
 

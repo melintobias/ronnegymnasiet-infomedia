@@ -21,6 +21,10 @@
   });
 </script>
 
+<svelte:head>
+  <title>Startsida – EGY Talk</title>
+</svelte:head>
+
 <PostForm />
 
 <section>
