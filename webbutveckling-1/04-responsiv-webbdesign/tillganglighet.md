@@ -77,7 +77,7 @@ Välj ett format som besökarnas webbläsare kan spela upp.
 | WebM | Video med effektiv komprimering i ett öppet format. Kan erbjudas tillsammans med MP4. |
 | MP3 | Ljud, till exempel en podd. |
 
-Ett filformat är en behållare för ljud och bild som har komprimerats med en **kodek**. Därför kan två MP4-filer fungera olika i samma webbläsare. Prova filen i flera webbläsare och ange flera `source`-element om det behövs. Webbläsaren använder det första som den kan spela upp. 📖 [MDN om format för ljud och video](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers).
+MP4 och WebM är behållarformat som kan innehålla ljud och bild. En **kodek** komprimerar ljudet eller bilden. Därför kan två MP4-filer fungera olika i samma webbläsare. Prova filen i flera webbläsare och ange flera `source`-element om det behövs. Webbläsaren använder det första som den kan spela upp. 📖 [MDN om format för ljud och video](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers).
 
 En video behöver textning för den som inte hör ljudet. Textningen återger både tal och andra ljud som har betydelse. Har filen bara ljud, till exempel en podd, skriver du en utskrift av innehållet. 📖 [W3C om textning](https://www.w3.org/WAI/media/av/captions/) och 📖 [MDN om track](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track).
 
@@ -94,7 +94,7 @@ En video behöver textning för den som inte hör ljudet. Textningen återger b�
 </video>
 ```
 
-Byt filnamnen mot dina egna. Filen `kanotkurs-sv.vtt` är en textfil i formatet WebVTT. Varje textrad har en starttid och en sluttid.
+Byt filnamnen mot dina egna. Filen `kanotkurs-sv.vtt` är en textfil i formatet WebVTT. Varje textblock har en starttid och en sluttid.
 
 ```text
 WEBVTT

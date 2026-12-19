@@ -109,7 +109,7 @@ Granska webbplatsen vecka 4 med [kontrollistan](tillganglighet.md#granska-en-sid
 | Kontrast | Sidfotens text har 3,95:1. | Mörkare textfärg. | 7,0:1, godkänt. |
 
 1. **Krävs för betyget E.** Gå igenom alla kontroller som gäller din webbplats. Rätta bristerna eller förklara varför någon av dem är kvar.
-2. **C-nivå.** Förklara vilka användare varje brist påverkar och motivera i vilken ordning du har rättat dem.
+2. **C-nivå.** Förklara vilka användare bristerna påverkar och motivera i vilken ordning du skulle åtgärda dem. Om du hittade färre än två brister, lägg till exempel på vad som skulle kunna brista så att du har två brister att prioritera mellan.
 3. **A-nivå.** Prova webbplatsen även med en skärmläsare och ett automatiskt verktyg. Bedöm vad du upptäckte på det sättet, vad verktyget missade och vad som återstår att förbättra.
 
 ## Dokumentera och utvärdera
