@@ -115,7 +115,7 @@ Leta efter substantiv och verb i användningsfallen. Substantiven är förslag p
 | `Computer` | Vet sitt nummer och sin modell. |
 | `Borrower` | Vet elevens namn och klass. |
 | `Loan` | Kopplar ihop en dator med en låntagare och vet när lånet började och om det är avslutat. |
-| `LoanRegister` | Håller reda på alla lån och avgör om en dator är ledig. |
+| `LoanRegister` | Håller reda på registrerade datorer och deras lån. |
 
 Ge varje klass ett tydligt ansvar. Om du behöver ordet ”och” många gånger för att beskriva en klass bör den kanske delas.
 
@@ -138,11 +138,13 @@ classDiagram
         +close()
     }
     class LoanRegister {
+        +findComputer(int number) Computer
         +isAvailable(Computer) boolean
         +lend(Computer, Borrower) Loan
         +returnComputer(Computer)
     }
     LoanRegister *-- "0..*" Loan
+    LoanRegister --> "0..*" Computer
     Loan --> "1" Computer
     Loan --> "1" Borrower
 ```
@@ -151,7 +153,7 @@ classDiagram
 
 Följ varje användningsfall genom diagrammet innan du skriver kod. Vilken metod anropas i varje steg, och har klassen den information som behövs?
 
-1. Teknikern anger elev och dator. Programmet anropar `lend(computer, borrower)`.
+1. Teknikern anger elev och datorns nummer. Programmet hämtar datorn med `findComputer(number)` och anropar `lend(computer, borrower)`.
 2. `LoanRegister` anropar sin egen `isAvailable`, som söker efter ett aktivt lån med datorn.
 3. Är datorn ledig skapas ett `Loan`, som sparas i registret och returneras.
 4. Är datorn utlånad kastar `lend` ett undantag, och programmet visar ett meddelande.
