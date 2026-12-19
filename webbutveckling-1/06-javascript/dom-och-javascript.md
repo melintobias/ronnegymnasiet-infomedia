@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom, händelser, formulär]
+licens: CC-BY-SA-4.0
 ---
 
 # DOM och JavaScript
@@ -568,8 +569,6 @@ document.querySelector("#calcForm").addEventListener("input", calc);
 ```
 
 Prova kalkylatorn med talen 2 och 3. Resultatet visar att något är fel, och det rättar du i [uppgift 6](uppgifter.md#uppgift-6-kalkylator-med-felsökning). Exemplet finns i 💻 [kalkylator-formular](kod/kalkylator-formular/index.html).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

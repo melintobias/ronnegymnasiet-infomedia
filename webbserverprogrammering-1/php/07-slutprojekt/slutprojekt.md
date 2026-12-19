@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [php, mariadb, sessioner, säkerhet, projekt, redovisning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Slutprojekt

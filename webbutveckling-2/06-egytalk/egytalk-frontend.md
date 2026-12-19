@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [egytalk, sveltekit, komponenter]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Frontend i EGY Talk

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [javascript, dom]
+licens: CC-BY-SA-4.0
 ---
 
 # Förmågor och innehåll för DOM och JavaScript
@@ -40,8 +41,6 @@ Momentet bygger också vidare på:
 - Riktlinjer för god praxis och tillgänglighet samt anpassning av kod, bilder och medier för tillgänglighet.
 - Interoperabilitet genom standarder och testning i olika webbläsare och på olika enheter.
 - Utvecklingsprocessen för ett mindre webbprojekt med målsättning, planering och specifikation av struktur och design, kodning, verifiering av funktion och dokumentation.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

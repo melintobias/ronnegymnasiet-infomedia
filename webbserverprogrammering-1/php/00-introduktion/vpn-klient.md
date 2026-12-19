@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [vpn, openvpn, nätverk, te3inf]
+licens: CC-BY-NC-SA-4.0
 ---
 # VPN-åtkomst till EDT-nätet
 _Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_

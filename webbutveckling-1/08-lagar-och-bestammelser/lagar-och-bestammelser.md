@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [tillgänglighet, gdpr, upphovsrätt, licenser]
+licens: CC-BY-SA-4.0
 ---
 
 # Lagar, bestämmelser och etik
@@ -79,8 +80,6 @@ För bilder och video används ofta Creative Commons-licenser. **CC BY** tillåt
 ## Koppling till ämnesplanen
 
 På nivå 1 ingår regler för hantering av digital information, däribland upphovsrätt och bestämmelser om personuppgifter, samt etiska överväganden i webbutveckling. I momentet tillämpar du reglerna på webbpublicering och resonerar om integritet. Kakor och risker med tredjepartskod ingår som fördjupning. 🌐 [Skolverkets ämnesplan för Webbutveckling nivå 1 (WEBB1000X)](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

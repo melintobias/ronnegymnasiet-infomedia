@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, spelprogrammering, kollisioner]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Spelkartor med TileMap

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, metoder, parametrar, array, javadoc]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om metoder

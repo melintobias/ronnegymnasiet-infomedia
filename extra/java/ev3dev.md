@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, lego-mindstorms, ev3, ev3dev]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Java på LEGO Mindstorms EV3 med ev3dev

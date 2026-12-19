@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, responsiv-design, css-grid, media-queries, mobile-first]
+licens: CC-BY-SA-4.0
 ---
 
 # Responsiv webbdesign
@@ -496,8 +497,6 @@ Med `srcset` och `sizes` kan du erbjuda samma bild i flera storlekar, så att we
 ### Tänk på hur webbplatsen används
 
 Fundera på vad som är viktigast att få med på varje enhet. Besökare har ofta olika syften beroende på vilken enhet de använder.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

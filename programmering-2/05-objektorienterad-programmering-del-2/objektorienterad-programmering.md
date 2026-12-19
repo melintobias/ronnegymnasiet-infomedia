@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, arv, polymorfism, abstrakta klasser]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Objektorienterad programmering del 2

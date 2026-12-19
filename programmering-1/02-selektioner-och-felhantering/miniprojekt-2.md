@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, spelprogrammering, selektion, kollisionshantering]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Miniprojekt 2

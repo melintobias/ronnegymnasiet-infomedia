@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, robotik, ev3dev, lego-mindstorms, ev3, sensorer, motorer]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Robotik med Lego Mindstorms

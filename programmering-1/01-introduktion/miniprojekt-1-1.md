@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, spelprogrammering, variabler, eclipse]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Miniprojekt 1.1
