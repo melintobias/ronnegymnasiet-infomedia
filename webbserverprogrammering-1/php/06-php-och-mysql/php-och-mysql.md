@@ -692,6 +692,8 @@ if (isset($_SESSION['uid'])) {
     if ($user) {
         session_regenerate_id(true);
         $_SESSION['uid'] = $user['uid'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['name'] = $user['firstname'] . ' ' . $user['surname'];
     }
 }
 
