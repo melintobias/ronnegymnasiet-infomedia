@@ -215,6 +215,7 @@ Samla testfallen i ett testprotokoll, i slutprojektet `docs/testprotokoll.md`:
 | 2 | Logga in med fel lösenord | Ett felmeddelande visas | Formuläret visas igen utan felmeddelande | Nej |
 | 3 | Skriv inlägget ”Åka båt på sjön i kväll” | Inlägget visas med rätt å, ä och ö | Som förväntat | Ja |
 | 4 | Skicka en kommentar med bara mellanslag | Kommentaren sparas inte | Som förväntat | Ja |
+| 5 | Logga ut | Den publika startsidan visas | Som förväntat | Ja |
 
 När ett test misslyckas rättar du felet och testar igen. Behåll det första resultatet och lägg till en rad med det nya, så att protokollet visar vad du har åtgärdat:
 
@@ -228,9 +229,9 @@ Säkerhetstesten prövar skydden från [moment 4](../04-sakerhet/sakerhet.md) oc
 
 | Nr | Testfall | Förväntat resultat |
 | --- | --- | --- |
-| 5 | Skriv `Jag fick < 10 poäng & vill prova igen` i ett inlägg och granska HTML-svaret | Texten visas som skriven. I HTML-svaret är tecknen kodade som `&lt;` och `&amp;` |
-| 6 | Granska databasfrågan som hämtar användaren vid inloggning | Frågan har en platshållare för användarnamnet, och värdet kopplas med `bindValue()` eller `execute()` |
-| 7 | Skriv in adressen till flödet som utloggad | Flödet visas inte |
+| 6 | Skriv `Jag fick < 10 poäng & vill prova igen` i ett inlägg och granska HTML-svaret | Texten visas som skriven. I HTML-svaret är tecknen kodade som `&lt;` och `&amp;` |
+| 7 | Granska databasfrågan som hämtar användaren vid inloggning | Frågan har en platshållare för användarnamnet, och värdet kopplas med `bindValue()` eller `execute()` |
+| 8 | Skriv in adressen till flödet som utloggad | Flödet visas inte |
 
 Kontrollera även i övriga delar av koden att användardata kodas när den skrivs ut som HTML och att alla databasfrågor använder platshållare.
 

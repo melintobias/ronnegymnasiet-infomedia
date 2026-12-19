@@ -8,8 +8,9 @@ EGY Talk är ett litet socialt nätverk. Mallen har layout, registreringsformul�
 
 1. Hämta 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
 2. Kopiera mapparna `inc`, `model` och `public` i `www` här till `www` i docker-lemp-v-2.x. Ersätt den befintliga `www/public/index.php`.
-3. Skapa databasen `egytalk` med tabellerna `user`, `post` och `comment` enligt [uppgifterna i moment 5](../../../05-databashantering/uppgifter.md). Skapa en användare `egytalk` med lösenordet `12345` och rättigheter till databasen, eller ändra uppgifterna i `www/inc/db.inc.php`, `www/model/dbFunctions.php` och `www/model/DbEgyTalk.php`.
-4. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
+3. Starta miljön med `docker compose up -d`. Första starten kan ta några minuter.
+4. Öppna phpMyAdmin på <http://localhost/pma/>. Skapa databasen `egytalk` med tabellerna `user`, `post` och `comment` enligt [uppgifterna i moment 5](../../../05-databashantering/uppgifter.md). Skapa en användare `egytalk` med lösenordet `12345` och rättigheter till databasen, eller ändra uppgifterna i `www/inc/db.inc.php`, `www/model/dbFunctions.php` och `www/model/DbEgyTalk.php`.
+5. Öppna webbplatsen på <http://localhost>.
 
 Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten, så att ingen kan anropa dem direkt i webbläsaren.
 

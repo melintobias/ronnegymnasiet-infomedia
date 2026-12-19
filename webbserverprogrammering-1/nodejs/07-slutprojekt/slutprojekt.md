@@ -44,6 +44,13 @@ Gör klart EGY Talk med projektmallen 💻 [egytalk-templet-nodejs](https://gith
 
 Om du bygger vidare på EGY Talk använder du databasen `egytalk` från [moment 5](../05-databashantering/databashantering.md#skapa-en-egen-databas-med-tabeller-egytalk). Exportera den som en `.sql`-fil och importera den i projektmallen med phpMyAdmin. Mallens README beskriver hur.
 
+Ändra portarna i mallens `.env` innan du startar miljön första gången. Mallen har enkla standardlösenord, och med `127.0.0.1` når bara din egen dator webbplatsen och phpMyAdmin:
+
+```dotenv
+PORT=127.0.0.1:80
+PMA_PORT=127.0.0.1:8080
+```
+
 ### Det här ska ingå
 
 - **Kodkvalitet och struktur:** Koden ska vara välskriven, väldokumenterad och följa en konsekvent kodstandard. Skriv hellre lite välskriven kod än mycket rörig kod.
