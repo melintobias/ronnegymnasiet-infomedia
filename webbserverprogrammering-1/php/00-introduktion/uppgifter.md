@@ -68,7 +68,11 @@ På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma p�
 
 1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
 2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x).
-3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git. Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. 📖 [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och 📖 [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git.
+
+   Filen `.env` följer inte med från Git. Skapa den på servern med `cp .env-rename .env` och öppna den med `nano .env`. Skriv `PORT=80`, eller den port som skolan anvisar, och ett eget långt lösenord i `PASSWORD`. phpMyAdmin nås på `/pma/` via samma port. Hur du tar bort det på servern står i [Anpassa docker-compose.yml](webbserver-konfiguration.md#anpassa-docker-composeyml).
+
+   Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. 📖 [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och 📖 [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
    Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i moment 7.
 4. Skapa grenen `dev` och pusha den till GitHub:
