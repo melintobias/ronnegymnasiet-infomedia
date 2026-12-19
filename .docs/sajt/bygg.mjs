@@ -53,6 +53,7 @@ async function worker(){
 await Promise.all(Array.from({length:6},worker))
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c')
 const parts={
+  IKON:'data:image/svg+xml;base64,'+readFileSync('.docs/sajt/ikon.svg','base64'),
   MERMAID, HLJS:js+ps+nginx,
   HLJSCSS:light+'\n.dark{\n'+dark+'}\n',
   DATA:'const D='+json(docs)+', images='+json(images)+';\n'
