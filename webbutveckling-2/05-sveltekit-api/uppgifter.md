@@ -9,13 +9,13 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [sveltekit, svelte, api, fetch, php]
 ---
 
 # Praktiska uppgifter i SvelteKit och API
 
-_Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -35,6 +35,14 @@ Läs [kapitel 3.3](sveltekit-api.md#33-parametrar-i-sökvägen) och se filmen om
 ## Uppgift 4 – Två API-anrop till EGY Talk
 
 **A-nivå.** Skapa ett nytt projekt och importera databasen `egytalk`. Bygg en endpoint som lägger till en användare med `POST` och en endpoint som returnerar publicerade inlägg med `GET`. I SvelteKit eller ett annat ramverk skapar du en sida med ett formulär för nya användare och en sida som listar inläggen. Kontrollera båda flödena med testdata.
+
+Du kan använda de här API-anropen som en första del av slutprojektet om de passar ditt projekt. Stäm av omfattningen med läraren.
+
+## Uppgift 5 – Granska och skydda
+
+Läs [säkerhetsgenomgången](sakerhet.md). Granska hur en kommentar visas och hur servern bestämmer vilken användare som får ändra innehåll. Dokumentera ett skydd för varje del. Använd vanlig testdata, till exempel ett inlägg med tecknet & och två egna testkonton för att kontrollera att varje konto kan ändra sitt eget innehåll. Kontrollera att formuläret hanterar tom text och att klienten visar ett begripligt felmeddelande.
+
+Lämna in en tabell med hot, konsekvens, skydd och testresultat enligt lärarens instruktioner. På en grundläggande nivå beskriver du riskerna och visar att skydden fungerar. Utveckla redovisningen genom att förklara hur sessionskakans inställningar påverkar skyddet och prioritera ett ytterligare skydd för slutprojektet.
 
 ## Läs mer
 

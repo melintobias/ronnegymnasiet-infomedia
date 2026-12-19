@@ -10,6 +10,8 @@ I det här momentet använder du det du har lärt dig i Webbserverprogrammering 
 - [Praktiska uppgifter i SvelteKit och API](uppgifter.md) (uppgift)
 - [Logikblock i Svelte](logikblock.md) (genomgång)
 
+- [Säkerhet i dynamiska webbapplikationer](sakerhet.md) (genomgång)
+
 ## Läs mer
 
 ### Filmer
