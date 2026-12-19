@@ -70,6 +70,7 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
    - Skapa en exempelfil som visar vilka värden som behövs: `cp .env .env.example`. Byt ut lösenorden i exempelfilen mot `byt-mig`.
    - Lägg till raden `.env` i `.gitignore`.
    - Kör `git rm --cached --ignore-unmatch .env`, så att Git slutar spåra filen om den redan är med. Den ligger kvar på din dator.
+   - Ta bort de tre raderna från och med `env_file:` under `node-server` i `docker-compose.yml`. De skickar hela `.env`, även databasens root-lösenord, till webbapplikationen. Behöver din kod ett värde ur `.env` lägger du till just det under `environment`, till exempel `- DB_PASSWORD=${DB_PASSWORD}`.[^env-file]
    - Gör en commit och pusha. Kontrollera på GitHub att `.env` inte finns med.
 4. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås.
    - Skapa `.env` på servern med `cp .env.example .env` och öppna den med `nano .env`. Ange egna lösenord. Skriv `PMA_PORT=127.0.0.1:8080`, så att phpMyAdmin inte kan nås från andra datorer.
@@ -93,6 +94,8 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
 Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).
 
 [^env-git]: Att filen tas bort från Git tar inte bort den ur tidigare commits. Har ett riktigt lösenord hamnat på GitHub måste du byta det. Se 📖 [git rm](https://git-scm.com/docs/git-rm).
+
+[^env-file]: Se 📖 [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/) i Dockers dokumentation.
 
 [^webbserver]: Hur du ansluter till din webbserver beskrivs i [Anslut till webbservern med ssh](../../php/00-introduktion/webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).
 
