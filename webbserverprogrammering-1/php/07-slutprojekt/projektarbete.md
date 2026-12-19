@@ -159,7 +159,7 @@ En webbplats där inloggade användare skriver inlägg och kommenterar varandras
 
 1. Kopiera `.env-rename` till `.env` och fyll i värdena.
 2. Kör `docker compose up -d`.
-3. Skapa databasen och användaren `egytalk` i phpMyAdmin och importera `sql/egytalk.sql`.
+3. Skapa databasen `egytalk` och användaren `egytalk` med lösenordet `12345` i phpMyAdmin. Importera `sql/egytalk.sql`.
 4. Öppna http://localhost.
 
 ## Uppbyggnad
@@ -462,6 +462,7 @@ Har du ingen egen server driftsätter du i en ny mapp på din dator. Då visar d
 2. Klona projektet till en ny mapp, utanför utvecklingsmappen:
 
    ```sh
+   cd ..
    git clone git@github.com:anvandarnamn/slutprojekt.git slutprojekt-produktion
    cd slutprojekt-produktion
    ```

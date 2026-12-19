@@ -474,6 +474,7 @@ Har du ingen egen server driftsätter du i en ny mapp på din dator. Då visar d
 2. Klona projektet till en ny mapp, utanför utvecklingsmappen:
 
    ```sh
+   cd ..
    git clone git@github.com:anvandarnamn/slutprojekt.git slutprojekt-produktion
    cd slutprojekt-produktion
    ```
