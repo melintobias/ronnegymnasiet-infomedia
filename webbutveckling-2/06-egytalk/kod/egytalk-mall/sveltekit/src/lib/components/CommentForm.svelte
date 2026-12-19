@@ -36,7 +36,7 @@
       padding: 5px 15px;
       text-decoration: none;
       color: white;
-      background-color: #42b72a;
+      background-color: #2b7a1b;
       margin-left: 2px;
       flex-grow: 0;
       &:hover {

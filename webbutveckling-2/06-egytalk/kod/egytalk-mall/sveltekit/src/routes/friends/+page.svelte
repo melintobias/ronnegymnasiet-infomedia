@@ -15,6 +15,10 @@
   });
 </script>
 
+<svelte:head>
+  <title>Vänner – EGY Talk</title>
+</svelte:head>
+
 <h1>Vänner</h1>
 <section>
   <Load />

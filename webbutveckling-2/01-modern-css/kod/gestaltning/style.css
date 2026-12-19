@@ -1,0 +1,150 @@
+:root {
+  /* Färger: en blå grundfärg och en orange accent, nästan mitt emot varandra */
+  --color-text: oklch(0.25 0.03 250);
+  --color-surface: oklch(0.97 0.01 250);
+  --color-border: oklch(0.55 0.03 250);
+  --color-primary: oklch(0.45 0.13 250);
+  --color-accent: oklch(0.75 0.15 60);
+
+  /* Avstånd: varje steg är dubbelt så stort som det förra */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+
+  /* Textstorlekar: de tre första ökar med ungefär 25 procent per steg, den fjärde följer fönstrets bredd */
+  --text-1: 1rem;
+  --text-2: 1.25rem;
+  --text-3: 1.563rem;
+  --text-4: clamp(1.953rem, 1.5rem + 2vw, 3.052rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: var(--space-3);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-1);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-2);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--text-4);
+}
+
+h2 {
+  margin-top: var(--space-4);
+  font-size: var(--text-3);
+}
+
+h3 {
+  font-size: var(--text-2);
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.comparison {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+input {
+  display: block;
+  width: 100%;
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  background-color: white;
+  color: inherit;
+  font: inherit;
+}
+
+.flat {
+  label,
+  input,
+  button {
+    margin-top: 0.75rem;
+  }
+
+  label {
+    display: block;
+  }
+}
+
+.grouped {
+  fieldset {
+    margin: 0 0 var(--space-3);
+    border: 0;
+    border-radius: var(--space-2);
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+  }
+
+  legend {
+    float: left;
+    width: 100%;
+    font-weight: bold;
+  }
+
+  label {
+    display: block;
+    clear: both;
+    padding-top: var(--space-2);
+  }
+
+  .primary {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: white;
+  }
+}
+
+.context {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 50rem) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+}
+
+.card-area {
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  border-radius: var(--space-2);
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+
+  @container (min-width: 30rem) {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.card-image {
+  min-height: 7rem;
+  background: linear-gradient(var(--color-primary), var(--color-accent));
+}

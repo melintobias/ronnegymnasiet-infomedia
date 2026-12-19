@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ljud och video</title>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <h1>Ljud och video</h1>
+
+    <h2>Ljudeffekt</h2>
+    <button type="button" id="hit">Spela träffljudet</button>
+    <button type="button" id="mute" aria-pressed="false">Stäng av ljudet</button>
+    <p id="status" role="status"></p>
+
+    <h2>Video med undertexter</h2>
+    <video
+      controls
+      width="550"
+      height="450"
+      poster="fagel.jpg"
+      preload="metadata"
+      style="max-width: 100%; height: auto"
+    >
+      <source src="fagel.webm" type="video/webm" />
+      <source src="fagel.mp4" type="video/mp4" />
+      <track
+        kind="captions"
+        src="fagel.vtt"
+        srclang="sv"
+        label="Svenska"
+        default
+      />
+      <a href="fagel.mp4">Ladda ner filmen om fågelspelet</a>
+    </video>
+  </body>
+</html>

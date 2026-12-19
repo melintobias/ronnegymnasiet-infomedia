@@ -148,7 +148,8 @@ class DbEgyTalk
     */
    function addPost($uid, $postTxt)
    {
-      $postTxt = filter_var($postTxt, FILTER_SANITIZE_SPECIAL_CHARS);
+      // Texten sparas som den är. Svelte kodar den när den visas.
+      $postTxt = trim($postTxt);
 
       try {
          $stmt = $this->db->prepare("INSERT INTO post(uid, post_txt, date) VALUES(:uid, :post, :date)");
@@ -174,7 +175,8 @@ class DbEgyTalk
    function addComment($uid, $pid, $comment)
    {
       $pid = filter_var($pid, FILTER_SANITIZE_NUMBER_INT);
-      $comment = filter_var($comment, FILTER_SANITIZE_SPECIAL_CHARS);
+      // Texten sparas som den är. Svelte kodar den när den visas.
+      $comment = trim($comment);
 
       try {
 
@@ -197,9 +199,10 @@ class DbEgyTalk
     */
    function addUser($fname, $sname, $user, $pwd)
    {
-      $fname = filter_var($fname, FILTER_SANITIZE_SPECIAL_CHARS);
-      $sname = filter_var($sname, FILTER_SANITIZE_SPECIAL_CHARS);
-      $user = filter_var($user, FILTER_SANITIZE_SPECIAL_CHARS);
+      // Texten sparas som den är. Svelte kodar den när den visas.
+      $fname = trim($fname);
+      $sname = trim($sname);
+      $user = trim($user);
       $pwd = password_hash($pwd, PASSWORD_DEFAULT);
 
       try {

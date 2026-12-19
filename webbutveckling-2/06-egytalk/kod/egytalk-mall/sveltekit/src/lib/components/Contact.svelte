@@ -39,7 +39,7 @@
     width: 90%;
     &[type="submit"] {
       color: white;
-      background-color: #42b72a;
+      background-color: #2b7a1b;
       border: none;
       margin: 10px 10px 0 0;
       padding: 0.5rem 1rem;
@@ -47,7 +47,7 @@
       display: inline;
       width: auto;
       &:hover {
-        background-color: green;
+        background-color: darkgreen;
       }
     }
   }
