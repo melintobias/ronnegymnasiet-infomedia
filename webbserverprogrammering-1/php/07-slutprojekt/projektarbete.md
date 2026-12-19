@@ -213,7 +213,7 @@ Samla testfallen i ett testprotokoll, i slutprojektet `docs/testprotokoll.md`:
 | --- | --- | --- | --- | --- |
 | 1 | Logga in med rätt användarnamn och lösenord | Flödet visas | Som förväntat | Ja |
 | 2 | Logga in med fel lösenord | Ett felmeddelande visas | Formuläret visas igen utan felmeddelande | Nej |
-| 3 | Skriv inlägget ”Åka båt på sjön” | Inlägget visas med rätt å, ä och ö | Som förväntat | Ja |
+| 3 | Skriv inlägget ”Åka båt på sjön i kväll” | Inlägget visas med rätt å, ä och ö | Som förväntat | Ja |
 | 4 | Skicka en kommentar med bara mellanslag | Kommentaren sparas inte | Som förväntat | Ja |
 
 När ett test misslyckas rättar du felet och testar igen. Behåll det första resultatet och lägg till en rad med det nya, så att protokollet visar vad du har åtgärdat:

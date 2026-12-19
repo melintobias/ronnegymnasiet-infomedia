@@ -214,7 +214,7 @@ Samla testfallen i ett testprotokoll, i slutprojektet `docs/testprotokoll.md`:
 | --- | --- | --- | --- | --- |
 | 1 | Logga in med rätt användarnamn och lösenord | Flödet visas | Som förväntat | Ja |
 | 2 | Logga in med fel lösenord | Ett felmeddelande visas | Formuläret visas igen utan felmeddelande | Nej |
-| 3 | Skriv inlägget ”Åka båt på sjön” | Inlägget visas med rätt å, ä och ö | Som förväntat | Ja |
+| 3 | Skriv inlägget ”Åka båt på sjön i kväll” | Inlägget visas med rätt å, ä och ö | Som förväntat | Ja |
 | 4 | Skicka en kommentar med bara mellanslag | Kommentaren sparas inte | Som förväntat | Ja |
 
 När ett test misslyckas rättar du felet och testar igen. Behåll det första resultatet och lägg till en rad med det nya, så att protokollet visar vad du har åtgärdat:
@@ -349,7 +349,17 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
 
    Saknas en variabel används värdet efter `||`. Byt ut `egytalk` mot namnen i ditt projekt.
 
-   Bygger ditt projekt på docker-node-mysql-basic ändrar du också `DB_NAME`, `DB_USER` och `DB_PASSWORD` i `.env` till projektets databas och databaskonto. I mallen står annars `webbserver_db` och `root`. Kör sedan `docker compose up -d`, så att ändringen börjar gälla.
+   Bygger ditt projekt på docker-node-mysql-basic ändrar du också `DB_NAME`, `DB_USER` och `DB_PASSWORD` i `.env` till projektets databas och databaskonto. I mallen står annars `webbserver_db` och `root`. Ta också bort `env_file` under `node-server` i `docker-compose.yml`, om du inte gjorde det i [introduktionen](../00-introduktion/uppgifter.md#uppgift-4-git-github-och-produktionsflöde-te), och lägg till de värden som Node.js behöver under `environment`:
+
+   ```yaml
+   environment:
+     - TZ=Europe/Stockholm
+     - DB_NAME=${DB_NAME}
+     - DB_USER=${DB_USER}
+     - DB_PASSWORD=${DB_PASSWORD}
+   ```
+
+   Kör sedan `docker compose up -d`, så att ändringarna börjar gälla.
 
 2. **Sluta spåra `.env`.** Filen innehåller lösenorden och ska inte finnas i Git. Mallen skickar med den för att vara lätt att starta. Skapa exempelfilen `.env.example` i rotmappen, så att den visar vilka värden som behövs. Skriv inga riktiga lösenord där:
 
