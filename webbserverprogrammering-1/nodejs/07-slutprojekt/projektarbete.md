@@ -272,7 +272,8 @@ export function kontrolleraInlagg(text) {
   if (rensadText === '') {
     return 'Skriv något i inlägget.';
   }
-  if (rensadText.length > 500) {
+  // [...rensadText] delar upp texten i tecken. length räknar annars de flesta emojier som två.
+  if ([...rensadText].length > 500) {
     return 'Inlägget får ha högst 500 tecken.';
   }
 
@@ -299,6 +300,10 @@ test('bara mellanslag', () => {
 
 test('500 tecken', () => {
   assert.equal(kontrolleraInlagg('Å'.repeat(500)), '');
+});
+
+test('500 emojier', () => {
+  assert.equal(kontrolleraInlagg('😀'.repeat(500)), '');
 });
 
 test('501 tecken', () => {
@@ -431,7 +436,7 @@ Läser du TE3INF driftsätter du i första hand på din egen server. Anslut till
 
    Ange `PORT=80` om projektet är det enda på servern. Kör du flera projekt behöver vart och ett en egen port; se [Flera webbapplikationer på en server](../../php/00-introduktion/webbserver-konfiguration.md#flera-webbapplikationer-på-en-server). Ersätt varje `byt-mig` med ett eget slumpat värde. Kommandot `openssl rand -hex 32` skapar ett.
 
-3. Kör servern redan ett projekt från samma mall, till exempel från moment 0? Gå till det projektets mapp och stoppa det med `docker compose down`. Mallen ger containrarna fasta namn, så projekten kan inte köras samtidigt. Vill du köra båda tar du bort raderna med `container_name` i `docker-compose.yml`.
+3. Kör servern redan ett projekt från samma mall, till exempel från moment 0? Gå till det projektets mapp, stoppa det med `docker compose down` och gå sedan tillbaka till slutprojektets mapp. Mallen ger containrarna fasta namn, så projekten kan inte köras samtidigt. Vill du köra båda tar du bort raderna med `container_name` i `docker-compose.yml`.
 
    Starta webbplatsen med båda Compose-filerna:
 

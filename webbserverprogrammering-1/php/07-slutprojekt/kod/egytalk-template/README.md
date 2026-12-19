@@ -2,7 +2,7 @@
 
 Startmall till [Slutprojekt](../../slutprojekt.md) i moment 7. Mallen bygger på 💻 [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
 
-EGY Talk är ett litet socialt nätverk. Mallen har layout, inloggningsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
+EGY Talk är ett litet socialt nätverk. Mallen har layout, registreringsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
 
 ## Kör mallen
 
@@ -15,10 +15,10 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 
 ## Filer
 
-- `www/public/index.php` är startsidan. Den visar inloggningsformuläret för den som inte är inloggad.
+- `www/public/index.php` är startsidan. Den visar registreringsformuläret för den som inte är inloggad. Inloggningssidan, till exempel `login.php`, skapar du själv och länkar till från knappen **Logga in**.
 - `www/public/flow/index.php` ska visa flödet för den som är inloggad.
 - `www/public/controller/ctrlFunctions.php` har funktioner för inloggning, inlägg och utloggning.
-- `www/inc/` har sidhuvud, meny, sidfot, inloggningsformulär och en databasanslutning.
+- `www/inc/` har sidhuvud, meny, sidfot, registreringsformulär och en databasanslutning.
 - `www/model/dbFunctions.php` hämtar data med funktioner.
 - `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet.
 - `www/public/css/` och `www/public/images/` ger sidan dess utseende. `style.css` är kompilerad från `style.scss`.
