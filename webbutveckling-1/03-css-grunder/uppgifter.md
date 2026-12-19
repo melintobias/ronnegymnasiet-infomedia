@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [css, lådmodellen, selektorer, validering]
 licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om grunderna i CSS
 
-_Webbutveckling 1 · Moment 3 · CSS-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 3 · CSS-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
@@ -35,6 +35,8 @@ Använd [genomgången](css-grunder.md) och svara med egna ord.
 6. Vad är en pseudoklass? Ge ett exempel.
 7. Beskriv kortfattat hur `position` med värdena `static`, `relative`, `absolute` och `sticky` påverkar var ett element hamnar.
 8. Förklara skillnaden mellan block- och inlineelement.
+9. Vad är kontrast och vilken kontrast behöver vanlig text enligt WCAG på nivå AA? Ge ett exempel på när färg inte räcker för att förmedla information.
+10. Välj en webbplats och visa hur den använder två av layoutprinciperna hierarki, närhet, linjering, upprepning och balans.
 
 ## Praktisk uppgift
 
@@ -43,9 +45,16 @@ Skapa en enkel webbplats som visar att du behärskar grunderna i CSS. Webbplatse
 - Webbplatsen har en enhetlig struktur och handlar om ett ämne du väljer själv, gärna samma som i förra momentet.
 - Stilmallen använder flera av de CSS-regler som genomgången tar upp.
 - CSS-koden ligger i en extern stilmall, skild från HTML-filerna.
+- Webbplatsen har högst två typsnitt och ett [färgschema](css-grunder.md#välj-typsnitt-färger-och-layout) med bakgrunds-, text- och accentfärg i CSS-variabler. Texten har tillräcklig kontrast.
 - Webbplatsen har en egen favicon, till exempel `favicon.ico`.
 - Webbplatsen fungerar i olika webbläsare.
 - HTML-koden går igenom 🌐 [Nu Html Checker](https://validator.w3.org/nu/) och CSS-koden går igenom 🌐 [W3C:s CSS-validering](https://jigsaw.w3.org/css-validator/) utan fel.
+
+Skriv också en kort motivering till formgivningen och lämna in den med webbplatsen.
+
+1. Ange vilka typsnitt och färger du har valt, kontrasten mellan text och bakgrund och vilka layoutprinciper du har använt.
+2. **C-nivå.** Förklara hur valen passar webbplatsens syfte och dem som ska använda den.
+3. **A-nivå.** Jämför med ett alternativ som du har provat och motivera varför din lösning fungerar bättre för användarna.
 
 Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett eller flera automatiserade tester.
 
