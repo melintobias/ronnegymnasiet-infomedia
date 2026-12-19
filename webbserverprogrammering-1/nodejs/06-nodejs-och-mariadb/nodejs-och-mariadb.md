@@ -46,13 +46,31 @@ Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://githu
 | `www/server.js` | Startar Express, ställer in middleware (`express.urlencoded`, `express-session`, EJS) och kopplar in routes. |
 | `www/models/db.js` | Skapar och exporterar anslutningspoolen till MariaDB. |
 | `www/models/worldModel.js` och `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
-| `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:t i MVC). |
+| `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:et i MVC). |
 | `www/views/` | EJS-mallar och delmallar (_partials_) som skapar HTML till webbläsaren (vyn i MVC). |
 
 `package.json` i mallen innehåller `"type": "module"`, så du kan använda `import` och `export`. Mallen har redan paketen `mysql2` och `express-session`. Om du inte installerade bcrypt i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt) gör du det nu:[^npm]
 
 ```bash
 docker compose exec node-server npm install bcrypt
+```
+
+I grundmallen bevakar Nodemon bara `server.js`, `views` och `public`. Lägg till mapparna för modeller och routes i `www/nodemon.json`, så att servern startar om även när du ändrar i dem:
+
+```json
+"watch": [
+  "server.js",
+  "models",
+  "routes",
+  "views",
+  "public"
+],
+```
+
+Skapa mapparna `www/models` och `www/routes` och starta om servern, så att ändringen börjar gälla:
+
+```bash
+docker compose restart node-server
 ```
 
 Exempel som du bör testa själv är markerade med 🛠️.
@@ -506,9 +524,21 @@ app.post('/comment', async (req, res) => {
 
   const { pid, comment } = req.body;
 
+  if (!Number.isInteger(Number(pid))) {
+    return res.status(400).send('Ogiltigt inlägg.');
+  }
+
   if (comment?.trim()) {
-    const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
-    await pool.execute(sql, [pid, req.session.uid, comment.trim()]);
+    try {
+      const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
+      await pool.execute(sql, [pid, req.session.uid, comment.trim()]);
+    } catch (err) {
+      // Inlägget finns inte (främmande nyckel)
+      if (err.code === 'ER_NO_REFERENCED_ROW_2') {
+        return res.status(400).send('Inlägget finns inte.');
+      }
+      throw err;
+    }
   }
 
   res.redirect('/');
@@ -945,7 +975,7 @@ import apiRoutes from './routes/apiRoutes.js';
 app.use('/api', apiRoutes);
 ```
 
-Routern ersätter routerna för `/api/posts` i `server.js` från avsnittet om CRUD. Ta bort dem därifrån, annars är det de som svarar, eftersom Express använder den route som registrerades först.
+Routern ersätter `GET /api/posts` i `server.js` från avsnittet om CRUD. Ta bort den routen därifrån, annars är det den som svarar, eftersom Express använder den route som registrerades först. De övriga CRUD-routerna kan ligga kvar i `server.js`.
 
 > [!NOTE]
 > När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningen `credentials: true`.
@@ -1049,7 +1079,7 @@ Funktionen `getUserFromUid(uid)` skriver du själv i modellen i uppgift 8. Serve
 
 ### Skydda API:er som kräver inloggning
 
-Skydda alla API:er där användaren måste vara inloggad för att läsa eller ändra data. Du kan utgå från den här mallen:
+Skydda alla API:er där användaren måste vara inloggad för att läsa eller ändra data. Du kan utgå från den här mallen. Den svarar med statuskoden 401 om användaren inte är inloggad:
 
 **www/routes/apiRoutes.js**
 
@@ -1060,16 +1090,18 @@ router.get('/exempel', async (req, res) => {
     userdata: null
   };
 
-  if (req.session.uid) {
-    response.auth = true;
-    // Hämta data från modellen och lägg den i response.userdata
+  if (!req.session.uid) {
+    return res.status(401).json(response);
   }
+
+  response.auth = true;
+  // Hämta data från modellen och lägg den i response.userdata
 
   res.json(response);
 });
 ```
 
-Så här blir en skyddad variant av API:t som returnerar alla inlägg (`GET /api/posts`). Ersätt den tidigare routen med den. Express använder den första route som matchar, så om båda finns kvar är inläggen fortfarande oskyddade:
+Så här blir en skyddad variant av API:et som returnerar alla inlägg (`GET /api/posts`). Ersätt den tidigare routen med den. Express använder den första route som matchar, så om båda finns kvar är inläggen fortfarande oskyddade:
 
 ```js
 router.get('/posts', async (req, res) => {
@@ -1078,10 +1110,12 @@ router.get('/posts', async (req, res) => {
     userdata: null
   };
 
-  if (req.session.uid) {
-    response.auth = true;
-    response.userdata = await getAllPosts();
+  if (!req.session.uid) {
+    return res.status(401).json(response);
   }
+
+  response.auth = true;
+  response.userdata = await getAllPosts();
 
   res.json(response);
 });
