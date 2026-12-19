@@ -55,7 +55,7 @@ flowchart TD
 
 ## Ljud och video
 
-Ljud gör ett spel tydligare och roligare, och en film kan visa hur det fungerar. Båda måste gå att använda även för den som inte hör eller inte vill ha ljud. 💻 [Exemplet om ljud och video](kod/ljud-och-video/index.html) visar båda delarna. Undertexterna i exemplet kräver en lokal webbserver, till exempel tillägget Live Server i VS Code. Chrome läser dem inte om du öppnar filen direkt.
+Ljud gör ett spel tydligare och roligare, och en film kan visa hur det fungerar. Båda måste gå att använda även för den som inte hör eller inte vill ha ljud. 💻 [Exemplet om ljud och video](kod/ljud-och-video/index.html) visar båda delarna. Undertexterna i exemplet kräver en lokal webbserver, till exempel tillägget Live Server i VS Code. Starta servern i katalogen `kod/` eller högre upp så att den även kan läsa ljudfilen i `film-43/`. Chrome läser undertexterna inte om du öppnar filen direkt.
 
 ### Ljudeffekter
 
