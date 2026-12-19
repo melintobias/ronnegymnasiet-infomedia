@@ -1,6 +1,6 @@
 # Webbserverprogrammering 1
 
-_Webbserverprogrammering 1 · Planering · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Planering · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Du bygger dynamiska webbplatser med MariaDB och antingen PHP i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 
@@ -19,8 +19,8 @@ Planeringen gäller TE3INF läsåret 2026–2027 och beskriver kursen med PHP. P
 | 47–49 | **[Moment 5 · Databashantering](php/05-databashantering/README.md)**<br>[Databashantering](php/05-databashantering/databashantering.md) med MariaDB<br>[Förmågor och innehåll](php/05-databashantering/formagor-och-innehall.md)<br>[Uppgifter att redovisa](php/05-databashantering/uppgifter.md)<br>Prov: Grundläggande SQL | 🎞️ [M 5.1 Databashantering, grunderna](https://youtu.be/__tbk7y6rE0)<br>🎞️ [M 5.2 Introduktion till phpMyAdmin och import av worldDB](https://youtu.be/FOcIgbQ2KZ0)<br>🎞️ [M 5.3 Skapa databaser, tabeller och relationer](https://youtu.be/dlwscY4E0UE)<br>🎞️ [M 5.4 SQL, grunder](https://youtu.be/C14NTSgiZlE)<br>🎞️⭐ [M 5.5 SQL JOIN, fördjupning](https://youtu.be/NllXKmCya14) |
 | 50–51 | **[Moment 6 · PHP och MySQL](php/06-php-och-mysql/README.md)**<br>[PHP och MySQL](php/06-php-och-mysql/php-och-mysql.md)<br>[Uppgifter att redovisa](php/06-php-och-mysql/uppgifter.md)<br>[Förmågor och innehåll](php/06-php-och-mysql/formagor-och-innehall.md)<br>Valfri fördjupning för drivna elever: ⭐ [API med Express](../extra/api-med-express/README.md) med Node.js eller ⭐ [API med Flask](../extra/api-med-flask/README.md) med Python | 🎞️ [M 6.1 PHP och MySQL, Grunder](https://youtu.be/HPXwn8c92gs)<br>🎞️ [M 6.2 Interaktivitet +SQL-injektioner](https://youtu.be/Yh7wXsVPom4)<br>🎞️ [M 6.3 Lägg till användare via formulär](https://youtu.be/LC7YxFc3hMA)<br>🎞️ [M 6.4 Inloggning med PHP och MySQL](https://youtu.be/pWHLqNrqwN4)<br>🎞️ [M 6.5 API:er med PHP](https://youtu.be/w7F3uV-SnmU)<br>🎞️ [M 6.6 MVC och separation av logik, Del 1](https://youtu.be/apAzKrlfaJI)<br>🎞️ [M 6.7 MVC och separation av logik, Del 2](https://youtu.be/D0YSZ1j3Uh0) |
 | 52–1 | *Jullov* |  |
-| 02–03 | **[Moment 6 · PHP och MySQL](php/06-php-och-mysql/README.md)**<br>Se planering före jullovet |  |
-| 04–07 | **[Moment 7 · Slutprojekt](php/07-slutprojekt/README.md)**<br>[Uppgift att redovisa](php/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](php/07-slutprojekt/formagor-och-innehall.md)<br>💻 [Startmall för EGY Talk](php/07-slutprojekt/kod/egytalk-template/README.md) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
+| 02–03 | **[Moment 6 · PHP och MySQL](php/06-php-och-mysql/README.md)**<br>Se planering före jullovet<br>Läs om att planera, dokumentera och testa i [Projektarbete](php/07-slutprojekt/projektarbete.md)<br>Muntlig redovisning av moment 3, 5 och 6, senast vecka 03 |  |
+| 04–07 | **[Moment 7 · Slutprojekt](php/07-slutprojekt/README.md)**<br>Krävs för betygen C och A.<br>[Uppgift att redovisa](php/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](php/07-slutprojekt/formagor-och-innehall.md)<br>Vecka 04: projektplan<br>Vecka 04–06: kodning och testning<br>Vecka 07: driftsättning, utvärdering och redovisning<br>💻 [Startmall för EGY Talk](php/07-slutprojekt/kod/egytalk-template/README.md) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* |  |
 
 Efter moment 7 går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
