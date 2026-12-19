@@ -13,7 +13,7 @@ public final class ScoreStatistics {
      * @return medelvärdet med decimaler
      */
     public static double getAverage(int[] scores) {
-        int sum = 0;
+        long sum = 0;
         for (int score : scores) {
             sum += score;
         }
