@@ -4,7 +4,7 @@ kurs: webbutveckling-1
 moment: 08-lagar-och-bestammelser
 typ: uppgift
 författare:
-  - namn: Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik, vårterminen 2021
+  - namn: Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik (vårterminen 2021)
     roll: original
   - namn: Tobias Melin
     github: melintobias
@@ -26,7 +26,7 @@ taggar: [gdpr, ipred, upphovsrätt, licenser]
 
 # Uppgifter om lagar, bestämmelser och etik
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Uppgift · Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik, vårterminen 2021 och [Tobias Melin](https://github.com/melintobias)_
+_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Uppgift · Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik (vårterminen 2021) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med egna ord och ange vilka artiklar, paragrafer eller licensvillkor du stödjer svaret på. När en fråga ber dig resonera, visa hur svaret påverkas om en omständighet ändras.
 
