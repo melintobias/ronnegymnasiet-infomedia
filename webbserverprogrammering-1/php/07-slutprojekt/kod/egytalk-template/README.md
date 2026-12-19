@@ -2,23 +2,24 @@
 
 Startmall till [Slutprojekt](../../slutprojekt.md) i moment 7. Mallen bygger på 💻 [Henrik Bygrens egytalk-template](https://github.com/ByHe/egytalk-template/tree/10de52b389bfdd8f04d74c2b396d191f74b29a15).
 
-EGY Talk är ett litet socialt nätverk. Mallen har layout, inloggningsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
+EGY Talk är ett litet socialt nätverk. Mallen har layout, registreringsformulär och en del av databaskoden. Resten skriver du själv där det står `// Egen kod!`.
 
 ## Kör mallen
 
 1. Hämta 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x); se [Introduktion till PHP och Docker](../../../00-introduktion/php-och-docker.md).
 2. Kopiera mapparna `inc`, `model` och `public` i `www` här till `www` i docker-lemp-v-2.x. Ersätt den befintliga `www/public/index.php`.
-3. Skapa databasen `egytalk` med tabellerna `user`, `post` och `comment` enligt [uppgifterna i moment 5](../../../05-databashantering/uppgifter.md). Skapa en användare `egytalk` med lösenordet `12345` och rättigheter till databasen, eller ändra uppgifterna i `www/inc/db.inc.php`, `www/model/dbFunctions.php` och `www/model/DbEgyTalk.php`.
-4. Starta webbservern med `docker compose up -d` och öppna <http://localhost>.
+3. Starta miljön med `docker compose up -d`. Första starten kan ta några minuter.
+4. Öppna phpMyAdmin på <http://localhost/pma/>. Skapa databasen `egytalk` med tabellerna `user`, `post` och `comment` enligt [uppgifterna i moment 5](../../../05-databashantering/uppgifter.md). Skapa en användare `egytalk` med lösenordet `12345` och rättigheter till databasen, eller ändra uppgifterna i `www/inc/db.inc.php`, `www/model/dbFunctions.php` och `www/model/DbEgyTalk.php`.
+5. Öppna webbplatsen på <http://localhost>.
 
 Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten, så att ingen kan anropa dem direkt i webbläsaren.
 
 ## Filer
 
-- `www/public/index.php` är startsidan. Den visar inloggningsformuläret för den som inte är inloggad.
+- `www/public/index.php` är startsidan. Den visar registreringsformuläret för den som inte är inloggad. Inloggningssidan, till exempel `login.php`, skapar du själv och länkar till från knappen **Logga in**.
 - `www/public/flow/index.php` ska visa flödet för den som är inloggad.
 - `www/public/controller/ctrlFunctions.php` har funktioner för inloggning, inlägg och utloggning.
-- `www/inc/` har sidhuvud, meny, sidfot, inloggningsformulär och en databasanslutning.
+- `www/inc/` har sidhuvud, meny, sidfot, registreringsformulär och en databasanslutning.
 - `www/model/dbFunctions.php` hämtar data med funktioner.
 - `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet.
 - `www/public/css/` och `www/public/images/` ger sidan dess utseende. `style.css` är kompilerad från `style.scss`.
@@ -33,6 +34,7 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 - Inloggningen byter sessions-id med `session_regenerate_id(true)`, som skyddar mot sessionsfixering.[^fixation]
 - Inmatning saneras inte längre när den sparas. Koda i stället texten med `htmlspecialchars()` när du skriver ut den.[^escape]
 - Inläggen hämtas med `JOIN ... ON` och sorteras med det senaste först. Tidigare användes `NATURAL JOIN` och äldst först.
+- Databaslösenordet läses från miljövariabeln `DB_PASSWORD` när den finns, och är annars `12345`. Då behöver produktionens lösenord inte stå i koden; se [Driftsätt webbplatsen](../../projektarbete.md#driftsätt-webbplatsen).
 - Klockslaget för ett nytt inlägg sätts av databasen med `NOW()`. Tidigare angav koden timmen med `h`, alltså 1–12 utan fm/em.
 
 [^utf8mb4]: MariaDB:s `utf8` är ett alias för `utf8mb3`, som bara klarar tecken på högst tre byte och därför inte till exempel emojier. Se 📖 [Unicode](https://mariadb.com/docs/server/reference/data-types/string-data-types/character-sets/unicode) i MariaDB:s dokumentation.

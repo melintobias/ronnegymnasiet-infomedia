@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, docker, include, git]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i introduktionen med Node.js
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introduktion till Node.js och Docker](nodejs-och-docker.md) innan du börjar.
 
@@ -66,8 +66,19 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
 
 1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
 2. Skapa ett lokalt Git-repo i VS Code för ditt Docker-projekt, baserat på 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic), och koppla det till `wsp-m0`.
-3. Klona projektet till din webbserver. Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
-4. Skapa en utvecklingsgren med namnet `dev`:
+3. Håll lösenorden utanför Git. Mallen skickar med filen `.env` för att vara lätt att starta, men i ett riktigt projekt innehåller den hemliga lösenord.[^env-git]
+   - Skapa en exempelfil som visar vilka värden som behövs: `cp .env .env.example`. Byt ut lösenorden i exempelfilen mot `byt-mig`.
+   - Lägg till raden `.env` i `.gitignore`.
+   - Kör `git rm --cached --ignore-unmatch .env`, så att Git slutar spåra filen om den redan är med. Den ligger kvar på din dator.
+   - Ta bort de tre raderna från och med `env_file:` under `node-server` i `docker-compose.yml`. De skickar hela `.env`, även databasens root-lösenord, till webbapplikationen. Behöver din kod ett värde ur `.env` lägger du till just det under `environment`, till exempel `- DB_PASSWORD=${DB_PASSWORD}`.[^env-file]
+   - Gör en commit och pusha. Kontrollera på GitHub att `.env` inte finns med.
+4. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås.
+   - Skapa `.env` på servern med `cp .env.example .env` och öppna den med `nano .env`. Ange egna lösenord. Skriv `PORT=80`, eller den port som skolan anvisar, så att webbplatsen kan nås från andra datorer. Skriv `PMA_PORT=127.0.0.1:8080`, så att phpMyAdmin inte kan nås från andra datorer.
+   - Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
+   - Om projektet använder en databas, ge applikationen ett eget databaskonto. Använd påhittade uppgifter så länge webbplatsen använder HTTP.
+
+   Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i moment 7.
+5. Skapa en utvecklingsgren med namnet `dev`:
 
    ```sh
    git switch -c dev
@@ -75,11 +86,17 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
 
    All vidareutveckling sker nu i grenen `dev`. Ladda upp grenen till GitHub med `git push -u origin dev`.
 
-5. När du vill uppdatera den publika webbplatsen:
+6. När du vill uppdatera den publika webbplatsen:
    - Byt tillbaka till `main` med `git switch main` och slå samman med `dev` med `git merge dev`.
    - Ladda upp ändringarna till GitHub med `git push`.
    - Hämta den nya versionen till webbservern med `git pull` och kontrollera i webbläsaren att ändringarna syns.
 
 Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).
+
+[^env-git]: Att filen tas bort från Git tar inte bort den ur tidigare commits. Har ett riktigt lösenord hamnat på GitHub måste du byta det. Se 📖 [git rm](https://git-scm.com/docs/git-rm).
+
+[^env-file]: Se 📖 [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/) i Dockers dokumentation.
+
+[^webbserver]: Hur du ansluter till din webbserver beskrivs i [Anslut till webbservern med ssh](../../php/00-introduktion/webbserver-konfiguration.md#anslut-till-webbservern-med-ssh).
 
 [^escape]: `<%= namn %>` HTML-kodar namnet, så att HTML eller JavaScript som någon skriver i fältet visas som text i stället för att köras. `<%- %>` skriver ut värdet utan HTML-kodning och ska bara användas för innehåll du litar på, som mallar med `include()`. Se 📖 [EJS-taggar](https://ejs.co/#docs).

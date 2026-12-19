@@ -6,7 +6,6 @@
 class DbEgyTalk
 {
     private const DB_USER = 'egytalk';
-    private const DB_PASSWORD = '12345';
     private const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp-v-2.x
     private const DB_NAME = 'egytalk';
 
@@ -16,7 +15,8 @@ class DbEgyTalk
     public function __construct()
     {
         $dsn = 'mysql:host=' . self::DB_HOST . ';dbname=' . self::DB_NAME . ';charset=utf8mb4';
-        $this->db = new PDO($dsn, self::DB_USER, self::DB_PASSWORD);
+        $password = getenv('DB_PASSWORD') ?: '12345'; // Läses från miljön i produktion
+        $this->db = new PDO($dsn, self::DB_USER, $password);
     }
 
     /**

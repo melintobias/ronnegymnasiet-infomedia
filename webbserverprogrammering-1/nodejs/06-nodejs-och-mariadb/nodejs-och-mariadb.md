@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, mysql2, mariadb, sql-injektion, sessioner, api, json, crud, mvc]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I det här momentet kopplar du webbservern i Node.js och Express till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen i början är avskalade så att du kan fokusera på det viktigaste i varje steg. När du bygger en större webbplats, som slutprojektet EGY Talk, delar du upp koden i moduler enligt MVC.
 
@@ -33,6 +33,7 @@ Du kommer att
 
 - skapa en återanvändbar databasanslutning med en anslutningspool
 - hämta och söka efter data i databasen `world` och visa resultatet i EJS-vyer
+- lägga databaskoden i en egen modul
 - registrera användare med hashade lösenord i databasen `egytalk`
 - bygga inloggning med sessioner och visa och spara inlägg och kommentarer
 - skapa REST API:er som svarar med JSON
@@ -44,7 +45,7 @@ Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://githu
 |---|---|
 | `www/server.js` | Startar Express, ställer in middleware (`express.urlencoded`, `express-session`, EJS) och kopplar in routes. |
 | `www/models/db.js` | Skapar och exporterar anslutningspoolen till MariaDB. |
-| `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
+| `www/models/worldModel.js` och `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
 | `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:t i MVC). |
 | `www/views/` | EJS-mallar och delmallar (_partials_) som skapar HTML till webbläsaren (vyn i MVC). |
 
@@ -97,7 +98,9 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
+app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.get('/countries', async (req, res) => {
   // SQL-frågan
@@ -109,7 +112,13 @@ app.get('/countries', async (req, res) => {
   // Skickar resultatet till mallen views/countries.ejs
   res.render('countries', { countries: rows });
 });
+
+app.listen(3000, () => {
+  console.log('Servern lyssnar på port 3000');
+});
 ```
+
+De routes som visas i de följande exemplen lägger du före `app.listen()`.
 
 Så fungerar koden:
 
@@ -198,6 +207,58 @@ app.post('/search', async (req, res) => {
 ```
 
 Om användaren skriver `Sw` skickas strängen `Sw%` som värde till platshållaren. Om frågan har flera `?` ersätts de i samma ordning som värdena står i arrayen.
+
+### Lägg databaskoden i en egen fil 🛠️
+
+I exemplet ligger SQL-frågan direkt i routen. Behöver en annan route samma sökning måste du kopiera frågan, och ändras tabellen måste du rätta på flera ställen. Därför samlar du databaskoden i egna moduler och anropar den med funktioner.
+
+Skapa modulen `worldModel.js` i `www/models` och lägg frågan i en funktion där.
+
+**www/models/worldModel.js**
+
+```js
+import { pool } from './db.js';
+
+/**
+ * Hämtar länder vars namn börjar på en viss text.
+ * @param {string} name Början av landets namn
+ * @returns {Promise<Array>} Ländernas namn och antal invånare
+ */
+export async function getCountriesByName(name) {
+  const sql = 'SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
+  const [rows] = await pool.execute(sql, [`${name}%`]);
+  return rows;
+}
+```
+
+Importera funktionen överst i `server.js` och ändra routen så att den anropar funktionen.
+
+**www/server.js**
+
+```js
+import { getCountriesByName } from './models/worldModel.js';
+
+// Tar emot sökningen och anropar modellen (POST)
+app.post('/search', async (req, res) => {
+  const country = req.body.country?.trim() || '';
+  const countries = await getCountriesByName(country);
+
+  res.render('search', { countries, searchWord: country });
+});
+```
+
+Nu har filerna olika ansvar:
+
+| Fil | Ansvar |
+| --- | --- |
+| `www/models/db.js` | Ansluter till databasen. |
+| `www/models/worldModel.js` | Kör SQL-frågor och returnerar data, men skapar ingen HTML. |
+| `www/server.js` | Tar emot sökordet, anropar funktionen och väljer vy. Routen innehåller ingen SQL. |
+| `www/views/search.ejs` | Visar resultatet. |
+
+Att hålla isär olika slags logik kallas _separation av logik_ och gör koden lättare att ändra, testa och återanvända. Modulen i `www/models` motsvarar modellen i _Model-View-Controller_ (MVC), ett vanligt sätt att bygga upp webbapplikationer. Slutet av genomgången visar ⭐ [MVC](#renodlad-back-end-med-mvc-fördjupning) i sin helhet.
+
+De följande exemplen har SQL-frågorna direkt i `server.js` för att vara korta. Lägg dem i funktioner när du bygger en egen webbplats.
 
 ### Lägga till data i en tabell
 
@@ -530,6 +591,8 @@ sequenceDiagram
 ### API:er i Express 🛠️
 
 I Express är det enkelt att skapa JSON-API:er. `res.json(data)` gör om objekt och arrayer till JSON och sätter rubriken `Content-Type: application/json; charset=utf-8`.
+
+De två första exemplen hämtar länder ur databasen `world`. Ändrade du `www/models/db.js` till `egytalk` byter du tillbaka databas, användare och lösenord till `world` medan du provar dem. CRUD-exemplen längre ned använder `egytalk` igen.
 
 **www/server.js**
 
@@ -933,16 +996,19 @@ export async function auth(username, password) {
 
 `import`-raderna ska stå överst i filen, och raden som importerar `pool` finns redan där.
 
-Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`.
+Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`. Vid en ny inloggning sparar den samma uppgifter i sessionen som `POST /login`, eftersom startsidan använder dem.
+
+Ändra först raden som importerar modellfunktionerna:
 
 **www/routes/apiRoutes.js**
 
 ```js
-import express from 'express';
 import { auth, getUserFromUid, getAllPosts } from '../models/egytalkModel.js';
+```
 
-const router = express.Router();
+Lägg sedan till routen före `export default router;`:
 
+```js
 // POST /api/auth – loggar in användaren eller kontrollerar en aktiv session
 router.post('/auth', async (req, res) => {
   const response = {
@@ -954,6 +1020,11 @@ router.post('/auth', async (req, res) => {
   // Om användaren redan är inloggad hämtas uppgifterna med sessionens uid
   if (req.session.uid) {
     user = await getUserFromUid(req.session.uid);
+    if (user) {
+      response.auth = true;
+      response.userdata = user;
+      return res.json(response);
+    }
   } else if (req.body.userName && req.body.password) {
     user = await auth(req.body.userName, req.body.password);
   }
@@ -962,6 +1033,8 @@ router.post('/auth', async (req, res) => {
     return req.session.regenerate((err) => {
       if (err) return res.status(500).json({ error: 'Sessionsfel' });
       req.session.uid = user.uid;
+      req.session.username = user.username;
+      req.session.name = `${user.firstname} ${user.surname}`;
       response.auth = true;
       response.userdata = user;
       res.json(response);
@@ -996,7 +1069,7 @@ router.get('/exempel', async (req, res) => {
 });
 ```
 
-Så här blir en skyddad variant av API:t som returnerar alla inlägg (`GET /api/posts`):
+Så här blir en skyddad variant av API:t som returnerar alla inlägg (`GET /api/posts`). Ersätt den tidigare routen med den. Express använder den första route som matchar, så om båda finns kvar är inläggen fortfarande oskyddade:
 
 ```js
 router.get('/posts', async (req, res) => {
