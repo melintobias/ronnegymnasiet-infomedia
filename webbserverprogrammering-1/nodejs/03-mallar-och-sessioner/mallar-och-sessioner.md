@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, partials, routing, sessioner, express-session, inloggning, filhantering, json]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Länka in sidor i en färdig mall
 
@@ -380,8 +380,9 @@ app.get('/klotter', async (req, res) => {
 });
 
 app.post('/klotter', async (req, res) => {
-  const name = (req.body.name || '').trim();
-  const message = (req.body.message || '').trim();
+  // Tomma strängar om fälten saknas eller inte är text
+  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+  const message = typeof req.body.message === 'string' ? req.body.message.trim() : '';
   if (name && message) {
     const messages = await readMessages();
     messages.push({
