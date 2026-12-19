@@ -456,7 +456,7 @@ Servern använder HTTP, så logga bara in med påhittade uppgifter. Riktiga inlo
 
 ### Alternativ 2: produktionslik miljö på datorn
 
-Har du ingen egen server driftsätter du i en ny mapp på din dator. Då visar du att webbplatsen går att installera från GitHub och att den fungerar med produktionens inställningar.
+Har du ingen egen server driftsätter du i en ny mapp på din dator. Då visar du att webbplatsen går att installera från GitHub och att den fungerar med produktionens inställningar. Använder du Windows kör du kommandona i Git Bash eller WSL. Filen `.env` kan du redigera i VS Code i stället för med `nano`.
 
 1. Stoppa utvecklingsmiljön med `docker compose down` i projektets mapp. Mallen ger containrarna fasta namn, så bara ett projekt kan köras åt gången.
 2. Klona projektet till en ny mapp, utanför utvecklingsmappen:
@@ -487,7 +487,7 @@ Gå igenom checklistan när webbplatsen är igång. Spara den ifylld som `docs/d
 - [ ] Startsidan visas, och det går att logga in.
 - [ ] Ett nytt inlägg finns kvar efter `docker compose restart`.
 - [ ] `/pma/` visar inte phpMyAdmin.
-- [ ] `docker compose exec php php -r 'var_dump(ini_get("display_errors"));'` visar inte `"1"`.
+- [ ] `docker compose exec php php -r "var_dump(ini_get('display_errors'));"` visar en tom sträng eller `"0"`, inte `"1"`.
 - [ ] `.env` finns inte bland repots filer på GitHub.
 - [ ] Alla hemliga värden i `.env` är utbytta.
 
