@@ -140,7 +140,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^idor]: OWASP, 🌐 [Insecure Direct Object Reference Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html).
 
-[^csrf-kit]: SvelteKit, 📖 [Configuration: csrf](https://svelte.dev/docs/kit/configuration#csrf).
+[^csrf-kit]: SvelteKit, 📖 [Configuration: csrf](https://svelte.dev/docs/kit/configuration#csrf). Frivillig fördjupning: 🌐⭐ [pnpm](https://pnpm.io/motivation) och 🌐⭐ [Yarn](https://yarnpkg.com/) är alternativ till pakethanteraren npm.
 
 [^samesite]: MDN, 📖 [Set-Cookie: SameSite](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value). Skyddet skiljer på webbplatser (_site_), inte på ursprung (_origin_). En annan underdomän till samma domän räknas som samma webbplats.
 
