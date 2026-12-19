@@ -40,9 +40,13 @@ Du kan använda de här API-anropen som en första del av slutprojektet om de pa
 
 ## Uppgift 5 – Granska och skydda
 
-Läs [säkerhetsgenomgången](sakerhet.md). Starta 💻 [EGY Talk-mallen](../06-egytalk/kod/egytalk-mall/README.md) och använd ett eget testkonto i den importerade databasen. Läs `www/public/api/auth.php` och följ hur servern knyter en lyckad inloggning till en session. Prova inloggningen med rätt och fel lösenord samt kontrollera att du kan logga ut. Läs sedan `DbEgyTalk::addPost()` i `www/model/DbEgyTalk.php` och förklara hur texten sparas och hur du skulle visa den som text i Svelte. För den delen räcker kodgranskning. Du behöver bara köra inloggningsflödet.
+Läs [säkerhetsgenomgången](sakerhet.md). Starta 💻 [EGY Talk-mallen](../06-egytalk/kod/egytalk-mall/README.md) och använd ett eget testkonto i den importerade databasen. Läs `www/public/api/auth.php` och följ hur servern knyter en lyckad inloggning till en session. Prova API:et i utvecklingsmiljön med en HTTP-klient som sparar sessionskakor. Skicka ett POST-anrop med innehållstypen `application/x-www-form-urlencoded` till `/api/auth.php` med fälten `username` och `pwd`. Prova först fel lösenord i en ny session och kontrollera att `auth` är `false`. Prova sedan rätt lösenord och kontrollera att `auth` är `true`. Anropa mallens `GET /api/signout.php` med samma kaka för att avsluta testet. Använd svaret från `signout.php` och sessionskakan som underlag för att beskriva utloggningen. Läs sedan `DbEgyTalk::addPost()` i `www/model/DbEgyTalk.php` och förklara hur texten sparas och hur du skulle visa den som text i Svelte. För den delen räcker kodgranskning. Du behöver bara köra inloggningsflödet.
 
-Lämna in en tabell med hot, konsekvens, skydd och testresultat enligt lärarens instruktioner. På en grundläggande nivå beskriver du riskerna och redovisar vad funktionstestet och kodgranskningen visar. Utveckla redovisningen genom att förklara hur sessionskakans inställningar påverkar skyddet och prioritera ett ytterligare skydd för slutprojektet.
+Lämna in en tabell med hot, konsekvens, skydd och testresultat enligt lärarens instruktioner. På en grundläggande nivå beskriver du riskerna och redovisar vad funktionstestet och kodgranskningen visar.
+
+**C-nivå.** Förklara hur sessionskakans inställningar påverkar skyddet.
+
+**A-nivå.** Prioritera ett ytterligare skydd för slutprojektet och motivera prioriteringen.
 
 ## Läs mer
 

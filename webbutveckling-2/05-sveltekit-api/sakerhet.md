@@ -14,7 +14,7 @@ taggar: [säkerhet, xss, csrf, behörighet, csp, sveltekit]
 
 _Webbutveckling 2 · Moment 5 · SvelteKit och API · Genomgång · [Tobias Melin](https://github.com/melintobias)_
 
-En statisk sida visar samma innehåll för alla. En dynamisk lösning tar emot text, sparar den och visar den för andra. Då kan också en angripare skicka in något. Här lär du dig vilka hot det medför på klientsidan och mellan klienten och API:et. I Webbserverprogrammering 1 går du igenom skydd mot SQL-injektion, lösenordshantering och sessioner. [PHP](../../webbserverprogrammering-1/php/04-sakerhet/sakerhet.md) eller [Node.js](../../webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md).
+En statisk sida visar samma innehåll för alla. En dynamisk lösning tar emot text, sparar den och visar den för andra. Då kan också en angripare skicka in något. Här lär du dig vilka hot det medför på klientsidan och mellan klienten och API:et. I Webbserverprogrammering 1 går du igenom skydd mot SQL-injektion, lösenordshantering och sessioner. Läs genomgången för [PHP](../../webbserverprogrammering-1/php/04-sakerhet/sakerhet.md) eller [Node.js](../../webbserverprogrammering-1/nodejs/04-sakerhet/sakerhet.md).
 
 Utgå från EGY Talk när du granskar hur klienten visar data och hur servern kontrollerar anrop.
 
@@ -29,6 +29,7 @@ Validering i klienten är till för användaren, som får ett snabbt svar. Valid
 Vid _cross-site scripting_ (XSS) får angriparen sin egen kod att köras i någon annans webbläsare. Koden kan då göra allt som användaren kan göra på sidan.
 
 Visa användarnas kommentarer med vanlig textinterpolering, till exempel `{comment.text}`. Svelte behandlar då kommentaren som text. I vanlig JavaScript fyller `textContent` samma funktion. Granska användningen av `{@html}` och `innerHTML` vid kodgranskning. De tolkar innehållet som HTML och kräver särskild kontroll av innehållet.[^html]
+
 ### Koda vid utskrift, inte när du sparar
 
 Spara texten som användaren skrev den och koda den där den visas. EGY Talk-mallen kodade tidigare texten redan i databasen. Då blev `Tom & Jerry` till `Tom &#38; Jerry` på sidan, eftersom Svelte kodar en gång till. Dessutom är det platsen där texten visas som avgör vilken kodning som behövs. HTML, en adress och JSON har olika regler.
@@ -53,7 +54,7 @@ Skyddet beror på var API:et finns:
 Använd flera skydd tillsammans i PHP-API:et:
 
 1. **`SameSite` på kakan.** Med `SameSite=Lax` skickar webbläsaren inte med kakan när en annan webbplats skickar ett `POST`-anrop.[^samesite] EGY Talk-mallen har inställningen i `php.ini`, tillsammans med `HttpOnly`, som hindrar JavaScript från att läsa kakan.
-2. **Ändra aldrig något med `GET`.** `Lax` släpper igenom vanliga länkar. Använd POST vid utloggning och andra ändringar av tillstånd.
+2. **Ändra aldrig något med `GET`.** `Lax` släpper igenom vanliga länkar. Använd POST vid utloggning och andra ändringar av tillstånd. Startmallen använder fortfarande GET för utloggning. Byt till POST i klienten och låt servern enbart godta POST när du bygger vidare på mallen.
 3. **Kontrollera avsändaren.** Webbläsaren anger i `Origin` vilken webbplats ett `POST`-anrop kommer från. JavaScript på en annan webbplats kan inte ändra värdet.[^csrf]
 
 ```php
