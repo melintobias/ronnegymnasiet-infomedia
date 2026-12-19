@@ -36,7 +36,7 @@ Du kommer att
 - skapa API:er som skickar data som JSON
 - dela upp koden enligt MVC.
 
-PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar med flera olika databashanterare, så du behöver inte skriva om koden om du byter databashanterare. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
+PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar på samma sätt med flera olika databashanterare. Byter du databashanterare behöver du därför bara ändra anslutningen och de SQL-frågor som är skrivna för just den gamla databashanteraren. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
 
 Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
 
