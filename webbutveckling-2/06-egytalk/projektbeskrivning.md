@@ -33,7 +33,7 @@ Bygg en webbplats med en eller flera sidor som hämtar och visar data från ett 
 
 ## Projektplan
 
-Lämna in en plan enligt lärarens instruktioner före kodningen. Använd [Projektplan och utvärdering](../02-sveltekit/projektplan-och-utvardering.md) som stöd. Beskriv syfte, målgrupp, krav, skiss, dataflöde och tidplan. Motivera ett val av applikationstyp, ett responsivt designval och två val som gäller typografi, färg eller visuell hierarki. Om du redan har gjort API-anrop som passar projektet i uppgift 4 i moment 5 kan de ingå efter avstämning med läraren.
+Lämna in en plan enligt lärarens instruktioner före kodningen. Använd [Projektplan och utvärdering](../02-sveltekit/projektplan-och-utvardering.md) som stöd. Beskriv syfte, målgrupp, krav, skiss, dataflöde och tidsplan. Motivera ett val av applikationstyp, ett responsivt designval och två val som gäller typografi, färg eller visuell hierarki. Om du redan har gjort API-anrop som passar projektet i uppgift 4 i moment 5 kan de ingå efter avstämning med läraren.
 
 ## Genomförande
 
