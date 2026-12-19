@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, spelprogrammering, variabler, eclipse]
+    roll: original
+taggar: [java, spelprogrammering, variabler, eclipse, git]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Miniprojekt 1.1
 
-_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 **Projektet utgår från ett delvis färdigt 2D-spel. I större programmeringsprojekt arbetar ofta flera programmerare med olika delar. Din uppgift är att skapa rörelserna i spelet.**
 
@@ -76,8 +76,9 @@ Det gröna planet styrs med piltangenterna och det grå med W, A, S och D. Esc a
 
 När du kör programmet och styr planen hoppar de mellan några fasta positioner. Det beror på att koordinaterna får fasta värden.
 
-1. Ändra metoderna i `GameUpdate` så att planen rör sig mjukt över skärmen när du håller ned tangenterna.
-2. Testa programmet på datorer med olika operativsystem. Följ instruktionerna nedan.
+1. Lägg projektet i ett repo innan du ändrar något. Börja med [förberedelserna i Git med Eclipse](git-med-eclipse.md#förberedelser). Saknar du GitHub-konto räcker ett lokalt repo.
+2. Ändra metoderna i `GameUpdate` så att planen rör sig mjukt över skärmen när du håller ned tangenterna. Gör en commit varje gång en del fungerar. När du är klar ska repot ha minst tre commits, inklusive den första versionen, med meddelanden som beskriver ändringarna.
+3. Testa programmet på datorer med olika operativsystem. Följ instruktionerna nedan.
 
 ## Exportera till en körbar jar-fil
 
@@ -92,6 +93,19 @@ För att testa programmet i andra miljöer kan du exportera det till en körbar 
    ![Inställningarna för Runnable JAR File Export med startkonfiguration och sökväg för filen.](../.img/01-introduktion/miniprojekt-1-1-startkonfiguration.png)
 
 3. Kontrollera var filen sparas och klicka på ***Finish***.
+
+## Redovisning
+
+Lämna in enligt lärarens instruktioner:
+
+- länken till repot, eller hela projektmappen med den dolda mappen `.git` om repot är lokalt
+- utskriften från `git log --oneline`.
+
+Visa också spelet för läraren. Välj en av dina commits och förklara vad du ändrade och varför.
+
+Förklara till sist hur samma jar-fil kan köras på datorer med olika operativsystem. Beskriv hur programmet, exekveringsmiljön, operativsystemet och hårdvaran samspelar. Förklara också vad JVM gör i exekveringsmiljön. Läs om dem i [Java](introduktion-till-programmering.md#java) och [Exekveringsmiljö](introduktion-till-programmering.md#exekveringsmiljö-runtime-environment).
+
+**Krävs för betyget E.** Spelet fungerar, historiken har minst tre commits med beskrivande meddelanden och du kan beskriva i stora drag hur programmet, exekveringsmiljön med JVM, operativsystemet och hårdvaran samspelar.
 
 ## Läs mer
 

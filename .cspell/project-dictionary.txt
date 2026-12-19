@@ -4,6 +4,7 @@ Ajna
 aliaset
 anroparen
 applikationskod
+Ariane
 arrayen
 arrayens
 arrayerna
@@ -77,6 +78,7 @@ frontmatter
 fångstfasen
 fönsterkoden
 förkontroll
+GeeksforGeeks
 getcities
 getcountries
 getposts
@@ -212,6 +214,7 @@ routeparametrar
 råvärdet
 siddelar
 Tacho
+talområde
 Tricentis
 VisuAlgo
 Óliver

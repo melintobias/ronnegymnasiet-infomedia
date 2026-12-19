@@ -9,16 +9,16 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [programmering, java, flödesschema, eclipse, begrepp, variabler, datatyper, operatorer, inmatning]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i introduktionen
 
-_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
-Använd genomgångarna [Introduktion till Programmering 1](introduktion-till-programmering.md) och [Introduktion till Java](introduktion-till-java.md). Du börjar med att installera utvecklingsmiljön och skriva ditt första program. Sedan planerar du program med flödesscheman och skriver dem i Java. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+Använd genomgångarna [Introduktion till Programmering 1](introduktion-till-programmering.md) och [Introduktion till Java](introduktion-till-java.md). Till diskussionsuppgiften använder du [Programmering i samhället](programmering-i-samhallet.md). Du börjar med att installera utvecklingsmiljön och skriva ditt första program. Sedan planerar du program med flödesscheman och skriver dem i Java. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Kom igång
 
@@ -105,6 +105,20 @@ Använd [Introduktion till Java](introduktion-till-java.md).
     2. `v++;`
     3. `v += 5;`
     4. `v *= 2;`
+20. Använd [Talområde och precision](introduktion-till-java.md#talområde-och-precision).
+    1. Vad skriver `System.out.println(Integer.MAX_VALUE + 1);` ut?
+    2. Förklara varför.
+21. Ett program räknar ut att `0.1 + 0.2` är `0.30000000000000004`.
+    1. Vad beror det på?
+    2. Hur bör ett program räkna med pengar? Motivera.
+22. **C-nivå.** Ett program ska räkna ut hur många millisekunder det går på 30 dygn, men resultatet blir negativt:
+
+    ```java
+    long milliseconds = 30 * 24 * 60 * 60 * 1000;
+    ```
+
+    1. Förklara varför resultatet blir fel, trots att variabeln är en `long`.
+    2. Rätta raden och kontrollera resultatet i Java.
 
 ## Praktiska uppgifter
 
@@ -169,6 +183,24 @@ Ange ett belopp i kr
 ### Uppgift 8
 
 Vilken typ av fel var vanligast när du gjorde uppgift 1–7: syntaxfel, exekveringsfel eller logiska fel?
+
+## Diskussionsuppgift
+
+Uppgiften handlar om sociala aspekter av hur programmering används. Läs först [Programmering i samhället](programmering-i-samhallet.md).
+
+1. Välj en digital tjänst som du känner till, eller ett av exemplen i genomgången.
+2. Diskutera i grupp:
+   - Vem har nytta av tjänsten, och vem riskerar att missgynnas?
+   - Vilken roll spelar genus, kultur och socioekonomisk bakgrund?
+   - Vad i programmet, till exempel indata, regler eller gränssnitt, är orsaken?
+   - Vad hade programmeraren kunnat göra annorlunda?
+3. Skriv en egen text på 300–500 ord om tjänsten och lämna in den enligt lärarens instruktioner. Ange minst en källa.
+
+Texten ska innehålla följande:
+
+- **Krävs för betyget E.** Beskriv hur minst två sociala aspekter påverkar vem som kan använda tjänsten eller hur den behandlar användarna.
+- **C-nivå.** Förklara hur följderna hänger ihop med hur programmet är byggt, till exempel dess indata, regler eller gränssnitt.
+- **A-nivå.** Jämför minst två sätt att förbättra tjänsten. Väg för- och nackdelar för olika grupper mot varandra och motivera vilket du väljer.
 
 ## Läs mer
 

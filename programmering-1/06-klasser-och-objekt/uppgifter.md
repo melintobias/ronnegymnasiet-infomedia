@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [java, klasser, objekt, konstruktor, inkapsling, klassdiagram, ev3dev]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter om klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 1 · Moment 6 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](klasser-och-objekt.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifterna 1, 6 och 7 kräver en LEGO Mindstorms EV3 med ev3dev. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md).
 
@@ -33,6 +33,11 @@ Använd [genomgången](klasser-och-objekt.md). Uppgifter märkta **C-nivå** ell
 9. Vilken regel gäller för konstruktorns namn?
 10. Vad innebär det att något deklareras med **`static`**?
 11. Varför använder man **set- och get-metoder** (åtkomstmetoder)?
+12. Vilket **programmeringsparadigm** visar varje exempel: imperativ, objektorienterad eller funktionell programmering? Motivera. Läs om dem i [Programmeringsparadigm](klasser-och-objekt.md#programmeringsparadigm).
+    1. `int count = (int) Arrays.stream(ages).filter(age -> age >= 18).count();`
+    2. `Account account = new Account("20080101-XXXX", "Kim"); account.deposit(500);`
+    3. `int i = 0; while (i < 10) { System.out.println(i); i++; }`
+13. **C-nivå.** Ett program ska hålla reda på bokningarna i en idrottshall. Jämför två paradigm. Vilka för- och nackdelar har de för det här programmet, och vilket skulle du välja?
 
 ## Praktiska uppgifter
 
@@ -42,7 +47,26 @@ Läs avsnittet [Sensorer](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#s
 
 Roboten ska köra rakt fram mot en vägg med en markering. På vägen står ett ungefär 40 cm brett hinder. Roboten ska väja för hindret och sedan återvända till sin rutt.
 
-![Roboten kör längs en streckad linje mot en vägg, svänger runt ett hinder och återvänder till linjen.](../.img/06-klasser-och-objekt/uppgifter-hinder.png)
+Pilarna visar robotens väg och den prickade linjen visar den ursprungliga rutten. Roboten svänger vid punkterna 1–4.
+
+```mermaid
+block-beta
+    columns 9
+    robot["🤖 Robot"] space p1(("1")) space hinder["Hinder<br>cirka 40 cm"] space p4(("4")) space vagg["Vägg med<br>markering"]
+    space:9
+    space:2 p2(("2")) space:3 p3(("3")) space:2
+
+    robot --> p1
+    p1 -.- hinder
+    hinder -.- p4
+    p1 --> p2
+    p2 --> p3
+    p3 --> p4
+    p4 --> vagg
+
+    style hinder stroke-width:3px
+    style vagg stroke-width:3px
+```
 
 ### Uppgift 2
 
