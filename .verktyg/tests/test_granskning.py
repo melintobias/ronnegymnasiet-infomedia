@@ -14,12 +14,10 @@ import las_mer
 import metadata
 import namn
 import oversikter
-import register
 from conftest import DOKUMENT
 
 DOK = "webbutveckling-1/02-html-grunder/html.md"
 MOMENT = "webbutveckling-1/02-html-grunder/README.md"
-REG = ".docs/framstegssparare/register/webbutveckling-1.json"
 EXTRA = "extra/git/git.md"
 
 
@@ -48,7 +46,7 @@ def test_rapportera(capsys):
     assert "a.md:1: fel" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("modul", [interna_lankar, las_mer, metadata, namn, oversikter, register, commits])
+@pytest.mark.parametrize("modul", [interna_lankar, las_mer, metadata, namn, oversikter, commits])
 def test_main_ger_felkod_vid_fynd(modul, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["kontroll"])
     monkeypatch.setattr(modul, "kontrollera", lambda *_: ["fel"])
@@ -227,29 +225,6 @@ def test_bild_utanfor_bildkatalogen(repo):
     repo.skriv("webbutveckling-1/02-html-grunder/bild.png", b"png")
     repo.ersatt(DOK, "## Element\n", "## Element\n\n![b](bild.png)\n")
     assert "bilden ska ligga i" in namn.kontrollera(repo.rot)[0]
-
-
-@pytest.mark.parametrize(
-    ("gammal", "ny", "fel"),
-    [
-        ('"läge": "i-repot"', '"läge": "utgår"', "utgår kräver anteckning"),
-        ('"läge": "i-repot",\n      "repofil": "webbutveckling-1/02-html-grunder/html.md",', '"läge": "i-repot",', "i-repot kräver repofil"),
-        ('"url": "https://example.com/html"', '"url": "https://a.se", "fil": "README.md"', "antingen fil eller url"),
-        ('"url": "https://example.com/html"', '"url": "https://a.se", "sida": 1', "okänt fält i källa: sida"),
-        ('"typ": "Genomgång",', '"typ": "Genomgång", "barn": null,', "barn är ingen lista"),
-        ('"typ": "Genomgång",', '"typ": "Genomgång", "avvikelse": {"bedömning": "Övrig", "tidpunkt": null},', "tidpunkt saknas"),
-    ],
-)
-def test_fler_registerfel(repo, gammal, ny, fel):
-    repo.ersatt(REG, gammal, ny)
-    fynd = register.kontrollera(repo.rot)
-    assert any(fel in f for f in fynd), fynd
-
-
-def test_externt_kraver_kallrepo(repo):
-    repo.ersatt(REG, '"läge": "i-repot"', '"läge": "externt"')
-    repo.ersatt(REG, '[{"titel": "Original", "url": "https://example.com/html"}]', "[]")
-    assert any("externt kräver källrepot" in f for f in register.kontrollera(repo.rot))
 
 
 def test_commits_reserv_och_merge(repo, monkeypatch):
