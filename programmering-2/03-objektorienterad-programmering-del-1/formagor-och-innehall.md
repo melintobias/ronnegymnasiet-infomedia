@@ -27,7 +27,7 @@ Bedömningsstödet gäller moment 3 och 5. Kursens betygskriterier finns i 🌐 
 - Använd polymorfism för att hantera olika typer av objekt via ett gemensamt gränssnitt. I moment 5 arbetar du även med arv och abstrakta klasser.
 - Jämför det objektorienterade paradigmet med andra programmeringsparadigm och motivera vilket som passar ett visst problem.
 - Följ en kodstandard, granska kod och dela upp den så att den går att testa.
-- Dokumentera metodernas användning med Javadoc. Testa beräkningar mot förväntade resultat, i moment 5 med enhetstester, och felsök syntaxfel, körtidsfel och logiska fel systematiskt.
+- Dokumentera metodernas användning med Javadoc. Testa beräkningar mot förväntade resultat, i moment 5 med enhetstester, och felsök syntaxfel, exekveringsfel och logiska fel systematiskt.
 
 ## Centralt innehåll
 

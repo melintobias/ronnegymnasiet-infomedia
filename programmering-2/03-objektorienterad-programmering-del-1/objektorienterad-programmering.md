@@ -559,7 +559,7 @@ public final class Physics {
 
 ## Programmeringsparadigm
 
-Ett programmeringsparadigm är ett sätt att tänka när du delar upp ett program. Grunderna finns i [moment 1 i Programmering 1](../../programmering-1/01-introduktion/README.md). Här jämförs tre paradigm för att du ska kunna välja mellan dem.
+Ett programmeringsparadigm är ett sätt att tänka när du delar upp ett program. Se även [moment 6 i Programmering 1](../../programmering-1/06-klasser-och-objekt/README.md). Här jämförs tre sätt att strukturera samma program. Procedurell programmering är en form av imperativ programmering där instruktionerna delas upp i metoder.
 
 | Paradigm | Programmet delas upp i | Typiskt i Java |
 | --- | --- | --- |
