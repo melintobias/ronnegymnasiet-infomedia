@@ -3,6 +3,10 @@
   import { goto } from "$app/navigation";
 </script>
 
+<svelte:head>
+  <title>Logga in – EGY Talk</title>
+</svelte:head>
+
 <aside>
   <img src="/images/mobile.png" alt="Mobiltelefon" width="240" />
 </aside>

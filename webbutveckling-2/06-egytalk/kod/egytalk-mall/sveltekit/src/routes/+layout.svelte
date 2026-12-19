@@ -6,10 +6,6 @@
   const { children } = $props();
 </script>
 
-<svelte:head>
-  <title>EGY Talk</title>
-</svelte:head>
-
 <Header />
 <main>
   {@render children?.()}

@@ -21,7 +21,7 @@ Kör `docker compose logs -f node` i mallens rotkatalog om du behöver se loggen
 
 ## Ändringar från originalet
 
-- Tillgängligheten är förbättrad: sidans språk är angivet som svenska, sidan har en titel, sökfältet har ett namn för skärmläsare, meddelanderutan i `Signup.svelte` går att stänga med tangentbordet och knapparna har tillräcklig kontrast.
+- Tillgängligheten är förbättrad: sidans språk är angivet som svenska, varje sida har en egen titel, sökfältet har ett namn för skärmläsare, meddelanderutan i `Signup.svelte` går att stänga med tangentbordet och knapparna har tillräcklig kontrast.
 - Sessionskakan är skyddad i `config/php/php.ini`: JavaScript kan inte läsa den (`httponly`), den skickas inte med `POST`-anrop från andra webbplatser (`samesite`) och servern godtar bara sessions-id:n som den själv har skapat (`use_strict_mode`). Avsnittsrubrikerna i filen är inte längre indragna, eftersom PHP då slutade läsa filen vid den första indragna rubriken.
 - `www/model/DbEgyTalk.php` sparar text från användare som den är. Svelte kodar texten när den visas. Om den även kodas före lagring syns tecken som `&#60;` på sidan.
 - Typsnittet Saker Sans saknade känd licens. Det är ersatt av 🌐 [Amatic SC](https://fonts.google.com/specimen/Amatic+SC), som har den öppna licensen SIL Open Font License. Licensen finns i `sveltekit/static/fonts/OFL.txt`. Rubrikerna är större, eftersom Amatic SC är ett smalare typsnitt.
