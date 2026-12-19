@@ -467,7 +467,10 @@ Formuläret skickar kommentaren till `addComment.php`.
 <?php
 session_start();
 
-$pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT);
+// pid är INT UNSIGNED i databasen och kan vara högst 4294967295
+$pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1, 'max_range' => 4294967295]
+]);
 $comment = trim($_POST['comment'] ?? '');
 
 // Bara inloggade får kommentera, och kommentaren får inte vara tom
@@ -479,14 +482,24 @@ if (isset($_SESSION['uid']) && $pid && $comment !== '') {
     $stmt->bindValue(':pid', $pid, PDO::PARAM_INT);
     $stmt->bindValue(':uid', $_SESSION['uid']);
     $stmt->bindValue(':comment', $comment);
-    $stmt->execute();
+
+    try {
+        $stmt->execute();
+    } catch (PDOException $e) {
+        // 1452: inlägget finns inte (främmande nyckel)
+        if ($e->errorInfo[1] === 1452) {
+            http_response_code(400);
+            exit('Inlägget finns inte.');
+        }
+        throw $e;
+    }
 }
 
 header('Location: index.php');
 exit;
 ```
 
-`FILTER_VALIDATE_INT` ger `false` om `pid` inte är ett heltal. `NOW()` låter databasen sätta datum och tid.[^addcomment]
+`FILTER_VALIDATE_INT` ger `false` om `pid` inte är ett heltal inom intervallet. Har inlägget tagits bort stoppar den främmande nyckeln kommentaren, och sidan svarar med ett felmeddelande. `NOW()` låter databasen sätta datum och tid.[^addcomment]
 
 ## REST API (fördjupning)
 
