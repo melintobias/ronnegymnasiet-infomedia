@@ -998,14 +998,17 @@ export async function auth(username, password) {
 
 Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`.
 
+Ändra först raden som importerar modellfunktionerna:
+
 **www/routes/apiRoutes.js**
 
 ```js
-import express from 'express';
 import { auth, getUserFromUid, getAllPosts } from '../models/egytalkModel.js';
+```
 
-const router = express.Router();
+Lägg sedan till routen före `export default router;`:
 
+```js
 // POST /api/auth – loggar in användaren eller kontrollerar en aktiv session
 router.post('/auth', async (req, res) => {
   const response = {
