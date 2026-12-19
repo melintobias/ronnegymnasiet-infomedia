@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [sveltekit, npm, css, alias, snabbguide]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Snabbguide till SvelteKit

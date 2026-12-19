@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [webbteknik, begrepp]
+licens: CC-BY-SA-4.0
 ---
 
 # Förmågor och innehåll för introduktionen
@@ -26,8 +27,6 @@ I momentet tränar du på att beskriva webben som plattform och förklara hur en
 - Webben som plattform och dess betydelse för samhället.
 - Protokoll, adresser och samspelet mellan klient och server.
 - Grundläggande begrepp inom webbutveckling.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

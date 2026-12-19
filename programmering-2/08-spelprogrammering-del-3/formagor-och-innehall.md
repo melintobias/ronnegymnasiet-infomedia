@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [programmering, spelprogrammering, bedömning, gy25]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i spelprogrammering del 3

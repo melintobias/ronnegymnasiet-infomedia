@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, variabler, inmatning, aritmetik]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till Java

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, metoder, parametrar, räckvidd, javadoc]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Metoder

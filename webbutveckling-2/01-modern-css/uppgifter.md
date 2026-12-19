@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, css-variabler, nästling]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i modern CSS

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [nodejs, express, ejs, mariadb, sessioner, säkerhet, mvc, projekt, redovisning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Slutprojekt med Node.js

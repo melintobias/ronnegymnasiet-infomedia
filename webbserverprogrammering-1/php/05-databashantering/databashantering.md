@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [databaser, sql, mariadb, phpmyadmin, join, referensintegritet]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Databashantering

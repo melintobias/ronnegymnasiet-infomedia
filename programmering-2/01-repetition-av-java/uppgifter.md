@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, inmatning, undantag, loopar, arrayer, arraylist, metoder, hashmap]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i repetitionen av Java

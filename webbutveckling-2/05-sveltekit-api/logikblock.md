@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [svelte, logikblock, await]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Logikblock i Svelte

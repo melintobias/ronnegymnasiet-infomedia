@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [git, github, versionshantering, terminal, ssh, conventional-commits]
+licens: CC-BY-SA-4.0
 ---
 
 # Git med GitHub
@@ -593,8 +594,6 @@ Modellen med `main` och `dev` i [Arbetsflöden med grenar](#arbetsflöden-med-gr
 - I 🌐 [trunkbaserad utveckling](https://trunkbaseddevelopment.com/) arbetar alla mot samma huvudgren. Eventuella sidogrenar lever högst ett par dagar.
 
 Det finns ingen allmän standard för hur grenar namnges. Många projekt skriver dem med gemener och bindestreck och inleder med samma typer som i Conventional Commits, till exempel `feat/kontaktsida` eller `fix/trasig-meny`.
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

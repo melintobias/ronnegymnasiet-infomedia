@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [sveltekit, css, komponenter, git, miniprojekt]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Miniprojekt 1: Front-end-ramverk och modern CSS

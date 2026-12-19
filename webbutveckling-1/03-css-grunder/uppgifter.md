@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, lådmodellen, selektorer, validering]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om grunderna i CSS
@@ -63,8 +64,6 @@ Prova också webbplatsen på en mobil eller surfplatta, eller genomför ett elle
 ![Resurssidan med en bred bild överst och listor där emojier ersätter punkterna.](../.img/03-css-grunder/uppgifter-css-data-resurser.png)
 
 ![Kontaktsidan med ett inramat porträtt till vänster och kontaktuppgifter med små ikoner till höger.](../.img/03-css-grunder/uppgifter-css-data-kontakt.png)
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

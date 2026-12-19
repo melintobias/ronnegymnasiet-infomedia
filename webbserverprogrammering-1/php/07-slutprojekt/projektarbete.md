@@ -8,6 +8,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [php, docker, projekt, planering, dokumentation, testning, driftsättning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Projektarbete

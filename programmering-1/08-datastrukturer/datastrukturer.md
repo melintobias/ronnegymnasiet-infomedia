@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, datastrukturer, arraylist, stack, kö, hashmap, filer, serialisering]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Datastrukturer

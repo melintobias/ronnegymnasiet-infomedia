@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [nodejs, express, rest-api, crud, bcrypt, jwt, cookie, mariadb]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i API med Express

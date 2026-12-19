@@ -66,6 +66,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [html, semantik]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till HTML
@@ -79,6 +80,23 @@ _Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](h
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
 - Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet, till exempel elever som har tagit fram frågor. De anges bara i frontmatter och inte i den synliga metadataraden.
 - Varje namn länkar till personens GitHub-profil. En grupp eller person utan GitHub-profil anges utan länk och utan `github` i frontmatter.
+- Ange dokumentets licens i `licens` enligt [`Licenser`](#licenser).
+
+### Licenser
+
+Nytt material har som standard licensen CC BY-NC-SA 4.0. Detsamma gäller befintligt material som saknade licensuppgift. Bearbetar dokumentet ett verk med en annan licens, till exempel CC BY-SA, anger du en licens som det verkets villkor tillåter.
+
+| Värde i `licens` | Licens |
+|------------------|--------|
+| `CC-BY-NC-SA-4.0` | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), standard |
+| `CC-BY-SA-4.0` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `CC-BY-NC-4.0` | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| `CC-BY-NC-SA-3.0` | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) |
+
+- Värdena är [SPDX-beteckningar](https://spdx.org/licenses/). Behövs en annan licens läggs den till i tabellen och i [`metadata.py`](.verktyg/metadata.py).
+- Ange licensen för hela dokumentet bara i frontmatter, inte i löptexten. Webbplatsen visar den under huvudrubriken.
+- Ange licensen för en enskild bild eller ett annat verk i anslutning till verket, tillsammans med upphovsperson och källa. Den licensen gäller i stället för dokumentets licens.
+- Översikter har ingen licensuppgift, eftersom de saknar metadatablock.
 
 ### Läs mer
 

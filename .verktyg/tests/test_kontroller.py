@@ -119,6 +119,8 @@ def test_lankar_i_kodblock_ignoreras(repo):
         ("kurs: webbutveckling-1", "kurs: webbutveckling-2", "kurs ska vara webbutveckling-1"),
         ("titel: Introduktion till HTML\n", "", "fältet titel saknas"),
         ("taggar:", "nyckelord:", "okänt fält nyckelord"),
+        ("licens: CC-BY-NC-SA-4.0\n", "", "fältet licens saknas"),
+        ("licens: CC-BY-NC-SA-4.0", "licens: CC BY-NC-SA", "licens CC BY-NC-SA är inte tillåten"),
         ("roll: revision", "roll: granskare", "roll ska vara original, revision eller bidrag"),
         ("# Introduktion till HTML\n", "# HTML\n", "huvudrubriken ska vara"),
         ("Moment 2 · HTML-grunder · Genomgång", "Moment 2 · HTML · Genomgång", "metadataraden ska vara"),

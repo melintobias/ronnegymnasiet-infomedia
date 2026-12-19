@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, inmatning, typomvandling, operatorer, strängar]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Extrauppgifter i introduktionen till Java

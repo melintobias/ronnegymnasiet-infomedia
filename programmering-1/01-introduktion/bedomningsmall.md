@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [programmering, java, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Bedömningsmall för praktisk programmering

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [nodejs, express, mysql2, mariadb, sql-injektion, api, json, mvc]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i Node.js, Express och MariaDB

@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [egytalk, php, api]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Backend i EGY Talk

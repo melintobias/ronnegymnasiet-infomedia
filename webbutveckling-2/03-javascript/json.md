@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [json, javascript, dataformat]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # JSON som utbytesformat

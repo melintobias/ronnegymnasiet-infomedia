@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [css, responsiv-design, miniprojekt, bedömning]
+licens: CC-BY-SA-4.0
 ---
 
 # Miniprojekt 2: Responsiv webbplats
@@ -42,8 +43,6 @@ Bygg en webbplats om ett ämne du väljer. Projektet redovisas vecka 5–6.
 ## Bedömning
 
 Miniprojektet bedöms mot betygskriterierna för Webbutveckling nivå 1 (WEBB1000X). Kriterierna finns under rubriken Betygskriterier i 🌐 [Skolverkets ämnesplan för webbutveckling](https://syllabuswebb.skolverket.se/subject/WEBB/1/pdf#page=4).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

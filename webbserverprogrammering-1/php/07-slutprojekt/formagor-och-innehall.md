@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [php, mariadb, projekt, bedömning]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i Slutprojekt

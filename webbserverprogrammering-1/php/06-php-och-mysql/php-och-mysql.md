@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: original
 taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # PHP och MySQL

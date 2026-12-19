@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [java, spelprogrammering, objektorientering, gränssnitt]
+licens: CC-BY-NC-SA-4.0
 ---
 
 # Entity – en klass för spelfigurer

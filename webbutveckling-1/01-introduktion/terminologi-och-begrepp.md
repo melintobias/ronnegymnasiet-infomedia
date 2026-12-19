@@ -11,6 +11,7 @@ författare:
     github: melintobias
     roll: revision
 taggar: [terminologi, repetition]
+licens: CC-BY-SA-4.0
 ---
 
 # Terminologi och begrepp i kursen
@@ -61,8 +62,6 @@ Använd listan för att repetera. Försök förklara varje begrepp med egna ord 
 ## Moment 8 · Lagar och bestämmelser
 
 Begrepp för momentet finns i [genomgången](../08-lagar-och-bestammelser/lagar-och-bestammelser.md).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 

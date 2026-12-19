@@ -97,6 +97,7 @@ main{min-width:0;overflow-wrap:anywhere;padding:28px clamp(18px,4vw,56px) 80px}
 .badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--muted);border:var(--edge);margin-left:6px;vertical-align:1px}
 .meta{gap:8px;margin-top:4px}
 .meta .badge{margin:0;border-color:transparent}
+.meta a{font-size:12px;color:var(--muted)}
 article,.pager{max-width:780px}
 h1{letter-spacing:-.02em}
 article h1{font-size:34px;line-height:1.2;margin:10px 0 6px}
@@ -290,6 +291,10 @@ function badge(tag){
  const label=tag==='bedömningsstöd'?'Bedömning':tag==='planering'?tag:cap(tag)
  return `<span class="badge">${esc(label)}</span>`
 }
+function license(id){
+ const m=id?.match(/^CC-(.+)-([\d.]+)$/)
+ return m?`<a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/">CC ${esc(m[1]+' '+m[2])}</a>`:''
+}
 const root=new URL('https://material.invalid/')
 function resolve(p,s){
  const u=new URL(s,new URL(p,root))
@@ -445,7 +450,7 @@ function renderDoc(p){
   pre.replaceWith(box)
  }
  const h1=$('h1',el), target=h1||el
- target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}</div>`)
+ target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}${license(D[p].licens)}</div>`)
  app.innerHTML=crumbs(p)
  app.append(el)
  diagrams(el)

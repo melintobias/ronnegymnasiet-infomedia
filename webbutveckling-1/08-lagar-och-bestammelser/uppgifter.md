@@ -22,6 +22,7 @@ författare:
   - namn: Otto
     roll: bidrag
 taggar: [gdpr, ipred, upphovsrätt, licenser]
+licens: CC-BY-SA-4.0
 ---
 
 # Uppgifter om lagar, bestämmelser och etik
@@ -69,8 +70,6 @@ Använd [genomgången](lagar-och-bestammelser.md) och källorna nedan. Svara med
 3. En webbutik vill lägga till ett externt bibliotek för sitt bildgalleri. Vilka fördelar kan biblioteket ge och vilka risker bör utvecklaren bedöma? Ta upp licens, underhåll och vilka uppgifter besökarna kan lämna till leverantören om skriptet laddas från deras server.
 
 🌐 [Creative Commons licenser](https://creativecommons.org/cc-licenses/) och 🌐 [Open Source Initiatives definition av öppen källkod](https://opensource.org/osd).
-
-Bearbetningen av originalet delas under 🌐 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Läs mer
 
