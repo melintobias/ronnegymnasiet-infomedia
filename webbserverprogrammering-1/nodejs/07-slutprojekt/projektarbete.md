@@ -358,6 +358,7 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
      - DB_NAME=${DB_NAME}
      - DB_USER=${DB_USER}
      - DB_PASSWORD=${DB_PASSWORD}
+     - SESSION_SECRET=${SESSION_SECRET}
    ```
 
    Kör sedan `docker compose up -d`, så att ändringarna börjar gälla.
