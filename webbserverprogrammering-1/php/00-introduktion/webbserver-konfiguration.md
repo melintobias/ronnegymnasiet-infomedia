@@ -233,6 +233,7 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
+      SESSION_SECRET: ${SESSION_SECRET:?Ange SESSION_SECRET}
       DB_HOST: mariadb
       DB_NAME: ${DB_NAME:-webbserver_db}
       DB_USER: ${DB_USER:-webbapp}
@@ -265,7 +266,7 @@ networks:
   app-network:
 ```
 
-Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Ange även `DB_USER=webbapp` och databasens namn i `DB_NAME`. I docker-node-mysql-basic står annars `DB_USER=root`, så att applikationen får fulla rättigheter. MariaDB skapar databasen och kontot bara första gången, när mappen `db` är tom. Finns databasen redan skapar du kontot själv. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden saknas eller är tomt.[^env]
+Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Ange en egen slumpmässig nyckel i `SESSION_SECRET`. Ange även `DB_USER=webbapp` och databasens namn i `DB_NAME`. I docker-node-mysql-basic står annars `DB_USER=root`, så att applikationen får fulla rättigheter. MariaDB skapar databasen och kontot bara första gången, när mappen `db` är tom. Finns databasen redan skapar du kontot själv. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden eller sessionsnyckeln saknas eller är tomt.[^env]
 
 ### Använd domännamnen från Manjaro
 
