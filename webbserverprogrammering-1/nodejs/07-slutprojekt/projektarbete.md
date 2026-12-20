@@ -161,7 +161,8 @@ En webbplats där inloggade användare skriver inlägg och kommenterar varandras
 1. Kopiera `.env.example` till `.env` och fyll i värdena.
 2. Kör `docker compose up -d`.
 3. Importera `sql/egytalk.sql` i phpMyAdmin.
-4. Öppna http://localhost.
+4. Om databaskontot saknas skapar du det i phpMyAdmin med användarnamnet i `DB_USER`, lösenordet i `DB_PASSWORD` och värden `%`. Ge kontot rättigheterna `SELECT`, `INSERT`, `UPDATE` och `DELETE` bara i databasen `egytalk`.
+5. Öppna http://localhost.
 
 ## Uppbyggnad
 
@@ -361,7 +362,7 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
      - SESSION_SECRET=${SESSION_SECRET}
    ```
 
-   Kör sedan `docker compose up -d`, så att ändringarna börjar gälla.
+   Kör sedan `docker compose up -d`, så att ändringarna börjar gälla. Grundmallen docker-node-mysql-basic skapar inte något separat databaskonto. När du har importerat databasen skapar du därför kontot i phpMyAdmin om det saknas. Följ avsnittet om användare och rättigheter i [moment 5](../05-databashantering/databashantering.md). Använd värdena i `DB_USER` och `DB_PASSWORD` och ge kontot bara de rättigheter som behövs i databasen som anges i `DB_NAME`. Beskriv steget i projektets `README.md` så att den som klonar projektet kan starta det.
 
 2. **Sluta spåra `.env`.** Filen innehåller lösenorden och ska inte finnas i Git. Mallen skickar med den för att vara lätt att starta. Skapa exempelfilen `.env.example` i rotmappen, så att den visar vilka värden som behövs. Skriv inga riktiga lösenord där:
 
