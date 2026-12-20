@@ -155,7 +155,7 @@ Nu skapar du ett formulär där besökaren skriver ett sökord. Formuläret skic
 <?php
 require __DIR__ . '/../inc/db.inc.php';
 
-$country = trim($_POST['country'] ?? '');
+$country = is_string($_POST['country'] ?? null) ? trim($_POST['country']) : '';
 
 if ($country !== '') {
     // ? är en platshållare som får sitt värde på nästa rad
@@ -223,7 +223,7 @@ function getCountriesByName(PDO $db, string $name): array
 require __DIR__ . '/../inc/db.inc.php';
 require __DIR__ . '/../model/worldFunctions.php';
 
-$country = trim($_POST['country'] ?? '');
+$country = is_string($_POST['country'] ?? null) ? trim($_POST['country']) : '';
 
 if ($country !== '') {
     foreach (getCountriesByName($db, $country) as $row) {
@@ -287,10 +287,10 @@ Exemplet lägger till en ny användare i tabellen `user`. Först behövs ett for
 <?php
 require __DIR__ . '/../inc/egytalk.inc.php';
 
-$firstname = trim($_POST['firstname'] ?? '');
-$surname = trim($_POST['surname'] ?? '');
-$username = trim($_POST['username'] ?? '');
-$password = $_POST['password'] ?? '';
+$firstname = is_string($_POST['firstname'] ?? null) ? trim($_POST['firstname']) : '';
+$surname = is_string($_POST['surname'] ?? null) ? trim($_POST['surname']) : '';
+$username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+$password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 
 // Skicka tillbaka besökaren till formuläret om något fält är tomt
 if ($firstname === '' || $surname === '' || $username === '' || $password === '') {
@@ -364,7 +364,7 @@ Den publika sidan länkar till inloggningen.
 <?php
 session_start();
 
-if (isset($_POST['username'], $_POST['password'])) {
+if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     require __DIR__ . '/../inc/egytalk.inc.php';
 
     $stmt = $db->prepare('SELECT * FROM user WHERE username = :username');
@@ -471,7 +471,7 @@ session_start();
 $pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 4294967295]
 ]);
-$comment = trim($_POST['comment'] ?? '');
+$comment = is_string($_POST['comment'] ?? null) ? trim($_POST['comment']) : '';
 
 // Bara inloggade får kommentera, och kommentaren får inte vara tom
 if (isset($_SESSION['uid']) && $pid && $comment !== '') {
@@ -699,7 +699,7 @@ $user = [];
 if (isset($_SESSION['uid'])) {
     // Redan inloggad
     $user = $db->getUserFromUid($_SESSION['uid']);
-} elseif (isset($_POST['username'], $_POST['password'])) {
+} elseif (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     $user = $db->auth($_POST['username'], $_POST['password']);
 
     if ($user) {
