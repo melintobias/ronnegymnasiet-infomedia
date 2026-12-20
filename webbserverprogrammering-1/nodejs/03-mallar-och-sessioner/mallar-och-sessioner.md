@@ -181,6 +181,14 @@ app.use(session({
 SESSION_SECRET=valfri-lang-och-hemlig-nyckel-123
 ```
 
+Byt ut exempelnyckeln mot en egen slumpmässig nyckel. Ta bort de tre raderna från och med `env_file:` under `node-server` i `docker-compose.yml` om de finns kvar. Lägg till följande rad under `environment` på samma nivå som `- TZ=Europe/Stockholm`:
+
+```yaml
+- SESSION_SECRET=${SESSION_SECRET}
+```
+
+Kör `docker compose up -d` i projektmappen så att Node.js får den nya nyckeln.
+
 #### resave: false
 
 - **Vad inställningen gör:** Servern sparar inte om sessionen vid varje sidvisning om inget i `req.session` har ändrats.
@@ -433,6 +441,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall): Projektmallen med Docker-miljön som genomgången och uppgifterna bygger på.
 
-[^env]: Docker Compose läser `.env` och skickar variablerna till containern via `env_file` i `docker-compose.yml`. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
+[^env]: Docker Compose läser värdet ur `.env` och skickar det till containern via `environment`. Mallens `env_file` skickar även med databasens root-lösenord. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
 
 [^rattigheter]: På Mac och Windows översätter Docker Desktop filernas rättigheter. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se 📖 [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).
