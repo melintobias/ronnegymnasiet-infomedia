@@ -441,6 +441,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall): Projektmallen med Docker-miljön som genomgången och uppgifterna bygger på.
 
-[^env]: Docker Compose läser värdet ur `.env` och skickar det till containern via `environment`. Mallens `env_file` skickar även med databasens root-lösenord. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
+[^env]: Docker Compose läser värdet ur `.env` och skickar det till containern via `environment`. Mallens `env_file` skickar även med databasens root-lösenord. Se [uppgift 4 i introduktionen](../00-introduktion/uppgifter.md#uppgift-4-git-github-och-produktionsflöde-te) och 📖 [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/) i Dockers dokumentation.
 
 [^rattigheter]: På Mac och Windows översätter Docker Desktop filernas rättigheter. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se 📖 [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).
