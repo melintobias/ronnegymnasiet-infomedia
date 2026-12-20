@@ -288,7 +288,7 @@ De följande exemplen har SQL-frågorna direkt i `server.js` för att vara korta
 
 ### Lägga till data i en tabell
 
-Nu byter du till databasen `egytalk` från moment 5. Ändra `database` i `www/models/db.js` till `egytalk`, eller skapa ett nytt projekt för EGY Talk. Anslut med en användare som har rättigheter till `egytalk`. Skapa den på samma sätt som användaren `world`.
+Nu byter du till databasen `egytalk` från moment 5. Ändra `database` i `www/models/db.js` till `egytalk`. Om du i stället skapar ett nytt projekt för EGY Talk behöver du exportera `egytalk` från det gamla projektet, importera databasen i det nya och installera bcrypt med `npm install bcrypt` i `www`. Anslut med en användare som har rättigheter till `egytalk`. Skapa den på samma sätt som användaren `world`.
 
 När en ny användare registreras i tabellen `user` händer två saker:
 
