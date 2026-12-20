@@ -350,7 +350,7 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
 
    Saknas en variabel används värdet efter `||`. Byt ut `egytalk` mot namnen i ditt projekt.
 
-   Bygger ditt projekt på docker-node-mysql-basic ändrar du också `DB_NAME`, `DB_USER` och `DB_PASSWORD` i `.env` till projektets databas och databaskonto. I mallen står annars `webbserver_db` och `root`. Ta också bort `env_file` under `node-server` i `docker-compose.yml`, om du inte gjorde det i [introduktionen](../00-introduktion/uppgifter.md#uppgift-4-git-github-och-produktionsflöde-te), och lägg till de värden som Node.js behöver under `environment`:
+   Bygger ditt projekt på docker-node-mysql-basic ändrar du också `DB_NAME`, `DB_USER` och `DB_PASSWORD` i `.env` till projektets databas och databaskonto. I mallen står annars `webbserver_db` och `root`. Om `SESSION_SECRET` saknas i `.env` lägger du till variabeln och ger den en egen slumpmässig nyckel som värde. Ta också bort `env_file` under `node-server` i `docker-compose.yml`, om du inte gjorde det i [introduktionen](../00-introduktion/uppgifter.md#uppgift-4-git-github-och-produktionsflöde-te), och lägg till de värden som Node.js behöver under `environment`:
 
    ```yaml
    environment:
