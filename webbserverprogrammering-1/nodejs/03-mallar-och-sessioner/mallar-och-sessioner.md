@@ -159,7 +159,7 @@ När användaren klickar på `<a href="/blog">Blogg</a>` i menyn tar Express emo
 
 För sessioner i Express använder vi paketet 💻 [express-session](https://github.com/expressjs/session), som redan är installerat i projektmallen. Vi aktiverar det som middleware i `server.js` före våra routes.
 
-Inställningen `secret` är en hemlig nyckel som signerar sessionscookien (`connect.sid`). Då kan ingen besökare ändra sin cookie och kapa en annan användares session. Hemliga nycklar ska aldrig skrivas direkt i koden och laddas upp till GitHub. Lägg i stället nyckeln i projektets `.env`-fil och läs den med `process.env.SESSION_SECRET`. Nyckeln efter `||` används som reserv om variabeln saknas.[^env]
+Inställningen `secret` är en hemlig nyckel som signerar sessionscookien (`connect.sid`). Då kan ingen besökare ändra sin cookie och kapa en annan användares session. Hemliga nycklar ska aldrig skrivas direkt i koden och laddas upp till GitHub. Lägg först till raden `.env` i projektets `.gitignore`. Kör sedan `git rm --cached --ignore-unmatch .env` i projektmappen om du använder Git. Då slutar Git spåra filen, men den finns kvar på datorn. Lägg nu nyckeln i projektets `.env`-fil och läs den med `process.env.SESSION_SECRET`. Nyckeln efter `||` används som reserv om variabeln saknas.[^env]
 
 `www/server.js`:
 
