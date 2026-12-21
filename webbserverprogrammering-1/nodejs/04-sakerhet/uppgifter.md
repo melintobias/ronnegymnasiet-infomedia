@@ -39,6 +39,8 @@ Se till att du blir markerad som klar när du har redovisat.
 
 ### Uppgift 1 · Inloggning med hashat lösenord
 
+Kör `docker compose restart node-server` i projektmappen varje gång du har ändrat en fil i `www/config/`, även i de följande uppgifterna. Då läser servern in ändringarna.
+
 Använd bcrypt för att hasha ett lösenord. Lägg hashen i en separat ES-modul utanför `www/public/`, till exempel `www/config/auth.js`:
 
 ```js

@@ -39,15 +39,16 @@ I Node.js kontrollerar och rensar vi indata med inbyggda JavaScript-metoder elle
 ```js
 // Exempel på validering i en Express-route (server.js)
 app.post('/registrera', (req, res) => {
-  const epost = req.body.epost?.trim();
-  const alder = Number(req.body.alder);
+  const epost = typeof req.body.epost === 'string' ? req.body.epost.trim() : '';
+  const alderText = typeof req.body.alder === 'string' ? req.body.alder.trim() : '';
+  const alder = Number(alderText);
 
   // Enkel validering med reguljärt uttryck och typkontroll
   const epostRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!epost || !epostRegex.test(epost)) {
     return res.status(400).render('registrera', { fel: 'Ogiltig e-postadress.' });
   }
-  if (!Number.isInteger(alder) || alder < 0 || alder > 120) {
+  if (!/^[0-9]+$/.test(alderText) || !Number.isInteger(alder) || alder < 0 || alder > 120) {
     return res.status(400).render('registrera', { fel: 'Ogiltig ålder.' });
   }
 
