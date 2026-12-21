@@ -445,6 +445,8 @@ $_SESSION['inloggad'] = true;
 $_SESSION['user'] = $user['username'];
 ```
 
+Byt också `session_start()` på de sidorna mot `require __DIR__ . '/../inc/session.php';`, så att de får samma skydd för sessionscookien. Sökvägen gäller sidor som ligger direkt i `www/public`.
+
 `fetch()` returnerar `false` om ingen användare har det användarnamnet. Därför fungerar `$user && password_verify(...)` både när användaren saknas och när lösenordet är fel.[^rowcount]
 
 **www/inc/private.php**
