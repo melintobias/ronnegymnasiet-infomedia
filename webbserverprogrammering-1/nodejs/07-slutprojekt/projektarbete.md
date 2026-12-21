@@ -258,7 +258,7 @@ docker compose exec node-server node --check server.js
 
 Ett automatiskt test är kod som testar annan kod. Testerna går snabbt att köra om efter varje ändring. Enklast är att testa funktioner som bara tar emot och returnerar värden, utan databas och HTML.
 
-Exemplet kontrollerar texten i ett inlägg.
+Exemplet kontrollerar texten i ett inlägg. Använder du funktionen även i webbplatsen lägger du till `"utils"` under `watch` i `www/nodemon.json` och kör `docker compose restart node-server`. Då startar Nodemon om servern när du ändrar i mappen.
 
 **www/utils/validering.js**
 
