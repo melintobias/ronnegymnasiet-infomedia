@@ -29,6 +29,9 @@ Bedömningsstödet kopplar [genomgången](php-och-mysql.md) och [uppgifterna](up
 | Webbserverns och webbplatsens funktionalitet: HTTP | Skicka parametrar till API:er med GET och POST och förklara hur svaret når klienten som JSON. |
 | Permanent datalagring i relationsdatabas | Hämta, sök efter och lägg till poster i `world` och `egytalk` från PHP. |
 | Applikationsarkitektur och separation av logik | Lägg databaskoden i en egen fil, som i uppgift 2. På högre nivåer delar du upp koden i modell, vy och kontroller enligt MVC. Kommentera funktionerna. |
+| Utvecklingsprocess och dokumentation | Planera och testa lösningarna. Dokumentera funktionerna och metoderna med kommentarer inför redovisningen. |
+| God praxis: teckenkodning | Ange `charset=utf8mb4` i anslutningen med PDO så att även emojier kan överföras mellan PHP och MariaDB. |
+| Säkerhet, hot och sårbarheter | Använd förberedda frågor med platshållare för att förebygga SQL-injektioner. Hasha lösenord med `password_hash()` och skydda API:er med sessioner. |
 | Kvalitetssäkring | Testa API:erna i webbläsaren eller med `curl`, och prova inloggningen med rätt och fel uppgifter. |
 
 ## Förmågor som du tränar
