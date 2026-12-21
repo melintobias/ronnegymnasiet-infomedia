@@ -131,7 +131,7 @@ Lägg följande kod precis före formuläret i `views/login.ejs` från moment 3.
 <% } %>
 ```
 
-Ersätt utloggningslänken i `views/index.ejs` från moment 3 med ett formulär:
+Ersätt utloggningslänken i `views/index.ejs` från moment 3 med ett formulär. Gör likadant på alla andra ställen där länken finns, till exempel i `nav.ejs`:
 
 ```html
 <form method="post" action="/logout">
