@@ -1090,7 +1090,7 @@ export async function auth(username, password) {
 
 `import`-raderna ska stå överst i filen, och raden som importerar `pool` finns redan där.
 
-Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`. Vid en ny inloggning sparar den samma uppgifter i sessionen som `POST /login`, eftersom startsidan använder dem.
+Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`. Vid en ny inloggning sparar den samma uppgifter i sessionen som `POST /login`, eftersom startsidan använder dem. Har du lagt till `inloggad` och `user` i `POST /login` lägger du till dem även här, med värdena `true` och `user.username`.
 
 Ändra först raden som importerar modellfunktionerna:
 
