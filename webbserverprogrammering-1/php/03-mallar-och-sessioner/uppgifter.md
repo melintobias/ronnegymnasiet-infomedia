@@ -60,7 +60,7 @@ Skapa ett enkelt [klotterplank](mallar-och-sessioner.md#klotterplank) som det i 
 
 När besökaren är inloggad ska menyalternativet **Klotterplanket** visas. Det länkar till klotterplanket, som bara inloggade kan använda. Använd den inloggade personens användarnamn som namn på meddelandena.
 
-Spara meddelandena i `www/data/msg.dat`, utanför webbroten `www/public`. Annars kan även utloggade öppna filen i webbläsaren. Skapa mappen `data` och ändra sökvägen i både `klotter.php` och `spara.php`. Ligger filerna direkt i `www/public` är sökvägen `__DIR__ . '/../data/msg.dat'`.
+Spara meddelandena i `www/data/msg.dat`, utanför webbroten `www/public`. Annars kan även utloggade öppna filen i webbläsaren. Skapa mappen `data` och ändra sökvägen i både `klotter.php` och `spara.php`. Ligger filerna direkt i `www/public` är sökvägen `__DIR__ . '/../data/msg.dat'`. För filer i `www/public/pages` är sökvägen `__DIR__ . '/../../data/msg.dat'`.
 
 ![Menyn med alternativen Hem, Blogg, Bilder, Kontakt och Klotterplanket.](../../.img/03-mallar-och-sessioner/uppgifter-meny-klotterplanket.png)
 

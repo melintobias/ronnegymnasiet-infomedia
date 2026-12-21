@@ -56,7 +56,7 @@ Exemplen fungerar med både 💻 [nodejs-moment_3-mall](https://github.com/ByHe/
 docker compose exec node-server npm install bcrypt
 ```
 
-I grundmallen bevakar Nodemon bara `server.js`, `views` och `public`. Lägg till mapparna för modeller och routes i `www/nodemon.json`, så att servern startar om även när du ändrar i dem:
+I båda mallarna bevakar Nodemon bara `server.js`, `views` och `public`. Lägg till mapparna för modeller och routes i `www/nodemon.json`, så att servern startar om även när du ändrar i dem:
 
 ```json
 "watch": [
@@ -606,7 +606,7 @@ app.post('/comment', async (req, res) => {
 });
 ```
 
-`NOW()` låter databasen sätta datum och tid.[^redirect]
+`NOW()` låter databasen sätta datum och tid.
 
 **www/views/private.ejs**
 
@@ -1268,8 +1268,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^register]: Felkoden `ER_DUP_ENTRY` betyder att användarnamnet är upptaget. Andra fel kastas vidare. Se 📖 [Error 1062: Duplicate entry for key](https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062) i MariaDB:s dokumentation.
 
 [^session]: Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
-
-[^redirect]: `res.redirect()` sätter själv statuskoden 302. I `res.status(401).redirect('/login')` skrivs därför 401 över. Se 📖 [res.redirect()](https://expressjs.com/en/4x/api.html#res.redirect) i Express dokumentation.
 
 [^date]: Med bara `<%= post.date %>` visas datumet i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se 📖 [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
 

@@ -341,7 +341,7 @@ På din dator är miljön anpassad för utveckling. I _produktionsmiljön_ anvä
 
 Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen](../00-introduktion/uppgifter.md#uppgift-4-git-github-och-produktionsflöde-te). Gör ändringarna i projektet på din dator.
 
-1. **Läs hemliga värden från miljön.** Projektmallen till EGY Talk läser redan databaslösenordet och sessionsnyckeln från `.env`. I ett eget projekt använder du `process.env` på samma sätt i `www/models/db.js`:
+1. **Läs hemliga värden från miljön.** Projektmallen till EGY Talk läser redan databaslösenordet och sessionsnyckeln från `.env`. I ett eget projekt använder du `process.env` på samma sätt i modulen som skapar anslutningspoolen, till exempel `db.js` eller `egytalkDb.js`:
 
    ```js
    user: process.env.DB_USER || 'egytalk',
