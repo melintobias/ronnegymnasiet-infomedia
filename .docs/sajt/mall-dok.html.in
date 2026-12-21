@@ -141,6 +141,7 @@ article pre code{background:none;padding:0}
 .footnotes hr{display:none}
 .diagram{margin:20px 0;padding:18px;background:var(--soft);overflow-x:auto;text-align:center}
 .diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left}
+.diagram svg:has(>g.block) .edge-pattern-dotted{stroke:#bdbdbd;stroke-opacity:.75;stroke-dasharray:4 16}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
 .pager a{padding:14px 16px}
 .pager .next{text-align:right;grid-column:2}
@@ -420,7 +421,7 @@ const spy=new IntersectionObserver(entries=>{
  if(hit) for(const a of all('a',toc)) a.classList.toggle('on',a.dataset.id===hit.target.id)
 },{rootMargin:'-70px 0px -70% 0px'})
 let diagramN=0
-const setupMermaid=()=>window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:pageRoot.classList.contains('dark')?'dark':'neutral',fontFamily:'system-ui,Segoe UI,sans-serif',flowchart:{htmlLabels:false,curve:'basis'}})
+const setupMermaid=()=>window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:pageRoot.classList.contains('dark')?'dark':'neutral',fontFamily:'system-ui,Segoe UI,sans-serif',flowchart:{layout:'elk'}})
 // Temaväljaren finns i sidhuvudet och, på smala skärmar, i menyn.
 function themeButtons(){
  const icons={

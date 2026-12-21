@@ -2,3 +2,4 @@
 __pycache__/
 .pytest_cache/
 /.docs/sajt/dokumentation.html
+/.docs/sajt/node_modules/

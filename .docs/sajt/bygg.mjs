@@ -6,6 +6,7 @@ import {posix as path} from 'node:path'
 import {promisify} from 'node:util'
 import {historik} from './historik.mjs'
 import {commitHtml} from './commit.mjs'
+import {build} from 'esbuild'
 
 const lastChange=historik()
 
@@ -19,8 +20,9 @@ async function asset(file, sha){
   return bytes.toString().replaceAll('</script','<\\/script')
 }
 const hl='@highlightjs/cdn-assets@11.13.0/'
-const [MERMAID,js,ps,nginx,light,dark]=await Promise.all([
-  asset('mermaid@11.17.2/dist/mermaid.min.js','WB7X10vZBI0OOpE2OSfXLvIpQtdyJUayf3zCnjU5Drg='),
+const bundle=await build({entryPoints:['.docs/sajt/mermaid.mjs'],bundle:true,write:false,format:'iife',platform:'browser',target:'es2022',minify:true})
+const MERMAID=bundle.outputFiles[0].text.replaceAll('</script','<\\/script')
+const [js,ps,nginx,light,dark]=await Promise.all([
   asset(hl+'highlight.min.js','BjBKXeHT+ltdQCnmA2sIPQYenwI/J+HunMA6UE+pKro='),
   asset(hl+'languages/powershell.min.js','nLwkevgGIoc1WwO7c63Q0JB51fY50OB0u8DuzfFEW3s='),
   asset(hl+'languages/nginx.min.js','h98wMq5Rdc7pmlEXzQmpHfJIZUzeTzfQ7+Y4IENAuFk='),

@@ -38,7 +38,10 @@ jobs:
           pandoc --version | head -n 1
 
       - name: Build documentation site
-        run: node .docs/sajt/bygg.mjs
+        run: |
+          npm ci --prefix .docs/sajt
+          node --test .docs/sajt/mermaid.test.mjs
+          node .docs/sajt/bygg.mjs
 
       - name: Assemble site
         run: |

@@ -523,10 +523,6 @@ Testa med exemplet nedan och ta reda på hur man kör från A till K.[^karta]
 Koordinatsystemet visar noderna A till L på sina koordinater och de oriktade bågarna a till p mellan dem.
 
 ```mermaid
----
-config:
-  themeCSS: ".edge-pattern-dotted { stroke: #bdbdbd !important; stroke-opacity: 0.75; stroke-dasharray: 4 16; }"
----
 block-beta
     columns 14
     space yTopp["y"] space:12
