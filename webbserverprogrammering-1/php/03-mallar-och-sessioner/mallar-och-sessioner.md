@@ -202,7 +202,7 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
 > [!IMPORTANT]
 > `session_start()` måste köras innan sidan skickar något till webbläsaren, även ett blanksteg eller en tom rad före `<?php`.
 
-Exemplet sparar lösenordet som en _hash_ i stället för i klartext. `password_hash()` skapar hashen och `password_verify()` kontrollerar ett lösenord mot den.[^hash] Du skapar en hash med kommandot `php -r 'echo password_hash("ditt-lösenord", PASSWORD_DEFAULT);'`. `session_regenerate_id(true)` byter sessions-id vid inloggningen, så att ett id som någon annan känner till slutar fungera.[^regenerate]
+Exemplet sparar lösenordet som en _hash_ i stället för i klartext. `password_hash()` skapar hashen och `password_verify()` kontrollerar ett lösenord mot den.[^hash] Starta Docker-miljön och skapa en hash genom att köra följande kommando i projektmappen: `docker compose exec php php -r 'echo password_hash("ditt-lösenord", PASSWORD_DEFAULT);'`. `session_regenerate_id(true)` byter sessions-id vid inloggningen, så att ett id som någon annan känner till slutar fungera.[^regenerate]
 
 Lägg märke till att PHP-koden kan avbrytas mitt i en `if`-sats och fortsätta efter lite HTML. Med `if (…):`, `else:` och `endif;` blir det lättare att se var blocken börjar och slutar.[^alternativ-syntax]
 
