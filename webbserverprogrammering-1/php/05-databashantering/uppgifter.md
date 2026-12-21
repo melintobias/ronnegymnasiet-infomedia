@@ -33,6 +33,8 @@ Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. D
 
 ## Praktiska uppgifter
 
+Fortsätt i samma projektmapp som i moment 3 och 4. Databaserna sparas i projektets mapp `db` och följer inte med till en ny kopia av docker-lemp-v-2.x.
+
 ### Uppgift 1
 
 Ändra rättigheterna så att användaren `world` inte kan köra `DELETE` i databasen `world`.
