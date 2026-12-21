@@ -105,6 +105,8 @@ Tänk på det här:
 
 Exemplet hämtar alla länder i Europa som börjar på S, sorterade efter namn. Bara landets namn och antal invånare visas.
 
+Har du redan en `server.js` från moment 3 och 4 behåller du den. Lägg till importen av `pool`, raden med `express.json()` om den saknas och routen `/countries`. Exemplet visar en hel fil, så att du ser var delarna ska stå. Varje import, `const app` och inställning får bara finnas en gång i filen.
+
 **www/server.js**
 
 ```js
@@ -369,11 +371,13 @@ app.post('/register', async (req, res) => {
 });
 ```
 
-Lägg `import`-raderna överst i `server.js`, tillsammans med de andra.[^register]
+Lägg `import`-raderna överst i `server.js`, tillsammans med de andra. Hoppa över dem som redan finns där.[^register]
 
 ## Inloggning, inlägg och kommentarer i EGY Talk
 
 ### Sessioner och startsida
+
+Startsidan och inloggningen ersätter dem som du byggde i moment 3 och 4. Du ska redovisa momenten senare, så spara först en commit eller en kopia av projektmappen. Ta sedan bort routerna `GET /`, `GET /login`, `POST /login` och `/logout` ur `server.js`. Annars är det de gamla som svarar. Klotterplanket och övriga sidor kan ligga kvar. Finns importen av `express-session` och `app.use(session(…))` redan i filen behåller du dem och hoppar över motsvarande rader nedan.
 
 Börja med att slå på sessioner och skapa en startsida (`/`). Den visar olika innehåll beroende på om användaren är inloggad, alltså om `req.session.uid` finns.
 
@@ -431,6 +435,8 @@ Inställningarna för sessionscookien är desamma som i [moment 4](../04-sakerhe
 ### Inloggning och utloggning
 
 Vid inloggning hämtar servern användaren i tabellen `user` med hjälp av `username`. `bcrypt.compare()` jämför det inskrivna lösenordet med hashen i databasen. Om de stämmer skapar `req.session.regenerate()` ett nytt sessions-id, som skydd mot sessionsfixering (_session fixation_). Därefter sparas användarens uppgifter i sessionen.
+
+Ersätt innehållet i `login.ejs` från moment 3 med det här:
 
 **www/views/login.ejs**
 
