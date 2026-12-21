@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, sessioner, page-controller, bedömning]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Förmågor och innehåll i mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Bedömningsstödet kopplar [genomgången](mallar-och-sessioner.md) och [uppgifterna](uppgifter.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller hela nivåns centrala innehåll och betygskriterier.
 
@@ -29,6 +29,7 @@ Bedömningsstödet kopplar [genomgången](mallar-och-sessioner.md) och [uppgifte
 | Dokumentation | Kommentera mallens delar och beskriv hur sidorna länkas in. |
 | Programmering på serversidan | Använd `include`, `switch`, sessioner och funktioner för filhantering. |
 | Webbserverns och webbplatsens funktionalitet: HTTP | Förklara hur sessions-id:t i en cookie gör att servern känner igen besökaren mellan sidorna. |
+| Permanent datalagring i filer | Spara besöksräknaren och klotterplankets inlägg i filer på servern. |
 | Applikationsarkitektur och separation av logik | Dela upp sidan i sidhuvud, meny, innehåll och sidfot i egna filer. |
 | Kvalitetssäkring | Prova inloggningen med rätt och fel uppgifter och kontrollera att utloggningen tömmer sessionen. |
 | Säkerhet, hot och sårbarheter | Tillåt bara kända sidor i page controllern. Hasha lösenord och koda text från besökare vid utskrift. |
