@@ -113,6 +113,7 @@ Inloggning:
 
 ```php
 if (($_POST['username'] ?? null) === 'admin' && is_string($_POST['password'] ?? null)
+    && !str_contains($_POST['password'], "\0")
     && password_verify($_POST['password'], $hash)) {
     session_regenerate_id(true);
     $_SESSION['inloggad'] = true;
