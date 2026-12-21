@@ -55,7 +55,7 @@ Utgå från en tidigare uppgift med formulär och sessioner (express-session). B
 
 - **Validera indata i `POST`-routes:** Utgå från exemplet `app.post('/registrera', ...)` i avsnittet [Validera och sanera indata](sakerhet.md#validera-och-sanera-indata). Använd `.trim()`, reguljära uttryck och typkontroller för att se till att obligatoriska fält inte är tomma och att formatet stämmer.
 - **Skydda mot XSS i EJS:** Skriv ut all användardata med `<%= ... %>` i dina EJS-vyer. Se skillnaden mellan `<%= ... %>` och `<%- ... %>` i avsnittet [XSS](sakerhet.md#1-xss-cross-site-scripting).
-- **Försvåra sessionskapning:** Utgå från exemplen `app.post('/login', ...)` och `app.post('/logout', ...)` i avsnittet [Sessionskapning](sakerhet.md#sessionskapning). Förnya sessions-id:t vid inloggning med `req.session.regenerate()`. Förstör sessionen vid utloggning med `req.session.destroy()` och rensa cookien med `res.clearCookie('connect.sid')`. Ställ också in sessionscookien med `httpOnly: true` och `sameSite: 'lax'`.
+- **Försvåra sessionskapning:** Utgå från exemplen `app.post('/login', ...)` och `app.post('/logout', ...)` i avsnittet [Sessionskapning](sakerhet.md#sessionskapning). Förnya sessions-id:t vid inloggning med `req.session.regenerate()`. Byt ut utloggningslänken mot formuläret i genomgången. Förstör sessionen vid utloggning med `req.session.destroy()` och rensa cookien med `res.clearCookie('connect.sid')`. Ställ också in sessionscookien med `httpOnly: true` och `sameSite: 'lax'`.
 
 ### Uppgift 3 · Skydda klotterplanket mot CSRF
 

@@ -103,7 +103,7 @@ app.use(session({
 }));
 ```
 
-Inloggning med nytt sessions-id:
+Ersätt `POST /login` från moment 3 med följande route som ger användaren ett nytt sessions-id. I uppgift 1 heter hashen `adminHash`. Använd då det namnet i stället för `hashCode`.
 
 ```js
 app.post('/login', async (req, res) => {
@@ -115,7 +115,7 @@ app.post('/login', async (req, res) => {
       if (err) return res.status(500).send('Sessionsfel');
       req.session.inloggad = true;
       req.session.user = userName;
-      res.redirect('/profil');
+      res.redirect('/');
     });
   } else {
     res.render('login', { fel: 'Fel användarnamn eller lösenord' });
@@ -123,7 +123,15 @@ app.post('/login', async (req, res) => {
 });
 ```
 
-Utloggning som förstör sessionen:
+Ersätt utloggningslänken i `views/index.ejs` från moment 3 med ett formulär:
+
+```html
+<form method="post" action="/logout">
+  <button type="submit">Logga ut</button>
+</form>
+```
+
+Ersätt `GET /logout` i `server.js` med en route som tar emot formulärets POST-anrop och förstör sessionen:
 
 ```js
 app.post('/logout', (req, res) => {
