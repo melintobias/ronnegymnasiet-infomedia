@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i Mer om Node.js
 
-_Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Läs [Mer om Node.js](mer-om-nodejs.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teoriuppgifter

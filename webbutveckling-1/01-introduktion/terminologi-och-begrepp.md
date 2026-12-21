@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Terminologi och begrepp i kursen
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Använd listan för att repetera. Försök förklara varje begrepp med egna ord och ge ett exempel.
 
 ## Moment 1 · Introduktion

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Grunderna i spelprogrammering del 3
 
-_Programmering 2 · Moment 8 · Spelprogrammering del 3 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Utgå från spelet och spelloopen i [moment 6](../06-spelprogrammering-del-2/README.md). Du lägger till en projektil, provar rektangelbaserad kollisionskontroll och ritar text ovanpå figurerna.
 
 Exempel som du bör testa själv är markerade med 🛠️.

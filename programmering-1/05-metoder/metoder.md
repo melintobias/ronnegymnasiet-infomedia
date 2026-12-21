@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Metoder
 
-_Programmering 1 · Moment 5 · Metoder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 **Hittills har all kod legat i metoden `main`. I större program med tusentals rader kod går det inte. Att skrolla fram och tillbaka för att hitta rätt kod eller felsöka blir ohållbart. Här kommer metoder in.**
 
 ## Vad är en metod?

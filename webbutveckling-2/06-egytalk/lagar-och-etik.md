@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Lagar och etik i ett webbprojekt
 
-_Webbutveckling 2 · Moment 6 · Slutprojekt (SvelteKit och EGY Talk) · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 I moment 8 i Webbutveckling 1 gick du igenom grunderna. Använd dem nu för att granska vilka uppgifter din webbapplikation behöver och vad som händer med uppgifterna under och efter användningen.
 
 ## Kartlägg personuppgifter

@@ -1,7 +1,5 @@
 # Versionshantering
 
-_Webbutveckling 1 · Moment 5 · Versionshantering_
-
 ## Innehåll
 
 - [Git med GitHub](../../extra/git/git-med-github.md) (genomgång)

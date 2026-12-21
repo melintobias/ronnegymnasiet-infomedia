@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Kom igång med EV3
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Börja med ⭐ [Java på EV3 med ev3dev](../../extra/java/ev3dev.md). Följ guiden tills roboten visar en hälsning och du kan vrida en motor med trycksensorn.[^historik]
 
 ## Prova flera sensorer

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Mer säkerhet med Node.js
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Säkerhet allmänt
 
 Att säkra en webbapplikation handlar inte bara om att skydda sig mot riktade attacker. Minst lika viktigt är att applikationen fungerar stabilt och inte kraschar av felaktig inmatning eller oväntat handhavande.

@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Grunderna i CSS
 
-_Webbutveckling 1 · Moment 3 · CSS-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 CSS (*Cascading Style Sheets*) styr hur HTML-elementen presenteras, till exempel typsnitt, färger, mellanrum och layout.[^css3] På svenska kallas en fil med CSS för en **stilmall**. CSS kan också animera element. Många effekter och menyer som tidigare krävde JavaScript går i dag att göra med CSS. Animeringar av exempelvis `transform` kan ofta köras av grafikprocessorn, vilket ger jämnare rörelser; se 📖 [MDN om prestanda för animeringar](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance).
 
 Exempel som du bör testa själv är markerade med 🛠️.

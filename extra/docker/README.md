@@ -1,7 +1,5 @@
 # Docker Compose
 
-_Extra · Docker Compose_
-
 ## Innehåll
 
 Resurserna finns under [Läs mer](#läs-mer).

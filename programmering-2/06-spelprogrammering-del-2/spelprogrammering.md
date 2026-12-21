@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Grunderna i spelprogrammering del 2
 
-_Programmering 2 · Moment 6 · Spelprogrammering del 2 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Bygg ett första exempel med ett rymdskepp som du styr i sidled. Du delar upp koden i klasser för spelfigurer, inmatning och spelloop. Exemplet bygger vidare på [arv i moment 5](../05-objektorienterad-programmering-del-2/README.md).
 
 ## Starta exemplet

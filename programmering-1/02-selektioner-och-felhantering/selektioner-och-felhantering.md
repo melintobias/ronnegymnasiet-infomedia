@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Selektioner och felhantering
 
-_Programmering 1 · Moment 2 · Selektioner och felhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Med selektioner kan programmet välja olika vägar beroende på ett tillstånd. Tillståndet prövas med ett villkor som är antingen sant eller falskt, `true` eller `false`. Momentet tar upp två sorters villkorssatser:
 
 - **if-else-satsen** leder programmet åt ett av två håll beroende på ett villkor.

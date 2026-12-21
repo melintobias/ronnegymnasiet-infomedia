@@ -42,10 +42,8 @@ changelog:
     - feat
 """
 
-KURS_README = "# Webbutveckling 1\n\n_Webbutveckling 1 · Planering_\n"
+KURS_README = "# Webbutveckling 1\n\nKursen handlar om webbplatser.\n"
 MOMENT_README = """# HTML-grunder
-
-_Webbutveckling 1 · Moment 2 · HTML-grunder_
 
 ## Innehåll
 
@@ -74,8 +72,6 @@ licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till HTML
-
-_Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
 
 ## Element
 

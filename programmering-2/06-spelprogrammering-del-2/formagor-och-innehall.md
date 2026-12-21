@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i spelprogrammering del 2
 
-_Programmering 2 · Moment 6 · Spelprogrammering del 2 · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 Du skriver och testar en spelloop som tar emot inmatning, uppdaterar spelfigurerna och ritar den nya spelbilden. Du använder en abstrakt klass och arv för att dela gemensam kod mellan figurerna. Med en generisk lista kan du uppdatera och rita olika slags figurer via samma typ. Vid redovisningen förklarar du hur rörelsehastighet, förfluten tid och bildfrekvens hänger ihop.[^betygskriterier]

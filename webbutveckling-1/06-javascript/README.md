@@ -1,7 +1,5 @@
 # DOM och JavaScript
 
-_Webbutveckling 1 · Moment 6 · DOM och JavaScript_
-
 ## Innehåll
 
 - [DOM och JavaScript](dom-och-javascript.md) (genomgång)

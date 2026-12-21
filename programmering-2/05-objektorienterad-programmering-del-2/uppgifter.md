@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i objektorienterad programmering del 2
 
-_Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Utgå från [genomgången](objektorienterad-programmering.md). Uppgift 5–6 bygger på [uppgiften om Entity](../04-entity/entity.md). Uppgift 7–8 bygger på [genomgången om testning och felsökning](testning-och-felsokning.md) och kan göras direkt efter uppgift 3. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter

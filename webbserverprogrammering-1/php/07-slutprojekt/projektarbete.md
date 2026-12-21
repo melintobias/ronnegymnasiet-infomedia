@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Projektarbete
 
-_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 Genomgången visar hur du planerar, dokumenterar, testar och driftsätter en webbplats. Den gäller alla, oavsett vilket betyg du siktar på:
 
 - **När du arbetar med moment 3, 5 och 6, och inför redovisningen av dem:** Läs [Planera projektet](#planera-projektet), [Dokumentera och utvärdera](#dokumentera-och-utvärdera), [Testa webbplatsen](#testa-webbplatsen) och [Utveckling och produktion](#utveckling-och-produktion). Använd dem för att berätta hur du har arbetat.

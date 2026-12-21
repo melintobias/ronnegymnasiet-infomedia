@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för arrayer
 
-_Programmering 1 · Moment 3 · Arrayer · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att spara och hämta flera värden med arrayer, att byta plats på element och att bearbeta text med metoderna i klassen `String`. Du tränar också på att hantera felaktiga index och felaktig inmatning med `try-catch`.

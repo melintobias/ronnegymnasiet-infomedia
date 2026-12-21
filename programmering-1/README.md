@@ -1,6 +1,18 @@
-# Programmering 1
+---
+titel: Programmering 1
+kurs: programmering-1
+typ: planering
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Programmering 1 · Planering · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Programmering 1
 
 Programmering nivå 1 (PROG1000X). Du skriver program i Java och arbetar med bland annat klasser, grafiska gränssnitt, datastrukturer och algoritmer.
 

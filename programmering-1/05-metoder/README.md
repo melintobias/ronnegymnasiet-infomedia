@@ -1,7 +1,5 @@
 # Metoder
 
-_Programmering 1 · Moment 5 · Metoder_
-
 ## Innehåll
 
 - [Metoder](metoder.md) (genomgång)

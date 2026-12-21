@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Förmågor och innehåll för lagar och bestämmelser
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att förklara och tillämpa regler för webbpublicering samt att resonera om integritet och etiska val i webbutveckling.

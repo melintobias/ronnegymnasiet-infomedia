@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # API-anrop med JavaScript
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Ett API är ett gränssnitt som program använder för att kommunicera. Ett HTTP-API har adresser för olika funktioner, så kallade endpoints. Metoden anger vad anropet ska göra. I kursens kund-API överensstämmer funktionerna med CRUD, alltså att skapa, läsa, uppdatera och ta bort poster.
 
 | Metod    | Endpoint             | Funktion                     |

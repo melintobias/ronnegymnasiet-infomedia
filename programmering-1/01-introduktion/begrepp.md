@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Begrepp i kursen
 
-_Programmering 1 · Moment 1 · Introduktion · Instuderingsfrågor · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Begreppen nedan tas upp i kursens moment och testas på begreppsproven. Som frivillig förberedelse kan du skapa ett eget dokument där du förklarar varje begrepp med egna ord och gärna ger ett exempel.
 
 ## Moment 1

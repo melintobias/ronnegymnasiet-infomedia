@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter om datastrukturer
 
-_Programmering 1 · Moment 8 · Datastrukturer · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Använd [genomgången](datastrukturer.md). Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teoriuppgifter

@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Uppgifter om grunderna i CSS
 
-_Webbutveckling 1 · Moment 3 · CSS-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
 ## Teori

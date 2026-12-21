@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i Slutprojekt
 
-_Webbserverprogrammering 1 · Moment 7 · Slutprojekt · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Slutprojektet krävs för betygen C, B och A och täcker hela nivåns centrala innehåll. 🌐 [Skolverkets ämnesplan](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf) innehåller nivåns centrala innehåll och betygskriterier.
 
 ## Centralt innehåll i momentet

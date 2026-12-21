@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Uppgifter om DOM och JavaScript
 
-_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teori

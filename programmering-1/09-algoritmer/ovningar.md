@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Övningar på sökning och sortering
 
-_Programmering 1 · Moment 9 · Algoritmer · Övning · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Övningarna tränar datalogiskt tänkande genom att du konstruerar algoritmer utan dator. Ni arbetar två och två. Mer om algoritmer finns i [genomgången](algoritmer.md).
 
 ## Övning 1: sortering

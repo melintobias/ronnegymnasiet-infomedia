@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Projektplan och utvärdering
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 I Webbutveckling 1 arbetade du med mål, planering och skisser i mindre projekt. Nu blir lösningarna större och består av fler delar. Planen behöver därför ta upp målgrupp, tidsplan, krav som går att testa och teknisk struktur. Den ska också följas upp under arbetets gång. Använd mallen i [Miniprojekt 1](miniprojekt-1.md) och i [slutprojektet](../06-egytalk/projektbeskrivning.md).
 
 ## Arbetsgången

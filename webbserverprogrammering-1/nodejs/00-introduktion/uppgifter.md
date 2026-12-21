@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i introduktionen med Node.js
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifterna redovisas. Lämna in enligt lärarens instruktioner. Läs [Introduktion till Node.js och Docker](nodejs-och-docker.md) innan du börjar.
 
 ## Teoriuppgifter

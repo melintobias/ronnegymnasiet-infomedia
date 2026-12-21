@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 **Java är ett objektorienterat språk. Det innebär att programmen arbetar med objekt. Ett objekt skapas utifrån en klass. Java har många färdiga klasser, och flera av dem har du redan använt. Du kan också skapa egna klasser, vilket det här momentet tar upp. När du använder ett objekt anropar du dess metoder.**
 
 Några exempel och uppgifter bygger på LEGO Mindstorms EV3. Följ i så fall guiden [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md): ⭐ [förbered Java och ev3dev](../../extra/java/ev3dev.md) och [bygg en modifierad TRACK3R](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md#bygg-en-modifierad-track3r). Du kan tillgodogöra dig momentet även utan LEGO Mindstorms.

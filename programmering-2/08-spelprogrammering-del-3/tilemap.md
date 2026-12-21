@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Spelkartor med TileMap
 
-_Programmering 2 · Moment 8 · Spelprogrammering del 3 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Med `TileMap` delar du upp spelplanen i ett rutnät. Om varje ruta är 32 × 32 pixlar blir en spelplan med 20 kolumner och 12 rader 640 × 384 pixlar. Varje ruta har ett värde som styr vad som ritas där och som du kan använda för att avgöra om en figur får gå in i rutan.
 
 ## Kartfilen

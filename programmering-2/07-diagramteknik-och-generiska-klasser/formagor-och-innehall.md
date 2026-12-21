@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i diagramteknik och generiska klasser
 
-_Programmering 2 · Moment 7 · Diagramteknik och generiska klasser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 Du analyserar ett problem med användningsfall, delar upp det i delproblem och tar fram en egen design innan du skriver kod. Du läser och ritar klassdiagram som visar hur klasser samarbetar. Du använder diagrammet för att förklara arv, ägarskap och beroenden i ett program. I Java utvecklar och testar du generiska klasser och metoder med olika typargument och förklarar hur typkontroll och dynamisk bindning används.[^betygskriterier]

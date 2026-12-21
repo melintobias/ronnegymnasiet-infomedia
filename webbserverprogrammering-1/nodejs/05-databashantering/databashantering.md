@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Databashantering med Node.js
 
-_Webbserverprogrammering 1 · Moment 5 · Databashantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 En databashanterare (DBMS, _database management system_) lagrar och hanterar databaser. I kursen använder du MariaDB, som ingår både i 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) och i grundmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). MariaDB är en relationsdatabashanterare (RDBMS) och en öppen vidareutveckling av MySQL.[^mariadb]
 
 Exempel som du bör testa själv är markerade med 🛠️.

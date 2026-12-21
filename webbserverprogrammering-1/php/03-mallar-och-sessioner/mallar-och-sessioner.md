@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Länka in sidor i en mall
 
 Utgå från startmallen 💻 [pagecontroller](kod/pagecontroller/README.md). Mallen är en vanlig webbplats där varje sida innehåller hela layouten. Du gör om den så att `index.php` blir en mall som länkar in sidhuvud, meny, sidfot och sidinnehåll med `include`.

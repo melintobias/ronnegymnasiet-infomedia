@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # API med Express
 
-_Extra · API med Express · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Det här är en valfri fördjupning till moment 6 i Webbserverprogrammering 1, [PHP och MySQL](../../webbserverprogrammering-1/php/06-php-och-mysql/php-och-mysql.md) eller [Node.js, Express och MariaDB](../../webbserverprogrammering-1/nodejs/06-nodejs-och-mariadb/nodejs-och-mariadb.md). Du bygger REST API:er i JavaScript med Node.js och ramverket Express. Du kommer att
 
 - köra JavaScript på datorn med Node.js och installera paket med npm

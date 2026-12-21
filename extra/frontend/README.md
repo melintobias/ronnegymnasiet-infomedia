@@ -1,7 +1,5 @@
 # Frontend
 
-_Extra · Frontend_
-
 ## Innehåll
 
 Resurserna finns under [Läs mer](#läs-mer).

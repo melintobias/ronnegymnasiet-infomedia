@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Introduktionsuppgifter i webbutveckling
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Teori

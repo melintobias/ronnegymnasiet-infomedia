@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Miniprojekt 1: Formge en webbplats med CSS
 
-_Webbutveckling 1 · Moment 3 · CSS-grunder · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Projektbeskrivning
 
 Webbplatsen består av en startsida och tre undersidor: `html5.html`, `css3.html` och `about.html`. All HTML-kod är redan skriven och får inte ändras, utom på sidan `about.html`, tabellen på sidan `html5.html` och de fel du rättar i uppgift 4. Miniprojektet görs vecka 45–46 och lämnas in vecka 47.

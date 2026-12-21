@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Gränssnitt i spelet
 
-_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Från objekt till bild
 
 Spelbibliotekets `GameScreen` öppnar ett fönster med en rityta. Gränssnittet `Drawable` anger att ett objekt kan rita sig med metoden `draw(Graphics2D g)`. När du skickar objektet till `render` ger biblioteket objektet tillgång till ritytans grafikkontext. För en `ImgContainer` ritar `draw` ut den lagrade bilden på objektets koordinater.

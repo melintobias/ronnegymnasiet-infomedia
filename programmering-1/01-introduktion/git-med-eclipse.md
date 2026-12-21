@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Git med Eclipse
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Guiden visar hur du laddar upp ett Eclipseprojekt till GitHub och hur du klonar ett projekt från GitHub till Eclipse. Filmen 🎞️ [Git med Eclipse](https://youtu.be/tuiWBU0BNUs) visar samma sak. Du får också se hur du sparar nya versioner och läser historiken.
 
 Med versionshantering kan du gå tillbaka till en version som fungerade, se vad som har ändrats och arbeta flera personer i samma projekt. Skälen beskrivs närmare i [Varför Git?](../../extra/git/git-med-github.md#varför-git)

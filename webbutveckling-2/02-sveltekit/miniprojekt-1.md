@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Miniprojekt 1: Front-end-ramverk och modern CSS
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift

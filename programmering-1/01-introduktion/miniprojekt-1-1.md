@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Miniprojekt 1.1
 
-_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 **Projektet utgår från ett delvis färdigt 2D-spel. I större programmeringsprojekt arbetar ofta flera programmerare med olika delar. Din uppgift är att skapa rörelserna i spelet.**
 
 ## Importera projektet

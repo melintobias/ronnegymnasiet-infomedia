@@ -1,9 +1,5 @@
 # {{Momentnamn}}
 
-_{{Kursnamn}} · Moment {{Momentnummer}} · {{Momentnamn}}_
-
-<!-- Skriv momentnumret utan inledande nolla. -->
-
 ## Innehåll
 
 <!-- Lista dokumenten i kursplaneringens ordning. -->

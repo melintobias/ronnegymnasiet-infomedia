@@ -1,7 +1,5 @@
 # Modern CSS
 
-_Webbutveckling 2 · Moment 1 · Modern CSS_
-
 ## Innehåll
 
 - [Modern CSS](modern-css.md) (genomgång)

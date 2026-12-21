@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Praktiskt prov i objektorienterad spelprogrammering med MVC
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Praktiskt prov
 
 Gör klart [uppgifterna inför provet](#uppgifter-inför-provet) och lämna in projektet enligt lärarens instruktioner. Läraren meddelar datum för provet.

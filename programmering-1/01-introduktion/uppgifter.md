@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Uppgifter i introduktionen
 
-_Programmering 1 · Moment 1 · Introduktion · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Använd genomgångarna [Introduktion till Programmering 1](introduktion-till-programmering.md) och [Introduktion till Java](introduktion-till-java.md). Till diskussionsuppgiften använder du [Programmering i samhället](programmering-i-samhallet.md). Du börjar med att installera utvecklingsmiljön och skriva ditt första program. Sedan planerar du program med flödesscheman och skriver dem i Java. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Kom igång

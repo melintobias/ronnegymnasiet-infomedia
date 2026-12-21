@@ -14,6 +14,7 @@ import namn
 import oversikter
 
 DOK = "webbutveckling-1/02-html-grunder/html.md"
+KURS = "webbutveckling-1/README.md"
 MOMENT = "webbutveckling-1/02-html-grunder/README.md"
 
 
@@ -121,8 +122,7 @@ def test_lankar_i_kodblock_ignoreras(repo):
         ("licens: CC-BY-NC-SA-4.0", "licens: CC BY-NC-SA", "licens CC BY-NC-SA är inte tillåten"),
         ("roll: revision", "roll: granskare", "roll ska vara original, revision eller bidrag"),
         ("# Introduktion till HTML\n", "# HTML\n", "huvudrubriken ska vara"),
-        ("Moment 2 · HTML-grunder · Genomgång", "Moment 2 · HTML · Genomgång", "metadataraden ska vara"),
-        (", reviderad av [Tobias Melin]", " och [Tobias Melin]", "metadataraden ska vara"),
+        ("## Element\n", "_Webbutveckling 1 · Moment 2 · HTML-grunder_\n\n## Element\n", "metadataraden ska tas bort"),
     ],
 )
 def test_metadatafel(repo, gammal, ny, fel):
@@ -131,7 +131,7 @@ def test_metadatafel(repo, gammal, ny, fel):
     assert any(fel in f for f in fynd), fynd
 
 
-def test_bidrag_visas_inte_i_metadataraden(repo):
+def test_bidrag_godkanns(repo):
     repo.ersatt(DOK, "    roll: revision\n", "    roll: revision\n  - namn: Elev\n    roll: bidrag\n")
     assert metadata.kontrollera(repo.rot) == []
 
@@ -157,8 +157,55 @@ def test_spar_ger_moment_fran_narmaste_momentkatalog(repo):
 
 def test_forfattare_utan_github(repo):
     repo.ersatt(DOK, "  - namn: Henrik Bygren\n    github: ByHe\n", "  - namn: Elever i årskurs 2\n")
-    repo.ersatt(DOK, "[Henrik Bygren](https://github.com/ByHe)", "Elever i årskurs 2")
     assert metadata.kontrollera(repo.rot) == []
+
+
+KURSBLOCK = """---
+titel: Webbutveckling 1
+kurs: webbutveckling-1
+typ: planering
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+licens: CC-BY-NC-SA-4.0
+---
+
+"""
+MOMENTBLOCK = KURSBLOCK.replace("titel: Webbutveckling 1", "titel: HTML-grunder").replace(
+    "typ: planering", "moment: 02-html-grunder"
+)
+
+
+def test_oversikter_med_metadatablock(repo):
+    repo.skriv(KURS, KURSBLOCK + repo.las(KURS))
+    repo.skriv(MOMENT, MOMENTBLOCK + repo.las(MOMENT))
+    for kontroll in (metadata, oversikter):
+        assert kontroll.kontrollera(repo.rot) == []
+
+
+@pytest.mark.parametrize(
+    ("sokvag", "block", "gammal", "ny", "fel"),
+    [
+        (KURS, KURSBLOCK, "typ: planering", "typ: genomgång", "typ ska vara planering"),
+        (KURS, KURSBLOCK, "typ: planering\n", "", "fältet typ saknas"),
+        (KURS, KURSBLOCK, "titel: Webbutveckling 1", "titel: Kurs", "huvudrubriken ska vara"),
+        (MOMENT, MOMENTBLOCK, "licens:", "typ: planering\nlicens:", "fältet typ ska utelämnas"),
+        (MOMENT, MOMENTBLOCK, "moment: 02-html-grunder\n", "", "moment ska vara 02-html-grunder"),
+    ],
+)
+def test_metadatafel_i_oversikt(repo, sokvag, block, gammal, ny, fel):
+    assert gammal in block
+    repo.skriv(sokvag, block.replace(gammal, ny) + repo.las(sokvag))
+    fynd = metadata.kontrollera(repo.rot)
+    assert any(fel in f for f in fynd), fynd
+
+
+def test_metadatarad_i_oversikt_utan_block(repo):
+    repo.ersatt(MOMENT, "# HTML-grunder\n", "# HTML-grunder\n\n_Webbutveckling 1 · Moment 2 · HTML-grunder_\n")
+    assert metadata.kontrollera(repo.rot) == [
+        f"{MOMENT}:3: metadataraden ska tas bort, uppgifterna anges bara i metadatablocket"
+    ]
 
 
 # --- K4 Läs mer --------------------------------------------------------------
@@ -234,50 +281,14 @@ def test_moment_utan_readme(repo):
     assert "webbutveckling-1/03-css-grunder/: README.md saknas" in oversikter.kontrollera(repo.rot)
 
 
-def test_readme_med_metadatablock(repo):
-    repo.skriv(MOMENT, "---\ntitel: x\n---\n\n" + repo.las(MOMENT))
-    assert any("utan metadatablock" in f for f in oversikter.kontrollera(repo.rot))
+def test_oversikt_utan_huvudrubrik(repo):
+    repo.ersatt(MOMENT, "# HTML-grunder\n", "")
+    assert f"{MOMENT}:1: huvudrubrik saknas" in oversikter.kontrollera(repo.rot)
 
 
-@pytest.mark.parametrize(
-    ("sokvag", "gammal", "ny"),
-    [
-        (MOMENT, "Moment 2 · HTML-grunder_", "Moment 2 · Moment_"),
-        ("webbutveckling-1/README.md", "_Webbutveckling 1 · Planering_", "_Kurs · Planering_"),
-    ],
-)
-def test_fel_metadatarad_i_oversikt(repo, sokvag, gammal, ny):
-    repo.ersatt(sokvag, gammal, ny)
-    assert "metadataraden ska vara" in oversikter.kontrollera(repo.rot)[0]
-
-
-HENRIK = "[Henrik Bygren](https://github.com/ByHe)"
-TOBIAS = "[Tobias Melin](https://github.com/melintobias)"
-
-
-@pytest.mark.parametrize(
-    ("tillagg", "godkand"),
-    [
-        (f" · {HENRIK}, reviderad av {TOBIAS}", True),
-        (f" · {HENRIK} och Datorgruppen", True),
-        (f" · {HENRIK}, {TOBIAS}", False),
-        (f" · {HENRIK} · {TOBIAS}", False),
-        (f" {HENRIK}", False),
-        (" · ", False),
-    ],
-)
-def test_forfattare_i_oversiktens_metadatarad(repo, tillagg, godkand):
-    repo.ersatt("webbutveckling-1/README.md", "· Planering_", f"· Planering{tillagg}_")
-    assert any("metadataraden ska vara" in f for f in oversikter.kontrollera(repo.rot)) is not godkand
-
-
-def test_spar_kraver_readme_och_spar_i_raden(repo):
-    repo.skriv("webbutveckling-1/php/03-css-grunder/README.md", "# CSS-grunder\n\n_Webbutveckling 1 · Moment 3 · CSS-grunder_\n\n## Innehåll\n")
-    fynd = oversikter.kontrollera(repo.rot)
-    assert "webbutveckling-1/php/: README.md saknas" in fynd
-    repo.skriv("webbutveckling-1/php/README.md", "# PHP\n\n_Webbutveckling 1 · PHP_\n")
-    fynd = oversikter.kontrollera(repo.rot)
-    assert any("_Webbutveckling 1 · PHP · Moment 3 · CSS-grunder_" in f for f in fynd), fynd
+def test_spar_kraver_readme(repo):
+    repo.skriv("webbutveckling-1/php/03-css-grunder/README.md", "# CSS-grunder\n\n## Innehåll\n")
+    assert "webbutveckling-1/php/: README.md saknas" in oversikter.kontrollera(repo.rot)
 
 
 # --- K7 Namn ------------------------------------------------------------------

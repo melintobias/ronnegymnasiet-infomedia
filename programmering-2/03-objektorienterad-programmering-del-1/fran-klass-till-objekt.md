@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Från klass till objekt
 
-_Programmering 2 · Moment 3 · Objektorienterad programmering del 1 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## En klass, flera objekt
 
 En klass beskriver vilka fält och metoder en typ har. Tänk på en ritning som kan användas för att bygga flera modeller. Varje objekt har egna värden för sina instansfält, även om objekten skapades från samma klass.

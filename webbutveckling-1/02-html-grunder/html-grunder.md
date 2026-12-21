@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Grunderna i HTML
 
-_Webbutveckling 1 · Moment 2 · HTML-grunder · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 HTML beskriver innehållet på en webbsida. CSS styr hur innehållet presenteras. Med **semantisk HTML** väljer du element efter innehållets betydelse. Använd till exempel ett rubrikelement för en rubrik och ett länkelement för en länk. 📖 [WHATWG:s HTML-standard](https://html.spec.whatwg.org/multipage/).
 
 ## Element, taggar och attribut

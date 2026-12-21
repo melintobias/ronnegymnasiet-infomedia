@@ -1,7 +1,5 @@
 # Interaktiv grafik
 
-_Webbutveckling 2 · Moment 4 · Interaktiv grafik_
-
 ## Innehåll
 
 - [Interaktiv grafik med JavaScript](interaktiv-grafik.md) (genomgång)

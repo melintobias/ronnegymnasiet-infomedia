@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Fördjupning i JavaScript
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Utöver det vi lärde oss i Webbutveckling 1 ska vi kunna:
 
 - skapa dokumentobjekt med JavaScript

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för repetitionssatser
 
-_Programmering 1 · Moment 4 · Repetitionssatser · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att upprepa kod med `while`, `do-while` och `for`, att gå igenom arrayer med slingor och att bygga menyer för användaren. Du tränar också på att planera lösningar med pseudokod eller aktivitetsdiagram och på att undvika och hitta fel som oändliga slingor.

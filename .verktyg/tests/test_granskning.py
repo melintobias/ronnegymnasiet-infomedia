@@ -27,11 +27,10 @@ def extra(repo):
     repo.skriv("extra/README.md", "# Extra\n\nKursöverskridande material.\n")
     repo.skriv(
         "extra/git/README.md",
-        "# Git\n\n_Extra · Git_\n\n## Innehåll\n\n- [Git](git.md) (genomgång)\n\n"
+        "# Git\n\n## Innehåll\n\n- [Git](git.md) (genomgång)\n\n"
         "## Läs mer\n\n### Dokument\n\n- 📖 [Git](https://git-scm.com/) är Gits webbplats.\n",
     )
     text = DOKUMENT.replace("kurs: webbutveckling-1", "kurs: extra").replace("moment: 02-html-grunder", "moment: git")
-    text = text.replace("_Webbutveckling 1 · Moment 2 · HTML-grunder · ", "_Extra · Git · ")
     text = text.replace("för momentet", "för gruppen").replace("i momentets", "i gruppens")
     repo.skriv(EXTRA, text)
     return repo
@@ -74,7 +73,7 @@ def test_markorer_check(repo, markorer, capsys):
     repo.ersatt(DOK, "📖 [MDN]", "[MDN]")
     fore = repo.las(DOK)
     assert markorer("--check") == 1
-    assert f"{DOK}:23: 📖 MDN" in capsys.readouterr().out
+    assert f"{DOK}:21: 📖 MDN" in capsys.readouterr().out
     assert repo.las(DOK) == fore
 
 
@@ -89,7 +88,7 @@ def test_markorer_ignorerar_kodblock_och_ospårade_filer(repo, markorer):
     repo.ersatt(DOK, "## Element\n", "## Element\n\n> ```\n> [x](https://a.se)\n> ```\n")
     katalog = repo.rot / "webbutveckling-1/02-html-grunder"
     (katalog / "utkast.md").write_text("Valfri fördjupning. [x](https://a.se)\n", encoding="utf-8")
-    repo.ersatt("webbutveckling-1/README.md", "Planering_\n", "Planering_\n\n[HTML](02-html-grunder/html.md)\n")
+    repo.ersatt("webbutveckling-1/README.md", "webbplatser.\n", "webbplatser.\n\n[HTML](02-html-grunder/html.md)\n")
     assert markorer("--check") == 0
 
 
@@ -97,7 +96,7 @@ def test_markorer_egna_dokument_i_planeringens_resurskolumn(repo, markorer):
     fil = "webbutveckling-1/README.md"
     lank = "[HTML](02-html-grunder/html.md)"
     tabell = "| Vecka | Moment | Filmer och länkar |\n| --- | --- | --- |\n"
-    repo.ersatt(fil, "Planering_\n", f"Planering_\n\n{tabell}| 33 | {lank} | Film<br>{lank} |\n\n{lank}\n")
+    repo.ersatt(fil, "webbplatser.\n", f"webbplatser.\n\n{tabell}| 33 | {lank} | Film<br>{lank} |\n\n{lank}\n")
     assert markorer("--check") == 1
     assert markorer() == 0
     assert f"| 33 | {lank} | Film<br>📄 {lank} |\n\n{lank}\n" in repo.las(fil)
@@ -169,10 +168,11 @@ def test_extra_godkanns(extra):
 def test_extra_kontrolleras(extra):
     extra.ersatt(EXTRA, "för gruppen", "för momentet")
     extra.ersatt(EXTRA, "moment: git", "moment: linux")
-    extra.ersatt("extra/git/README.md", "_Extra · Git_", "_Git_")
+    extra.ersatt("extra/git/README.md", "# Git\n", "# Git\n\n_Extra · Git_\n")
     assert "för gruppen" in las_mer.kontrollera(extra.rot)[0]
-    assert "moment ska vara git" in metadata.kontrollera(extra.rot)[0]
-    assert "_Extra · Git_" in oversikter.kontrollera(extra.rot)[0]
+    fynd = metadata.kontrollera(extra.rot)
+    assert any("moment ska vara git" in f for f in fynd), fynd
+    assert any(f.startswith("extra/git/README.md:3: metadataraden ska tas bort") for f in fynd), fynd
 
 
 def test_ny_kurs_kontrolleras(repo):
@@ -187,12 +187,11 @@ def test_ny_kurs_kontrolleras(repo):
 # --- Övriga regler --------------------------------------------------------------
 
 
-def test_metadatafel_om_personer_och_saknad_rad(repo):
+def test_metadatafel_om_personer(repo):
     original = repo.las(DOK)
     for gammal, ny, fel in [
         ("roll: original", "roll: revision", "minst en författare"),
         ("github: ByHe", "github: By_He", "ogiltigt GitHub-namn"),
-        ("_Webbutveckling 1 · ", "Webbutveckling 1 · ", "metadataraden ska vara"),
     ]:
         repo.skriv(DOK, original.replace(gammal, ny, 1))
         assert any(fel in f for f in metadata.kontrollera(repo.rot)), fel
@@ -206,13 +205,13 @@ def test_sokvagar_i_lankar(repo, mal, godkand):
 
 
 def test_spar_listar_moment(repo):
-    repo.skriv("webbutveckling-1/php/README.md", "# PHP\n\n_Webbutveckling 1 · PHP_\n")
+    repo.skriv("webbutveckling-1/php/README.md", "# PHP\n")
     repo.skriv(
         "webbutveckling-1/php/03-css/README.md",
-        "# CSS\n\n_Webbutveckling 1 · PHP · Moment 3 · CSS_\n\n## Innehåll\n",
+        "# CSS\n\n## Innehåll\n",
     )
     assert "länkar inte till webbutveckling-1/php/03-css/README.md" in oversikter.kontrollera(repo.rot)[0]
-    repo.skriv("webbutveckling-1/php/README.md", "# PHP\n\n_Webbutveckling 1 · PHP_\n\n- [3 CSS](03-css/README.md)\n")
+    repo.skriv("webbutveckling-1/php/README.md", "# PHP\n\n- [3 CSS](03-css/README.md)\n")
     assert oversikter.kontrollera(repo.rot) == []
 
 

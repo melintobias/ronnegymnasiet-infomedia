@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # SvelteKit och API
 
-_Webbutveckling 2 · Moment 5 · SvelteKit och API · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Kapitel 3 bygger vidare på [SvelteKit, kapitel 1–2](../02-sveltekit/sveltekit.md). Här hämtar vi data med SvelteKit 3 och visar resultatet med Svelte 5. Du kan köra 💻 [exempelprojektet API World](kod/api-world/README.md) medan du läser.
 
 ## 3.1 Logikblock i Svelte

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Mer säkerhet
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Momentet krävs för betyget E och uppåt på förmågan att identifiera och förebygga säkerhetsbrister.
 
 ## Säkerhet i allmänhet

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för introduktionen
 
-_Programmering 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att förklara hur en dator kör program, beskriva sociala aspekter av hur programmering används och planera enkla program med flödesscheman och pseudokod. Du installerar också en utvecklingsmiljö och skriver ditt första program.

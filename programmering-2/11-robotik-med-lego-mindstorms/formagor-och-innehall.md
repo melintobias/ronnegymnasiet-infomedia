@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i robotik med Lego Mindstorms
 
-_Programmering 2 · Moment 11 · Robotik med Lego Mindstorms · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
 
 ## Förmågor

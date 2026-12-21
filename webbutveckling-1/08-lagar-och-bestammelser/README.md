@@ -1,6 +1,18 @@
-# Lagar och bestämmelser
+---
+titel: Lagar och bestämmelser
+kurs: webbutveckling-1
+moment: 08-lagar-och-bestammelser
+författare:
+  - namn: Henrik Bygren
+    github: ByHe
+    roll: original
+  - namn: Tobias Melin
+    github: melintobias
+    roll: revision
+licens: CC-BY-NC-SA-4.0
+---
 
-_Webbutveckling 1 · Moment 8 · Lagar och bestämmelser · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
+# Lagar och bestämmelser
 
 I momentet arbetar vi med förmågan nedan och kopplar den till kursens centrala innehåll och betygskriterier. Tillsammans bestämmer vi hur vi arbetar för att nå kunskaperna och hur du redovisar dem.
 

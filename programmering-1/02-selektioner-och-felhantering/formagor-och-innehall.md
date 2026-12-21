@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll för selektioner och felhantering
 
-_Programmering 1 · Moment 2 · Selektioner och felhantering · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att låta program välja väg med villkor, jämförelseoperatorer och logiska operatorer. Du tränar också på att hitta fel med debuggern och att hantera felaktig inmatning med `try-catch`.

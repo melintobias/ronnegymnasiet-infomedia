@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Praktiska uppgifter i SvelteKit och API
 
-_Webbutveckling 2 · Moment 5 · SvelteKit och API · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
 ## Uppgift 1 – Länder i Asien

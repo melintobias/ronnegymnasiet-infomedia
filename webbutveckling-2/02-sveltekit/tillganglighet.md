@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Tillgänglighet i webbapplikationer
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 I en webbapplikation ändras innehållet utan att sidan laddas om. Det ställer nya krav på tillgängligheten. Här lär du dig att bygga komponenter som fungerar med tangentbord och skärmläsare och att granska din lösning på ett ordnat sätt.
 
 ## Riktlinjerna WCAG

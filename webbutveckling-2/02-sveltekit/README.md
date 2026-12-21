@@ -1,7 +1,5 @@
 # SvelteKit
 
-_Webbutveckling 2 · Moment 2 · SvelteKit_
-
 ## Innehåll
 
 - [SvelteKit](sveltekit.md) (genomgång)

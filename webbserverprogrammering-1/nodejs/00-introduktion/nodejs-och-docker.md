@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Introduktion till Node.js och Docker
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 **Node.js** är en exekveringsmiljö[^exekveringsmiljo] som kör JavaScript utanför webbläsaren, till exempel på en webbserver. Klient-JavaScript körs i besökarens webbläsare. Serverkoden körs i stället på webbservern innan sidan skickas. När webbläsaren tar emot sidan har serverkoden redan skapat färdig HTML. 📖 [Om Node.js](https://nodejs.org/en/about).
 
 Tillsammans med ramverket **Express**, som tar emot anrop och styr adresserna, och mallverktyget **EJS** (_Embedded JavaScript_), som bäddar in variabler och logik i HTML-sidor, bygger vi dynamiska webbapplikationer. 📖 [Express](https://expressjs.com/) och 📖 [EJS](https://ejs.co/).

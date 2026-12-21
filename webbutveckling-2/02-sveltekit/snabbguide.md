@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Snabbguide till SvelteKit
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Film: 🎞️ [Snabbguide](https://youtu.be/6uW4EicvPnA)
 
 En kort sammanfattning av hur du startar ett nytt SvelteKit-projekt. Stegen förklaras utförligare i [teorin om SvelteKit](sveltekit.md), avsnitt 2.1–2.3. Guiden utgår från SvelteKit 3.[^versioner]

@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Förmågor och innehåll för DOM och JavaScript
 
-_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att förstå och ändra JavaScript som läser och ändrar en webbsidas innehåll, stil och beteende via DOM. Du använder också det du har lärt dig om HTML, CSS och webbutvecklingsprocessen när du bygger små webblösningar.

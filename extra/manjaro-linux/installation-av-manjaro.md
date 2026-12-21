@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Installation av Manjaro
 
-_Extra · Manjaro Linux · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Guiden visar hur du installerar Manjaro Linux bredvid Windows på skoldatorn, så att du kan välja operativsystem när datorn startar (dual boot). Stegen för BIOS gäller skolans Acer-datorer.
 
 ## Att tänka på

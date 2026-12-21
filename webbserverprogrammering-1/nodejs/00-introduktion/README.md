@@ -1,7 +1,5 @@
 # Introduktion
 
-_Webbserverprogrammering 1 · Node.js · Moment 0 · Introduktion_
-
 ## Innehåll
 
 - [Introduktion till Node.js och Docker](nodejs-och-docker.md) (genomgång)

@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Miniprojekt 3.1
 
-_Programmering 1 · Moment 6 · Klasser och objekt · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 **Linjeföljning (line following) är ett klassiskt robotproblem och aktuellt med tanke på all forskning om självkörande fordon. Målet är att roboten ska följa en svart linje så mjukt som möjligt.**
 
 Projektet kräver en LEGO Mindstorms EV3 med ev3dev och en färgsensor. Se [ev3dev med LEGO Mindstorms EV3](../01-introduktion/ev3dev-med-lego-mindstorms-ev3.md). Projektet har en koppling till derivator och integraler i Matematik 3.

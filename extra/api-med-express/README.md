@@ -1,7 +1,5 @@
 # API med Express
 
-_Extra · API med Express_
-
 ## Innehåll
 
 - [API med Express](api-med-express.md) (genomgång)

@@ -1,7 +1,5 @@
 # HTML-grunder
 
-_Webbutveckling 1 · Moment 2 · HTML-grunder_
-
 ## Innehåll
 
 - [Grunderna i HTML](html-grunder.md) (genomgång)

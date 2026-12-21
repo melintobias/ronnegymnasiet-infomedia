@@ -1,7 +1,5 @@
 # Databashantering
 
-_Webbserverprogrammering 1 · PHP · Moment 5 · Databashantering_
-
 ## Innehåll
 
 - [Databashantering](databashantering.md) (genomgång)

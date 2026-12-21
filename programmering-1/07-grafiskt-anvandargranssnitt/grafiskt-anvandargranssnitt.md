@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Grafiskt användargränssnitt
 
-_Programmering 1 · Moment 7 · Grafiskt användargränssnitt · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 **I dag har de flesta program ett grafiskt användargränssnitt, GUI (graphical user interface). Momentet introducerar GUI med WindowBuilder i Eclipse, ett verktyg som gör det enklare att bygga program med grafiskt användargränssnitt.**
 
 Ett grafiskt användargränssnitt visar information från programmet och tar emot information från användaren.

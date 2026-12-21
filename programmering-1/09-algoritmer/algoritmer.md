@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Algoritmer
 
-_Programmering 1 · Moment 9 · Algoritmer · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Du har använt algoritmer genom hela kursen. När du skriver en metod som löser en bestämd uppgift, till exempel beräknar ett medelvärde, skapar du en algoritm. Metoden ger datorn instruktioner steg för steg om hur beräkningen ska göras.
 
 Det här momentet handlar om sök- och sorteringsalgoritmer. Med dagens enorma datamängder krävs bra algoritmer för att söka och sortera.

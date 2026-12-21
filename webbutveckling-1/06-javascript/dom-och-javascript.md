@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # DOM och JavaScript
 
-_Webbutveckling 1 · Moment 6 · DOM och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Momentet ger en orientering om hur JavaScript fungerar och kan användas på en webbsida. Filmen 🎞️ [JavaScript och DOM, introduktion](https://youtu.be/BuRAzVTySSs) ger en överblick.
 
 Exempel som du bör testa själv är markerade med 🛠️.

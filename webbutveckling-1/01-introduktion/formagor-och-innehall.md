@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Förmågor och innehåll för introduktionen
 
-_Webbutveckling 1 · Moment 1 · Introduktion · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att beskriva webben som plattform och förklara hur en webbsida når webbläsaren.

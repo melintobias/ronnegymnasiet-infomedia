@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # DOM och JavaScript
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Dokumentet som ett träd
 
 Webbläsaren representerar ett HTML-dokument som ett träd av noder. `window` representerar webbläsarfönstret och ger tillgång till `document`. Under dokumentet finns bland annat `html`, `head` och `body`. I DOM kan JavaScript läsa, skapa, flytta och ta bort noder. Se 📖 [DOM-standarden](https://dom.spec.whatwg.org/).

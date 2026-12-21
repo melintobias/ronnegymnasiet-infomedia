@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Projektbeskrivning för SvelteKit och EGY Talk
 
-_Webbutveckling 2 · Moment 6 · Slutprojekt (SvelteKit och EGY Talk) · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Stäm av din idé och projektets omfattning med läraren innan du börjar. Om du väljer ett externt API, anmäl vilket. Ett API tilldelas den elev som anmäler det först. Du kan också uppge vilket betygsintervall du siktar på (E–D, D–C eller C–A) om du redan har bestämt dig.
 
 ## Välj projekt

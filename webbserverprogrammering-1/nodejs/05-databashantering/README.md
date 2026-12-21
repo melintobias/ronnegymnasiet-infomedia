@@ -1,7 +1,5 @@
 # Databashantering
 
-_Webbserverprogrammering 1 · Node.js · Moment 5 · Databashantering_
-
 Momentet avslutas med provet Grundläggande SQL.
 
 ## Innehåll

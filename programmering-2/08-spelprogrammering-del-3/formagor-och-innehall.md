@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i spelprogrammering del 3
 
-_Programmering 2 · Moment 8 · Spelprogrammering del 3 · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 Du bygger vidare på ett befintligt program, använder arv för att lägga till nya spelfigurer och åsidosätter metoder för rörelse och rendering. Du testar kollisionslogiken i flera lägen, även med enhetstester, och beskriver hur objekten och spelbiblioteket samverkar.[^betygskriterier]

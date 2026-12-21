@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Logikblock i Svelte
 
-_Webbutveckling 2 · Moment 5 · SvelteKit och API · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 | Block                             | Använd när du vill                                                                          |
 | --------------------------------- | ------------------------------------------------------------------------------------------- |
 | `{#if villkor}`                   | Växla mellan delar av gränssnittet utifrån ett villkor. `{:else}` hanterar det andra läget. |

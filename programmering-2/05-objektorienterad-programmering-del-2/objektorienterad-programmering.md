@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Objektorienterad programmering del 2
 
-_Programmering 2 · Moment 5 · Objektorienterad programmering del 2 · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Kopiera projektet med rektanglar och cirklar från [moment 3](../03-objektorienterad-programmering-del-1/README.md). Använd samma version av 💻 [spelbiblioteket](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar) genom hela projektet.[^bibliotek]
 
 ## Arv och gränssnitt

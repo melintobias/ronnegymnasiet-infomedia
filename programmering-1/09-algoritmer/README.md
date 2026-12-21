@@ -1,7 +1,5 @@
 # Algoritmer
 
-_Programmering 1 · Moment 9 · Algoritmer_
-
 ## Innehåll
 
 - [Algoritmer](algoritmer.md) (genomgång)

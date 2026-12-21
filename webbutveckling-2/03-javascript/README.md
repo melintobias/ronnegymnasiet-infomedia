@@ -1,7 +1,5 @@
 # DOM, API och JavaScript
 
-_Webbutveckling 2 · Moment 3 · DOM, API och JavaScript_
-
 ## Innehåll
 
 - [Grunder i JavaScript](js-grunder.md) (genomgång)

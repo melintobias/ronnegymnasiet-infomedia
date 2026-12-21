@@ -1,7 +1,5 @@
 # Övrigt
 
-_Extra · Övrigt_
-
 ## Innehåll
 
 - [Parprogrammering](parprogrammering.md) (genomgång)

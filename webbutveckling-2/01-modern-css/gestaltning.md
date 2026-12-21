@@ -13,8 +13,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Gestaltning av gränssnitt
 
-_Webbutveckling 2 · Moment 1 · Modern CSS · Genomgång · [Tobias Melin](https://github.com/melintobias)_
-
 I [genomgången av modern CSS](modern-css.md) lärde du dig att skriva strukturerade stilmallar. Här lär du dig att välja typsnitt, färger och layout och att motivera valen med teorierna bakom dem. Exemplen finns i 💻 [kodexemplet om gestaltning](kod/gestaltning/index.html). Öppna sidan i webbläsaren och läs 💻 [stilmallen](kod/gestaltning/style.css) medan du följer genomgången.
 
 ## Börja med syfte och användare

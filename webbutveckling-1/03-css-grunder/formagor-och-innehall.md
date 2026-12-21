@@ -16,8 +16,6 @@ licens: CC-BY-SA-4.0
 
 # Förmågor och innehåll för CSS-grunder
 
-_Webbutveckling 1 · Moment 3 · CSS-grunder · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att formge webbsidor med CSS, skilja innehåll från presentation och följa standarder så att webbplatsen blir tillgänglig och fungerar i olika webbläsare.

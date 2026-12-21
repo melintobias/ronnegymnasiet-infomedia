@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Introduktion till Programmering 1
 
-_Programmering 1 · Moment 1 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
-
 Programmering handlar om att ge instruktioner till en dator, eller mer exakt till dess processor. Utan program fungerar inte datorn alls. I dag finns program i de flesta maskiner omkring oss, till exempel i bilar, tvättmaskiner, spisar, leksaker, tv-apparater, telefoner och gräsklippare.
 
 ## Instruktioner och språk

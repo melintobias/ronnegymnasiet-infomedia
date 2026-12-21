@@ -1,7 +1,5 @@
 # Klasser och objekt
 
-_Programmering 1 · Moment 6 · Klasser och objekt_
-
 ## Innehåll
 
 - [Klasser och objekt](klasser-och-objekt.md) (genomgång)

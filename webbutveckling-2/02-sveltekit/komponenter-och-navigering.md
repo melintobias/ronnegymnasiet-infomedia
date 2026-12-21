@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Komponenter och navigering i SvelteKit
 
-_Webbutveckling 2 · Moment 2 · SvelteKit · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Dela upp en sida
 
 På en enkel HTML-sida kan du placera innehåll, stilar och skript i `index.html`, `style.css` och `script.js`. I Svelte kan du dessutom dela upp gränssnittet efter ansvar. Komponenter som `Header.svelte`, `Nav.svelte` och `Footer.svelte` kan innehålla egen markup, kod och stil. Importerade komponentnamn skrivs med stor begynnelsebokstav, som `<Nav />`. HTML-element skrivs med gemener, som `<nav>`.

@@ -1,7 +1,5 @@
 # Selektioner och felhantering
 
-_Programmering 1 · Moment 2 · Selektioner och felhantering_
-
 ## Innehåll
 
 - [Selektioner och felhantering](selektioner-och-felhantering.md) (genomgång)

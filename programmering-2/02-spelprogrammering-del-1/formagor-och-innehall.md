@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i spelprogrammering del 1
 
-_Programmering 2 · Moment 2 · Spelprogrammering del 1 · Bedömningsstöd · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 ## Förmågor
 
 I momentet tränar du på att skriva strukturerad och kommenterad kod med konsekvent kodstil och tydliga namn. Du bygger ett enkelt interaktivt spel med klasser, ett gränssnitt och en generisk samlingsklass, och du anpassar spelet efter användaren och spelfönstrets storlek. Du felsöker också syntaxfel, körtidsfel och logiska fel i din kod.[^betygskriterier]

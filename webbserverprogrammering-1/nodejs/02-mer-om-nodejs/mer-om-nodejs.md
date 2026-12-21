@@ -16,8 +16,6 @@ licens: CC-BY-NC-SA-4.0
 
 # Mer om Node.js
 
-_Webbserverprogrammering 1 · Moment 2 · Mer om Node.js · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
-
 Exempel som du bör testa själv är markerade med 🛠️.
 
 ## Teckenkodning
