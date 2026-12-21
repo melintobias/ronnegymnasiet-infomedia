@@ -76,7 +76,7 @@ licens: CC-BY-NC-SA-4.0
 - Översikter har alltid ett metadatablock med licens. Innehåller översikten bearbetat material, till exempel kursens planering, anges även övriga metadata. Ange `typ: planering` i kursens översikt och utelämna `typ` i översikter för spår, moment och grupper. Utelämna `moment` i översikter för kurser och spår.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
-- Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet, till exempel elever som har tagit fram frågor. Webbplatsen visar originalförfattarna först utan roll och övriga med rollen inom parentes, som i `Henrik Bygren, Tobias Melin (revision)`.
+- Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet. Webbplatsen visar originalförfattarna först utan roll och övriga med rollen inom parentes, som i `Henrik Bygren, Tobias Melin (revision)`.
 - Ange personens användarnamn på GitHub i `github`. Webbplatsen länkar då namnet till profilen. Utelämna `github` för en grupp eller person utan GitHub-profil.
 - Ange dokumentets licens i `licens` enligt [`Licenser`](#licenser).
 
