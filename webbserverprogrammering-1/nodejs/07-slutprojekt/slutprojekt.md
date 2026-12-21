@@ -57,7 +57,7 @@ PMA_PORT=127.0.0.1:8080
 - **Webbsidor och mallar:** Flera enkla, välskrivna webbsidor med HTML, CSS, Node.js, Express och EJS. Använd gärna återanvändbara delmallar som `header.ejs`, `nav.ejs` och `footer.ejs`.
 - **Relationsdatabas:** En databas i MariaDB med minst två tabeller som hör ihop, men helst inte för många. EGY Talk har till exempel `user`, `post` och `comment` med referensintegritet.
 - **Sessioner:** Använd express-session för något meningsfullt, till exempel inloggning och behörighetskontroll.
-- **Teckenkodning:** Å, ä och ö ska fungera genom hela kedjan. Ha `<meta charset="UTF-8">` i alla EJS-mallar, spara filerna i UTF-8 och använd `utf8mb4` med kollationeringen `utf8mb4_swedish_ci` i MariaDB och `charset: 'utf8mb4'` i mysql2.
+- **Teckenkodning:** Å, ä och ö ska fungera genom hela kedjan. Se till att `<meta charset="UTF-8">` finns en gång i `<head>` på varje färdig HTML-sida. Spara filerna i UTF-8 och använd `utf8mb4` med kollationeringen `utf8mb4_swedish_ci` i MariaDB och `charset: 'utf8mb4'` i mysql2.
 - **Skydd mot SQL-injektioner och XSS:** Använd alltid förberedda frågor (`pool.execute()` med `?`). Skriv alltid ut användardata med `<%= ... %>` i EJS, aldrig med `<%- ... %>`.
 
 ### Det här bör också ingå

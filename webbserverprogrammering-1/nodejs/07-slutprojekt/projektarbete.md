@@ -381,10 +381,10 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
    SESSION_SECRET=byt-mig
    ```
 
-   Lägg till raden `.env` i `.gitignore`. Har du redan gjort en commit med filen tar du bort den från Git med kommandot nedan. Den ligger kvar på din dator.
+   Lägg till raden `.env` i `.gitignore` om den saknas. Kör följande kommando så att Git slutar spåra filen. Filen ligger kvar på din dator. Om Git redan har slutat spåra filen gör kommandot ingenting.
 
    ```sh
-   git rm --cached .env
+   git rm --cached --ignore-unmatch .env
    ```
 
    De gamla värdena finns kvar i Git-historiken. Använd därför nya värden i produktion.
@@ -427,7 +427,7 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
 
 4. **Exportera databasen.** Databasfilerna i mappen `db` sparas inte i Git. Exportera därför `egytalk` i phpMyAdmin och spara filen som `sql/egytalk.sql`. Ta bara med påhittade användare.
 
-5. **Spara i Git.** Kontrollera med `git status` att `.env` bara är med som borttagen och att `www/package-lock.json` finns i repot. Gör sedan en commit och pusha.
+5. **Spara i Git.** Kontrollera att `git ls-files .env` inte skriver ut något. Om du nyss slutade spåra filen visar `git status` den som borttagen. Kontrollera också att `www/package-lock.json` finns i repot. Gör sedan en commit och pusha.
 
 ### Alternativ 1: egen server
 
