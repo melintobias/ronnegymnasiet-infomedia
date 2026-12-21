@@ -61,7 +61,7 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 
 ## Betygskriterier
 
-För betygen C, B och A bedöms kursens praktiska delar genom slutprojektet. För betygen E och D bedöms de genom redovisningen av moment 3, 5 och 6. Kriterierna finns under rubriken `Betygskriterier` i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
+För betygen C, B och A bedöms projektarbetet genom slutprojektet. För E och D bedöms projektarbetet genom den muntliga redovisningen av moment 3, 5 och 6. För E och D ska du också redovisa moment 2 och 4. Moment 4 krävs för alla godkända betyg. Se [slutprojektet](slutprojekt.md) för samtliga krav. Kriterierna finns under rubriken `Betygskriterier` i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
 
 ## Läs mer
 
