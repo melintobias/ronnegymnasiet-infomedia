@@ -150,7 +150,7 @@ class DbEgyTalk
      */
     public function addUser(string $firstname, string $surname, string $username, string $password): bool
     {
-        if (strlen($password) > 72) {
+        if (strlen($password) > 72 || str_contains($password, "\0")) {
             return false;
         }
 
