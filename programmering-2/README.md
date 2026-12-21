@@ -4,6 +4,8 @@ _Programmering 2 · Planering · [Henrik Bygren](https://github.com/ByHe) och [T
 
 Du arbetar vidare med Java och utvecklar spel och nätverksprogram. Kursen tar upp bland annat objektorienterad programmering, analys och design, testning, generiska klasser och hur program delas upp i modell, vy och styrenhet (MVC). Kursen avslutas med ett eget projekt.
 
+Du arbetar med databaser även i Webbutveckling 2. Se [egna API:er i moment 5](../webbutveckling-2/05-sveltekit-api/sveltekit-api.md#35-egna-apier-med-php-och-docker) och [databasåtkomst i EGY Talk](09-mvc-och-separation-av-logik/mvc-och-separation-av-logik.md#modell-vy-och-styrenhet). I [slutprojektet](12-slutprojekt/projektbeskrivning.md#lämna-in-och-redovisa) jämför du hur program skriver och läser data i filer och databaser.
+
 ## Moment
 
 Planeringen gäller 2026–2027.

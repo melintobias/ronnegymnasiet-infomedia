@@ -70,6 +70,8 @@ Skriv en utvärdering på ungefär en sida. Svara på frågorna:
 
 Lämna in projektplanen, klassdiagrammet, koden med tester, loggen och utvärderingen enligt lärarens instruktioner. Beskriv också hur man startar programmet.
 
+Visa hur programmet sparar och läser data. Jämför med det andra lagringssättet med hjälp av ett exempel från en tidigare uppgift eller från kursmaterialet. Se [filhantering i Programmering 1](../../programmering-1/08-datastrukturer/datastrukturer.md#spara-en-datastruktur-i-en-fil) och 💻 [databasåtkomst i Webbutveckling 2](../../webbutveckling-2/06-egytalk/kod/egytalk-mall/www/model/DbEgyTalk.php).
+
 Redovisa sedan programmet muntligt. Visa det och förklara
 
 - hur ett användningsfall går till i koden, från inmatning till resultat
