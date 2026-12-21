@@ -420,6 +420,13 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
 
 Här ligger formuläret i samma fil som koden som loggar in. Egentligen bör PHP-koden och formuläret separeras. Om inloggningen lyckas sparas tre sessionsvariabler med uppgifter om användaren, och besökaren skickas till `index.php`. Annars visas formuläret igen.
 
+Sidorna från moment 3 och 4 läser `$_SESSION['inloggad']` och `$_SESSION['user']`. Har du kvar sådana sidor, till exempel klotterplanket, lägger du till de här raderna efter `$_SESSION['name']` i `login.php`. Annars räknas användaren som utloggad på de sidorna:
+
+```php
+$_SESSION['inloggad'] = true;
+$_SESSION['user'] = $user['username'];
+```
+
 `fetch()` returnerar `false` om ingen användare har det användarnamnet. Därför fungerar `$user && password_verify(...)` både när användaren saknas och när lösenordet är fel.[^rowcount]
 
 **www/inc/private.php**
@@ -761,6 +768,8 @@ if ($user) {
 header('Content-Type: application/json');
 echo json_encode($response, JSON_UNESCAPED_UNICODE);
 ```
+
+Har du lagt till `inloggad` och `user` i `login.php` lägger du till dem även här, efter `$_SESSION['name']`.
 
 Klassen `DbEgyTalk` har en konstruktor och metoderna `auth()` och `getAllPosts()`. Du kan också lägga `auth()` som en funktion i `dbFunctions.php` om du inte vill arbeta objektorienterat.
 
