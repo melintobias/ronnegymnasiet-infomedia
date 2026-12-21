@@ -299,6 +299,8 @@ När en ny användare registreras i tabellen `user` händer två saker:
 
 💻 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
+Du ska redovisa moment 3 och 4 senare, så spara en commit eller en kopia av projektmappen innan du fortsätter. Har du gjort uppgift 6 i moment 3 finns `/register` redan. Ta då bort routerna `GET /register` och `POST /register` ur `server.js` och ersätt `register.ejs`. Annars är det de gamla routerna som svarar, och användaren sparas i JSON-filen i stället för i databasen.
+
 **www/views/register.ejs**
 
 ```ejs
@@ -377,7 +379,7 @@ Lägg `import`-raderna överst i `server.js`, tillsammans med de andra. Hoppa ö
 
 ### Sessioner och startsida
 
-Startsidan och inloggningen ersätter dem som du byggde i moment 3 och 4. Du ska redovisa momenten senare, så spara först en commit eller en kopia av projektmappen. Ta sedan bort routerna `GET /`, `GET /login`, `POST /login` och `/logout` ur `server.js`. Annars är det de gamla som svarar. Klotterplanket och övriga sidor kan ligga kvar. Finns importen av `express-session` och `app.use(session(…))` redan i filen behåller du dem och hoppar över motsvarande rader nedan.
+Startsidan och inloggningen ersätter dem som du byggde i moment 3 och 4. Ta bort routerna `GET /`, `GET /login`, `POST /login` och `/logout` ur `server.js`. Annars är det de gamla som svarar. Klotterplanket och övriga sidor kan ligga kvar. Finns importen av `express-session` och `app.use(session(…))` redan i filen behåller du dem och hoppar över motsvarande rader nedan.
 
 Börja med att slå på sessioner och skapa en startsida (`/`). Den visar olika innehåll beroende på om användaren är inloggad, alltså om `req.session.uid` finns.
 
@@ -499,6 +501,13 @@ app.post('/logout', (req, res) => {
 ```
 
 `toText()` och `typeof` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och `bcrypt.compare()` kräver text. Felen skulle krascha servern.[^async]
+
+Klotterplanket och de andra sidorna från moment 3 och 4 läser `req.session.inloggad` och `req.session.user`. Har du kvar sådana sidor lägger du till de här raderna efter `req.session.name` i `POST /login`. Annars räknas användaren som utloggad på de sidorna:
+
+```js
+req.session.inloggad = true;
+req.session.user = dbUser.username;
+```
 
 ### Visa inlägg och spara kommentarer
 
@@ -1246,7 +1255,7 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^date]: Med bara `<%= post.date %>` visas datumet i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se 📖 [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
 
-[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
+[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. PowerShell 5.1 tar dessutom bort citattecknen inuti JSON-texten, så kör kommandot i Git Bash eller WSL eller använd testsidan. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
 
 [^port]: Express lyssnar på port 3000 i containern, men `docker-compose.yml` i mallen kopplar den till port 80 på datorn (`${PORT:-80}:3000`). Port 3000 fungerar bara om du kör Node.js utan Docker.
 
