@@ -500,6 +500,10 @@ if (isset($_SESSION['uid']) && $pid && $comment !== '') {
     try {
         $stmt->execute();
     } catch (PDOException $e) {
+        if (($e->errorInfo[1] ?? null) === 1406) {
+            http_response_code(400);
+            exit('Kommentaren är för lång.');
+        }
         // 1452: inlägget finns inte (främmande nyckel)
         if ($e->errorInfo[1] === 1452) {
             http_response_code(400);
