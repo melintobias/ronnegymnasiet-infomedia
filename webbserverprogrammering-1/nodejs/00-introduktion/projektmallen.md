@@ -108,7 +108,7 @@ Projektmallen använder fasta containernamn (`node-server`, `mariadb` och `pma`)
 
 Bind portarna till `127.0.0.1` i `.env` innan du startar en ny mall första gången; se [Webbservermiljön docker-node-mysql-basic](nodejs-och-docker.md#webbservermiljön-docker-node-mysql-basic).
 
-Moment 4–6 bygger på varandra. Fortsätt i samma projektmapp genom de momenten, så att bcrypt, databaserna och databasanvändarna finns kvar.
+Moment 3–6 bygger på varandra. Använd 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) i moment 3 och fortsätt i samma projektmapp i moment 4, 5 och 6. Då har du kvar inloggningen och klotterplanket när du börjar med säkerhet. Senare finns även bcrypt, databaserna och databasanvändarna kvar.
 
 ## Lämna in uppgifter
 
