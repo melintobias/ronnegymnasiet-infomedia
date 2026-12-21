@@ -68,7 +68,9 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 /* Sidomeny och innehållsförteckning */
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) 230px;max-width:1480px;margin:auto}
 .side,.toc{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
-.side{padding:22px 14px 40px 20px;border-right:var(--edge);font-size:14px}
+.side{padding:22px 14px 40px 20px;font-size:14px}
+.side:not(:empty){border-right:var(--edge)}
+.theme:empty{display:none}
 .course,.toc h4{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .course{margin:0 8px 10px}
 .courses{display:none}
