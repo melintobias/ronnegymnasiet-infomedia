@@ -17,12 +17,13 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 
 ## Filer
 
-- `www/public/index.php` är startsidan. Den visar registreringsformuläret för den som inte är inloggad. Inloggningssidan, till exempel `login.php`, skapar du själv och länkar till från knappen **Logga in**.
+- `www/public/index.php` är startsidan. Den visar registreringsformuläret för den som inte är inloggad. Inloggningssidan, till exempel `login.php`, skapar du själv och länkar till från knappen **Logga in**. Anropa `auth()` i `www/public/controller/ctrlFunctions.php` på sidan. Filen `login.php` från moment 6 fungerar inte oförändrad, eftersom mallen läser `$_SESSION['firstname']` och `$_SESSION['surname']` i stället för `$_SESSION['name']`.
 - `www/public/flow/index.php` ska visa flödet för den som är inloggad.
 - `www/public/controller/ctrlFunctions.php` har funktioner för inloggning, inlägg och utloggning.
 - `www/inc/` har sidhuvud, meny, sidfot, registreringsformulär och en databasanslutning.
+- `www/inc/session.php` startar sessionen med skydd för sessionscookien. Läs in den överst på varje sida som använder sessionen.
 - `www/model/dbFunctions.php` hämtar data med funktioner.
-- `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet.
+- `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet. Metoden som kontrollerar inloggningen heter `getUser()` här och `auth()` i moment 6. Tänk på det om du återanvänder `api/auth.php`, och spara även `firstname` och `surname` i sessionen.
 - `www/public/css/` och `www/public/images/` ger sidan dess utseende. `style.css` är kompilerad från `style.scss`.
 
 ## Ändringar från originalet
@@ -33,6 +34,7 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 - Sidhuvud och sidfot visar namnet från `$_SESSION['firstname']` och `$_SESSION['surname']`. Tidigare läste de `$_SESSION['name']`, som aldrig sattes.
 - Länken till inställningarna går till `/preferences`. Tidigare var den felstavad.
 - Inloggningen byter sessions-id med `session_regenerate_id(true)`, som skyddar mot sessionsfixering.[^fixation]
+- Sessionscookien får `HttpOnly` och `SameSite`. Tidigare startades sessionen utan inställningar.
 - Inmatning saneras inte längre när den sparas. Koda i stället texten med `htmlspecialchars()` när du skriver ut den.[^escape]
 - Inläggen hämtas med `JOIN ... ON` och sorteras med det senaste först. Tidigare användes `NATURAL JOIN` och äldst först.
 - Vid registrering och inloggning avvisar mallen lösenord som är längre än 72 byte. Se [moment 6](../../../06-php-och-mysql/php-och-mysql.md).

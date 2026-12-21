@@ -1,4 +1,4 @@
-<?php session_start(); ?>
+<?php require __DIR__ . '/../inc/session.php'; ?>
 <!DOCTYPE html>
 <html lang="sv">
 <head>
