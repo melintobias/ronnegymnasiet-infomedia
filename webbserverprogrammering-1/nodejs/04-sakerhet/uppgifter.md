@@ -93,11 +93,12 @@ app.post('/login', async (req, res) => {
   }
 });
 
-app.get('/', (req, res) => {
-  res.render('index', {
-    inloggad: req.session.inloggad || false,
-    user: req.session.user || null,
-  });
+// Gör sessionsdata tillgänglig i alla EJS-mallar.
+// Koden finns redan i server.js om du har gjort exempel 2 i moment 3.
+app.use((req, res, next) => {
+  res.locals.inloggad = req.session.inloggad || false;
+  res.locals.user = req.session.user || null;
+  next();
 });
 ```
 
