@@ -83,6 +83,15 @@ Fyll i de tomma delarna i skissen nedan:[^skiss]
 import bcrypt from 'bcrypt';
 import { users } from './config/users.js';
 
+// Gör sessionsdata tillgänglig i alla EJS-mallar.
+// Koden finns redan i server.js om du har gjort exempel 2 i moment 3.
+// Den ska stå efter app.use(session(...)) men före dina routes.
+app.use((req, res, next) => {
+  res.locals.inloggad = req.session.inloggad || false;
+  res.locals.user = req.session.user || null;
+  next();
+});
+
 app.post('/login', async (req, res) => {
   const { userName, password } = req.body;
   // 1. Kontrollera att lösenordet är text, att användaren finns och att lösenordet stämmer
@@ -91,14 +100,6 @@ app.post('/login', async (req, res) => {
   } else {
     // 3. Felaktigt användarnamn eller lösenord
   }
-});
-
-// Gör sessionsdata tillgänglig i alla EJS-mallar.
-// Koden finns redan i server.js om du har gjort exempel 2 i moment 3.
-app.use((req, res, next) => {
-  res.locals.inloggad = req.session.inloggad || false;
-  res.locals.user = req.session.user || null;
-  next();
 });
 ```
 

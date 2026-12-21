@@ -103,7 +103,7 @@ app.use(session({
 }));
 ```
 
-Ersätt `POST /login` från moment 3 med följande route som ger användaren ett nytt sessions-id. I uppgift 1 heter hashen `adminHash`. Använd då det namnet i stället för `hashCode`.
+Ersätt `POST /login` från moment 3 med följande route som ger användaren ett nytt sessions-id. I uppgift 1 heter hashen `adminHash`. Använd då det namnet i stället för `hashCode`. Har du gjort uppgift 6 i moment 3 behåller du kontrollen mot `users.json` och lägger bara till `req.session.regenerate()`. Annars kan de registrerade användarna inte logga in.
 
 ```js
 app.post('/login', async (req, res) => {
