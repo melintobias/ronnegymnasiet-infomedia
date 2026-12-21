@@ -155,6 +155,30 @@ def test_spar_ger_moment_fran_narmaste_momentkatalog(repo):
     assert [f for f in metadata.kontrollera(repo.rot) if "php/" in f] == []
 
 
+@pytest.mark.parametrize(
+    ("ny", "fel"),
+    [
+        ("  - namn: Tobias Melin\n    roll: original\n  - namn: Henrik Bygren\n    github: ByHe\n    roll: original\n", True),
+        ("  - namn: Henrik Bygren\n    github: ByHe\n    roll: original\n  - namn: Tobias Melin\n    roll: original\n", False),
+        ("  - namn: Henrik Bygren\n    roll: original\n  - namn: Alvin\n    roll: original\n  - namn: Theodor\n    roll: original\n", True),
+        ("  - namn: Alvin\n    roll: original\n  - namn: Henrik Bygren\n    roll: original\n  - namn: Theodor\n    roll: original\n", False),
+        ("  - namn: Anna Östberg\n    roll: original\n  - namn: Anna Zetterberg\n    roll: original\n", True),
+        ("  - namn: Anna Zetterberg\n    roll: original\n  - namn: Anna Östberg\n    roll: original\n", False),
+        ("  - namn: Per Andersson\n    roll: original\n  - namn: Anna Andersson\n    roll: original\n", True),
+    ],
+)
+def test_forfattarnas_ordning(repo, ny, fel):
+    gammal = "  - namn: Henrik Bygren\n    github: ByHe\n    roll: original\n"
+    repo.ersatt(DOK, gammal, ny)
+    fynd = metadata.kontrollera(repo.rot)
+    assert any("ska sorteras efter efternamn och förnamn" in f for f in fynd) == fel, fynd
+
+
+def test_roller_sorteras_var_for_sig(repo):
+    repo.ersatt(DOK, "    roll: revision\n", "    roll: revision\n  - namn: Anna Andersson\n    roll: revision\n")
+    assert "ska sorteras efter efternamn och förnamn" in metadata.kontrollera(repo.rot)[0]
+
+
 def test_forfattare_utan_github(repo):
     repo.ersatt(DOK, "  - namn: Henrik Bygren\n    github: ByHe\n", "  - namn: Elever i årskurs 2\n")
     assert metadata.kontrollera(repo.rot) == []

@@ -6,7 +6,8 @@ Användning från repots rot:
 
 Varje kursdokument ska inledas med ett metadatablock med tillåtna fält och
 värden. `kurs` och `moment` ska stämma med sökvägen och huvudrubriken med
-`titel`. En översikt (`README.md`) får ha ett metadatablock. `typ` är då
+`titel`. Författarna sorteras inom varje roll efter efternamn och sedan
+förnamn i svensk bokstavsordning. En översikt (`README.md`) får ha ett metadatablock. `typ` är då
 `planering` i kursens översikt och utelämnas i övriga. Uppgifterna i blocket
 visas av webbplatsen och upprepas inte i en metadatarad under huvudrubriken.
 """
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from pathlib import Path, PurePosixPath
 
 from gemensamt import (
@@ -38,6 +40,25 @@ ROLLER = ("original", "revision", "bidrag")
 GITHUBNAMN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 # Den tidigare synliga raden, som `_Kurs · Moment 1 · Namn_`.
 METADATARAD = re.compile(r"^_.* · .*_\s*$")
+ALFABET = "abcdefghijklmnopqrstuvwxyzåäö"
+
+
+def svensk_ordning(text: str) -> tuple[tuple[int, int], ...]:
+    """Sorteringsnyckel i svensk bokstavsordning: Å, Ä och Ö efter Z, É som E."""
+    nyckel = []
+    for tecken in text.casefold():
+        delar = tecken if tecken in "åäö" else unicodedata.normalize("NFD", tecken)
+        for del_ in delar:
+            if unicodedata.combining(del_):
+                continue
+            nyckel.append((1, ALFABET.index(del_)) if del_ in ALFABET else (0, ord(del_)))
+    return tuple(nyckel)
+
+
+def namnordning(namn: str) -> tuple:
+    """Efternamn och sedan förnamn. Ett ensamt namn sorteras som efternamn."""
+    *fornamn, efternamn = namn.split()
+    return svensk_ordning(efternamn), svensk_ordning(" ".join(fornamn))
 
 
 def kontrollera_rad(dok: Dokument) -> list[str]:
@@ -117,6 +138,12 @@ def kontrollera_dokument(rot: Path, sokvag: str) -> list[str]:
             fel(f"ogiltigt GitHub-namn: {person['github']}")
     if not any(p.get("roll") == "original" for p in personer):
         fel("minst en författare ska ha rollen original")
+    if fynd:
+        return fynd
+    for roll in ROLLER:
+        namn = [p["namn"] for p in personer if p["roll"] == roll]
+        if namn != sorted(namn, key=namnordning):
+            fel(f"författarna med rollen {roll} ska sorteras efter efternamn och förnamn: {', '.join(sorted(namn, key=namnordning))}")
     if fynd:
         return fynd
 

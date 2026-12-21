@@ -8,16 +8,16 @@ författare:
     roll: original
   - namn: Isac
     roll: original
-  - namn: Saleh
-    roll: original
-  - namn: Theodor
+  - namn: Tobias Melin
+    github: melintobias
     roll: original
   - namn: Omar
     roll: original
   - namn: Otto
     roll: original
-  - namn: Tobias Melin
-    github: melintobias
+  - namn: Saleh
+    roll: original
+  - namn: Theodor
     roll: original
 taggar: [gdpr, ipred, upphovsrätt, licenser]
 licens: CC-BY-SA-4.0
