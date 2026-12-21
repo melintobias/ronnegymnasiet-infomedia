@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [ssh, ubuntu, docker, nginx, reverse-proxy, te3inf]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Konfigurera din webbserver
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Varje elev i TE3inf har en egen Ubuntu-server i skolans EDT-nät. Här installerar du Docker på servern och lär dig köra flera webbapplikationer på den samtidigt.
 
@@ -215,7 +215,7 @@ services:
 
 phpMyAdmin nås via projektets nginx på `/pma/` och behöver ingen egen port. Serverns nginx skickar då även `/pma/` vidare, så phpMyAdmin blir nåbart via domänen. Ta bort tjänsten `pma` och dess `location` i `config/nginx/nginx.conf` i produktion, eller blockera `/pma/` i serverns nginx.
 
-Ett Node.js-projekt med MariaDB kan se ut så här. Appen behöver ett `dev`-skript som lyssnar på `0.0.0.0:3000` inne i containern. Compose väntar tills databasen är redo innan Node-tjänsten startar. 📖 [Docker om startordning](https://docs.docker.com/compose/how-tos/startup-order/).
+Ett Node.js-projekt med MariaDB kan se ut så här. Appen behöver ett `start`-skript som startar servern på port 3000 inne i containern. Filen `www/package-lock.json` måste finnas i projektet, eftersom `npm ci` installerar versionerna som står där.[^npm-start] Compose väntar tills databasen är redo innan Node-tjänsten startar. 📖 [Docker om startordning](https://docs.docker.com/compose/how-tos/startup-order/).
 
 ```yaml
 services:
@@ -227,11 +227,13 @@ services:
       - ./www:/app:z
     ports:
       - "127.0.0.1:3000:3000"
-    command: sh -c "npm install && exec npm run dev"
+    command: sh -c "npm ci --omit=dev && exec npm start"
     depends_on:
       mariadb:
         condition: service_healthy
     environment:
+      NODE_ENV: production
+      SESSION_SECRET: ${SESSION_SECRET:?Ange SESSION_SECRET}
       DB_HOST: mariadb
       DB_NAME: ${DB_NAME:-webbserver_db}
       DB_USER: ${DB_USER:-webbapp}
@@ -264,7 +266,7 @@ networks:
   app-network:
 ```
 
-Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden saknas eller är tomt.[^env]
+Ange två olika lösenord med `DB_ROOT_PASSWORD` och `DB_PASSWORD` i projektets lokala `.env` eller i skalets miljö. Ange en egen slumpmässig nyckel i `SESSION_SECRET`. Ange även `DB_USER=webbapp` och databasens namn i `DB_NAME`. I docker-node-mysql-basic står annars `DB_USER=root`, så att applikationen får fulla rättigheter. MariaDB skapar databasen och kontot bara första gången, när mappen `db` är tom. Finns databasen redan skapar du kontot själv. Lägg `.env` i `.gitignore`. Compose avbryter om något av lösenorden eller sessionsnyckeln saknas eller är tomt.[^env]
 
 ### Använd domännamnen från Manjaro
 
@@ -344,6 +346,8 @@ Efter varje `git push server main` finns den senaste versionen i `~/server` på 
 [^https-port]: Äldre versioner av docker-lemp öppnade även port 443 och monterade `./config/ssl`. Ta bort de raderna om de finns.
 
 [^env]: Se 📖 [Compose om variabelinterpolering](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 💻 [MariaDB:s avbildning](https://hub.docker.com/_/mariadb).
+
+[^npm-start]: Tidigare startades appen med `npm run dev`. Det skriptet använder Nodemon, som är ett utvecklingsverktyg. Med `NODE_ENV: production` visar Express inte felens detaljer för besökaren. Se 📖 [npm ci](https://docs.npmjs.com/cli/commands/npm-ci) och 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
 
 [^bart-repo]: 📖 [Dokumentationen för Git-krokar](https://git-scm.com/docs/githooks#post-receive) beskriver `post-receive`. Skriptet går igenom alla grenar som pushas.
 

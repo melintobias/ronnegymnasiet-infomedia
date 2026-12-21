@@ -1,7 +1,7 @@
 <?php
 // Uppgifter för att logga in i databasen
 const DB_USER = 'egytalk';
-const DB_PASSWORD = '12345';
+define('DB_PASSWORD', getenv('DB_PASSWORD') ?: '12345'); // Läses från miljön i produktion
 const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp-v-2.x
 const DB_NAME = 'egytalk';
 
@@ -24,14 +24,16 @@ function connectToDb(): PDO
  * @param string $password Lösenordet
  * @return array Användarens uppgifter utan lösenordshashen, eller en tom array om inloggningen misslyckas
  */
-function getUser(PDO $db, string $username, string $password): array
+function getUser(PDO $db, string $username, #[SensitiveParameter] string $password): array
 {
     $stmt = $db->prepare('SELECT * FROM user WHERE username = :username');
     $stmt->bindValue(':username', $username);
     $stmt->execute();
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && password_verify($password, $user['password'])) {
+    if ($user && strlen($password) <= 72
+        && !str_contains($password, "\0")
+        && password_verify($password, $user['password'])) {
         // Skicka aldrig hashen vidare
         unset($user['password']);
         return $user;

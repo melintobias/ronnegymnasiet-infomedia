@@ -6,7 +6,6 @@
 class DbEgyTalk
 {
     private const DB_USER = 'egytalk';
-    private const DB_PASSWORD = '12345';
     private const DB_HOST = 'mariadb'; // Databastjänstens namn i docker-lemp-v-2.x
     private const DB_NAME = 'egytalk';
 
@@ -16,7 +15,8 @@ class DbEgyTalk
     public function __construct()
     {
         $dsn = 'mysql:host=' . self::DB_HOST . ';dbname=' . self::DB_NAME . ';charset=utf8mb4';
-        $this->db = new PDO($dsn, self::DB_USER, self::DB_PASSWORD);
+        $password = getenv('DB_PASSWORD') ?: '12345'; // Läses från miljön i produktion
+        $this->db = new PDO($dsn, self::DB_USER, $password);
     }
 
     /**
@@ -77,14 +77,16 @@ class DbEgyTalk
      * @param string $password Lösenordet
      * @return array Användarens uppgifter utan lösenordshashen, eller en tom array om inloggningen misslyckas
      */
-    public function getUser(string $username, string $password): array
+    public function getUser(string $username, #[SensitiveParameter] string $password): array
     {
         $stmt = $this->db->prepare('SELECT * FROM user WHERE username = :username');
         $stmt->bindValue(':username', trim($username));
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && password_verify($password, $user['password'])) {
+        if ($user && strlen($password) <= 72
+            && !str_contains($password, "\0")
+            && password_verify($password, $user['password'])) {
             // Skicka aldrig hashen vidare
             unset($user['password']);
             return $user;
@@ -117,11 +119,15 @@ class DbEgyTalk
      */
     public function addPost(string $uid, string $postTxt): bool
     {
-        $stmt = $this->db->prepare('INSERT INTO post (uid, post_txt, date) VALUES (:uid, :post, NOW())');
-        $stmt->bindValue(':uid', $uid);
-        $stmt->bindValue(':post', $postTxt);
+        try {
+            $stmt = $this->db->prepare('INSERT INTO post (uid, post_txt, date) VALUES (:uid, :post, NOW())');
+            $stmt->bindValue(':uid', $uid);
+            $stmt->bindValue(':post', $postTxt);
 
-        return $stmt->execute();
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            return false;
+        }
     }
 
     /**
@@ -134,7 +140,8 @@ class DbEgyTalk
      */
     public function addComment(string $uid, int $pid, string $comment): bool
     {
-        // Egen kod! Returnera resultatet av execute().
+        // Egen kod! Returnera resultatet av execute() i ett try-block.
+        // Fånga PDOException och returnera false som i addPost().
 
         return false;
     }
@@ -148,11 +155,16 @@ class DbEgyTalk
      * @param string $password Lösenord
      * @return bool true om det lyckades, annars false
      */
-    public function addUser(string $firstname, string $surname, string $username, string $password): bool
+    public function addUser(string $firstname, string $surname, string $username, #[SensitiveParameter] string $password): bool
     {
+        if (strlen($password) > 72 || str_contains($password, "\0")) {
+            return false;
+        }
+
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-        // Egen kod! Returnera resultatet av execute().
+        // Egen kod! Returnera resultatet av execute() i ett try-block.
+        // Fånga PDOException och returnera false som i addPost().
 
         return false;
     }

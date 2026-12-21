@@ -2,7 +2,7 @@
 
 _Webbserverprogrammering 1 · Node.js · Moment 4 · Mer säkerhet_
 
-Momentet krävs för betyget E och uppåt på förmågan att identifiera hot.
+Momentet krävs för betyget E och uppåt på förmågan att identifiera och förebygga säkerhetsbrister.
 
 ## Innehåll
 

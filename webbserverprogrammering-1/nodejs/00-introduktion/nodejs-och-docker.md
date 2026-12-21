@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, docker, docker-compose, webbserver, klient-server]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till Node.js och Docker
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 **Node.js** är en exekveringsmiljö[^exekveringsmiljo] som kör JavaScript utanför webbläsaren, till exempel på en webbserver. Klient-JavaScript körs i besökarens webbläsare. Serverkoden körs i stället på webbservern innan sidan skickas. När webbläsaren tar emot sidan har serverkoden redan skapat färdig HTML. 📖 [Om Node.js](https://nodejs.org/en/about).
 
@@ -53,7 +53,7 @@ På Linux (Manjaro):
    newgrp docker
    ```
 
-4. Byt Dockers interna nät till `172.30.0.0/16` i `/etc/docker/daemon.json`. Behåll filens övriga inställningar:
+4. Kontrollera om skolans adresser krockar med Dockers nät; se [Byt Dockers interna nät](../../php/00-introduktion/php-och-docker.md#byt-dockers-interna-nät). Krockar de nät som Compose skapar lägger du till `default-address-pools` i `/etc/docker/daemon.json`. Krockar standardbryggan `docker0` ändrar du i stället `bip`, som avsnittet visar. Behåll filens övriga inställningar:
 
    ```json
    {
@@ -67,7 +67,7 @@ På Linux (Manjaro):
    sudo systemctl restart docker
    ```
 
-   Hur du kontrollerar att adresserna inte krockar beskrivs i [Byt Dockers interna nät](../../php/00-introduktion/php-och-docker.md#byt-dockers-interna-nät).
+   Redan skapade Compose-nät behåller sina adresser tills du kör `docker compose down` och `docker compose up -d` i projektet.
 
 På Windows och macOS installerar du 📖 [Docker Desktop](https://docs.docker.com/desktop/), där Docker Compose ingår.
 
@@ -81,7 +81,7 @@ På Windows och macOS installerar du 📖 [Docker Desktop](https://docs.docker.c
 Vår utvecklingsmiljö består av färdiga containrar som samverkar:
 
 - **Node.js med Express och EJS:** webbservern och vår applikationskod.
-- **Nodemon:** övervakar filerna och startar om servern varje gång du sparar en ändring.
+- **Nodemon:** övervakar `server.js`, `views` och `public` och startar om servern när du sparar en ändring i dem.
 - **MariaDB:** databashanteraren, som används i senare moment.
 - **phpMyAdmin:** webbgränssnitt för att administrera databasen. Du når det på `localhost:8080`.
 

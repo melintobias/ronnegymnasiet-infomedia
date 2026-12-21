@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, partials, routing, sessioner, express-session, inloggning, filhantering, json]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Länka in sidor i en färdig mall
 
@@ -159,7 +159,7 @@ När användaren klickar på `<a href="/blog">Blogg</a>` i menyn tar Express emo
 
 För sessioner i Express använder vi paketet 💻 [express-session](https://github.com/expressjs/session), som redan är installerat i projektmallen. Vi aktiverar det som middleware i `server.js` före våra routes.
 
-Inställningen `secret` är en hemlig nyckel som signerar sessionscookien (`connect.sid`). Då kan ingen besökare ändra sin cookie och kapa en annan användares session. Hemliga nycklar ska aldrig skrivas direkt i koden och laddas upp till GitHub. Lägg i stället nyckeln i projektets `.env`-fil och läs den med `process.env.SESSION_SECRET`. Nyckeln efter `||` används som reserv om variabeln saknas.[^env]
+Inställningen `secret` är en hemlig nyckel som signerar sessionscookien (`connect.sid`). Då kan ingen besökare ändra sin cookie och kapa en annan användares session. Hemliga nycklar ska aldrig skrivas direkt i koden och laddas upp till GitHub. Lägg först till raden `.env` i projektets `.gitignore`. Kör sedan `git rm --cached --ignore-unmatch .env` i projektmappen om du använder Git. Då slutar Git spåra filen, men den finns kvar på datorn. Lägg nu nyckeln i projektets `.env`-fil och läs den med `process.env.SESSION_SECRET`. Nyckeln efter `||` används som reserv om variabeln saknas.[^env]
 
 `www/server.js`:
 
@@ -180,6 +180,14 @@ app.use(session({
 ```dotenv
 SESSION_SECRET=valfri-lang-och-hemlig-nyckel-123
 ```
+
+Byt ut exempelnyckeln mot en egen slumpmässig nyckel. Ta bort de tre raderna från och med `env_file:` under `node-server` i `docker-compose.yml` om de finns kvar. Lägg till följande rad under `environment` på samma nivå som `- TZ=Europe/Stockholm`:
+
+```yaml
+- SESSION_SECRET=${SESSION_SECRET}
+```
+
+Kör `docker compose up -d` i projektmappen så att Node.js får den nya nyckeln.
 
 #### resave: false
 
@@ -250,6 +258,7 @@ I ett mer verklighetstroget upplägg delar vi upp flödet i routes för startsid
 `server.js`:
 
 ```js
+// Ersätt den tidigare routen för startsidan med följande kod.
 // Gör sessionsdata tillgänglig i alla EJS-mallar
 app.use((req, res, next) => {
   res.locals.inloggad = req.session.inloggad || false;
@@ -328,11 +337,10 @@ Innan vi börjar med databaser i moment 5–6 kan vi spara data mellan serveroms
 
 Vi gör en enkel besöksräknare som sparar antalet besök i textfilen `data/hit.dat` i projektets `www/`-mapp. Skapa mappen `www/data/` om den inte redan finns.
 
-`server.js` (exempel på en route med besöksräknare):
+I `server.js` finns redan importen av `path`. Lägg importen av `fs` bland de andra importerna. Ersätt sedan den befintliga routen för `GET /` med deklarationen av `hitFile` och den nya routen nedan. Låt koden som sätter `res.locals` stå kvar före routen.
 
 ```js
 import fs from 'fs/promises';
-import path from 'path';
 
 const hitFile = path.join(import.meta.dirname, 'data', 'hit.dat');
 
@@ -351,7 +359,13 @@ app.get('/', async (req, res) => {
 });
 ```
 
-Skriv sedan ut räknaren i `views/index.ejs` eller i `footer.ejs` med `<p>Antal besök: <%= hits %></p>`.
+Skriv ut räknaren i `views/index.ejs` med `<p>Antal besök: <%= hits %></p>`. Bara startsidan får värdet `hits`. Om du i stället vill visa räknaren i den gemensamma sidfoten `views/partials/footer.ejs` behöver du först kontrollera att värdet finns:
+
+```ejs
+<% if (typeof hits !== 'undefined') { %>
+  <p>Antal besök: <%= hits %></p>
+<% } %>
+```
 
 Node.js körs i Docker-containern och skriver filen därifrån. På Linux ägs filer som containern skapar av root, så du kan behöva `sudo` för att ta bort dem från datorn.[^rattigheter]
 
@@ -380,8 +394,9 @@ app.get('/klotter', async (req, res) => {
 });
 
 app.post('/klotter', async (req, res) => {
-  const name = (req.body.name || '').trim();
-  const message = (req.body.message || '').trim();
+  // Tomma strängar om fälten saknas eller inte är text
+  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+  const message = typeof req.body.message === 'string' ? req.body.message.trim() : '';
   if (name && message) {
     const messages = await readMessages();
     messages.push({
@@ -432,6 +447,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 - 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall): Projektmallen med Docker-miljön som genomgången och uppgifterna bygger på.
 
-[^env]: Docker Compose läser `.env` och skickar variablerna till containern via `env_file` i `docker-compose.yml`. Se [Introduktion till Node.js och Docker](../00-introduktion/nodejs-och-docker.md).
+[^env]: Docker Compose läser värdet ur `.env` och skickar det till containern via `environment`. Mallens `env_file` skickar även med databasens root-lösenord. Se [uppgift 4 i introduktionen](../00-introduktion/uppgifter.md#uppgift-4-git-github-och-produktionsflöde-te) och 📖 [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/) i Dockers dokumentation.
 
 [^rattigheter]: På Mac och Windows översätter Docker Desktop filernas rättigheter. Containern `node:lts-alpine` kör däremot som root, så på Linux skapas filerna med root som ägare. Se 📖 [Dockers dokumentation om bind mounts](https://docs.docker.com/engine/storage/bind-mounts/).

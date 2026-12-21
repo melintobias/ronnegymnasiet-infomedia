@@ -9,16 +9,18 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, partials, sessioner, cookies, filhantering, json, inloggning]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Mallar, sessioner och filhantering](mallar-och-sessioner.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
+
+Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. Du berättar om det vid den muntliga redovisningen, men lämnar inte in anteckningarna. [Projektarbete med Node.js](../07-slutprojekt/projektarbete.md) visar hur du kan göra.
 
 ## Teoriuppgifter
 
@@ -67,7 +69,7 @@ Utgå från uppgiften ovan.
 
 Skapa en sida och en route (`/register`) där nya användare kan registrera sig. Användarna sparas i en JSON-fil (`www/data/users.json`).
 
-Kontrollera inloggningsuppgifterna mot användarna i JSON-filen. Använd det du lärde dig om funktioner, objekt och ES-moduler (`import` och `export`) i [moment 2](../02-mer-om-nodejs/mer-om-nodejs.md).
+Hasha lösenordet med `bcrypt.hash()` före lagring och spara bara hashen i JSON-filen. Kontrollera lösenordet med `bcrypt.compare()` vid inloggning. Se [Hasha lösenord med bcrypt](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt). Använd det du lärde dig om funktioner, objekt och ES-moduler (`import` och `export`) i [moment 2](../02-mer-om-nodejs/mer-om-nodejs.md).
 
 ## Läs mer
 

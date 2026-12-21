@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, pdo, mariadb, sql-injektion, api, json, mvc]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # PHP och MySQL
 
-_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · PHP och MySQL · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I det här momentet kopplar du PHP till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen är avskalade så att du kan fokusera på databaskoden. Lägg själv till den HTML som behövs. När du bygger en riktig webbplats behöver du strukturera koden och dela upp den i flera filer.
 
@@ -30,20 +30,21 @@ flowchart LR
 Du kommer att
 
 - hämta och söka efter data i databasen
+- lägga databaskoden i en egen fil
 - lägga till användare via ett formulär
 - logga in användare och visa inlägg
 - skapa API:er som skickar data som JSON
 - dela upp koden enligt MVC.
 
-PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar med flera olika databashanterare, så du behöver inte skriva om koden om du byter databashanterare. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
+PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar på samma sätt med flera olika databashanterare. Byter du databashanterare behöver du därför bara ändra anslutningen och de SQL-frågor som är skrivna för just den gamla databashanteraren. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
 
-Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
+Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren. Fortsätt i samma projektmapp som i moment 5, så att databaserna och databasanvändarna finns kvar.
 
 ```mermaid
 flowchart LR
     n0["www/"]
     n0 --- n1["inc/<br/>filer som bara inkluderas, till exempel inloggning till databasen"]
-    n0 --- n2["model/<br/>modellen i MVC, se slutet av genomgången"]
+    n0 --- n2["model/<br/>filer med databaskod, alltså modellen i MVC"]
     n0 --- n3["public/<br/>webbroten"]
     n3 --- n4["api/<br/>API:erna"]
 ```
@@ -154,7 +155,7 @@ Nu skapar du ett formulär där besökaren skriver ett sökord. Formuläret skic
 <?php
 require __DIR__ . '/../inc/db.inc.php';
 
-$country = trim($_POST['country'] ?? '');
+$country = is_string($_POST['country'] ?? null) ? trim($_POST['country']) : '';
 
 if ($country !== '') {
     // ? är en platshållare som får sitt värde på nästa rad
@@ -181,9 +182,68 @@ $stmt = $db->prepare('SELECT Name, Population FROM country WHERE Name LIKE :coun
 $stmt->bindValue(':country', "$country%", PDO::PARAM_STR);
 ```
 
-Det här kallas _förberedda frågor_ (_prepared statements_). Databasen tar emot frågan och värdena var för sig, så värdet tolkas alltid som data och aldrig som SQL. Det förhindrar _SQL-injektioner_, där en angripare skriver SQL-kod i ett formulär för att ändra frågan. Filmen om interaktivitet och SQL-injektioner under [Läs mer](#läs-mer) visar hur en attack går till.[^sanitize]
+Det här kallas _förberedda frågor_ (_prepared statements_). Du skriver frågan och värdena var för sig, så värdet tolkas alltid som data och aldrig som SQL.[^emulering] Det förhindrar _SQL-injektioner_, där en angripare skriver SQL-kod i ett formulär för att ändra frågan. Filmen om interaktivitet och SQL-injektioner under [Läs mer](#läs-mer) visar hur en attack går till.[^sanitize]
 
 Sätt aldrig ihop en fråga med text från besökaren, som `"... WHERE Name LIKE '$country%'"`. Använd alltid platshållare.
+
+### Lägg databaskoden i en egen fil 🛠️
+
+I `showCountries.php` ligger SQL-frågan och utskriften i samma fil. Behöver en annan sida samma sökning måste du kopiera frågan, och ändras tabellen måste du rätta på flera ställen. Därför samlar du databaskoden i egna filer och anropar den med funktioner.
+
+Skapa mappen `www/model` och lägg frågan i en funktion där.
+
+**www/model/worldFunctions.php**
+
+```php
+<?php
+
+/**
+ * Hämtar länder vars namn börjar på en viss text.
+ *
+ * @param PDO $db Anslutningen till databasen
+ * @param string $name Början av landets namn
+ * @return array Ländernas namn och antal invånare
+ */
+function getCountriesByName(PDO $db, string $name): array
+{
+    $stmt = $db->prepare('SELECT Name, Population FROM country WHERE Name LIKE :name ORDER BY Name');
+    $stmt->bindValue(':name', "$name%");
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+```
+
+Ändra sedan sidan så att den anropar funktionen.
+
+**www/public/showCountries.php**
+
+```php
+<?php
+require __DIR__ . '/../inc/db.inc.php';
+require __DIR__ . '/../model/worldFunctions.php';
+
+$country = is_string($_POST['country'] ?? null) ? trim($_POST['country']) : '';
+
+if ($country !== '') {
+    foreach (getCountriesByName($db, $country) as $row) {
+        echo '<p><strong>Land:</strong> ' . htmlspecialchars($row['Name']);
+        echo ' <strong>Antal invånare:</strong> ' . $row['Population'] . '</p>';
+    }
+}
+```
+
+Nu har filerna olika ansvar:
+
+| Fil | Ansvar |
+| --- | --- |
+| `www/inc/db.inc.php` | Ansluter till databasen. |
+| `www/model/worldFunctions.php` | Kör SQL-frågor och returnerar data, men skriver inte ut någon HTML. |
+| `www/public/showCountries.php` | Tar emot sökordet, anropar funktionen och skriver ut resultatet. Filen innehåller ingen SQL. |
+
+Att hålla isär olika slags logik kallas _separation av logik_ och gör koden lättare att ändra, testa och återanvända. Filen i `www/model` motsvarar modellen i _Model-View-Controller_ (MVC), ett vanligt sätt att bygga upp webbapplikationer. Slutet av genomgången visar ⭐ [MVC](#mvc-separera-logiken-fördjupning) i sin helhet.
+
+De följande exemplen har SQL-frågorna direkt i sidorna för att vara korta. Lägg dem i funktioner när du bygger en egen webbplats.
 
 ### Lägga till data i en tabell
 
@@ -198,7 +258,11 @@ const DB_HOST = 'mariadb';
 const DB_NAME = 'egytalk';
 ```
 
-Exemplet lägger till en ny användare i tabellen `user`. Först behövs ett formulär.
+Exemplet lägger till en ny användare i tabellen `user`. I kursens PHP-version använder 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) med `PASSWORD_DEFAULT` algoritmen bcrypt. Den ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `strlen()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
+
+Vi kontrollerar också om lösenordet innehåller tecknet `\0` (en byte med värdet noll) innan vi hashar det. Annars kastar PHP ett `ValueError` om tecknet finns i lösenordet. Se 💻 [PHP:s källkod för bcrypt](https://github.com/php/php-src/blob/PHP-8.5/ext/standard/password.c).
+
+Först behövs ett formulär.
 
 **www/public/addUserForm.html**
 
@@ -227,15 +291,25 @@ Exemplet lägger till en ny användare i tabellen `user`. Först behövs ett for
 <?php
 require __DIR__ . '/../inc/egytalk.inc.php';
 
-$firstname = trim($_POST['firstname'] ?? '');
-$surname = trim($_POST['surname'] ?? '');
-$username = trim($_POST['username'] ?? '');
-$password = $_POST['password'] ?? '';
+$firstname = is_string($_POST['firstname'] ?? null) ? trim($_POST['firstname']) : '';
+$surname = is_string($_POST['surname'] ?? null) ? trim($_POST['surname']) : '';
+$username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+$password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 
 // Skicka tillbaka besökaren till formuläret om något fält är tomt
 if ($firstname === '' || $surname === '' || $username === '' || $password === '') {
     header('Location: addUserForm.html');
     exit;
+}
+
+if (str_contains($password, "\0")) {
+    http_response_code(400);
+    exit('Lösenordet innehåller ett otillåtet tecken.');
+}
+
+if (strlen($password) > 72) {
+    http_response_code(400);
+    exit('Lösenordet får vara högst 72 byte långt.');
 }
 
 $stmt = $db->prepare('INSERT INTO user (uid, firstname, surname, username, password)
@@ -264,11 +338,29 @@ exit;
 
 Startsidan visar olika innehåll beroende på om besökaren är inloggad eller inte. Innehållet ligger i två filer i `www/inc`, som bara kan nås genom startsidan.
 
+Har du redan en `index.php` från moment 3 ersätter du den. Du ska redovisa momentet senare, så spara först en commit eller en kopia av projektmappen.
+
+Sessionen startas i en egen fil, så att alla sidor får samma skydd för sessionscookien som i [moment 4](../04-sakerhet/sakerhet.md#sessionskapning).
+
+**www/inc/session.php**
+
+```php
+<?php
+// Startar sessionen om den inte redan är igång
+if (session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_httponly' => true,  // JavaScript kan inte läsa cookien
+        'cookie_samesite' => 'Lax', // Cookien skickas inte med POST-anrop från andra webbplatser
+        'use_strict_mode' => true,  // Servern godtar bara sessions-id som den själv har skapat
+    ]);
+}
+```
+
 **www/public/index.php**
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 ?>
 <!DOCTYPE html>
 <html lang="sv">
@@ -302,9 +394,9 @@ Den publika sidan länkar till inloggningen.
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 
-if (isset($_POST['username'], $_POST['password'])) {
+if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     require __DIR__ . '/../inc/egytalk.inc.php';
 
     $stmt = $db->prepare('SELECT * FROM user WHERE username = :username');
@@ -314,7 +406,9 @@ if (isset($_POST['username'], $_POST['password'])) {
     // username är UNIQUE, så frågan ger högst en användare
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && password_verify($_POST['password'], $user['password'])) {
+    if ($user && strlen($_POST['password']) <= 72
+        && !str_contains($_POST['password'], "\0")
+        && password_verify($_POST['password'], $user['password'])) {
         session_regenerate_id(true);
         $_SESSION['uid'] = $user['uid'];
         $_SESSION['username'] = $user['username'];
@@ -342,6 +436,17 @@ if (isset($_POST['username'], $_POST['password'])) {
 
 Här ligger formuläret i samma fil som koden som loggar in. Egentligen bör PHP-koden och formuläret separeras. Om inloggningen lyckas sparas tre sessionsvariabler med uppgifter om användaren, och besökaren skickas till `index.php`. Annars visas formuläret igen.
 
+Ta bort `logga-in.php` och `logga-ut.php` om du har dem kvar från moment 3. Annars går det fortfarande att logga in med det gamla kontot, som inte finns i databasen. Länka till `login.php` i stället för `logga-in.php`, och byt länkar till `logga-ut.php` mot utloggningsformuläret i `private.php` nedan. Har du gjort uppgift 6 i moment 3 tar du även bort registreringssidan och länkarna till den. Nya användare registreras med `addUserForm.html`.
+
+Sidorna från moment 3 och 4 läser `$_SESSION['inloggad']` och `$_SESSION['user']`. Har du kvar sådana sidor, till exempel klotterplanket, lägger du till de här raderna efter `$_SESSION['name']` i `login.php`. Annars räknas användaren som utloggad på de sidorna:
+
+```php
+$_SESSION['inloggad'] = true;
+$_SESSION['user'] = $user['username'];
+```
+
+Byt också `session_start()` på de sidorna mot `require __DIR__ . '/../inc/session.php';`, så att de får samma skydd för sessionscookien. Sökvägen gäller sidor som ligger direkt i `www/public`.
+
 `fetch()` returnerar `false` om ingen användare har det användarnamnet. Därför fungerar `$user && password_verify(...)` både när användaren saknas och när lösenordet är fel.[^rowcount]
 
 **www/inc/private.php**
@@ -353,6 +458,7 @@ require __DIR__ . '/egytalk.inc.php';
 echo '<p>Namn: ' . htmlspecialchars($_SESSION['name']) . '</p>';
 echo '<p>Användarnamn: ' . htmlspecialchars($_SESSION['username']) . '</p>';
 echo '<p>Användar-id: ' . htmlspecialchars($_SESSION['uid']) . '</p>';
+echo '<form action="logout.php" method="post"><button>Logga ut</button></form>';
 
 $sql = 'SELECT post.*, user.firstname, user.surname, user.username
         FROM post
@@ -381,7 +487,25 @@ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
 }
 ```
 
-Först visas sessionsvariablerna. Sedan visas den inloggade användarens inlägg, med det senaste först.[^natural-join]
+Först visas sessionsvariablerna och en knapp för att logga ut. Sedan visas den inloggade användarens inlägg, med det senaste först.[^natural-join]
+
+Knappen skickar ett formulär till `logout.php`, som tömmer sessionen och skickar besökaren till den publika startsidan.
+
+**www/public/logout.php**
+
+```php
+<?php
+require __DIR__ . '/../inc/session.php';
+
+// Logga bara ut när formuläret har skickats
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $_SESSION = [];
+    session_destroy();
+}
+
+header('Location: index.php');
+exit;
+```
 
 Det svåra är att visa kommentarerna. För varje inlägg behöver du hämta kommentarerna med inläggets `pid`. Filmen om inloggning under [Läs mer](#läs-mer) går igenom hur koden fungerar.
 
@@ -405,10 +529,13 @@ Formuläret skickar kommentaren till `addComment.php`.
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 
-$pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT);
-$comment = trim($_POST['comment'] ?? '');
+// pid är INT UNSIGNED i databasen och kan vara högst 4294967295
+$pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1, 'max_range' => 4294967295]
+]);
+$comment = is_string($_POST['comment'] ?? null) ? trim($_POST['comment']) : '';
 
 // Bara inloggade får kommentera, och kommentaren får inte vara tom
 if (isset($_SESSION['uid']) && $pid && $comment !== '') {
@@ -419,14 +546,28 @@ if (isset($_SESSION['uid']) && $pid && $comment !== '') {
     $stmt->bindValue(':pid', $pid, PDO::PARAM_INT);
     $stmt->bindValue(':uid', $_SESSION['uid']);
     $stmt->bindValue(':comment', $comment);
-    $stmt->execute();
+
+    try {
+        $stmt->execute();
+    } catch (PDOException $e) {
+        if (($e->errorInfo[1] ?? null) === 1406) {
+            http_response_code(400);
+            exit('Kommentaren är för lång.');
+        }
+        // 1452: inlägget finns inte (främmande nyckel)
+        if ($e->errorInfo[1] === 1452) {
+            http_response_code(400);
+            exit('Inlägget finns inte.');
+        }
+        throw $e;
+    }
 }
 
 header('Location: index.php');
 exit;
 ```
 
-`FILTER_VALIDATE_INT` ger `false` om `pid` inte är ett heltal. `NOW()` låter databasen sätta datum och tid.[^addcomment]
+`FILTER_VALIDATE_INT` ger `false` om `pid` inte är ett heltal inom intervallet. Har inlägget tagits bort stoppar den främmande nyckeln kommentaren, och sidan svarar med ett felmeddelande. `NOW()` låter databasen sätta datum och tid.[^addcomment]
 
 ## REST API (fördjupning)
 
@@ -471,7 +612,7 @@ Ett API kan ta emot parametrar med GET. Exemplet returnerar alla länder som bö
 require __DIR__ . '/../../inc/db.inc.php';
 
 // Läser parametern country i adressen
-$country = $_GET['country'] ?? '';
+$country = is_string($_GET['country'] ?? null) ? trim($_GET['country']) : '';
 
 $stmt = $db->prepare('SELECT * FROM country WHERE Name LIKE :country ORDER BY Name');
 $stmt->bindValue(':country', "$country%");
@@ -550,7 +691,7 @@ function getAllPosts(PDO $db): array
 }
 ```
 
-Ändra sedan `private.php`, som nu är både vy och kontroller. Den visar inlägg från alla användare, och formuläret för kommentarer är borttaget.
+Ändra sedan `private.php`, som nu är både vy och kontroller. Den visar inlägg från alla användare. Uppgifterna om den inloggade användaren och formuläret för kommentarer är borttagna.
 
 **www/inc/private.php**
 
@@ -560,6 +701,8 @@ require_once __DIR__ . '/../model/dbFunctions.php';
 
 $db = connectToDb();
 $posts = getAllPosts($db);
+
+echo '<form action="logout.php" method="post"><button>Logga ut</button></form>';
 
 foreach ($posts as $row) {
     echo '<article>';
@@ -616,7 +759,7 @@ Det här exemplet använder en modell i form av en klass, som visas efter API:et
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../../inc/session.php';
 require_once __DIR__ . '/../../model/DbEgyTalk.php';
 
 $db = new DbEgyTalk();
@@ -626,12 +769,14 @@ $user = [];
 if (isset($_SESSION['uid'])) {
     // Redan inloggad
     $user = $db->getUserFromUid($_SESSION['uid']);
-} elseif (isset($_POST['username'], $_POST['password'])) {
+} elseif (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     $user = $db->auth($_POST['username'], $_POST['password']);
 
     if ($user) {
         session_regenerate_id(true);
         $_SESSION['uid'] = $user['uid'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['name'] = $user['firstname'] . ' ' . $user['surname'];
     }
 }
 
@@ -644,7 +789,11 @@ header('Content-Type: application/json');
 echo json_encode($response, JSON_UNESCAPED_UNICODE);
 ```
 
+Har du lagt till `inloggad` och `user` i `login.php` lägger du till dem även här, efter `$_SESSION['name']`.
+
 Klassen `DbEgyTalk` har en konstruktor och metoderna `auth()` och `getAllPosts()`. Du kan också lägga `auth()` som en funktion i `dbFunctions.php` om du inte vill arbeta objektorienterat.
+
+Attributet 📖 [`#[SensitiveParameter]`](https://www.php.net/manual/en/class.sensitiveparameter.php) döljer lösenordet i listan över funktionsanrop vid ett fel. Märk lösenordsparametern i varje funktion som tar emot lösenordet.
 
 **www/model/DbEgyTalk.php**
 
@@ -677,14 +826,16 @@ class DbEgyTalk
      * @param string $password Lösenordet
      * @return array Användarens uppgifter, eller en tom array om inloggningen misslyckas
      */
-    public function auth(string $username, string $password): array
+    public function auth(string $username, #[SensitiveParameter] string $password): array
     {
         $stmt = $this->db->prepare('SELECT * FROM user WHERE username = :username');
         $stmt->bindValue(':username', trim($username));
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && password_verify($password, $user['password'])) {
+        if ($user && strlen($password) <= 72
+            && !str_contains($password, "\0")
+            && password_verify($password, $user['password'])) {
             // Skicka aldrig hashen vidare
             unset($user['password']);
             return $user;
@@ -716,17 +867,19 @@ class DbEgyTalk
 
 Skapa själv metoden `getUserFromUid()`, som `auth.php` använder. Den ska hämta användaren med ett visst `uid`, utan lösenordshashen. Lägg gärna till fler metoder för ett kommande projekt. I Webbutveckling 2 är tanken att du använder dem och skapar en front-end.
 
-Skydda alla API:er som bara inloggade ska komma åt. Du kan utgå från den här mallen:
+Skydda alla API:er som bara inloggade ska komma åt. Du kan utgå från den här mallen. Den svarar med statuskoden 401 om användaren inte är inloggad:
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../../inc/session.php';
 
 $response = ['auth' => false, 'userdata' => null];
 
 if (isset($_SESSION['uid'])) {
     $response['auth'] = true;
     // Din kod här. Lägg resultatet i $response['userdata'].
+} else {
+    http_response_code(401);
 }
 
 header('Content-Type: application/json');
@@ -739,7 +892,7 @@ echo json_encode($response, JSON_UNESCAPED_UNICODE);
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../../inc/session.php';
 
 $response = ['auth' => false, 'userdata' => null];
 
@@ -749,6 +902,8 @@ if (isset($_SESSION['uid'])) {
     $db = new DbEgyTalk();
     $response['auth'] = true;
     $response['userdata'] = $db->getAllPosts();
+} else {
+    http_response_code(401);
 }
 
 header('Content-Type: application/json');
@@ -774,6 +929,8 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 [^errmode]: Sedan PHP 8.0 kastar PDO undantag som standard. Tidigare misslyckades frågor tyst om du inte själv ändrade felhanteringen. Se 📖 [PHP 8.0: Backward Incompatible Changes](https://www.php.net/manual/en/migration80.incompatible.php).
 
 [^header]: Tidigare angav exemplen teckenkodningen med `header('Content-Type: text/html; charset=utf-8')`. PHP skickar UTF-8 som standard sedan version 5.6, så raden behövs inte. Se 📖 [`default_charset`](https://www.php.net/manual/en/ini.core.php#ini.default-charset).
+
+[^emulering]: PDO skickar som standard inte frågan och värdena var för sig till MariaDB. PDO sätter själv in värdena i frågan och skyddar då specialtecken, så att de inte kan ändra den. Ange `charset=utf8mb4` i anslutningen, så att det görs med rätt teckenkodning. Se 📖 [PDO MySQL](https://www.php.net/manual/en/ref.pdo-mysql.php).
 
 [^sanitize]: Tidigare filtrerades sökordet med `FILTER_SANITIZE_SPECIAL_CHARS` innan det användes i frågan. Filtret gör om tecken som `'` och `&` till HTML-koder, så sökningar på sådana tecken slutar fungera. Platshållare skyddar databasen, och `htmlspecialchars()` vid utskrift skyddar mot XSS. Se 📖 [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
 

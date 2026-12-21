@@ -85,6 +85,7 @@ förrendering
 GeeksforGeeks
 getcities
 getcountries
+getenv
 getposts
 Gitea
 Gitstöd
@@ -212,6 +213,7 @@ objektliteral
 ohanterat
 omtest
 omtestet
+produktionslik
 procedurell
 procedurella
 procedurellt

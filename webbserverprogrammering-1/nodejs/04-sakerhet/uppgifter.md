@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, säkerhet, bcrypt, sessioner, xss, csrf, path-traversal]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i Mer säkerhet med Node.js
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Testa attackerna bara mot din egen lokala miljö.
 
@@ -35,9 +35,11 @@ Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Lämna in teoris
 
 ## Praktiska uppgifter
 
-Se till att du blir markerad som klar när du har redovisat.
+Fortsätt i projektmappen från moment 3 med inloggningen och klotterplanket. Se till att du blir markerad som klar när du har redovisat.
 
 ### Uppgift 1 · Inloggning med hashat lösenord
+
+Kör `docker compose restart node-server` i projektmappen varje gång du har ändrat en fil i `www/config/`, även i de följande uppgifterna. Då läser servern in ändringarna.
 
 Använd bcrypt för att hasha ett lösenord. Lägg hashen i en separat ES-modul utanför `www/public/`, till exempel `www/config/auth.js`:
 
@@ -45,7 +47,7 @@ Använd bcrypt för att hasha ett lösenord. Lägg hashen i en separat ES-modul 
 export const adminHash = '$2b$10$...';
 ```
 
-Importera den i `www/server.js` och kontrollera lösenordet med `await bcrypt.compare(req.body.password, adminHash)`.[^hash]
+Importera den i `www/server.js` och kontrollera lösenordet med `typeof req.body.password === 'string' && await bcrypt.compare(req.body.password, adminHash)`.[^hash]
 
 ### Uppgift 2 · Validera indata och försvåra sessionskapning
 
@@ -53,7 +55,7 @@ Utgå från en tidigare uppgift med formulär och sessioner (express-session). B
 
 - **Validera indata i `POST`-routes:** Utgå från exemplet `app.post('/registrera', ...)` i avsnittet [Validera och sanera indata](sakerhet.md#validera-och-sanera-indata). Använd `.trim()`, reguljära uttryck och typkontroller för att se till att obligatoriska fält inte är tomma och att formatet stämmer.
 - **Skydda mot XSS i EJS:** Skriv ut all användardata med `<%= ... %>` i dina EJS-vyer. Se skillnaden mellan `<%= ... %>` och `<%- ... %>` i avsnittet [XSS](sakerhet.md#1-xss-cross-site-scripting).
-- **Försvåra sessionskapning:** Utgå från exemplen `app.post('/login', ...)` och `app.post('/logout', ...)` i avsnittet [Sessionskapning](sakerhet.md#sessionskapning). Förnya sessions-id:t vid inloggning med `req.session.regenerate()`. Förstör sessionen vid utloggning med `req.session.destroy()` och rensa cookien med `res.clearCookie('connect.sid')`. Ställ också in sessionscookien med `httpOnly: true` och `sameSite: 'lax'`.
+- **Försvåra sessionskapning:** Utgå från exemplen `app.post('/login', ...)` och `app.post('/logout', ...)` i avsnittet [Sessionskapning](sakerhet.md#sessionskapning). Förnya sessions-id:t vid inloggning med `req.session.regenerate()`. Byt ut utloggningslänken mot formuläret i genomgången. Förstör sessionen vid utloggning med `req.session.destroy()` och rensa cookien med `res.clearCookie('connect.sid')`. Ställ också in sessionscookien med `httpOnly: true` och `sameSite: 'lax'`.
 
 ### Uppgift 3 · Skydda klotterplanket mot CSRF
 
@@ -75,27 +77,29 @@ export const users = { admin: '...', hank: '...', elev: '...' };
 
 Kontrollera om användaren finns med `Object.hasOwn(users, userName)` och kontrollera lösenordet med `await bcrypt.compare(password, users[userName])`.
 
-Fyll i de tomma delarna i skissen nedan:[^skiss]
+Fyll i de tomma delarna i skissen nedan.[^skiss] Skissen ersätter din nuvarande `POST /login`. Hoppa över importer och middleware som redan finns i `server.js`. Har du gjort uppgift 6 i moment 3 kontrollerar du användarna i både `users.js` och `users.json`:
 
 ```js
 import bcrypt from 'bcrypt';
 import { users } from './config/users.js';
 
+// Gör sessionsdata tillgänglig i alla EJS-mallar.
+// Koden finns redan i server.js om du har gjort exempel 2 i moment 3.
+// Den ska stå efter app.use(session(...)) men före dina routes.
+app.use((req, res, next) => {
+  res.locals.inloggad = req.session.inloggad || false;
+  res.locals.user = req.session.user || null;
+  next();
+});
+
 app.post('/login', async (req, res) => {
   const { userName, password } = req.body;
-  // 1. Kontrollera att användaren finns och att lösenordet stämmer
+  // 1. Kontrollera att lösenordet är text, att användaren finns och att lösenordet stämmer
   if (false /* Ersätt false med villkoret */) {
     // 2. Förnya sessions-id:t för att förhindra sessionskapning
   } else {
     // 3. Felaktigt användarnamn eller lösenord
   }
-});
-
-app.get('/', (req, res) => {
-  res.render('index', {
-    inloggad: req.session.inloggad || false,
-    user: req.session.user || null,
-  });
 });
 ```
 

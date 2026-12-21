@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, säkerhet, validering, bcrypt, sessioner, tls, xss, csrf, path-traversal]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer säkerhet med Node.js
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Säkerhet allmänt
 
@@ -39,15 +39,16 @@ I Node.js kontrollerar och rensar vi indata med inbyggda JavaScript-metoder elle
 ```js
 // Exempel på validering i en Express-route (server.js)
 app.post('/registrera', (req, res) => {
-  const epost = req.body.epost?.trim();
-  const alder = Number(req.body.alder);
+  const epost = typeof req.body.epost === 'string' ? req.body.epost.trim() : '';
+  const alderText = typeof req.body.alder === 'string' ? req.body.alder.trim() : '';
+  const alder = Number(alderText);
 
   // Enkel validering med reguljärt uttryck och typkontroll
   const epostRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!epost || !epostRegex.test(epost)) {
     return res.status(400).render('registrera', { fel: 'Ogiltig e-postadress.' });
   }
-  if (!Number.isInteger(alder) || alder < 0 || alder > 120) {
+  if (!/^[0-9]+$/.test(alderText) || !Number.isInteger(alder) || alder < 0 || alder > 120) {
     return res.status(400).render('registrera', { fel: 'Ogiltig ålder.' });
   }
 
@@ -102,18 +103,19 @@ app.use(session({
 }));
 ```
 
-Inloggning med nytt sessions-id:
+Ersätt `POST /login` från moment 3 med följande route som ger användaren ett nytt sessions-id. I uppgift 1 heter hashen `adminHash`. Använd då det namnet i stället för `hashCode`. Har du gjort uppgift 6 i moment 3 behåller du kontrollen mot `users.json` och lägger bara till `req.session.regenerate()`. Annars kan de registrerade användarna inte logga in.
 
 ```js
 app.post('/login', async (req, res) => {
   const { userName, password } = req.body;
-  if (userName === 'admin' && await bcrypt.compare(password, hashCode)) {
+  // bcrypt.compare() kastar ett fel om lösenordet saknas eller inte är text
+  if (userName === 'admin' && typeof password === 'string' && await bcrypt.compare(password, hashCode)) {
     // Förnya sessions-id:t för att motverka sessionsfixering och kapning
     req.session.regenerate((err) => {
       if (err) return res.status(500).send('Sessionsfel');
       req.session.inloggad = true;
       req.session.user = userName;
-      res.redirect('/profil');
+      res.redirect('/');
     });
   } else {
     res.render('login', { fel: 'Fel användarnamn eller lösenord' });
@@ -121,7 +123,23 @@ app.post('/login', async (req, res) => {
 });
 ```
 
-Utloggning som förstör sessionen:
+Lägg följande kod precis före formuläret i `views/login.ejs` från moment 3. Då visas felmeddelandet om inloggningen misslyckas. När du öppnar sidan med `GET /login` finns inget meddelande att visa.
+
+```ejs
+<% if (typeof fel !== 'undefined') { %>
+  <p><%= fel %></p>
+<% } %>
+```
+
+Ersätt utloggningslänken i `views/index.ejs` från moment 3 med ett formulär. Gör likadant på alla andra ställen där länken finns, till exempel i `nav.ejs`:
+
+```html
+<form method="post" action="/logout">
+  <button type="submit">Logga ut</button>
+</form>
+```
+
+Ersätt `GET /logout` i `server.js` med en route som tar emot formulärets POST-anrop och förstör sessionen:
 
 ```js
 app.post('/logout', (req, res) => {

@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, include, page-controller, sessioner, inloggning, filhantering]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Länka in sidor i en mall
 
@@ -168,8 +168,10 @@ $anvandare = 'admin';
 $losenordshash = '$2y$12$SdlEXm8psSGHQjbvntNnyuW.NzUjm2Ungg0zJPo4BY4zZhXR78id.';
 
 // 2. Kontrollera inloggningen
-if (isset($_POST['username'], $_POST['password'])) {
-    if ($_POST['username'] === $anvandare && password_verify($_POST['password'], $losenordshash)) {
+if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
+    if ($_POST['username'] === $anvandare
+        && !str_contains($_POST['password'], "\0")
+        && password_verify($_POST['password'], $losenordshash)) {
         session_regenerate_id(true);
         $_SESSION['inloggad'] = true;
     }
@@ -200,7 +202,7 @@ if (isset($_POST['username'], $_POST['password'])) {
 > [!IMPORTANT]
 > `session_start()` måste köras innan sidan skickar något till webbläsaren, även ett blanksteg eller en tom rad före `<?php`.
 
-Exemplet sparar lösenordet som en _hash_ i stället för i klartext. `password_hash()` skapar hashen och `password_verify()` kontrollerar ett lösenord mot den.[^hash] Du skapar en hash med kommandot `php -r 'echo password_hash("ditt-lösenord", PASSWORD_DEFAULT);'`. `session_regenerate_id(true)` byter sessions-id vid inloggningen, så att ett id som någon annan känner till slutar fungera.[^regenerate]
+Exemplet sparar lösenordet som en _hash_ i stället för i klartext. `password_hash()` skapar hashen och `password_verify()` kontrollerar ett lösenord mot den.[^hash] Starta Docker-miljön och skapa en hash genom att köra följande kommando i projektmappen: `docker compose exec php php -r "echo password_hash('hemligt123', PASSWORD_DEFAULT);"`. Välj ett testlösenord med bara bokstäverna a–z och siffror, eftersom terminalen kan tolka andra tecken. `session_regenerate_id(true)` byter sessions-id vid inloggningen, så att ett id som någon annan känner till slutar fungera.[^regenerate]
 
 Lägg märke till att PHP-koden kan avbrytas mitt i en `if`-sats och fortsätta efter lite HTML. Med `if (…):`, `else:` och `endif;` blir det lättare att se var blocken börjar och slutar.[^alternativ-syntax]
 
@@ -239,8 +241,10 @@ session_start();
 $anvandare = 'admin';
 $losenordshash = '$2y$12$SdlEXm8psSGHQjbvntNnyuW.NzUjm2Ungg0zJPo4BY4zZhXR78id.';
 
-if (isset($_POST['username'], $_POST['password'])) {
-    if ($_POST['username'] === $anvandare && password_verify($_POST['password'], $losenordshash)) {
+if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
+    if ($_POST['username'] === $anvandare
+        && !str_contains($_POST['password'], "\0")
+        && password_verify($_POST['password'], $losenordshash)) {
         session_regenerate_id(true);
         $_SESSION['inloggad'] = true; // Användaren har angett rätt uppgifter
         $_SESSION['user'] = $_POST['username'];
@@ -391,8 +395,8 @@ Ett enkelt klotterplank där besökaren skriver sitt namn och en kommentar. Komm
  * @author Henrik Bygren
  */
 
-$namn = trim($_POST['name'] ?? '');
-$meddelande = trim($_POST['message'] ?? '');
+$namn = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
+$meddelande = is_string($_POST['message'] ?? null) ? trim($_POST['message']) : '';
 
 if ($namn !== '' && $meddelande !== '') {
     $post = ['namn' => $namn, 'meddelande' => $meddelande];

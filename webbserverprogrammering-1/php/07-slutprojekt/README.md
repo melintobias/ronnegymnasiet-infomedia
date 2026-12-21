@@ -4,6 +4,7 @@ _Webbserverprogrammering 1 · PHP · Moment 7 · Slutprojekt_
 
 ## Innehåll
 
+- [Projektarbete](projektarbete.md) (genomgång)
 - [Slutprojekt](slutprojekt.md) (uppgift)
 - [Förmågor och innehåll i Slutprojekt](formagor-och-innehall.md) (bedömningsstöd)
 

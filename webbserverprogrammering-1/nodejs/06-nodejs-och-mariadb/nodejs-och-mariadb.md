@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, mysql2, mariadb, sql-injektion, sessioner, api, json, crud, mvc]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Node.js, Express och MariaDB
 
-_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 6 · Node.js, Express och MariaDB · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 I det här momentet kopplar du webbservern i Node.js och Express till databaserna från [moment 5](../05-databashantering/databashantering.md). Exemplen i början är avskalade så att du kan fokusera på det viktigaste i varje steg. När du bygger en större webbplats, som slutprojektet EGY Talk, delar du upp koden i moduler enligt MVC.
 
@@ -33,25 +33,45 @@ Du kommer att
 
 - skapa en återanvändbar databasanslutning med en anslutningspool
 - hämta och söka efter data i databasen `world` och visa resultatet i EJS-vyer
+- lägga databaskoden i en egen modul
 - registrera användare med hashade lösenord i databasen `egytalk`
 - bygga inloggning med sessioner och visa och spara inlägg och kommentarer
 - skapa REST API:er som svarar med JSON
 - dela upp koden enligt MVC.
 
-Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Den här mappstrukturen rekommenderas:
+Exemplen fungerar med både 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) och grundmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Fortsätt i projektmappen från moment 5, så att databaserna och databasanvändarna finns kvar. Den här mappstrukturen rekommenderas:
 
 | Fil eller mapp | Ansvar |
 |---|---|
 | `www/server.js` | Startar Express, ställer in middleware (`express.urlencoded`, `express-session`, EJS) och kopplar in routes. |
-| `www/models/db.js` | Skapar och exporterar anslutningspoolen till MariaDB. |
-| `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
-| `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:t i MVC). |
+| `www/models/db.js` | Skapar och exporterar anslutningspoolen till databasen `world`. |
+| `www/models/egytalkDb.js` | Skapar och exporterar anslutningspoolen till databasen `egytalk`. |
+| `www/models/worldModel.js` och `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
+| `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:et i MVC). |
 | `www/views/` | EJS-mallar och delmallar (_partials_) som skapar HTML till webbläsaren (vyn i MVC). |
 
 `package.json` i mallen innehåller `"type": "module"`, så du kan använda `import` och `export`. Mallen har redan paketen `mysql2` och `express-session`. Om du inte installerade bcrypt i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt) gör du det nu:[^npm]
 
 ```bash
 docker compose exec node-server npm install bcrypt
+```
+
+I båda mallarna bevakar Nodemon bara `server.js`, `views` och `public`. Lägg till mapparna för modeller och routes i `www/nodemon.json`, så att servern startar om även när du ändrar i dem:
+
+```json
+"watch": [
+  "server.js",
+  "models",
+  "routes",
+  "views",
+  "public"
+],
+```
+
+Skapa mapparna `www/models` och `www/routes` och starta om servern, så att ändringen börjar gälla:
+
+```bash
+docker compose restart node-server
 ```
 
 Exempel som du bör testa själv är markerade med 🛠️.
@@ -86,6 +106,8 @@ Tänk på det här:
 
 Exemplet hämtar alla länder i Europa som börjar på S, sorterade efter namn. Bara landets namn och antal invånare visas.
 
+Har du redan en `server.js` från moment 3 och 4 behåller du den. Lägg till importen av `pool`, raden med `express.json()` om den saknas och routen `/countries`. Exemplet visar en hel fil, så att du ser var delarna ska stå. Varje import, `const app` och inställning får bara finnas en gång i filen.
+
 **www/server.js**
 
 ```js
@@ -97,7 +119,9 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
+app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.get('/countries', async (req, res) => {
   // SQL-frågan
@@ -109,7 +133,13 @@ app.get('/countries', async (req, res) => {
   // Skickar resultatet till mallen views/countries.ejs
   res.render('countries', { countries: rows });
 });
+
+app.listen(3000, () => {
+  console.log('Servern lyssnar på port 3000');
+});
 ```
+
+De routes som visas i de följande exemplen lägger du före `app.listen()`.
 
 Så fungerar koden:
 
@@ -180,6 +210,12 @@ Använd i stället en förberedd fråga. Skriv ett frågetecken (`?`) som platsh
 **www/server.js**
 
 ```js
+// Ger värdet som text utan blanksteg i början och slutet,
+// eller en tom sträng om värdet saknas eller inte är text
+function toText(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 // Visar sökformuläret (GET)
 app.get('/search', (req, res) => {
   res.render('search', { countries: [], searchWord: '' });
@@ -187,7 +223,7 @@ app.get('/search', (req, res) => {
 
 // Tar emot sökningen och frågar databasen (POST)
 app.post('/search', async (req, res) => {
-  const country = req.body.country?.trim() || '';
+  const country = toText(req.body.country);
 
   // ? är en platshållare som ersätts med värdet i arrayen
   const sql = 'SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
@@ -197,16 +233,90 @@ app.post('/search', async (req, res) => {
 });
 ```
 
+Ett anrop kan innehålla annat än text, till exempel en lista. `trim()` finns bara på strängar och skulle då kasta ett fel. Därför går all text från besökaren genom `toText()`. Du använder funktionen i flera routes nedan.
+
 Om användaren skriver `Sw` skickas strängen `Sw%` som värde till platshållaren. Om frågan har flera `?` ersätts de i samma ordning som värdena står i arrayen.
+
+### Lägg databaskoden i en egen fil 🛠️
+
+I exemplet ligger SQL-frågan direkt i routen. Behöver en annan route samma sökning måste du kopiera frågan, och ändras tabellen måste du rätta på flera ställen. Därför samlar du databaskoden i egna moduler och anropar den med funktioner.
+
+Skapa modulen `worldModel.js` i `www/models` och lägg frågan i en funktion där.
+
+**www/models/worldModel.js**
+
+```js
+import { pool } from './db.js';
+
+/**
+ * Hämtar länder vars namn börjar på en viss text.
+ * @param {string} name Början av landets namn
+ * @returns {Promise<Array>} Ländernas namn och antal invånare
+ */
+export async function getCountriesByName(name) {
+  const sql = 'SELECT Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
+  const [rows] = await pool.execute(sql, [`${name}%`]);
+  return rows;
+}
+```
+
+Importera funktionen överst i `server.js` och ändra routen så att den anropar funktionen.
+
+**www/server.js**
+
+```js
+import { getCountriesByName } from './models/worldModel.js';
+
+// Tar emot sökningen och anropar modellen (POST)
+app.post('/search', async (req, res) => {
+  const country = toText(req.body.country);
+  const countries = await getCountriesByName(country);
+
+  res.render('search', { countries, searchWord: country });
+});
+```
+
+Nu har filerna olika ansvar:
+
+| Fil | Ansvar |
+| --- | --- |
+| `www/models/db.js` | Ansluter till databasen. |
+| `www/models/worldModel.js` | Kör SQL-frågor och returnerar data, men skapar ingen HTML. |
+| `www/server.js` | Tar emot sökordet, anropar funktionen och väljer vy. Routen innehåller ingen SQL. |
+| `www/views/search.ejs` | Visar resultatet. |
+
+Att hålla isär olika slags logik kallas _separation av logik_ och gör koden lättare att ändra, testa och återanvända. Modulen i `www/models` motsvarar modellen i _Model-View-Controller_ (MVC), ett vanligt sätt att bygga upp webbapplikationer. Slutet av genomgången visar ⭐ [MVC](#renodlad-back-end-med-mvc-fördjupning) i sin helhet.
+
+De följande exemplen har SQL-frågorna direkt i `server.js` för att vara korta. Lägg dem i funktioner när du bygger en egen webbplats.
 
 ### Lägga till data i en tabell
 
-Nu byter du till databasen `egytalk` från moment 5. Ändra `database` i `www/models/db.js` till `egytalk`, eller skapa ett nytt projekt för EGY Talk. Anslut med en användare som har rättigheter till `egytalk`. Skapa den på samma sätt som användaren `world`.
+Nu använder du databasen `egytalk` från moment 5. Skapa en användare `egytalk` med rättigheter till databasen, på samma sätt som användaren `world`. Lägg anslutningen i en egen modul, så att sidorna som använder `world` fortsätter att fungera. Om du i stället skapar ett nytt projekt för EGY Talk behöver du exportera `egytalk` från det gamla projektet, skapa en tom databas med samma namn och kollationeringen `utf8mb4_swedish_ci` i det nya projektet och importera databasen där. Installera sedan bcrypt i containern med `docker compose exec node-server npm install bcrypt` från projektmappen.
+
+**www/models/egytalkDb.js**
+
+```js
+import mysql from 'mysql2/promise';
+
+export const pool = mysql.createPool({
+  host: 'mariadb',
+  user: 'egytalk',
+  password: '12345',
+  database: 'egytalk',
+  charset: 'utf8mb4'
+});
+```
+
+Båda modulerna exporterar `pool`. I `server.js` ger du därför den nya poolen namnet `egytalkPool` med `as` när du importerar den.
 
 När en ny användare registreras i tabellen `user` händer två saker:
 
 - MariaDB skapar ett unikt användar-id med SQL-funktionen `UUID()`.
 - Lösenordet hashas med `bcrypt.hash(password, 10)` innan det sparas, så att det aldrig lagras i klartext.
+
+💻 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
+
+Du ska redovisa moment 3 och 4 senare, så spara en commit eller en kopia av projektmappen innan du fortsätter. Har du gjort uppgift 6 i moment 3 finns `/register` redan. Ta då bort routerna `GET /register` och `POST /register` ur `server.js` och ersätt `register.ejs`. Annars är det de gamla routerna som svarar, och användaren sparas i JSON-filen i stället för i databasen.
 
 **www/views/register.ejs**
 
@@ -237,17 +347,29 @@ När en ny användare registreras i tabellen `user` händer två saker:
 
 ```js
 import bcrypt from 'bcrypt';
+import { pool as egytalkPool } from './models/egytalkDb.js';
 
 app.get('/register', (req, res) => {
   res.render('register', { error: null });
 });
 
 app.post('/register', async (req, res) => {
-  const { firstName, surName, userName, password } = req.body;
+  const firstName = toText(req.body.firstName);
+  const surName = toText(req.body.surName);
+  const userName = toText(req.body.userName);
+  const { password } = req.body;
 
   // Kontrollerar att alla fält är ifyllda
-  if (!firstName?.trim() || !surName?.trim() || !userName?.trim() || !password) {
+  if (!firstName || !surName || !userName || !password || typeof password !== 'string') {
     return res.status(400).render('register', { error: 'Alla fält måste fyllas i.' });
+  }
+
+  if ([...firstName].length > 40 || [...surName].length > 40 || [...userName].length > 30) {
+    return res.status(400).render('register', { error: 'Förnamn och efternamn får ha högst 40 tecken var och användarnamnet högst 30.' });
+  }
+
+  if (Buffer.byteLength(password) > 72) {
+    return res.status(400).render('register', { error: 'Lösenordet får vara högst 72 byte långt.' });
   }
 
   // Hashar lösenordet med kostnadsfaktorn 10
@@ -255,7 +377,7 @@ app.post('/register', async (req, res) => {
 
   try {
     const sql = 'INSERT INTO user (uid, firstname, surname, username, password) VALUES (UUID(), ?, ?, ?, ?)';
-    await pool.execute(sql, [firstName.trim(), surName.trim(), userName.trim(), hashedPassword]);
+    await egytalkPool.execute(sql, [firstName, surName, userName, hashedPassword]);
 
     // Registreringen lyckades, skicka användaren till inloggningen
     res.redirect('/login');
@@ -269,11 +391,13 @@ app.post('/register', async (req, res) => {
 });
 ```
 
-Lägg `import`-raderna överst i `server.js`, tillsammans med de andra.[^register]
+Lägg `import`-raderna överst i `server.js`, tillsammans med de andra. Hoppa över dem som redan finns där.[^register]
 
 ## Inloggning, inlägg och kommentarer i EGY Talk
 
 ### Sessioner och startsida
+
+Startsidan och inloggningen ersätter dem som du byggde i moment 3 och 4. Ta bort routerna `GET /`, `GET /login`, `POST /login` och `/logout` ur `server.js`. Annars är det de gamla som svarar. Klotterplanket och övriga sidor kan ligga kvar. Finns importen av `express-session` och `app.use(session(…))` redan i filen behåller du dem och hoppar över motsvarande rader nedan.
 
 Börja med att slå på sessioner och skapa en startsida (`/`). Den visar olika innehåll beroende på om användaren är inloggad, alltså om `req.session.uid` finns.
 
@@ -307,6 +431,8 @@ app.get('/', (req, res) => {
 });
 ```
 
+Vyn `private.ejs` skapar du i avsnittet [Visa inlägg och spara kommentarer](#visa-inlägg-och-spara-kommentarer). Innan dess visar startsidan ett fel när du har loggat in.
+
 Inställningarna för sessionscookien är desamma som i [moment 4](../04-sakerhet/sakerhet.md#sessionskapning).[^session]
 
 **www/views/public.ejs** (visas för utloggade)
@@ -329,6 +455,8 @@ Inställningarna för sessionscookien är desamma som i [moment 4](../04-sakerhe
 ### Inloggning och utloggning
 
 Vid inloggning hämtar servern användaren i tabellen `user` med hjälp av `username`. `bcrypt.compare()` jämför det inskrivna lösenordet med hashen i databasen. Om de stämmer skapar `req.session.regenerate()` ett nytt sessions-id, som skydd mot sessionsfixering (_session fixation_). Därefter sparas användarens uppgifter i sessionen.
+
+Ersätt innehållet i `login.ejs` från moment 3 med det här:
 
 **www/views/login.ejs**
 
@@ -361,11 +489,11 @@ app.get('/login', (req, res) => {
 });
 
 app.post('/login', async (req, res) => {
-  // Tomma strängar om fälten saknas i anropet
-  const { userName = '', password = '' } = req.body;
-  const [rows] = await pool.execute('SELECT * FROM user WHERE username = ?', [userName]);
+  const userName = toText(req.body.userName);
+  const { password } = req.body;
+  const [rows] = await egytalkPool.execute('SELECT * FROM user WHERE username = ?', [userName]);
 
-  if (rows.length === 1) {
+  if (rows.length === 1 && typeof password === 'string' && Buffer.byteLength(password) <= 72) {
     const dbUser = rows[0];
     const match = await bcrypt.compare(password, dbUser.password);
 
@@ -390,11 +518,18 @@ app.post('/logout', (req, res) => {
 });
 ```
 
-Standardvärdena i `const { userName = '', password = '' }` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och felet skulle krascha servern.[^async]
+`toText()` och `typeof` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och `bcrypt.compare()` kräver text. Felen skulle krascha servern.[^async]
+
+Klotterplanket och de andra sidorna från moment 3 och 4 läser `req.session.inloggad` och `req.session.user`. Har du kvar sådana sidor lägger du till de här raderna efter `req.session.name` i `POST /login`. Annars räknas användaren som utloggad på de sidorna:
+
+```js
+req.session.inloggad = true;
+req.session.user = dbUser.username;
+```
 
 ### Visa inlägg och spara kommentarer
 
-Nu bygger du ut startsidan. I stället för en tom array hämtar routen den inloggade användarens inlägg med en `JOIN` mellan `post` och `user`. För varje inlägg hämtar den sedan kommentarerna, som är kopplade via `pid`. Kommentarerna läggs i arrayen `post.comments` innan allt skickas till `views/private.ejs`.
+Nu bygger du ut startsidan. I stället för en tom array hämtar routen den inloggade användarens inlägg med en `JOIN` mellan `post` och `user`. För varje inlägg hämtar den sedan kommentarerna, som är kopplade via `pid`. Kommentarerna läggs i arrayen `post.comments` innan allt skickas till `views/private.ejs`. Ersätt den tidigare routen `GET /` med den här. Ligger båda kvar svarar den som registrerades först, och då visas inga inlägg.
 
 **www/server.js**
 
@@ -414,7 +549,7 @@ app.get('/', async (req, res) => {
     ORDER BY post.date DESC
     LIMIT 30
   `;
-  const [posts] = await pool.execute(postSql, [req.session.uid]);
+  const [posts] = await egytalkPool.execute(postSql, [req.session.uid]);
 
   // 2. Hämtar kommentarerna till varje inlägg
   const commentSql = `
@@ -425,7 +560,7 @@ app.get('/', async (req, res) => {
     ORDER BY comment.date ASC
   `;
   for (const post of posts) {
-    const [comments] = await pool.execute(commentSql, [post.pid]);
+    const [comments] = await egytalkPool.execute(commentSql, [post.pid]);
     post.comments = comments;
   }
 
@@ -443,18 +578,35 @@ app.get('/', async (req, res) => {
 app.post('/comment', async (req, res) => {
   if (!req.session.uid) return res.redirect('/login');
 
-  const { pid, comment } = req.body;
+  const comment = toText(req.body.comment);
+  const { pid } = req.body;
 
-  if (comment?.trim()) {
-    const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
-    await pool.execute(sql, [pid, req.session.uid, comment.trim()]);
+  // pid är INT UNSIGNED i databasen och kan vara högst 4294967295
+  if (typeof pid !== 'string' || !/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).send('Ogiltigt inlägg.');
+  }
+
+  if (comment) {
+    try {
+      const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
+      await egytalkPool.execute(sql, [pid, req.session.uid, comment]);
+    } catch (err) {
+      if (err.code === 'ER_DATA_TOO_LONG') {
+        return res.status(400).send('Kommentaren är för lång.');
+      }
+      // Inlägget finns inte (främmande nyckel)
+      if (err.code === 'ER_NO_REFERENCED_ROW_2') {
+        return res.status(400).send('Inlägget finns inte.');
+      }
+      throw err;
+    }
   }
 
   res.redirect('/');
 });
 ```
 
-`NOW()` låter databasen sätta datum och tid.[^redirect]
+`NOW()` låter databasen sätta datum och tid.
 
 **www/views/private.ejs**
 
@@ -531,6 +683,8 @@ sequenceDiagram
 
 I Express är det enkelt att skapa JSON-API:er. `res.json(data)` gör om objekt och arrayer till JSON och sätter rubriken `Content-Type: application/json; charset=utf-8`.
 
+De två första exemplen hämtar länder ur databasen `world` med `pool`. CRUD-exemplen längre ned använder `egytalkPool`.
+
 **www/server.js**
 
 ```js
@@ -543,7 +697,7 @@ app.get('/api/countries', async (req, res) => {
 
 // GET /api/countries/search?name=sw – läser parametern name i adressen
 app.get('/api/countries/search', async (req, res) => {
-  const name = req.query.name?.trim() || '';
+  const name = toText(req.query.name);
   const sql = 'SELECT Code, Name, Population FROM country WHERE Name LIKE ? ORDER BY Name';
   const [rows] = await pool.execute(sql, [`${name}%`]);
   res.json(rows);
@@ -557,7 +711,7 @@ Data i adressen kan skickas som frågeparametrar (_query parameters_) eller som 
 | Typ | Exempel på adress | Route i Express | Läses med |
 |---|---|---|---|
 | Frågeparameter | `/api/cities?code=swe` | `/api/cities` | `req.query.code` |
-| Routeparameter | `/api/posts/4f999910-…` | `/api/posts/:uid` | `req.params.uid` |
+| Routeparameter | `/api/users/4f999910-…/posts` | `/api/users/:uid/posts` | `req.params.uid` |
 
 ### CRUD med REST API
 
@@ -583,21 +737,25 @@ Exemplet nedan är ett komplett CRUD-API för inlägg i databasen `egytalk`. I e
 ```js
 // CREATE – skapar ett nytt inlägg (POST /api/posts)
 app.post('/api/posts', async (req, res) => {
-  const { uid, post_txt } = req.body;
+  const uid = toText(req.body.uid);
+  const post_txt = toText(req.body.post_txt);
 
-  if (!uid || !post_txt?.trim()) {
+  if (!uid || !post_txt) {
     return res.status(400).json({ error: 'uid och post_txt krävs.' });
   }
 
   try {
     const sql = 'INSERT INTO post (uid, post_txt, date) VALUES (?, ?, NOW())';
-    const [result] = await pool.execute(sql, [uid, post_txt.trim()]);
+    const [result] = await egytalkPool.execute(sql, [uid, post_txt]);
 
     res.status(201).json({
       message: 'Inlägg skapat',
       pid: result.insertId
     });
   } catch (err) {
+    if (err.code === 'ER_DATA_TOO_LONG') {
+      return res.status(400).json({ error: 'För långt användar-id eller inlägg.' });
+    }
     // Användaren finns inte (främmande nyckel)
     if (err.code === 'ER_NO_REFERENCED_ROW_2') {
       return res.status(400).json({ error: 'Användaren finns inte.' });
@@ -609,15 +767,18 @@ app.post('/api/posts', async (req, res) => {
 // READ – hämtar alla inlägg (GET /api/posts)
 app.get('/api/posts', async (req, res) => {
   const sql = 'SELECT pid, uid, post_txt, date FROM post ORDER BY date DESC';
-  const [rows] = await pool.execute(sql);
+  const [rows] = await egytalkPool.execute(sql);
   res.json(rows);
 });
 
 // READ – hämtar ett inlägg med ett visst pid (GET /api/posts/:pid)
 app.get('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
   const sql = 'SELECT pid, uid, post_txt, date FROM post WHERE pid = ?';
-  const [rows] = await pool.execute(sql, [pid]);
+  const [rows] = await egytalkPool.execute(sql, [pid]);
 
   if (rows.length === 0) {
     return res.status(404).json({ error: 'Inlägget hittades inte.' });
@@ -629,27 +790,40 @@ app.get('/api/posts/:pid', async (req, res) => {
 // UPDATE – ändrar texten i ett inlägg (PUT /api/posts/:pid)
 app.put('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
-  const { post_txt } = req.body;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
+  const post_txt = toText(req.body.post_txt);
 
-  if (!post_txt?.trim()) {
+  if (!post_txt) {
     return res.status(400).json({ error: 'post_txt krävs.' });
   }
 
-  const sql = 'UPDATE post SET post_txt = ? WHERE pid = ?';
-  const [result] = await pool.execute(sql, [post_txt.trim(), pid]);
+  try {
+    const sql = 'UPDATE post SET post_txt = ? WHERE pid = ?';
+    const [result] = await egytalkPool.execute(sql, [post_txt, pid]);
 
-  if (result.affectedRows === 0) {
-    return res.status(404).json({ error: 'Inlägget hittades inte.' });
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Inlägget hittades inte.' });
+    }
+
+    res.json({ message: 'Inlägg uppdaterat' });
+  } catch (err) {
+    if (err.code === 'ER_DATA_TOO_LONG') {
+      return res.status(400).json({ error: 'Inlägget är för långt.' });
+    }
+    throw err;
   }
-
-  res.json({ message: 'Inlägg uppdaterat' });
 });
 
 // DELETE – tar bort ett inlägg (DELETE /api/posts/:pid)
 app.delete('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
   const sql = 'DELETE FROM post WHERE pid = ?';
-  const [result] = await pool.execute(sql, [pid]);
+  const [result] = await egytalkPool.execute(sql, [pid]);
 
   if (result.affectedRows === 0) {
     return res.status(404).json({ error: 'Inlägget hittades inte.' });
@@ -797,18 +971,18 @@ flowchart LR
 
 | Del i MVC | Roll i applikationen | I projektet |
 |---|---|---|
-| Model | All kommunikation med databasen, alltså SQL-frågor som läser och skriver data. | `www/models/egytalkModel.js` och `www/models/db.js` |
+| Model | All kommunikation med databasen, alltså SQL-frågor som läser och skriver data. | `www/models/egytalkModel.js` och `www/models/egytalkDb.js` |
 | Controller eller API | Tar emot HTTP-anrop, kontrollerar indata och session, anropar modellen och skickar ett svar (en vy eller JSON). | `www/routes/apiRoutes.js` (och eventuellt `www/controllers/`) |
 | View | Gränssnittet mot användaren (HTML, CSS och JavaScript). | `www/views/*.ejs` eller en fristående front-end, till exempel i SvelteKit |
 
 ### Ett första API med en modell 🛠️
 
-Skapa modellen `www/models/egytalkModel.js`. Den importerar `pool` från `www/models/db.js`, som ska vara inställd på databasen `egytalk`, och innehåller återanvändbara databasfunktioner.
+Skapa modellen `www/models/egytalkModel.js`. Den importerar `pool` från `www/models/egytalkDb.js` och innehåller återanvändbara databasfunktioner.
 
 **www/models/egytalkModel.js**
 
 ```js
-import { pool } from './db.js';
+import { pool } from './egytalkDb.js';
 
 /**
  * Hämtar alla statusuppdateringar i tabellen post
@@ -855,7 +1029,7 @@ export async function getCommentsByPid(pid) {
 }
 ```
 
-Skapa sedan mappen `www/routes/` och filen `www/routes/apiRoutes.js`. Med Express inbyggda `Router()` skapar du routen `GET /posts`, som blir `/api/posts` när routern kopplas in i `server.js`.
+Skapa sedan filen `www/routes/apiRoutes.js`. Med Express inbyggda `Router()` skapar du routen `GET /posts`, som blir `/api/posts` när routern kopplas in i `server.js`.
 
 **www/routes/apiRoutes.js**
 
@@ -882,10 +1056,10 @@ import apiRoutes from './routes/apiRoutes.js';
 app.use('/api', apiRoutes);
 ```
 
-Routern ersätter routerna för `/api/posts` i `server.js` från avsnittet om CRUD. Ta bort dem därifrån, annars är det de som svarar, eftersom Express använder den route som registrerades först.
+Routern ersätter `GET /api/posts` i `server.js` från avsnittet om CRUD. Ta bort den routen därifrån. Annars är det den som svarar, eftersom Express använder den route som registrerades först. De övriga CRUD-routerna är övningsexempel utan krav på inloggning. Ta bort eller skydda dem innan du använder projektet vidare; se [Skydda API:er som kräver inloggning](#skydda-apier-som-kräver-inloggning).
 
 > [!NOTE]
-> När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningen `credentials: true`.
+> När front-end i Webbutveckling 2 körs på en egen utvecklingsserver med en egen port, till exempel med SvelteKit, behöver back-end även tillåta CORS med cookies. Det gör du med paketet 📖 [cors](https://expressjs.com/en/resources/middleware/cors.html) och inställningarna `origin`, med adressen till front-end, och `credentials: true`. I front-end skickar `fetch()` med cookies när du anger `credentials: 'include'`. 📖 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
 
 Vad skiljer då API:et, alltså kontrollern, från modellen, förutom att kontrollern skickar resultatet som JSON med `res.json()` i stället för `return`? Kontrollern kontrollerar också att inkommande data i `req.query`, `req.params` eller `req.body` är korrekt och att användaren är inloggad. Vid fel svarar den med en lämplig statuskod, till exempel 400 eller 401, och ett felmeddelande som JSON.
 
@@ -899,7 +1073,7 @@ Nu skapar du ett API för att logga in en användare med ett JSON-anrop. Lägg f
 
 ```js
 import bcrypt from 'bcrypt';
-import { pool } from './db.js';
+import { pool } from './egytalkDb.js';
 
 /**
  * Kontrollerar användarnamn och lösenord mot databasen egytalk.
@@ -908,7 +1082,8 @@ import { pool } from './db.js';
  * @returns {Promise<Object|null>} Användardata eller null vid fel uppgifter
  */
 export async function auth(username, password) {
-  const cleanUser = username?.trim() || '';
+  if (typeof password !== 'string' || Buffer.byteLength(password) > 72) return null;
+  const cleanUser = username.trim();
   const sql = 'SELECT * FROM user WHERE username = ?';
   const [rows] = await pool.execute(sql, [cleanUser]);
 
@@ -933,16 +1108,19 @@ export async function auth(username, password) {
 
 `import`-raderna ska stå överst i filen, och raden som importerar `pool` finns redan där.
 
-Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`.
+Skapa sedan routen `POST /api/auth` i `www/routes/apiRoutes.js`. Om användaren redan har en session hämtar routen användarens uppgifter med `getUserFromUid(req.session.uid)`. Annars kontrollerar den det inskickade `userName` och `password` med `auth()`. Vid en ny inloggning sparar den samma uppgifter i sessionen som `POST /login`, eftersom startsidan använder dem. Har du lagt till `inloggad` och `user` i `POST /login` lägger du till dem även här, med värdena `true` och `user.username`.
+
+Ändra först raden som importerar modellfunktionerna:
 
 **www/routes/apiRoutes.js**
 
 ```js
-import express from 'express';
 import { auth, getUserFromUid, getAllPosts } from '../models/egytalkModel.js';
+```
 
-const router = express.Router();
+Lägg sedan till routen före `export default router;`:
 
+```js
 // POST /api/auth – loggar in användaren eller kontrollerar en aktiv session
 router.post('/auth', async (req, res) => {
   const response = {
@@ -954,7 +1132,12 @@ router.post('/auth', async (req, res) => {
   // Om användaren redan är inloggad hämtas uppgifterna med sessionens uid
   if (req.session.uid) {
     user = await getUserFromUid(req.session.uid);
-  } else if (req.body.userName && req.body.password) {
+    if (user) {
+      response.auth = true;
+      response.userdata = user;
+      return res.json(response);
+    }
+  } else if (typeof req.body.userName === 'string' && typeof req.body.password === 'string') {
     user = await auth(req.body.userName, req.body.password);
   }
 
@@ -962,6 +1145,8 @@ router.post('/auth', async (req, res) => {
     return req.session.regenerate((err) => {
       if (err) return res.status(500).json({ error: 'Sessionsfel' });
       req.session.uid = user.uid;
+      req.session.username = user.username;
+      req.session.name = `${user.firstname} ${user.surname}`;
       response.auth = true;
       response.userdata = user;
       res.json(response);
@@ -976,7 +1161,7 @@ Funktionen `getUserFromUid(uid)` skriver du själv i modellen i uppgift 8. Serve
 
 ### Skydda API:er som kräver inloggning
 
-Skydda alla API:er där användaren måste vara inloggad för att läsa eller ändra data. Du kan utgå från den här mallen:
+Skydda alla API:er där användaren måste vara inloggad för att läsa eller ändra data. Du kan utgå från den här mallen. Den svarar med statuskoden 401 om användaren inte är inloggad:
 
 **www/routes/apiRoutes.js**
 
@@ -987,16 +1172,18 @@ router.get('/exempel', async (req, res) => {
     userdata: null
   };
 
-  if (req.session.uid) {
-    response.auth = true;
-    // Hämta data från modellen och lägg den i response.userdata
+  if (!req.session.uid) {
+    return res.status(401).json(response);
   }
+
+  response.auth = true;
+  // Hämta data från modellen och lägg den i response.userdata
 
   res.json(response);
 });
 ```
 
-Så här blir en skyddad variant av API:t som returnerar alla inlägg (`GET /api/posts`):
+Så här blir en skyddad variant av API:et som returnerar alla inlägg (`GET /api/posts`). Ersätt den tidigare routen med den. Express använder den första route som matchar, så om båda finns kvar är inläggen fortfarande oskyddade:
 
 ```js
 router.get('/posts', async (req, res) => {
@@ -1005,14 +1192,62 @@ router.get('/posts', async (req, res) => {
     userdata: null
   };
 
-  if (req.session.uid) {
-    response.auth = true;
-    response.userdata = await getAllPosts();
+  if (!req.session.uid) {
+    return res.status(401).json(response);
   }
+
+  response.auth = true;
+  response.userdata = await getAllPosts();
 
   res.json(response);
 });
 ```
+
+För ett API som ändrar eller tar bort data räcker det inte att användaren är inloggad. Kontrollera också att inlägget är användarens eget. Det gör du med ett villkor för `uid` i SQL-frågan:
+
+**www/models/egytalkModel.js**
+
+```js
+/**
+ * Tar bort ett inlägg om det tillhör användaren.
+ * @param {string} pid Inläggets id
+ * @param {string} uid Den inloggade användarens id
+ * @returns {Promise<boolean>} true om inlägget togs bort
+ */
+export async function deletePost(pid, uid) {
+  const sql = 'DELETE FROM post WHERE pid = ? AND uid = ?';
+  const [result] = await pool.execute(sql, [pid, uid]);
+  return result.affectedRows > 0;
+}
+```
+
+Importera `deletePost` i routern och lägg till routen:
+
+**www/routes/apiRoutes.js**
+
+```js
+// DELETE /api/posts/:pid – tar bort ett av användarens egna inlägg
+router.delete('/posts/:pid', async (req, res) => {
+  if (!req.session.uid) {
+    return res.status(401).json({ error: 'Du måste logga in.' });
+  }
+
+  const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
+
+  const deleted = await deletePost(pid, req.session.uid);
+
+  if (!deleted) {
+    return res.status(404).json({ error: 'Du har inget sådant inlägg.' });
+  }
+
+  res.json({ message: 'Inlägg borttaget' });
+});
+```
+
+Ta bort motsvarande CRUD-route i `server.js`. Skydda routerna för `POST`, `PUT` och `GET /api/posts/:pid` på samma sätt. Hämta alltid `uid` från `req.session.uid` och aldrig från anropet, så att ingen kan skriva eller ändra i någon annans namn.
 
 ## Läs mer
 
@@ -1028,17 +1263,15 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^npm]: I Docker körs kommandot i containern `node-server`, som i [moment 4](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt).
 
-[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
+[^async]: Express 4, som projektmallen använder, fångar inte fel från `async`-funktioner. Felet blir ett ohanterat avvisat löfte (_unhandled rejection_), och Node.js avslutar då processen. Lägg till parametern `next` i routen, omslut koden med `try`/`catch` och anropa `next(err)` i `catch`, så svarar Express med statuskoden 500 i stället. Express 5 skickar sådana fel vidare till felhanteringen automatiskt. Se 📖 [Error Handling](https://expressjs.com/en/guide/error-handling.html) i Express dokumentation.
 
 [^register]: Felkoden `ER_DUP_ENTRY` betyder att användarnamnet är upptaget. Andra fel kastas vidare. Se 📖 [Error 1062: Duplicate entry for key](https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062) i MariaDB:s dokumentation.
 
 [^session]: Se 💻 [express-session: cookie](https://github.com/expressjs/session#cookie).
 
-[^redirect]: `res.redirect()` sätter själv statuskoden 302. I `res.status(401).redirect('/login')` skrivs därför 401 över. Se 📖 [res.redirect()](https://expressjs.com/en/4x/api.html#res.redirect) i Express dokumentation.
-
 [^date]: Med bara `<%= post.date %>` visas datumet i JavaScripts långa format, till exempel `Wed Dec 09 2026 22:57:19 GMT+0100 (Central European Standard Time)`. Se 📖 [Date.prototype.toLocaleString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString) på MDN.
 
-[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
+[^curl]: `curl` finns i Windows 10 och 11, macOS och de flesta Linuxdistributioner. I Windows PowerShell 5.1 är `curl` ett alias för `Invoke-WebRequest`, så skriv `curl.exe` där. PowerShell 5.1 tar dessutom bort citattecknen inuti JSON-texten, så kör kommandot i Git Bash eller WSL eller använd testsidan. Se 📖 [curl shipped by Microsoft](https://curl.se/windows/microsoft.html).
 
 [^port]: Express lyssnar på port 3000 i containern, men `docker-compose.yml` i mallen kopplar den till port 80 på datorn (`${PORT:-80}:3000`). Port 3000 fungerar bara om du kör Node.js utan Docker.
 

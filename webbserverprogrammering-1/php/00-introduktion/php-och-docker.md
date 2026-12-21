@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, docker, docker-compose, webbserver, klient-server]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Introduktion till PHP och Docker
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 PHP står för _PHP: Hypertext Preprocessor_.[^akronym] I kursens webbexempel kör servern PHP-koden och skickar resultatet till webbläsaren. JavaScript används här för kod i webbläsaren, men kan även köras på servern, till exempel med Node.js. PHP kan också köras från terminalen. 📖 [Node.js](https://nodejs.org/en/about) och 📖 [PHP:s kommandoradsgränssnitt](https://www.php.net/manual/en/features.commandline.php).
 
@@ -176,7 +176,7 @@ flowchart LR
 
 ### Ställ in port och lösenord
 
-Byt namn på mappen `docker-lemp-v-2.x`, till exempel till `webbserver-1`. Byt sedan namn på filen `.env-rename` till `.env` och ändra den så här:
+Byt namn på mappen `docker-lemp-v-2.x`, till exempel till `webbserver-1`. Kopiera sedan filen `.env-rename`, ge kopian namnet `.env` och ändra den så här:
 
 ```dotenv
 # Port som nginx lyssnar på
@@ -186,7 +186,7 @@ PORT=127.0.0.1:80
 PASSWORD=12345
 ```
 
-Compose läser `.env` automatiskt och sätter in värdena i `docker-compose.yml`. `127.0.0.1` gör att bara din egen dator når webbservern och phpMyAdmin. Med bara `PORT=80` kan även andra datorer i nätet nå dem.[^env] Utan filen `.env` får webbservern en slumpmässig port. Mallens `.gitignore` utesluter `.env`, så lösenordet hamnar inte i Git. 📖 [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 📖 [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
+Compose läser `.env` automatiskt och sätter in värdena i `docker-compose.yml`. `127.0.0.1` gör att bara din egen dator når webbservern och phpMyAdmin. Med bara `PORT=80` kan även andra datorer i nätet nå dem.[^env] Utan filen `.env` får webbservern en slumpmässig port. Mallens `.gitignore` utesluter `.env`, så lösenordet hamnar inte i Git. Behåll `.env-rename` som exempel på vilka värden som behövs. 📖 [Variabler i Compose-filen](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) och 📖 [Dockers dokumentation om portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
 Lösenordet gäller användaren `root` i MariaDB och sätts när databasen skapas första gången. Ändrar du det senare måste du byta lösenordet i MariaDB också, eller tömma mappen `db`.[^mariadb-losenord]
 

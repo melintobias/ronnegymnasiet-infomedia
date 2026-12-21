@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [nodejs, express, ejs, mariadb, docker, vs-code]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Hantera projektmallen
 
-_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 0 · Introduktion · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Guiden beskriver installation, mappstruktur och arbetsflöde med kursens Docker-mall 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic) för Node.js, Express, EJS och MariaDB.
 
@@ -106,6 +106,10 @@ Projektmallen använder fasta containernamn (`node-server`, `mariadb` och `pma`)
 2. Ladda ned en ny zip-fil från GitHub, packa upp den och döp mappen efter nästa moment, till exempel `moment-2`.
 3. Öppna den nya mappen i VS Code och kör `docker compose up -d`. Containrarna använder nu den nya mappen.
 
+Bind portarna till `127.0.0.1` i `.env` innan du startar en ny mall första gången; se [Webbservermiljön docker-node-mysql-basic](nodejs-och-docker.md#webbservermiljön-docker-node-mysql-basic).
+
+Moment 3–6 bygger på varandra. Använd 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) i moment 3 och fortsätt i samma projektmapp i moment 4, 5 och 6. Då har du kvar inloggningen och klotterplanket när du börjar med säkerhet. Senare finns även bcrypt, databaserna och databasanvändarna kvar.
+
 ## Lämna in uppgifter
 
 Både koden i `www/` och databasen i `db/` sparas i projektmappen. Därför kan du lämna in eller redovisa hela arbetet:
@@ -114,6 +118,8 @@ Både koden i `www/` och databasen i `db/` sparas i projektmappen. Därför kan 
 2. Ta bort mappen `www/node_modules` om du vill göra filen mycket mindre. Den återskapas automatiskt nästa gång du kör `docker compose up -d`.
 3. Packa hela projektmappen som en zip-fil och lämna in den.
 
-[^komma]: Raden före det du klistrar in måste sluta med ett kommatecken, annars blir filen ogiltig.
+Slutprojektet lämnar du in på ett annat sätt; se [Inlämning och redovisning](../07-slutprojekt/slutprojekt.md#inlämning-och-redovisning).
+
+[^komma]: Raden före det du klistrar in måste sluta med ett kommatecken. Annars blir filen ogiltig.
 
 [^terminal]: <kbd>Ctrl</kbd>+<kbd>Ö</kbd> gäller svensk tangentbordslayout. Med engelsk layout är kortkommandot <kbd>Ctrl</kbd>+<kbd>`</kbd>.

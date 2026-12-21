@@ -9,16 +9,18 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [mariadb, phpmyadmin, sql, relationsdatabas, referensintegritet, join]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i Databashantering med Node.js
 
-_Webbserverprogrammering 1 · Moment 5 · Databashantering · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 5 · Databashantering · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Databashantering med Node.js](databashantering.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
+
+Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. Du berättar om det vid den muntliga redovisningen, men lämnar inte in anteckningarna. [Projektarbete med Node.js](../07-slutprojekt/projektarbete.md) visar hur du kan göra.
 
 ## Teoriuppgifter
 
@@ -31,7 +33,7 @@ Läs [Databashantering med Node.js](databashantering.md) innan du börjar. Lämn
 
 ## Praktiska uppgifter
 
-Starta projektmiljön (💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic)) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`.
+Fortsätt i projektmappen från moment 4. Starta projektmiljön från 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`.
 
 ### Uppgift 1 · Databasanvändare och rättigheter
 
