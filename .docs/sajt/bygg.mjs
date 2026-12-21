@@ -4,6 +4,10 @@ import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {posix as path} from 'node:path'
 import {promisify} from 'node:util'
+import {historik} from './historik.mjs'
+import {commitHtml} from './commit.mjs'
+
+const lastChange=historik()
 
 async function asset(file, sha){
   const url='https://cdn.jsdelivr.net/npm/'+file
@@ -45,22 +49,37 @@ async function worker(){
     // Dollartecken i länkar, som [$effect](https://…/$effect), är inte matematik. Kod i länktexten lämnas orörd.
     job.child.stdin.end(text.replace(/\[[^\]\n]*\]\(https?:[^)\s]*\)/g,link=>link.replace(/`[^`]*`|\$/g,x=>x==='$'?'\\$':x)))
     docs[p].html=(await job).stdout
+    const dependencies=[p]
     for(const [,src] of docs[p].html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
-      if(/^(https?:|data:)/.test(src)) continue
-      const file=path.join(path.dirname(p),decodeURIComponent(src))
+      if(/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) continue
+      const file=path.join(path.dirname(p),decodeURIComponent(src.replaceAll('&amp;','&').split(/[?#]/)[0]))
       if(file.startsWith('../')) throw Error(file)
       const ext=path.extname(file).slice(1)
       images[file]??='data:image/'+({svg:'svg+xml',jpg:'jpeg'}[ext]||ext)+';base64,'+readFileSync(file,'base64')
+      dependencies.push(file)
     }
+    docs[p].changed=await lastChange(dependencies)
   }
 }
 await Promise.all(Array.from({length:6},worker))
+// Spara varje commit en gång, även när den gäller flera dokument.
+const commits={}
+for(const doc of Object.values(docs)){
+  const c=doc.changed
+  if(c) commits[c.sha]??={date:c.date,author:c.author,message:c.message}
+  doc.changed=c?.sha
+}
+// Lika många Pandoc-processer åt gången som för dokumenten.
+const pending=Object.entries(commits).values()
+await Promise.all(Array.from({length:6},async()=>{
+  for(const [sha,{message,...c}] of pending) commits[sha]={...c,...await commitHtml(message,sha)}
+}))
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c')
 const parts={
   IKON:'data:image/svg+xml;base64,'+readFileSync('.docs/sajt/ikon.svg','base64'),
   MERMAID, HLJS:js+ps+nginx,
   HLJSCSS:light+'\n.dark{\n'+dark+'}\n',
-  DATA:'const D='+json(docs)+', images='+json(images)+';\n'
+  DATA:'const D='+json(docs)+', images='+json(images)+', commits='+json(commits)+';\n'
 }
 const dir='.docs/sajt/'
 writeFileSync(dir+'dokumentation.html',read(dir+'mall-dok.html.in').replace(/\/\*(\w+)\*\//g,(match,key)=>parts[key]??match))
