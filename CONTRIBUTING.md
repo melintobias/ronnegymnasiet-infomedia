@@ -216,6 +216,10 @@ Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid 
 
 Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
 
+På varje dokumentsida visas datum och tid för senaste ändring till höger om brödsmulenavigeringen. Datum och tid visas i svensk form och tidszonen `Europe/Stockholm`. Länken går till den senaste commiten på `main` för dokumentet eller någon av dess inbäddade, Git-spårade bilder. Bygget följer den utcheckade grenen, så en lokal förhandsgranskning från en annan gren visar den grenens commits. För en PR som har slagits ihop med `main` är det merge-commiten. Hovring och tangentbordsfokus visar separata fält för författare, titel, beskrivning och fullständigt commit-id. Beskrivningen visas bara när meddelandet innehåller mer än en titel. Bygget omvandlar beskrivningen från GitHub-flavored Markdown med Pandoc. Titeln visas som text. I båda länkas `#42` till ärendet eller PR:en och `@namn` till profilen på GitHub. Rå HTML, ankarlänkar och osäkra länkar visas som text. Bilder ersätts med sin alternativtext, och kryssrutor går inte att ändra. Externa bilder och ändringar som inte har sparats i Git ingår inte. Bygget använder tidpunkten för den commiten, inte filens lokala ändringsdatum, och behöver hela Git-historiken. Kör `git fetch --unshallow` före bygget om klonen saknar äldre historik.
+
+Testa beräkningen av ändringsdatum och HTML för commitmeddelanden med `node --test .docs/sajt/historik.test.mjs .docs/sajt/commit.test.mjs` när de ändras.
+
 Webbplatsens ikon, [`ikon.svg`](.docs/sajt/ikon.svg), är EGY-märket från [egyweb.se](https://egyweb.se/). Den används med tillstånd och omfattas inte av [dokumentens licenser](#licenser). Bygget bäddar in den i sidan.
 
 ### Förhandsgranska lokalt
