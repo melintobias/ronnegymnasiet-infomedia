@@ -184,6 +184,18 @@ def test_oversikter_med_metadatablock(repo):
         assert kontroll.kontrollera(repo.rot) == []
 
 
+@pytest.mark.parametrize("sokvag", [KURS, MOMENT])
+@pytest.mark.parametrize("licens", ["CC-BY-NC-SA-4.0", "CC-BY-SA-4.0"])
+def test_oversikt_med_bara_licens(repo, sokvag, licens):
+    repo.skriv(sokvag, f"---\nlicens: {licens}\n---\n\n" + repo.las(sokvag))
+    assert metadata.kontrollera(repo.rot) == []
+
+
+def test_oversikt_med_ogiltig_licens(repo):
+    repo.skriv(MOMENT, "---\nlicens: okänd\n---\n\n" + repo.las(MOMENT))
+    assert any("är inte tillåten" in f for f in metadata.kontrollera(repo.rot))
+
+
 @pytest.mark.parametrize(
     ("sokvag", "block", "gammal", "ny", "fel"),
     [

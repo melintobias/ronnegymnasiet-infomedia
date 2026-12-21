@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Extra
 
 Kursöverskridande material som flera kurser länkar till. Material som är knutet till en kurs eller ett verktyg ligger i kursen och länkar hit.

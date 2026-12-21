@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # PHP
 
 Kursen kan läsas med PHP i webbservermiljön docker-lemp-v-2.x eller med [Node.js](../nodejs/README.md). Veckor, material och filmer finns i [kursens README](../README.md).

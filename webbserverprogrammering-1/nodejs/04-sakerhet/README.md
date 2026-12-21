@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Mer säkerhet
 
 Momentet krävs för betyget E och uppåt på förmågan att identifiera och förebygga säkerhetsbrister.

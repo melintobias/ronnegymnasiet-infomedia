@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Robotik med Lego Mindstorms
 
 Du bygger en robot med Lego Mindstorms EV3 och programmerar den i Java med ev3dev. Du styr motorer och läser av sensorer. Momentet görs efter moment 10.

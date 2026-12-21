@@ -67,6 +67,11 @@ def kontrollera_dokument(rot: Path, sokvag: str) -> list[str]:
     def fel(meddelande: str, rad: int = 1) -> None:
         fynd.append(f"{sokvag}:{rad}: {meddelande}")
 
+    if oversikt and set(data) == {"licens"}:
+        if data["licens"] not in LICENSER:
+            fel(f"licens {data['licens']} är inte tillåten; tillåtna värden: {', '.join(LICENSER)}")
+        return fynd + kontrollera_rad(dok)
+
     for nyckel in sorted(set(data) - FALT):
         fel(f"okänt fält {nyckel}")
     delar = PurePosixPath(sokvag).parts

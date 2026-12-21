@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Diagramteknik och generiska klasser
 
 Du analyserar ett problem med användningsfall, tar fram en design med UML och skriver Java-kod som kan användas med olika typer genom generiska klasser och metoder.
