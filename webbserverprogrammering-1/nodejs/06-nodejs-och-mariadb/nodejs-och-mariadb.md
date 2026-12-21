@@ -294,6 +294,7 @@ När en ny användare registreras i tabellen `user` händer två saker:
 
 - MariaDB skapar ett unikt användar-id med SQL-funktionen `UUID()`.
 - Lösenordet hashas med `bcrypt.hash(password, 10)` innan det sparas, så att det aldrig lagras i klartext.
+- [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
 **www/views/register.ejs**
 
@@ -342,6 +343,10 @@ app.post('/register', async (req, res) => {
 
   if ([...firstName].length > 40 || [...surName].length > 40 || [...userName].length > 30) {
     return res.status(400).render('register', { error: 'Förnamn och efternamn får ha högst 40 tecken var och användarnamnet högst 30.' });
+  }
+
+  if (Buffer.byteLength(password) > 72) {
+    return res.status(400).render('register', { error: 'Lösenordet får vara högst 72 byte långt.' });
   }
 
   // Hashar lösenordet med kostnadsfaktorn 10
@@ -461,7 +466,7 @@ app.post('/login', async (req, res) => {
   const { password } = req.body;
   const [rows] = await pool.execute('SELECT * FROM user WHERE username = ?', [userName]);
 
-  if (rows.length === 1 && typeof password === 'string') {
+  if (rows.length === 1 && typeof password === 'string' && Buffer.byteLength(password) <= 72) {
     const dbUser = rows[0];
     const match = await bcrypt.compare(password, dbUser.password);
 
@@ -540,10 +545,10 @@ app.post('/comment', async (req, res) => {
   if (!req.session.uid) return res.redirect('/login');
 
   const comment = toText(req.body.comment);
-  const pid = Number(req.body.pid);
+  const { pid } = req.body;
 
   // pid är INT UNSIGNED i databasen och kan vara högst 4294967295
-  if (!Number.isInteger(pid) || pid < 1 || pid > 4294967295) {
+  if (typeof pid !== 'string' || !/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
     return res.status(400).send('Ogiltigt inlägg.');
   }
 
@@ -1030,6 +1035,7 @@ import { pool } from './db.js';
  * @returns {Promise<Object|null>} Användardata eller null vid fel uppgifter
  */
 export async function auth(username, password) {
+  if (typeof password !== 'string' || Buffer.byteLength(password) > 72) return null;
   const cleanUser = username.trim();
   const sql = 'SELECT * FROM user WHERE username = ?';
   const [rows] = await pool.execute(sql, [cleanUser]);
