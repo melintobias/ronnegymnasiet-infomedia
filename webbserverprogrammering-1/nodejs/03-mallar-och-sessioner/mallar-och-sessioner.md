@@ -258,6 +258,7 @@ I ett mer verklighetstroget upplägg delar vi upp flödet i routes för startsid
 `server.js`:
 
 ```js
+// Ersätt den tidigare routen för startsidan med följande kod.
 // Gör sessionsdata tillgänglig i alla EJS-mallar
 app.use((req, res, next) => {
   res.locals.inloggad = req.session.inloggad || false;
@@ -336,11 +337,10 @@ Innan vi börjar med databaser i moment 5–6 kan vi spara data mellan serveroms
 
 Vi gör en enkel besöksräknare som sparar antalet besök i textfilen `data/hit.dat` i projektets `www/`-mapp. Skapa mappen `www/data/` om den inte redan finns.
 
-`server.js` (exempel på en route med besöksräknare):
+I `server.js` finns redan importen av `path`. Lägg importen av `fs` bland de andra importerna. Ersätt sedan den befintliga routen för `GET /` med deklarationen av `hitFile` och den nya routen nedan. Låt koden som sätter `res.locals` stå kvar före routen.
 
 ```js
 import fs from 'fs/promises';
-import path from 'path';
 
 const hitFile = path.join(import.meta.dirname, 'data', 'hit.dat');
 
@@ -359,7 +359,13 @@ app.get('/', async (req, res) => {
 });
 ```
 
-Skriv sedan ut räknaren i `views/index.ejs` eller i `footer.ejs` med `<p>Antal besök: <%= hits %></p>`.
+Skriv ut räknaren i `views/index.ejs` med `<p>Antal besök: <%= hits %></p>`. Bara startsidan får värdet `hits`. Om du i stället vill visa räknaren i den gemensamma sidfoten `views/partials/footer.ejs` behöver du först kontrollera att värdet finns:
+
+```ejs
+<% if (typeof hits !== 'undefined') { %>
+  <p>Antal besök: <%= hits %></p>
+<% } %>
+```
 
 Node.js körs i Docker-containern och skriver filen därifrån. På Linux ägs filer som containern skapar av root, så du kan behöva `sudo` för att ta bort dem från datorn.[^rattigheter]
 
