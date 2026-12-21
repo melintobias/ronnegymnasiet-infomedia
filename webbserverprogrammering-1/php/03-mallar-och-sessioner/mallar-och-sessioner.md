@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, include, page-controller, sessioner, inloggning, filhantering]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mallar, sessioner och filhantering
 
-_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 3 · Mallar, sessioner och filhantering · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 ## Länka in sidor i en mall
 
@@ -168,7 +168,7 @@ $anvandare = 'admin';
 $losenordshash = '$2y$12$SdlEXm8psSGHQjbvntNnyuW.NzUjm2Ungg0zJPo4BY4zZhXR78id.';
 
 // 2. Kontrollera inloggningen
-if (isset($_POST['username'], $_POST['password'])) {
+if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     if ($_POST['username'] === $anvandare && password_verify($_POST['password'], $losenordshash)) {
         session_regenerate_id(true);
         $_SESSION['inloggad'] = true;
@@ -239,7 +239,7 @@ session_start();
 $anvandare = 'admin';
 $losenordshash = '$2y$12$SdlEXm8psSGHQjbvntNnyuW.NzUjm2Ungg0zJPo4BY4zZhXR78id.';
 
-if (isset($_POST['username'], $_POST['password'])) {
+if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     if ($_POST['username'] === $anvandare && password_verify($_POST['password'], $losenordshash)) {
         session_regenerate_id(true);
         $_SESSION['inloggad'] = true; // Användaren har angett rätt uppgifter
@@ -391,8 +391,8 @@ Ett enkelt klotterplank där besökaren skriver sitt namn och en kommentar. Komm
  * @author Henrik Bygren
  */
 
-$namn = trim($_POST['name'] ?? '');
-$meddelande = trim($_POST['message'] ?? '');
+$namn = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
+$meddelande = is_string($_POST['message'] ?? null) ? trim($_POST['message']) : '';
 
 if ($namn !== '' && $meddelande !== '') {
     $post = ['namn' => $namn, 'meddelande' => $meddelande];
