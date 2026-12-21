@@ -33,7 +33,7 @@ Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. D
 
 ## Praktiska uppgifter
 
-Fortsätt i projektmappen från moment 4. Starta projektmiljön (💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic)) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`.
+Fortsätt i projektmappen från moment 4. Starta projektmiljön från 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) med `docker compose up -d` och öppna phpMyAdmin på `http://localhost:8080`.
 
 ### Uppgift 1 · Databasanvändare och rättigheter
 
