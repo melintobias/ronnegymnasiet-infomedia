@@ -84,7 +84,7 @@ class DbEgyTalk
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && password_verify($password, $user['password'])) {
+        if ($user && strlen($password) <= 72 && password_verify($password, $user['password'])) {
             // Skicka aldrig hashen vidare
             unset($user['password']);
             return $user;
@@ -150,6 +150,10 @@ class DbEgyTalk
      */
     public function addUser(string $firstname, string $surname, string $username, string $password): bool
     {
+        if (strlen($password) > 72) {
+            return false;
+        }
+
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
         // Egen kod! Returnera resultatet av execute().
