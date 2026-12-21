@@ -338,6 +338,8 @@ exit;
 
 Startsidan visar olika innehåll beroende på om besökaren är inloggad eller inte. Innehållet ligger i två filer i `www/inc`, som bara kan nås genom startsidan.
 
+Har du redan en `index.php` från moment 3 ersätter du den. Du ska redovisa momentet senare, så spara först en commit eller en kopia av projektmappen.
+
 **www/public/index.php**
 
 ```php
@@ -429,6 +431,7 @@ require __DIR__ . '/egytalk.inc.php';
 echo '<p>Namn: ' . htmlspecialchars($_SESSION['name']) . '</p>';
 echo '<p>Användarnamn: ' . htmlspecialchars($_SESSION['username']) . '</p>';
 echo '<p>Användar-id: ' . htmlspecialchars($_SESSION['uid']) . '</p>';
+echo '<form action="logout.php" method="post"><button>Logga ut</button></form>';
 
 $sql = 'SELECT post.*, user.firstname, user.surname, user.username
         FROM post
@@ -457,7 +460,25 @@ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
 }
 ```
 
-Först visas sessionsvariablerna. Sedan visas den inloggade användarens inlägg, med det senaste först.[^natural-join]
+Först visas sessionsvariablerna och en knapp för att logga ut. Sedan visas den inloggade användarens inlägg, med det senaste först.[^natural-join]
+
+Knappen skickar ett formulär till `logout.php`, som tömmer sessionen och skickar besökaren till den publika startsidan.
+
+**www/public/logout.php**
+
+```php
+<?php
+session_start();
+
+// Logga bara ut när formuläret har skickats
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $_SESSION = [];
+    session_destroy();
+}
+
+header('Location: index.php');
+exit;
+```
 
 Det svåra är att visa kommentarerna. För varje inlägg behöver du hämta kommentarerna med inläggets `pid`. Filmen om inloggning under [Läs mer](#läs-mer) går igenom hur koden fungerar.
 
