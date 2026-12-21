@@ -24,7 +24,7 @@ function connectToDb(): PDO
  * @param string $password Lösenordet
  * @return array Användarens uppgifter utan lösenordshashen, eller en tom array om inloggningen misslyckas
  */
-function getUser(PDO $db, string $username, string $password): array
+function getUser(PDO $db, string $username, #[SensitiveParameter] string $password): array
 {
     $stmt = $db->prepare('SELECT * FROM user WHERE username = :username');
     $stmt->bindValue(':username', $username);

@@ -377,7 +377,10 @@ Projektet ska ligga i ett Git-repo på GitHub, som i [uppgift 4 i introduktionen
    ```ini
    display_errors = Off
    display_startup_errors = Off
+   zend.exception_ignore_args = On
    ```
+
+   Med 📖 [`zend.exception_ignore_args`](https://www.php.net/manual/en/ini.core.php#ini.zend.exception-ignore-args) döljer PHP argument som lösenord i listan över funktionsanrop när ett undantag inträffar.
 
 4. **Anpassa nginx.** Kopiera `config/nginx/nginx.conf` till `config/nginx/nginx.production.conf`. Ändra i kopian:
 
