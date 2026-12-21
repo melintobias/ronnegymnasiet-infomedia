@@ -44,6 +44,8 @@ Gör klart EGY Talk med projektmallen 💻 [egytalk-templet-nodejs](https://gith
 
 Om du bygger vidare på EGY Talk använder du databasen `egytalk` från [moment 5](../05-databashantering/databashantering.md#skapa-en-egen-databas-med-tabeller-egytalk). Exportera den som en `.sql`-fil och importera den i projektmallen med phpMyAdmin. Mallens README beskriver hur.
 
+Exportera databasen medan det gamla projektet är igång. Stoppa sedan projektet med `docker compose down` i dess mapp innan du startar mallen. Kursens mallar ger containrarna samma namn, så bara ett projekt kan köras åt gången.
+
 Ändra portarna i mallens `.env` innan du startar miljön första gången. Mallen har enkla standardlösenord, och med `127.0.0.1` når bara din egen dator webbplatsen och phpMyAdmin:
 
 ```dotenv
