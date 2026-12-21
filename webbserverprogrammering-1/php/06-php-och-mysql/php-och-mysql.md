@@ -388,7 +388,9 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
     // username är UNIQUE, så frågan ger högst en användare
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && strlen($_POST['password']) <= 72 && password_verify($_POST['password'], $user['password'])) {
+    if ($user && strlen($_POST['password']) <= 72
+        && !str_contains($_POST['password'], "\0")
+        && password_verify($_POST['password'], $user['password'])) {
         session_regenerate_id(true);
         $_SESSION['uid'] = $user['uid'];
         $_SESSION['username'] = $user['username'];
@@ -777,7 +779,9 @@ class DbEgyTalk
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && strlen($password) <= 72 && password_verify($password, $user['password'])) {
+        if ($user && strlen($password) <= 72
+            && !str_contains($password, "\0")
+            && password_verify($password, $user['password'])) {
             // Skicka aldrig hashen vidare
             unset($user['password']);
             return $user;
