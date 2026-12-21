@@ -2,11 +2,12 @@
 
 _Programmering 2 · Moment 5 · Objektorienterad programmering del 2_
 
-Du bygger klasshierarkier för geometriska figurer och spelfigurer. Du använder arv, abstrakta klasser och dynamisk bindning för att samla gemensam kod.
+Du bygger klasshierarkier för geometriska figurer och spelfigurer. Du använder arv, abstrakta klasser och dynamisk bindning för att samla gemensam kod. Du skriver också enhetstester och felsöker systematiskt.
 
 ## Innehåll
 
 - [Objektorienterad programmering del 2](objektorienterad-programmering.md) (genomgång)
+- [Testning och felsökning](testning-och-felsokning.md) (genomgång)
 - [Uppgifter i objektorienterad programmering del 2](uppgifter.md) (uppgift)
 - [Förmågor och innehåll i objektorienterad programmering](../03-objektorienterad-programmering-del-1/formagor-och-innehall.md) (bedömningsstöd)
 
@@ -26,3 +27,4 @@ Du bygger klasshierarkier för geometriska figurer och spelfigurer. Du använder
 ### Kod och filer
 
 - 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) är skeppets bild i uppgift 6.
+- 💻 [ScoreStatistics.java](kod/felsokning/ScoreStatistics.java) är programmet som ska felsökas i uppgift 8.

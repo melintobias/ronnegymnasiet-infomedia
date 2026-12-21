@@ -16,6 +16,8 @@ Avahi
 bakåtfnuttar
 bcdedit
 begäranden
+biljettyp
+biljettyper
 bindbar
 Bitesize
 blocknivåinnehåll
@@ -137,6 +139,7 @@ kodpunkter
 kodredigerare
 kodskapande
 kodstandard
+kodstandarden
 kodstandarder
 kodstil
 kodvalidering
@@ -211,6 +214,9 @@ ohanterat
 omtest
 omtestet
 produktionslik
+procedurell
+procedurella
+procedurellt
 robotikens
 routens
 routeparameter
