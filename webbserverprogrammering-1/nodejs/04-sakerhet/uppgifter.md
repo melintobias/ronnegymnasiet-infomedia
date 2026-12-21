@@ -35,7 +35,7 @@ Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Lämna in teoris
 
 ## Praktiska uppgifter
 
-Se till att du blir markerad som klar när du har redovisat.
+Fortsätt i projektmappen från moment 3 med inloggningen och klotterplanket. Se till att du blir markerad som klar när du har redovisat.
 
 ### Uppgift 1 · Inloggning med hashat lösenord
 

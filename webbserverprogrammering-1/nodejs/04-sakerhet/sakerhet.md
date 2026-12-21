@@ -123,6 +123,14 @@ app.post('/login', async (req, res) => {
 });
 ```
 
+Lägg följande kod precis före formuläret i `views/login.ejs` från moment 3. Då visas felmeddelandet om inloggningen misslyckas. När du öppnar sidan med `GET /login` finns inget meddelande att visa.
+
+```ejs
+<% if (typeof fel !== 'undefined') { %>
+  <p><%= fel %></p>
+<% } %>
+```
+
 Ersätt utloggningslänken i `views/index.ejs` från moment 3 med ett formulär:
 
 ```html
