@@ -420,6 +420,8 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
 
 Här ligger formuläret i samma fil som koden som loggar in. Egentligen bör PHP-koden och formuläret separeras. Om inloggningen lyckas sparas tre sessionsvariabler med uppgifter om användaren, och besökaren skickas till `index.php`. Annars visas formuläret igen.
 
+Ta bort `logga-in.php` och `logga-ut.php` om du har dem kvar från moment 3. Annars går det fortfarande att logga in med det gamla kontot, som inte finns i databasen. Länka till `login.php` i stället för `logga-in.php`, och byt länkar till `logga-ut.php` mot utloggningsformuläret i `private.php` nedan.
+
 Sidorna från moment 3 och 4 läser `$_SESSION['inloggad']` och `$_SESSION['user']`. Har du kvar sådana sidor, till exempel klotterplanket, lägger du till de här raderna efter `$_SESSION['name']` i `login.php`. Annars räknas användaren som utloggad på de sidorna:
 
 ```php
