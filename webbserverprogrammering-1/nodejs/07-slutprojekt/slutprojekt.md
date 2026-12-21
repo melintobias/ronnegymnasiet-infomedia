@@ -53,6 +53,8 @@ PORT=127.0.0.1:80
 PMA_PORT=127.0.0.1:8080
 ```
 
+Mallen har redan en `egytalkModel.js`, och filen med databasanslutningen heter `db.js`. Ersätt inte mallens modell med din från moment 6. Kopiera i stället in de funktioner du behöver, en i taget, och behåll mallens `import`-rader.
+
 ### Det här ska ingå
 
 - **Kodkvalitet och struktur:** Koden ska vara välskriven, väldokumenterad och följa en konsekvent kodstandard. Skriv hellre lite välskriven kod än mycket rörig kod.
