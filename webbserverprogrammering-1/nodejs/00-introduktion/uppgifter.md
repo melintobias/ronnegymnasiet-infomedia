@@ -87,9 +87,11 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
    All vidareutveckling sker nu i grenen `dev`. Ladda upp grenen till GitHub med `git push -u origin dev`.
 
 6. När du vill uppdatera den publika webbplatsen:
+   - Spara ändringarna på `dev`. Lägg till de filer du har ändrat med `git add` och gör en commit med `git commit`.
    - Byt tillbaka till `main` med `git switch main` och slå samman med `dev` med `git merge dev`.
    - Ladda upp ändringarna till GitHub med `git push`.
    - Hämta den nya versionen till webbservern med `git pull` och kontrollera i webbläsaren att ändringarna syns.
+   - Gå tillbaka till `dev` på din dator med `git switch dev` innan du fortsätter arbeta.
 
 Läs om hur Git fungerar i [Git med GitHub](../../../extra/git/git-med-github.md).
 
