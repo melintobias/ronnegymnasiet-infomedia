@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
-taggar: [java, mvc, inkapsling, dubbelbuffring]
+    roll: original
+taggar: [java, mvc, inkapsling, dubbelbuffring, användbarhet, tillgänglighet]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i MVC och separation av logik
 
-_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Programmering 2 · Moment 9 · MVC och separation av logik · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågorna muntligt tillsammans med det praktiska arbetet. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -25,6 +25,7 @@ Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågor
 1. Förklara hur inkapslingen av `Canvas` och `JFrame` påverkar vad andra klasser kan göra med vyn.
 2. Förklara skillnaden mellan att åsidosätta och att överlagra en metod. Ge exempel från spelet.
 3. Beskriv dubbelbuffring och varför det kan minska flimmer.
+4. Ge tre exempel på vad som gör ett program lätt att använda och tre på vad som gör det tillgängligt.
 
 ## Praktiska uppgifter
 
@@ -32,6 +33,18 @@ Använd [genomgången](mvc-och-separation-av-logik.md) och redovisa teorifrågor
 
 1. Dela upp spelfigurer, styrenhet och startkod enligt avsnittet [Dela upp det befintliga spelet](mvc-och-separation-av-logik.md#dela-upp-det-befintliga-spelet). Behåll `GameScreen` som vy och kontrollera att spelet fungerar efter ändringen.
 2. Repetera klasser, objekt, konstruktorer och gränssnitt. Visa exempel på varje begrepp i din egen kod.
+3. Gör spelet lättare att använda enligt avsnittet [Gör vyn användbar och tillgänglig](mvc-och-separation-av-logik.md#gör-vyn-användbar-och-tillgänglig).
+   - Skriv med några meningar vilka spelet är till för och vad de behöver.
+   - Visa hur spelet styrs innan det börjar.
+   - Lägg till en paus och visa tydligt när spelet är pausat.
+   - Se till att ingen viktig information bara visas med färg.
+   - Låt en klasskamrat prova spelet utan att du hjälper till. Anteckna vad som var otydligt.
+
+   Visa spelet och anteckningarna för läraren.
+
+   **C-nivå.** Förbättra spelet utifrån provet och motivera ändringen med syftet och användaren.
+
+   **A-nivå.** Jämför behoven hos två olika användare, till exempel en ovan spelare och en spelare som inte kan skilja på rött och grönt. Anpassa spelet så att det fungerar för båda och motivera vad du prioriterade.
 
 ### Fördjupning
 

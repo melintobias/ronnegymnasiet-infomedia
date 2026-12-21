@@ -2,7 +2,7 @@
 
 _Programmering 2 · Moment 3 · Objektorienterad programmering del 1_
 
-Du skapar objekt med konstruktorer och använder gränssnitt för att rita olika slags objekt med samma kod.
+Du skapar objekt med konstruktorer och använder gränssnitt för att rita olika slags objekt med samma kod. Du jämför också programmeringsparadigm och skriver kod enligt en kodstandard.
 
 ## Innehåll
 

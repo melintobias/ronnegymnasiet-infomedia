@@ -2,7 +2,7 @@
 
 _Programmering 2 · Moment 9 · MVC och separation av logik_
 
-Du delar upp ett spel i modell, vy och styrenhet och bygger en egen vy med dubbelbuffring. Kursplaneringen anger en provförberedelse följd av ett praktiskt prov.
+Du delar upp ett spel i modell, vy och styrenhet och bygger en egen vy med dubbelbuffring. Du gör också spelet lättare att använda och mer tillgängligt. Kursplaneringen anger en provförberedelse följd av ett praktiskt prov.
 
 ## Innehåll
 
