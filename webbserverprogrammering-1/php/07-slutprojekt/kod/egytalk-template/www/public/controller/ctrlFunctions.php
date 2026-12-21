@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../model/dbFunctions.php';
  * @param string $password Lösenordet
  * @return bool true om inloggningen lyckades, annars false
  */
-function auth(string $username, string $password): bool
+function auth(string $username, #[SensitiveParameter] string $password): bool
 {
     $db = connectToDb();
     $user = getUser($db, trim($username), $password);
