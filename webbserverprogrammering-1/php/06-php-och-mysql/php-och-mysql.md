@@ -664,7 +664,7 @@ function getAllPosts(PDO $db): array
 }
 ```
 
-Ändra sedan `private.php`, som nu är både vy och kontroller. Den visar inlägg från alla användare, och formuläret för kommentarer är borttaget.
+Ändra sedan `private.php`, som nu är både vy och kontroller. Den visar inlägg från alla användare. Uppgifterna om den inloggade användaren och formuläret för kommentarer är borttagna.
 
 **www/inc/private.php**
 
@@ -674,6 +674,8 @@ require_once __DIR__ . '/../model/dbFunctions.php';
 
 $db = connectToDb();
 $posts = getAllPosts($db);
+
+echo '<form action="logout.php" method="post"><button>Logga ut</button></form>';
 
 foreach ($posts as $row) {
     echo '<article>';
