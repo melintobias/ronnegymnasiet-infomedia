@@ -294,7 +294,8 @@ När en ny användare registreras i tabellen `user` händer två saker:
 
 - MariaDB skapar ett unikt användar-id med SQL-funktionen `UUID()`.
 - Lösenordet hashas med `bcrypt.hash(password, 10)` innan det sparas, så att det aldrig lagras i klartext.
-- 💻 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
+
+💻 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
 **www/views/register.ejs**
 
@@ -557,6 +558,9 @@ app.post('/comment', async (req, res) => {
       const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
       await pool.execute(sql, [pid, req.session.uid, comment]);
     } catch (err) {
+      if (err.code === 'ER_DATA_TOO_LONG') {
+        return res.status(400).send('Kommentaren är för lång.');
+      }
       // Inlägget finns inte (främmande nyckel)
       if (err.code === 'ER_NO_REFERENCED_ROW_2') {
         return res.status(400).send('Inlägget finns inte.');
@@ -674,7 +678,7 @@ Data i adressen kan skickas som frågeparametrar (_query parameters_) eller som 
 | Typ | Exempel på adress | Route i Express | Läses med |
 |---|---|---|---|
 | Frågeparameter | `/api/cities?code=swe` | `/api/cities` | `req.query.code` |
-| Routeparameter | `/api/posts/4f999910-…` | `/api/posts/:uid` | `req.params.uid` |
+| Routeparameter | `/api/users/4f999910-…/posts` | `/api/users/:uid/posts` | `req.params.uid` |
 
 ### CRUD med REST API
 
@@ -716,6 +720,9 @@ app.post('/api/posts', async (req, res) => {
       pid: result.insertId
     });
   } catch (err) {
+    if (err.code === 'ER_DATA_TOO_LONG') {
+      return res.status(400).json({ error: 'För långt användar-id eller inlägg.' });
+    }
     // Användaren finns inte (främmande nyckel)
     if (err.code === 'ER_NO_REFERENCED_ROW_2') {
       return res.status(400).json({ error: 'Användaren finns inte.' });
@@ -759,14 +766,21 @@ app.put('/api/posts/:pid', async (req, res) => {
     return res.status(400).json({ error: 'post_txt krävs.' });
   }
 
-  const sql = 'UPDATE post SET post_txt = ? WHERE pid = ?';
-  const [result] = await pool.execute(sql, [post_txt, pid]);
+  try {
+    const sql = 'UPDATE post SET post_txt = ? WHERE pid = ?';
+    const [result] = await pool.execute(sql, [post_txt, pid]);
 
-  if (result.affectedRows === 0) {
-    return res.status(404).json({ error: 'Inlägget hittades inte.' });
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Inlägget hittades inte.' });
+    }
+
+    res.json({ message: 'Inlägg uppdaterat' });
+  } catch (err) {
+    if (err.code === 'ER_DATA_TOO_LONG') {
+      return res.status(400).json({ error: 'Inlägget är för långt.' });
+    }
+    throw err;
   }
-
-  res.json({ message: 'Inlägg uppdaterat' });
 });
 
 // DELETE – tar bort ett inlägg (DELETE /api/posts/:pid)
