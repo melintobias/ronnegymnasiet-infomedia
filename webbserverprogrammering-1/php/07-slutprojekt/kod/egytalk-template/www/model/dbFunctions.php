@@ -31,7 +31,9 @@ function getUser(PDO $db, string $username, #[SensitiveParameter] string $passwo
     $stmt->execute();
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && strlen($password) <= 72 && password_verify($password, $user['password'])) {
+    if ($user && strlen($password) <= 72
+        && !str_contains($password, "\0")
+        && password_verify($password, $user['password'])) {
         // Skicka aldrig hashen vidare
         unset($user['password']);
         return $user;
