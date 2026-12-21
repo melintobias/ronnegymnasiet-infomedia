@@ -44,7 +44,8 @@ Exemplen fungerar med både 💻 [nodejs-moment_3-mall](https://github.com/ByHe/
 | Fil eller mapp | Ansvar |
 |---|---|
 | `www/server.js` | Startar Express, ställer in middleware (`express.urlencoded`, `express-session`, EJS) och kopplar in routes. |
-| `www/models/db.js` | Skapar och exporterar anslutningspoolen till MariaDB. |
+| `www/models/db.js` | Skapar och exporterar anslutningspoolen till databasen `world`. |
+| `www/models/egytalkDb.js` | Skapar och exporterar anslutningspoolen till databasen `egytalk`. |
 | `www/models/worldModel.js` och `www/models/egytalkModel.js` | Innehåller återanvändbara funktioner med SQL-frågor (modellen i MVC). |
 | `www/routes/` | Tar emot HTTP-anrop och anropar modellen (kontrollern eller API:et i MVC). |
 | `www/views/` | EJS-mallar och delmallar (_partials_) som skapar HTML till webbläsaren (vyn i MVC). |
@@ -290,7 +291,23 @@ De följande exemplen har SQL-frågorna direkt i `server.js` för att vara korta
 
 ### Lägga till data i en tabell
 
-Nu byter du till databasen `egytalk` från moment 5. Ändra `database` i `www/models/db.js` till `egytalk`. Om du i stället skapar ett nytt projekt för EGY Talk behöver du exportera `egytalk` från det gamla projektet, skapa en tom databas med samma namn och kollationeringen `utf8mb4_swedish_ci` i det nya projektet och importera databasen där. Installera sedan bcrypt i containern med `docker compose exec node-server npm install bcrypt` från projektmappen. Anslut med en användare som har rättigheter till `egytalk`. Skapa den på samma sätt som användaren `world`.
+Nu använder du databasen `egytalk` från moment 5. Skapa en användare `egytalk` med rättigheter till databasen, på samma sätt som användaren `world`. Lägg anslutningen i en egen modul, så att sidorna som använder `world` fortsätter att fungera. Om du i stället skapar ett nytt projekt för EGY Talk behöver du exportera `egytalk` från det gamla projektet, skapa en tom databas med samma namn och kollationeringen `utf8mb4_swedish_ci` i det nya projektet och importera databasen där. Installera sedan bcrypt i containern med `docker compose exec node-server npm install bcrypt` från projektmappen.
+
+**www/models/egytalkDb.js**
+
+```js
+import mysql from 'mysql2/promise';
+
+export const pool = mysql.createPool({
+  host: 'mariadb',
+  user: 'egytalk',
+  password: '12345',
+  database: 'egytalk',
+  charset: 'utf8mb4'
+});
+```
+
+Båda modulerna exporterar `pool`. I `server.js` ger du därför den nya poolen namnet `egytalkPool` med `as` när du importerar den.
 
 När en ny användare registreras i tabellen `user` händer två saker:
 
@@ -330,6 +347,7 @@ Du ska redovisa moment 3 och 4 senare, så spara en commit eller en kopia av pro
 
 ```js
 import bcrypt from 'bcrypt';
+import { pool as egytalkPool } from './models/egytalkDb.js';
 
 app.get('/register', (req, res) => {
   res.render('register', { error: null });
@@ -359,7 +377,7 @@ app.post('/register', async (req, res) => {
 
   try {
     const sql = 'INSERT INTO user (uid, firstname, surname, username, password) VALUES (UUID(), ?, ?, ?, ?)';
-    await pool.execute(sql, [firstName, surName, userName, hashedPassword]);
+    await egytalkPool.execute(sql, [firstName, surName, userName, hashedPassword]);
 
     // Registreringen lyckades, skicka användaren till inloggningen
     res.redirect('/login');
@@ -473,7 +491,7 @@ app.get('/login', (req, res) => {
 app.post('/login', async (req, res) => {
   const userName = toText(req.body.userName);
   const { password } = req.body;
-  const [rows] = await pool.execute('SELECT * FROM user WHERE username = ?', [userName]);
+  const [rows] = await egytalkPool.execute('SELECT * FROM user WHERE username = ?', [userName]);
 
   if (rows.length === 1 && typeof password === 'string' && Buffer.byteLength(password) <= 72) {
     const dbUser = rows[0];
@@ -531,7 +549,7 @@ app.get('/', async (req, res) => {
     ORDER BY post.date DESC
     LIMIT 30
   `;
-  const [posts] = await pool.execute(postSql, [req.session.uid]);
+  const [posts] = await egytalkPool.execute(postSql, [req.session.uid]);
 
   // 2. Hämtar kommentarerna till varje inlägg
   const commentSql = `
@@ -542,7 +560,7 @@ app.get('/', async (req, res) => {
     ORDER BY comment.date ASC
   `;
   for (const post of posts) {
-    const [comments] = await pool.execute(commentSql, [post.pid]);
+    const [comments] = await egytalkPool.execute(commentSql, [post.pid]);
     post.comments = comments;
   }
 
@@ -571,7 +589,7 @@ app.post('/comment', async (req, res) => {
   if (comment) {
     try {
       const sql = 'INSERT INTO comment (pid, uid, comment_txt, date) VALUES (?, ?, ?, NOW())';
-      await pool.execute(sql, [pid, req.session.uid, comment]);
+      await egytalkPool.execute(sql, [pid, req.session.uid, comment]);
     } catch (err) {
       if (err.code === 'ER_DATA_TOO_LONG') {
         return res.status(400).send('Kommentaren är för lång.');
@@ -665,7 +683,7 @@ sequenceDiagram
 
 I Express är det enkelt att skapa JSON-API:er. `res.json(data)` gör om objekt och arrayer till JSON och sätter rubriken `Content-Type: application/json; charset=utf-8`.
 
-De två första exemplen hämtar länder ur databasen `world`. Ändrade du `www/models/db.js` till `egytalk` byter du tillbaka databas, användare och lösenord till `world` medan du provar dem. CRUD-exemplen längre ned använder `egytalk` igen.
+De två första exemplen hämtar länder ur databasen `world` med `pool`. CRUD-exemplen längre ned använder `egytalkPool`.
 
 **www/server.js**
 
@@ -728,7 +746,7 @@ app.post('/api/posts', async (req, res) => {
 
   try {
     const sql = 'INSERT INTO post (uid, post_txt, date) VALUES (?, ?, NOW())';
-    const [result] = await pool.execute(sql, [uid, post_txt]);
+    const [result] = await egytalkPool.execute(sql, [uid, post_txt]);
 
     res.status(201).json({
       message: 'Inlägg skapat',
@@ -749,7 +767,7 @@ app.post('/api/posts', async (req, res) => {
 // READ – hämtar alla inlägg (GET /api/posts)
 app.get('/api/posts', async (req, res) => {
   const sql = 'SELECT pid, uid, post_txt, date FROM post ORDER BY date DESC';
-  const [rows] = await pool.execute(sql);
+  const [rows] = await egytalkPool.execute(sql);
   res.json(rows);
 });
 
@@ -760,7 +778,7 @@ app.get('/api/posts/:pid', async (req, res) => {
     return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
   }
   const sql = 'SELECT pid, uid, post_txt, date FROM post WHERE pid = ?';
-  const [rows] = await pool.execute(sql, [pid]);
+  const [rows] = await egytalkPool.execute(sql, [pid]);
 
   if (rows.length === 0) {
     return res.status(404).json({ error: 'Inlägget hittades inte.' });
@@ -783,7 +801,7 @@ app.put('/api/posts/:pid', async (req, res) => {
 
   try {
     const sql = 'UPDATE post SET post_txt = ? WHERE pid = ?';
-    const [result] = await pool.execute(sql, [post_txt, pid]);
+    const [result] = await egytalkPool.execute(sql, [post_txt, pid]);
 
     if (result.affectedRows === 0) {
       return res.status(404).json({ error: 'Inlägget hittades inte.' });
@@ -805,7 +823,7 @@ app.delete('/api/posts/:pid', async (req, res) => {
     return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
   }
   const sql = 'DELETE FROM post WHERE pid = ?';
-  const [result] = await pool.execute(sql, [pid]);
+  const [result] = await egytalkPool.execute(sql, [pid]);
 
   if (result.affectedRows === 0) {
     return res.status(404).json({ error: 'Inlägget hittades inte.' });
@@ -953,18 +971,18 @@ flowchart LR
 
 | Del i MVC | Roll i applikationen | I projektet |
 |---|---|---|
-| Model | All kommunikation med databasen, alltså SQL-frågor som läser och skriver data. | `www/models/egytalkModel.js` och `www/models/db.js` |
+| Model | All kommunikation med databasen, alltså SQL-frågor som läser och skriver data. | `www/models/egytalkModel.js` och `www/models/egytalkDb.js` |
 | Controller eller API | Tar emot HTTP-anrop, kontrollerar indata och session, anropar modellen och skickar ett svar (en vy eller JSON). | `www/routes/apiRoutes.js` (och eventuellt `www/controllers/`) |
 | View | Gränssnittet mot användaren (HTML, CSS och JavaScript). | `www/views/*.ejs` eller en fristående front-end, till exempel i SvelteKit |
 
 ### Ett första API med en modell 🛠️
 
-Skapa modellen `www/models/egytalkModel.js`. Den importerar `pool` från `www/models/db.js`, som ska vara inställd på databasen `egytalk`, och innehåller återanvändbara databasfunktioner.
+Skapa modellen `www/models/egytalkModel.js`. Den importerar `pool` från `www/models/egytalkDb.js` och innehåller återanvändbara databasfunktioner.
 
 **www/models/egytalkModel.js**
 
 ```js
-import { pool } from './db.js';
+import { pool } from './egytalkDb.js';
 
 /**
  * Hämtar alla statusuppdateringar i tabellen post
@@ -1055,7 +1073,7 @@ Nu skapar du ett API för att logga in en användare med ett JSON-anrop. Lägg f
 
 ```js
 import bcrypt from 'bcrypt';
-import { pool } from './db.js';
+import { pool } from './egytalkDb.js';
 
 /**
  * Kontrollerar användarnamn och lösenord mot databasen egytalk.
