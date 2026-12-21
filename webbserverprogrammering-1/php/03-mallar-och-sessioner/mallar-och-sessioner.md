@@ -169,7 +169,9 @@ $losenordshash = '$2y$12$SdlEXm8psSGHQjbvntNnyuW.NzUjm2Ungg0zJPo4BY4zZhXR78id.';
 
 // 2. Kontrollera inloggningen
 if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
-    if ($_POST['username'] === $anvandare && password_verify($_POST['password'], $losenordshash)) {
+    if ($_POST['username'] === $anvandare
+        && !str_contains($_POST['password'], "\0")
+        && password_verify($_POST['password'], $losenordshash)) {
         session_regenerate_id(true);
         $_SESSION['inloggad'] = true;
     }
@@ -240,7 +242,9 @@ $anvandare = 'admin';
 $losenordshash = '$2y$12$SdlEXm8psSGHQjbvntNnyuW.NzUjm2Ungg0zJPo4BY4zZhXR78id.';
 
 if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
-    if ($_POST['username'] === $anvandare && password_verify($_POST['password'], $losenordshash)) {
+    if ($_POST['username'] === $anvandare
+        && !str_contains($_POST['password'], "\0")
+        && password_verify($_POST['password'], $losenordshash)) {
         session_regenerate_id(true);
         $_SESSION['inloggad'] = true; // Användaren har angett rätt uppgifter
         $_SESSION['user'] = $_POST['username'];
