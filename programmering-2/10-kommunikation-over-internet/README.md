@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Kommunikation över internet
 
 Du skapar program som kommunicerar över nätverk med socketar, trådar och synkronisering. Momentet avslutas med ett enkelt multiplayerspel med en spelserver och flera klienter.

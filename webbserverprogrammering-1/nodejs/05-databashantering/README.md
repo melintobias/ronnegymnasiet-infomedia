@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Databashantering
 
 Momentet avslutas med provet Grundläggande SQL.

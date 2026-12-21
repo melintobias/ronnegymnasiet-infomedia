@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Objektorienterad programmering del 1
 
 Du skapar objekt med konstruktorer och använder gränssnitt för att rita olika slags objekt med samma kod. Du jämför också programmeringsparadigm och skriver kod enligt en kodstandard.

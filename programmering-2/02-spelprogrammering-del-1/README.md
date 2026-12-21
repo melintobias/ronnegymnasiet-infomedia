@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Spelprogrammering del 1
 
 Du skriver ett enkelt spel med spelloop, rendering och tangentbordsstyrning.

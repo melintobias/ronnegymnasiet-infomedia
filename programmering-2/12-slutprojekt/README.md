@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Slutprojekt
 
 Kursen avslutas med ett slutprojekt där du fördjupar dig i ett område. Projektet kan kopplas till gymnasiearbetet. Slutprojektet, slutprovet och betygssättningen ligger i slutet av kursen.

@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Miniprojekt 3
 
 Du bygger en kalkylator eller ett kontaktkort för mobilen och redovisar koden. Momentet bygger på [DOM och JavaScript](../06-javascript/README.md).

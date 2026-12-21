@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # SvelteKit och API
 
 I det här momentet använder du det du har lärt dig i Webbserverprogrammering 1. Börja när du är klar med moment 7 i [PHP-spåret](../../webbserverprogrammering-1/php/07-slutprojekt/README.md) eller [Node.js-spåret](../../webbserverprogrammering-1/nodejs/07-slutprojekt/README.md).

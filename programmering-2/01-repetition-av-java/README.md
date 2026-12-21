@@ -1,3 +1,7 @@
+---
+licens: CC-BY-NC-SA-4.0
+---
+
 # Repetition av Java
 
 Momentet repeterar grunderna i Java från Programmering 1 och avslutas med en diagnos. Här finns också dokument som gäller hela kursen.

@@ -73,7 +73,7 @@ licens: CC-BY-NC-SA-4.0
 ```
 
 - Ange kurskatalogens namn i `kurs` och momentkatalogens fullständiga namn i `moment`, även i ett spår.
-- Översikter har ett metadatablock bara när de innehåller bearbetat material, till exempel kursens planering. Ange `typ: planering` i kursens översikt och utelämna `typ` i översikter för spår, moment och grupper. Utelämna `moment` i översikter för kurser och spår.
+- Översikter har alltid ett metadatablock med licens. Innehåller översikten bearbetat material, till exempel kursens planering, anges även övriga metadata. Ange `typ: planering` i kursens översikt och utelämna `typ` i översikter för spår, moment och grupper. Utelämna `moment` i översikter för kurser och spår.
 - I dokument under `extra/<grupp>/` anger `kurs` att dokumentet hör till `extra/` och `moment` vilken grupp det tillhör. För `extra/manjaro-linux/installation-av-manjaro.md` blir det `kurs: extra` och `moment: manjaro-linux`.
 - Tillåtna värden för `typ` är `genomgång`, `uppgift`, `övning`, `instuderingsfrågor`, `bedömningsstöd` och `planering`.
 - Tillåtna värden för `roll` är `original`, `revision` och `bidrag`. Använd `bidrag` för personer som har bidragit till innehållet, till exempel elever som har tagit fram frågor. Webbplatsen visar originalförfattarna först utan roll och övriga med rollen inom parentes, som i `Henrik Bygren, Tobias Melin (revision)`.
@@ -94,7 +94,7 @@ Nytt material har som standard licensen CC BY-NC-SA 4.0. Detsamma gäller befint
 - Värdena är [SPDX-beteckningar](https://spdx.org/licenses/). Behövs en annan licens läggs den till i tabellen och i [`metadata.py`](.verktyg/metadata.py).
 - Ange licensen för hela dokumentet bara i frontmatter, inte i löptexten. Webbplatsen visar den under huvudrubriken.
 - Ange licensen för en enskild bild eller ett annat verk i anslutning till verket, tillsammans med upphovsperson och källa. Den licensen gäller i stället för dokumentets licens.
-- Översikter utan metadatablock har ingen licensuppgift.
+- Översikter utan bearbetat material har bara fältet licens i metadatablocket. Använd standardlicensen om ingen annan licens redan anges.
 
 ### Läs mer
 
