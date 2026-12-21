@@ -340,6 +340,10 @@ app.post('/register', async (req, res) => {
     return res.status(400).render('register', { error: 'Alla fält måste fyllas i.' });
   }
 
+  if ([...firstName].length > 40 || [...surName].length > 40 || [...userName].length > 30) {
+    return res.status(400).render('register', { error: 'Förnamn och efternamn får ha högst 40 tecken var och användarnamnet högst 30.' });
+  }
+
   // Hashar lösenordet med kostnadsfaktorn 10
   const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -725,6 +729,9 @@ app.get('/api/posts', async (req, res) => {
 // READ – hämtar ett inlägg med ett visst pid (GET /api/posts/:pid)
 app.get('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
   const sql = 'SELECT pid, uid, post_txt, date FROM post WHERE pid = ?';
   const [rows] = await pool.execute(sql, [pid]);
 
@@ -738,6 +745,9 @@ app.get('/api/posts/:pid', async (req, res) => {
 // UPDATE – ändrar texten i ett inlägg (PUT /api/posts/:pid)
 app.put('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
   const post_txt = toText(req.body.post_txt);
 
   if (!post_txt) {
@@ -757,6 +767,9 @@ app.put('/api/posts/:pid', async (req, res) => {
 // DELETE – tar bort ett inlägg (DELETE /api/posts/:pid)
 app.delete('/api/posts/:pid', async (req, res) => {
   const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
   const sql = 'DELETE FROM post WHERE pid = ?';
   const [result] = await pool.execute(sql, [pid]);
 
@@ -1166,7 +1179,12 @@ router.delete('/posts/:pid', async (req, res) => {
     return res.status(401).json({ error: 'Du måste logga in.' });
   }
 
-  const deleted = await deletePost(req.params.pid, req.session.uid);
+  const { pid } = req.params;
+  if (!/^[1-9][0-9]*$/.test(pid) || Number(pid) > 4294967295) {
+    return res.status(400).json({ error: 'Ogiltigt id för inlägget.' });
+  }
+
+  const deleted = await deletePost(pid, req.session.uid);
 
   if (!deleted) {
     return res.status(404).json({ error: 'Du har inget sådant inlägg.' });
