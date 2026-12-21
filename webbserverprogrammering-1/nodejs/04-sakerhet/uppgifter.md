@@ -77,7 +77,7 @@ export const users = { admin: '...', hank: '...', elev: '...' };
 
 Kontrollera om användaren finns med `Object.hasOwn(users, userName)` och kontrollera lösenordet med `await bcrypt.compare(password, users[userName])`.
 
-Fyll i de tomma delarna i skissen nedan:[^skiss]
+Fyll i de tomma delarna i skissen nedan.[^skiss] Skissen ersätter din nuvarande `POST /login`. Hoppa över importer och middleware som redan finns i `server.js`. Har du gjort uppgift 6 i moment 3 kontrollerar du användarna i både `users.js` och `users.json`:
 
 ```js
 import bcrypt from 'bcrypt';
