@@ -762,6 +762,8 @@ echo json_encode($response, JSON_UNESCAPED_UNICODE);
 
 Klassen `DbEgyTalk` har en konstruktor och metoderna `auth()` och `getAllPosts()`. Du kan också lägga `auth()` som en funktion i `dbFunctions.php` om du inte vill arbeta objektorienterat.
 
+Attributet 📖 [`#[SensitiveParameter]`](https://www.php.net/manual/en/class.sensitiveparameter.php) döljer lösenordet i listan över funktionsanrop vid ett fel. Märk lösenordsparametern i varje funktion som tar emot lösenordet.
+
 **www/model/DbEgyTalk.php**
 
 ```php
@@ -793,7 +795,7 @@ class DbEgyTalk
      * @param string $password Lösenordet
      * @return array Användarens uppgifter, eller en tom array om inloggningen misslyckas
      */
-    public function auth(string $username, string $password): array
+    public function auth(string $username, #[SensitiveParameter] string $password): array
     {
         $stmt = $this->db->prepare('SELECT * FROM user WHERE username = :username');
         $stmt->bindValue(':username', trim($username));
