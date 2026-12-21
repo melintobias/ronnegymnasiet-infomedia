@@ -258,7 +258,9 @@ const DB_HOST = 'mariadb';
 const DB_NAME = 'egytalk';
 ```
 
-Exemplet lägger till en ny användare i tabellen `user`. Först behövs ett formulär.
+Exemplet lägger till en ny användare i tabellen `user`. I kursens PHP-version använder [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) med `PASSWORD_DEFAULT` algoritmen bcrypt. Den ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `strlen()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
+
+Först behövs ett formulär.
 
 **www/public/addUserForm.html**
 
@@ -296,6 +298,11 @@ $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 if ($firstname === '' || $surname === '' || $username === '' || $password === '') {
     header('Location: addUserForm.html');
     exit;
+}
+
+if (strlen($password) > 72) {
+    http_response_code(400);
+    exit('Lösenordet får vara högst 72 byte långt.');
 }
 
 $stmt = $db->prepare('INSERT INTO user (uid, firstname, surname, username, password)
@@ -374,7 +381,7 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
     // username är UNIQUE, så frågan ger högst en användare
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && password_verify($_POST['password'], $user['password'])) {
+    if ($user && strlen($_POST['password']) <= 72 && password_verify($_POST['password'], $user['password'])) {
         session_regenerate_id(true);
         $_SESSION['uid'] = $user['uid'];
         $_SESSION['username'] = $user['username'];
@@ -759,7 +766,7 @@ class DbEgyTalk
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($user && password_verify($password, $user['password'])) {
+        if ($user && strlen($password) <= 72 && password_verify($password, $user['password'])) {
             // Skicka aldrig hashen vidare
             unset($user['password']);
             return $user;
