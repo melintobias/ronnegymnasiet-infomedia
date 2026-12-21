@@ -544,7 +544,7 @@ Ett API kan ta emot parametrar med GET. Exemplet returnerar alla länder som bö
 require __DIR__ . '/../../inc/db.inc.php';
 
 // Läser parametern country i adressen
-$country = $_GET['country'] ?? '';
+$country = is_string($_GET['country'] ?? null) ? trim($_GET['country']) : '';
 
 $stmt = $db->prepare('SELECT * FROM country WHERE Name LIKE :country ORDER BY Name');
 $stmt->bindValue(':country', "$country%");
