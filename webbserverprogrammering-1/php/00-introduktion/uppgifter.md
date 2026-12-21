@@ -67,8 +67,8 @@ På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma p�
 ### Uppgift 4 (endast TE)
 
 1. Skapa ett repo på GitHub, till exempel med namnet `wsp-m0`.
-2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Gör en första commit och pusha `main` till GitHub, så att det finns något att klona.
-3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Ersätt mallens testsida som visar PHP-konfigurationen och konfigurera PHP så att fel loggas. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git.
+2. Skapa ett lokalt repo i VS Code eller en annan utvecklingsmiljö och koppla det till `wsp-m0`. Bygg projektet på 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Ersätt mallens testsida `www/public/index.php` som visar PHP-konfigurationen med en egen sida på din dator. Konfigurera PHP så att fel loggas. Gör en första commit och pusha `main` till GitHub, så att det finns något att klona.
+3. Klona projektet till din webbserver.[^webbserver] Stäm av publiceringen med läraren och använd skolans anvisningar för vilka portar som får nås. Om projektet använder en databas, ge applikationen ett eget databaskonto och håll lösenorden utanför Git.
 
    Filen `.env` följer inte med från Git. Skapa den på servern med `cp .env-rename .env` och öppna den med `nano .env`. Skriv `PORT=80`, eller den port som skolan anvisar, och ett eget långt lösenord i `PASSWORD`. phpMyAdmin nås på `/pma/` via samma port. Hur du tar bort det på servern står i [Anpassa docker-compose.yml](webbserver-konfiguration.md#anpassa-docker-composeyml).
 
