@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, säkerhet, xss, csrf, lfi, lösenord, sessioner]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Uppgifter i Mer säkerhet
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Uppgift · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Läs [Mer säkerhet](sakerhet.md) innan du börjar. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå.
 
@@ -78,8 +78,8 @@ Gör om inloggningen så att flera personer kan logga in. Skriv ut den inloggade
 Skickar formuläret användarnamnet med nyckeln `username` kontrollerar du att användaren finns med:
 
 ```php
-$namn = $_POST['username'] ?? '';
-if (isset($anvandare[$namn])) {
+$namn = $_POST['username'] ?? null;
+if (is_string($namn) && isset($anvandare[$namn])) {
     // …
 }
 ```

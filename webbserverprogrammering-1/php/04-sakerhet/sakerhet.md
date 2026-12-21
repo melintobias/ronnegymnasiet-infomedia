@@ -9,14 +9,14 @@ författare:
     roll: original
   - namn: Tobias Melin
     github: melintobias
-    roll: revision
+    roll: original
 taggar: [php, säkerhet, xss, csrf, lfi, sessioner, lösenord, https]
 licens: CC-BY-NC-SA-4.0
 ---
 
 # Mer säkerhet
 
-_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe), reviderad av [Tobias Melin](https://github.com/melintobias)_
+_Webbserverprogrammering 1 · Moment 4 · Mer säkerhet · Genomgång · [Henrik Bygren](https://github.com/ByHe) och [Tobias Melin](https://github.com/melintobias)_
 
 Momentet krävs för betyget E och uppåt på förmågan att identifiera hot och sårbarheter.
 
@@ -112,7 +112,8 @@ Vid sessionskapning kommer en utomstående över sessions-id:t som servern anvä
 Inloggning:
 
 ```php
-if ($_POST['username'] === 'admin' && password_verify($_POST['password'], $hash)) {
+if (($_POST['username'] ?? null) === 'admin' && is_string($_POST['password'] ?? null)
+    && password_verify($_POST['password'], $hash)) {
     session_regenerate_id(true);
     $_SESSION['inloggad'] = true;
     $_SESSION['user'] = $_POST['username'];
@@ -190,7 +191,8 @@ Lägg token i ett dolt fält i formuläret:
 När formuläret skickas kontrollerar du att det postade värdet stämmer med sessionens:
 
 ```php
-if (hash_equals($_SESSION['csrf_token'] ?? '', $_POST['csrf_token'] ?? '')) {
+if (isset($_SESSION['csrf_token']) && is_string($_POST['csrf_token'] ?? null)
+    && hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
     echo 'OK!';
 } else {
     echo 'Inte OK!';
@@ -210,11 +212,12 @@ $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
 
 $meddelande = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
+    if (!is_string($_POST['csrf_token'] ?? null)
+        || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
         http_response_code(403);
         exit('Ogiltig token.');
     }
-    $meddelande = trim($_POST['message'] ?? '');
+    $meddelande = is_string($_POST['message'] ?? null) ? trim($_POST['message']) : '';
     // Här sparas meddelandet, se klotterplanket i moment 3
 }
 ?>

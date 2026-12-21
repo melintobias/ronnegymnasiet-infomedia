@@ -47,7 +47,7 @@ Använd bcrypt för att hasha ett lösenord. Lägg hashen i en separat ES-modul 
 export const adminHash = '$2b$10$...';
 ```
 
-Importera den i `www/server.js` och kontrollera lösenordet med `await bcrypt.compare(req.body.password, adminHash)`.[^hash]
+Importera den i `www/server.js` och kontrollera lösenordet med `typeof req.body.password === 'string' && await bcrypt.compare(req.body.password, adminHash)`.[^hash]
 
 ### Uppgift 2 · Validera indata och försvåra sessionskapning
 
