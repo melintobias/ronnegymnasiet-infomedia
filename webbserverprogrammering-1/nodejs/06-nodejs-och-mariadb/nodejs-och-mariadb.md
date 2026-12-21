@@ -294,7 +294,7 @@ När en ny användare registreras i tabellen `user` händer två saker:
 
 - MariaDB skapar ett unikt användar-id med SQL-funktionen `UUID()`.
 - Lösenordet hashas med `bcrypt.hash(password, 10)` innan det sparas, så att det aldrig lagras i klartext.
-- [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
+- 💻 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
 **www/views/register.ejs**
 
