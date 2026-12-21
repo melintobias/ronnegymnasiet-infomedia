@@ -258,7 +258,7 @@ const DB_HOST = 'mariadb';
 const DB_NAME = 'egytalk';
 ```
 
-Exemplet lägger till en ny användare i tabellen `user`. I kursens PHP-version använder [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) med `PASSWORD_DEFAULT` algoritmen bcrypt. Den ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `strlen()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
+Exemplet lägger till en ny användare i tabellen `user`. I kursens PHP-version använder 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) med `PASSWORD_DEFAULT` algoritmen bcrypt. Den ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `strlen()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
 Först behövs ett formulär.
 
