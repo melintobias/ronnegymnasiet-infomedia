@@ -30,7 +30,7 @@ Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. D
 
 ## Praktiska uppgifter
 
-Fortsätt i projektmappen från moment 5, där databaserna och databasanvändarna finns. Den bygger på projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic).
+Fortsätt i projektmappen från moment 5, där databaserna och databasanvändarna finns. Du använder fortfarande projektmappen från 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall).
 
 ### Uppgift 1: Städer på Z
 

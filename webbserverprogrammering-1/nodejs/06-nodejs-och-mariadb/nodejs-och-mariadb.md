@@ -39,7 +39,7 @@ Du kommer att
 - skapa REST API:er som svarar med JSON
 - dela upp koden enligt MVC.
 
-Exemplen utgår från projektmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Fortsätt i projektmappen från moment 5, så att databaserna och databasanvändarna finns kvar. Den här mappstrukturen rekommenderas:
+Exemplen fungerar med både 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) och grundmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Fortsätt i projektmappen från moment 5, så att databaserna och databasanvändarna finns kvar. Den här mappstrukturen rekommenderas:
 
 | Fil eller mapp | Ansvar |
 |---|---|
