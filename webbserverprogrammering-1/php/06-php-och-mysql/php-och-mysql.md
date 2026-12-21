@@ -260,6 +260,8 @@ const DB_NAME = 'egytalk';
 
 Exemplet lägger till en ny användare i tabellen `user`. I kursens PHP-version använder 📖 [`password_hash()`](https://www.php.net/manual/en/function.password-hash.php) med `PASSWORD_DEFAULT` algoritmen bcrypt. Den ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `strlen()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
+Vi kontrollerar också om lösenordet innehåller tecknet `\0` (en byte med värdet noll) innan vi hashar det. Annars kastar PHP ett `ValueError` om tecknet finns i lösenordet. Se 💻 [PHP:s källkod för bcrypt](https://github.com/php/php-src/blob/PHP-8.5/ext/standard/password.c).
+
 Först behövs ett formulär.
 
 **www/public/addUserForm.html**
@@ -298,6 +300,11 @@ $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 if ($firstname === '' || $surname === '' || $username === '' || $password === '') {
     header('Location: addUserForm.html');
     exit;
+}
+
+if (str_contains($password, "\0")) {
+    http_response_code(400);
+    exit('Lösenordet innehåller ett otillåtet tecken.');
 }
 
 if (strlen($password) > 72) {
