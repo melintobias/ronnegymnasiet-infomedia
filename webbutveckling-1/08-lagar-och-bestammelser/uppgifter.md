@@ -4,23 +4,21 @@ kurs: webbutveckling-1
 moment: 08-lagar-och-bestammelser
 typ: uppgift
 författare:
-  - namn: Elever i årskurs 2 på Teknikprogrammets inriktning informations- och medieteknik (vårterminen 2021)
+  - namn: Alvin
+    roll: original
+  - namn: Isac
+    roll: original
+  - namn: Saleh
+    roll: original
+  - namn: Theodor
+    roll: original
+  - namn: Omar
+    roll: original
+  - namn: Otto
     roll: original
   - namn: Tobias Melin
     github: melintobias
     roll: original
-  - namn: Alvin
-    roll: bidrag
-  - namn: Isac
-    roll: bidrag
-  - namn: Saleh
-    roll: bidrag
-  - namn: Theodor
-    roll: bidrag
-  - namn: Omar
-    roll: bidrag
-  - namn: Otto
-    roll: bidrag
 taggar: [gdpr, ipred, upphovsrätt, licenser]
 licens: CC-BY-SA-4.0
 ---
