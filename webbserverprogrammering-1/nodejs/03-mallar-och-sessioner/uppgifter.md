@@ -69,7 +69,7 @@ Utgå från uppgiften ovan.
 
 Skapa en sida och en route (`/register`) där nya användare kan registrera sig. Användarna sparas i en JSON-fil (`www/data/users.json`).
 
-Kontrollera inloggningsuppgifterna mot användarna i JSON-filen. Använd det du lärde dig om funktioner, objekt och ES-moduler (`import` och `export`) i [moment 2](../02-mer-om-nodejs/mer-om-nodejs.md).
+Hasha lösenordet med `bcrypt.hash()` före lagring och spara bara hashen i JSON-filen. Kontrollera lösenordet med `bcrypt.compare()` vid inloggning. Se [Hasha lösenord med bcrypt](../04-sakerhet/sakerhet.md#hasha-lösenord-med-bcrypt). Använd det du lärde dig om funktioner, objekt och ES-moduler (`import` och `export`) i [moment 2](../02-mer-om-nodejs/mer-om-nodejs.md).
 
 ## Läs mer
 
