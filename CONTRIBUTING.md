@@ -214,7 +214,9 @@ Använder materialet ett verktyg med vanliga alternativ, till exempel en paketha
 
 Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid varje push till `main` och publicerar den på [GitHub Pages](https://melintobias.github.io/ronnegymnasiet-infomedia/). Startsidan är dokumentationssidan, som visar alla Markdown-filer som Git spårar. Allt på webbplatsen är offentligt.
 
-Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 18 eller senare och Pandoc 3.13. Mermaid och highlight.js hämtas vid bygget med låsta versioner och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` från repots rot för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
+Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 20 eller senare och Pandoc 3.13. Installera byggberoendena med `npm ci --prefix .docs/sajt` från repots rot. Mermaid 13.0.0 och ELK 13.0.0 låses med npm:s paketlås och paketeras med esbuild i HTML-filen. Flödesscheman använder ELK i webbläsaren. Övriga diagram använder sina standardlayouter. highlight.js hämtas vid bygget med låst version och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
+
+Kör `node --test .docs/sajt/mermaid.test.mjs` för att rendera alla Git-spårade Mermaid-diagram med webbplatsens paket och inställningar i både ljust och mörkt tema. Testet avvisar renderingsvarningar och ogiltiga koordinater. Pages-arbetsflödet kör samma test före bygget. Mermaid 13 använder SVG-text för etiketter och stöder inte `themeCSS`. Formatering av blockdiagrammens streckade hjälplinjer ligger därför i webbplatsens CSS.
 
 På varje dokumentsida visas datum och tid för senaste ändring till höger om brödsmulenavigeringen. Datum och tid visas i svensk form och tidszonen `Europe/Stockholm`. Länken går till den senaste commiten på `main` för dokumentet eller någon av dess inbäddade, Git-spårade bilder. Bygget följer den utcheckade grenen, så en lokal förhandsgranskning från en annan gren visar den grenens commits. För en PR som har slagits ihop med `main` är det merge-commiten. Hovring och tangentbordsfokus visar separata fält för författare, titel, beskrivning och fullständigt commit-id. Beskrivningen visas bara när meddelandet innehåller mer än en titel. Bygget omvandlar beskrivningen från GitHub-flavored Markdown med Pandoc. Titeln visas som text. I båda länkas `#42` till ärendet eller PR:en och `@namn` till profilen på GitHub. Rå HTML, ankarlänkar och osäkra länkar visas som text. Bilder ersätts med sin alternativtext, och kryssrutor går inte att ändra. Externa bilder och ändringar som inte har sparats i Git ingår inte. Bygget använder tidpunkten för den commiten, inte filens lokala ändringsdatum, och behöver hela Git-historiken. Kör `git fetch --unshallow` före bygget om klonen saknar äldre historik.
 
@@ -224,7 +226,7 @@ Webbplatsens ikon, [`ikon.svg`](.docs/sajt/ikon.svg), är EGY-märket från [egy
 
 ### Förhandsgranska lokalt
 
-Öppna `.docs/sajt/dokumentation.html` i webbläsaren efter bygget. Filen är fristående och kräver ingen server. Den hämtar Mermaid och highlight.js från nätet, så du behöver vara ansluten.
+Öppna `.docs/sajt/dokumentation.html` i webbläsaren efter bygget. Filen är fristående och kräver ingen server eller nätanslutning. Bygget behöver nätanslutning för att hämta beroendena.
 
 Vill du servera sidan som på GitHub Pages kör du `python -m http.server -d .docs/sajt` och öppnar <http://localhost:8000/dokumentation.html>. Själva publiceringen sker bara i GitHub Actions och går inte att köra lokalt.
 

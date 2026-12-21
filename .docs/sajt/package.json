@@ -1,0 +1,11 @@
+{
+  "name": "dokumentationssidan",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "devDependencies": {
+    "@mermaid-js/layout-elk": "13.0.0",
+    "esbuild": "0.28.2",
+    "mermaid": "13.0.0"
+  }
+}
