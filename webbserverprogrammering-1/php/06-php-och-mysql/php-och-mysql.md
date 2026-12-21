@@ -38,7 +38,7 @@ Du kommer att
 
 PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar på samma sätt med flera olika databashanterare. Byter du databashanterare behöver du därför bara ändra anslutningen och de SQL-frågor som är skrivna för just den gamla databashanteraren. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
 
-Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren.
+Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren. Fortsätt i samma projektmapp som i moment 5, så att databaserna och databasanvändarna finns kvar.
 
 ```mermaid
 flowchart LR
@@ -340,11 +340,27 @@ Startsidan visar olika innehåll beroende på om besökaren är inloggad eller i
 
 Har du redan en `index.php` från moment 3 ersätter du den. Du ska redovisa momentet senare, så spara först en commit eller en kopia av projektmappen.
 
+Sessionen startas i en egen fil, så att alla sidor får samma skydd för sessionscookien som i [moment 4](../04-sakerhet/sakerhet.md#sessionskapning).
+
+**www/inc/session.php**
+
+```php
+<?php
+// Startar sessionen om den inte redan är igång
+if (session_status() === PHP_SESSION_NONE) {
+    session_start([
+        'cookie_httponly' => true,  // JavaScript kan inte läsa cookien
+        'cookie_samesite' => 'Lax', // Cookien skickas inte med POST-anrop från andra webbplatser
+        'use_strict_mode' => true,  // Servern godtar bara sessions-id som den själv har skapat
+    ]);
+}
+```
+
 **www/public/index.php**
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 ?>
 <!DOCTYPE html>
 <html lang="sv">
@@ -378,7 +394,7 @@ Den publika sidan länkar till inloggningen.
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 
 if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? null)) {
     require __DIR__ . '/../inc/egytalk.inc.php';
@@ -420,7 +436,7 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
 
 Här ligger formuläret i samma fil som koden som loggar in. Egentligen bör PHP-koden och formuläret separeras. Om inloggningen lyckas sparas tre sessionsvariabler med uppgifter om användaren, och besökaren skickas till `index.php`. Annars visas formuläret igen.
 
-Ta bort `logga-in.php` och `logga-ut.php` om du har dem kvar från moment 3. Annars går det fortfarande att logga in med det gamla kontot, som inte finns i databasen. Länka till `login.php` i stället för `logga-in.php`, och byt länkar till `logga-ut.php` mot utloggningsformuläret i `private.php` nedan.
+Ta bort `logga-in.php` och `logga-ut.php` om du har dem kvar från moment 3. Annars går det fortfarande att logga in med det gamla kontot, som inte finns i databasen. Länka till `login.php` i stället för `logga-in.php`, och byt länkar till `logga-ut.php` mot utloggningsformuläret i `private.php` nedan. Har du gjort uppgift 6 i moment 3 tar du även bort registreringssidan och länkarna till den. Nya användare registreras med `addUserForm.html`.
 
 Sidorna från moment 3 och 4 läser `$_SESSION['inloggad']` och `$_SESSION['user']`. Har du kvar sådana sidor, till exempel klotterplanket, lägger du till de här raderna efter `$_SESSION['name']` i `login.php`. Annars räknas användaren som utloggad på de sidorna:
 
@@ -477,7 +493,7 @@ Knappen skickar ett formulär till `logout.php`, som tömmer sessionen och skick
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 
 // Logga bara ut när formuläret har skickats
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -511,7 +527,7 @@ Formuläret skickar kommentaren till `addComment.php`.
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../inc/session.php';
 
 // pid är INT UNSIGNED i databasen och kan vara högst 4294967295
 $pid = filter_input(INPUT_POST, 'pid', FILTER_VALIDATE_INT, [
@@ -741,7 +757,7 @@ Det här exemplet använder en modell i form av en klass, som visas efter API:et
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../../inc/session.php';
 require_once __DIR__ . '/../../model/DbEgyTalk.php';
 
 $db = new DbEgyTalk();
@@ -853,7 +869,7 @@ Skydda alla API:er som bara inloggade ska komma åt. Du kan utgå från den här
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../../inc/session.php';
 
 $response = ['auth' => false, 'userdata' => null];
 
@@ -874,7 +890,7 @@ echo json_encode($response, JSON_UNESCAPED_UNICODE);
 
 ```php
 <?php
-session_start();
+require __DIR__ . '/../../inc/session.php';
 
 $response = ['auth' => false, 'userdata' => null];
 
