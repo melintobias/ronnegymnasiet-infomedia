@@ -106,7 +106,7 @@ Använd metoderna från uppgift 7.
 
 **A-nivå.** ⭐ **Fördjupning.** *I uppgiften kan du visa kunnande på C- och A-nivå inom planering, begrepp och algoritmer samt i hur du skriver, strukturerar, analyserar och dokumenterar kod.*
 
-Problemet kommer tillbaka senare i kursen, i momentet Algoritmer.
+Problemet kommer tillbaka senare i kursen, i [momentet Algoritmer](../09-algoritmer/README.md).
 
 Algoritmen nedan sorterar talen i en array:
 

@@ -38,7 +38,7 @@ Skriv ett program som summerar två tal. Gränssnittet ska se ut som på bilden.
 
 ### Uppgift 2
 
-Gör om [uppgift 3](../05-metoder/uppgifter.md#uppgift-3) i momentet om metoder, omvandlingen från Fahrenheit till Celsius, till ett program med grafiskt användargränssnitt.
+Gör om [uppgift 3](../05-metoder/uppgifter.md#uppgift-3) i [momentet om metoder](../05-metoder/README.md), omvandlingen från Fahrenheit till Celsius, till ett program med grafiskt användargränssnitt.
 
 ### Uppgift 3
 
