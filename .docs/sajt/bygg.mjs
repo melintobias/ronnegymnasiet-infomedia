@@ -1,11 +1,11 @@
 // Kör med node .docs/sajt/bygg.mjs från repots rot.
-import {execFile, execFileSync} from 'node:child_process'
+import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {posix as path} from 'node:path'
-import {promisify} from 'node:util'
 import {historik} from './historik.mjs'
 import {commitHtml} from './commit.mjs'
+import {pandocServer} from './pandoc.mjs'
 import {build} from 'esbuild'
 import sharp from 'sharp'
 
@@ -41,38 +41,39 @@ async function image(file){
 }
 
 const read=f=>readFileSync(f,'utf8').replaceAll('\r','')
-const run=promisify(execFile)
-const args=['-f','gfm+footnotes','-t','html5','--wrap=none','--syntax-highlighting=none']
 const paths=execFileSync('git',['ls-files','-z','*.md'],{encoding:'utf8'}).split('\0').filter(Boolean)
-const queue=paths.values(), docs={}, images={}
-async function worker(){
-  for(const p of queue){
-    const raw=read(p), text=raw.replace(/^---\n[\s\S]*?\n---\n/,'')
-    const tag=raw.match(/^typ: (.+)$/m)?.[1] || (p.includes('/kod/')?'Kod':p.endsWith('README.md')?'Översikt':'Dokument')
-    const title=text.match(/^# (.+)$/m)?.[1]?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replaceAll('`','')||path.basename(p)
-    const block=raw.match(/^---\n[\s\S]*?\n---\n/)?.[0]||''
-    const licens=block.match(/^licens: (.+)$/m)?.[1]
-    // Varje författare är en listpost med fälten namn, github och roll. metadata.py kontrollerar formatet.
-    const personer=block.match(/^författare:\n((?: .*\n)+)/m)?.[1].split(/^  - /m).slice(1)
-      .map(post=>Object.fromEntries(Array.from(post.matchAll(/^ *(namn|github|roll): (.+)$/gm),m=>[m[1],m[2].trim()])))
-    docs[p]={title,tag,licens,personer} // Behåll Git-ordningen oavsett när Pandoc blir klart.
-    const job=run('pandoc',args,{windowsHide:true,maxBuffer:Infinity})
-    job.child.stderr.pipe(process.stderr)
-    // Dollartecken i länkar, som [$effect](https://…/$effect), är inte matematik. Kod i länktexten lämnas orörd.
-    job.child.stdin.end(text.replace(/\[[^\]\n]*\]\(https?:[^)\s]*\)/g,link=>link.replace(/`[^`]*`|\$/g,x=>x==='$'?'\\$':x)))
-    docs[p].html=(await job).stdout
-    const dependencies=[p]
-    for(const [,src] of docs[p].html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
-      if(/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) continue
-      const file=path.join(path.dirname(p),decodeURIComponent(src.replaceAll('&amp;','&').split(/[?#]/)[0]))
-      if(file.startsWith('../')) throw Error(file)
-      images[file]??=image(file)
-      dependencies.push(file)
-    }
-    docs[p].changed=await lastChange(dependencies)
-  }
+const docs={}, images={}, texts=[]
+for(const p of paths){
+  const raw=read(p), text=raw.replace(/^---\n[\s\S]*?\n---\n/,'')
+  const tag=raw.match(/^typ: (.+)$/m)?.[1] || (p.includes('/kod/')?'Kod':p.endsWith('README.md')?'Översikt':'Dokument')
+  const title=text.match(/^# (.+)$/m)?.[1]?.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replaceAll('`','')||path.basename(p)
+  const block=raw.match(/^---\n[\s\S]*?\n---\n/)?.[0]||''
+  const licens=block.match(/^licens: (.+)$/m)?.[1]
+  // Varje författare är en listpost med fälten namn, github och roll. metadata.py kontrollerar formatet.
+  const personer=block.match(/^författare:\n((?: .*\n)+)/m)?.[1].split(/^  - /m).slice(1)
+    .map(post=>Object.fromEntries(Array.from(post.matchAll(/^ *(namn|github|roll): (.+)$/gm),m=>[m[1],m[2].trim()])))
+  docs[p]={title,tag,licens,personer}
+  // Dollartecken i länkar, som [$effect](https://…/$effect), är inte matematik. Kod i länktexten lämnas orörd.
+  texts.push(text.replace(/\[[^\]\n]*\]\(https?:[^)\s]*\)/g,link=>link.replace(/`[^`]*`|\$/g,x=>x==='$'?'\\$':x)))
 }
-await Promise.all(Array.from({length:6},worker))
+// Dokumenten skickas i sex delar samtidigt, så att servern kan använda flera kärnor.
+const pandoc=await pandocServer()
+const options={from:'gfm+footnotes',to:'html5',wrap:'none','syntax-highlighting':'none'}
+const size=Math.ceil(texts.length/6)
+const html=(await Promise.all(Array.from({length:Math.ceil(texts.length/size)},(_,i)=>pandoc.convert(texts.slice(i*size,(i+1)*size),options)))
+  .finally(()=>pandoc.close())).flat()
+await Promise.all(paths.map(async(p,i)=>{
+  docs[p].html=html[i]
+  const dependencies=[p]
+  for(const [,src] of docs[p].html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
+    if(/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) continue
+    const file=path.join(path.dirname(p),decodeURIComponent(src.replaceAll('&amp;','&').split(/[?#]/)[0]))
+    if(file.startsWith('../')) throw Error(file)
+    images[file]??=image(file)
+    dependencies.push(file)
+  }
+  docs[p].changed=await lastChange(dependencies)
+}))
 // Spara varje commit en gång, även när den gäller flera dokument.
 const commits={}
 for(const doc of Object.values(docs)){
