@@ -260,7 +260,7 @@ Svaret kan se ut så här:
   {
     "pid": 7,
     "uid": "ffa6fea0-59bf-11ed-bf0e-0242ac1f0002",
-    "post_txt": "KOmmer hem idag.",
+    "post_txt": "KOmmer hem i dag.",
     "date": "2022-11-01T08:39:15.000Z",
     "firstname": "Mia",
     "surname": "Johansson",

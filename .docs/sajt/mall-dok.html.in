@@ -1054,7 +1054,7 @@ function home(p){
  const dayName=n=>date(sel,n).getDate()+' '+month(sel,n)
  const arrow=(step,text,label)=>link('vecka/'+(weeks[sel+step]||weeks[sel]),text,'btn',` aria-label="${label} vecka"`)
  app.innerHTML=`<div class="hero"><h1>Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p>${resumeCard()}</div>
- <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>Idag (v. ${week})</span></div>
+ <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
  ${arrow(-1,'←','Föregående')}<h2>Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
