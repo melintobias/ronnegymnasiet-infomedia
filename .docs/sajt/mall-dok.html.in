@@ -22,7 +22,7 @@ function applyText(){
  for(const [k,[,options]] of Object.entries(textChoices)) if(!options.some(([v])=>v===textPrefs[k])) textPrefs[k]=textDefaults[k]
  // Textstorleken sparas i hela procent. Tidigare sparades den i pixlar (14–22), och sådana värden räknas om.
  if(textPrefs.size<=22) textPrefs.size=textPrefs.size/16*100
- textPrefs.size=Math.min(150,Math.max(80,Math.round(textPrefs.size)||100))
+ textPrefs.size=Math.min(150,Math.max(50,Math.round(textPrefs.size)||100))
  const style=pageRoot.style
  style.setProperty('--read-size',textPrefs.size*16/100+'px')
  style.setProperty('--read-leading',textPrefs.leading)
@@ -743,7 +743,7 @@ document.addEventListener('click',e=>{
 })
 // Läsinställningarna öppnas med Aa-knappen och stängs med Esc eller ett klick utanför.
 const aa=$('.aa'), reader=$('#lasning')
-reader.innerHTML=`<label for="read-size">Textstorlek <output for="read-size"></output></label><input type="range" id="read-size" min="80" max="150" step="1">`+
+reader.innerHTML=`<label for="read-size">Textstorlek <output for="read-size"></output></label><input type="range" id="read-size" min="50" max="150" step="1">`+
  each(Object.entries(textChoices),([k,[name,options]])=>`<div class="reading-l" id="read-${k}">${name}</div><div class="seg" role="group" aria-labelledby="read-${k}" data-k="${k}">${each(options,([v,label])=>`<button type="button" value="${v}">${label}</button>`)}</div>`)+
  '<button type="button" class="reading-reset">Återställ</button>'
 const sizeInput=$('#read-size')
