@@ -206,6 +206,7 @@ article pre code{background:none;padding:0}
 .bar b{color:var(--c);font-weight:800;flex:none}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
 a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.bar-lov{position:absolute;inset-block:0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
 .cont-r{border-top-right-radius:0;border-bottom-right-radius:0;-webkit-mask:linear-gradient(90deg,#000 85%,#0004)}
 .ev{gap:5px;font-size:11.5px;color:var(--muted)}
@@ -589,7 +590,15 @@ function lane({path,label,track,color,items},from,to,sel,now){
    const start=Math.max(a,from), share=(Math.min(b,to)-start+1)/(it.end-start+1)
    html+=link(dest,'<i>◆</i>'+text,'ev',` style="${pos(a,it.end)};grid-row:${it.row};--len:${100*share}%" title="${tip}"`)
   }
-  if(kind==='moment') html+=link(dest,`<b>M${num}</b>`+text,'bar'+(a<from?' cont-l':'')+(b>to?' cont-r':''),attrs)
+  if(kind==='moment'){
+   // Veckor på lov räfflas i momentets färg. Andelarna räknas på stapelns synliga veckor.
+   const start=Math.max(a,from), end=Math.min(b,to), n=end-start+1
+   const lov=visible.filter(x=>x.kind==='lov'&&x.a<=end&&x.b>=start).map(x=>{
+    const s=Math.max(x.a,start), e=Math.min(x.b,end)
+    return `<i class="bar-lov" style="left:${100*(s-start)/n}%;width:${100*(e-s+1)/n}%"></i>`
+   }).join('')
+   html+=link(dest,lov+`<b>M${num}</b>`+text,'bar'+(a<from?' cont-l':'')+(b>to?' cont-r':''),attrs)
+  }
  }
  return html+'</div>'
 }
