@@ -15,14 +15,16 @@ const textChoices={
  width:['Radbredd',[['62ch','Smal'],['780px','Normal'],['none','Bred']]],
  font:['Typsnitt',[['standard','Standard'],['dyslexia','Dyslexivänligt']]]
 }
-const textDefaults={size:16,leading:'1.65',width:'780px',font:'standard'}
+const textDefaults={size:100,leading:'1.65',width:'780px',font:'standard'}
 let textPrefs={...textDefaults}
 try{textPrefs={...textPrefs,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
 function applyText(){
  for(const [k,[,options]] of Object.entries(textChoices)) if(!options.some(([v])=>v===textPrefs[k])) textPrefs[k]=textDefaults[k]
- textPrefs.size=Math.min(22,Math.max(14,Math.round(textPrefs.size)||16))
+ // Textstorleken sparas i hela procent. Tidigare sparades den i pixlar (14–22), och sådana värden räknas om.
+ if(textPrefs.size<=22) textPrefs.size=textPrefs.size/16*100
+ textPrefs.size=Math.min(150,Math.max(80,Math.round(textPrefs.size)||100))
  const style=pageRoot.style
- style.setProperty('--read-size',textPrefs.size+'px')
+ style.setProperty('--read-size',textPrefs.size*16/100+'px')
  style.setProperty('--read-leading',textPrefs.leading)
  style.setProperty('--read-width',textPrefs.width)
  pageRoot.classList.toggle('dyslexia',textPrefs.font==='dyslexia')
@@ -741,12 +743,12 @@ document.addEventListener('click',e=>{
 })
 // Läsinställningarna öppnas med Aa-knappen och stängs med Esc eller ett klick utanför.
 const aa=$('.aa'), reader=$('#lasning')
-reader.innerHTML=`<label for="read-size">Textstorlek <output for="read-size"></output></label><input type="range" id="read-size" min="14" max="22" step="1">`+
+reader.innerHTML=`<label for="read-size">Textstorlek <output for="read-size"></output></label><input type="range" id="read-size" min="80" max="150" step="1">`+
  each(Object.entries(textChoices),([k,[name,options]])=>`<div class="reading-l" id="read-${k}">${name}</div><div class="seg" role="group" aria-labelledby="read-${k}" data-k="${k}">${each(options,([v,label])=>`<button type="button" value="${v}">${label}</button>`)}</div>`)+
  '<button type="button" class="reading-reset">Återställ</button>'
 const sizeInput=$('#read-size')
 function showText(){
- const percent=Math.round(textPrefs.size/16*100)+'\u00a0%'
+ const percent=textPrefs.size+'\u00a0%'
  sizeInput.value=textPrefs.size
  sizeInput.setAttribute('aria-valuetext',percent)
  $('output',reader).textContent=percent
