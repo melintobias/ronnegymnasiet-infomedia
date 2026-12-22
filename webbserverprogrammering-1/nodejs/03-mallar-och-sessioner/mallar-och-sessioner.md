@@ -329,7 +329,7 @@ I Express räcker det att registrera `app.use(session(...))` en gång i `server.
 
 ## Enkel filhantering med fs/promises
 
-Innan vi börjar med databaser i moment 5–6 kan vi spara data mellan serveromstarter genom att läsa och skriva filer på servern. I modern Node.js använder vi den inbyggda modulen `fs/promises` tillsammans med `async`/`await` och `import.meta.dirname` för säkra sökvägar. 📖 [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api).
+Innan vi börjar med databaser i [moment 5](../05-databashantering/README.md)–[6](../06-nodejs-och-mariadb/README.md) kan vi spara data mellan serveromstarter genom att läsa och skriva filer på servern. I modern Node.js använder vi den inbyggda modulen `fs/promises` tillsammans med `async`/`await` och `import.meta.dirname` för säkra sökvägar. 📖 [`fs/promises` i Node.js](https://nodejs.org/api/fs.html#promises-api).
 
 ### Besöksräknare
 
