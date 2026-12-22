@@ -264,8 +264,8 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .due i{flex:none;font-style:normal;font-size:10px;color:var(--c)}
 .due b{font-weight:600}
 .due.soon{border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--bg))}
-.due.now{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--bg))}
-.due.now b{font-weight:800}
+.due.here{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--bg))}
+.due.here b{font-weight:800}
 a.due:hover span{text-decoration:underline}
 
 @media(max-width:1200px){
@@ -752,7 +752,7 @@ function home(p){
   if(!due.length&&events[0]) due.push(events[0])
   body+=each(due,e=>{
    const n=e.a-sel
-   return link(e.dest,`<i>◆</i><span>${esc(e.name)} · ${n>0?`v. ${weeks[e.a]}, `:''}<b>${away(e.a)}</b></span>`,'due'+(n<=0?' now':n===1?' soon':''))
+   return link(e.dest,`<i>◆</i><span>${esc(e.name)} · ${n>0?`v. ${weeks[e.a]}, `:''}<b>${away(e.a)}</b></span>`,'due'+(n<=0?' here':n===1?' soon':''))
   })
   return `<div class="wk" style="${color}"><div class="wk-h">${link(path,label+(track?' · '+track:''))}</div>${body}</div>`
  })
