@@ -17,7 +17,7 @@ Välj ett av förslagen nedan eller ett eget område efter samråd med läraren.
 
 - En chatt med server. Utgå från [Kommunikation över internet](../10-kommunikation-over-internet/kommunikation-over-internet.md).
 - Ett spel med fokus på spelservern. Utgå från [spelet med klient och server](../10-kommunikation-over-internet/kommunikation-over-internet.md#multiplayerspelet-spelservern).
-- Robotik med Lego Mindstorms.
+- [Robotik med Lego Mindstorms](../11-robotik-med-lego-mindstorms/README.md).
 - Programmering av mobila enheter.
 
 Om tid blir över kan du fördjupa dig i spelprogrammering eller tävlingsprogrammering.
