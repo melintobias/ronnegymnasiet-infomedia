@@ -8,6 +8,6 @@
     "@mermaid-js/layout-elk": "13.0.0",
     "esbuild": "0.28.2",
     "mermaid": "13.0.0",
-    "sharp": "0.34.5"
+    "sharp": "0.35.5"
   }
 }
