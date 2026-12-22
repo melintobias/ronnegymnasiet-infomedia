@@ -165,9 +165,17 @@ article pre code{background:none;padding:0}
 .cal{min-width:980px;padding:0 14px}
 .cal-head .cal{padding-top:4px}
 .cal-body .cal{padding-bottom:8px}
-.cal>div{display:grid;grid-template-columns:128px repeat(var(--n),1fr)}
+.cal>div{display:grid;grid-template-columns:144px repeat(var(--n),1fr)}
 .months span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 6px 2px;border-left:var(--edge)}
 .months .tname{border:0;color:var(--fg);font-size:13px;letter-spacing:.04em;text-transform:none;padding-left:0}
+.tname button{all:unset;cursor:pointer;border-radius:5px;white-space:nowrap}
+/* Triangeln ritas med clip-path och ligger mitt i rutan, så att den hålls centrerad när den vrids. */
+.tname button::before{content:'';display:inline-block;width:.75em;height:.75em;margin-right:.4em;background:var(--muted);clip-path:polygon(0 19%,100% 19%,50% 81%);transition:transform .15s}
+.folded .tname button::before{transform:rotate(-90deg)}
+.folded :is(.months span:not(.tname),.weeks,.cal-body){display:none}
+.folded .cal{min-width:0}
+.folded .months .tname{grid-column:1/-1}
+.folded .months span{padding-bottom:12px}
 .weeks{padding-bottom:4px}
 .weeks a{font:11px/22px ui-monospace,monospace;text-align:center;color:var(--muted);border-radius:5px;margin:2px 3px}
 .weeks a.is-now{background:var(--accent);color:var(--bg);font-weight:700}
@@ -264,6 +272,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
  .cal{padding-inline:0 8px}
  .cal>div{grid-template-columns:92px repeat(var(--n),1fr)}
  .months .tname{padding-left:10px;font-size:12px;line-height:1.3}
+ .tname button{white-space:normal}
  .weeks a{line-height:40px}
  .btn{min-height:44px;display:inline-flex;align-items:center}
  .week-h h2{order:-1;flex:1 0 100%;margin:0}
@@ -582,13 +591,16 @@ function lane({path,label,track,color,items},from,to,sel,now){
  }
  return html+'</div>'
 }
+// Hopfällda terminer sparas per webbläsare. Hösttermin 2026 är över och är hopfälld tills någon fäller ut den.
+let folded={'Hösttermin 2026':true}
+try{folded={...folded,...JSON.parse(localStorage.getItem('terminer'))}}catch{}
 function home(p){
  side.innerHTML=courseMenu()
  toc.innerHTML=''
  const week=isoWeek(), now=col(week), wanted=col(+p.match(/^vecka\/(\d+)$/)?.[1])
  const sel=wanted<0?Math.max(now,0):wanted
  function term(title,from,to){
-  let head=`<span class="tname">${title}</span>`
+  let head=`<span class="tname"><button type="button" aria-expanded="${!folded[title]}">${title}</button></span>`
   for(let i=from;i<=to;){
    const start=i, m=month(i)
    while(i<=to&&month(i)===m) i++
@@ -596,7 +608,7 @@ function home(p){
   }
   const links=each(weeks.slice(from,to+1),w=>link('vecka/'+w,w,
    (w===week?'is-now':'')+' '+(w===weeks[sel]?'is-sel':''),` title="Vecka ${w}"`))
-  return `<div class="cal-wrap" style="--n:${to-from+1}"><div class="cal-head"><div class="cal"><div class="months">${head}</div><div class="weeks"><span></span>${links}</div></div></div><div class="cal-body"><div class="cal">${each(lanes,l=>lane(l,from,to,sel,now))}</div></div></div>`
+  return `<div class="cal-wrap${folded[title]?' folded':''}" data-term="${title}" style="--n:${to-from+1}"><div class="cal-head"><div class="cal"><div class="months">${head}</div><div class="weeks"><span></span>${links}</div></div></div><div class="cal-body"><div class="cal">${each(lanes,l=>lane(l,from,to,sel,now))}</div></div></div>`
  }
  const cards=each(lanes,({path,label,track,color,items})=>{
   const active=items.filter(x=>x.a<=sel&&sel<=x.b)
@@ -614,8 +626,14 @@ function home(p){
  <div class="week-grid">${cards}</div></section>`
  // Visa den valda veckan i den termin som ryms på skärmen.
  for(const wrap of all('.cal-wrap',app)){
-  const head=$('.cal-head',wrap), body=$('.cal-body',wrap)
+  const head=$('.cal-head',wrap), body=$('.cal-body',wrap), title=wrap.dataset.term
   let x=0
+  $('.tname button',wrap).onclick=e=>{
+   folded[title]=wrap.classList.toggle('folded')
+   e.currentTarget.setAttribute('aria-expanded',!folded[title])
+   try{localStorage.setItem('terminer',JSON.stringify(folded))}catch{}
+   showSelected()
+  }
   // Hoppa över händelser från skriptets egen rullning, annars bromsas svepet.
   function sync(from,to){
    if(Math.abs(from.scrollLeft-x)<1) return
@@ -623,11 +641,13 @@ function home(p){
   }
   head.onscroll=()=>sync(head,body)
   body.onscroll=()=>sync(body,head)
-  const a=$('.is-sel',head), label=$('.lbl',body)
-  if(a){
+  function showSelected(){
+   const a=$('.is-sel',head), label=$('.lbl',body)
+   if(!a||wrap.classList.contains('folded')) return
    body.scrollLeft+=a.getBoundingClientRect().left-label.getBoundingClientRect().right-a.offsetWidth
    head.scrollLeft=x=body.scrollLeft
   }
+  showSelected()
  }
 }
 
