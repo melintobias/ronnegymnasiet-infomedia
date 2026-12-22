@@ -76,10 +76,15 @@ const pending=Object.entries(commits).values()
 await Promise.all(Array.from({length:6},async()=>{
   for(const [sha,{message,...c}] of pending) commits[sha]={...c,...await commitHtml(message,sha)}
 }))
+// Det läsvänliga typsnittet bäddas in, så att sidan fungerar offline. Webbläsaren avkodar det först när det används.
+const fontDir='.docs/sajt/node_modules/@fontsource-variable/atkinson-hyperlegible-next/'
+const TYPSNITT='/* Atkinson Hyperlegible Next, Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors, SIL Open Font License 1.1: https://openfontlicense.org/ */\n'+
+  ['wght.css','wght-italic.css'].map(f=>read(fontDir+f)).join('\n')
+  .replace(/url\(\.\/(files\/[^)]+\.woff2)\)/g,(m,file)=>'url(data:font/woff2;base64,'+readFileSync(fontDir+file,'base64')+')')
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c')
 const parts={
   IKON:'data:image/svg+xml;base64,'+readFileSync('.docs/sajt/ikon.svg','base64'),
-  MERMAID, HLJS:js+ps+nginx,
+  MERMAID, HLJS:js+ps+nginx, TYPSNITT,
   HLJSCSS:light+'\n.dark{\n'+dark+'}\n',
   DATA:'const D='+json(docs)+', images='+json(images)+', commits='+json(commits)+';\n'
 }

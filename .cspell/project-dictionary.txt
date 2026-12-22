@@ -169,6 +169,8 @@ loopade
 läsframsteg
 låsfiler
 Lucidchart
+läsinställningar
+läsinställningarna
 lösenfras
 lösenfrasen
 lösenfraser
