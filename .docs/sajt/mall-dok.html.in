@@ -155,6 +155,17 @@ article pre code{background:none;padding:0}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
 .pager a{padding:14px 16px}
 .pager .next{text-align:right;grid-column:2}
+/* Länkar till rubriker. Knappen syns när muspekaren eller fokus är på rubriken och alltid på pekskärmar. */
+.anchor{display:inline-grid;place-items:center;width:1.3em;height:1.3em;margin-left:.25em;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);vertical-align:-.15em;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background .15s}
+.anchor svg{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(h2,h3):hover>.anchor,.anchor:focus-visible{opacity:1}
+.anchor:hover{color:var(--accent);background:var(--tint)}
+@media(hover:none),(pointer:coarse){.anchor{opacity:.6}}
+article :is(h2,h3){transition:background .6s}
+article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:none}
+.toast{position:fixed;left:50%;bottom:28px;z-index:30;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 10px 30px #0004;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){article :is(h2,h3),.toast{transition:none}}
 
 /* Kalender */
 :root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f}
@@ -278,6 +289,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 
  article pre{padding-top:46px}
  .copy{min-height:32px;padding:3px 12px;opacity:1}
+ .anchor{width:44px;height:44px;margin-block:-12px;vertical-align:middle}
  .diagram{padding:12px}
  .diagram svg{min-width:calc(var(--w,0)*.75px)}
  .pager{grid-template-columns:minmax(0,1fr)}
@@ -299,6 +311,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 <body>
 <header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div></header>
 <div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
+<div class="toast" role="status"></div>
 <script>/*MERMAID*/</script>
 <script>/*HLJS*/</script>
 <script>
@@ -439,6 +452,37 @@ function codeBlock(pre){
  pre.replaceWith(box)
  box.append(pre,b)
 }
+// Knappen vid varje rubrik kopierar en länk till avsnittet. Nekas urklippet visas länken i adressfältet.
+const toastBox=$('.toast')
+let toastTimer
+function toast(text){
+ toastBox.textContent=text
+ toastBox.classList.add('show')
+ clearTimeout(toastTimer)
+ toastTimer=setTimeout(()=>toastBox.classList.remove('show'),2500)
+}
+function anchorButton(h,p){
+ const b=create('button'), name=h.textContent.trim(), url=location.href.split('#')[0]+href(p,h.id)
+ b.type='button'
+ b.className='anchor'
+ b.title='Kopiera länk till avsnittet'
+ b.setAttribute('aria-label',`Kopiera länk till ”${name}”`)
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+ b.onclick=async()=>{
+  h.classList.remove('flash')
+  h.offsetWidth
+  h.classList.add('flash')
+  setTimeout(()=>h.classList.remove('flash'),900)
+  try{
+   await navigator.clipboard.writeText(url)
+   toast(`Länk till ”${name}” kopierad`)
+  }catch{
+   history.replaceState(null,'',url)
+   toast('Kopiera länken från adressfältet')
+  }
+ }
+ h.append(b)
+}
 const spy=new IntersectionObserver(entries=>{
  const hit=entries.find(e=>e.isIntersecting)
  if(hit) for(const a of all('a',toc)) a.classList.toggle('on',a.dataset.id===hit.target.id)
@@ -515,6 +559,7 @@ function renderDoc(p){
  }
  app.insertAdjacentHTML('beforeend',`<div class="pager">${step(seq[i-1])}${step(seq[i+1],true)}</div>`)
  const heads=all(':is(h2,h3)[id]:not(.footnotes *)',el)
+ for(const h of heads) anchorButton(h,p)
  toc.innerHTML=heads.length?'<h4>På den här sidan</h4>'+each(heads,h=>`<a class="${h.localName}" data-id="${esc(h.id)}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`):''
  spy.disconnect()
  heads.forEach(h=>spy.observe(h))
