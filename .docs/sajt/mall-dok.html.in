@@ -61,9 +61,19 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .search kbd{right:9px;top:8px;font:12px ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
 #hits{right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:auto;background:var(--bg);box-shadow:0 12px 32px #0003;display:none}
 #hits.open{display:block}
-#hits a{display:block;padding:10px 14px}
+#hits a{display:grid;grid-template-columns:4px minmax(0,1fr);gap:0 12px;padding:10px 14px 10px 10px}
 #hits a:is(:hover,.sel){background:var(--tint)}
+#hits a{scroll-margin:32px 0 40px}
 #hits p{margin:10px 14px}
+/* Sökträffarna grupperas per kurs. Strecket till vänster har kursens färg från kalendern. */
+#hits a>i{grid-row:1/4;border-radius:4px;background:var(--c)}
+#hits .hit-title{font-weight:600}
+#hits .snip{font-size:13px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hits mark{background:color-mix(in srgb,#f5c400 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+#hits .grp{position:sticky;top:0;z-index:1;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-bottom:var(--edge)}
+#hits .keys{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:var(--edge);background:var(--soft)}
+#hits .keys kbd{position:static;color:inherit;font:11px ui-monospace,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
+#hit-count{margin-left:auto}
 
 /* Sidomeny och innehållsförteckning */
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) 230px;max-width:1480px;margin:auto}
@@ -252,6 +262,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
  .search input{width:100%;height:44px;font-size:16px}
  .search::before{top:8px}
  #hits{position:fixed;left:12px;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px)}
+ #hits .tip{display:none}
  header{gap:10px;padding:0 12px}
  main,.home main{padding:20px 16px 60px}
  article h1{font-size:28px}
@@ -286,7 +297,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 <style>/*HLJSCSS*/
 .hljs{background:transparent!important;padding:0!important}</style>
 <body>
-<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"></div></div></header>
+<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div></header>
 <div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
 <script>/*MERMAID*/</script>
 <script>/*HLJS*/</script>
@@ -708,17 +719,48 @@ function render(){
  target?target.scrollIntoView():scrollTo(0,0)
 }
 
-const q=$('#q'), hits=$('#hits'), closeHits=()=>hits.classList.remove('open')
+const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')
 const lower=s=>s.toLocaleLowerCase('sv')
-const index=docs.map(p=>({p,title:lower(D[p].title),text:lower(D[p].title+' '+p+' '+D[p].html.replace(/<[^>]*>/g,' '))}))
+// Brödtexten tolkas som HTML, så att teckenentiteterna blir tecken och sökningen och utdragen ser samma text.
+// Rubriken står redan i träffen och tas bort ur utdraget. Indexet byggs vid första sökningen.
+const plain={}
+function plainText(p){
+ if(p in plain) return plain[p]
+ const body=new DOMParser().parseFromString(D[p].html,'text/html').body
+ body.querySelector('h1')?.remove()
+ return plain[p]=body.textContent.replace(/\s+/g,' ').trim()
+}
+let index
+const searchIndex=()=>index??=docs.map(p=>({p,title:lower(D[p].title),text:lower(D[p].title+' '+p+' '+plainText(p))}))
+// Kursfärgen är kalenderns. Spåret med längst matchande sökväg vinner, så att Node.js-spåret får sin egen färg.
+const hitColor=p=>lanes.filter(l=>p.startsWith(dir(l.path))).sort((a,b)=>b.path.length-a.path.length)[0]?.color||'--c:var(--accent)'
+// Utdraget börjar en bit före första förekomsten av något sökord och kapas vid ordgränser.
+function excerpt(text,words){
+ const low=lower(text), at=Math.min(...words.map(w=>low.indexOf(w)).filter(i=>i>=0))
+ if(!isFinite(at)) return text.slice(0,160)
+ const from=at>40?text.lastIndexOf(' ',at-30)+1:0, to=text.indexOf(' ',at+160)
+ return (from?'…':'')+text.slice(from,to<0?undefined:to)+(to<0?'':'…')
+}
 let sel=-1
 q.oninput=()=>{
  const words=lower(q.value).trim().split(/\s+/).filter(Boolean)
  sel=-1
  if(!words.length) return closeHits()
  const matches=s=>words.every(w=>s.includes(w))
- const found=index.filter(x=>matches(x.text)).sort((a,b)=>matches(b.title)-matches(a.title))
- hits.innerHTML=each(found.slice(0,40),({p})=>link(p,`<small>${names[course(p)]} · ${esc(dirTitle(dir(p)))}</small>${esc(D[p].title)}${badge(D[p].tag)}`))||'<p>Inga träffar.</p>'
+ const found=searchIndex().filter(x=>matches(x.text)).sort((a,b)=>matches(b.title)-matches(a.title))
+ // Texten escapas bit för bit, så att markeringen aldrig hamnar inne i en teckenentitet.
+ const re=new RegExp([...words].sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'giu')
+ const hl=s=>{
+  let out='', i=0
+  for(const m of s.matchAll(re)){out+=esc(s.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}
+  return out+esc(s.slice(i))
+ }
+ const shown=found.slice(0,40), groups=new Map()
+ for(const x of shown) groups.set(course(x.p),[...groups.get(course(x.p))||[],x])
+ hitList.innerHTML=each([...groups],([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p})=>
+  link(p,`<i></i><small>${esc(dirTitle(dir(p)))}</small><span class="hit-title">${hl(D[p].title)}${badge(D[p].tag)}</span><span class="snip">${hl(excerpt(plainText(p),words))}</span>`,'',` style="${hitColor(p)}"`)))||'<p>Inga träffar. Prova ett kortare ord.</p>'
+ hitCount.textContent=!found.length?'':shown.length<found.length?`Visar ${shown.length} av ${found.length} träffar`:found.length===1?'1 träff':found.length+' träffar'
+ hits.scrollTop=0
  hits.classList.add('open')
 }
 q.onkeydown=e=>{
