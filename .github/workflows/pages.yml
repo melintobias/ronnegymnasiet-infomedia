@@ -52,6 +52,15 @@ jobs:
           sudo dpkg -i "$PANDOC_DEB"
           pandoc --version | head -n 1
 
+      # De omvandlade WebP-bilderna sparas mellan körningarna. Bygget avgör självt vilka filer som går att
+      # återanvända och tar bort resten, så en äldre cache går också bra att börja från.
+      - name: Cache WebP images
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .docs/sajt/.cache
+          key: webp-${{ hashFiles('**/*.png', '.docs/sajt/package-lock.json') }}
+          restore-keys: webp-
+
       - name: Build documentation site
         run: |
           npm ci --prefix .docs/sajt
