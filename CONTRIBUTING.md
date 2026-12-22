@@ -178,7 +178,7 @@ Problemet kommer tillbaka i [momentet Algoritmer](../09-algoritmer/README.md).
 
 Länka inte
 
-- det egna momentet, eftersom ett moment inte länkar till sig självt,
+- det egna momentet, eftersom ett moment inte länkar till sig självt, utom som ändpunkt i ett intervall,
 - omnämnanden i rubriker, som `## Moment 1` i en begreppslista,
 - omnämnanden utan nummer eller namn, som ”det momentet”,
 - moment som inte finns i dagens kursmaterial, till exempel en tidigare numrering eller ett projektnamn.

@@ -4,7 +4,7 @@ licens: CC-BY-NC-SA-4.0
 
 # Spelprogrammering del 3
 
-Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelplanen. Planeringen anger ett test på begreppen i moment 7–8.
+Du bygger vidare på rymdskeppet med projektiler, kollisioner och text på spelplanen. Planeringen anger ett test på begreppen i [moment 7](../07-diagramteknik-och-generiska-klasser/README.md)–[8](README.md).
 
 ## Innehåll
 
