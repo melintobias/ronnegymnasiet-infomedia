@@ -20,7 +20,7 @@ Läs [API med Express](api-med-express.md) innan du börjar. Lämna in teorisvar
 
 ## Teoriuppgifter
 
-De fyra första avsnitten repeterar moment 0–3 i [PHP-spåret i Webbserverprogrammering 1](../../webbserverprogrammering-1/README.md).
+De fyra första avsnitten repeterar [moment 0](../../webbserverprogrammering-1/php/00-introduktion/README.md)–[3](../../webbserverprogrammering-1/php/03-mallar-och-sessioner/README.md) i [PHP-spåret i Webbserverprogrammering 1](../../webbserverprogrammering-1/README.md).
 
 ### Serverskript och exekveringsmiljö
 
