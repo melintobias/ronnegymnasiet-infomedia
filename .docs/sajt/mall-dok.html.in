@@ -88,16 +88,18 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .reading-reset{padding:0;border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .reading-reset:hover{color:var(--fg)}
 .search{position:relative}
-.search::before,.search kbd,#hits{position:absolute}
-.search::before,.search kbd,#hits p,.tabs a{color:var(--muted)}
+.search::before,.search>kbd,#hits{position:absolute}
+.search::before,.search>kbd,#hits p,.tabs a{color:var(--muted)}
 .search input{width:260px;padding:8px 12px 8px 34px;font-size:14px}
 .search::before{content:"⌕";left:12px;top:6px;font-size:17px}
-.search kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
-#hits{right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:auto;background:var(--bg);box-shadow:0 12px 32px #0003;display:none}
-#hits.open{display:block}
+.search>kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
+/* Bara träfflistan scrollar. Sidfoten med tangenterna ligger utanför den, så att ingen träff eller kursrubrik hamnar ovanpå den. */
+#hits{right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
+#hits.open{display:flex}
+#hit-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 #hits a{display:grid;grid-template-columns:4px minmax(0,1fr);gap:0 12px;padding:10px 14px 10px 10px}
 #hits a:is(:hover,.sel){background:var(--tint)}
-#hits a{scroll-margin:32px 0 40px}
+#hits a{scroll-margin:32px 0 0}
 #hits p{margin:10px 14px}
 /* Sökträffarna grupperas per kurs. Strecket till vänster har kursens färg från kalendern. */
 #hits a>i{grid-row:1/4;border-radius:4px;background:var(--c)}
@@ -106,8 +108,8 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 #hits .snip{font-size:13px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #hits mark{background:color-mix(in srgb,#f5c400 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 #hits .grp{position:sticky;top:0;z-index:1;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-bottom:var(--edge)}
-#hits .keys{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:var(--edge);background:var(--soft)}
-#hits .keys kbd{position:static;color:inherit;font:11px ui-monospace,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
+#hits .keys{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:var(--edge);background:var(--soft)}
+#hits .keys kbd{color:inherit;font:11px ui-monospace,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
 #hit-count{margin-left:auto}
 /* Läsframsteget ligger över sidhuvudets nederkant och syns bara på dokumentsidor. */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
@@ -401,7 +403,7 @@ a.due:hover span{text-decoration:underline}
  .nav{overflow:hidden}
  .nav .side{visibility:visible;transform:none}
  .nav::after{content:"";position:fixed;inset:60px 0 0;z-index:14;background:#0006}
- .tabs,.search kbd,header .theme{display:none}
+ .tabs,.search>kbd,header .theme{display:none}
  .aa{width:44px;height:44px;padding:0}
  .reading{position:fixed;left:12px;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px);overflow:auto}
  .seg button{min-height:44px}
@@ -1283,7 +1285,7 @@ q.oninput=()=>{
  hitList.innerHTML=each([...groups],([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p,part})=>
   `<a href="${href(p,part?.id)}" style="${hitColor(p)}"><i></i><small>${esc(dirTitle(dir(p)))}</small><span class="hit-title">${hl(D[p].title)}${badge(D[p].tag)}${part?`<span class="hit-part">› ${hl(part.head)}</span>`:''}</span><span class="snip">${hl(excerpt(part?part.text||part.head:plainText(p),words))}</span></a>`))||'<p>Inga träffar. Prova ett kortare ord.</p>'
  hitCount.textContent=!found.length?'':shown.length<found.length?`Visar ${shown.length} av ${found.length} träffar`:found.length===1?'1 träff':found.length+' träffar'
- hits.scrollTop=0
+ hitList.scrollTop=0
  hits.classList.add('open')
 }
 q.onkeydown=e=>{
