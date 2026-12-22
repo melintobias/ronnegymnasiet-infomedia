@@ -176,6 +176,8 @@ article pre code{background:none;padding:0}
 .folded .cal{min-width:0}
 .folded .months .tname{grid-column:1/-1}
 .folded .months span{padding-bottom:12px}
+.tname .badge{vertical-align:1px}
+.cal-wrap:not(.folded) .tname .badge{display:none}
 .weeks{padding-bottom:4px}
 .weeks a{font:11px/22px ui-monospace,monospace;text-align:center;color:var(--muted);border-radius:5px;margin:2px 3px}
 .weeks a.is-now{background:var(--accent);color:var(--bg);font-weight:700}
@@ -591,8 +593,10 @@ function lane({path,label,track,color,items},from,to,sel,now){
  }
  return html+'</div>'
 }
-// Hopfällda terminer sparas per webbläsare. Hösttermin 2026 är över och är hopfälld tills någon fäller ut den.
-let folded={'Hösttermin 2026':true}
+// Hopfällda terminer sparas per webbläsare. En avslutad termin är hopfälld tills någon fäller ut den
+// och märks då med Avslutad.
+const ended=new Set(['Hösttermin 2026'])
+let folded=Object.fromEntries([...ended].map(t=>[t,true]))
 try{folded={...folded,...JSON.parse(localStorage.getItem('terminer'))}}catch{}
 function home(p){
  side.innerHTML=courseMenu()
@@ -600,7 +604,7 @@ function home(p){
  const week=isoWeek(), now=col(week), wanted=col(+p.match(/^vecka\/(\d+)$/)?.[1])
  const sel=wanted<0?Math.max(now,0):wanted
  function term(title,from,to){
-  let head=`<span class="tname"><button type="button" aria-expanded="${!folded[title]}">${title}</button></span>`
+  let head=`<span class="tname"><button type="button" aria-expanded="${!folded[title]}">${title}</button>${ended.has(title)?'<small class="badge">Avslutad</small>':''}</span>`
   for(let i=from;i<=to;){
    const start=i, m=month(i)
    while(i<=to&&month(i)===m) i++
