@@ -197,7 +197,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .folded .cal{min-width:0}
 .folded .months .tname{grid-column:1/-1}
 .folded .months span{padding-bottom:12px}
-.tname .badge{vertical-align:1px}
+/* Negativa marginaler gör att märket inte påverkar radhöjden, så att namnet på terminen står still. */
+.tname .badge{vertical-align:1px;margin-block:-1em}
 .cal-wrap:not(.folded) .tname .badge{display:none}
 .weeks{padding-bottom:4px}
 .weeks a{font:11px/22px ui-monospace,monospace;text-align:center;color:var(--muted);border-radius:5px;margin:2px 3px}
