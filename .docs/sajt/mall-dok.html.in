@@ -119,20 +119,20 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 #hits .keys{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:var(--edge);background:var(--soft)}
 #hits .keys kbd{color:inherit;font:11px ui-monospace,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
 #hit-count{margin-left:auto}
-/* Läsframsteget ligger över sidhuvudets nederkant och syns bara på dokumentsidor. */
-.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
+/* Läsframsteget syns bara på dokumentsidor och bara medan rubrikraden visas. */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none;opacity:0;transition:opacity .2s}
 .home .progress,.home .stuck{display:none}
 /* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. */
 .stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px);top:100%;display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;background:var(--bg);border-bottom:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
-header.show-stuck .progress{bottom:-45px;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px)}
+header.show-stuck .progress{opacity:1;bottom:-45px;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px)}
 .stuck b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--fg)}
 .stuck .badge{flex:none;margin:0;color:var(--accent);background:var(--tint);border-color:transparent}
 .stuck>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .stuck a{color:inherit}
 .stuck .up{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-left:auto;padding:0;border:0;border-radius:999px;background:none;color:var(--muted);font:700 24px/1 system-ui,"Segoe UI",sans-serif;cursor:pointer;transition:color .15s,background .15s}
 @media(hover:hover){header.show-stuck .stuck .up:hover{color:var(--accent);background:var(--tint)}}
-@media(prefers-reduced-motion:reduce){.stuck{transition:none}}
+@media(prefers-reduced-motion:reduce){.stuck,.progress{transition:none}}
 
 /* Sidomeny och innehållsförteckning */
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) 230px;max-width:1480px;margin:auto}
