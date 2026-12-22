@@ -68,6 +68,7 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 /* Sökträffarna grupperas per kurs. Strecket till vänster har kursens färg från kalendern. */
 #hits a>i{grid-row:1/4;border-radius:4px;background:var(--c)}
 #hits .hit-title{font-weight:600}
+#hits .hit-part{font-weight:400;color:var(--muted);margin-left:6px}
 #hits .snip{font-size:13px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #hits mark{background:color-mix(in srgb,#f5c400 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 #hits .grp{position:sticky;top:0;z-index:1;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-bottom:var(--edge)}
@@ -775,15 +776,43 @@ const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count
 const lower=s=>s.toLocaleLowerCase('sv')
 // Brödtexten tolkas som HTML, så att teckenentiteterna blir tecken och sökningen och utdragen ser samma text.
 // Rubriken står redan i träffen och tas bort ur utdraget. Indexet byggs vid första sökningen.
-const plain={}
+// Avsnitten börjar vid rubrikerna h2–h4. Ett avsnitt söks tillsammans med rubrikerna över det, så att
+// en träff på ”medelvärde exempel” hittar exemplet under rubriken Medelvärde.
+const plain={}, parts={}
+const flat=s=>s.replace(/\s+/g,' ').trim()
 function plainText(p){
  if(p in plain) return plain[p]
  const body=new DOMParser().parseFromString(D[p].html,'text/html').body
  body.querySelector('h1')?.remove()
- return plain[p]=body.textContent.replace(/\s+/g,' ').trim()
+ const list=parts[p]=[], path=[]
+ let cur={id:'',head:'',heads:'',text:''}
+ list.push(cur)
+ for(const el of body.children){
+  const level=+el.localName.match(/^h([234])$/)?.[1]
+  if(!level||!el.id){cur.text+=' '+el.textContent;continue}
+  const head=flat(el.textContent)
+  path.length=level-2
+  path.push(head)
+  list.push(cur={id:el.id,head,heads:path.filter(Boolean).join(' '),text:''})
+ }
+ for(const x of list) x.text=flat(x.text)
+ return plain[p]=flat(body.textContent)
 }
+const sections=p=>(plainText(p),parts[p])
 let index
 const searchIndex=()=>index??=docs.map(p=>({p,title:lower(D[p].title),text:lower(D[p].title+' '+p+' '+plainText(p))}))
+// En träff hoppar till det avsnitt där alla sökord står, om de inte redan står i dokumentets titel.
+// Avsnittet vars egen rubrik innehåller flest sökord vinner. Vid lika vinner det första.
+function bestSection(x,matches,words){
+ if(matches(x.title)) return null
+ let best=null, top=-1
+ for(const s of sections(x.p)){
+  if(!s.id||!matches(lower(s.heads+' '+s.text))) continue
+  const n=words.filter(w=>lower(s.head).includes(w)).length
+  if(n>top){best=s;top=n}
+ }
+ return best
+}
 // Kursfärgen är kalenderns. Spåret med längst matchande sökväg vinner, så att Node.js-spåret får sin egen färg.
 const hitColor=p=>lanes.filter(l=>p.startsWith(dir(l.path))).sort((a,b)=>b.path.length-a.path.length)[0]?.color||'--c:var(--accent)'
 // Utdraget börjar en bit före första förekomsten av något sökord och kapas vid ordgränser.
@@ -799,7 +828,10 @@ q.oninput=()=>{
  sel=-1
  if(!words.length) return closeHits()
  const matches=s=>words.every(w=>s.includes(w))
- const found=searchIndex().filter(x=>matches(x.text)).sort((a,b)=>matches(b.title)-matches(a.title))
+ // Titelträffar först, sedan träffar i en avsnittsrubrik.
+ const found=searchIndex().filter(x=>matches(x.text)).map(x=>({...x,part:bestSection(x,matches,words)}))
+ const rank=x=>matches(x.title)?2:x.part&&matches(lower(x.part.heads))?1:0
+ found.sort((a,b)=>rank(b)-rank(a))
  // Texten escapas bit för bit, så att markeringen aldrig hamnar inne i en teckenentitet.
  const re=new RegExp([...words].sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'giu')
  const hl=s=>{
@@ -809,8 +841,8 @@ q.oninput=()=>{
  }
  const shown=found.slice(0,40), groups=new Map()
  for(const x of shown) groups.set(course(x.p),[...groups.get(course(x.p))||[],x])
- hitList.innerHTML=each([...groups],([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p})=>
-  link(p,`<i></i><small>${esc(dirTitle(dir(p)))}</small><span class="hit-title">${hl(D[p].title)}${badge(D[p].tag)}</span><span class="snip">${hl(excerpt(plainText(p),words))}</span>`,'',` style="${hitColor(p)}"`)))||'<p>Inga träffar. Prova ett kortare ord.</p>'
+ hitList.innerHTML=each([...groups],([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p,part})=>
+  `<a href="${href(p,part?.id)}" style="${hitColor(p)}"><i></i><small>${esc(dirTitle(dir(p)))}</small><span class="hit-title">${hl(D[p].title)}${badge(D[p].tag)}${part?`<span class="hit-part">› ${hl(part.head)}</span>`:''}</span><span class="snip">${hl(excerpt(part?part.text||part.head:plainText(p),words))}</span></a>`))||'<p>Inga träffar. Prova ett kortare ord.</p>'
  hitCount.textContent=!found.length?'':shown.length<found.length?`Visar ${shown.length} av ${found.length} träffar`:found.length===1?'1 träff':found.length+' träffar'
  hits.scrollTop=0
  hits.classList.add('open')
