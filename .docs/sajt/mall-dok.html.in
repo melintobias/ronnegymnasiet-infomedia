@@ -121,9 +121,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
 .home .progress,.home .stuck{display:none}
 /* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. */
-.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px);top:100%;display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;background:var(--bg);border-bottom:var(--edge);box-shadow:0 6px 16px #0002;font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px);top:100%;display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;background:var(--bg);border-bottom:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
-:root.dark .stuck{box-shadow:0 6px 16px #0008}
 header.show-stuck .progress{bottom:-45px;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px)}
 .stuck b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--fg)}
 .stuck .badge{flex:none;margin:0;color:var(--accent);background:var(--tint);border-color:transparent}
