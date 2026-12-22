@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
@@ -43,6 +43,19 @@ test('dokument och delade bilder väljer rätt commit och bevarar meddelandet',a
     writeFileSync(join(cwd,'bild.svg'),'<svg>samma sekund</svg>')
     const sameSecond=commit('2026-04-01T10:00:00+02:00','Ändra bild samma sekund')
     assert.equal((await historik(cwd)(['dokument.md','bild.svg'])).sha,sameSecond)
+    // En gren som slås ihop räknas som merge-commiten. Commits på grenen och filer i undermappar räknas inte för sig.
+    const main=git(['rev-parse','--abbrev-ref','HEAD']).trim()
+    git(['switch','-c','gren'])
+    mkdirSync(join(cwd,'bilder åäö'))
+    writeFileSync(join(cwd,'bilder åäö','ny bild.svg'),'<svg/>')
+    const branch=commit('2026-05-01T10:00:00+02:00','Lägg till bild på gren')
+    git(['switch',main])
+    git(['-c','core.hooksPath=','merge','--no-ff','-m','Slå ihop gren','gren'],{GIT_AUTHOR_DATE:'2026-05-02T10:00:00+02:00',GIT_COMMITTER_DATE:'2026-05-02T10:00:00+02:00'})
+    const merge=git(['rev-parse','HEAD']).trim()
+    const afterMerge=historik(cwd)
+    assert.equal((await afterMerge(['bilder åäö/ny bild.svg'])).sha,merge)
+    assert.notEqual(merge,branch)
+    assert.equal((await afterMerge(['dokument.md','bild.svg'])).sha,sameSecond)
   }finally{
     rmSync(cwd,{recursive:true,force:true})
   }
