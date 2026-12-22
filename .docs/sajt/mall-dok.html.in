@@ -684,22 +684,14 @@ function anchorButton(h,p){
  }
  h.prepend(b)
 }
-// Läsframsteg: förloppsstapel, återstående lästid och aktuellt avsnitt i innehållsförteckningen.
-// Lästiden räknas på 200 ord per minut. Vuxna läser sakprosa tyst med omkring 240 ord per minut
-// (Brysbaert 2019, https://doi.org/10.1016/j.jml.2019.104047), och studietext läses långsammare.
+// Läsframsteg: förloppsstapel och aktuellt avsnitt i innehållsförteckningen.
 const progress=$('.progress')
-let reading={heads:[],minutes:0}
-function readingTime(el){
- const copy=el.cloneNode(true)
- all('.footnotes,.diagram,.meta',copy).forEach(x=>x.remove())
- return Math.max(1,Math.round(copy.textContent.split(/\s+/).filter(Boolean).length/200))
-}
+let reading={heads:[],doc:false}
 function updateReading(){
- const {heads,minutes,left}=reading
- if(!left) return
+ const {heads,doc}=reading
+ if(!doc) return
  const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,scrollY/max):1
  progress.style.transform=`scaleX(${max>0?p:0})`
- left.textContent=p>0&&p<1?` · ${Math.max(1,Math.ceil(minutes*(1-p)))} min kvar`:''
  // Aktuellt avsnitt är den sista rubriken ovanför sidhuvudet. Längst ned gäller den sista.
  let cur=0
  heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=80) cur=i})
@@ -827,8 +819,8 @@ function renderDoc(p){
   box.dataset.src=pre.textContent
   pre.replaceWith(box)
  }
- const h1=$('h1',el), target=h1||el, minutes=readingTime(el)
- target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}<span>${[people(D[p].personer),license(D[p].licens),`${minutes} min läsning`].filter(Boolean).join(' · ')}<span class="left"></span></span></div>`)
+ const h1=$('h1',el), target=h1||el, info=[people(D[p].personer),license(D[p].licens)].filter(Boolean).join(' · ')
+ target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}${info&&`<span>${info}</span>`}</div>`)
  app.innerHTML=`<div class="doc-top">${crumbs(p)}${changed(D[p].changed)}</div>`
  app.append(el)
  for(const [k,[n,svg]] of Object.entries(alerts)) for(const t of all(`div.${k}>div.title>p`,app)){
@@ -852,7 +844,7 @@ function renderDoc(p){
  const heads=all(':is(h2,h3)[id]:not(.footnotes *)',el)
  for(const h of h1?[h1,...heads]:heads) anchorButton(h,p)
  toc.innerHTML=heads.length?'<h4>På den här sidan</h4><div class="track"><i class="mark" aria-hidden="true"></i>'+each(heads,h=>`<a class="${h.localName}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`)+'</div>':''
- reading={heads,minutes,left:$('.meta .left',el)}
+ reading={heads,doc:true}
  return drawn
 }
 
@@ -1011,7 +1003,7 @@ function home(p){
  hideCard()
  side.innerHTML=courseMenu()
  toc.innerHTML=''
- reading={heads:[],minutes:0}
+ reading={heads:[],doc:false}
  const week=isoWeek(), now=col(week), wanted=col(+p.match(/^vecka\/(\d+)$/)?.[1])
  const sel=wanted<0?Math.max(now,0):wanted
  // Linjen står mitt i dagens kolumn inom veckan, måndag till söndag.
