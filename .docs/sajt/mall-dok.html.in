@@ -309,6 +309,21 @@ a.due:hover span{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){
  .toc .mark{transition:none}
 }
+
+/* Fortsätt läsa */
+.cont{display:flex;align-items:center;gap:14px;max-width:560px;margin-top:18px;padding:14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(120deg,var(--tint),var(--bg));transition:border-color .15s}
+.cont:hover{border-color:var(--accent)}
+.ring{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.ring span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);font:700 11px ui-monospace,monospace;color:var(--accent)}
+.cont small{display:block;font-size:12px;color:var(--muted)}
+.cont strong{display:block;font-size:16px;line-height:1.35}
+.go{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-left:auto;border-radius:50%;background:var(--accent);color:var(--bg)}
+.go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.recent a{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border:var(--edge);border-radius:99px;color:var(--fg)}
+.recent a:hover{border-color:var(--accent)}
+.recent i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
+
 @media(max-width:1200px){
  .shell{grid-template-columns:var(--side) minmax(0,1fr)}
  .toc{display:none}
@@ -370,6 +385,8 @@ a.due:hover span{text-decoration:underline}
  .due{padding-block:12px}
  .wk .sub a{display:inline-block;padding:8px 0}
  .wk-h a{display:block;padding:8px 0}
+ .cont{max-width:none}
+ .recent a{min-height:40px;padding-inline:12px}
 }
 </style>
 <style>/*HLJSCSS*/
@@ -669,7 +686,7 @@ function renderDoc(p){
   s.parentNode.classList.add('sol')
   s.innerHTML=icon('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>')+'<span class="closed">Visa lösningsförslag <small>· försök själv först</small></span><span class="opened">Dölj lösningsförslag</span>'
  }
- diagrams(el)
+ const drawn=diagrams(el)
  const seq=sidebar(p), i=seq.indexOf(p)
  function step(path,next){
   if(!path) return ''
@@ -680,6 +697,7 @@ function renderDoc(p){
  for(const h of h1?[h1,...heads]:heads) anchorButton(h,p)
  toc.innerHTML=heads.length?'<h4>På den här sidan</h4><div class="track"><i class="mark" aria-hidden="true"></i>'+each(heads,h=>`<a class="${h.localName}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`)+'</div>':''
  reading={heads,minutes,left:$('.meta .left',el)}
+ return drawn
 }
 
 // Läsåret 2026–2027 börjar måndagen i vecka 33. Alla intervall använder veckornas index.
@@ -791,6 +809,33 @@ function lane({path,label,track,color,items},from,to,sel,now,li){
 const ended=new Set(['Hösttermin 2026'])
 let folded=Object.fromEntries([...ended].map(t=>[t,true]))
 try{folded={...folded,...JSON.parse(localStorage.getItem('terminer'))}}catch{}
+// Senast lästa dokument sparas per webbläsare med hur långt ned eleven har skrollat:
+// y är andelen av den skrollbara höjden och seen hur stor del av dokumentet som har visats.
+let read=[], saveRead, resume=null
+try{read=JSON.parse(localStorage.getItem('senast')).filter(x=>typeof x?.p==='string')}catch{}
+function remember(){
+ if(!current) return
+ const height=pageRoot.scrollHeight, max=height-innerHeight
+ const y=max>0?Math.min(1,scrollY/max):0, seen=Math.round(100*Math.min(1,(scrollY+innerHeight)/height))
+ read=[{p:current,y,seen},...read.filter(x=>x.p!==current)].slice(0,8)
+ clearTimeout(saveRead)
+ saveRead=setTimeout(()=>{try{localStorage.setItem('senast',JSON.stringify(read))}catch{}},300)
+}
+addEventListener('scroll',remember,{passive:true})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-resume]')
+ if(a) resume=read.find(x=>x.p===a.dataset.resume)
+})
+function resumeCard(){
+ const [last,...rest]=read.filter(x=>docs.includes(x.p))
+ if(!last) return ''
+ const where=p=>names[course(p)]
+ const color=p=>lanes.find(l=>course(l.path)===course(p))?.color||'--c:var(--accent)'
+ const title=esc(D[last.p].title), label=`Fortsätt där du slutade: ${title}, ${esc(where(last.p))}, ${last.seen} procent läst`
+ const card=link(last.p,`<span class="ring" style="--p:${last.seen}"><span>${last.seen}%</span></span><span><small>Fortsätt där du slutade · ${esc(where(last.p))}</small><strong>${title}</strong></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`,'cont',` data-resume="${esc(last.p)}" aria-label="${label}"`)
+ const shortcuts=each(rest.slice(0,3),x=>link(x.p,`<i></i>${esc(D[x.p].title)}`,'',` style="${color(x.p)}" data-resume="${esc(x.p)}" title="${esc(where(x.p))}"`))
+ return card+(shortcuts?`<nav class="recent" aria-label="Senast besökta dokument">Senast:${shortcuts}</nav>`:'')
+}
 function home(p){
  hideCard()
  side.innerHTML=courseMenu()
@@ -863,7 +908,7 @@ function home(p){
  })
  const dayName=n=>date(sel,n).getDate()+' '+month(sel,n)
  const arrow=(step,text,label)=>link('vecka/'+(weeks[sel+step]||weeks[sel]),text,'btn',` aria-label="${label} vecka"`)
- app.innerHTML=`<div class="hero"><h1>Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p></div>
+ app.innerHTML=`<div class="hero"><h1>Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p>${resumeCard()}</div>
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>Idag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
@@ -1001,15 +1046,23 @@ function render(){
   markCourse(p)
   return
  }
+ let drawn
  if(p!==current){
   current=p
   document.title=D[p].title+' · '+names[course(p)]
-  renderDoc(p)
+  drawn=renderDoc(p)
   markCourse(p)
  }
- const target=anchor&&document.getElementById(anchor)
- target?target.scrollIntoView():scrollTo(0,0)
+ const target=anchor&&document.getElementById(anchor), back=resume?.p===p&&!target&&resume
+ resume=null
+ if(back){
+  // Diagrammen ritas efter en stund och ändrar höjden, så positionen sätts igen när de är klara.
+  const restore=()=>scrollTo(0,back.y*(pageRoot.scrollHeight-innerHeight))
+  restore()
+  drawn?.then(restore)
+ }else target?target.scrollIntoView():scrollTo(0,0)
  updateReading()
+ remember()
 }
 
 const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')
