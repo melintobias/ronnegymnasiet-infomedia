@@ -387,6 +387,10 @@ a.due:hover span{text-decoration:underline}
 .recent a{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border:var(--edge);border-radius:99px;color:var(--fg)}
 .recent a:hover{border-color:var(--accent)}
 .recent i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.forget{margin-left:auto;padding:3px 4px;border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.forget:hover{color:var(--fg)}
+.resume{max-width:560px}
+.hero h1:focus{outline:none}
 
 @media(max-width:1200px){
  .shell{grid-template-columns:var(--side) minmax(0,1fr)}
@@ -455,8 +459,8 @@ a.due:hover span{text-decoration:underline}
  .due{padding-block:12px}
  .wk .sub a{display:inline-block;padding:8px 0}
  .wk-h a{display:block;padding:8px 0}
- .cont{max-width:none}
- .recent a{min-height:40px;padding-inline:12px}
+ .cont,.resume{max-width:none}
+ .recent :is(a,.forget){min-height:40px;padding-inline:12px}
 }
 </style>
 <style>/*TYPSNITT*/</style>
@@ -974,6 +978,13 @@ addEventListener('scroll',remember,{passive:true})
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-resume]')
  if(a) resume=read.find(x=>x.p===a.dataset.resume)
+ // Rensa läshistorik glömmer alla sparade dokument och positioner, till exempel på en delad dator.
+ if(!e.target.closest('.forget')) return
+ read=[]
+ clearTimeout(saveRead)
+ try{localStorage.removeItem('senast')}catch{}
+ $('.resume',app)?.remove()
+ $('.hero h1',app)?.focus()
 })
 function resumeCard(){
  const [last,...rest]=read.filter(x=>docs.includes(x.p))
@@ -983,7 +994,7 @@ function resumeCard(){
  const title=esc(D[last.p].title), label=`Fortsätt där du slutade: ${title}, ${esc(where(last.p))}, ${last.seen} procent läst`
  const card=link(last.p,`<span class="ring" style="--p:${last.seen}"><span>${last.seen}%</span></span><span><small>Fortsätt där du slutade · ${esc(where(last.p))}</small><strong>${title}</strong></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`,'cont',` data-resume="${esc(last.p)}" aria-label="${label}"`)
  const shortcuts=each(rest.slice(0,3),x=>link(x.p,`<i></i>${esc(D[x.p].title)}`,'',` style="${color(x.p)}" data-resume="${esc(x.p)}" title="${esc(where(x.p))}"`))
- return card+(shortcuts?`<nav class="recent" aria-label="Senast besökta dokument">Senast:${shortcuts}</nav>`:'')
+ return `<div class="resume">${card}<nav class="recent" aria-label="Senast besökta dokument">${shortcuts?'Senast:'+shortcuts:''}<button type="button" class="forget">Rensa läshistorik</button></nav></div>`
 }
 function home(p){
  hideCard()
@@ -1057,7 +1068,7 @@ function home(p){
  })
  const dayName=n=>date(sel,n).getDate()+' '+month(sel,n)
  const arrow=(step,text,label)=>link('vecka/'+(weeks[sel+step]||weeks[sel]),text,'btn',` aria-label="${label} vecka"`)
- app.innerHTML=`<div class="hero"><h1>Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p>${resumeCard()}</div>
+ app.innerHTML=`<div class="hero"><h1 tabindex="-1">Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p>${resumeCard()}</div>
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
