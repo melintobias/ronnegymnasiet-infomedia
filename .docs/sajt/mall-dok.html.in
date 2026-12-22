@@ -182,13 +182,14 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .legend i:not(.lg-e){width:22px;height:12px}
 .lg-e,.ev i{font-style:normal;color:var(--c);font-size:10px}
 .lg-l{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 7px)}
-.lg-n,.now{background:var(--tint)}
-.lg-n{border:1px solid var(--accent)}
+.lg-n{width:2px!important;height:16px!important;background:var(--accent)}
 .cal-wrap{overflow:clip;border:var(--edge);border-radius:14px;background:var(--bg);margin-top:18px}
-.cal{min-width:980px;padding:0 14px}
+.cal{--pl:14px;--pr:14px;--lw:144px;position:relative;min-width:980px;padding:0 var(--pr) 0 var(--pl)}
 .cal-head .cal{padding-top:4px}
 .cal-body .cal{padding-bottom:8px}
-.cal>div{display:grid;grid-template-columns:144px repeat(var(--n),1fr)}
+.cal>div{display:grid;grid-template-columns:var(--lw) repeat(var(--n),1fr)}
+/* Dagens linje. --t är dagens läge i terminen, från 0 till 1, räknat i veckokolumner. */
+.today{position:absolute;z-index:1;top:0;bottom:8px;width:2px;margin-left:-1px;border-radius:2px;background:var(--accent);pointer-events:none;left:calc(var(--pl) + var(--lw) + (100% - var(--pl) - var(--pr) - var(--lw))*var(--t))}
 .months span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 6px 2px;border-left:var(--edge)}
 .months .tname{border:0;color:var(--fg);font-size:13px;letter-spacing:.04em;text-transform:none;padding-left:0}
 .tname button{all:unset;cursor:pointer;border-radius:5px;white-space:nowrap}
@@ -216,12 +217,12 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
  .tname,.weeks span{position:sticky;left:0;z-index:1;background:var(--bg)}
 }
 .lane{position:relative;row-gap:4px;padding:10px 0}
-.lbl,.now,.lane .sel{grid-row:1/-1}
+.lbl,.lane .sel{grid-row:1/-1}
 .lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c)}
 .lbl{position:sticky;left:0;z-index:2;background:var(--bg);display:flex;flex-direction:column;justify-content:center;grid-column:1;padding-left:10px;border-left:3px solid var(--c);line-height:1.3}
 .lbl small{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12px}
 .lbl:hover{text-decoration:underline}
-.now,.sel,.lov{z-index:0;border-radius:5px;margin:0 2px}
+.sel,.lov{z-index:0;border-radius:5px;margin:0 2px}
 .sel{outline:1.5px solid var(--accent);outline-offset:-1px}
 .lov{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 7px),color-mix(in srgb,var(--soft) 80%,transparent)}
 .bar,.ev{position:relative;z-index:1;min-width:0;margin:0 2px;white-space:nowrap;overflow:hidden}
@@ -229,7 +230,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar{gap:6px;padding:0 10px;border-radius:7px;font-size:13px}
 .bar b{color:var(--c);font-weight:800;flex:none}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
-a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open){opacity:.6}
 .bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
 .cont-r{border-top-right-radius:0;border-bottom-right-radius:0;-webkit-mask:linear-gradient(90deg,#000 85%,#0004)}
@@ -237,6 +239,18 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .ev i{flex:none}
 .ev span{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
 .ev::after{content:"";position:absolute;left:0;bottom:0;width:var(--len);border-bottom:2px dashed var(--c)}
+/* Informationskortet ligger utanför kalendern, som klipper sitt innehåll, och placeras i showCard(). */
+.mcard{position:fixed;z-index:12;width:min(290px,calc(100vw - 24px));padding:12px 14px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 14px 40px -10px #0006;font-size:13px;line-height:1.45}
+.mcard[hidden]{display:none}
+.mcard-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--c)}
+.mcard-h i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.mcard strong{display:block;font-size:14px;margin-top:2px}
+.mcard p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.mcard ul{margin:8px 0 0;padding:0;list-style:none}
+.mcard li{padding:2px 0 2px 16px;text-indent:-16px}
+.mcard li::before{content:"◆";display:inline-block;width:16px;text-indent:0;color:var(--c);font-size:10px}
+.mcard .tasks::before{content:"✎";font-size:12px}
+.mcard>a{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:var(--edge);font-weight:600;color:var(--accent)}
 .week{margin-top:28px;max-width:1100px}
 .week-h{gap:10px;flex-wrap:wrap}
 .week-h h2{margin:0 6px;font-size:24px}
@@ -300,8 +314,8 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
  .pager{grid-template-columns:minmax(0,1fr)}
  .pager .next{grid-column:1}
 
- .cal{padding-inline:0 8px}
- .cal>div{grid-template-columns:92px repeat(var(--n),1fr)}
+ .cal{--pl:0px;--pr:8px;--lw:92px}
+ .mcard>a{min-height:44px;align-items:center}
  .months .tname{padding-left:10px;font-size:12px;line-height:1.3}
  .tname button{white-space:normal}
  .weeks a{line-height:40px}
@@ -598,14 +612,21 @@ function plan(p){
    if(name) items.push({kind:/lov\b/i.test(name)?'lov':'event',name,dest,a,b})
    continue
   }
+  // Rader i momentets cell som börjar med prov eller redovisning visas i informationskortet.
+  const tests=cell.innerHTML.split('<br>').map(line=>{
+   first.innerHTML=line
+   all('.footnote-ref',first).forEach(x=>x.remove())
+   return first.textContent.replace(/\s+/g,' ').trim()
+  }).filter(line=>/^(?:praktiskt |muntlig |teoretiskt )?(?:prov|slutprov|redovisning)\b/i.test(line))
   const prev=dest&&items.find(x=>x.kind==='moment'&&x.dest===dest&&a<=x.b+1&&x.a<=b+1)
   if(prev){
    prev.a=Math.min(a,prev.a)
    prev.b=Math.max(b,prev.b)
+   prev.tests.push(...tests)
   }else{
    const title=moment.textContent.trim()
    const [,num='',name=title]=title.match(/Moment\s+(\d+)\s*·\s*(.+)/)||[]
-   items.push({kind:'moment',num,name,dest,a,b})
+   items.push({kind:'moment',num,name,dest,a,b,tests})
   }
  }
  return items
@@ -619,7 +640,7 @@ for(const [slug,code] of Object.entries(courses)){
   if(D[path]) lanes.push({path,label,track,color:`--c:var(--k${lanes.length+1})`,items:plan(path)})
  }
 }
-function lane({path,label,track,color,items},from,to,sel,now){
+function lane({path,label,track,color,items},from,to,sel,now,li){
  const visible=items.filter(x=>x.b>=from&&x.a<=to)
  // Lägg överlappande moment på skilda rader. Prov och redovisningar ligger under dem.
  function layout(kind,offset){
@@ -641,7 +662,7 @@ function lane({path,label,track,color,items},from,to,sel,now){
  const mark=(i,cls)=>i>=from&&i<=to?`<i class="${cls}" style="${pos(i)}"></i>`:''
  let html=`<div class="lane" style="${color};grid-template-rows:${grid}">`
  html+=link(path,label+(track?`<small>${track}</small>`:''),'lbl')
- html+=mark(now,'now')+(sel===now?'':mark(sel,'sel'))
+ if(sel!==now) html+=mark(sel,'sel')
  for(const it of visible){
   const {a,b,kind,num,dest}=it, name=esc(it.name), single=a===b
   const tip=`v. ${weeks[a]}${single?'':'–'+weeks[b]} · ${kind==='moment'?`Moment ${num} · `:''}${name}`
@@ -661,7 +682,9 @@ function lane({path,label,track,color,items},from,to,sel,now){
     const s=Math.max(x.a,start), e=Math.min(x.b,end)
     return `<i class="bar-lov" style="left:calc(${s-start}*${col});width:calc(${e-s+1}*${col} - 4px)"></i>`
    }).join('')
-   html+=link(dest,lov+`<b>M${num}</b>`+text,'bar'+(a<from?' cont-l':'')+(b>to?' cont-r':''),attrs)
+   // Informationskortet ersätter title. Moment utan länk får tabindex, så att kortet nås med tangentbordet.
+   const cls='bar'+(a<from?' cont-l':'')+(b>to?' cont-r':'')+(now>=0&&b<now?' past':'')
+   html+=link(dest,lov+`<b>M${num}</b>`+text,cls,` style="${pos(a,b)};grid-row:${it.row}" data-m="${li}:${items.indexOf(it)}" aria-describedby="mcard"${dest?'':' tabindex="0"'}`)
   }
  }
  return html+'</div>'
@@ -672,10 +695,13 @@ const ended=new Set(['Hösttermin 2026'])
 let folded=Object.fromEntries([...ended].map(t=>[t,true]))
 try{folded={...folded,...JSON.parse(localStorage.getItem('terminer'))}}catch{}
 function home(p){
+ hideCard()
  side.innerHTML=courseMenu()
  toc.innerHTML=''
  const week=isoWeek(), now=col(week), wanted=col(+p.match(/^vecka\/(\d+)$/)?.[1])
  const sel=wanted<0?Math.max(now,0):wanted
+ // Linjen står mitt i dagens kolumn inom veckan, måndag till söndag.
+ const today=new Date(), day=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-date(now))/864e5)
  function term(title,from,to){
   let head=`<span class="tname"><button type="button" aria-expanded="${!folded[title]}">${title}</button>${ended.has(title)?'<small class="badge">Avslutad</small>':''}</span>`
   for(let i=from;i<=to;){
@@ -685,20 +711,20 @@ function home(p){
   }
   const links=each(weeks.slice(from,to+1),w=>link('vecka/'+w,w,
    (w===week?'is-now':'')+' '+(w===weeks[sel]?'is-sel':''),` title="Vecka ${w}"`))
-  return `<div class="cal-wrap${folded[title]?' folded':''}" data-term="${title}" style="--n:${to-from+1}"><div class="cal-head"><div class="cal"><div class="months">${head}</div><div class="weeks"><span></span>${links}</div></div></div><div class="cal-body"><div class="cal">${each(lanes,l=>lane(l,from,to,sel,now))}</div></div></div>`
+  return `<div class="cal-wrap${folded[title]?' folded':''}" data-term="${title}" style="--n:${to-from+1}"><div class="cal-head"><div class="cal"><div class="months">${head}</div><div class="weeks"><span></span>${links}</div></div></div><div class="cal-body"><div class="cal">${each(lanes,(l,li)=>lane(l,from,to,sel,now,li))}${now>=from&&now<=to?`<i class="today" style="--t:${(now-from+(day+.5)/7)/(to-from+1)}"></i>`:''}</div></div></div>`
  }
  const cards=each(lanes,({path,label,track,color,items})=>{
   const active=items.filter(x=>x.a<=sel&&sel<=x.b)
   const list=each(active,it=>link(it.dest,(it.kind==='moment'?`<b>Moment ${it.num}</b> · `:'')+esc(it.name),'it k-'+it.kind))
   return `<div class="wk" style="${color}"><div class="wk-h">${link(path,label+(track?' · '+track:''))}</div>${list||'<span class="it none">Inget planerat</span>'}</div>`
  })
- const day=n=>date(sel,n).getDate()+' '+month(sel,n)
+ const dayName=n=>date(sel,n).getDate()+' '+month(sel,n)
  const arrow=(step,text,label)=>link('vecka/'+(weeks[sel+step]||weeks[sel]),text,'btn',` aria-label="${label} vecka"`)
  app.innerHTML=`<div class="hero"><h1>Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p></div>
- <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>Denna vecka (v. ${week})</span></div>
+ <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>Idag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
- ${arrow(-1,'←','Föregående')}<h2>Vecka ${weeks[sel]} <small>${day(0)} – ${day(4)}</small></h2>${arrow(1,'→','Nästa')}
+ ${arrow(-1,'←','Föregående')}<h2>Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
  ${sel!==now&&now>=0?link('vecka/'+week,'Denna vecka','btn ghost'):''}</div>
  <div class="week-grid">${cards}</div></section>`
  // Visa den valda veckan i den termin som ryms på skärmen.
@@ -725,8 +751,78 @@ function home(p){
    head.scrollLeft=x=body.scrollLeft
   }
   showSelected()
+  body.addEventListener('scroll',onScroll,{passive:true})
  }
 }
+
+// Informationskortet visas vid hovring och fokus. På pekskärm visar första trycket kortet och
+// länken i kortet öppnar momentet.
+const card=create('div')
+card.className='mcard'
+card.id='mcard'
+card.setAttribute('role','tooltip')
+card.hidden=true
+document.body.append(card)
+let cardFor=null, cardTimer=0, pointer=''
+function hideCard(){
+ clearTimeout(cardTimer)
+ cardFor?.classList.remove('open')
+ cardFor=null
+ card.hidden=true
+}
+function showCard(bar){
+ clearTimeout(cardTimer)
+ if(cardFor===bar) return
+ hideCard()
+ const [li,ii]=bar.dataset.m.split(':'), l=lanes[li], it=l.items[ii], {a,b,num,dest}=it
+ const n=b-a+1, now=col(isoWeek())
+ const events=l.items.filter(x=>x.kind==='event'&&x.a>=a&&x.a<=b)
+ const tasks=dest?docs.filter(p=>p.startsWith(dir(dest))&&['uppgift','övning','instuderingsfrågor'].includes(D[p].tag)).length:0
+ const span=(x,y)=>weeks[x]+(x===y?'':'–'+weeks[y])
+ const status=now<0?'':b<now?' · avslutat':a<=now?' · pågår':''
+ const list=[...it.tests.map(esc),...events.map(x=>`${esc(x.name)} (v. ${span(x.a,x.b)})`)]
+ card.style.cssText=l.color
+ card.innerHTML=`<div class="mcard-h"><i></i>${l.label}${l.track?' · '+l.track:''} · Moment ${esc(num)}</div><strong>${esc(it.name)}</strong>
+ <p>Vecka ${span(a,b)} · ${n} ${n>1?'veckor':'vecka'}${status}</p>
+ ${list.length||tasks?`<ul>${each(list,x=>`<li>${x}</li>`)}${tasks?`<li class="tasks">${tasks} uppgiftsdokument</li>`:''}</ul>`:''}
+ ${dest?link(dest,'<span>Öppna momentet</span><span aria-hidden="true">→</span>','',' tabindex="-1"'):''}`
+ card.hidden=false
+ cardFor=bar
+ bar.classList.add('open')
+ placeCard()
+}
+function placeCard(){
+ const r=cardFor.getBoundingClientRect(), w=card.offsetWidth, h=card.offsetHeight
+ card.style.left=Math.min(Math.max(r.left,12),innerWidth-w-12)+'px'
+ card.style.top=(r.bottom+8+h<=innerHeight?r.bottom+8:Math.max(68,r.top-8-h))+'px'
+}
+// Fokus kan rulla sidan fram till momentet. Då följer kortet med i stället för att döljas.
+function onScroll(){
+ if(cardFor&&cardFor===document.activeElement) placeCard()
+ else hideCard()
+}
+const barOf=e=>e.target.closest?.('.bar[data-m]')
+app.addEventListener('pointerdown',e=>{pointer=e.pointerType})
+app.addEventListener('mouseover',e=>{const bar=barOf(e);if(bar&&pointer!=='touch') showCard(bar)})
+for(const el of [app,card]) el.addEventListener('mouseout',e=>{
+ if(pointer==='touch'||e.relatedTarget?.closest?.('.mcard,.bar.open')) return
+ cardTimer=setTimeout(hideCard,150)
+})
+card.addEventListener('mouseover',()=>clearTimeout(cardTimer))
+// Ett tryck kan flytta fokus till momentet. Då visas kortet först vid klicket nedan.
+app.addEventListener('focusin',e=>{const bar=barOf(e);if(pointer==='touch') return;bar?showCard(bar):hideCard()})
+app.addEventListener('focusout',e=>{if(!e.relatedTarget?.closest?.('.mcard,.bar.open')&&pointer!=='touch') cardTimer=setTimeout(hideCard,150)})
+app.addEventListener('click',e=>{
+ const bar=barOf(e)
+ if(bar&&pointer==='touch'&&cardFor!==bar){e.preventDefault();showCard(bar)}
+})
+document.addEventListener('click',e=>{if(!e.target.closest('.mcard,.bar[data-m]')||e.target.closest('.mcard a')) hideCard()})
+document.addEventListener('keydown',e=>{
+ pointer=''
+ if(e.key==='Escape'&&!card.hidden) hideCard()
+})
+addEventListener('scroll',onScroll,{passive:true})
+addEventListener('resize',onScroll)
 
 const mobile=()=>getComputedStyle(menu).display!=='none'
 function setNav(open){
