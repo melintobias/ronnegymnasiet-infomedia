@@ -13,7 +13,7 @@ licens: CC-BY-NC-SA-4.0
 
 # Lagar och etik i ett webbprojekt
 
-I moment 8 i Webbutveckling 1 gick du igenom grunderna. Använd dem nu för att granska vilka uppgifter din webbapplikation behöver och vad som händer med uppgifterna under och efter användningen.
+I [moment 8 i Webbutveckling 1](../../webbutveckling-1/08-lagar-och-bestammelser/README.md) gick du igenom grunderna. Använd dem nu för att granska vilka uppgifter din webbapplikation behöver och vad som händer med uppgifterna under och efter användningen.
 
 ## Kartlägg personuppgifter
 

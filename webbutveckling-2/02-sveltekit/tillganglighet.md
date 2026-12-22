@@ -102,7 +102,7 @@ Ange också vilken information som är fel och hur den rättas: ”Lösenordet m
 ## Bilder, media och rörelse
 
 - Beskriv bildens innehåll eller syfte i `alt`. Rent dekorativa bilder får `alt=""`.
-- Video med tal ska ha undertexter. Ljud som startar av sig självt och låter längre än tre sekunder ska gå att stänga av.[^media] I moment 4 lägger du till ljud och undertexter själv.
+- Video med tal ska ha undertexter. Ljud som startar av sig självt och låter längre än tre sekunder ska gå att stänga av.[^media] I [moment 4](../04-interaktiv-grafik/README.md) lägger du till ljud och undertexter själv.
 - Använd inte färg som enda ledtråd, och kontrollera kontrasten. Se [genomgången av gestaltning](../01-modern-css/gestaltning.md#kontrast).
 - Respektera att vissa mår dåligt av rörelse. Användaren ställer in det i operativsystemet, och du läser av det i CSS:[^rorelse]
 

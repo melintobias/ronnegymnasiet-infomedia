@@ -18,7 +18,7 @@ Du bygger webbapplikationer med modern CSS, JavaScript och SvelteKit. Du arbetar
 
 ## Moment
 
-Planeringen gäller TE3INF läsåret 2026–2027. De nya delarna i moment 1 och 2 tas i bruk från läsåret 2027–2028.
+Planeringen gäller TE3INF läsåret 2026–2027. De nya delarna i [moment 1](01-modern-css/README.md) och [2](02-sveltekit/README.md) tas i bruk från läsåret 2027–2028.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
