@@ -243,7 +243,7 @@ Kör `node --test .docs/sajt/mermaid.test.mjs` för att rendera alla Git-spårad
 
 Rutor som skrivs med GitHubs syntax, till exempel `> [!NOTE]`, visas med ikon och svensk rubrik: Obs, Tips, Viktigt, Varning eller Försiktigt. Det gäller även rutor i commitbeskrivningar. Ett [lösningsförslag](#lösningsförslag) visas som knappen ”Visa lösningsförslag · försök själv först”.
 
-Knappen Aa i sidhuvudet öppnar läsinställningarna för dokumenttexten: textstorlek, radavstånd, radbredd och ett läsvänligt typsnitt. Panelen stängs med Esc eller ett klick utanför. Valen sparas i webbläsarens `localStorage` och sätts före första uppritningen, precis som temat. Det läsvänliga typsnittet är [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) under SIL Open Font License 1.1. Det låses med npm:s paketlås som paketet `@fontsource-variable/atkinson-hyperlegible-next` och bäddas in i HTML-filen vid bygget, så att sidan fungerar offline.
+Knappen Aa i sidhuvudet öppnar läsinställningarna för dokumenttexten: textstorlek, radavstånd, radbredd och ett dyslexivänligt typsnitt. Panelen stängs med Esc eller ett klick utanför. Valen sparas i webbläsarens `localStorage` och sätts före första uppritningen, precis som temat. Det dyslexivänliga typsnittet är [OpenDyslexic](https://opendyslexic.org/) under SIL Open Font License 1.1. Det låses med npm:s paketlås som paketet `@fontsource/opendyslexic` och bäddas in i HTML-filen vid bygget, så att sidan fungerar offline.
 
 Startsidans terminskalendrar går att fälla ihop. Valet sparas i webbläsarens `localStorage`. Terminer som är över anges i `ended` i mallen. De fälls ihop som standard och märks med Avslutad när de är hopfällda.
 

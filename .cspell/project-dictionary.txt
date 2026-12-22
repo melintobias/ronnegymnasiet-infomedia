@@ -171,6 +171,7 @@ låsfiler
 Lucidchart
 läsinställningar
 läsinställningarna
+läsinställningarnas
 lösenfras
 lösenfrasen
 lösenfraser
