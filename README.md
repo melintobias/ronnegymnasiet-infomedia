@@ -16,6 +16,6 @@ Kursmaterial för informations- och medieinriktningen vid Rönnegymnasiet. Repot
 
 ## Om repot
 
-[Webbplatsen](https://melintobias.github.io/ronnegymnasiet-infomedia/) visar kursmaterialet med sökning och läsårets planering.
+[Webbplatsen](https://melintobias.github.io/ronnegymnasiet-infomedia/) samlar kursmaterialet och läsårets planering och har en sökfunktion.
 
 Se [CONTRIBUTING.md](CONTRIBUTING.md) för arbetsflöde och konventioner.
