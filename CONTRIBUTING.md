@@ -245,6 +245,8 @@ Rutor som skrivs med GitHubs syntax, till exempel `> [!NOTE]`, visas med ikon oc
 
 Knappen Aa i sidhuvudet öppnar läsinställningarna för dokumenttexten: textstorlek, radavstånd, radbredd och ett dyslexivänligt typsnitt. Panelen stängs med Esc eller ett klick utanför. Valen sparas i webbläsarens `localStorage` och sätts före första uppritningen, precis som temat. Det dyslexivänliga typsnittet är [OpenDyslexic](https://opendyslexic.org/) under SIL Open Font License 1.1. Det låses med npm:s paketlås som paketet `@fontsource/opendyslexic` och bäddas in i HTML-filen vid bygget, så att sidan fungerar offline.
 
+När dokumentets rubrik har skrollats ur vyn visas en kompakt rad under sidhuvudet med rubriken, statusen, författarna och licensen. Läsframsteget flyttar då till radens nederkant. Pilen längst till höger går tillbaka till början av sidan.
+
 Startsidans terminskalendrar går att fälla ihop. Valet sparas i webbläsarens `localStorage`. Terminer som är över anges i `ended` i mallen. De fälls ihop som standard och märks med Avslutad när de är hopfällda.
 
 En lodrät linje utan text markerar dagens datum i kalendern, med en kolumn per veckodag. Moment som slutade före innevarande vecka tonas ned. Hovring och tangentbordsfokus på ett moment visar ett informationskort med kurs, moment, veckor och antal veckor. Kortet visar också prov och redovisningar och antalet uppgiftsdokument i momentets katalog, det vill säga dokument av typen `uppgift`, `övning` eller `instuderingsfrågor`. Prov och redovisningar är rader i momentets cell i kursplaneringen som börjar med till exempel ”Prov” eller ”Muntlig redovisning”, och händelser som börjar under momentets veckor. På pekskärm visar första trycket kortet, och länken i kortet öppnar momentet.
