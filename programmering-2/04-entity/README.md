@@ -4,7 +4,7 @@ licens: CC-BY-NC-SA-4.0
 
 # Klassen Entity
 
-Du ersätter bildbehållaren i spelet från moment 2 med en klass som du själv skriver och visar hur den fungerar vid en muntlig redovisning.
+Du ersätter bildbehållaren i spelet från [moment 2](../02-spelprogrammering-del-1/README.md) med en klass som du själv skriver och visar hur den fungerar vid en muntlig redovisning.
 
 ## Innehåll
 

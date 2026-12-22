@@ -37,7 +37,7 @@ Ett objekt av en subklass innehåller också tillståndet som superklassen initi
 
 ### Åsidosätt en metod
 
-Utgå från klassen [Person](../03-objektorienterad-programmering-del-1/fran-klass-till-objekt.md#konstruktor-och-åtkomstmetoder) i moment 3. En anställd har dessutom en lön. `Employee` åsidosätter `printInfo` och återanvänder utskriften från `Person`. Med `@Override` kontrollerar kompilatorn att metoden verkligen åsidosätter en metod från superklassen.
+Utgå från klassen [Person](../03-objektorienterad-programmering-del-1/fran-klass-till-objekt.md#konstruktor-och-åtkomstmetoder) i [moment 3](../03-objektorienterad-programmering-del-1/README.md). En anställd har dessutom en lön. `Employee` åsidosätter `printInfo` och återanvänder utskriften från `Person`. Med `@Override` kontrollerar kompilatorn att metoden verkligen åsidosätter en metod från superklassen.
 
 ```java
 public class Employee extends Person {
@@ -225,6 +225,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 - 📖 [Java Language Specification, kapitel 8](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html) beskriver arv, abstrakta klasser och åsidosättning av metoder.
 - 📖 [Java Language Specification, §15.12.4.4](https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html#jls-15.12.4.4) beskriver hur Java väljer metodimplementation vid körning.
 
-[^bibliotek]: Koden här är kontrollerad mot version 7.6.4, som används i moment 2.
+[^bibliotek]: Koden här är kontrollerad mot version 7.6.4, som används i [moment 2](../02-spelprogrammering-del-1/README.md).
 [^synlighet]: För åtkomst från en subklass i ett annat paket gäller särskilda regler för vilken referens åtkomsten får ske genom. Se 📖 [Java Language Specification, §6.6.2](https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.6.2).
 [^cirkel]: Med heltalsdivision avrundas radien nedåt för udda diametrar. Därför används `double` för både beräkningar och resultat.

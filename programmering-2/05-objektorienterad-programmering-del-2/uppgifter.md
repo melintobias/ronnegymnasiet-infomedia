@@ -52,7 +52,7 @@ omkrets ≈ π × (a + b) × (1 + 3h / (10 + √(4 − 3h)))
 
 ### Uppgift 5. Gör Entity abstrakt
 
-**C-nivå.** Kopiera lösningen från moment 4 till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
+**C-nivå.** Kopiera lösningen från [moment 4](../04-entity/README.md) till ett nytt projekt. Gör `Entity` abstrakt och behåll `implements Drawable`. Utgå från följande tillstånd.
 
 | Typ | Fält | Innehåll |
 | --- | --- | --- |

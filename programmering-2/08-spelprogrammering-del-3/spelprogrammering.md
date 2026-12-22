@@ -96,7 +96,7 @@ Filmen 🎞️ [Objektorienterad spelprogrammering, del 8](https://youtu.be/AoYw
 - en `ArrayList` i stället för en vanlig array för spelfigurerna
 - kollisionshanteringen flyttas till klassen för spelfigurer.
 
-Båda förbättringarna finns redan i spelet. Listan `spriteList` från moment 6 är en `ArrayList`, och metoden `collision` ligger i `Entity`.[^entity]
+Båda förbättringarna finns redan i spelet. Listan `spriteList` från [moment 6](../06-spelprogrammering-del-2/README.md) är en `ArrayList`, och metoden `collision` ligger i `Entity`.[^entity]
 
 ## Rita text på spelplanen
 
@@ -116,7 +116,7 @@ private static Font loadFont() throws IOException, FontFormatException {
 }
 ```
 
-Skapa ett `TxtContainer`-objekt, till exempel med texten `"Rymdpatrull"`, positionen `(10, 32)`, typsnittet och `Color.GREEN`. Vid rendering kan du använda en lista av typen `Drawable` för både text och spelfigurer. Ett annat sätt är att rita dem i två pass med spelbibliotekets bakre buffert. Spara textobjektet i fältet `message` och använd samma `spriteList` som i uppgifterna för moment 6.
+Skapa ett `TxtContainer`-objekt, till exempel med texten `"Rymdpatrull"`, positionen `(10, 32)`, typsnittet och `Color.GREEN`. Vid rendering kan du använda en lista av typen `Drawable` för både text och spelfigurer. Ett annat sätt är att rita dem i två pass med spelbibliotekets bakre buffert. Spara textobjektet i fältet `message` och använd samma `spriteList` som i uppgifterna för [moment 6](../06-spelprogrammering-del-2/README.md).
 
 ```java
 private void render() {

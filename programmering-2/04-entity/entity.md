@@ -20,7 +20,7 @@ Bygg vidare på spelet från [Spelprogrammering del 1](../02-spelprogrammering-d
 
 ## Förbered projektet
 
-Kopiera spelprojektet från moment 2 och ge kopian ett nytt namn. Behåll spelbiblioteket och bildresurserna. Kör kopian innan du börjar så att du kan jämföra beteendet efter ändringen.
+Kopiera spelprojektet från [moment 2](../02-spelprogrammering-del-1/README.md) och ge kopian ett nytt namn. Behåll spelbiblioteket och bildresurserna. Kör kopian innan du börjar så att du kan jämföra beteendet efter ändringen.
 
 ## Skapa klassen Entity
 
@@ -38,7 +38,7 @@ Implementera `draw(Graphics2D g)` och märk metoden med `@Override`. Anropa `g.d
 
 ## Använd Entity i spelet
 
-Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `entity` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt inläsningen av spelarens bild i `loadImages` med följande kod. Behåll metodens övriga kod, till exempel bakgrundsbilden från [uppgift 3](../02-spelprogrammering-del-1/uppgifter.md#uppgift-3) i moment 2. Lägg till importerna bland klassens andra importer.[^bild]
+Byt typen på fältet `player` i `Game.java` till `Entity`. Lägg projektets `playerImg.png` i undermappen `entity` i resursmappen. Då skiljer sig sökvägen från den bild med samma namn som redan finns i spelbiblioteket. Ersätt inläsningen av spelarens bild i `loadImages` med följande kod. Behåll metodens övriga kod, till exempel bakgrundsbilden från [uppgift 3](../02-spelprogrammering-del-1/uppgifter.md#uppgift-3) i [moment 2](../02-spelprogrammering-del-1/README.md). Lägg till importerna bland klassens andra importer.[^bild]
 
 ```java
 import java.awt.Image;

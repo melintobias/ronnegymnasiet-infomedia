@@ -22,7 +22,7 @@ Utgå från [genomgången](diagramteknik-och-generiska-klasser.md). Redovisa teo
 
 1. Vad står UML för, och vad visar ett klassdiagram?
 2. Beskriv generalisering, association, delad aggregation och komposition. Förklara symbolerna du använder.
-3. Rita ett klassdiagram över klasserna i figuren.[^canvas] Utgå från spelprojektet i moment 6 och förklara varför du valt varje relation.
+3. Rita ett klassdiagram över klasserna i figuren.[^canvas] Utgå från spelprojektet i [moment 6](../06-spelprogrammering-del-2/README.md) och förklara varför du valt varje relation.
 4. Vad är en generisk klass? Ge ett exempel och förklara vad klassens typparameter används till.
 
 ```mermaid

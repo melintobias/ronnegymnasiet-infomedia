@@ -21,7 +21,7 @@ Bygg ett första exempel med ett rymdskepp som du styr i sidled. Du delar upp ko
 ## Starta exemplet
 
 1. Använd ett Java-projekt med spelbiblioteket 💻 [se.egy.graphics.v7.6.4.jar](https://data.egyweb.se/graphics/se.egy.graphics.v7.6.4.jar). Se [moment 2](../02-spelprogrammering-del-1/spelprogrammering.md) för hur du lägger till biblioteket.
-2. Lägg 💻 [Entity.java](kod/rymdskepp/Entity.java), 💻 [ShipEntity.java](kod/rymdskepp/ShipEntity.java) och 💻 [GameMain.java](kod/rymdskepp/GameMain.java) i samma källkodsmapp. Byt ut motsvarande klasser om du använder en kopia av projektet från moment 5.
+2. Lägg 💻 [Entity.java](kod/rymdskepp/Entity.java), 💻 [ShipEntity.java](kod/rymdskepp/ShipEntity.java) och 💻 [GameMain.java](kod/rymdskepp/GameMain.java) i samma källkodsmapp. Byt ut motsvarande klasser om du använder en kopia av projektet från [moment 5](../05-objektorienterad-programmering-del-2/README.md).
 3. Lägg 💻 [ship.png](../02-spelprogrammering-del-1/kod/graphics/ship.png) i undermappen `spel2` i projektets resursmapp. Bilden ska ligga på klassökvägen under `/spel2/ship.png`.
 4. Kör `GameMain` och använd vänster- och högerpilen för att flytta skeppet. Tryck Esc för att avsluta.
 

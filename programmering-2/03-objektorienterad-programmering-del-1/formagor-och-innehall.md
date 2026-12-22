@@ -16,17 +16,17 @@ licens: CC-BY-NC-SA-4.0
 
 # Förmågor och innehåll i objektorienterad programmering
 
-Bedömningsstödet gäller moment 3 och 5. Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
+Bedömningsstödet gäller moment 3 och [5](../05-objektorienterad-programmering-del-2/README.md). Kursens betygskriterier finns i 🌐 [Skolverkets ämnesplan för programmering](https://syllabuswebb.skolverket.se/subject/PROG/1/pdf#page=3).
 
 ## Förmågor
 
 - Förklara hur klasser, objekt, konstruktorer och gränssnitt används i ett program.
 - Utgå från ett problem, strukturera lösningen i klasser och välj tydliga namn för fält och metoder.
 - Använd åtkomstmodifierare och åtkomstmetoder för att styra hur andra delar av programmet läser och ändrar ett objekts tillstånd.
-- Använd polymorfism för att hantera olika typer av objekt via ett gemensamt gränssnitt. I moment 5 arbetar du även med arv och abstrakta klasser.
+- Använd polymorfism för att hantera olika typer av objekt via ett gemensamt gränssnitt. I [moment 5](../05-objektorienterad-programmering-del-2/README.md) arbetar du även med arv och abstrakta klasser.
 - Jämför det objektorienterade paradigmet med andra programmeringsparadigm och motivera vilket som passar ett visst problem.
 - Följ en kodstandard, granska kod och dela upp den så att den går att testa.
-- Dokumentera metodernas användning med Javadoc. Testa beräkningar mot förväntade resultat, i moment 5 med enhetstester, och felsök syntaxfel, exekveringsfel och logiska fel systematiskt.
+- Dokumentera metodernas användning med Javadoc. Testa beräkningar mot förväntade resultat, i [moment 5](../05-objektorienterad-programmering-del-2/README.md) med enhetstester, och felsök syntaxfel, exekveringsfel och logiska fel systematiskt.
 
 ## Centralt innehåll
 
