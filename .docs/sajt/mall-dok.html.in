@@ -147,13 +147,13 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .chk{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none}
 .side summary>:is(.chk,.cnt){flex:none;display:grid;place-items:center;padding:0;font-weight:600}
 .cnt{font:600 11px ui-monospace,monospace;color:var(--muted)}
-.ring{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);background:conic-gradient(var(--accent) calc(var(--f,0)*1turn),transparent 0);color:var(--bg);transition:opacity .15s,border-color .15s}
-.chk[aria-pressed=false] .ring{opacity:.35}
-:is(.doc,summary):hover .ring,.chk:focus-visible .ring{opacity:1}
-:is(.chk,.mark-done):hover .ring,:not([aria-pressed=false])>.ring{border-color:var(--accent)}
-[aria-pressed=true]>.ring{background:var(--accent)}
-.ring svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
-[aria-pressed=true]>.ring svg{visibility:visible}
+.bock{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);background:conic-gradient(var(--accent) calc(var(--f,0)*1turn),transparent 0);color:var(--bg);transition:opacity .15s,border-color .15s}
+.chk[aria-pressed=false] .bock{opacity:.35}
+:is(.doc,summary):hover .bock,.chk:focus-visible .bock{opacity:1}
+:is(.chk,.mark-done):hover .bock,:not([aria-pressed=false])>.bock{border-color:var(--accent)}
+[aria-pressed=true]>.bock{background:var(--accent)}
+.bock svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+[aria-pressed=true]>.bock svg{visibility:visible}
 .toc{padding:28px 16px;font-size:13px}
 .toc h4{margin:0 0 8px}
 .toc a{display:block;padding:3px 0 3px 10px;border-left:2px solid var(--line);color:var(--muted)}
@@ -569,7 +569,7 @@ let done=new Set()
 try{done=new Set(JSON.parse(localStorage.getItem('klara'))||[])}catch{}
 const countable=p=>!/(^|\/)README\.md$/.test(p)
 const under=d=>folder(d)?docs.filter(p=>p.startsWith(d)&&countable(p)):[d]
-const ring='<i class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>'
+const ring='<i class="bock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>'
 const check=(path,label,attrs='')=>`<button type="button" class="chk" data-mark="${esc(path)}" aria-label="${esc(label)}"${attrs}>${ring}</button>`
 function updateMarks(){
  const count=p=>{const list=under(p);return [list.filter(x=>done.has(x)).length,list.length]}
