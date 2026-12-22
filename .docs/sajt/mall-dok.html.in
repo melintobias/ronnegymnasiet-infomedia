@@ -140,14 +140,32 @@ article pre{background:var(--code);padding:14px 16px;overflow:auto}
 article pre code{background:none;padding:0}
 .copy{position:absolute;right:8px;top:8px;font-size:12px;padding:3px 9px;border:var(--edge);border-radius:6px;background:var(--bg);color:var(--muted);opacity:.75}
 .copy:hover{opacity:1}
-:is(article,.commit-body) :where(blockquote,.note,.tip,.important,.warning,.caution){margin:16px 0;padding:8px 16px;border-left:4px solid var(--a);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--a) 7%,var(--bg))}
-:is(article,.commit-body) blockquote{--a:var(--accent);background:var(--soft)}
+:is(article,.commit-body) blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;background:var(--soft)}
+/* Rutor. Ikonen läggs till i renderDoc och står i en egen spalt till vänster om rubrik och text. */
+:is(article,.commit-body) :where(.note,.tip,.important,.warning,.caution){position:relative;margin:16px 0;padding:10px 16px 10px 56px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);border-radius:12px;background:color-mix(in srgb,var(--a) 8%,var(--bg))}
 .note{--a:#0969da}.tip{--a:#1a7f37}.important{--a:#8250df}.warning{--a:#9a6700}.caution{--a:#cf222e}
 .dark{
  .note{--a:#4493f8}.tip{--a:#3fb950}.important{--a:#ab7df8}.warning{--a:#d29922}.caution{--a:#f85149}
 }
-:is(article,.commit-body) .title p{margin:4px 0;font-weight:700;color:var(--a)}
+.ic{position:absolute;left:13px;top:11px;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+:is(.ic,.sol summary) svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(article,.commit-body) .title p{margin:4px 0 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--a)}
+:is(article,.commit-body) .title+*{margin-top:6px}
 :is(article,.commit-body) :is(.note,.tip,.important,.warning,.caution)>:last-child{margin-bottom:4px}
+.commit-body :is(.note,.tip,.important,.warning,.caution){padding:8px 12px 8px 46px}
+.commit-body .ic{left:9px;top:9px;width:26px;height:26px}
+/* Utfällbara avsnitt, till exempel lösningsförslag. */
+article details{margin:16px 0;border:var(--edge);border-radius:12px;overflow:hidden}
+article summary{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--soft);font-weight:600;cursor:pointer;list-style:none}
+article summary::-webkit-details-marker{display:none}
+article summary::after{content:"";flex:none;width:.6em;height:.6em;margin-left:auto;background:var(--muted);clip-path:polygon(0 19%,100% 19%,50% 81%);transition:transform .2s}
+article details[open]>summary::after{transform:rotate(180deg)}
+article details[open]>summary{border-bottom:var(--edge)}
+article details>:not(summary){margin-inline:16px}
+.sol summary small{font-weight:500;color:var(--muted);white-space:nowrap}
+.sol summary svg{color:var(--accent)}
+.sol[open] .closed,.sol:not([open]) .opened{display:none}
+@media(prefers-reduced-motion:reduce){article summary::after{transition:none}}
 .footnotes{font-size:14px;color:var(--muted);border-top:var(--edge);margin-top:40px}
 .footnotes hr{display:none}
 .diagram{margin:20px 0;padding:18px;background:var(--soft);overflow-x:auto;text-align:center}
@@ -296,6 +314,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
  article :is(h1,h2,h3):has(>.anchor){padding-left:32px}
  .anchor{right:auto;left:-12px;top:calc(.5lh - 22px);width:44px;height:44px;margin:0}
  .diagram{padding:12px}
+ article summary{min-height:44px}
  .diagram svg{min-width:calc(var(--w,0)*.75px)}
  .pager{grid-template-columns:minmax(0,1fr)}
  .pager .next{grid-column:1}
@@ -534,6 +553,15 @@ async function diagrams(el){
   }
  }
 }
+const icon=svg=>`<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>`
+// Rutornas rubriker och ikoner. Pandoc gör om GitHubs [!NOTE] och liknande till div.note och så vidare.
+const alerts={
+ note:['Obs','<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>'],
+ tip:['Tips','<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'],
+ important:['Viktigt','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/>'],
+ warning:['Varning','<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>'],
+ caution:['Försiktigt','<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/>']
+}
 function renderDoc(p){
  const el=create('article')
  el.innerHTML=D[p].html.replaceAll('\r','')
@@ -555,8 +583,15 @@ function renderDoc(p){
  target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}<span>${[people(D[p].personer),license(D[p].licens)].filter(Boolean).join(' · ')}</span></div>`)
  app.innerHTML=`<div class="doc-top">${crumbs(p)}${changed(D[p].changed)}</div>`
  app.append(el)
- const alerts={note:'Obs',tip:'Tips',important:'Viktigt',warning:'Varning',caution:'Försiktigt'}
- for(const [k,n] of Object.entries(alerts)) for(const t of all(`div.${k}>div.title>p`,app)) t.textContent=n
+ for(const [k,[n,svg]] of Object.entries(alerts)) for(const t of all(`div.${k}>div.title>p`,app)){
+  t.textContent=n
+  t.parentNode.insertAdjacentHTML('beforebegin',`<span class="ic" aria-hidden="true">${icon(svg)}</span>`)
+ }
+ // Ett utfällbart avsnitt med rubriken Lösningsförslag är dolt tills eleven fäller ut det.
+ for(const s of all('details>summary:first-child',el)) if(s.textContent.trim()==='Lösningsförslag'){
+  s.parentNode.classList.add('sol')
+  s.innerHTML=icon('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>')+'<span class="closed">Visa lösningsförslag <small>· försök själv först</small></span><span class="opened">Dölj lösningsförslag</span>'
+ }
  diagrams(el)
  const seq=sidebar(p), i=seq.indexOf(p)
  function step(path,next){
