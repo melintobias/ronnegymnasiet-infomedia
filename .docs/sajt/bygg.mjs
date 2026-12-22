@@ -96,6 +96,8 @@ const TYPSNITT='/* OpenDyslexic, Copyright (c) 2012-2019 Abbie Gonzalez, Reserve
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c')
 const parts={
   IKON:'data:image/svg+xml;base64,'+readFileSync('.docs/sajt/ikon.svg','base64'),
+  // Sidhuvudet visar samma märke som ikonen, men färgas med sidans tema i stället för systemets.
+  MARKE:read('.docs/sajt/ikon.svg').match(/<path[^>]*\/>/)[0],
   MERMAID, HLJS:js+ps+nginx, TYPSNITT,
   HLJSCSS:light+'\n.dark{\n'+dark+'}\n',
   DATA:'const D='+json(docs)+', images='+json(images)+', commits='+json(commits)+';\n'

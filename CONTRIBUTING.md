@@ -257,7 +257,7 @@ På varje dokumentsida visas datum och tid för senaste ändring till höger om 
 
 Testa beräkningen av ändringsdatum och HTML för commitmeddelanden med `node --test .docs/sajt/historik.test.mjs .docs/sajt/commit.test.mjs` när de ändras.
 
-Webbplatsens ikon, [`ikon.svg`](.docs/sajt/ikon.svg), är EGY-märket från [egyweb.se](https://egyweb.se/). Den används med tillstånd och omfattas inte av [dokumentens licenser](#licenser). Bygget bäddar in den i sidan.
+Webbplatsens ikon, [`ikon.svg`](.docs/sajt/ikon.svg), är EGY-märket från [egyweb.se](https://egyweb.se/). Den är färgad i webbplatsens accentfärg, används med tillstånd och omfattas inte av [dokumentens licenser](#licenser). Bygget bäddar in den i sidan, både som ikon i webbläsarens flik och till höger om sidtiteln. I sidhuvudet följer märket det valda temat.
 
 ### Förhandsgranska lokalt
 

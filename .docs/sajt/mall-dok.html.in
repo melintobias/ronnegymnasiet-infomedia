@@ -61,7 +61,8 @@ header,article h2,#hits a,.weeks,.lane{border-bottom:var(--edge)}
 
 /* Sidhuvud och sökning */
 header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;background:var(--bg)}
-.brand{font-weight:700;font-size:18px;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;font-weight:700;font-size:18px;white-space:nowrap}
+.brand svg{height:20px;width:auto;margin-left:8px;fill:var(--accent)}
 .brand span,.tabs a.on b,.btn:hover,.btn.ghost,.toc a.on{color:var(--accent)}
 .tabs{gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 .tabs a{display:inline-flex;align-items:baseline;gap:3px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;border:1px solid transparent;transition:color .15s,background .15s,border-color .15s}
@@ -470,7 +471,7 @@ a.due:hover span{text-decoration:underline}
 <style>/*HLJSCSS*/
 .hljs{background:transparent!important;padding:0!important}</style>
 <body>
-<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="reading-set"><button type="button" class="aa" aria-label="Läsinställningar" title="Läsinställningar" aria-expanded="false" aria-controls="lasning">Aa</button><div class="reading" id="lasning" role="group" aria-label="Läsinställningar" hidden></div></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="progress" aria-hidden="true"></div></header>
+<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span><svg viewBox="0 -45.5 454 454" aria-hidden="true">/*MARKE*/</svg></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="reading-set"><button type="button" class="aa" aria-label="Läsinställningar" title="Läsinställningar" aria-expanded="false" aria-controls="lasning">Aa</button><div class="reading" id="lasning" role="group" aria-label="Läsinställningar" hidden></div></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="progress" aria-hidden="true"></div></header>
 <div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
 <div class="toast" role="status"></div>
 <script>/*MERMAID*/</script>
