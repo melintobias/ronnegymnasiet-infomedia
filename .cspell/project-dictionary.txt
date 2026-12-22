@@ -167,6 +167,7 @@ literaler
 loopa
 loopade
 läsframsteg
+läshistorik
 låsfiler
 Lucidchart
 läsinställningar
