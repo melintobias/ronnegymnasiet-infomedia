@@ -31,7 +31,7 @@ Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. D
 
 ## Praktiska uppgifter
 
-Fortsätt i samma projektmapp som i moment 3 och 4. Databaserna sparas i projektets mapp `db` och följer inte med till en ny kopia av docker-lemp-v-2.x.
+Fortsätt i samma projektmapp som i [moment 3](../03-mallar-och-sessioner/README.md) och [4](../04-sakerhet/README.md). Databaserna sparas i projektets mapp `db` och följer inte med till en ny kopia av docker-lemp-v-2.x.
 
 ### Uppgift 1
 

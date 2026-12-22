@@ -18,7 +18,7 @@ licens: CC-BY-NC-SA-4.0
 
 ## Betyg E–D
 
-**Krävs för betygen E och D.** Redovisa uppgifterna i moment 3, 5 och 6 muntligt:
+**Krävs för betygen E och D.** Redovisa uppgifterna i [moment 3](../03-mallar-och-sessioner/README.md), [5](../05-databashantering/README.md) och [6](../06-nodejs-och-mariadb/README.md) muntligt:
 
 - [Moment 3: Mallar, sessioner och filhantering](../03-mallar-och-sessioner/README.md)
 - [Moment 5: Databashantering](../05-databashantering/README.md)
@@ -32,7 +32,7 @@ Berätta vid redovisningen också hur du har arbetat med uppgifterna:
 
 [Projektarbete](projektarbete.md) hjälper dig att förbereda dig. Du behöver inte lämna in något extra. Redovisningen görs innan slutprojektet börjar.
 
-För betygen E och D ska även uppgifterna i moment 2 och 4 vara klara och redovisade. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. De övriga momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
+För betygen E och D ska även uppgifterna i [moment 2](../02-mer-om-nodejs/README.md) och [4](../04-sakerhet/README.md) vara klara och redovisade. Lämna in teorisvaren och redovisa de praktiska uppgifterna enligt lärarens instruktioner. De övriga momenten ska också vara klara, och du ska ha godkänt på provet i SQL.
 
 **Krävs för betygen C, B och A.** Gör slutprojektet nedan. Du kan också göra det för att visa dina kunskaper i ett sammanhållet projekt. Uppgifter märkta **C-nivå** eller **A-nivå** ger möjlighet att visa kunnande på motsvarande betygsnivå. Uppgifter märkta ⭐ **Fördjupning** är frivilliga.
 
@@ -51,7 +51,7 @@ PORT=127.0.0.1:80
 PMA_PORT=127.0.0.1:8080
 ```
 
-Mallen har redan en `egytalkModel.js`, och filen med databasanslutningen heter `db.js`. Ersätt inte mallens modell med din från moment 6. Ersätt mallens motsvarande funktioner med dina egna, en i taget. Lägg bara till en funktion om den saknas, till exempel `deletePost`. Behåll mallens `import`-rader.
+Mallen har redan en `egytalkModel.js`, och filen med databasanslutningen heter `db.js`. Ersätt inte mallens modell med din från [moment 6](../06-nodejs-och-mariadb/README.md). Ersätt mallens motsvarande funktioner med dina egna, en i taget. Lägg bara till en funktion om den saknas, till exempel `deletePost`. Behåll mallens `import`-rader.
 
 ### Det här ska ingå
 

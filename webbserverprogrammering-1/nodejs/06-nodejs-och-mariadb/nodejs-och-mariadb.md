@@ -37,7 +37,7 @@ Du kommer att
 - skapa REST API:er som svarar med JSON
 - dela upp koden enligt MVC.
 
-Exemplen fungerar med både 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) och grundmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Fortsätt i projektmappen från moment 5, så att databaserna och databasanvändarna finns kvar. Den här mappstrukturen rekommenderas:
+Exemplen fungerar med både 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall) och grundmallen 💻 [docker-node-mysql-basic](https://github.com/ByHe/docker-node-mysql-basic). Fortsätt i projektmappen från [moment 5](../05-databashantering/README.md), så att databaserna och databasanvändarna finns kvar. Den här mappstrukturen rekommenderas:
 
 | Fil eller mapp | Ansvar |
 |---|---|
@@ -104,7 +104,7 @@ Tänk på det här:
 
 Exemplet hämtar alla länder i Europa som börjar på S, sorterade efter namn. Bara landets namn och antal invånare visas.
 
-Har du redan en `server.js` från moment 3 och 4 behåller du den. Lägg till importen av `pool`, raden med `express.json()` om den saknas och routen `/countries`. Exemplet visar en hel fil, så att du ser var delarna ska stå. Varje import, `const app` och inställning får bara finnas en gång i filen.
+Har du redan en `server.js` från [moment 3](../03-mallar-och-sessioner/README.md) och [4](../04-sakerhet/README.md) behåller du den. Lägg till importen av `pool`, raden med `express.json()` om den saknas och routen `/countries`. Exemplet visar en hel fil, så att du ser var delarna ska stå. Varje import, `const app` och inställning får bara finnas en gång i filen.
 
 **www/server.js**
 
@@ -289,7 +289,7 @@ De följande exemplen har SQL-frågorna direkt i `server.js` för att vara korta
 
 ### Lägga till data i en tabell
 
-Nu använder du databasen `egytalk` från moment 5. Skapa en användare `egytalk` med rättigheter till databasen, på samma sätt som användaren `world`. Lägg anslutningen i en egen modul, så att sidorna som använder `world` fortsätter att fungera. Om du i stället skapar ett nytt projekt för EGY Talk behöver du exportera `egytalk` från det gamla projektet, skapa en tom databas med samma namn och kollationeringen `utf8mb4_swedish_ci` i det nya projektet och importera databasen där. Installera sedan bcrypt i containern med `docker compose exec node-server npm install bcrypt` från projektmappen.
+Nu använder du databasen `egytalk` från [moment 5](../05-databashantering/README.md). Skapa en användare `egytalk` med rättigheter till databasen, på samma sätt som användaren `world`. Lägg anslutningen i en egen modul, så att sidorna som använder `world` fortsätter att fungera. Om du i stället skapar ett nytt projekt för EGY Talk behöver du exportera `egytalk` från det gamla projektet, skapa en tom databas med samma namn och kollationeringen `utf8mb4_swedish_ci` i det nya projektet och importera databasen där. Installera sedan bcrypt i containern med `docker compose exec node-server npm install bcrypt` från projektmappen.
 
 **www/models/egytalkDb.js**
 
@@ -314,7 +314,7 @@ När en ny användare registreras i tabellen `user` händer två saker:
 
 💻 [bcrypt](https://github.com/kelektiv/node.bcrypt.js) ignorerar den del av lösenordet som kommer efter 72 byte. Därför kontrollerar vi längden med `Buffer.byteLength()` både vid registrering och vid inloggning. Ett tecken kan ta flera byte i UTF-8.
 
-Du ska redovisa moment 3 och 4 senare, så spara en commit eller en kopia av projektmappen innan du fortsätter. Har du gjort uppgift 6 i moment 3 finns `/register` redan. Ta då bort routerna `GET /register` och `POST /register` ur `server.js` och ersätt `register.ejs`. Annars är det de gamla routerna som svarar, och användaren sparas i JSON-filen i stället för i databasen.
+Du ska redovisa [moment 3](../03-mallar-och-sessioner/README.md) och [4](../04-sakerhet/README.md) senare, så spara en commit eller en kopia av projektmappen innan du fortsätter. Har du gjort uppgift 6 i [moment 3](../03-mallar-och-sessioner/README.md) finns `/register` redan. Ta då bort routerna `GET /register` och `POST /register` ur `server.js` och ersätt `register.ejs`. Annars är det de gamla routerna som svarar, och användaren sparas i JSON-filen i stället för i databasen.
 
 **www/views/register.ejs**
 
@@ -395,7 +395,7 @@ Lägg `import`-raderna överst i `server.js`, tillsammans med de andra. Hoppa ö
 
 ### Sessioner och startsida
 
-Startsidan och inloggningen ersätter dem som du byggde i moment 3 och 4. Ta bort routerna `GET /`, `GET /login`, `POST /login` och `/logout` ur `server.js`. Annars är det de gamla som svarar. Klotterplanket och övriga sidor kan ligga kvar. Finns importen av `express-session` och `app.use(session(…))` redan i filen behåller du dem och hoppar över motsvarande rader nedan.
+Startsidan och inloggningen ersätter dem som du byggde i [moment 3](../03-mallar-och-sessioner/README.md) och [4](../04-sakerhet/README.md). Ta bort routerna `GET /`, `GET /login`, `POST /login` och `/logout` ur `server.js`. Annars är det de gamla som svarar. Klotterplanket och övriga sidor kan ligga kvar. Finns importen av `express-session` och `app.use(session(…))` redan i filen behåller du dem och hoppar över motsvarande rader nedan.
 
 Börja med att slå på sessioner och skapa en startsida (`/`). Den visar olika innehåll beroende på om användaren är inloggad, alltså om `req.session.uid` finns.
 
@@ -454,7 +454,7 @@ Inställningarna för sessionscookien är desamma som i [moment 4](../04-sakerhe
 
 Vid inloggning hämtar servern användaren i tabellen `user` med hjälp av `username`. `bcrypt.compare()` jämför det inskrivna lösenordet med hashen i databasen. Om de stämmer skapar `req.session.regenerate()` ett nytt sessions-id, som skydd mot sessionsfixering (_session fixation_). Därefter sparas användarens uppgifter i sessionen.
 
-Ersätt innehållet i `login.ejs` från moment 3 med det här:
+Ersätt innehållet i `login.ejs` från [moment 3](../03-mallar-och-sessioner/README.md) med det här:
 
 **www/views/login.ejs**
 
@@ -518,7 +518,7 @@ app.post('/logout', (req, res) => {
 
 `toText()` och `typeof` behövs om någon skickar anropet utan formuläret. mysql2 godtar inte `undefined` som värde, och `bcrypt.compare()` kräver text. Felen skulle krascha servern.[^async]
 
-Klotterplanket och de andra sidorna från moment 3 och 4 läser `req.session.inloggad` och `req.session.user`. Har du kvar sådana sidor lägger du till de här raderna efter `req.session.name` i `POST /login`. Annars räknas användaren som utloggad på de sidorna:
+Klotterplanket och de andra sidorna från [moment 3](../03-mallar-och-sessioner/README.md) och [4](../04-sakerhet/README.md) läser `req.session.inloggad` och `req.session.user`. Har du kvar sådana sidor lägger du till de här raderna efter `req.session.name` i `POST /login`. Annars räknas användaren som utloggad på de sidorna:
 
 ```js
 req.session.inloggad = true;

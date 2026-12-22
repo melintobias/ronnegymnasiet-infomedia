@@ -72,7 +72,7 @@ Utgå från uppgift 5.
 - Kontrollera inloggningen mot användarna i filen.
 - Spara lösenorden som hashar med `password_hash()` och kontrollera dem med `password_verify()`.
 
-Använd det du lärde dig om klasser och filer i [Klasser och objekt](../02-mer-om-php/mer-om-php.md#klasser-och-objekt) i moment 2.
+Använd det du lärde dig om klasser och filer i [Klasser och objekt](../02-mer-om-php/mer-om-php.md#klasser-och-objekt) i [moment 2](../02-mer-om-php/README.md).
 
 ## Läs mer
 

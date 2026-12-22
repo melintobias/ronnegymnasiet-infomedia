@@ -17,13 +17,13 @@ Webbroten är `www/public`. Mapparna `inc` och `model` ligger utanför webbroten
 
 ## Filer
 
-- `www/public/index.php` är startsidan. Den visar registreringsformuläret för den som inte är inloggad. Inloggningssidan, till exempel `login.php`, skapar du själv och länkar till från knappen **Logga in**. Anropa `auth()` i `www/public/controller/ctrlFunctions.php` på sidan. Filen `login.php` från moment 6 fungerar inte oförändrad, eftersom mallen läser `$_SESSION['firstname']` och `$_SESSION['surname']` i stället för `$_SESSION['name']`.
+- `www/public/index.php` är startsidan. Den visar registreringsformuläret för den som inte är inloggad. Inloggningssidan, till exempel `login.php`, skapar du själv och länkar till från knappen **Logga in**. Anropa `auth()` i `www/public/controller/ctrlFunctions.php` på sidan. Filen `login.php` från [moment 6](../../../06-php-och-mysql/README.md) fungerar inte oförändrad, eftersom mallen läser `$_SESSION['firstname']` och `$_SESSION['surname']` i stället för `$_SESSION['name']`.
 - `www/public/flow/index.php` ska visa flödet för den som är inloggad.
 - `www/public/controller/ctrlFunctions.php` har funktioner för inloggning, inlägg och utloggning.
 - `www/inc/` har sidhuvud, meny, sidfot, registreringsformulär och en databasanslutning.
 - `www/inc/session.php` startar sessionen med skydd för sessionscookien. Läs in den överst på varje sida som använder sessionen.
 - `www/model/dbFunctions.php` hämtar data med funktioner.
-- `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet. Metoden som kontrollerar inloggningen heter `getUser()` här och `auth()` i moment 6. Tänk på det om du återanvänder `api/auth.php`, och spara även `firstname` och `surname` i sessionen.
+- `www/model/DbEgyTalk.php` gör samma sak med en klass. Välj det ena eller det andra sättet. Metoden som kontrollerar inloggningen heter `getUser()` här och `auth()` i [moment 6](../../../06-php-och-mysql/README.md). Tänk på det om du återanvänder `api/auth.php`, och spara även `firstname` och `surname` i sessionen.
 - `www/public/css/` och `www/public/images/` ger sidan dess utseende. `style.css` är kompilerad från `style.scss`.
 
 ## Ändringar från originalet

@@ -35,9 +35,9 @@ Planeringen gäller TE3INF läsåret 2026–2027. Följ kolumnen för ditt spår
 | 04–07 | **[Moment 7 · Slutprojekt](php/07-slutprojekt/README.md)**<br>Krävs för betygen C, B och A.<br>[Projektarbete](php/07-slutprojekt/projektarbete.md)<br>[Uppgift att redovisa](php/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](php/07-slutprojekt/formagor-och-innehall.md)<br>Vecka 04: projektplan<br>Vecka 04–06: kodning och testning<br>Vecka 07: driftsättning, utvärdering och redovisning<br>💻 [Startmall för EGY Talk](php/07-slutprojekt/kod/egytalk-template/README.md) | **[Moment 7 · Slutprojekt](nodejs/07-slutprojekt/README.md)**<br>Krävs för betygen C, B och A.<br>[Projektarbete](nodejs/07-slutprojekt/projektarbete.md)<br>[Slutprojekt](nodejs/07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](nodejs/07-slutprojekt/formagor-och-innehall.md)<br>Vecka 04: projektplan<br>Vecka 04–06: kodning och testning<br>Vecka 07: driftsättning, utvärdering och redovisning<br>💻 [Mall till EGY Talk](https://github.com/ByHe/egytalk-templet-nodejs) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* | *Sportlov* |  |
 
-Efter moment 7 går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
+Efter [moment 7](php/07-slutprojekt/README.md) går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
 
-De valfria fördjupningarna i moment 6 tar upp REST API:er, MongoDB och autentisering med JWT och kräver inte Node.js- eller Python-spåret.
+De valfria fördjupningarna i [moment 6](php/06-php-och-mysql/README.md) tar upp REST API:er, MongoDB och autentisering med JWT och kräver inte Node.js- eller Python-spåret.
 
 ## Läs mer
 

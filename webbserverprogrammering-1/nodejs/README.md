@@ -34,8 +34,8 @@ Planeringen gäller TE3INF läsåret 2026–2027. Planeringen med PHP finns i [k
 | 04–07 | **[Moment 7 · Slutprojekt](07-slutprojekt/README.md)**<br>Krävs för betygen C, B och A.<br>[Projektarbete](07-slutprojekt/projektarbete.md)<br>[Slutprojekt](07-slutprojekt/slutprojekt.md)<br>[Förmågor och innehåll](07-slutprojekt/formagor-och-innehall.md)<br>Vecka 04: projektplan<br>Vecka 04–06: kodning och testning<br>Vecka 07: driftsättning, utvärdering och redovisning<br>💻 [Mall till EGY Talk](https://github.com/ByHe/egytalk-templet-nodejs) | 🎞️ [Genomgång av EGY Talk](https://youtu.be/3r5v6fdEQ7w) |
 | 08 | *Sportlov* |  |
 
-Efter moment 7 går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
+Efter [moment 7](07-slutprojekt/README.md) går du vidare till [moment 5 i Webbutveckling 2 – SvelteKit och API](../../webbutveckling-2/05-sveltekit-api/README.md). Där använder du det du har lärt dig i Webbserverprogrammering 1.
 
-Den valfria fördjupningen API med Express i moment 6 tar upp MongoDB och autentisering med JWT och cookie. Den börjar från grunden med npm och Express och kräver inte moment 0–5 med Node.js. Databasexemplen bygger på moment 5, [Databashantering med PHP](../php/05-databashantering/README.md) eller [Databashantering med Node.js](05-databashantering/README.md). Databaserna är desamma i båda.
+Den valfria fördjupningen API med Express i [moment 6](06-nodejs-och-mariadb/README.md) tar upp MongoDB och autentisering med JWT och cookie. Den börjar från grunden med npm och Express och kräver inte moment 0–5 med Node.js. Databasexemplen bygger på moment 5, [Databashantering med PHP](../php/05-databashantering/README.md) eller [Databashantering med Node.js](05-databashantering/README.md). Databaserna är desamma i båda.
 
 [^filmer-php]: Filmerna är desamma som i planeringen med PHP.

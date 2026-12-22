@@ -36,7 +36,7 @@ Du kommer att
 
 PHP ansluter till databasen med _PDO_ (_PHP Data Objects_). PDO fungerar på samma sätt med flera olika databashanterare. Byter du databashanterare behöver du därför bara ändra anslutningen och de SQL-frågor som är skrivna för just den gamla databashanteraren. PDO skyddar mot SQL-injektioner när du använder förberedda frågor med platshållare, som du lär dig nedan.[^pdo]
 
-Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren. Fortsätt i samma projektmapp som i moment 5, så att databaserna och databasanvändarna finns kvar.
+Exemplen utgår från mappstrukturen i 💻 [docker-lemp-v-2.x](https://github.com/ByHe/docker-lemp-v-2.x). Bara filerna i `public` kan nås från webbläsaren. Fortsätt i samma projektmapp som i [moment 5](../05-databashantering/README.md), så att databaserna och databasanvändarna finns kvar.
 
 ```mermaid
 flowchart LR
@@ -245,9 +245,9 @@ De följande exemplen har SQL-frågorna direkt i sidorna för att vara korta. L�
 
 ### Lägga till data i en tabell
 
-Nu byter du till databasen `egytalk` från moment 5. Säkerheten är avskalad så att du kan fokusera på databaskoden. På en riktig webbplats skyddar du också formulären mot CSRF; se [moment 4](../04-sakerhet/sakerhet.md#csrf-cross-site-request-forgery).
+Nu byter du till databasen `egytalk` från [moment 5](../05-databashantering/README.md). Säkerheten är avskalad så att du kan fokusera på databaskoden. På en riktig webbplats skyddar du också formulären mot CSRF; se [moment 4](../04-sakerhet/sakerhet.md#csrf-cross-site-request-forgery).
 
-Skapa en användare `egytalk` med rättigheter till databasen `egytalk`, på samma sätt som du skapade `world` i moment 5. Kopiera `db.inc.php` till `www/inc/egytalk.inc.php` och byt användare, lösenord och databas:
+Skapa en användare `egytalk` med rättigheter till databasen `egytalk`, på samma sätt som du skapade `world` i [moment 5](../05-databashantering/README.md). Kopiera `db.inc.php` till `www/inc/egytalk.inc.php` och byt användare, lösenord och databas:
 
 ```php
 const DB_USER = 'egytalk';
@@ -336,7 +336,7 @@ exit;
 
 Startsidan visar olika innehåll beroende på om besökaren är inloggad eller inte. Innehållet ligger i två filer i `www/inc`, som bara kan nås genom startsidan.
 
-Har du redan en `index.php` från moment 3 ersätter du den. Du ska redovisa momentet senare, så spara först en commit eller en kopia av projektmappen.
+Har du redan en `index.php` från [moment 3](../03-mallar-och-sessioner/README.md) ersätter du den. Du ska redovisa momentet senare, så spara först en commit eller en kopia av projektmappen.
 
 Sessionen startas i en egen fil, så att alla sidor får samma skydd för sessionscookien som i [moment 4](../04-sakerhet/sakerhet.md#sessionskapning).
 
@@ -434,9 +434,9 @@ if (is_string($_POST['username'] ?? null) && is_string($_POST['password'] ?? nul
 
 Här ligger formuläret i samma fil som koden som loggar in. Egentligen bör PHP-koden och formuläret separeras. Om inloggningen lyckas sparas tre sessionsvariabler med uppgifter om användaren, och besökaren skickas till `index.php`. Annars visas formuläret igen.
 
-Ta bort `logga-in.php` och `logga-ut.php` om du har dem kvar från moment 3. Annars går det fortfarande att logga in med det gamla kontot, som inte finns i databasen. Länka till `login.php` i stället för `logga-in.php`, och byt länkar till `logga-ut.php` mot utloggningsformuläret i `private.php` nedan. Har du gjort uppgift 6 i moment 3 tar du även bort registreringssidan och länkarna till den. Nya användare registreras med `addUserForm.html`.
+Ta bort `logga-in.php` och `logga-ut.php` om du har dem kvar från [moment 3](../03-mallar-och-sessioner/README.md). Annars går det fortfarande att logga in med det gamla kontot, som inte finns i databasen. Länka till `login.php` i stället för `logga-in.php`, och byt länkar till `logga-ut.php` mot utloggningsformuläret i `private.php` nedan. Har du gjort uppgift 6 i [moment 3](../03-mallar-och-sessioner/README.md) tar du även bort registreringssidan och länkarna till den. Nya användare registreras med `addUserForm.html`.
 
-Sidorna från moment 3 och 4 läser `$_SESSION['inloggad']` och `$_SESSION['user']`. Har du kvar sådana sidor, till exempel klotterplanket, lägger du till de här raderna efter `$_SESSION['name']` i `login.php`. Annars räknas användaren som utloggad på de sidorna:
+Sidorna från [moment 3](../03-mallar-och-sessioner/README.md) och [4](../04-sakerhet/README.md) läser `$_SESSION['inloggad']` och `$_SESSION['user']`. Har du kvar sådana sidor, till exempel klotterplanket, lägger du till de här raderna efter `$_SESSION['name']` i `login.php`. Annars räknas användaren som utloggad på de sidorna:
 
 ```php
 $_SESSION['inloggad'] = true;

@@ -75,7 +75,7 @@ I EJS kan du länka in återkommande delar av en webbsida med funktionen `includ
    - Starta Docker-miljön med `docker compose up -d`, vilket kan ta en stund första gången. Kontrollera att du når webbplatsen på servern från webbläsaren.
    - Om projektet använder en databas, ge applikationen ett eget databaskonto. Använd påhittade uppgifter så länge webbplatsen använder HTTP.
 
-   Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i moment 7.
+   Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i [moment 7](../07-slutprojekt/README.md).
 5. Skapa en utvecklingsgren med namnet `dev`:
 
    ```sh

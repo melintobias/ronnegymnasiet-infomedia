@@ -72,7 +72,7 @@ På en webbplats är innehållet i `header`, `footer` och `nav` ofta detsamma p�
 
    Starta sedan den anpassade miljön och kontrollera att din egen sida visas. Använd påhittade uppgifter i HTTP-övningen och HTTPS om du behöver använda riktiga inloggningsuppgifter. 📖 [PHP:s felinställningar](https://www.php.net/manual/en/errorfunc.configuration.php) och 📖 [Dockers portpublicering](https://docs.docker.com/engine/network/port-publishing/).
 
-   Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i moment 7.
+   Hur du stänger av felvisningen och anpassar miljön för produktion går vi igenom i [Driftsätt webbplatsen](../07-slutprojekt/projektarbete.md#driftsätt-webbplatsen) i [moment 7](../07-slutprojekt/README.md).
 4. Skapa grenen `dev` och pusha den till GitHub:
 
    ```sh

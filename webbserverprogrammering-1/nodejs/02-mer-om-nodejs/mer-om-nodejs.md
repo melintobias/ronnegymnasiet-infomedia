@@ -545,6 +545,6 @@ Fler filmer och länkar för momentet finns under [`Läs mer`](README.md#läs-me
 
 [^snedstreck]: Äldre kod tar ofta även bort omvända snedstreck (`\`). Det behövdes bara med PHP:s _magic quotes_, som lade till snedstreck före citattecken och togs bort i PHP 5.4. I vanlig text förstör det giltiga tecken. Se 📖 [PHP 5.4.0 Release Announcement](https://www.php.net/releases/5_4_0.php) och 🌐 [Magic quotes, Wikipedia](https://en.wikipedia.org/wiki/Magic_quotes).
 
-[^losenord]: Exemplen sparar lösenord i klartext för att visa hur objekt och filer fungerar. I riktiga applikationer sparas bara hashade lösenord. Det tas upp i moment 4.
+[^losenord]: Exemplen sparar lösenord i klartext för att visa hur objekt och filer fungerar. I riktiga applikationer sparas bara hashade lösenord. Det tas upp i [moment 4](../04-sakerhet/README.md).
 
 [^await]: Se 📖 [top-level `await` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#top_level_await).

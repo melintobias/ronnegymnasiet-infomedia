@@ -52,14 +52,14 @@ Bedömningsstödet kopplar [slutprojektet](slutprojekt.md) till Webbserverprogra
 
 | Betyg | Underlag | Det här visar du | Kriteriet |
 | --- | --- | --- | --- |
-| E och D | Den muntliga redovisningen av moment 3, 5 och 6 | Berätta hur du planerade uppgifterna, vad du ändrade på vägen, hur du testade lösningarna och vad du skulle förbättra. | E: ”med viss säkerhet” |
+| E och D | Den muntliga redovisningen av [moment 3](../03-mallar-och-sessioner/README.md), [5](../05-databashantering/README.md) och [6](../06-php-och-mysql/README.md) | Berätta hur du planerade uppgifterna, vad du ändrade på vägen, hur du testade lösningarna och vad du skulle förbättra. | E: ”med viss säkerhet” |
 | C, B och A | Slutprojektet | Visa projektplanen med uppföljning, testprotokollet, driftsättningen och utvärderingen, och motivera dina val. | C: ”med säkerhet”, A: ”med god säkerhet” |
 
 [Projektarbete](projektarbete.md) beskriver arbetssättet för alla betyg.
 
 ## Betygskriterier
 
-För betygen C, B och A bedöms projektarbetet genom slutprojektet. För E och D bedöms projektarbetet genom den muntliga redovisningen av moment 3, 5 och 6. För E och D ska du också redovisa moment 2 och 4. Moment 4 krävs för alla godkända betyg. Se [slutprojektet](slutprojekt.md) för samtliga krav. Kriterierna finns under rubriken `Betygskriterier` i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
+För betygen C, B och A bedöms projektarbetet genom slutprojektet. För E och D bedöms projektarbetet genom den muntliga redovisningen av [moment 3](../03-mallar-och-sessioner/README.md), [5](../05-databashantering/README.md) och [6](../06-php-och-mysql/README.md). För E och D ska du också redovisa [moment 2](../02-mer-om-php/README.md) och [4](../04-sakerhet/README.md). [Moment 4](../04-sakerhet/README.md) krävs för alla godkända betyg. Se [slutprojektet](slutprojekt.md) för samtliga krav. Kriterierna finns under rubriken `Betygskriterier` i 🌐 [Skolverkets ämnesplan för webbserverprogrammering](https://syllabuswebb.skolverket.se/subject/WEBS/1/pdf#page=3). Betygskriterierna gäller ämnet webbserverprogrammering som helhet. De beskriver hur utförligt du förklarar teknikerna, hur komplexa webbplatser du skapar enligt god praxis, hur säkert du planerar, genomför och utvärderar projekt och hur väl du identifierar och förebygger säkerhetsbrister.
 
 ## Läs mer
 

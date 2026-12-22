@@ -44,7 +44,7 @@ Skapa en enkel webbplats där besökaren kan lägga till användare i tabellen `
 
 ### Uppgift 4
 
-**C-nivå.** Utgå från en uppgift i moment 3 eller 4. Skapa en webbplats där olika användare kan logga in. Hämta användarna från tabellen `user` i databasen `egytalk`.
+**C-nivå.** Utgå från en uppgift i [moment 3](../03-mallar-och-sessioner/README.md) eller [4](../04-sakerhet/README.md). Skapa en webbplats där olika användare kan logga in. Hämta användarna från tabellen `user` i databasen `egytalk`.
 
 ## API:er med databasen world
 

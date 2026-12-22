@@ -98,7 +98,7 @@ Det här avsnittet blir tydligast på film. Se gärna filmerna i [momentets READ
 
 I projektmallen körs MariaDB i containern `mariadb` och webbverktyget phpMyAdmin i containern `pma`.
 
-- Fortsätt i projektmappen från moment 4, där bcrypt är installerat. Starta miljön med `docker compose up -d`.
+- Fortsätt i projektmappen från [moment 4](../04-sakerhet/README.md), där bcrypt är installerat. Starta miljön med `docker compose up -d`.
 - Öppna phpMyAdmin på `http://localhost:8080`. Logga in med användaren `root` och lösenordet från `DB_ROOT_PASSWORD` i `.env`, i kursen `12345`.[^pma-port]
 - Databasfilerna sparas i mappen `db/` i projektet. Därför följer databaserna med när du packar ihop projektmappen. Stoppa miljön med `docker compose down` innan du kopierar projektmappen.
 
@@ -180,7 +180,7 @@ ALTER TABLE post
 
 ## SQL med en tabell
 
-SQL (_Structured Query Language_) är ett standardiserat språk för att hämta och ändra data i en relationsdatabas. I moment 6 kör du SQL-frågorna från Node.js med paketet `mysql2/promise`. Först övar du i fliken **SQL** i phpMyAdmin.
+SQL (_Structured Query Language_) är ett standardiserat språk för att hämta och ändra data i en relationsdatabas. I [moment 6](../06-nodejs-och-mariadb/README.md) kör du SQL-frågorna från Node.js med paketet `mysql2/promise`. Först övar du i fliken **SQL** i phpMyAdmin.
 
 De fyra vanligaste satserna är
 

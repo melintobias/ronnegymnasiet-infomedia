@@ -101,7 +101,7 @@ app.use(session({
 }));
 ```
 
-Ersätt `POST /login` från moment 3 med följande route som ger användaren ett nytt sessions-id. I uppgift 1 heter hashen `adminHash`. Använd då det namnet i stället för `hashCode`. Har du gjort uppgift 6 i moment 3 behåller du kontrollen mot `users.json` och lägger bara till `req.session.regenerate()`. Annars kan de registrerade användarna inte logga in.
+Ersätt `POST /login` från [moment 3](../03-mallar-och-sessioner/README.md) med följande route som ger användaren ett nytt sessions-id. I uppgift 1 heter hashen `adminHash`. Använd då det namnet i stället för `hashCode`. Har du gjort uppgift 6 i [moment 3](../03-mallar-och-sessioner/README.md) behåller du kontrollen mot `users.json` och lägger bara till `req.session.regenerate()`. Annars kan de registrerade användarna inte logga in.
 
 ```js
 app.post('/login', async (req, res) => {
@@ -121,7 +121,7 @@ app.post('/login', async (req, res) => {
 });
 ```
 
-Lägg följande kod precis före formuläret i `views/login.ejs` från moment 3. Då visas felmeddelandet om inloggningen misslyckas. När du öppnar sidan med `GET /login` finns inget meddelande att visa.
+Lägg följande kod precis före formuläret i `views/login.ejs` från [moment 3](../03-mallar-och-sessioner/README.md). Då visas felmeddelandet om inloggningen misslyckas. När du öppnar sidan med `GET /login` finns inget meddelande att visa.
 
 ```ejs
 <% if (typeof fel !== 'undefined') { %>
@@ -129,7 +129,7 @@ Lägg följande kod precis före formuläret i `views/login.ejs` från moment 3.
 <% } %>
 ```
 
-Ersätt utloggningslänken i `views/index.ejs` från moment 3 med ett formulär. Gör likadant på alla andra ställen där länken finns, till exempel i `nav.ejs`:
+Ersätt utloggningslänken i `views/index.ejs` från [moment 3](../03-mallar-och-sessioner/README.md) med ett formulär. Gör likadant på alla andra ställen där länken finns, till exempel i `nav.ejs`:
 
 ```html
 <form method="post" action="/logout">

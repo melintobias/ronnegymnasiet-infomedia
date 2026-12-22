@@ -33,7 +33,7 @@ Läs [Mer säkerhet med Node.js](sakerhet.md) innan du börjar. Lämna in teoris
 
 ## Praktiska uppgifter
 
-Fortsätt i projektmappen från moment 3 med inloggningen och klotterplanket. Se till att du blir markerad som klar när du har redovisat.
+Fortsätt i projektmappen från [moment 3](../03-mallar-och-sessioner/README.md) med inloggningen och klotterplanket. Se till att du blir markerad som klar när du har redovisat.
 
 ### Uppgift 1 · Inloggning med hashat lösenord
 
@@ -75,7 +75,7 @@ export const users = { admin: '...', hank: '...', elev: '...' };
 
 Kontrollera om användaren finns med `Object.hasOwn(users, userName)` och kontrollera lösenordet med `await bcrypt.compare(password, users[userName])`.
 
-Fyll i de tomma delarna i skissen nedan.[^skiss] Skissen ersätter din nuvarande `POST /login`. Hoppa över importer och middleware som redan finns i `server.js`. Har du gjort uppgift 6 i moment 3 kontrollerar du användarna i både `users.js` och `users.json`:
+Fyll i de tomma delarna i skissen nedan.[^skiss] Skissen ersätter din nuvarande `POST /login`. Hoppa över importer och middleware som redan finns i `server.js`. Har du gjort uppgift 6 i [moment 3](../03-mallar-och-sessioner/README.md) kontrollerar du användarna i både `users.js` och `users.json`:
 
 ```js
 import bcrypt from 'bcrypt';

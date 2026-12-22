@@ -28,7 +28,7 @@ Anteckna medan du arbetar hur du planerar, testar och ändrar dina lösningar. D
 
 ## Praktiska uppgifter
 
-Fortsätt i projektmappen från moment 5, där databaserna och databasanvändarna finns. Du använder fortfarande projektmappen från 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall).
+Fortsätt i projektmappen från [moment 5](../05-databashantering/README.md), där databaserna och databasanvändarna finns. Du använder fortfarande projektmappen från 💻 [nodejs-moment_3-mall](https://github.com/ByHe/nodejs-moment_3-mall).
 
 ### Uppgift 1: Städer på Z
 
@@ -46,7 +46,7 @@ Skapa ett registreringsformulär i EJS och en POST-route som lägger till använ
 
 ### Uppgift 4: Inloggning mot egytalk
 
-**C-nivå.** Utgå från en inloggningsuppgift i moment 3 eller 4, men byt ut den hårdkodade användarlistan mot tabellen `user` i databasen `egytalk`. Kontrollera lösenordet med `bcrypt.compare()` och skapa ett nytt sessions-id med `req.session.regenerate()` när inloggningen lyckas. Se [Inloggning och utloggning](nodejs-och-mariadb.md#inloggning-och-utloggning).
+**C-nivå.** Utgå från en inloggningsuppgift i [moment 3](../03-mallar-och-sessioner/README.md) eller [4](../04-sakerhet/README.md), men byt ut den hårdkodade användarlistan mot tabellen `user` i databasen `egytalk`. Kontrollera lösenordet med `bcrypt.compare()` och skapa ett nytt sessions-id med `req.session.regenerate()` när inloggningen lyckas. Se [Inloggning och utloggning](nodejs-och-mariadb.md#inloggning-och-utloggning).
 
 ## API:er med databasen world
 
