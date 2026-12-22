@@ -134,6 +134,26 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .side :is(summary,.leaf)>*{flex:1;font-weight:600;padding:5px 8px 5px 2px}
 .side :is(summary,.leaf)>span{color:var(--muted)}
 .kids{margin-left:12px;padding-left:8px;border-left:var(--edge)}
+/* Avbockning. Tomma ringar är svaga tills raden hovras. En delvis klar mapp fylls som ett tårtdiagram. */
+.prog{margin:0 8px 12px;padding:10px 12px;border:var(--edge);border-radius:10px;background:var(--soft);font-size:13px}
+.prog p{display:flex;justify-content:space-between;gap:8px;margin:0;font-weight:600}
+.prog b{color:var(--accent)}
+.meter{height:6px;margin-top:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:calc(var(--f,0)*100%);background:var(--accent);border-radius:9px;transition:width .3s}
+.doc{display:flex;align-items:center;margin:1px 0}
+.doc>a{flex:1;min-width:0}
+.doc.done>a:not(.on){color:var(--muted)}
+.chk,.mark{cursor:pointer;color:inherit;font:inherit}
+.chk{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none}
+.side summary>:is(.chk,.cnt){flex:none;display:grid;place-items:center;padding:0;font-weight:600}
+.cnt{font:600 11px ui-monospace,monospace;color:var(--muted)}
+.ring{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);background:conic-gradient(var(--accent) calc(var(--f,0)*1turn),transparent 0);color:var(--bg);transition:opacity .15s,border-color .15s}
+.chk[aria-pressed=false] .ring{opacity:.35}
+:is(.doc,summary):hover .ring,.chk:focus-visible .ring{opacity:1}
+:is(.chk,.mark):hover .ring,:not([aria-pressed=false])>.ring{border-color:var(--accent)}
+[aria-pressed=true]>.ring{background:var(--accent)}
+.ring svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+[aria-pressed=true]>.ring svg{visibility:visible}
 .toc{padding:28px 16px;font-size:13px}
 .toc h4{margin:0 0 8px}
 .toc a{display:block;padding:3px 0 3px 10px;border-left:2px solid var(--line);color:var(--muted)}
@@ -229,6 +249,9 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .toast{position:fixed;left:50%;bottom:28px;z-index:30;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 10px 30px #0004;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){article :is(h1,h2,h3),.toast{transition:none}}
+.mark{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:var(--edge);border-radius:10px;background:none;font-weight:600}
+.mark:hover{border-color:var(--accent)}
+.mark[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 
 /* Kalender */
 :root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f}
@@ -404,6 +427,7 @@ a.due:hover span{text-decoration:underline}
  .side summary::before{width:36px;font-size:20px;line-height:38px}
  .leaf::before{width:36px}
  .kids{margin-left:8px;padding-left:4px}
+ .side .chk{width:44px;height:44px}
 
  article pre{padding-top:46px}
  .copy{min-height:32px;padding:3px 12px;opacity:1}
@@ -518,6 +542,7 @@ $('.tabs').innerHTML=courseLinks
 const courseMenu=()=>`<div class="theme" role="group" aria-label="Tema">${themeButtons()}</div><div class="courses">${courseLinks}</div>`
 function sidebar(p){
  const c=course(p), order=[]
+ let marks=0
  function entry(path,title){
   if(D[path]) order.push(path)
   return link(D[path]?path:'',title,path===p?'on':'')
@@ -526,16 +551,53 @@ function sidebar(p){
   if(!folder(path)){
    const {title,tag}=D[path]
    const task=['uppgift','övning','instuderingsfrågor'].includes(tag)
-   return entry(path,esc(title)+(task?badge('Uppgift'):''))
+   return `<div class="doc">${entry(path,esc(title)+(task?badge('Uppgift'):''))}${check(path,'Klar: '+title)}</div>`
   }
-  const label=entry(page(path),esc(dirTitle(path)))
+  const title=dirTitle(path), label=entry(page(path),esc(title))
   if(!tree[path].length) return `<div class="leaf">${label}</div>`
-  return `<details ${p.startsWith(path)?'open':''}><summary>${label}</summary><div class="kids">${each(tree[path],item)}</div></details>`
+  const id='cnt'+(++marks), mark=under(path).length?`<small class="cnt" id="${id}" data-cnt="${esc(path)}"></small>${check(path,`Klar: alla dokument i ${title}`,` aria-describedby="${id}"`)}`:''
+  return `<details ${p.startsWith(path)?'open':''}><summary>${label}${mark}</summary><div class="kids">${each(tree[path],item)}</div></details>`
  }
- side.innerHTML=courseMenu()+`<div class="course">${names[c]}</div>`+entry(c+'/README.md','Översikt')+each(tree[c+'/']||[],item)
+ const meter=`<div class="prog" data-cnt="${c}/"><p>Dina dokument <b></b></p><div class="meter" aria-hidden="true"><i></i></div></div>`
+ side.innerHTML=courseMenu()+`<div class="course">${names[c]}</div>`+(under(c+'/').length?meter:'')+entry(c+'/README.md','Översikt')+each(tree[c+'/']||[],item)
  $('a.on',side)?.scrollIntoView({block:'nearest'})
  return order
 }
+// Avbockade dokument sparas i webbläsaren med sökvägen som nyckel. En mapps status räknas fram ur
+// dokumenten under den. Översiktssidorna (README.md) räknas inte.
+let done=new Set()
+try{done=new Set(JSON.parse(localStorage.getItem('klara'))||[])}catch{}
+const countable=p=>!/(^|\/)README\.md$/.test(p)
+const under=d=>folder(d)?docs.filter(p=>p.startsWith(d)&&countable(p)):[d]
+const ring='<i class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i>'
+const check=(path,label,attrs='')=>`<button type="button" class="chk" data-mark="${esc(path)}" aria-label="${esc(label)}"${attrs}>${ring}</button>`
+function updateMarks(){
+ const count=p=>{const list=under(p);return [list.filter(x=>done.has(x)).length,list.length]}
+ for(const b of all('[data-mark]')){
+  const [n,total]=count(b.dataset.mark), whole=n===total
+  b.setAttribute('aria-pressed',whole?'true':n?'mixed':'false')
+  b.style.setProperty('--f',n/total)
+  if(b.matches('.chk')) b.title=folder(b.dataset.mark)?(whole?'Ta bort alla bockar':'Markera alla som klara'):(whole?'Ta bort bocken':'Markera som klar')
+  b.closest('.doc')?.classList.toggle('done',whole)
+ }
+ for(const el of all('[data-cnt]')){
+  const [n,total]=count(el.dataset.cnt)
+  if(el.matches('.prog')){
+   $('b',el).textContent=`${n} av ${total}`
+   el.style.setProperty('--f',n/total)
+  }else el.textContent=`${n}/${total}`
+ }
+}
+// Ringen ligger i mappens summary. preventDefault hindrar att mappen fälls ut eller ihop.
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-mark]')
+ if(!b) return
+ e.preventDefault()
+ const list=under(b.dataset.mark), on=!list.every(x=>done.has(x))
+ for(const x of list) on?done.add(x):done.delete(x)
+ try{localStorage.setItem('klara',JSON.stringify([...done]))}catch{}
+ updateMarks()
+})
 function crumbs(p){
  const paths=parents(p).map(page).filter(r=>r!==p&&D[r])
  return `<div class="crumbs"><a href="#">Start</a>${each(paths,r=>'<span>/</span>'+link(r,esc(D[r].title)))}</div>`
@@ -773,7 +835,9 @@ function renderDoc(p){
   if(!path) return ''
   return link(path,`<small>${next?'Nästa →':'← Föregående'}</small>${esc(D[path].title)}`,next?'next':'')
  }
- app.insertAdjacentHTML('beforeend',`<div class="pager">${step(seq[i-1])}${step(seq[i+1],true)}</div>`)
+ const mark=countable(p)?`<button type="button" class="mark" data-mark="${esc(p)}">${ring}Markera som klar</button>`:''
+ app.insertAdjacentHTML('beforeend',`<div class="pager">${mark}${step(seq[i-1])}${step(seq[i+1],true)}</div>`)
+ updateMarks()
  const heads=all(':is(h2,h3)[id]:not(.footnotes *)',el)
  for(const h of h1?[h1,...heads]:heads) anchorButton(h,p)
  toc.innerHTML=heads.length?'<h4>På den här sidan</h4><div class="track"><i class="mark" aria-hidden="true"></i>'+each(heads,h=>`<a class="${h.localName}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`)+'</div>':''
