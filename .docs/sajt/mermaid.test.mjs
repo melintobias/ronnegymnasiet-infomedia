@@ -22,6 +22,8 @@ test('Alla spårade Mermaid-diagram i ljust och mörkt tema',async t=>{
     counts[type]=(counts[type]||0)+1
   }
   t.diagnostic(JSON.stringify(counts))
+  // Temana ska bara byta färger. Storleken ska vara densamma i ljust och mörkt tema.
+  const sizes=[]
   for(const dark of [false,true]){
     runInNewContext('('+setup+')()',{window,pageRoot:{classList:{contains:()=>dark}}})
     for(const [i,{file,source}] of diagrams.entries()){
@@ -29,6 +31,9 @@ test('Alla spårade Mermaid-diagram i ljust och mörkt tema',async t=>{
       assert.match(svg,/<svg\b/,file)
       assert.ok(!/NaN|Infinity/.test(svg),file)
       assert.equal(warnings?.length||0,0,file+': '+JSON.stringify(warnings))
+      const size=svg.match(/viewBox="([^"]*)"/)?.[1]
+      if(dark) assert.equal(size,sizes[i],file+': storleken skiljer mellan temana')
+      else sizes[i]=size
     }
   }
 })
