@@ -166,15 +166,32 @@ Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån 
 
 ### Momentlänkar
 
-Länka varje omnämnande av ett moment till momentet, även när det nämns flera gånger i samma stycke. Det gäller även moment i andra kurser. Ett moment länkar inte till sig självt. Länka till momentets `README.md`, eller till ett visst dokument eller avsnitt i momentet när det passar bättre. Nämns flera moment i följd länkas varje nummer för sig.
+Länka varje omnämnande av ett moment till momentet, även när det nämns flera gånger i samma stycke. Det gäller både numret, som ”moment 3”, och momentets namn, som ”Spelprogrammering del 1”, och även moment i andra kurser. Länka till momentets `README.md`, eller till ett visst dokument eller avsnitt i momentet när det passar bättre. Nämns flera moment i följd länkas varje nummer för sig. I ett intervall som ”moment 1–6” länkas båda ändpunkterna.
 
 ```markdown
 Fortsätt i projektmappen från [moment 4](../04-sakerhet/README.md).
 Redovisa [moment 3](../03-mallar-och-sessioner/README.md), [5](../05-databashantering/README.md) och [6](../06-php-och-mysql/README.md) muntligt.
+Prov på begrepp i [moment 1](01-repetition-av-java/README.md)–[6](06-spelprogrammering-del-2/README.md).
 I [moment 8 i Webbutveckling 1](../../webbutveckling-1/08-lagar-och-bestammelser/README.md) gick du igenom grunderna.
+Problemet kommer tillbaka i [momentet Algoritmer](../09-algoritmer/README.md).
 ```
 
-Momentlänkar märks som andra länkar till kursmaterialets egna dokument enligt [`Länkmarkörer`](#länkmarkörer). Skriptet [`momentlankar.py`](.verktyg/momentlankar.py) hittar numrerade omnämnanden som ”moment 3” utan länk. Rubriker, planeringstabeller och intervall som ”moment 1–6” kontrolleras inte. Omnämnanden som inte avser ett moment i dagens kursmaterial, till exempel en tidigare numrering, undantas i skriptet.
+Länka inte
+
+- det egna momentet, eftersom ett moment inte länkar till sig självt,
+- omnämnanden i rubriker, som `## Moment 1` i en begreppslista,
+- omnämnanden utan nummer eller namn, som ”det momentet”,
+- moment som inte finns i dagens kursmaterial, till exempel en tidigare numrering eller ett projektnamn.
+
+Nämns ett moment för båda spåren och länkas spårens moment var för sig direkt efter, räcker spårlänkarna:
+
+```markdown
+Databasexemplen bygger på moment 5, [Databashantering med PHP](../php/05-databashantering/README.md) eller [Databashantering med Node.js](05-databashantering/README.md).
+```
+
+Omnämnanden i planeringarna länkas också. Momentlänkar märks som andra länkar till kursmaterialets egna dokument enligt [`Länkmarkörer`](#länkmarkörer). De får alltså ingen markör, utom ⭐ när de leder till fördjupning och 📄 i kolumnen `Filmer och länkar`, till exempel `**Filmer till 📄 [moment 1](01-introduktion/README.md)**`.
+
+Skriptet [`momentlankar.py`](.verktyg/momentlankar.py) hittar bara momentens exakta namn, det vill säga rubriken i momentets `README.md`, när de står utan länk. Namn med ett enda ord, som ”Arrayer” och ”SvelteKit”, är också vanliga ord och kontrolleras inte. Text där ett namn inte avser momentet, till exempel ett begrepp i en begreppslista, undantas i skriptet. Övriga omnämnanden kontrollerar den som skriver.
 
 ### Betygsnivåer
 

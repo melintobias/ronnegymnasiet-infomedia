@@ -440,11 +440,12 @@ def test_intervall_fran_prek(repo, monkeypatch):
 
 # --- K9 Momentlänkar -------------------------------------------------------------
 
-CSS = "../03-css-grunder/README.md"
-KURS_TEXT = "# Webbutveckling 1\n"
+RESPONSIV = "webbutveckling-1/04-responsiv-webbdesign/README.md"
+LANK = "[Responsiv webbdesign](../04-responsiv-webbdesign/README.md)"
 
 
 def momentfynd(repo, text: str, sokvag: str = DOK) -> list[str]:
+    repo.skriv(RESPONSIV, "# Responsiv webbdesign\n")
     if sokvag == DOK:
         repo.ersatt(DOK, "## Element\n", f"## Element\n\n{text}\n")
     else:
@@ -455,67 +456,62 @@ def momentfynd(repo, text: str, sokvag: str = DOK) -> list[str]:
 @pytest.mark.parametrize(
     "text",
     [
-        "Se moment 3.",
-        "Moment 3 bygger vidare på HTML.",
-        "Se *moment 3*.",
-        "| Moment | Innehåll |\n|---|---|\n| Redovisning | moment 3 |",
-        "[^not]: Det tas upp i moment 3.",
+        "Se momentet Responsiv webbdesign.",
+        "Se **Responsiv webbdesign**.",
+        "| Vecka | Moment |\n|---|---|\n| 37 | Responsiv webbdesign |",
+        "[^not]: Det tas upp i Responsiv webbdesign.",
+        f"Se {LANK} och sedan Responsiv webbdesign igen.",
     ],
 )
-def test_omnamnande_utan_lank(repo, text):
+def test_momentnamn_utan_lank(repo, text):
     fynd = momentfynd(repo, text)
-    assert len(fynd) == 1 and "moment 3 ska länka till momentet" in fynd[0], fynd
+    assert len(fynd) == 1 and "”Responsiv webbdesign” ska länka till momentet" in fynd[0], fynd
 
 
 @pytest.mark.parametrize(
     "text",
     [
-        f"Se [moment 3]({CSS}).",
-        "Se [moment 3](../03-css-grunder/css.md#rubrik).",
-        f"Se [moment 3]({CSS}) och [4](../04-responsiv-webbdesign/README.md).",
-        f"Se **[Moment 3 · CSS-grunder]({CSS})**.",
-        "Se `moment 3` och ![Projektet Moment 3](bild.png).",
-        "```text\nmoment 3\n```",
-        "### Moment 3",
-        "Prov på moment 1–3.",
-        "Spara projektet som moment_3.",
+        f"Se {LANK}.",
+        "Se [momentet Responsiv webbdesign](../04-responsiv-webbdesign/responsiv.md#menyn).",
+        f"Se **{LANK}**.",
+        "Se **[Moment 4 · Responsiv webbdesign](../04-responsiv-webbdesign/README.md)**.",
+        "Se `Responsiv webbdesign` och ![Responsiv webbdesign](bild.png).",
+        "<!-- Responsiv webbdesign -->",
+        "```text\nResponsiv webbdesign\n```",
+        "### Responsiv webbdesign",
+        "Det handlar om responsiv webbdesign.",
+        "Se Responsiv webbdesign-mallen och Responsiv webbdesign.2.",
+        "Se moment 4.",
     ],
 )
 def test_godkanda_omnamnanden(repo, text):
     assert momentfynd(repo, text) == []
 
 
-def test_varje_nummer_i_en_upprakning_ska_lanka(repo):
-    fynd = momentfynd(repo, f"Redovisa moment 3, 4 och 5 och [moment 6]({CSS}) eller 7.")
-    assert [f.split(": ")[1].split(" ska")[0] for f in fynd] == [
-        "moment 3",
-        "moment 4",
-        "moment 5",
-        "moment 7",
-    ]
-    assert momentfynd(repo, f"Se [moment 3]({CSS}) och 4.") != []
-
-
 def test_eget_moment_lankas_inte(repo):
-    assert momentfynd(repo, "I moment 2 och i moment 2 i Webbutveckling 1 skriver du HTML.") == []
+    assert momentfynd(repo, "Momentet heter Responsiv webbdesign.", RESPONSIV) == []
 
 
-def test_samma_nummer_i_annan_kurs_ska_lanka(repo):
-    fynd = momentfynd(repo, "Se moment 2 i Programmering 1.")
-    assert len(fynd) == 1 and "moment 2" in fynd[0]
+def test_namn_med_ett_ord_kontrolleras_inte(repo):
+    repo.skriv("webbutveckling-1/03-css-grunder/README.md", "# CSS-grunder\n")
+    assert momentfynd(repo, "Se CSS-grunder.") == []
 
 
-def test_kursoversikt_har_inget_eget_moment(repo):
-    fynd = momentfynd(repo, KURS_TEXT + "\nBörja med moment 2.\n", KURS)
-    assert len(fynd) == 1 and fynd[0].startswith(f"{KURS}:")
+def test_kursoversikt_och_andra_kurser_kontrolleras(repo):
+    momentfynd(repo, "")
+    repo.skriv(KURS, "# Webbutveckling 1\n\nBörja med Responsiv webbdesign.\n")
+    repo.skriv("programmering-1/README.md", "# Programmering 1\n\nSe Responsiv webbdesign.\n")
+    fynd = momentlankar.kontrollera(repo.rot)
+    assert sorted(f.split(":")[0] for f in fynd) == ["programmering-1/README.md", KURS], fynd
 
 
-def test_planeringstabell_kontrolleras_inte(repo):
-    planering = "| Vecka | Moment | Filmer och länkar |\n|---|---|---|\n| 37 | Prov i moment 2 | Filmer till moment 2 |\n"
-    assert momentfynd(repo, KURS_TEXT + "\n" + planering, KURS) == []
-
-
-def test_undantag(repo, monkeypatch):
-    monkeypatch.setitem(momentlankar.UNDANTAG, DOK, ("var moment 3 förr",))
-    fynd = momentfynd(repo, "Innehållet var moment 3 förr. Nu kommer moment 3 senare.")
-    assert len(fynd) == 1, fynd
+@pytest.mark.parametrize(
+    ("text", "antal"),
+    [
+        ("Om begreppet Responsiv webbdesign.", 0),
+        ("Om begreppet Responsiv webbdesign. Se Responsiv webbdesign.", 1),
+    ],
+)
+def test_undantag(repo, monkeypatch, text, antal):
+    monkeypatch.setitem(momentlankar.UNDANTAG, DOK, ("begreppet Responsiv webbdesign",))
+    assert len(momentfynd(repo, text)) == antal
