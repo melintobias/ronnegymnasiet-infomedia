@@ -42,6 +42,15 @@ always_run = true
 stages = ["pre-push"]
 
 [[repos.hooks]]
+id = "momentlankar"
+name = "momentlänkar"
+language = "python"
+entry = "python .verktyg/momentlankar.py"
+pass_filenames = false
+always_run = true
+stages = ["pre-push"]
+
+[[repos.hooks]]
 id = "interna-lankar"
 name = "interna länkar och ankare"
 language = "python"

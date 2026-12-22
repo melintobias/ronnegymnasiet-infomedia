@@ -164,6 +164,18 @@ Märk varje länk i kursmaterialet med en emoji som visar vad länken leder till
 
 Skriptet [`lankmarkorer.py`](.verktyg/lankmarkorer.py) märker länkar utifrån adressen. Kör `python .verktyg/lankmarkorer.py <fil>` från repots rot och granska resultatet, särskilt ⭐ och gränsen mellan 📖 och 🌐. Med `--check` listar skriptet omärkta länkar utan att ändra något. Kontrollen körs före varje push.
 
+### Momentlänkar
+
+Länka varje omnämnande av ett moment till momentet, även när det nämns flera gånger i samma stycke. Det gäller även moment i andra kurser. Ett moment länkar inte till sig självt. Länka till momentets `README.md`, eller till ett visst dokument eller avsnitt i momentet när det passar bättre. Nämns flera moment i följd länkas varje nummer för sig.
+
+```markdown
+Fortsätt i projektmappen från [moment 4](../04-sakerhet/README.md).
+Redovisa [moment 3](../03-mallar-och-sessioner/README.md), [5](../05-databashantering/README.md) och [6](../06-php-och-mysql/README.md) muntligt.
+I [moment 8 i Webbutveckling 1](../../webbutveckling-1/08-lagar-och-bestammelser/README.md) gick du igenom grunderna.
+```
+
+Momentlänkar märks som andra länkar till kursmaterialets egna dokument enligt [`Länkmarkörer`](#länkmarkörer). Skriptet [`momentlankar.py`](.verktyg/momentlankar.py) hittar numrerade omnämnanden som ”moment 3” utan länk. Rubriker, planeringstabeller och intervall som ”moment 1–6” kontrolleras inte. Omnämnanden som inte avser ett moment i dagens kursmaterial, till exempel en tidigare numrering, undantas i skriptet.
+
 ### Betygsnivåer
 
 En nivåangivelse har en av tre betydelser. Varje betydelse har en fast märkning.
@@ -355,6 +367,7 @@ Versionen av prek är densamma lokalt och i CI. Ändra den samtidigt i det här 
 | Skript | Kontrollerar |
 |--------|--------------|
 | `lankmarkorer.py --check` | [`Länkmarkörer`](#länkmarkörer) |
+| `momentlankar.py` | [`Momentlänkar`](#momentlänkar) |
 | `interna_lankar.py` | Relativa länkar och ankare enligt [`Konventioner`](#konventioner) |
 | `metadata.py` | [`Metadata`](#metadata) |
 | `las_mer.py` | [`Läs mer`](#läs-mer) |
