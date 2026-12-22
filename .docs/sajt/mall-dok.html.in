@@ -558,7 +558,7 @@ function sidebar(p){
   const id='cnt'+(++marks), mark=under(path).length?`<small class="cnt" id="${id}" data-cnt="${esc(path)}"></small>${check(path,`Klar: alla dokument i ${title}`,` aria-describedby="${id}"`)}`:''
   return `<details ${p.startsWith(path)?'open':''}><summary>${label}${mark}</summary><div class="kids">${each(tree[path],item)}</div></details>`
  }
- const meter=`<div class="prog" data-cnt="${c}/"><p>Dina dokument <b></b></p><div class="meter" aria-hidden="true"><i></i></div></div>`
+ const meter=`<div class="prog" data-cnt="${c}/"><p>Kursframsteg <b></b></p><div class="meter" aria-hidden="true"><i></i></div></div>`
  side.innerHTML=courseMenu()+`<div class="course">${names[c]}</div>`+(under(c+'/').length?meter:'')+entry(c+'/README.md','Översikt')+each(tree[c+'/']||[],item)
  $('a.on',side)?.scrollIntoView({block:'nearest'})
  return order
