@@ -54,7 +54,7 @@ Använd `a` för det som leder till en annan sida och `button` för det som utf�
 <button type="button" onclick="window.print()">Skriv ut</button>
 ```
 
-Exemplet har JavaScript direkt i HTML för att vara kort. I moment 6 lär du dig att lägga koden i en egen fil.
+Exemplet har JavaScript direkt i HTML för att vara kort. I [moment 6](../06-javascript/README.md) lär du dig att lägga koden i en egen fil.
 
 ## Bilder och media
 
