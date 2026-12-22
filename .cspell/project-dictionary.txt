@@ -165,6 +165,7 @@ listkod
 literaler
 loopa
 loopade
+läsframsteg
 låsfiler
 Lucidchart
 lösenfras

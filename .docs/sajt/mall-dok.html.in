@@ -33,7 +33,7 @@ header,article h2,#hits a,.weeks,.lane{border-bottom:var(--edge)}
 .tabs a.on,.side a.on,.meta .badge{color:var(--accent);background:var(--tint)}
 #hits small,.pager small{display:block;color:var(--muted);font-size:12px}
 .crumbs a:hover,a.it:hover{color:var(--accent);text-decoration:underline}
-.pager a:hover,.btn:hover,.toc a.on{border-color:var(--accent)}
+.pager a:hover,.btn:hover{border-color:var(--accent)}
 
 /* Sidhuvud och sökning */
 header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;background:var(--bg)}
@@ -75,6 +75,9 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 #hits .keys{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:var(--edge);background:var(--soft)}
 #hits .keys kbd{position:static;color:inherit;font:11px ui-monospace,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
 #hit-count{margin-left:auto}
+/* Läsframsteget ligger över sidhuvudets nederkant och syns bara på dokumentsidor. */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.home .progress{display:none}
 
 /* Sidomeny och innehållsförteckning */
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) 230px;max-width:1480px;margin:auto}
@@ -101,6 +104,9 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .toc h4{margin:0 0 8px}
 .toc a{display:block;padding:3px 0 3px 10px;border-left:2px solid var(--line);color:var(--muted)}
 .toc .h3{padding-left:22px}
+/* Markören täcker linjen vid det aktuella avsnittet och glider mellan rubrikerna. */
+.toc .track{position:relative}
+.toc .mark{position:absolute;left:0;top:0;width:2px;height:0;background:var(--accent);border-radius:2px;transition:transform .25s,height .25s}
 .toc a:hover:not(.on),a.ev:hover{color:var(--fg)}
 
 /* Dokument */
@@ -251,6 +257,9 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .k-lov{font-style:italic}
 .it.none{font-size:14px}
 
+@media(prefers-reduced-motion:reduce){
+ .toc .mark{transition:none}
+}
 @media(max-width:1200px){
  .shell{grid-template-columns:var(--side) minmax(0,1fr)}
  .toc{display:none}
@@ -314,7 +323,7 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 <style>/*HLJSCSS*/
 .hljs{background:transparent!important;padding:0!important}</style>
 <body>
-<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div></header>
+<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="progress" aria-hidden="true"></div></header>
 <div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
 <div class="toast" role="status"></div>
 <script>/*MERMAID*/</script>
@@ -489,10 +498,45 @@ function anchorButton(h,p){
  }
  h.prepend(b)
 }
-const spy=new IntersectionObserver(entries=>{
- const hit=entries.find(e=>e.isIntersecting)
- if(hit) for(const a of all('a',toc)) a.classList.toggle('on',a.dataset.id===hit.target.id)
-},{rootMargin:'-70px 0px -70% 0px'})
+// Läsframsteg: förloppsstapel, återstående lästid och aktuellt avsnitt i innehållsförteckningen.
+// Lästiden räknas på 200 ord per minut. Vuxna läser sakprosa tyst med omkring 240 ord per minut
+// (Brysbaert 2019, https://doi.org/10.1016/j.jml.2019.104047), och studietext läses långsammare.
+const progress=$('.progress')
+let reading={heads:[],minutes:0}
+function readingTime(el){
+ const copy=el.cloneNode(true)
+ all('.footnotes,.diagram,.meta',copy).forEach(x=>x.remove())
+ return Math.max(1,Math.round(copy.textContent.split(/\s+/).filter(Boolean).length/200))
+}
+function updateReading(){
+ const {heads,minutes,left}=reading
+ if(!left) return
+ const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,scrollY/max):1
+ progress.style.transform=`scaleX(${max>0?p:0})`
+ left.textContent=p>0&&p<1?` · ${Math.max(1,Math.ceil(minutes*(1-p)))} min kvar`:''
+ // Aktuellt avsnitt är den sista rubriken ovanför sidhuvudet. Längst ned gäller den sista.
+ let cur=0
+ heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=80) cur=i})
+ if(p>=1) cur=heads.length-1
+ const links=all('.track a',toc), mark=$('.mark',toc), on=links[cur]
+ for(const a of links){
+  a.classList.toggle('on',a===on)
+  a===on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')
+ }
+ if(on&&mark){
+  mark.style.transform=`translateY(${on.offsetTop}px)`
+  mark.style.height=on.offsetHeight+'px'
+  // Långa innehållsförteckningar rullar så att det aktuella avsnittet syns.
+  const r=on.getBoundingClientRect(), box=toc.getBoundingClientRect()
+  if(r.top<box.top||r.bottom>box.bottom) toc.scrollTop+=r.top-box.top-box.height/3
+ }
+}
+let readingFrame=0
+const scheduleReading=()=>readingFrame||=requestAnimationFrame(()=>{readingFrame=0;updateReading()})
+addEventListener('scroll',scheduleReading,{passive:true})
+addEventListener('resize',scheduleReading)
+// Bilder som laddas in och diagram som ritas ändrar sidans höjd.
+new ResizeObserver(scheduleReading).observe(app)
 let diagramN=0
 const setupMermaid=()=>window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:pageRoot.classList.contains('dark')?'classic-dark':'neutral',fontFamily:'system-ui,Segoe UI,sans-serif',flowchart:{layout:'elk'}})
 // Temaväljaren finns i sidhuvudet och, på smala skärmar, i menyn.
@@ -551,8 +595,8 @@ function renderDoc(p){
   box.dataset.src=pre.textContent
   pre.replaceWith(box)
  }
- const h1=$('h1',el), target=h1||el
- target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}<span>${[people(D[p].personer),license(D[p].licens)].filter(Boolean).join(' · ')}</span></div>`)
+ const h1=$('h1',el), target=h1||el, minutes=readingTime(el)
+ target.insertAdjacentHTML(h1?'afterend':'afterbegin',`<div class="meta">${badge(D[p].tag)}<span>${[people(D[p].personer),license(D[p].licens),`${minutes} min läsning`].filter(Boolean).join(' · ')}<span class="left"></span></span></div>`)
  app.innerHTML=`<div class="doc-top">${crumbs(p)}${changed(D[p].changed)}</div>`
  app.append(el)
  const alerts={note:'Obs',tip:'Tips',important:'Viktigt',warning:'Varning',caution:'Försiktigt'}
@@ -566,9 +610,8 @@ function renderDoc(p){
  app.insertAdjacentHTML('beforeend',`<div class="pager">${step(seq[i-1])}${step(seq[i+1],true)}</div>`)
  const heads=all(':is(h2,h3)[id]:not(.footnotes *)',el)
  for(const h of h1?[h1,...heads]:heads) anchorButton(h,p)
- toc.innerHTML=heads.length?'<h4>På den här sidan</h4>'+each(heads,h=>`<a class="${h.localName}" data-id="${esc(h.id)}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`):''
- spy.disconnect()
- heads.forEach(h=>spy.observe(h))
+ toc.innerHTML=heads.length?'<h4>På den här sidan</h4><div class="track"><i class="mark" aria-hidden="true"></i>'+each(heads,h=>`<a class="${h.localName}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`)+'</div>':''
+ reading={heads,minutes,left:$('.meta .left',el)}
 }
 
 // Läsåret 2026–2027 börjar måndagen i vecka 33. Alla intervall använder veckornas index.
@@ -674,6 +717,7 @@ try{folded={...folded,...JSON.parse(localStorage.getItem('terminer'))}}catch{}
 function home(p){
  side.innerHTML=courseMenu()
  toc.innerHTML=''
+ reading={heads:[],minutes:0}
  const week=isoWeek(), now=col(week), wanted=col(+p.match(/^vecka\/(\d+)$/)?.[1])
  const sel=wanted<0?Math.max(now,0):wanted
  function term(title,from,to){
@@ -770,6 +814,7 @@ function render(){
  }
  const target=anchor&&document.getElementById(anchor)
  target?target.scrollIntoView():scrollTo(0,0)
+ updateReading()
 }
 
 const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')
