@@ -144,8 +144,8 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .kids{margin-left:12px;padding-left:8px;border-left:var(--edge)}
 /* Avbockning. Tomma ringar är svaga tills raden hovras. En delvis klar mapp fylls som ett tårtdiagram. */
 /* Kursframsteget står till höger om kursnamnet. Ett långt namn avstavas vid det mjuka bindestrecket i stället för att tränga undan räknaren.
-   Rubriken stannar överst när menyn skrollas. Bakgrunden döljer menyraderna som skrollar under den. */
-.course.prog{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline;margin:0 0 12px;padding:8px;background:var(--bg)}
+   Rubriken stannar överst när menyn skrollas. Bakgrunden och skuggan döljer menyraderna som skrollar under den. Skuggan täcker menyns övre utfyllnad, eftersom rubriken fastnar under den. */
+.course.prog{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline;margin:0 0 12px;padding:8px;background:var(--bg);box-shadow:0 -22px 0 var(--bg)}
 .prog b{font:600 12px ui-monospace,monospace;letter-spacing:0;color:var(--accent)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .meter{grid-column:1/-1;height:4px;margin-top:6px;border-radius:9px;background:var(--line);overflow:hidden}
