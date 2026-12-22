@@ -143,14 +143,14 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .doc{display:flex;align-items:center;margin:1px 0}
 .doc>a{flex:1;min-width:0}
 .doc.done>a:not(.on){color:var(--muted)}
-.chk,.mark{cursor:pointer;color:inherit;font:inherit}
+.chk,.mark-done{cursor:pointer;color:inherit;font:inherit}
 .chk{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none}
 .side summary>:is(.chk,.cnt){flex:none;display:grid;place-items:center;padding:0;font-weight:600}
 .cnt{font:600 11px ui-monospace,monospace;color:var(--muted)}
 .ring{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);background:conic-gradient(var(--accent) calc(var(--f,0)*1turn),transparent 0);color:var(--bg);transition:opacity .15s,border-color .15s}
 .chk[aria-pressed=false] .ring{opacity:.35}
 :is(.doc,summary):hover .ring,.chk:focus-visible .ring{opacity:1}
-:is(.chk,.mark):hover .ring,:not([aria-pressed=false])>.ring{border-color:var(--accent)}
+:is(.chk,.mark-done):hover .ring,:not([aria-pressed=false])>.ring{border-color:var(--accent)}
 [aria-pressed=true]>.ring{background:var(--accent)}
 .ring svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
 [aria-pressed=true]>.ring svg{visibility:visible}
@@ -249,9 +249,9 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .toast{position:fixed;left:50%;bottom:28px;z-index:30;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 10px 30px #0004;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){article :is(h1,h2,h3),.toast{transition:none}}
-.mark{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:var(--edge);border-radius:10px;background:none;font-weight:600}
-.mark:hover{border-color:var(--accent)}
-.mark[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.mark-done{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:var(--edge);border-radius:10px;background:none;font-weight:600}
+.mark-done:hover{border-color:var(--accent)}
+.mark-done[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 
 /* Kalender */
 :root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f}
@@ -835,7 +835,7 @@ function renderDoc(p){
   if(!path) return ''
   return link(path,`<small>${next?'Nästa →':'← Föregående'}</small>${esc(D[path].title)}`,next?'next':'')
  }
- const mark=countable(p)?`<button type="button" class="mark" data-mark="${esc(p)}">${ring}Markera som klar</button>`:''
+ const mark=countable(p)?`<button type="button" class="mark-done" data-mark="${esc(p)}">${ring}Markera som klar</button>`:''
  app.insertAdjacentHTML('beforeend',`<div class="pager">${mark}${step(seq[i-1])}${step(seq[i+1],true)}</div>`)
  updateMarks()
  const heads=all(':is(h2,h3)[id]:not(.footnotes *)',el)
