@@ -17,4 +17,4 @@ Resurserna finns under [Läs mer](#läs-mer).
 ### Kod och filer
 
 - [docker-lemp](../../webbserverprogrammering-1/php/00-introduktion/php-och-docker.md#hämta-docker-lemp-v-2x) finns i genomgången om PHP och Docker i Webbserverprogrammering 1.
-- [Docker-mall för SvelteKit och PHP](../../webbutveckling-2/05-sveltekit-api/README.md#kod-och-filer) finns i momentet om SvelteKit och API i Webbutveckling 2.
+- [Docker-mall för SvelteKit och PHP](../../webbutveckling-2/05-sveltekit-api/README.md#kod-och-filer) finns i [momentet SvelteKit och API i Webbutveckling 2](../../webbutveckling-2/05-sveltekit-api/README.md).
