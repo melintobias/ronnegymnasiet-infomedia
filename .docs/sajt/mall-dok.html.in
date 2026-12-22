@@ -143,10 +143,12 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .side :is(summary,.leaf)>span{color:var(--muted)}
 .kids{margin-left:12px;padding-left:8px;border-left:var(--edge)}
 /* Avbockning. Tomma ringar är svaga tills raden hovras. En delvis klar mapp fylls som ett tårtdiagram. */
-.prog{margin:0 8px 12px;padding:10px 12px;border:var(--edge);border-radius:10px;background:var(--soft);font-size:13px}
-.prog p{display:flex;justify-content:space-between;gap:8px;margin:0;font-weight:600}
-.prog b{color:var(--accent)}
-.meter{height:6px;margin-top:6px;border-radius:9px;background:var(--line);overflow:hidden}
+/* Kursframsteget står till höger om kursnamnet. Ett långt namn avstavas vid det mjuka bindestrecket i stället för att tränga undan räknaren.
+   Rubriken stannar överst när menyn skrollas. Bakgrunden döljer menyraderna som skrollar under den. */
+.course.prog{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline;margin:0 0 12px;padding:8px;background:var(--bg)}
+.prog b{font:600 12px ui-monospace,monospace;letter-spacing:0;color:var(--accent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.meter{grid-column:1/-1;height:4px;margin-top:6px;border-radius:9px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;width:calc(var(--f,0)*100%);background:var(--accent);border-radius:9px;transition:width .3s}
 .doc{display:flex;align-items:center;margin:1px 0}
 .doc>a{flex:1;min-width:0}
@@ -570,8 +572,12 @@ function sidebar(p){
   const id='cnt'+(++marks), mark=under(path).length?`<small class="cnt" id="${id}" data-cnt="${esc(path)}"></small>${check(path,`Klar: alla dokument i ${title}`,` aria-describedby="${id}"`)}`:''
   return `<details ${p.startsWith(path)?'open':''}><summary>${label}${mark}</summary><div class="kids">${each(tree[path],item)}</div></details>`
  }
- const meter=`<div class="prog" data-cnt="${c}/"><p>Kursframsteg <b></b></p><div class="meter" aria-hidden="true"><i></i></div></div>`
- side.innerHTML=courseMenu()+`<div class="course">${names[c]}</div>`+(under(c+'/').length?meter:'')+entry(c+'/README.md','Översikt')+each(tree[c+'/']||[],item)
+ // Mjukt bindestreck före "programmering" i sammansättningar, så att "Webbserverprogrammering 1" kan delas på två rader.
+ const name=names[c].replace(/(?<=\S)(?=programmering)/i,'&shy;')
+ const heading=under(c+'/').length
+  ?`<div class="course prog" data-cnt="${c}/"><span>${name}</span><b title="Kursframsteg"><span aria-hidden="true"></span><span class="vh"></span></b><div class="meter" aria-hidden="true"><i></i></div></div>`
+  :`<div class="course">${name}</div>`
+ side.innerHTML=courseMenu()+heading+entry(c+'/README.md','Översikt')+each(tree[c+'/']||[],item)
  $('a.on',side)?.scrollIntoView({block:'nearest'})
  return order
 }
@@ -595,7 +601,9 @@ function updateMarks(){
  for(const el of all('[data-cnt]')){
   const [n,total]=count(el.dataset.cnt)
   if(el.matches('.prog')){
-   $('b',el).textContent=`${n} av ${total}`
+   const [short,full]=all('b>span',el)
+   short.textContent=`${n}/${total}`
+   full.textContent=`Kursframsteg: ${n} av ${total}`
    el.style.setProperty('--f',n/total)
   }else el.textContent=`${n}/${total}`
  }
