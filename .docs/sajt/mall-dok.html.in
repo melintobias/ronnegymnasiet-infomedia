@@ -10,24 +10,24 @@ try{theme=localStorage.getItem('tema')||theme}catch{}
 function applyTheme(){pageRoot.classList.toggle('dark',theme==='dark'||theme==='system'&&systemDark.matches)}
 applyTheme()
 // Läsinställningarna gäller dokumenttexten och sätts av samma skäl här.
-const readingChoices={
+const textChoices={
  leading:['Radavstånd',[['1.45','Tätt'],['1.65','Normalt'],['1.95','Luftigt']]],
  width:['Radbredd',[['62ch','Smal'],['780px','Normal'],['none','Bred']]],
  font:['Typsnitt',[['standard','Standard'],['readable','Läsvänligt']]]
 }
-const readingDefaults={size:16,leading:'1.65',width:'780px',font:'standard'}
-let reading={...readingDefaults}
-try{reading={...reading,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
-function applyReading(){
- for(const [k,[,options]] of Object.entries(readingChoices)) if(!options.some(([v])=>v===reading[k])) reading[k]=readingDefaults[k]
- reading.size=Math.min(22,Math.max(14,Math.round(reading.size)||16))
+const textDefaults={size:16,leading:'1.65',width:'780px',font:'standard'}
+let textPrefs={...textDefaults}
+try{textPrefs={...textPrefs,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
+function applyText(){
+ for(const [k,[,options]] of Object.entries(textChoices)) if(!options.some(([v])=>v===textPrefs[k])) textPrefs[k]=textDefaults[k]
+ textPrefs.size=Math.min(22,Math.max(14,Math.round(textPrefs.size)||16))
  const style=pageRoot.style
- style.setProperty('--read-size',reading.size+'px')
- style.setProperty('--read-leading',reading.leading)
- style.setProperty('--read-width',reading.width)
- pageRoot.classList.toggle('readable',reading.font==='readable')
+ style.setProperty('--read-size',textPrefs.size+'px')
+ style.setProperty('--read-leading',textPrefs.leading)
+ style.setProperty('--read-width',textPrefs.width)
+ pageRoot.classList.toggle('readable',textPrefs.font==='readable')
 }
-applyReading()
+applyText()
 </script>
 <style>
 :root{
@@ -661,40 +661,40 @@ document.addEventListener('click',e=>{
 // Läsinställningarna öppnas med Aa-knappen och stängs med Esc eller ett klick utanför.
 const aa=$('.aa'), reader=$('#lasning')
 reader.innerHTML=`<label for="read-size">Textstorlek <output for="read-size"></output></label><input type="range" id="read-size" min="14" max="22" step="1">`+
- each(Object.entries(readingChoices),([k,[name,options]])=>`<div class="reading-l" id="read-${k}">${name}</div><div class="seg" role="group" aria-labelledby="read-${k}" data-k="${k}">${each(options,([v,label])=>`<button type="button" value="${v}">${label}</button>`)}</div>`)+
+ each(Object.entries(textChoices),([k,[name,options]])=>`<div class="reading-l" id="read-${k}">${name}</div><div class="seg" role="group" aria-labelledby="read-${k}" data-k="${k}">${each(options,([v,label])=>`<button type="button" value="${v}">${label}</button>`)}</div>`)+
  '<button type="button" class="reading-reset">Återställ</button>'
 const sizeInput=$('#read-size')
-function showReading(){
- const percent=Math.round(reading.size/16*100)+'\u00a0%'
- sizeInput.value=reading.size
+function showText(){
+ const percent=Math.round(textPrefs.size/16*100)+'\u00a0%'
+ sizeInput.value=textPrefs.size
  sizeInput.setAttribute('aria-valuetext',percent)
  $('output',reader).textContent=percent
- for(const b of all('.seg button',reader)) b.setAttribute('aria-pressed',b.value===reading[b.parentNode.dataset.k])
+ for(const b of all('.seg button',reader)) b.setAttribute('aria-pressed',b.value===textPrefs[b.parentNode.dataset.k])
 }
-function updateReading(){
- applyReading()
- try{localStorage.setItem('lasning',JSON.stringify(reading))}catch{}
- showReading()
+function saveText(){
+ applyText()
+ try{localStorage.setItem('lasning',JSON.stringify(textPrefs))}catch{}
+ showText()
 }
-function setReading(open){
+function setTextPanel(open){
  reader.hidden=!open
  aa.setAttribute('aria-expanded',open)
 }
-showReading()
-aa.onclick=()=>setReading(reader.hidden)
-sizeInput.oninput=()=>{reading.size=+sizeInput.value;updateReading()}
+showText()
+aa.onclick=()=>setTextPanel(reader.hidden)
+sizeInput.oninput=()=>{textPrefs.size=+sizeInput.value;saveText()}
 reader.onclick=e=>{
  const b=e.target.closest('.seg button')
- if(b) reading[b.parentNode.dataset.k]=b.value
- else if(e.target.closest('.reading-reset')) reading={...readingDefaults}
+ if(b) textPrefs[b.parentNode.dataset.k]=b.value
+ else if(e.target.closest('.reading-reset')) textPrefs={...textDefaults}
  else return
- updateReading()
+ saveText()
 }
 for(const type of ['click','focusin']) document.addEventListener(type,e=>{
- if(!reader.hidden&&!e.target.closest('.reading-set')) setReading(false)
+ if(!reader.hidden&&!e.target.closest('.reading-set')) setTextPanel(false)
 })
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!reader.hidden){setReading(false);aa.focus()}
+ if(e.key==='Escape'&&!reader.hidden){setTextPanel(false);aa.focus()}
 })
 async function diagrams(el){
  setupMermaid()
@@ -1075,7 +1075,7 @@ function render(){
   const keep=!current&&p.startsWith('vecka/')?scrollY:0
   current=''
   document.title='Läsårets moment · Infomedia'
-  setReading(false)
+  setTextPanel(false)
   home(p)
   scrollTo(0,keep)
   // På mobilen ligger veckans innehåll långt under kalendern.
