@@ -1,7 +1,7 @@
 // Kör med node .docs/sajt/bygg.mjs från repots rot.
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {readFileSync, writeFileSync} from 'node:fs'
+import {mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
 import {posix as path} from 'node:path'
 import {historik} from './historik.mjs'
 import {commitHtml} from './commit.mjs'
@@ -32,11 +32,22 @@ const [js,ps,nginx,light,dark]=await Promise.all([
 ])
 
 // PNG blir förlustfri WebP, som är ungefär hälften så stor. Behåll PNG om den ändå är mindre.
+// Omvandlingen tar en stund, så resultatet sparas i en cache som inte versionshanteras. Nyckeln är bildens
+// innehåll, inställningarna och sharps versioner. Filer som bygget inte längre använder tas bort efteråt.
+const cacheDir='.docs/sajt/.cache/webp/', used=new Set()
+mkdirSync(cacheDir,{recursive:true})
+const webpOptions={lossless:true,effort:6}
 async function image(file){
   const ext=path.extname(file).slice(1).toLowerCase(), bytes=readFileSync(file)
   const uri=(type,b)=>'data:image/'+type+';base64,'+b.toString('base64')
   if(ext!=='png') return uri({svg:'svg+xml',jpg:'jpeg'}[ext]||ext,bytes)
-  const webp=await sharp(bytes).webp({lossless:true,effort:6}).toBuffer()
+  const key=createHash('sha256').update(JSON.stringify([webpOptions,sharp.versions])).update(bytes).digest('hex')+'.webp'
+  used.add(key)
+  let webp
+  try{webp=readFileSync(cacheDir+key)}catch{
+    webp=await sharp(bytes).webp(webpOptions).toBuffer()
+    writeFileSync(cacheDir+key,webp)
+  }
   return webp.length<bytes.length?uri('webp',webp):uri('png',bytes)
 }
 
@@ -87,6 +98,7 @@ await Promise.all(Array.from({length:6},async()=>{
   for(const [sha,{message,...c}] of pending) commits[sha]={...c,...await commitHtml(message,sha)}
 }))
 for(const file in images) images[file]=await images[file]
+for(const f of readdirSync(cacheDir)) if(!used.has(f)) rmSync(cacheDir+f)
 // Det dyslexivänliga typsnittet bäddas in, så att sidan fungerar offline. Webbläsaren avkodar det först när det används.
 // Alla webbläsare som sidan stöder läser WOFF2, så reservfilerna i WOFF tas bort.
 const fontDir='.docs/sajt/node_modules/@fontsource/opendyslexic/'
