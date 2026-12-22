@@ -155,17 +155,18 @@ article pre code{background:none;padding:0}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
 .pager a{padding:14px 16px}
 .pager .next{text-align:right;grid-column:2}
-/* Länkar till rubriker. Knappen syns när muspekaren eller fokus är på rubriken och alltid på pekskärmar. */
-.anchor{display:inline-grid;place-items:center;width:1.3em;height:1.3em;margin-left:.25em;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);vertical-align:-.15em;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background .15s}
-.anchor svg{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:is(h2,h3):hover>.anchor,.anchor:focus-visible{opacity:1}
+/* Länkar till rubriker. Knappen står till vänster om rubriken, centrerad mot första raden. Den syns när
+   muspekaren eller fokus är på rubriken och alltid på pekskärmar. */
+article :is(h1,h2,h3){position:relative;transition:background .6s}
+.anchor{position:absolute;right:100%;top:0;display:grid;place-items:center;width:26px;height:1.6em;height:1lh;margin-right:4px;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,background .15s}
+.anchor svg{width:min(.75em,18px);height:min(.75em,18px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(h1,h2,h3):hover>.anchor,.anchor:focus-visible{opacity:1}
 .anchor:hover{color:var(--accent);background:var(--tint)}
 @media(hover:none),(pointer:coarse){.anchor{opacity:.6}}
-article :is(h2,h3){transition:background .6s}
 article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:none}
 .toast{position:fixed;left:50%;bottom:28px;z-index:30;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 10px 30px #0004;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){article :is(h2,h3),.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){article :is(h1,h2,h3),.toast{transition:none}}
 
 /* Kalender */
 :root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f}
@@ -290,7 +291,9 @@ a.bar:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 
  article pre{padding-top:46px}
  .copy{min-height:32px;padding:3px 12px;opacity:1}
- .anchor{width:44px;height:44px;margin-block:-12px;vertical-align:middle}
+ /* Marginalen är för smal för knappen, så rubriken flyttas in och knappen står i det utrymmet. */
+ article :is(h1,h2,h3):has(>.anchor){padding-left:32px}
+ .anchor{right:auto;left:-12px;top:calc(.5lh - 22px);width:44px;height:44px;margin:0}
  .diagram{padding:12px}
  .diagram svg{min-width:calc(var(--w,0)*.75px)}
  .pager{grid-template-columns:minmax(0,1fr)}
@@ -453,7 +456,7 @@ function codeBlock(pre){
  pre.replaceWith(box)
  box.append(pre,b)
 }
-// Knappen vid varje rubrik kopierar en länk till avsnittet. Nekas urklippet visas länken i adressfältet.
+// Knappen vid varje rubrik kopierar en länk till avsnittet, eller till sidan vid h1. Nekas urklippet visas länken i adressfältet.
 const toastBox=$('.toast')
 let toastTimer
 function toast(text){
@@ -463,10 +466,11 @@ function toast(text){
  toastTimer=setTimeout(()=>toastBox.classList.remove('show'),2500)
 }
 function anchorButton(h,p){
- const b=create('button'), name=h.textContent.trim(), url=location.href.split('#')[0]+href(p,h.id)
+ const b=create('button'), name=h.textContent.trim(), top=h.localName==='h1'
+ const url=location.href.split('#')[0]+href(p,top?'':h.id)
  b.type='button'
  b.className='anchor'
- b.title='Kopiera länk till avsnittet'
+ b.title=top?'Kopiera länk till sidan':'Kopiera länk till avsnittet'
  b.setAttribute('aria-label',`Kopiera länk till ”${name}”`)
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
  b.onclick=async()=>{
@@ -482,7 +486,7 @@ function anchorButton(h,p){
    toast('Kopiera länken från adressfältet')
   }
  }
- h.append(b)
+ h.prepend(b)
 }
 const spy=new IntersectionObserver(entries=>{
  const hit=entries.find(e=>e.isIntersecting)
@@ -560,7 +564,7 @@ function renderDoc(p){
  }
  app.insertAdjacentHTML('beforeend',`<div class="pager">${step(seq[i-1])}${step(seq[i+1],true)}</div>`)
  const heads=all(':is(h2,h3)[id]:not(.footnotes *)',el)
- for(const h of heads) anchorButton(h,p)
+ for(const h of h1?[h1,...heads]:heads) anchorButton(h,p)
  toc.innerHTML=heads.length?'<h4>På den här sidan</h4>'+each(heads,h=>`<a class="${h.localName}" data-id="${esc(h.id)}" href="${href(p,h.id)}">${esc(h.textContent)}</a>`):''
  spy.disconnect()
  heads.forEach(h=>spy.observe(h))
