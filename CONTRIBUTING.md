@@ -274,7 +274,7 @@ Rutor som skrivs med GitHubs syntax, till exempel `> [!NOTE]`, visas med ikon oc
 
 Knappen Aa i sidhuvudet öppnar läsinställningarna för dokumenttexten: textstorlek, radavstånd, radbredd och ett dyslexivänligt typsnitt. Panelen stängs med Esc eller ett klick utanför. Valen sparas i webbläsarens `localStorage` och sätts före första uppritningen, precis som temat. Det dyslexivänliga typsnittet är [OpenDyslexic](https://opendyslexic.org/) under SIL Open Font License 1.1. Det låses med npm:s paketlås som paketet `@fontsource/opendyslexic` och bäddas in i HTML-filen vid bygget, så att sidan fungerar offline.
 
-När dokumentets rubrik har skrollats ur vyn visas en kompakt rad över innehållskolumnen med rubriken, statusen, författarna och licensen. Sidomenyn och innehållsförteckningen behåller sina egna rubriker. Läsframsteget flyttar då till radens nederkant. Pilen längst till höger går tillbaka till början av sidan.
+När dokumentets rubrik har skrollats ur vyn visas en kompakt rad över innehållskolumnen med rubriken, statusen, författarna och licensen. Sidomenyn och innehållsförteckningen behåller sina egna rubriker. Läsframsteget flyttar då till radens nederkant. Pilen längst till höger går tillbaka till början av sidan. Hoppmål, som rubriker, fotnoter och fotnoternas returlänkar, hamnar nedanför raden.
 
 Startsidans terminskalendrar går att fälla ihop. Valet sparas i webbläsarens `localStorage`. Terminer som är över anges i `ended` i mallen. De fälls ihop som standard och märks med Avslutad när de är hopfällda.
 

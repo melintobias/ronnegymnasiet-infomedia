@@ -109,6 +109,7 @@ Hashning
 hashningen
 headern
 HHVM
+hoppmål
 htmlspecialchars
 huvudfil
 hybridapp

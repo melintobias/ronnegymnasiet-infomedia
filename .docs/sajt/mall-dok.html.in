@@ -42,6 +42,8 @@ applyText()
 :root.dark{--bg:#0f1419;--fg:#e6e9ec;--muted:#9aa5b1;--line:#2b333b;--soft:#161c22;--accent:#4cc79a;--tint:#13302a;--code:#1b2229;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* På dokumentsidor ligger rubrikraden under sidhuvudet, så hoppmål som fotnoter och deras returlänkar hamnar nedanför båda. */
+html:has(body:not(.home)){scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Segoe UI",sans-serif}
 a{color:var(--accent);text-underline-offset:3px}
 a:not(:where(article *)){color:inherit;text-decoration:none}
@@ -727,9 +729,9 @@ function updateReading(){
  if(!doc) return
  const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,scrollY/max):1
  progress.style.transform=`scaleX(${max>0?p:0})`
- // Aktuellt avsnitt är den sista rubriken ovanför sidhuvudet. Längst ned gäller den sista.
+ // Aktuellt avsnitt är den sista rubriken ovanför rubrikraden. Längst ned gäller den sista.
  let cur=0
- heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=80) cur=i})
+ heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=120) cur=i})
  if(p>=1) cur=heads.length-1
  const links=all('.track a',toc), mark=$('.mark',toc), on=links[cur]
  for(const a of links){
