@@ -28,6 +28,7 @@ Bygrens
 byhe
 byteskod
 byteskoden
+commitbeskrivningar
 commiten
 commitmeddelanden
 committa

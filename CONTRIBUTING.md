@@ -192,6 +192,28 @@ Avsluta inledningen i ett dokument med märkta uppgifter med meningen ”Uppgift
 
 En detaljerad kravlista, till exempel de metoder som krävs för olika betyg i [Länkade listor](programmering-2/01-repetition-av-java/lankade-listor.md), får formuleras fritt.
 
+### Lösningsförslag
+
+Lägg ett lösningsförslag direkt efter uppgiften i ett utfällbart avsnitt med rubriken `Lösningsförslag`. Både dokumentationssidan och GitHub visar avsnittet hopfällt, så att eleven kan försöka själv först. Lämna en tom rad efter `<summary>` och före `</details>`, annars tolkas inte Markdown inuti avsnittet.
+
+````markdown
+<details>
+<summary>Lösningsförslag</summary>
+
+Summera talen i en slinga.
+
+```java
+int sum = 0;
+for (int i = 0; i < arr.length; i++) {
+    sum += arr[i];
+}
+```
+
+</details>
+````
+
+Rubriken ska vara exakt `Lösningsförslag`. Andra utfällbara avsnitt visas på samma sätt men utan texten om att försöka själv först.
+
 ## Konventioner
 
 - Skriv kursdokument i Markdown.
@@ -218,6 +240,8 @@ Arbetsflödet [`pages.yml`](.github/workflows/pages.yml) bygger webbplatsen vid 
 Skriptet [`bygg.mjs`](.docs/sajt/bygg.mjs) bygger dokumentationssidan från mallen [`mall-dok.html.in`](.docs/sajt/mall-dok.html.in). Det kräver Node.js 20 eller senare och Pandoc 3.13. Installera byggberoendena med `npm ci --prefix .docs/sajt` från repots rot. Mermaid 13.0.0 och ELK 13.0.0 låses med npm:s paketlås och paketeras med esbuild i HTML-filen. Flödesscheman använder ELK i webbläsaren. Övriga diagram använder sina standardlayouter. highlight.js hämtas vid bygget med låst version och kontrollsummor. Kör `node .docs/sajt/bygg.mjs` för att bygga sidan lokalt. Resultatet hamnar i `.docs/sajt/dokumentation.html`, som inte versionshanteras.
 
 Kör `node --test .docs/sajt/mermaid.test.mjs` för att rendera alla Git-spårade Mermaid-diagram med webbplatsens paket och inställningar i både ljust och mörkt tema. Testet avvisar renderingsvarningar, ogiltiga koordinater och diagram vars storlek skiljer mellan temana. Det mörka temat är `classic-dark`, som hör till samma temafamilj som det ljusa temat `neutral`. Mermaid 13:s tema `dark` har andra marginaler och ger därför större diagram. Pages-arbetsflödet kör samma test före bygget. Mermaid 13 använder SVG-text för etiketter och stöder inte `themeCSS`. Formatering av blockdiagrammens streckade hjälplinjer ligger därför i webbplatsens CSS.
+
+Rutor som skrivs med GitHubs syntax, till exempel `> [!NOTE]`, visas med ikon och svensk rubrik: Obs, Tips, Viktigt, Varning eller Försiktigt. Det gäller även rutor i commitbeskrivningar. Ett [lösningsförslag](#lösningsförslag) visas som knappen ”Visa lösningsförslag · försök själv först”.
 
 Startsidans terminskalendrar går att fälla ihop. Valet sparas i webbläsarens `localStorage`. Terminer som är över anges i `ended` i mallen. De fälls ihop som standard och märks med Avslutad när de är hopfällda.
 
