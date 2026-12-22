@@ -12,13 +12,16 @@ applyTheme()
 // Läsinställningarna gäller dokumenttexten och sätts av samma skäl här.
 const textChoices={
  leading:['Radavstånd',[['1.45','Tätt'],['1.65','Normalt'],['1.95','Luftigt']]],
- width:['Radbredd',[['62ch','Smal'],['780px','Normal'],['none','Bred']]],
+ width:['Radbredd',[['33.5em','Smal'],['780px','Normal'],['none','Bred']]],
  font:['Typsnitt',[['standard','Standard'],['dyslexia','Dyslexivänligt']]]
 }
 const textDefaults={size:100,leading:'1.65',width:'780px',font:'standard'}
 let textPrefs={...textDefaults}
 try{textPrefs={...textPrefs,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
 function applyText(){
+ // Smal radbredd var tidigare 62ch. Enheten följer typsnittets nolla, så med det breda OpenDyslexic blev Smal nästan lika bred som Normal.
+ // em följer bara textstorleken och ger samma bredd som 62ch i standardtypsnittet.
+ if(textPrefs.width==='62ch') textPrefs.width='33.5em'
  for(const [k,[,options]] of Object.entries(textChoices)) if(!options.some(([v])=>v===textPrefs[k])) textPrefs[k]=textDefaults[k]
  // Textstorleken sparas i hela procent. Tidigare sparades den i pixlar (14–22), och sådana värden räknas om.
  if(textPrefs.size<=22) textPrefs.size=textPrefs.size/16*100
