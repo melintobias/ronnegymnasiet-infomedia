@@ -9,6 +9,25 @@ let theme='system'
 try{theme=localStorage.getItem('tema')||theme}catch{}
 function applyTheme(){pageRoot.classList.toggle('dark',theme==='dark'||theme==='system'&&systemDark.matches)}
 applyTheme()
+// Läsinställningarna gäller dokumenttexten och sätts av samma skäl här.
+const readingChoices={
+ leading:['Radavstånd',[['1.45','Tätt'],['1.65','Normalt'],['1.95','Luftigt']]],
+ width:['Radbredd',[['62ch','Smal'],['780px','Normal'],['none','Bred']]],
+ font:['Typsnitt',[['standard','Standard'],['readable','Läsvänligt']]]
+}
+const readingDefaults={size:16,leading:'1.65',width:'780px',font:'standard'}
+let reading={...readingDefaults}
+try{reading={...reading,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
+function applyReading(){
+ for(const [k,[,options]] of Object.entries(readingChoices)) if(!options.some(([v])=>v===reading[k])) reading[k]=readingDefaults[k]
+ reading.size=Math.min(22,Math.max(14,Math.round(reading.size)||16))
+ const style=pageRoot.style
+ style.setProperty('--read-size',reading.size+'px')
+ style.setProperty('--read-leading',reading.leading)
+ style.setProperty('--read-width',reading.width)
+ pageRoot.classList.toggle('readable',reading.font==='readable')
+}
+applyReading()
 </script>
 <style>
 :root{
@@ -53,6 +72,21 @@ header{position:sticky;top:0;z-index:20;height:60px;gap:20px;padding:0 20px;back
 .theme button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
 .theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .side .theme{display:none}
+.reading-set{position:relative;flex:none}
+.aa{height:38px;padding:0 13px;border:var(--edge);border-radius:999px;background:var(--soft);color:var(--muted);font:700 15px/1 system-ui,"Segoe UI",sans-serif;cursor:pointer;transition:color .15s,border-color .15s}
+.aa:hover,.aa[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+.home .reading-set{display:none}
+.reading{position:absolute;right:0;top:calc(100% + 10px);width:280px;padding:16px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 12px 32px #0003;font-size:13px}
+.reading label,.reading-l{display:flex;justify-content:space-between;margin:0 0 6px;font-weight:600}
+.reading output{color:var(--muted);font-variant-numeric:tabular-nums}
+.reading input{width:100%;margin:0 0 14px;accent-color:var(--accent)}
+.seg{display:flex;gap:2px;margin-bottom:14px;padding:3px;border:var(--edge);border-radius:9px;background:var(--soft)}
+.seg button{flex:1;padding:6px 0;border:0;border-radius:7px;background:none;color:var(--muted);font:600 13px system-ui,"Segoe UI",sans-serif;cursor:pointer}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--accent);box-shadow:0 1px 3px #0002}
+.seg button[value=readable],.readable article{font-family:"Atkinson Hyperlegible Next Variable",Verdana,system-ui,sans-serif}
+.reading-reset{padding:0;border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reading-reset:hover{color:var(--fg)}
 .search{position:relative}
 .search::before,.search kbd,#hits{position:absolute}
 .search::before,.search kbd,#hits p,.tabs a{color:var(--muted)}
@@ -130,17 +164,19 @@ main{min-width:0;overflow-wrap:anywhere;padding:28px clamp(18px,4vw,56px) 80px}
 .meta{flex-wrap:wrap;gap:2px 8px;margin-top:4px;font-size:13px;color:var(--muted)}
 .meta .badge{margin:0;border-color:transparent}
 .meta a{color:inherit}
-article,.pager{max-width:780px}
+/* Läsinställningarna ändrar textstorlek, radavstånd och radbredd. Storlekarna i dokumentet följer textstorleken. */
+article{font-size:var(--read-size,16px);line-height:var(--read-leading,1.65)}
+article,.pager{max-width:var(--read-width,780px)}
 h1{letter-spacing:-.02em}
-article h1{font-size:34px;line-height:1.2;margin:10px 0 6px}
-article h2{font-size:24px;margin:40px 0 12px;padding-bottom:6px}
-article h3{font-size:19px;margin:28px 0 8px}
+article h1{font-size:2.125em;line-height:1.2;margin:10px 0 6px}
+article h2{font-size:1.5em;margin:40px 0 12px;padding-bottom:6px}
+article h3{font-size:1.1875em;margin:28px 0 8px}
 article img,.diagram svg{max-width:100%;height:auto}
 article img{border-radius:6px}
-article table{border-collapse:collapse;display:block;overflow:auto;overflow-wrap:break-word;font-size:14px;margin:16px 0}
+article table{border-collapse:collapse;display:block;overflow:auto;overflow-wrap:break-word;font-size:.875em;margin:16px 0}
 article :is(th,td){border:var(--edge);padding:7px 11px;vertical-align:top}
 article th{background:var(--soft)}
-article code{font:14px ui-monospace,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
+article code{font:.875em ui-monospace,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
 .code{position:relative}
 article pre{background:var(--code);padding:14px 16px;overflow:auto}
 article pre code{background:none;padding:0}
@@ -172,8 +208,9 @@ article details>:not(summary){margin-inline:16px}
 .sol summary svg{color:var(--accent)}
 .sol[open] .closed,.sol:not([open]) .opened{display:none}
 @media(prefers-reduced-motion:reduce){article summary::after{transition:none}}
-.footnotes{font-size:14px;color:var(--muted);border-top:var(--edge);margin-top:40px}
+.footnotes{font-size:.875em;color:var(--muted);border-top:var(--edge);margin-top:40px}
 .footnotes hr{display:none}
+article :is(table,.footnotes) code{font-size:1em}
 .diagram{margin:20px 0;padding:18px;background:var(--soft);overflow-x:auto;text-align:center}
 .diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left}
 .diagram svg:has(>g.block) .edge-pattern-dotted{stroke:#bdbdbd;stroke-opacity:.75;stroke-dasharray:4 16}
@@ -327,6 +364,11 @@ a.due:hover span{text-decoration:underline}
  .nav .side{visibility:visible;transform:none}
  .nav::after{content:"";position:fixed;inset:60px 0 0;z-index:14;background:#0006}
  .tabs,.search kbd,header .theme{display:none}
+ .aa{width:44px;height:44px;padding:0}
+ .reading{position:fixed;left:12px;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px);overflow:auto}
+ .seg button{min-height:44px}
+ .reading input{height:44px;margin-bottom:8px}
+ .reading-reset{min-height:44px}
  .side .theme{display:flex;margin-bottom:14px}
  .side .theme button{flex:1;height:44px}
  .menu{width:44px;height:44px;padding:0;flex:none}
@@ -337,7 +379,7 @@ a.due:hover span{text-decoration:underline}
  #hits .tip{display:none}
  header{gap:10px;padding:0 12px}
  main,.home main{padding:20px 16px 60px}
- article h1{font-size:28px}
+ article h1{font-size:1.75em}
  .hero h1{font-size:30px}
 
  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px}
@@ -372,10 +414,11 @@ a.due:hover span{text-decoration:underline}
  .wk-h a{display:block;padding:8px 0}
 }
 </style>
+<style>/*TYPSNITT*/</style>
 <style>/*HLJSCSS*/
 .hljs{background:transparent!important;padding:0!important}</style>
 <body>
-<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="progress" aria-hidden="true"></div></header>
+<header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#">Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="reading-set"><button type="button" class="aa" aria-label="Läsinställningar" title="Läsinställningar" aria-expanded="false" aria-controls="lasning">Aa</button><div class="reading" id="lasning" role="group" aria-label="Läsinställningar" hidden></div></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="progress" aria-hidden="true"></div></header>
 <div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
 <div class="toast" role="status"></div>
 <script>/*MERMAID*/</script>
@@ -614,6 +657,44 @@ document.addEventListener('click',e=>{
  theme=b.value
  try{localStorage.setItem('tema',theme)}catch{}
  updateTheme()
+})
+// Läsinställningarna öppnas med Aa-knappen och stängs med Esc eller ett klick utanför.
+const aa=$('.aa'), reader=$('#lasning')
+reader.innerHTML=`<label for="read-size">Textstorlek <output for="read-size"></output></label><input type="range" id="read-size" min="14" max="22" step="1">`+
+ each(Object.entries(readingChoices),([k,[name,options]])=>`<div class="reading-l" id="read-${k}">${name}</div><div class="seg" role="group" aria-labelledby="read-${k}" data-k="${k}">${each(options,([v,label])=>`<button type="button" value="${v}">${label}</button>`)}</div>`)+
+ '<button type="button" class="reading-reset">Återställ</button>'
+const sizeInput=$('#read-size')
+function showReading(){
+ const percent=Math.round(reading.size/16*100)+'\u00a0%'
+ sizeInput.value=reading.size
+ sizeInput.setAttribute('aria-valuetext',percent)
+ $('output',reader).textContent=percent
+ for(const b of all('.seg button',reader)) b.setAttribute('aria-pressed',b.value===reading[b.parentNode.dataset.k])
+}
+function updateReading(){
+ applyReading()
+ try{localStorage.setItem('lasning',JSON.stringify(reading))}catch{}
+ showReading()
+}
+function setReading(open){
+ reader.hidden=!open
+ aa.setAttribute('aria-expanded',open)
+}
+showReading()
+aa.onclick=()=>setReading(reader.hidden)
+sizeInput.oninput=()=>{reading.size=+sizeInput.value;updateReading()}
+reader.onclick=e=>{
+ const b=e.target.closest('.seg button')
+ if(b) reading[b.parentNode.dataset.k]=b.value
+ else if(e.target.closest('.reading-reset')) reading={...readingDefaults}
+ else return
+ updateReading()
+}
+for(const type of ['click','focusin']) document.addEventListener(type,e=>{
+ if(!reader.hidden&&!e.target.closest('.reading-set')) setReading(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!reader.hidden){setReading(false);aa.focus()}
 })
 async function diagrams(el){
  setupMermaid()
@@ -994,6 +1075,7 @@ function render(){
   const keep=!current&&p.startsWith('vecka/')?scrollY:0
   current=''
   document.title='Läsårets moment · Infomedia'
+  setReading(false)
   home(p)
   scrollTo(0,keep)
   // På mobilen ligger veckans innehåll långt under kalendern.
