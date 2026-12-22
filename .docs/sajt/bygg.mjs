@@ -7,6 +7,7 @@ import {promisify} from 'node:util'
 import {historik} from './historik.mjs'
 import {commitHtml} from './commit.mjs'
 import {build} from 'esbuild'
+import sharp from 'sharp'
 
 const lastChange=historik()
 
@@ -29,6 +30,15 @@ const [js,ps,nginx,light,dark]=await Promise.all([
   asset(hl+'styles/github.min.css','Oppd74ucMR5a5Dq96FxjEzGF7tTw2fZ/6ksAqDCM8GY='),
   asset(hl+'styles/github-dark.min.css','nyCNAiECsdDHrr/s2OQsp5l9XeY2ZJ0rMepjCT2AkBk=')
 ])
+
+// PNG blir förlustfri WebP, som är ungefär hälften så stor. Behåll PNG om den ändå är mindre.
+async function image(file){
+  const ext=path.extname(file).slice(1).toLowerCase(), bytes=readFileSync(file)
+  const uri=(type,b)=>'data:image/'+type+';base64,'+b.toString('base64')
+  if(ext!=='png') return uri({svg:'svg+xml',jpg:'jpeg'}[ext]||ext,bytes)
+  const webp=await sharp(bytes).webp({lossless:true,effort:6}).toBuffer()
+  return webp.length<bytes.length?uri('webp',webp):uri('png',bytes)
+}
 
 const read=f=>readFileSync(f,'utf8').replaceAll('\r','')
 const run=promisify(execFile)
@@ -56,8 +66,7 @@ async function worker(){
       if(/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) continue
       const file=path.join(path.dirname(p),decodeURIComponent(src.replaceAll('&amp;','&').split(/[?#]/)[0]))
       if(file.startsWith('../')) throw Error(file)
-      const ext=path.extname(file).slice(1)
-      images[file]??='data:image/'+({svg:'svg+xml',jpg:'jpeg'}[ext]||ext)+';base64,'+readFileSync(file,'base64')
+      images[file]??=image(file)
       dependencies.push(file)
     }
     docs[p].changed=await lastChange(dependencies)
@@ -76,6 +85,7 @@ const pending=Object.entries(commits).values()
 await Promise.all(Array.from({length:6},async()=>{
   for(const [sha,{message,...c}] of pending) commits[sha]={...c,...await commitHtml(message,sha)}
 }))
+for(const file in images) images[file]=await images[file]
 // Det dyslexivänliga typsnittet bäddas in, så att sidan fungerar offline. Webbläsaren avkodar det först när det används.
 // Alla webbläsare som sidan stöder läser WOFF2, så reservfilerna i WOFF tas bort.
 const fontDir='.docs/sajt/node_modules/@fontsource/opendyslexic/'
