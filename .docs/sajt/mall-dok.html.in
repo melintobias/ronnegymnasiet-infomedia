@@ -818,7 +818,6 @@ function renderDoc(p){
  for(const img of all('img[src]',el)){
   const src=images[resolve(p,img.getAttribute('src')).dest]
   if(src) img.src=src
-  img.loading='lazy'
  }
  for(const a of all('a[href]',el)) fixLink(a,p)
  for(const pre of all('pre',el)){
@@ -966,37 +965,45 @@ function lane({path,label,track,color,items},from,to,sel,now,li){
 const ended=new Set(['Hösttermin 2026'])
 let folded=Object.fromEntries([...ended].map(t=>[t,true]))
 try{folded={...folded,...JSON.parse(localStorage.getItem('terminer'))}}catch{}
-// Senast lästa dokument sparas per webbläsare med hur långt ned eleven har skrollat:
-// y är andelen av den skrollbara höjden och seen hur stor del av dokumentet som har visats.
-let read=[], saveRead, resume=null
-try{read=JSON.parse(localStorage.getItem('senast')).filter(x=>typeof x?.p==='string')}catch{}
+// Senast lästa dokument sparas per webbläsare med senaste läsposition, y, som andel av den skrollbara
+// höjden. Ett dokument sparas först när sidan skrollas, även via en rubriklänk. Toppläget sparas aldrig,
+// eftersom webbläsaren skrollar dit själv när en länk till startsidan klickas och när ett dokument öppnas.
+// Bilderna laddas direkt, eftersom de är inbäddade och annars ändrar höjden i efterhand så att andelen blir
+// fel. Listan läses om vid varje sparning, så att flera flikar inte skriver över varandra.
+let resume=''
+function recent(){
+ try{return JSON.parse(localStorage.getItem('senast')).filter(x=>docs.includes(x?.p)&&x.y>0)}catch{return []}
+}
 function remember(){
- if(!current) return
- const height=pageRoot.scrollHeight, max=height-innerHeight
- const y=max>0?Math.min(1,scrollY/max):0, seen=Math.round(100*Math.min(1,(scrollY+innerHeight)/height))
- read=[{p:current,y,seen},...read.filter(x=>x.p!==current)].slice(0,8)
- clearTimeout(saveRead)
- saveRead=setTimeout(()=>{try{localStorage.setItem('senast',JSON.stringify(read))}catch{}},300)
+ const max=pageRoot.scrollHeight-innerHeight
+ if(!current||scrollY<=0||max<=0) return
+ const y=Math.min(1,scrollY/max)
+ try{localStorage.setItem('senast',JSON.stringify([{p:current,y},...recent().filter(x=>x.p!==current)].slice(0,8)))}catch{}
 }
 addEventListener('scroll',remember,{passive:true})
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-resume]')
- if(a) resume=read.find(x=>x.p===a.dataset.resume)
+ // Ett klick som öppnar en ny flik eller ett nytt fönster ska inte återställa positionen i den här fliken.
+ const a=!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a[data-resume]')
+ if(a) resume=a.dataset.resume
  // Rensa läshistorik glömmer alla sparade dokument och positioner, till exempel på en delad dator.
  if(!e.target.closest('.forget')) return
- read=[]
- clearTimeout(saveRead)
  try{localStorage.removeItem('senast')}catch{}
  $('.resume',app)?.remove()
  $('.hero h1',app)?.focus()
 })
+const percent=x=>Math.round(100*x.y)
 function resumeCard(){
- const [last,...rest]=read.filter(x=>docs.includes(x.p))
- if(!last) return ''
+ const read=recent()
+ if(!read.length) return ''
+ // Kortet visar det senaste dokumentet som inte är färdigläst. Genvägarna visar de andra.
+ const last=read.find(x=>percent(x)<100), rest=read.filter(x=>x!==last)
  const where=p=>names[course(p)]
  const color=p=>lanes.find(l=>course(l.path)===course(p))?.color||'--c:var(--accent)'
- const title=esc(D[last.p].title), label=`Fortsätt där du slutade: ${title}, ${esc(where(last.p))}, ${last.seen} procent läst`
- const card=link(last.p,`<span class="ring" style="--p:${last.seen}"><span>${last.seen}%</span></span><span><small>Fortsätt där du slutade · ${esc(where(last.p))}</small><strong>${title}</strong></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`,'cont',` data-resume="${esc(last.p)}" aria-label="${label}"`)
+ let card=''
+ if(last){
+  const title=esc(D[last.p].title), seen=percent(last), label=`Fortsätt där du slutade: ${title}, ${esc(where(last.p))}, ${seen} procent läst`
+  card=link(last.p,`<span class="ring" style="--p:${seen}"><span>${seen}%</span></span><span><small>Fortsätt där du slutade · ${esc(where(last.p))}</small><strong>${title}</strong></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`,'cont',` data-resume="${esc(last.p)}" aria-label="${label}"`)
+ }
  const shortcuts=each(rest.slice(0,3),x=>link(x.p,`<i></i>${esc(D[x.p].title)}`,'',` style="${color(x.p)}" data-resume="${esc(x.p)}" title="${esc(where(x.p))}"`))
  return `<div class="resume">${card}<nav class="recent" aria-label="Senast besökta dokument">${shortcuts?'Senast:'+shortcuts:''}<button type="button" class="forget">Rensa läshistorik</button></nav></div>`
 }
@@ -1218,8 +1225,8 @@ function render(){
   drawn=renderDoc(p)
   markCourse(p)
  }
- const target=anchor&&document.getElementById(anchor), back=resume?.p===p&&!target&&resume
- resume=null
+ const target=anchor&&document.getElementById(anchor), back=resume===p&&!target&&recent().find(x=>x.p===p)
+ resume=''
  if(back){
   // Diagrammen ritas efter en stund och ändrar höjden, så positionen sätts igen när de är klara.
   const restore=()=>scrollTo(0,back.y*(pageRoot.scrollHeight-innerHeight))
@@ -1227,7 +1234,6 @@ function render(){
   drawn?.then(restore)
  }else target?target.scrollIntoView():scrollTo(0,0)
  updateReading()
- remember()
 }
 
 const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')

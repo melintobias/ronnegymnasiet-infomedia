@@ -173,6 +173,7 @@ Lucidchart
 läsinställningar
 läsinställningarna
 läsinställningarnas
+läsposition
 lösenfras
 lösenfrasen
 lösenfraser
