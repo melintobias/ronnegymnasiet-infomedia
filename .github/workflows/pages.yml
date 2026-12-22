@@ -17,8 +17,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  bygg:
+  # Bygge och publicering körs i samma jobb, eftersom ett andra jobb tar flera sekunder att starta.
+  publicera:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicering.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,14 +31,25 @@ jobs:
           # Dokumentens ändringsdatum behöver hela historiken.
           fetch-depth: 0
 
+      # Paketet sparas mellan körningarna. Kontrollsumman kontrolleras även när det kommer från cachen.
+      - name: Cache Pandoc
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/pandoc
+          key: pandoc-3.13-1-amd64-7e3736f255090296ca5d1a14291a76b9b3c43cd385011b1621a4d0c16091a70f
+
       - name: Install Pandoc
         env:
           PANDOC_DEB: pandoc-3.13-1-amd64.deb
           PANDOC_SHA256: 7e3736f255090296ca5d1a14291a76b9b3c43cd385011b1621a4d0c16091a70f
         run: |
-          curl -fsSLo "$RUNNER_TEMP/$PANDOC_DEB" "https://github.com/jgm/pandoc/releases/download/3.13/$PANDOC_DEB"
-          echo "$PANDOC_SHA256  $RUNNER_TEMP/$PANDOC_DEB" | sha256sum --check
-          sudo dpkg -i "$RUNNER_TEMP/$PANDOC_DEB"
+          mkdir -p "$RUNNER_TEMP/pandoc"
+          cd "$RUNNER_TEMP/pandoc"
+          if [ ! -f "$PANDOC_DEB" ]; then
+            curl -fsSLo "$PANDOC_DEB" "https://github.com/jgm/pandoc/releases/download/3.13/$PANDOC_DEB"
+          fi
+          echo "$PANDOC_SHA256  $PANDOC_DEB" | sha256sum --check
+          sudo dpkg -i "$PANDOC_DEB"
           pandoc --version | head -n 1
 
       - name: Build documentation site
@@ -54,12 +69,5 @@ jobs:
         with:
           path: _site
 
-  publicera:
-    needs: bygg
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publicering.outputs.page_url }}
-    steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publicering
