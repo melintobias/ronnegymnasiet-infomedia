@@ -207,7 +207,7 @@ body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-to
 .commit-info dd{margin:0}
 .commit-info code{font:12px ui-monospace,Consolas,monospace}
 .commit-info .footnotes{margin-top:10px;font-size:inherit}
-.changed:hover .commit-info,.changed:focus-within .commit-info{display:block}
+.changed:is(:hover,:focus-within):not(.shut) .commit-info{display:block}
 .crumbs span{opacity:.6}
 .badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--muted);border:var(--edge);margin-left:6px;vertical-align:1px}
 .meta{flex-wrap:wrap;gap:2px 8px;margin-top:4px;font-size:13px;color:var(--muted)}
@@ -548,6 +548,17 @@ function changed(sha){
  const info=`<dl><dt>Författare</dt><dd>${esc(c.author)}</dd><dt>Titel</dt><dd>${c.title}</dd>${c.body?`<dt>Beskrivning</dt><dd class="commit-body">${c.body}</dd>`:''}<dt>Commit-id</dt><dd><code>${esc(sha)}</code></dd></dl>`
  return `<div class="changed"><a rel="noopener" target="_blank" href="https://github.com/melintobias/ronnegymnasiet-infomedia/commit/${esc(sha)}" aria-label="Senast ändrad: ${esc(date)}" aria-describedby="commit-info"><time datetime="${esc(c.date)}">${esc(date)}</time></a><div class="commit-info" id="commit-info" role="tooltip">${info}</div></div>`
 }
+// Esc stänger commitkortet och lämnar fokus på datumet. Kortet visas igen när musen eller fokus kommer tillbaka.
+document.addEventListener('keydown',e=>{
+ const box=e.key==='Escape'&&$('.changed:is(:hover,:focus-within):not(.shut)',app)
+ if(!box) return
+ box.classList.add('shut')
+ if(box.contains(document.activeElement)) $('a',box).focus()
+})
+for(const type of ['mouseover','focusin']) app.addEventListener(type,e=>{
+ const box=e.target.closest('.changed')
+ if(box&&!box.contains(e.relatedTarget)) box.classList.remove('shut')
+})
 // Originalförfattarna står först utan roll. Övriga får rollen inom parentes.
 function people(list=[]){
  const original=x=>x.roll==='original'
