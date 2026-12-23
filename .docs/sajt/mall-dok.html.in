@@ -494,7 +494,7 @@ a.due:hover span{text-decoration:underline}
  .recent :is(a,.forget){min-height:40px;padding-inline:12px}
 }
 /* På smala skärmar ryms bara några bokstäver av författarna och licensen i rubrikraden. De står ändå under dokumentets rubrik. */
-@media(max-width:480px){.stuck>span{display:none}}
+@media(max-width:480px){.stuck>span:not(.badge){display:none}}
 </style>
 <style>/*TYPSNITT*/</style>
 <style>/*HLJSCSS*/
