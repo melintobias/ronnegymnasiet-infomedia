@@ -207,6 +207,8 @@ body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-to
 .commit-info dt:not(:first-child){margin-top:10px;padding-top:10px;border-top:var(--edge)}
 .commit-info dd{margin:0}
 .commit-info code{font:12px ui-monospace,Consolas,monospace}
+/* Kodblock i beskrivningen bryts inom rutan i stället för att sticka ut ur den. */
+.commit-info pre{white-space:pre-wrap}
 .commit-info .footnotes{margin-top:10px;font-size:inherit}
 .changed:hover .commit-info,.changed:focus-within .commit-info{display:block}
 .crumbs span{opacity:.6}
