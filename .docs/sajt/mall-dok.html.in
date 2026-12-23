@@ -428,6 +428,13 @@ a.due:hover span{text-decoration:underline}
  .tabs a{padding:7px 6px;letter-spacing:.04em}
  .search input{width:155px}
 }
+/* Pekskärmar i datorlayouten, till exempel surfplattor, får tryckytor på 44 px som i mobilläget. På telefoner gäller mobilblocket nedan där reglerna krockar. */
+@media(pointer:coarse){
+ .chk,.theme button{width:44px;height:44px}
+ .side summary{min-height:44px}
+ article pre{padding-top:58px}
+ .copy{min-height:44px}
+}
 /* Mobil. Det andra villkoret gäller telefoner i liggande läge. */
 @media(max-width:860px),(max-width:1024px) and (max-height:500px){
  .shell,.menu,.home .side{display:block}
