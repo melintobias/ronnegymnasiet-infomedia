@@ -27,7 +27,7 @@ Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-
 Lägg kursens aktuella planering under `## Moment` i kursens `README.md`. Har kursen flera spår läggs planeringen för ett alternativt spår under samma rubrik i spårets `README.md`, som i `webbserverprogrammering-1/nodejs/README.md`.
 
 - Ange före tabellen vilken period planeringen gäller. Länka inte till originalplaneringen.
-- Ange momentens ordning, veckor, prov och resurser i en tabell med kolumnerna `Vecka`, `Moment` och `Filmer och länkar`.
+- Ange momentens ordning, veckor, prov och resurser i en tabell med kolumnerna `Vecka`, `Moment` och `Filmer och länkar`. Skriv veckor utan inledande nolla, även i veckospann, till exempel `8` och `52–2`.
 - Inled momentcellen med en länk i fetstil till momentets `README.md`, som i `**[Moment 2 · HTML-grunder](02-html-grunder/README.md)**`. Lista därefter momentets dokument och prov.
 - Skriv varje uppgift en gång. Länkar som redan finns under `Läs mer` i samma `README.md` upprepas inte i tabellen.
 
@@ -288,7 +288,7 @@ På varje dokumentsida visas datum och tid för senaste ändring till höger om 
 
 Testa beräkningen av ändringsdatum och HTML för commitmeddelanden med `node --test .docs/sajt/historik.test.mjs .docs/sajt/commit.test.mjs` när de ändras.
 
-Webbplatsens ikon, [`ikon.svg`](.docs/sajt/ikon.svg), är EGY-märket från [egyweb.se](https://egyweb.se/). Den är färgad i webbplatsens accentfärg, används med tillstånd och omfattas inte av [dokumentens licenser](#licenser). Bygget bäddar in den i sidan, både som ikon i webbläsarens flik och till vänster om sidtiteln. I sidhuvudet följer märket det valda temat.
+Webbplatsens ikon, [`ikon.svg`](.docs/sajt/ikon.svg), är EGY-märket från [egyweb.se](https://egyweb.se/). Den är färgad i webbplatsens accentfärg, används med tillstånd och omfattas inte av [dokumentens licenser](#licenser). Bygget bäddar in den i sidan, både som ikon i webbläsarens flik och till vänster om sidtiteln. I sidhuvudet följer märket det valda temat. I fönster som är högst 960 px breda men inte visar mobilläget står märket utan sidtiteln, så att alla kursflikar får plats.
 
 ### Förhandsgranska lokalt
 
