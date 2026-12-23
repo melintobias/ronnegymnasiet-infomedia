@@ -378,6 +378,7 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .week-h h2{margin:0 6px;font-size:24px}
 .week-h small{font-size:15px;font-weight:500;color:var(--muted);margin-left:6px}
 .btn{padding:5px 12px;font-weight:600;font-size:14px}
+.btn[aria-disabled]{opacity:.4;pointer-events:none}
 .week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin-top:16px}
 .wk{border-top:3px solid var(--c);padding:12px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg) 55%)}
 .it{display:block;padding-top:6px;font-size:15px}
@@ -1147,7 +1148,11 @@ function home(p){
   return `<div class="wk" style="${color}"><div class="wk-h">${link(path,label+(track?' · '+track:''))}</div>${body}</div>`
  })
  const dayName=n=>date(sel,n).getDate()+' '+month(sel,n)
- const arrow=(step,text,label)=>link('vecka/'+(weeks[sel+step]||weeks[sel]),text,'btn',` aria-label="${label} vecka"`)
+ // Vid läsårets första och sista vecka saknas en granne. Pilen blir då text som inte går att fokusera.
+ const arrow=(step,text,label)=>{
+  const to=weeks[sel+step]
+  return link(to&&'vecka/'+to,text,'btn',` aria-label="${label} vecka"`+(to?'':' role="link" aria-disabled="true"'))
+ }
  app.innerHTML=`<div class="hero"><h1 tabindex="-1">Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p>${resumeCard()}</div>
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
