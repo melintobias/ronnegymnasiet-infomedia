@@ -1218,9 +1218,10 @@ function placeCard(){
  card.style.left=Math.min(Math.max(r.left,12),innerWidth-w-12)+'px'
  card.style.top=(r.bottom+8+h<=innerHeight?r.bottom+8:Math.max(68,r.top-8-h))+'px'
 }
-// Fokus kan rulla sidan fram till momentet. Då följer kortet med i stället för att döljas.
+// Fokus från tangentbordet kan rulla sidan fram till momentet. Då följer kortet med i stället för att döljas.
+// Ett tryck flyttar också fokus, men när pekskärmen rullas döljs kortet.
 function onScroll(){
- if(cardFor&&cardFor===document.activeElement) placeCard()
+ if(cardFor&&cardFor===document.activeElement&&pointer!=='touch') placeCard()
  else hideCard()
 }
 const barOf=e=>e.target.closest?.('.bar[data-m]')
