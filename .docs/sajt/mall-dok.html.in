@@ -760,7 +760,7 @@ function updateReading(){
   mark.style.height=on.offsetHeight+'px'
   // Långa innehållsförteckningar rullar så att det aktuella avsnittet syns nedanför den fasta rubriken.
   const r=on.getBoundingClientRect(), box=toc.getBoundingClientRect(), head=$('h4',toc).getBoundingClientRect()
-  if(r.top<head.bottom||r.bottom>box.bottom) toc.scrollTop+=r.top-box.top-box.height/3
+  if(r.top<head.bottom||r.bottom>box.bottom) toc.scrollTop+=r.top-head.bottom-(box.bottom-head.bottom)/3
  }
 }
 let readingFrame=0
