@@ -1058,6 +1058,12 @@ function resumeCard(){
  const shortcuts=each(rest.slice(0,3),x=>link(x.p,`<i></i>${esc(D[x.p].title)}`,'',` style="${color(x.p)}" data-resume="${esc(x.p)}" title="${esc(where(x.p))}"`))
  return `<div class="resume">${card}<nav class="recent" aria-label="Senast besökta dokument">${shortcuts?'Senast:'+shortcuts:''}<button type="button" class="forget">Rensa läshistorik</button></nav></div>`
 }
+// Veckans innehåll ligger under kalendern. På mobilen rullas det alltid fram,
+// på datorn bara när veckans rubrik inte syns, så att pilarna i rubriken inte flyttar sidan.
+function showWeek(){
+ const r=$('.week-h').getBoundingClientRect()
+ if(mobile()||r.top<$('header').offsetHeight||r.bottom>innerHeight) $('.week').scrollIntoView()
+}
 function home(p){
  hideCard()
  side.innerHTML=courseMenu()
@@ -1152,6 +1158,8 @@ function home(p){
    if(Math.abs(from.scrollLeft-x)<1) return
    to.scrollLeft=x=from.scrollLeft
   }
+  // Ett nytt klick på den valda veckan ändrar inte adressen, så veckan rullas fram här.
+  $('.weeks',wrap).onclick=e=>{if(e.target.closest('a')?.hash===location.hash) showWeek()}
   head.onscroll=()=>sync(head,body)
   body.onscroll=()=>sync(body,head)
   function showSelected(){
@@ -1266,12 +1274,7 @@ function render(){
   setTextPanel(false)
   home(p)
   scrollTo(0,keep)
-  // Veckans innehåll ligger under kalendern. På mobilen rullas det alltid fram,
-  // på datorn bara när veckans rubrik inte syns, så att pilarna i rubriken inte flyttar sidan.
-  if(p.startsWith('vecka/')){
-   const r=$('.week-h').getBoundingClientRect()
-   if(mobile()||r.top<$('header').offsetHeight||r.bottom>innerHeight) $('.week').scrollIntoView()
-  }
+  if(p.startsWith('vecka/')) showWeek()
   markCourse(p)
   return
  }
