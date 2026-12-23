@@ -435,7 +435,8 @@ a.due:hover span{text-decoration:underline}
  .stuck{left:0;right:0}
  .side{position:fixed;left:0;z-index:15;width:min(320px,88vw);height:calc(100dvh - 60px);padding:14px 12px 40px;background:var(--bg);overscroll-behavior:contain;visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s;box-shadow:0 0 40px #0004}
  .nav{overflow:hidden}
- .nav .side{visibility:visible;transform:none}
+ /* Menyn blir synlig direkt när den öppnas, så att fokus kan flyttas in i den. Den förblir synlig medan den glider ut. */
+ .nav .side{visibility:visible;transform:none;transition:transform .2s}
  /* Rubrikraden döljs medan menyn är öppen, eftersom sidhuvudet ligger över menyn och raden annars täcker menyns överkant. */
  .nav header .stuck{opacity:0;visibility:hidden}
  .nav::after{content:"";position:fixed;inset:60px 0 0;z-index:14;background:#0006}
@@ -1240,7 +1241,11 @@ function setNav(open){
  menu.setAttribute('aria-expanded',open)
 }
 const navOpen=()=>document.body.classList.contains('nav')
-menu.onclick=()=>setNav(!navOpen())
+// Menyn ligger efter sidhuvudet. Öppnas den med tangentbordet flyttas fokus in i den, annars stänger nästa Tab den.
+menu.onclick=e=>{
+ setNav(!navOpen())
+ if(navOpen()&&!e.detail) $('a[href],button,input,summary',side)?.focus()
+}
 for(const type of ['click','focusin']) document.addEventListener(type,e=>{
  if(navOpen()&&!menu.contains(e.target)&&(!side.contains(e.target)||(type==='click'&&e.target.closest('a')))) setNav(false)
 })
