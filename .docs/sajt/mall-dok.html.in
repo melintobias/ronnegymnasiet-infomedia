@@ -1383,9 +1383,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search')) closeHits
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})
 window.onhashchange=render
 // En länk till adressen som redan visas ger ingen hashchange. Sidan ritas då om direkt, så att länken ändå leder till sitt mål.
+// Startsidan byggs om, så fokus flyttas till motsvarande länk, till exempel veckopilen vid läsårets första vecka.
 document.addEventListener('click',e=>{
  const a=!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a[href^="#"]')
- if(a&&a.hash===location.hash){e.preventDefault();render()}
+ if(!a||a.hash!==location.hash) return
+ e.preventDefault()
+ const i=document.activeElement===a&&all('a').indexOf(a)
+ render()
+ if(i!==false&&!a.isConnected) all('a')[i]?.focus({preventScroll:true})
 })
 render()
 </script></body></html>
