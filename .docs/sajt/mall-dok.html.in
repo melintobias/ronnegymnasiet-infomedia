@@ -831,6 +831,18 @@ reader.onclick=e=>{
 for(const type of ['click','focusin']) document.addEventListener(type,e=>{
  if(!reader.hidden&&!e.target.closest('.reading-set')) setTextPanel(false)
 })
+// I mobilläget täcker panelen sidan. Ett tryck nedanför sidhuvudet stänger då bara panelen, som menyns överlägg, utan att öppna det som ligger under.
+// Trycket avgörs vid pointerdown, eftersom fokusbytet före klicket redan har stängt panelen. Sidhuvudet fungerar som vanligt.
+let closeTap=false
+document.addEventListener('pointerdown',e=>{closeTap=!reader.hidden&&mobile()&&!header.contains(e.target)},true)
+document.addEventListener('pointercancel',()=>{closeTap=false},true)
+document.addEventListener('click',e=>{
+ if(!closeTap) return
+ closeTap=false
+ e.preventDefault()
+ e.stopPropagation()
+ setTextPanel(false)
+},true)
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!reader.hidden){setTextPanel(false);aa.focus()}
 })
