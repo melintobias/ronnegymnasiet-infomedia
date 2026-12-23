@@ -215,7 +215,7 @@ body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-to
 .meta a{color:inherit}
 /* Läsinställningarna ändrar textstorlek, radavstånd och radbredd. Storlekarna i dokumentet följer textstorleken. */
 article{font-size:var(--read-size,16px);line-height:var(--read-leading,1.65)}
-article,.pager{max-width:var(--read-width,780px)}
+article,.pager,.doc-top{max-width:var(--read-width,780px)}
 h1{letter-spacing:-.02em}
 article h1{font-size:2.125em;line-height:1.2;margin:10px 0 6px}
 article h2{font-size:1.5em;margin:40px 0 12px;padding-bottom:6px}
