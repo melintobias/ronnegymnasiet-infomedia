@@ -1250,12 +1250,20 @@ document.addEventListener('keydown',e=>{
 })
 
 // Startsidans rullningsläge sparas i historikposten, så att Tillbaka från ett moment återställer det.
+// Läget sparas relativt den första kalendern, eftersom blocket med läshistorik ovanför kan ha tillkommit
+// eller ändrat höjd när man kommer tillbaka.
 let placeTimer=0
+function keepPlace(){
+ clearTimeout(placeTimer)
+ if(document.body.classList.contains('home')) history.replaceState({y:scrollY,top:$('.cal-wrap',app).getBoundingClientRect().top,x:all('.cal-body',app).map(b=>b.scrollLeft)},'')
+}
 function savePlace(){
  clearTimeout(placeTimer)
- if(document.body.classList.contains('home')) placeTimer=setTimeout(()=>history.replaceState({y:scrollY,x:all('.cal-body',app).map(b=>b.scrollLeft)},''),100)
+ placeTimer=setTimeout(keepPlace,100)
 }
 addEventListener('scroll',savePlace,{passive:true})
+// Ett klick direkt efter rullningen hinner före fördröjningen, så läget sparas innan sidan byts.
+document.addEventListener('click',keepPlace,true)
 
 let current=''
 function markCourse(p){
@@ -1277,7 +1285,7 @@ function render(){
   home(p)
   if(place){
    all('.cal-body',app).forEach((b,i)=>{b.scrollLeft=place.x[i]??b.scrollLeft})
-   scrollTo(0,place.y)
+   scrollTo(0,place.y>0?$('.cal-wrap',app).getBoundingClientRect().top+scrollY-place.top:0)
   }else{
    scrollTo(0,keep)
    // På mobilen ligger veckans innehåll långt under kalendern.
