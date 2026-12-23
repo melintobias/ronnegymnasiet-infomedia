@@ -123,7 +123,7 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
 .home .stuck{display:none}
 /* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. Den täcker sidhuvudets kantlinje med en egen, så att ingen glipa mellan dem släpper igenom text vid avrundning, och slutar vid artikelkolumnens rullningslist, vars bredd --sb anger. */
-.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px + var(--sb,0px));top:100%;display:flex;align-items:center;gap:12px;height:45px;padding:0 20px;background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px + var(--sb,0px));top:100%;display:flex;align-items:center;gap:12px;height:45px;padding:0 clamp(18px,4vw,56px);background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .stuck b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--fg)}
 .stuck .badge{flex:none;margin:0;color:var(--accent);background:var(--tint);border-color:transparent}
@@ -432,7 +432,7 @@ a.due:hover span{text-decoration:underline}
 @media(max-width:860px),(max-width:1024px) and (max-height:500px){
  .shell,.menu,.home .side{display:block}
  body:not(.home) main{height:auto;overflow:visible}
- .stuck{left:0;right:0}
+ .stuck{left:0;right:0;padding-inline:16px}
  .side{position:fixed;left:0;z-index:15;width:min(320px,88vw);height:calc(100dvh - 60px);padding:14px 12px 40px;background:var(--bg);overscroll-behavior:contain;visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s;box-shadow:0 0 40px #0004}
  .nav{overflow:hidden}
  .nav .side{visibility:visible;transform:none}
