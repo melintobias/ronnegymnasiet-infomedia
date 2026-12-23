@@ -589,7 +589,8 @@ function sidebar(p){
  let marks=0
  function entry(path,title){
   if(D[path]) order.push(path)
-  return link(D[path]?path:'',title,path===p?'on':'')
+  const on=path===p
+  return link(D[path]?path:'',title,on?'on':'',on?' aria-current="page"':'')
  }
  function item(path){
   if(!folder(path)){
@@ -1250,7 +1251,11 @@ document.addEventListener('keydown',e=>{
 
 let current=''
 function markCourse(p){
- for(const a of all('.tabs a,.courses a')) a.classList.toggle('on',a.dataset.c===course(p)&&!!D[p])
+ for(const a of all('.tabs a,.courses a')){
+  const on=a.dataset.c===course(p)&&!!D[p]
+  a.classList.toggle('on',on)
+  on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')
+ }
 }
 function render(){
  const [raw,h='']=location.hash.slice(1).split('|'), p=decodeURI(raw), anchor=decodeURIComponent(h)
