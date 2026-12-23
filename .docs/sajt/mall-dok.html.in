@@ -1255,6 +1255,8 @@ function markCourse(p){
 function render(){
  const [raw,h='']=location.hash.slice(1).split('|'), p=decodeURI(raw), anchor=decodeURIComponent(h)
  setNav(false)
+ // Kortet döljs när sidan byts, även när ett andra tryck på momentet öppnar det.
+ hideCard()
  const start=!docs.includes(p)
  document.body.classList.toggle('home',start)
  if(start){
