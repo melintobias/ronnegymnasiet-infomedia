@@ -1373,9 +1373,9 @@ q.onkeydown=e=>{
   links[sel]?.scrollIntoView({block:'nearest'})
  }else if(e.key==='Escape'||(e.key==='Enter'&&links.length)){
   const a=links[sel]||links[0]
-  if(e.key==='Enter') a.hash===location.hash?render():location.hash=a.getAttribute('href')
   closeHits()
   q.blur()
+  if(e.key==='Enter') a.hash===location.hash?render():location.hash=a.getAttribute('href')
  }
 }
 hits.onclick=closeHits
