@@ -1,7 +1,11 @@
 // Rubrikerna får samma id som på GitHub, så att länkarna i dokumenten når sina rubriker på båda ställena.
 // Pandocs gfm_auto_identifiers ersätter emoji med deras namn, till exempel hammer_and_wrench, vilket GitHub inte gör.
-// Algoritmen motsvarar rubrikankare i .verktyg/gemensamt.py: gemener, bara bokstäver, tecken som kombineras, siffror,
-// understreck, bindestreck och mellanslag, där mellanslag blir bindestreck. Dubbletter får -1, -2 och så vidare.
+// Bygget stänger därför av det, och rubriker med ett uttryckligt id i HTML behåller sitt id, som på GitHub.
+// Texten blir id som i rubrikankare i .verktyg/gemensamt.py: gemener, bara bokstäver, tecken som kombineras, siffror,
+// understreck, bindestreck och mellanslag, där mellanslag blir bindestreck. Dubbletter får -1, -2 och så vidare, och
+// ett id som redan finns får nästa nummer, så att Del, Del och Del-1 blir del, del-1 och del-1-1.
+// rubrikankare läser Markdown och räknar fotnotens etikett i stället för dess nummer, och dess dubblettnumrering
+// hoppar inte över id som redan finns. Därför skiljer sig verktygen för ## Med not[^ref] och för rubriker som Del-1.
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0'}
 // Fotnotshänvisningens nummer räknas, som på GitHub, där rubrikens text slutar med den upphöjda siffran.
 const text=html=>html.replace(/<[^>]*>/g,'').replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi,(m,hex,dec,name)=>
@@ -11,9 +15,14 @@ const slug=s=>s.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- ]/gu,''
 
 export function rubrikId(html){
   const count=new Map()
-  return html.replace(/<h([1-6]) id="[^"]*"([^>]*)>([\s\S]*?)<\/h\1>/g,(_,level,attrs,inner)=>{
-    const base=slug(text(inner)), n=count.get(base)??0
-    count.set(base,n+1)
-    return `<h${level} id="${n?base+'-'+n:base}"${attrs}>${inner}</h${level}>`
+  return html.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g,(_,level,inner)=>{
+    const base=slug(text(inner))
+    let id=base
+    while(count.has(id)){
+      count.set(base,count.get(base)+1)
+      id=base+'-'+count.get(base)
+    }
+    count.set(id,0)
+    return `<h${level} id="${id}">${inner}</h${level}>`
   })
 }

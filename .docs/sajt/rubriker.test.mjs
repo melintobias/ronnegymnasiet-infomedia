@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {rubrikId} from './rubriker.mjs'
 
-const pandoc=markdown=>execFileSync('pandoc',['-f','gfm+footnotes','-t','html5','--wrap=none'],{input:markdown,encoding:'utf8',windowsHide:true})
+const pandoc=markdown=>execFileSync('pandoc',['-f','gfm-gfm_auto_identifiers+footnotes','-t','html5','--wrap=none'],{input:markdown,encoding:'utf8',windowsHide:true})
 const ids=html=>Array.from(html.matchAll(/<h[1-6] id="([^"]*)"/g),m=>m[1])
 
 test('rubriker med emoji får samma id som på GitHub',()=>{
@@ -13,8 +13,10 @@ test('rubriker med emoji får samma id som på GitHub',()=>{
 })
 
 test('id utan emoji blir desamma som på GitHub',()=>{
-  // Samma rubriker som test_rubrikankare i .verktyg/tests/test_kontroller.py, och en rubrik med fotnot.
-  const markdown='# Hämta docker-lemp-v-2.x\n\n## Läs mer\n\n## Klasser och `objekt`\n\n## [Länk](x.md) i rubrik\n\n## Fråga 1: Vad är *HTML*?\n\n## snake_case och C++\n\n## Med not[^1]\n\n[^1]: Not.\n'
+  // Samma rubriker som test_rubrikankare i .verktyg/tests/test_kontroller.py, en rubrik med fotnot, där GitHub räknar
+  // fotnotens nummer, ett id som redan finns och en rubrik med uttryckligt id.
+  const markdown='# Hämta docker-lemp-v-2.x\n\n## Läs mer\n\n## Klasser och `objekt`\n\n## [Länk](x.md) i rubrik\n\n## Fråga 1: Vad är *HTML*?\n\n## snake_case och C++\n\n## Med not[^ref]\n\n## Del\n\n## Del\n\n## Del-1\n\n<h2 id="mitt-ankare">Uttrycklig rubrik</h2>\n\n[^ref]: Not.\n'
   assert.deepEqual(ids(rubrikId(pandoc(markdown))),
-    ['hämta-docker-lemp-v-2x','läs-mer','klasser-och-objekt','länk-i-rubrik','fråga-1-vad-är-html','snake_case-och-c','med-not1'])
+    ['hämta-docker-lemp-v-2x','läs-mer','klasser-och-objekt','länk-i-rubrik','fråga-1-vad-är-html','snake_case-och-c','med-not1',
+      'del','del-1','del-1-1','mitt-ankare'])
 })
