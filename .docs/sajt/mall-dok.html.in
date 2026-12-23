@@ -454,7 +454,8 @@ a.due:hover span{text-decoration:underline}
  .reading input{height:44px;margin-bottom:8px}
  .reading-reset{min-height:44px}
  .side .theme{display:flex;margin-bottom:14px}
- .side>.course{margin-inline:-12px;padding-inline:20px}
+ /* Rubriken stannar i menyns överkant, ovanför utfyllnaden, så att inga rader syns ovanför den. */
+ .side>.course{top:-14px;margin-inline:-12px;padding-inline:20px}
  .side .theme button{flex:1;height:44px}
  .menu{width:44px;height:44px;padding:0;flex:none}
  .search{flex:1;min-width:0}
