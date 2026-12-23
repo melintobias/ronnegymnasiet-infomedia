@@ -833,14 +833,15 @@ for(const type of ['click','focusin']) document.addEventListener(type,e=>{
 })
 // I mobilläget täcker panelen sidan. Ett tryck nedanför sidhuvudet stänger då bara panelen, som menyns överlägg, utan att öppna det som ligger under.
 // Trycket avgörs vid pointerdown, eftersom fokusbytet före klicket redan har stängt panelen. Sidhuvudet fungerar som vanligt.
-// Bara primärknappen räknas, eftersom höger- och mittenklick inte ger något click som nollställer flaggan. Klick från tangentbordet eller skript (detail 0) går alltid fram.
+// Bara primärknappen räknas, eftersom höger- och mittenklick inte ger något click som nollställer flaggan. Klick från tangentbordet eller skript (detail 0) går alltid fram och rör inte flaggan, eftersom ett tryck kan pågå samtidigt.
 let closeTap=false
 document.addEventListener('pointerdown',e=>{closeTap=e.isPrimary&&e.button===0&&!reader.hidden&&mobile()&&!header.contains(e.target)},true)
 document.addEventListener('pointercancel',()=>{closeTap=false},true)
 document.addEventListener('click',e=>{
+ if(!e.detail) return
  const tap=closeTap
  closeTap=false
- if(!tap||!e.detail) return
+ if(!tap) return
  e.preventDefault()
  e.stopPropagation()
  setTextPanel(false)
