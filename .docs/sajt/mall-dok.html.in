@@ -1285,7 +1285,11 @@ function render(){
   const restore=()=>scrollToY(back.y*scrollMax())
   restore()
   drawn?.then(restore)
- }else target?target.scrollIntoView():scrollToY(0)
+ }else if(target){
+  // Rubriken kan flyttas när diagrammen ovanför den ritas, så sidan rullas till den igen.
+  target.scrollIntoView()
+  drawn?.then(()=>target.scrollIntoView())
+ }else scrollToY(0)
  updateReading()
 }
 
