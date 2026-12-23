@@ -1372,7 +1372,8 @@ q.onkeydown=e=>{
   links.forEach((a,i)=>a.classList.toggle('sel',i===sel))
   links[sel]?.scrollIntoView({block:'nearest'})
  }else if(e.key==='Escape'||(e.key==='Enter'&&links.length)){
-  if(e.key==='Enter') location.hash=(links[sel]||links[0]).getAttribute('href')
+  const a=links[sel]||links[0]
+  if(e.key==='Enter') a.hash===location.hash?render():location.hash=a.getAttribute('href')
   closeHits()
   q.blur()
  }
@@ -1381,5 +1382,10 @@ hits.onclick=closeHits
 document.addEventListener('click',e=>{if(!e.target.closest('.search')) closeHits()})
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})
 window.onhashchange=render
+// En länk till adressen som redan visas ger ingen hashchange. Sidan ritas då om direkt, så att länken ändå leder till sitt mål.
+document.addEventListener('click',e=>{
+ const a=!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a[href^="#"]')
+ if(a&&a.hash===location.hash){e.preventDefault();render()}
+})
 render()
 </script></body></html>
