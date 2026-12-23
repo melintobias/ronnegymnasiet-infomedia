@@ -1356,9 +1356,14 @@ q.oninput=()=>{
   for(const m of s.matchAll(re)){out+=esc(s.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}
   return out+esc(s.slice(i))
  }
- const shown=found.slice(0,40), groups=new Map()
- for(const x of shown) groups.set(course(x.p),[...groups.get(course(x.p))||[],x])
- hitList.innerHTML=each([...groups],([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p,part})=>
+ // Träffarna grupperas per kurs i den ordning de visas. En kurs får en ny rubrik om den återkommer längre ned,
+ // så att grupperingen aldrig flyttar en brödtextträff före en titelträff.
+ const shown=found.slice(0,40), groups=[]
+ for(const x of shown){
+  if(groups.at(-1)?.[0]!==course(x.p)) groups.push([course(x.p),[]])
+  groups.at(-1)[1].push(x)
+ }
+ hitList.innerHTML=each(groups,([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p,part})=>
   `<a href="${href(p,part?.id)}" style="${hitColor(p)}"><i></i><small>${esc(dirTitle(dir(p)))}</small><span class="hit-title">${hl(D[p].title)}${badge(D[p].tag)}${part?`<span class="hit-part">› ${hl(part.head)}</span>`:''}</span><span class="snip">${hl(excerpt(part?part.text||part.head:plainText(p),words))}</span></a>`))||'<p>Inga träffar. Prova ett kortare ord.</p>'
  hitCount.textContent=!found.length?'':shown.length<found.length?`Visar ${shown.length} av ${found.length} träffar`:found.length===1?'1 träff':found.length+' träffar'
  hitList.scrollTop=0
