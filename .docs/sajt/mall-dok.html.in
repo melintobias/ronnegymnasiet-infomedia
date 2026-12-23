@@ -746,9 +746,9 @@ function updateReading(){
  header.style.setProperty('--sb',app.offsetWidth-app.clientWidth+'px')
  const max=scrollMax(), p=max>0?Math.min(1,scrolled()/max):1
  progress.style.transform=`scaleX(${max>0?p:0})`
- // Aktuellt avsnitt är den sista rubriken ovanför rubrikraden. Längst ned gäller den sista.
+ // Aktuellt avsnitt är den sista rubriken ovanför rubrikraden. Hoppmål hamnar på delar av en pixel under gränsen, så den har en pixels marginal. Längst ned gäller den sista.
  let cur=0
- heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=120) cur=i})
+ heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<121) cur=i})
  if(p>=1) cur=heads.length-1
  const links=all('.track a',toc), mark=$('.mark',toc), on=links[cur]
  for(const a of links){
