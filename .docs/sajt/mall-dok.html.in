@@ -196,11 +196,12 @@ main{min-width:0;overflow-wrap:anywhere;padding:28px clamp(18px,4vw,56px) 80px}
 body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-top:60px}
 .crumbs,.legend{display:flex;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .crumbs{margin-bottom:6px;gap:4px}
-.doc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px}
+/* Raden är en storlekscontainer, så att commitrutan aldrig blir bredare än raden och sticker ut till vänster när radbredden är smal. */
+.doc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px;container-type:inline-size}
 .doc-top .crumbs{margin-bottom:0}
 .changed{position:relative;margin-left:auto;font-size:13px;color:var(--muted)}
 .changed>a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.commit-info{display:none;position:absolute;right:0;top:100%;z-index:10;width:380px;max-width:85vw;padding:16px;background:var(--bg);color:var(--fg);border:var(--edge);border-radius:8px;box-shadow:0 4px 16px #0003;overflow-wrap:anywhere}
+.commit-info{display:none;position:absolute;right:0;top:100%;z-index:10;width:380px;max-width:min(85vw,100cqw);padding:16px;background:var(--bg);color:var(--fg);border:var(--edge);border-radius:8px;box-shadow:0 4px 16px #0003;overflow-wrap:anywhere}
 .commit-info dl{margin:0;display:grid;gap:4px}
 .commit-info dt{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .commit-info dt:not(:first-child){margin-top:10px;padding-top:10px;border-top:var(--edge)}
