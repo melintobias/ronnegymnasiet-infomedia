@@ -231,6 +231,9 @@ article pre{background:var(--code);padding:14px 16px;overflow:auto}
 article pre code{background:none;padding:0}
 .copy{position:absolute;right:8px;top:8px;font-size:12px;padding:3px 9px;border:var(--edge);border-radius:6px;background:var(--bg);color:var(--muted);opacity:.75}
 .copy:hover{opacity:1}
+/* Uppgiftslistor. Kryssrutan står där punkten annars står. */
+:is(article,.commit-body) .task-list{list-style:none}
+:is(article,.commit-body) .task-list input{margin:0 .4em 0 -1.2em}
 :is(article,.commit-body) blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;background:var(--soft)}
 /* Rutor. Ikonen läggs till i renderDoc och står i en egen spalt till vänster om rubrik och text. */
 :is(article,.commit-body) :where(.note,.tip,.important,.warning,.caution){position:relative;margin:16px 0;padding:10px 16px 10px 56px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);border-radius:12px;background:color-mix(in srgb,var(--a) 8%,var(--bg))}

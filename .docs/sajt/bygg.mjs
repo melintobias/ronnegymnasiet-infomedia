@@ -74,7 +74,8 @@ const size=Math.ceil(texts.length/6)
 const html=(await Promise.all(Array.from({length:Math.ceil(texts.length/size)},(_,i)=>pandoc.convert(texts.slice(i*size,(i+1)*size),options)))
   .finally(()=>pandoc.close())).flat()
 await Promise.all(paths.map(async(p,i)=>{
-  docs[p].html=html[i]
+  // Kryssrutor i uppgiftslistor går inte att ändra, som på GitHub.
+  docs[p].html=html[i].replaceAll('<input type="checkbox"','<input type="checkbox" disabled=""')
   const dependencies=[p]
   for(const [,src] of docs[p].html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
     if(/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) continue
