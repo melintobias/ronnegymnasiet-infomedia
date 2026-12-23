@@ -6,6 +6,7 @@ import {posix as path} from 'node:path'
 import {historik} from './historik.mjs'
 import {commitHtml} from './commit.mjs'
 import {pandocServer} from './pandoc.mjs'
+import {rubrikId} from './rubriker.mjs'
 import {build} from 'esbuild'
 import sharp from 'sharp'
 
@@ -72,7 +73,7 @@ const pandoc=await pandocServer()
 const options={from:'gfm+footnotes',to:'html5',wrap:'none','syntax-highlighting':'none'}
 const size=Math.ceil(texts.length/6)
 const html=(await Promise.all(Array.from({length:Math.ceil(texts.length/size)},(_,i)=>pandoc.convert(texts.slice(i*size,(i+1)*size),options)))
-  .finally(()=>pandoc.close())).flat()
+  .finally(()=>pandoc.close())).flat().map(rubrikId)
 await Promise.all(paths.map(async(p,i)=>{
   docs[p].html=html[i]
   const dependencies=[p]
