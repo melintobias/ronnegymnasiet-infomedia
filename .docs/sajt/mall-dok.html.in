@@ -1378,6 +1378,9 @@ q.onkeydown=e=>{
  }
 }
 hits.onclick=closeHits
+// Listan stängs när fokus flyttas till något utanför sökningen. Esc från en träff stänger listan och återför fokus till fältet.
+$('.search').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget)) closeHits()})
+hits.onkeydown=e=>{if(e.key==='Escape'){q.focus();closeHits()}}
 document.addEventListener('click',e=>{if(!e.target.closest('.search')) closeHits()})
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})
 window.onhashchange=render
