@@ -74,6 +74,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .tabs b{font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--fg);opacity:.55}
 .tabs a:hover b{opacity:.8}
 .tabs a.on{border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+/* Fokusringen ritas innanför fliken, eftersom flikraden klipper allt utanför sin ruta. */
+.tabs a:focus-visible{outline-offset:-2px}
 .tabs a.on b{opacity:1}
 .menu,.search input{background:var(--soft);color:inherit;font:inherit}
 .menu{display:none;padding:6px 10px}
