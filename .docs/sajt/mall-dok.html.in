@@ -122,8 +122,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 /* Läsframsteget ligger i rubrikradens nederkant och syns bara medan raden visas, aldrig under sidhuvudet. */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
 .home .stuck{display:none}
-/* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. Den börjar under sidhuvudets kantlinje, som annars skulle täckas, och slutar vid artikelkolumnens rullningslist, vars bredd --sb anger. */
-.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px + var(--sb,0px));top:calc(100% + 1px);display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;background:var(--bg);border-bottom:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+/* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. Den täcker sidhuvudets kantlinje med en egen, så att ingen glipa mellan dem släpper igenom text vid avrundning, och slutar vid artikelkolumnens rullningslist, vars bredd --sb anger. */
+.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px + var(--sb,0px));top:100%;display:flex;align-items:center;gap:12px;height:45px;padding:0 20px;background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .stuck b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--fg)}
 .stuck .badge{flex:none;margin:0;color:var(--accent);background:var(--tint);border-color:transparent}
@@ -138,6 +138,8 @@ header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .side,.toc{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
 .side{padding:0 14px 40px 20px;font-size:14px}
 .side:not(:empty){border-right:var(--edge)}
+/* Innehållsförteckningens linje visas först när sidomenyn har ritats, så att kolumnerna avgränsas samtidigt. */
+.side:empty~.toc{border-left-color:transparent}
 .theme:empty{display:none}
 .course,.toc h4{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .course{margin:0 8px 10px}
@@ -162,8 +164,9 @@ header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .course.prog{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline;align-content:center;line-height:1.3}
 .prog b{font:600 12px ui-monospace,monospace;letter-spacing:0;color:var(--accent)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.meter{grid-column:1/-1;height:4px;margin-top:6px;border-radius:9px;background:var(--line);overflow:hidden}
-.meter i{display:block;height:100%;width:calc(var(--f,0)*100%);background:var(--accent);border-radius:9px;transition:width .3s}
+/* Kursframsteget fyller rubrikens kantlinje på samma sätt som läsframsteget fyller rubrikradens. */
+.meter{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.meter i{display:block;height:100%;width:calc(var(--f,0)*100%);background:var(--accent);border-radius:0 3px 3px 0;transition:width .3s}
 .doc{display:flex;align-items:center;margin:1px 0}
 .doc>a{flex:1;min-width:0}
 .doc.done>a:not(.on){color:var(--muted)}
