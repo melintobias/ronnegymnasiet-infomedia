@@ -1287,13 +1287,13 @@ function render(){
   restore()
   drawn?.then(restore)
  }else target?target.scrollIntoView():scrollToY(0)
- // Fokus flyttas till hoppmålet eller till det nya dokumentet, så att tangentbordet fortsätter därifrån och
- // PageDown rullar artikeln. Fokus behålls bara när användaren står kvar i sökfältet.
+ // Fokus flyttas till hoppmålet eller till dokumentet, även när samma dokument visas igen utan hoppmål, så att
+ // tangentbordet fortsätter därifrån och PageDown rullar artikeln. Fokus behålls bara när användaren står kvar i sökfältet.
  const at=document.activeElement
  if(target&&at!==q){
   if(target.tabIndex<0) target.tabIndex=-1
   target.focus({preventScroll:true})
- }else if(drawn&&at!==q) app.focus({preventScroll:true})
+ }else if(at!==q) app.focus({preventScroll:true})
  updateReading()
 }
 
