@@ -1323,7 +1323,9 @@ function render(){
  let drawn
  if(p!==current){
   current=p
-  document.title=D[p].title+' · '+names[course(p)]
+  // Kursöversikten heter som kursen, så kursnamnet upprepas inte.
+  const title=D[p].title, name=names[course(p)]
+  document.title=title===name?title:title+' · '+name
   drawn=renderDoc(p)
   markCourse(p)
  }
