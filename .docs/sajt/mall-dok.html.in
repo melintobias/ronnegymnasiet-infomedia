@@ -99,6 +99,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .search::before,.search>kbd,#hits{position:absolute}
 .search::before,.search>kbd,#hits p,.tabs a{color:var(--muted)}
 .search input{width:260px;padding:8px 12px 8px 34px;font-size:14px}
+/* Rensningsknappen tar plats även när fältet är tomt och döljs därför tills fältet har text. */
+.search input:placeholder-shown::-webkit-search-cancel-button{display:none}
 .search::before{content:"⌕";left:12px;top:6px;font-size:17px}
 .search>kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
 /* Bara träfflistan scrollar. Sidfoten med tangenterna ligger utanför den, så att ingen träff eller kursrubrik hamnar ovanpå den. */
@@ -455,8 +457,9 @@ a.due:hover span{text-decoration:underline}
  .side .theme button{flex:1;height:44px}
  .menu{width:44px;height:44px;padding:0;flex:none}
  .search{flex:1;min-width:0}
- .search input{width:100%;height:44px;font-size:16px}
- .search::before{top:8px}
+ .search input{width:100%;height:44px;font-size:16px;padding-left:28px}
+ .search input:placeholder-shown{padding-right:4px}
+ .search::before{top:8px;left:10px}
  #hits{position:fixed;left:12px;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px)}
  #hits .tip{display:none}
  header{gap:10px;padding:0 12px}
@@ -1297,6 +1300,10 @@ function render(){
 }
 
 const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')
+// Sökfältet i mobilläget rymmer inte hela platshållaren.
+const placeholder=()=>q.placeholder=mobile()?'Sök':'Sök i materialet'
+addEventListener('resize',placeholder)
+placeholder()
 const lower=s=>s.toLocaleLowerCase('sv')
 // Brödtexten tolkas som HTML, så att teckenentiteterna blir tecken och sökningen och utdragen ser samma text.
 // Rubriken står redan i träffen och tas bort ur utdraget. Diagrammens källkod är ingen brödtext och indexeras inte.
