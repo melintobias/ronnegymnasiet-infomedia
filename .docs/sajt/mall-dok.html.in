@@ -1266,8 +1266,12 @@ function render(){
   setTextPanel(false)
   home(p)
   scrollTo(0,keep)
-  // På mobilen ligger veckans innehåll långt under kalendern.
-  if(p.startsWith('vecka/')&&mobile()) $('.week').scrollIntoView()
+  // Veckans innehåll ligger under kalendern. På mobilen rullas det alltid fram,
+  // på datorn bara när veckans rubrik inte syns, så att pilarna i rubriken inte flyttar sidan.
+  if(p.startsWith('vecka/')){
+   const r=$('.week-h').getBoundingClientRect()
+   if(mobile()||r.top<$('header').offsetHeight||r.bottom>innerHeight) $('.week').scrollIntoView()
+  }
   markCourse(p)
   return
  }
