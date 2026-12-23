@@ -225,6 +225,8 @@ article h2{font-size:1.5em;margin:40px 0 12px;padding-bottom:6px}
 article h3{font-size:1.1875em;margin:28px 0 8px}
 article img,.diagram svg{max-width:100%;height:auto}
 article img{border-radius:6px}
+/* Bilderna är gjorda för vit bakgrund. Utan den försvinner svarta linjer i genomskinliga bilder i mörkt tema. */
+.dark article img{background:#fff}
 article table{border-collapse:collapse;display:block;overflow:auto;overflow-wrap:break-word;font-size:.875em;margin:16px 0}
 article :is(th,td){border:var(--edge);padding:7px 11px;vertical-align:top}
 article th{background:var(--soft)}
