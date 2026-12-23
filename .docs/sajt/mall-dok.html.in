@@ -12,16 +12,18 @@ applyTheme()
 // Läsinställningarna gäller dokumenttexten och sätts av samma skäl här.
 const textChoices={
  leading:['Radavstånd',[['1.45','Tätt'],['1.65','Normalt'],['1.95','Luftigt']]],
- width:['Radbredd',[['33.5em','Smal'],['780px','Normal'],['none','Bred']]],
+ width:['Radbredd',[['33.5em','Smal'],['48.75em','Normal'],['none','Bred']]],
  font:['Typsnitt',[['standard','Standard'],['dyslexia','Dyslexivänligt']]]
 }
-const textDefaults={size:100,leading:'1.65',width:'780px',font:'standard'}
+const textDefaults={size:100,leading:'1.65',width:'48.75em',font:'standard'}
 let textPrefs={...textDefaults}
 try{textPrefs={...textPrefs,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
 function applyText(){
  // Smal radbredd var tidigare 62ch. Enheten följer typsnittets nolla, så med det breda OpenDyslexic blev Smal nästan lika bred som Normal.
  // em följer bara textstorleken och ger samma bredd som 62ch i standardtypsnittet.
  if(textPrefs.width==='62ch') textPrefs.width='33.5em'
+ // Normal radbredd var tidigare 780px. Den följde inte textstorleken, så från 146 % blev Smal bredare än Normal. 48.75em ger 780 px vid 100 %.
+ if(textPrefs.width==='780px') textPrefs.width='48.75em'
  for(const [k,[,options]] of Object.entries(textChoices)) if(!options.some(([v])=>v===textPrefs[k])) textPrefs[k]=textDefaults[k]
  // Textstorleken sparas i hela procent. Tidigare sparades den i pixlar (14–22), och sådana värden räknas om.
  if(textPrefs.size<=22) textPrefs.size=textPrefs.size/16*100
@@ -29,7 +31,8 @@ function applyText(){
  const style=pageRoot.style
  style.setProperty('--read-size',textPrefs.size*16/100+'px')
  style.setProperty('--read-leading',textPrefs.leading)
- style.setProperty('--read-width',textPrefs.width)
+ // em räknas om till pixlar, så att sidbläddringen under artikeln får samma bredd som artikeln och inte räknar em från sin egen textstorlek.
+ style.setProperty('--read-width',textPrefs.width.endsWith('em')?parseFloat(textPrefs.width)*textPrefs.size*16/100+'px':textPrefs.width)
  pageRoot.classList.toggle('dyslexia',textPrefs.font==='dyslexia')
 }
 applyText()
