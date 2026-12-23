@@ -12,8 +12,9 @@ test('rubriker med emoji får samma id som på GitHub',()=>{
   assert.match(html,/<h2 id="exempel-kör-och-sväng-️">Exempel: kör och sväng 🛠️<\/h2>/)
 })
 
-test('id utan emoji blir desamma som Pandocs',()=>{
-  const markdown='# A & B `c<d>`\n\n## Å, ä och ö!\n\n## snake_case – 2.0\n\n## A & B `c<d>`\n\n## Med [länk](x.md) och *betoning*[^1]\n\n[^1]: Not.\n'
-  const html=pandoc(markdown)
-  assert.deepEqual(ids(rubrikId(html)),ids(html))
+test('id utan emoji blir desamma som på GitHub',()=>{
+  // Samma rubriker som test_rubrikankare i .verktyg/tests/test_kontroller.py, och en rubrik med fotnot.
+  const markdown='# Hämta docker-lemp-v-2.x\n\n## Läs mer\n\n## Klasser och `objekt`\n\n## [Länk](x.md) i rubrik\n\n## Fråga 1: Vad är *HTML*?\n\n## snake_case och C++\n\n## Med not[^1]\n\n[^1]: Not.\n'
+  assert.deepEqual(ids(rubrikId(pandoc(markdown))),
+    ['hämta-docker-lemp-v-2x','läs-mer','klasser-och-objekt','länk-i-rubrik','fråga-1-vad-är-html','snake_case-och-c','med-not1'])
 })

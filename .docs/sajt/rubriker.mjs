@@ -3,8 +3,8 @@
 // Algoritmen motsvarar rubrikankare i .verktyg/gemensamt.py: gemener, bara bokstäver, tecken som kombineras, siffror,
 // understreck, bindestreck och mellanslag, där mellanslag blir bindestreck. Dubbletter får -1, -2 och så vidare.
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0'}
-// Fotnotshänvisningar räknas inte, precis som hos Pandoc.
-const text=html=>html.replace(/<a [^>]*class="footnote-ref"[^>]*>[\s\S]*?<\/a>/g,'').replace(/<[^>]*>/g,'').replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi,(m,hex,dec,name)=>
+// Fotnotshänvisningens nummer räknas, som på GitHub, där rubrikens text slutar med den upphöjda siffran.
+const text=html=>html.replace(/<[^>]*>/g,'').replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi,(m,hex,dec,name)=>
   hex?String.fromCodePoint(parseInt(hex,16)):dec?String.fromCodePoint(+dec):entities[name]??m)
 
 const slug=s=>s.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- ]/gu,'').replaceAll(' ','-')
