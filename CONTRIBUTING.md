@@ -27,7 +27,7 @@ Skapa kursens `README.md` från [mallen för kursöversikter](.docs/mallar/kurs-
 Lägg kursens aktuella planering under `## Moment` i kursens `README.md`. Har kursen flera spår läggs planeringen för ett alternativt spår under samma rubrik i spårets `README.md`, som i `webbserverprogrammering-1/nodejs/README.md`.
 
 - Ange före tabellen vilken period planeringen gäller. Länka inte till originalplaneringen.
-- Ange momentens ordning, veckor, prov och resurser i en tabell med kolumnerna `Vecka`, `Moment` och `Filmer och länkar`.
+- Ange momentens ordning, veckor, prov och resurser i en tabell med kolumnerna `Vecka`, `Moment` och `Filmer och länkar`. Skriv veckor utan inledande nolla, även i veckospann, till exempel `8` och `52–2`.
 - Inled momentcellen med en länk i fetstil till momentets `README.md`, som i `**[Moment 2 · HTML-grunder](02-html-grunder/README.md)**`. Lista därefter momentets dokument och prov.
 - Skriv varje uppgift en gång. Länkar som redan finns under `Läs mer` i samma `README.md` upprepas inte i tabellen.
 
