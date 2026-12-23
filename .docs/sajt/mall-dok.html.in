@@ -1254,7 +1254,8 @@ function markCourse(p){
  for(const a of all('.tabs a,.courses a')){
   const on=a.dataset.c===course(p)&&!!D[p]
   a.classList.toggle('on',on)
-  on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')
+  // Fliken är själva sidan bara på kursöversikten. På kursens övriga dokument markerar den kursen.
+  on?a.setAttribute('aria-current',p===a.dataset.c+'/README.md'?'page':'true'):a.removeAttribute('aria-current')
  }
 }
 function render(){
