@@ -84,7 +84,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .aa{height:38px;padding:0 13px;border:var(--edge);border-radius:999px;background:var(--soft);color:var(--muted);font:700 15px/1 system-ui,"Segoe UI",sans-serif;cursor:pointer;transition:color .15s,border-color .15s}
 .aa:hover,.aa[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
 .home .reading-set{display:none}
-.reading{position:absolute;right:0;top:calc(100% + 10px);width:280px;padding:16px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 12px 32px #0003;font-size:13px}
+/* Läsinställningarna och sökträffarna ligger över rubrikraden, som kommer senare i sidhuvudet. */
+.reading{position:absolute;z-index:1;right:0;top:calc(100% + 10px);width:280px;padding:16px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 12px 32px #0003;font-size:13px}
 .reading label,.reading-l{display:flex;justify-content:space-between;margin:0 0 6px;font-weight:600}
 .reading output{color:var(--muted);font-variant-numeric:tabular-nums}
 .reading input{width:100%;margin:0 0 14px;accent-color:var(--accent)}
@@ -102,7 +103,7 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .search::before{content:"⌕";left:12px;top:6px;font-size:17px}
 .search>kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
 /* Bara träfflistan scrollar. Sidfoten med tangenterna ligger utanför den, så att ingen träff eller kursrubrik hamnar ovanpå den. */
-#hits{right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
+#hits{z-index:1;right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
 #hits.open{display:flex}
 #hit-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 #hits a{display:grid;grid-template-columns:4px minmax(0,1fr);gap:0 12px;padding:10px 14px 10px 10px}
