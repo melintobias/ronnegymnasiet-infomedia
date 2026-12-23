@@ -306,6 +306,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .months span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 6px 2px;border-left:var(--edge)}
 .months .tname{border:0;color:var(--fg);font-size:13px;letter-spacing:.04em;text-transform:none;padding-left:0}
 .tname button{all:unset;cursor:pointer;border-radius:5px;white-space:nowrap}
+/* all:unset tar bort den gemensamma fokusringen, så den sätts igen här. */
+.tname button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Triangeln ritas med clip-path och ligger mitt i rutan, så att den hålls centrerad när den vrids. */
 .tname button::before{content:'';display:inline-block;width:.75em;height:.75em;margin-right:.4em;background:var(--muted);clip-path:polygon(0 19%,100% 19%,50% 81%);transition:transform .15s}
 .folded .tname button::before{transform:rotate(-90deg)}
