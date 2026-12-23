@@ -227,7 +227,8 @@ article :is(th,td){border:var(--edge);padding:7px 11px;vertical-align:top}
 article th{background:var(--soft)}
 article code{font:.875em ui-monospace,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
 .code{position:relative}
-article pre{background:var(--code);padding:14px 16px;overflow:auto}
+/* Koden börjar under knappen Kopiera, så att knappen inte täcker första raden. */
+article pre{background:var(--code);padding:46px 16px 14px;overflow:auto}
 article pre code{background:none;padding:0}
 .copy{position:absolute;right:8px;top:8px;font-size:12px;padding:3px 9px;border:var(--edge);border-radius:6px;background:var(--bg);color:var(--muted);opacity:.75}
 .copy:hover{opacity:1}
@@ -468,7 +469,6 @@ a.due:hover span{text-decoration:underline}
  .kids{margin-left:8px;padding-left:4px}
  .side .chk{width:44px;height:44px}
 
- article pre{padding-top:46px}
  .copy{min-height:32px;padding:3px 12px;opacity:1}
  /* Marginalen är för smal för knappen, så rubriken flyttas in och knappen står i det utrymmet. */
  article :is(h1,h2,h3):has(>.anchor){padding-left:32px}
