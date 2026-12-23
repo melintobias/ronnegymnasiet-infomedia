@@ -101,6 +101,9 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .search input{width:260px;padding:8px 12px 8px 34px;font-size:14px}
 .search::before{content:"⌕";left:12px;top:6px;font-size:17px}
 .search>kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
+/* Tangenten visas bara i ett tomt fält utan fokus, och platshållaren slutar före den. Annars ritas texten och rensningsknappen ovanpå tangenten. */
+.search input:placeholder-shown{padding-right:34px}
+.search:focus-within>kbd,.search input:not(:placeholder-shown)+kbd{display:none}
 /* Bara träfflistan scrollar. Sidfoten med tangenterna ligger utanför den, så att ingen träff eller kursrubrik hamnar ovanpå den. */
 #hits{right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
 #hits.open{display:flex}
@@ -426,7 +429,7 @@ a.due:hover span{text-decoration:underline}
 @media(max-width:1120px){
  header{gap:12px}
  .tabs a{padding:7px 6px;letter-spacing:.04em}
- .search input{width:155px}
+ .search input{width:170px}
 }
 /* Mobil. Det andra villkoret gäller telefoner i liggande läge. */
 @media(max-width:860px),(max-width:1024px) and (max-height:500px){
@@ -440,6 +443,7 @@ a.due:hover span{text-decoration:underline}
  .nav header .stuck{opacity:0;visibility:hidden}
  .nav::after{content:"";position:fixed;inset:60px 0 0;z-index:14;background:#0006}
  .tabs,.search>kbd,header .theme{display:none}
+ .search input:placeholder-shown{padding-right:12px}
  .aa{width:44px;height:44px;padding:0}
  .reading{position:fixed;left:12px;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px);overflow:auto}
  .seg button{min-height:44px}
