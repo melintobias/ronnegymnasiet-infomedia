@@ -330,6 +330,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
  .cal-head{scrollbar-width:none}
  .cal-head::-webkit-scrollbar{display:none}
  .tname,.weeks span{position:sticky;left:0;z-index:1;background:var(--bg)}
+ /* Terminsnamnet ligger över veckoraden, så att fokusringen inte täcks av den tomma rutan under. */
+ .tname{z-index:2}
 }
 .lane{position:relative;row-gap:4px;padding:10px 0}
 .lbl,.lane .sel{grid-row:1/-1}
