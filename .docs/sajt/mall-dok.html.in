@@ -469,6 +469,8 @@ a.due:hover span{text-decoration:underline}
  .kids{margin-left:8px;padding-left:4px}
  .side .chk{width:44px;height:44px}
 
+ /* Upprepas här så att telefoner får 46 px även när en regel före mobilblocket ändrar utfyllnaden. */
+ article pre{padding-top:46px}
  .copy{min-height:32px;padding:3px 12px;opacity:1}
  /* Marginalen är för smal för knappen, så rubriken flyttas in och knappen står i det utrymmet. */
  article :is(h1,h2,h3):has(>.anchor){padding-left:32px}
