@@ -231,6 +231,8 @@ article table{border-collapse:collapse;display:block;overflow:auto;overflow-wrap
 article :is(th,td){border:var(--edge);padding:7px 11px;vertical-align:top}
 article th{background:var(--soft)}
 article code{font:.875em ui-monospace,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
+/* Tangenter ser ut som sökrutans tangenter och följer textstorleken. */
+article kbd{font:.8125em ui-monospace,Consolas,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--bg)}
 .code{position:relative}
 /* Koden börjar under knappen Kopiera, så att knappen inte täcker första raden. */
 article pre{background:var(--code);padding:46px 16px 14px;overflow:auto}
