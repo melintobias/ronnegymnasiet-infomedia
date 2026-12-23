@@ -74,8 +74,10 @@ const size=Math.ceil(texts.length/6)
 const html=(await Promise.all(Array.from({length:Math.ceil(texts.length/size)},(_,i)=>pandoc.convert(texts.slice(i*size,(i+1)*size),options)))
   .finally(()=>pandoc.close())).flat()
 await Promise.all(paths.map(async(p,i)=>{
-  // Kryssrutor i uppgiftslistor går inte att ändra, som på GitHub.
+  // Kryssrutor i uppgiftslistor går inte att ändra, som på GitHub. Listan saknar punkter och behöver därför
+  // role="list", annars kan Safari tappa listsemantiken.
   docs[p].html=html[i].replaceAll('<input type="checkbox"','<input type="checkbox" disabled=""')
+    .replaceAll('<ul class="task-list">','<ul class="task-list" role="list">')
   const dependencies=[p]
   for(const [,src] of docs[p].html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
     if(/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) continue
