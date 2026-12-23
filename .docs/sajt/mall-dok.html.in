@@ -194,6 +194,7 @@ header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 main{min-width:0;overflow-wrap:anywhere;padding:28px clamp(18px,4vw,56px) 80px}
 /* På dokumentsidor rullar artikelkolumnen för sig med en egen rullningslist, medan sidhuvudet och sidokolumnerna står still. Hoppmål hamnar nedanför rubrikraden. Startsidan och mobilläget rullar hela fönstret. */
 body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-top:60px}
+main:focus{outline:none}
 .crumbs,.legend{display:flex;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .crumbs{margin-bottom:6px;gap:4px}
 .doc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px}
@@ -499,7 +500,7 @@ a.due:hover span{text-decoration:underline}
 .hljs{background:transparent!important;padding:0!important}</style>
 <body>
 <header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#"><svg viewBox="0 -45.5 454 454" aria-hidden="true">/*MARKE*/</svg>Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="reading-set"><button type="button" class="aa" aria-label="Läsinställningar" title="Läsinställningar" aria-expanded="false" aria-controls="lasning">Aa</button><div class="reading" id="lasning" role="group" aria-label="Läsinställningar" hidden></div></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="stuck" hidden><div class="progress" aria-hidden="true"></div></div></header>
-<div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
+<div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app" tabindex="-1"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
 <div class="toast" role="status"></div>
 <script>/*MERMAID*/</script>
 <script>/*HLJS*/</script>
@@ -1286,6 +1287,13 @@ function render(){
   restore()
   drawn?.then(restore)
  }else target?target.scrollIntoView():scrollToY(0)
+ // Fokus flyttas till hoppmålet eller till det nya dokumentet, så att tangentbordet fortsätter därifrån och
+ // PageDown rullar artikeln. Fokus behålls när användaren står kvar i ett synligt fält, till exempel sökfältet.
+ const at=document.activeElement
+ if(target&&at!==q){
+  if(target.tabIndex<0) target.tabIndex=-1
+  target.focus({preventScroll:true})
+ }else if(drawn&&(at===document.body||!at.checkVisibility())) app.focus({preventScroll:true})
  updateReading()
 }
 
