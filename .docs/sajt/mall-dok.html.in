@@ -1299,7 +1299,8 @@ function render(){
 const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')
 const lower=s=>s.toLocaleLowerCase('sv')
 // Brödtexten tolkas som HTML, så att teckenentiteterna blir tecken och sökningen och utdragen ser samma text.
-// Rubriken står redan i träffen och tas bort ur utdraget. Indexet byggs vid första sökningen.
+// Rubriken står redan i träffen och tas bort ur utdraget. Diagrammens källkod är ingen brödtext och indexeras inte.
+// Indexet byggs vid första sökningen.
 // Avsnitten börjar vid rubrikerna h2–h4. Ett avsnitt söks tillsammans med rubrikerna över det, så att
 // en träff på ”medelvärde exempel” hittar exemplet under rubriken Medelvärde.
 const plain={}, parts={}
@@ -1308,6 +1309,7 @@ function plainText(p){
  if(p in plain) return plain[p]
  const body=new DOMParser().parseFromString(D[p].html,'text/html').body
  body.querySelector('h1')?.remove()
+ for(const pre of body.querySelectorAll('pre.mermaid')) pre.remove()
  const list=parts[p]=[], path=[]
  let cur={id:'',head:'',heads:'',text:''}
  list.push(cur)
