@@ -47,7 +47,7 @@ html:has(body:not(.home)){scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Segoe UI",sans-serif}
 a{color:var(--accent);text-underline-offset:3px}
 a:not(:where(article *)){color:inherit;text-decoration:none}
-:is(a,button,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(a,button,input,summary,.diagram):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .copy,.menu,.side summary{cursor:pointer}
 header,.tabs,.side summary,.meta,.bar,.ev,.week-h{display:flex;align-items:center}
 header,article h2,#hits a,.weeks,.lane{border-bottom:var(--edge)}
@@ -772,6 +772,12 @@ addEventListener('resize',scheduleReading)
 const growth=new ResizeObserver(scheduleReading)
 growth.observe(app)
 let diagramN=0
+// Ett diagram som rullar i sidled får fokus och ett namn, så att det går att rulla med tangentbordet.
+function scrollable(box){
+ if(box.scrollWidth>box.clientWidth){box.tabIndex=0;box.setAttribute('aria-label','Diagram, rulla i sidled')}
+ else{box.removeAttribute('tabindex');box.removeAttribute('aria-label')}
+}
+const diagramSize=new ResizeObserver(es=>es.forEach(e=>scrollable(e.target)))
 const setupMermaid=()=>window.mermaid?.initialize({startOnLoad:false,securityLevel:'strict',theme:pageRoot.classList.contains('dark')?'classic-dark':'neutral',fontFamily:'system-ui,Segoe UI,sans-serif',flowchart:{layout:'elk'}})
 // Temaväljaren finns i sidhuvudet och, på smala skärmar, i menyn.
 function themeButtons(){
@@ -845,6 +851,8 @@ async function diagrams(el){
    // Förminskningen begränsas utifrån diagrammets bredd, så att texten går att läsa.
    const svg=$('svg',box)
    svg.style.setProperty('--w',svg.viewBox.baseVal.width)
+   scrollable(box)
+   diagramSize.observe(box)
   }catch(e){
    box.innerHTML=`<pre><code>${esc(src)}</code></pre><figcaption>Diagrammet kunde inte ritas: ${esc(e.message||e)}</figcaption>`
   }
