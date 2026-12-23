@@ -343,9 +343,10 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar{gap:6px;padding:0 10px;border-radius:7px;font-size:13px}
 .bar b{color:var(--c);font-weight:800;flex:none}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
-/* En smal stapel har inte ens plats för en ellips efter numret. Då döljs namnet i stället för att visa en avklippt bokstav. */
+/* En smal stapel har inte ens plats för en ellips efter numret. Då döljs namnet i stället för att visa en avklippt bokstav,
+   men bara visuellt, så att länkens namn för skärmläsare fortfarande innehåller momentets namn. */
 .bar{container-type:inline-size}
-@container (width<44px){.bar span{display:none}}
+@container (width<44px){.bar span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .bar.past:not(:hover,:focus-visible,.open){opacity:.6}
 .bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
