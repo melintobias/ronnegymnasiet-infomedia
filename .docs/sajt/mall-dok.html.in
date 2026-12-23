@@ -1257,8 +1257,10 @@ let current=''
 function markCourse(p){
  for(const a of all('.tabs a,.courses a')) a.classList.toggle('on',a.dataset.c===course(p)&&!!D[p])
 }
+// En felaktigt kodad sökväg eller rubrik behandlas som en okänd: sökvägen leder till startsidan och rubriken till dokumentets början.
+const decode=(f,s)=>{try{return f(s)}catch{return ''}}
 function render(){
- const [raw,h='']=location.hash.slice(1).split('|'), p=decodeURI(raw), anchor=decodeURIComponent(h)
+ const [raw,h='']=location.hash.slice(1).split('|'), p=decode(decodeURI,raw), anchor=decode(decodeURIComponent,h)
  setNav(false)
  // Kortet döljs när sidan byts, även när ett andra tryck på momentet öppnar det.
  hideCard()
