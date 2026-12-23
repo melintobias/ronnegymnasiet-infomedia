@@ -261,6 +261,8 @@ article details>:not(summary){margin-inline:16px}
 .footnotes hr{display:none}
 article :is(table,.footnotes) code{font-size:1em}
 .diagram{margin:20px 0;padding:18px;background:var(--soft);overflow-x:auto;text-align:center}
+/* Breda diagram förminskas högst till tre fjärdedelar så att texten går att läsa. Resten rullar i sidled. */
+.diagram svg{min-width:calc(var(--w,0)*.75px)}
 .diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left}
 .diagram svg:has(>g.block) .edge-pattern-dotted{stroke:#bdbdbd;stroke-opacity:.75;stroke-dasharray:4 16}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
@@ -475,7 +477,6 @@ a.due:hover span{text-decoration:underline}
  .anchor{right:auto;left:-12px;top:calc(.5lh - 22px);width:44px;height:44px;margin:0}
  .diagram{padding:12px}
  article summary{min-height:44px}
- .diagram svg{min-width:calc(var(--w,0)*.75px)}
  .pager{grid-template-columns:minmax(0,1fr)}
  .pager .next{grid-column:1}
 
@@ -841,7 +842,7 @@ async function diagrams(el){
   try{
    if(!window.mermaid) throw Error('Mermaid saknas')
    box.innerHTML=(await mermaid.render('mmd'+(++diagramN),src)).svg
-   // Mobilvyn begränsar förminskningen utifrån diagrammets bredd, så att texten går att läsa.
+   // Förminskningen begränsas utifrån diagrammets bredd, så att texten går att läsa.
    const svg=$('svg',box)
    svg.style.setProperty('--w',svg.viewBox.baseVal.width)
   }catch(e){
