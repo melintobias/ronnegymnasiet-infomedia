@@ -1248,7 +1248,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&navOpen()){setNav(false);menu.focus()}
 })
 
-let current=''
+// Diagrammen ritas efter en stund och ändrar höjden. När de är klara rullar sidan igen till det senaste målet: läspositionen eller rubriken.
+let current='', settle=null
 function markCourse(p){
  for(const a of all('.tabs a,.courses a')) a.classList.toggle('on',a.dataset.c===course(p)&&!!D[p])
 }
@@ -1260,6 +1261,7 @@ function render(){
  const start=!docs.includes(p)
  document.body.classList.toggle('home',start)
  if(start){
+  settle=null
   const keep=!current&&p.startsWith('vecka/')?scrollY:0
   current=''
   document.title='Läsårets moment · Infomedia'
@@ -1271,25 +1273,16 @@ function render(){
   markCourse(p)
   return
  }
- let drawn
  if(p!==current){
   current=p
   document.title=D[p].title+' · '+names[course(p)]
-  drawn=renderDoc(p)
+  renderDoc(p).then(()=>current===p&&settle?.())
   markCourse(p)
  }
  const target=anchor&&document.getElementById(anchor), back=resume===p&&!target&&recent().find(x=>x.p===p)
  resume=''
- if(back){
-  // Diagrammen ritas efter en stund och ändrar höjden, så positionen sätts igen när de är klara.
-  const restore=()=>scrollToY(back.y*scrollMax())
-  restore()
-  drawn?.then(restore)
- }else if(target){
-  // Rubriken kan flyttas när diagrammen ovanför den ritas, så sidan rullas till den igen.
-  target.scrollIntoView()
-  drawn?.then(()=>target.scrollIntoView())
- }else scrollToY(0)
+ settle=back?()=>scrollToY(back.y*scrollMax()):target?()=>target.scrollIntoView():null
+ settle?settle():scrollToY(0)
  updateReading()
 }
 
