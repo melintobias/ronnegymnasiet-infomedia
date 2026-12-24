@@ -454,6 +454,14 @@ a.due:hover span{text-decoration:underline}
  .tabs a{padding:7px 6px;letter-spacing:.04em}
  .search input{width:155px}
 }
+/* Pekskärmar i datorlayouten, till exempel surfplattor, får tryckytor på 44 px som i mobilläget. Temaknapparna behåller sin bredd så att kurserna får plats i sidhuvudet. På telefoner gäller mobilblocket nedan där reglerna krockar. */
+@media(pointer:coarse){
+ .chk{width:44px;height:44px}
+ .theme button{height:44px}
+ .side summary{min-height:44px}
+ article pre{padding-top:58px}
+ .copy{min-height:44px}
+}
 /* Närmast ovanför mobilläget visas bara märket. Länkens namn finns kvar för skärmläsare. */
 @media(860px<width<=960px) and (height>500px){
  .brand{font-size:0}
