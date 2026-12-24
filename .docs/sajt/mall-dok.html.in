@@ -1165,6 +1165,15 @@ function resumeCard(){
  const shortcuts=each(rest.slice(0,3),x=>link(x.p,`<i></i>${esc(D[x.p].title)}`,'',` style="${color(x.p)}" data-resume="${esc(x.p)}" title="${esc(where(x.p))}"`))
  return `<div class="resume">${card}<nav class="recent" aria-label="Senast besökta dokument">${shortcuts?'Senast:'+shortcuts:''}<button type="button" class="forget">Rensa läshistorik</button></nav></div>`
 }
+// Veckans innehåll ligger under kalendern. På mobilen rullas det alltid fram,
+// på datorn bara när veckans rubrik inte syns, så att pilarna i rubriken inte flyttar sidan.
+// När veckan väljs med tangentbordet flyttas fokus till veckans rubrik, så att Tab fortsätter därifrån.
+let weekKey=false
+function showWeek(focus){
+ const r=$('.week-h').getBoundingClientRect()
+ if(mobile()||r.top<$('header').offsetHeight||r.bottom>innerHeight) $('.week').scrollIntoView()
+ if(focus) $('.week-h h2',app).focus({preventScroll:true})
+}
 function home(p){
  hideCard()
  side.innerHTML=courseMenu()
@@ -1245,7 +1254,7 @@ function home(p){
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
- ${arrow(-1,'←','Föregående')}<h2>Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
+ ${arrow(-1,'←','Föregående')}<h2 tabindex="-1">Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
  ${sel!==now&&now>=0?link('vecka/'+week,'Denna vecka','btn ghost'):''}</div>
  <div class="week-grid">${cards}</div></section>`
  // Visa den valda veckan i den termin som ryms på skärmen.
@@ -1262,6 +1271,14 @@ function home(p){
   function sync(from,to){
    if(Math.abs(from.scrollLeft-x)<1) return
    to.scrollLeft=x=from.scrollLeft
+  }
+  // Ett nytt klick på den valda veckan ändrar inte adressen, så veckan rullas fram här. Ett klick som öppnar
+  // en ny flik rullar inte. En annan vecka rullas fram i render(), som också flyttar fokus vid tangentbordsval.
+  $('.weeks',wrap).onclick=e=>{
+   const a=e.target.closest('a')
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!a) return
+   if(a.hash===location.hash) showWeek(!e.detail)
+   else weekKey=!e.detail
   }
   head.onscroll=()=>sync(head,body)
   body.onscroll=()=>sync(body,head)
@@ -1411,9 +1428,9 @@ function render(){
    scrollTo(0,place.y>0?$('.cal-wrap',app).getBoundingClientRect().top+scrollY-place.top:0)
   }else{
    scrollTo(0,keep)
-   // På mobilen ligger veckans innehåll långt under kalendern.
-   if(p.startsWith('vecka/')&&mobile()) $('.week').scrollIntoView()
+   if(p.startsWith('vecka/')) showWeek(weekKey)
   }
+  weekKey=false
   markCourse(p)
   return
  }
