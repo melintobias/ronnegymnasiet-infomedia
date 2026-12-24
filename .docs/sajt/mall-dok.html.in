@@ -914,6 +914,28 @@ reader.onclick=e=>{
 for(const type of ['click','focusin']) document.addEventListener(type,e=>{
  if(!reader.hidden&&!e.target.closest('.reading-set')) setTextPanel(false)
 })
+// I mobilläget täcker panelen sidan. Ett tryck nedanför sidhuvudet stänger då bara panelen, som menyns överlägg, utan att öppna det som ligger under.
+// Trycket avgörs vid pointerdown, eftersom fokusbytet före klicket redan har stängt panelen. Sidhuvudet fungerar som vanligt.
+// Bara primärknappen räknas, eftersom höger- och mittenklick inte ger något click som nollställer flaggan. Klick från tangentbordet eller skript (detail 0) går alltid fram och rör inte flaggan, eftersom ett tryck kan pågå samtidigt.
+// Varje pekare har en egen flagga, så att ett samtidigt tryck med en annan pekare inte ändrar den. Klicket hör till pekaren som senast släpptes.
+// Flaggan sparas bara för tryck som stänger panelen. Följs ett släppt tryck inte av något klick tas flaggan bort när nästa pekare släpps.
+const closeTaps=new Set
+let lastUp
+document.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&e.button===0&&!reader.hidden&&mobile()&&!header.contains(e.target)) closeTaps.add(e.pointerId)
+ else closeTaps.delete(e.pointerId)
+},true)
+document.addEventListener('pointerup',e=>{
+ if(lastUp!==e.pointerId) closeTaps.delete(lastUp)
+ lastUp=e.pointerId
+},true)
+document.addEventListener('pointercancel',e=>{closeTaps.delete(e.pointerId)},true)
+document.addEventListener('click',e=>{
+ if(!e.detail||!closeTaps.delete(lastUp)) return
+ e.preventDefault()
+ e.stopPropagation()
+ setTextPanel(false)
+},true)
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!reader.hidden){setTextPanel(false);aa.focus()}
 })
