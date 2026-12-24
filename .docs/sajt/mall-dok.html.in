@@ -1138,9 +1138,12 @@ function resumeCard(){
 }
 // Veckans innehåll ligger under kalendern. På mobilen rullas det alltid fram,
 // på datorn bara när veckans rubrik inte syns, så att pilarna i rubriken inte flyttar sidan.
-function showWeek(){
+// När veckan väljs med tangentbordet flyttas fokus till veckans rubrik, så att Tab fortsätter därifrån.
+let weekKey=false
+function showWeek(focus){
  const r=$('.week-h').getBoundingClientRect()
  if(mobile()||r.top<$('header').offsetHeight||r.bottom>innerHeight) $('.week').scrollIntoView()
+ if(focus) $('.week-h h2',app).focus({preventScroll:true})
 }
 function home(p){
  hideCard()
@@ -1241,11 +1244,12 @@ function home(p){
    to.scrollLeft=x=from.scrollLeft
   }
   // Ett nytt klick på den valda veckan ändrar inte adressen, så veckan rullas fram här. Ett klick som öppnar
-  // en ny flik rullar inte. Med tangentbordet flyttas fokus till veckans rubrik, så att Tab fortsätter därifrån.
+  // en ny flik rullar inte. En annan vecka rullas fram i render(), som också flyttar fokus vid tangentbordsval.
   $('.weeks',wrap).onclick=e=>{
-   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.target.closest('a')?.hash!==location.hash) return
-   showWeek()
-   if(!e.detail) $('.week-h h2',app).focus({preventScroll:true})
+   const a=e.target.closest('a')
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!a) return
+   if(a.hash===location.hash) showWeek(!e.detail)
+   else weekKey=!e.detail
   }
   head.onscroll=()=>sync(head,body)
   body.onscroll=()=>sync(body,head)
@@ -1395,8 +1399,9 @@ function render(){
    scrollTo(0,place.y>0?$('.cal-wrap',app).getBoundingClientRect().top+scrollY-place.top:0)
   }else{
    scrollTo(0,keep)
-   if(p.startsWith('vecka/')) showWeek()
+   if(p.startsWith('vecka/')) showWeek(weekKey)
   }
+  weekKey=false
   markCourse(p)
   return
  }
