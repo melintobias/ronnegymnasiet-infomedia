@@ -377,10 +377,10 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar{container-type:inline-size}
 @container (width<44px){.bar span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
-/* Passerade moment tonas ned med yta, kant och grå text, inte med opacity, eftersom stapeln fortfarande är en länk och texten ska behålla kontrasten 4,5:1. */
-.bar.past:not(:hover,:focus-visible,.open){background:color-mix(in srgb,var(--c) 6%,var(--bg));box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
+/* Passerade moment tonas ned med yta, kant, lovränder och grå text, inte med opacity, eftersom stapeln fortfarande är en länk och texten ska behålla kontrasten 4,5:1, även över ränderna. */
+.bar.past:not(:hover,:focus-visible,.open){--lov:15%;background:color-mix(in srgb,var(--c) 6%,var(--bg));box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
 .bar.past:not(:hover,:focus-visible,.open) :is(b,span){color:var(--muted)}
-.bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
+.bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) var(--lov,40%),transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
 .cont-r{border-top-right-radius:0;border-bottom-right-radius:0;-webkit-mask:linear-gradient(90deg,#000 85%,#0004)}
 /* Dagens linje ligger över momentstaplarna men under texten till prov och redovisningar. Etiketten och huvudet ligger över båda. */
