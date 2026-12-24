@@ -14,7 +14,7 @@ licens: CC-BY-NC-SA-4.0
 
 # Webbutveckling 1
 
-Kursen Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS och JavaScript, arbetar med versionshantering och lär dig vilka lagar som gäller för webben.
+Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS och JavaScript, arbetar med versionshantering och lär dig vilka lagar som gäller för webben.
 
 ## Moment
 
