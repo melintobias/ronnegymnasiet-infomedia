@@ -1140,7 +1140,7 @@ function home(p){
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
- ${arrow(-1,'←','Föregående')}<h2>Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
+ ${arrow(-1,'←','Föregående')}<h2 tabindex="-1">Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
  ${sel!==now&&now>=0?link('vecka/'+week,'Denna vecka','btn ghost'):''}</div>
  <div class="week-grid">${cards}</div></section>`
  // Visa den valda veckan i den termin som ryms på skärmen.
@@ -1158,8 +1158,13 @@ function home(p){
    if(Math.abs(from.scrollLeft-x)<1) return
    to.scrollLeft=x=from.scrollLeft
   }
-  // Ett nytt klick på den valda veckan ändrar inte adressen, så veckan rullas fram här.
-  $('.weeks',wrap).onclick=e=>{if(e.target.closest('a')?.hash===location.hash) showWeek()}
+  // Ett nytt klick på den valda veckan ändrar inte adressen, så veckan rullas fram här. Ett klick som öppnar
+  // en ny flik rullar inte. Med tangentbordet flyttas fokus till veckans rubrik, så att Tab fortsätter därifrån.
+  $('.weeks',wrap).onclick=e=>{
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.target.closest('a')?.hash!==location.hash) return
+   showWeek()
+   if(!e.detail) $('.week-h h2',app).focus({preventScroll:true})
+  }
   head.onscroll=()=>sync(head,body)
   body.onscroll=()=>sync(body,head)
   function showSelected(){
