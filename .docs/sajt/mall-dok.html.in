@@ -802,7 +802,7 @@ function stuckBar(h1,p){
  if(!h1) return
  stuck.innerHTML=`<b>${esc(h1.textContent)}</b>${badge(D[p].tag)}<span>${[people(D[p].personer),license(D[p].licens)].filter(Boolean).join(' · ')}</span><button type="button" class="up" aria-label="Till början av sidan" title="Till början av sidan">↑</button>`
  stuck.append(progress)
- $('.up',stuck).onclick=()=>scrollToY(0,matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')
+ $('.up',stuck).onclick=()=>{settle=null;scrollToY(0,matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')}
  // Raden visas när rubriken har passerat sidhuvudets nederkant.
  stuckWatch=new IntersectionObserver(([e])=>header.classList.toggle('show-stuck',!e.isIntersecting&&e.boundingClientRect.top<60),{rootMargin:'-60px 0px 0px 0px'})
  stuckWatch.observe(h1)
@@ -1355,9 +1355,10 @@ document.addEventListener('click',keepPlace,true)
 // Diagrammen ritas efter en stund och ändrar höjden. När de är klara rullar sidan igen till det senaste målet: läspositionen eller rubriken.
 // Bara den senaste renderingen rullar, så att en tidigare visning av samma dokument inte rullar innan diagrammen i den synliga är ritade.
 let current='', settle=null, drawing=0
-// Börjar läsaren själv rulla behålls läsarens position, och sidan rullar inte när diagrammen är klara.
+// Börjar läsaren själv rulla, eller trycker på sidan, till exempel på rullningslisten, behålls läsarens position, och sidan rullar inte
+// när diagrammen är klara. En länk som trycks på sätter sedan ett nytt mål.
 const scrollKeys=['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' ']
-for(const type of ['wheel','touchmove','keydown']) addEventListener(type,e=>{
+for(const type of ['wheel','touchmove','pointerdown','keydown']) addEventListener(type,e=>{
  if(type!=='keydown'||scrollKeys.includes(e.key)&&!e.target.closest?.('input,textarea,select,[contenteditable]')) settle=null
 },{passive:true})
 function markCourse(p){
