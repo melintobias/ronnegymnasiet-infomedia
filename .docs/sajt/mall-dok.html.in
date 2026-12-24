@@ -109,6 +109,9 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .search input:placeholder-shown::-webkit-search-cancel-button{display:none}
 .search::before{content:"⌕";left:12px;top:6px;font-size:17px}
 .search>kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
+/* Tangenten visas bara i ett tomt fält utan fokus, och platshållaren slutar före den. Annars ritas texten och rensningsknappen ovanpå tangenten. */
+.search input:placeholder-shown{padding-right:34px}
+.search:focus-within>kbd,.search input:not(:placeholder-shown)+kbd{display:none}
 /* Bara träfflistan scrollar. Sidfoten med tangenterna ligger utanför den, så att ingen träff eller kursrubrik hamnar ovanpå den. */
 #hits{z-index:1;right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
 #hits.open{display:flex}
@@ -460,7 +463,7 @@ a.due:hover span{text-decoration:underline}
 @media(max-width:1180px){
  header{gap:12px}
  .tabs a{padding:7px 6px;letter-spacing:.04em}
- .search input{width:155px}
+ .search input{width:170px}
 }
 /* Pekskärmar i datorlayouten, till exempel surfplattor, får tryckytor på 44 px som i mobilläget. Temaknapparna behåller sin bredd så att kurserna får plats i sidhuvudet. På telefoner gäller mobilblocket nedan där reglerna krockar. */
 @media(pointer:coarse){
