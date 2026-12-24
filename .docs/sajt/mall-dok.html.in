@@ -205,8 +205,8 @@ header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 
 /* Dokument */
 main{min-width:0;overflow-wrap:anywhere;padding:28px var(--pad) 80px}
-/* Bred radbredd tar även en del av sidmarginalerna, så att sidokolumnerna står still. 32 px lämnar plats åt rubrikernas länkikon, som sticker ut 30 px till vänster om artikeln. */
-.wide body:not(.home){--pad:32px}
+/* Bred radbredd tar även en del av sidmarginalerna, utan att sidokolumnerna flyttas. 34 px lämnar plats åt rubrikernas länkikon, som sticker ut 30 px till vänster om artikeln, och dess fokusram på 4 px. */
+.wide body:not(.home){--pad:34px}
 /* På dokumentsidor rullar artikelkolumnen för sig med en egen rullningslist, medan sidhuvudet och sidokolumnerna står still. Hoppmål hamnar nedanför rubrikraden. Startsidan och mobilläget rullar hela fönstret. */
 body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-top:60px}
 main:focus{outline:none}
