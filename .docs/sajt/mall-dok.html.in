@@ -1575,8 +1575,9 @@ window.onhashchange=render
 // En länk till adressen som redan visas ger ingen hashchange. Sidan ritas då om direkt, så att länken ändå leder till sitt mål.
 // Logotypen (href="#") har tom hash. Webbläsaren rullar då själv till toppen, så den länken lämnas åt webbläsaren.
 // Startsidan byggs om, så fokus flyttas till motsvarande länk med samma adress, till exempel den valda veckan i kalendern.
-// Har sidan rullat så att länken inte längre syns nedanför sidhuvudet, som när veckan rullas fram, flyttas fokus i stället
-// till veckans rubrik om den syns. Hade veckans rubrik fokus, får den nya rubriken fokus.
+// Har sidan rullat så att länken inte längre syns nedanför sidhuvudet, som när veckan rullas fram, flyttas fokus vid val med
+// tangentbordet i stället till veckans rubrik om den syns. Hade veckans rubrik fokus, får den nya rubriken fokus.
+// Ett musklick lämnar fokus på länken, som när sidan inte ritas om.
 document.addEventListener('click',e=>{
  const a=!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a[href^="#"]')
  if(!a||!a.hash||a.hash!==location.hash) return
@@ -1587,7 +1588,7 @@ document.addEventListener('click',e=>{
  keepPlace()
  render()
  const b=i!==false&&!a.isConnected&&same()[i], h=$('.week-h h2')
- if(b&&shown(b)) b.focus({preventScroll:true})
+ if(b&&(e.detail||shown(b))) b.focus({preventScroll:true})
  else if(h&&(onHead||b&&shown(h))) h.focus({preventScroll:true})
 })
 render()
