@@ -1528,15 +1528,20 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!=
 window.onhashchange=render
 // En länk till adressen som redan visas ger ingen hashchange. Sidan ritas då om direkt, så att länken ändå leder till sitt mål.
 // Startsidan byggs om, så fokus flyttas till motsvarande länk med samma adress, till exempel den valda veckan i kalendern.
-// Har sidan rullat så att länken inte längre syns nedanför sidhuvudet, som när mobilläget rullar fram veckan, flyttas inte fokus dit.
+// Har sidan rullat så att länken inte längre syns nedanför sidhuvudet, som när veckan rullas fram, flyttas fokus i stället
+// till veckans rubrik om den syns. Hade veckans rubrik fokus, får den nya rubriken fokus.
 document.addEventListener('click',e=>{
  const a=!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a[href^="#"]')
  if(!a||a.hash!==location.hash) return
  e.preventDefault()
- const same=()=>all('a').filter(x=>x.getAttribute('href')===a.getAttribute('href')), i=document.activeElement===a&&same().indexOf(a)
+ const same=()=>all('a').filter(x=>x.getAttribute('href')===a.getAttribute('href')), f=document.activeElement, i=f===a&&same().indexOf(a), onHead=f.matches('.week-h h2')
+ const shown=x=>{const r=x.getBoundingClientRect();return r.top>=header.getBoundingClientRect().bottom&&r.bottom<=innerHeight}
+ // Läget sparas på nytt, eftersom en tidigare klicklyssnare kan ha rullat fram veckan.
+ keepPlace()
  render()
- const b=i!==false&&!a.isConnected&&same()[i], r=b&&b.getBoundingClientRect()
- if(b&&r.top>=header.getBoundingClientRect().bottom&&r.bottom<=innerHeight) b.focus({preventScroll:true})
+ const b=i!==false&&!a.isConnected&&same()[i], h=$('.week-h h2')
+ if(b&&shown(b)) b.focus({preventScroll:true})
+ else if(h&&(onHead||b&&shown(h))) h.focus({preventScroll:true})
 })
 render()
 </script></body></html>
