@@ -14,9 +14,12 @@ const text=html=>html.replace(/<[^>]*>/g,'').replace(/&(?:#x([\da-f]+)|#(\d+)|(\
 
 const slug=s=>s.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- ]/gu,'').replaceAll(' ','-')
 
+// HTML-kommentarer hoppas över, så att rubriker i dem varken får eller tar ett id.
 export function rubrikId(html){
-  const count=new Map(Array.from(html.matchAll(/<h[1-6][^>]*?\sid="([^"]*)"/g),m=>[m[1],0]))
-  return html.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g,(_,level,inner)=>{
+  const explicit=html.replace(/<!--[\s\S]*?-->/g,'').matchAll(/<h[1-6][^>]*?\sid\s*=\s*(?:"([^"]*)"|'([^']*)')/g)
+  const count=new Map(Array.from(explicit,m=>[m[1]??m[2],0]))
+  return html.replace(/<!--[\s\S]*?-->|<h([1-6])>([\s\S]*?)<\/h\1>/g,(match,level,inner)=>{
+    if(!level)return match
     const base=slug(text(inner))
     let id=base
     while(count.has(id)){
