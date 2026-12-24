@@ -12,16 +12,18 @@ applyTheme()
 // Läsinställningarna gäller dokumenttexten och sätts av samma skäl här.
 const textChoices={
  leading:['Radavstånd',[['1.45','Tätt'],['1.65','Normalt'],['1.95','Luftigt']]],
- width:['Radbredd',[['33.5em','Smal'],['780px','Normal'],['none','Bred']]],
+ width:['Radbredd',[['33.5em','Smal'],['48.75em','Normal'],['none','Bred']]],
  font:['Typsnitt',[['standard','Standard'],['dyslexia','Dyslexivänligt']]]
 }
-const textDefaults={size:100,leading:'1.65',width:'780px',font:'standard'}
+const textDefaults={size:100,leading:'1.65',width:'48.75em',font:'standard'}
 let textPrefs={...textDefaults}
 try{textPrefs={...textPrefs,...JSON.parse(localStorage.getItem('lasning'))}}catch{}
 function applyText(){
  // Smal radbredd var tidigare 62ch. Enheten följer typsnittets nolla, så med det breda OpenDyslexic blev Smal nästan lika bred som Normal.
  // em följer bara textstorleken och ger samma bredd som 62ch i standardtypsnittet.
  if(textPrefs.width==='62ch') textPrefs.width='33.5em'
+ // Normal radbredd var tidigare 780px. Den följde inte textstorleken, så från 146 % blev Smal bredare än Normal. 48.75em ger 780 px vid 100 %.
+ if(textPrefs.width==='780px') textPrefs.width='48.75em'
  for(const [k,[,options]] of Object.entries(textChoices)) if(!options.some(([v])=>v===textPrefs[k])) textPrefs[k]=textDefaults[k]
  // Textstorleken sparas i hela procent. Tidigare sparades den i pixlar (14–22), och sådana värden räknas om.
  if(textPrefs.size<=22) textPrefs.size=textPrefs.size/16*100
@@ -29,7 +31,8 @@ function applyText(){
  const style=pageRoot.style
  style.setProperty('--read-size',textPrefs.size*16/100+'px')
  style.setProperty('--read-leading',textPrefs.leading)
- style.setProperty('--read-width',textPrefs.width)
+ // em räknas om till pixlar, så att sidbläddringen under artikeln får samma bredd som artikeln och inte räknar em från sin egen textstorlek.
+ style.setProperty('--read-width',textPrefs.width.endsWith('em')?parseFloat(textPrefs.width)*textPrefs.size*16/100+'px':textPrefs.width)
  pageRoot.classList.toggle('dyslexia',textPrefs.font==='dyslexia')
 }
 applyText()
@@ -71,6 +74,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .tabs b{font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--fg);opacity:.55}
 .tabs a:hover b{opacity:.8}
 .tabs a.on{border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+/* Fokusringen ritas innanför fliken, eftersom flikraden klipper allt utanför sin ruta. */
+.tabs a:focus-visible{outline-offset:-2px}
 .tabs a.on b{opacity:1}
 .menu,.search input{background:var(--soft);color:inherit;font:inherit}
 .menu{display:none;padding:6px 10px}
@@ -84,7 +89,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .aa{height:38px;padding:0 13px;border:var(--edge);border-radius:999px;background:var(--soft);color:var(--muted);font:700 15px/1 system-ui,"Segoe UI",sans-serif;cursor:pointer;transition:color .15s,border-color .15s}
 .aa:hover,.aa[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
 .home .reading-set{display:none}
-.reading{position:absolute;right:0;top:calc(100% + 10px);width:280px;padding:16px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 12px 32px #0003;font-size:13px}
+/* Läsinställningarna och sökträffarna ligger över rubrikraden, som kommer senare i sidhuvudet. */
+.reading{position:absolute;z-index:1;right:0;top:calc(100% + 10px);width:280px;padding:16px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 12px 32px #0003;font-size:13px}
 .reading label,.reading-l{display:flex;justify-content:space-between;margin:0 0 6px;font-weight:600}
 .reading output{color:var(--muted);font-variant-numeric:tabular-nums}
 .reading input{width:100%;margin:0 0 14px;accent-color:var(--accent)}
@@ -99,10 +105,12 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .search::before,.search>kbd,#hits{position:absolute}
 .search::before,.search>kbd,#hits p,.tabs a{color:var(--muted)}
 .search input{width:260px;padding:8px 12px 8px 34px;font-size:14px}
+/* Rensningsknappen tar plats även när fältet är tomt och döljs därför tills fältet har text. */
+.search input:placeholder-shown::-webkit-search-cancel-button{display:none}
 .search::before{content:"⌕";left:12px;top:6px;font-size:17px}
 .search>kbd{right:9px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;font:12px/1 ui-monospace,monospace;border:var(--edge);border-radius:4px;padding:0 5px}
 /* Bara träfflistan scrollar. Sidfoten med tangenterna ligger utanför den, så att ingen träff eller kursrubrik hamnar ovanpå den. */
-#hits{right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
+#hits{z-index:1;right:0;top:44px;width:min(520px,92vw);max-height:70vh;overflow:hidden;background:var(--bg);box-shadow:0 12px 32px #0003;display:none;flex-direction:column}
 #hits.open{display:flex}
 #hit-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 #hits a{display:grid;grid-template-columns:4px minmax(0,1fr);gap:0 12px;padding:10px 14px 10px 10px}
@@ -122,8 +130,8 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 /* Läsframsteget ligger i rubrikradens nederkant och syns bara medan raden visas, aldrig under sidhuvudet. */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:0 3px 3px 0;transform:scaleX(0);transform-origin:left;pointer-events:none}
 .home .stuck{display:none}
-/* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. Den täcker sidhuvudets kantlinje med en egen, så att ingen glipa mellan dem släpper igenom text vid avrundning, och slutar vid artikelkolumnens rullningslist, vars bredd --sb anger. */
-.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px + var(--sb,0px));top:100%;display:flex;align-items:center;gap:12px;height:45px;padding:0 20px;background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+/* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. Den täcker sidhuvudets kantlinje med en egen, så att ingen glipa mellan dem släpper igenom text vid avrundning, och slutar vid artikelkolumnens rullningslist, vars bredd --sb anger. Höjden räknas från sidhuvudets överkant, så att nederkanten hamnar 104 px ned, precis som sidokolumnernas rubriker (60 + 44 px), även när skalningen ger kantlinjen en annan bredd än 1 px. */
+.stuck{position:absolute;left:calc(var(--gut) + var(--side));right:calc(var(--gut) + 230px + var(--sb,0px));top:100%;display:flex;align-items:center;gap:12px;height:calc(104px - 100%);padding:0 clamp(18px,4vw,56px);background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .stuck b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--fg)}
 .stuck .badge{flex:none;margin:0;color:var(--accent);background:var(--tint);border-color:transparent}
@@ -194,20 +202,24 @@ header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 main{min-width:0;overflow-wrap:anywhere;padding:28px clamp(18px,4vw,56px) 80px}
 /* På dokumentsidor rullar artikelkolumnen för sig med en egen rullningslist, medan sidhuvudet och sidokolumnerna står still. Hoppmål hamnar nedanför rubrikraden. Startsidan och mobilläget rullar hela fönstret. */
 body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-top:60px}
+main:focus{outline:none}
 .crumbs,.legend{display:flex;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .crumbs{margin-bottom:6px;gap:4px}
-.doc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px}
+/* Raden är en storlekscontainer, så att commitrutan aldrig blir bredare än raden och sticker ut till vänster när radbredden är smal. */
+.doc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:6px;container-type:inline-size}
 .doc-top .crumbs{margin-bottom:0}
 .changed{position:relative;margin-left:auto;font-size:13px;color:var(--muted)}
 .changed>a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.commit-info{display:none;position:absolute;right:0;top:100%;z-index:10;width:380px;max-width:85vw;padding:16px;background:var(--bg);color:var(--fg);border:var(--edge);border-radius:8px;box-shadow:0 4px 16px #0003;overflow-wrap:anywhere}
+.commit-info{display:none;position:absolute;right:0;top:100%;z-index:10;width:380px;max-width:min(85vw,100cqw);padding:16px;background:var(--bg);color:var(--fg);border:var(--edge);border-radius:8px;box-shadow:0 4px 16px #0003;overflow-wrap:anywhere}
 .commit-info dl{margin:0;display:grid;gap:4px}
 .commit-info dt{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .commit-info dt:not(:first-child){margin-top:10px;padding-top:10px;border-top:var(--edge)}
 .commit-info dd{margin:0}
 .commit-info code{font:12px ui-monospace,Consolas,monospace}
+/* Kodblock i beskrivningen bryts inom rutan i stället för att sticka ut ur den. */
+.commit-info pre{white-space:pre-wrap}
 .commit-info .footnotes{margin-top:10px;font-size:inherit}
-.changed:hover .commit-info,.changed:focus-within .commit-info{display:block}
+.changed:is(:hover,:focus-within):not(.shut) .commit-info{display:block}
 .crumbs span{opacity:.6}
 .badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--muted);border:var(--edge);margin-left:6px;vertical-align:1px}
 .meta{flex-wrap:wrap;gap:2px 8px;margin-top:4px;font-size:13px;color:var(--muted)}
@@ -215,22 +227,32 @@ body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-to
 .meta a{color:inherit}
 /* Läsinställningarna ändrar textstorlek, radavstånd och radbredd. Storlekarna i dokumentet följer textstorleken. */
 article{font-size:var(--read-size,16px);line-height:var(--read-leading,1.65)}
-article,.pager{max-width:var(--read-width,780px)}
+/* Raden ovanför artikeln får samma textstorlek, så att radbredden i em blir densamma. Brödsmulorna och datumet har egna storlekar. */
+.doc-top{font-size:var(--read-size,16px)}
+article,.pager,.doc-top{max-width:var(--read-width,780px)}
 h1{letter-spacing:-.02em}
 article h1{font-size:2.125em;line-height:1.2;margin:10px 0 6px}
 article h2{font-size:1.5em;margin:40px 0 12px;padding-bottom:6px}
 article h3{font-size:1.1875em;margin:28px 0 8px}
 article img,.diagram svg{max-width:100%;height:auto}
 article img{border-radius:6px}
+/* Bilderna är gjorda för vit bakgrund. Utan den försvinner svarta linjer i genomskinliga bilder i mörkt tema. */
+.dark article img{background:#fff}
 article table{border-collapse:collapse;display:block;overflow:auto;overflow-wrap:break-word;font-size:.875em;margin:16px 0}
 article :is(th,td){border:var(--edge);padding:7px 11px;vertical-align:top}
 article th{background:var(--soft)}
 article code{font:.875em ui-monospace,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
+/* Tangenter ser ut som sökrutans tangenter och följer textstorleken. */
+article kbd{font:.8125em ui-monospace,Consolas,monospace;border:var(--edge);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--bg)}
 .code{position:relative}
-article pre{background:var(--code);padding:14px 16px;overflow:auto}
+/* Koden börjar under knappen Kopiera, så att knappen inte täcker första raden. */
+article pre{background:var(--code);padding:46px 16px 14px;overflow:auto}
 article pre code{background:none;padding:0}
 .copy{position:absolute;right:8px;top:8px;font-size:12px;padding:3px 9px;border:var(--edge);border-radius:6px;background:var(--bg);color:var(--muted);opacity:.75}
 .copy:hover{opacity:1}
+/* Uppgiftslistor. Kryssrutan står där punkten annars står. */
+:is(article,.commit-body) .task-list{list-style:none}
+:is(article,.commit-body) .task-list input{margin:0 .4em 0 -1.2em}
 :is(article,.commit-body) blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;background:var(--soft)}
 /* Rutor. Ikonen läggs till i renderDoc och står i en egen spalt till vänster om rubrik och text. */
 :is(article,.commit-body) :where(.note,.tip,.important,.warning,.caution){position:relative;margin:16px 0;padding:10px 16px 10px 56px;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);border-radius:12px;background:color-mix(in srgb,var(--a) 8%,var(--bg))}
@@ -307,6 +329,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .months span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 6px 2px;border-left:var(--edge)}
 .months .tname{border:0;color:var(--fg);font-size:13px;letter-spacing:.04em;text-transform:none;padding-left:0}
 .tname button{all:unset;cursor:pointer;border-radius:5px;white-space:nowrap}
+/* all:unset tar bort den gemensamma fokusringen, så den sätts igen här. */
+.tname button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Triangeln ritas med clip-path och ligger mitt i rutan, så att den hålls centrerad när den vrids. */
 .tname button::before{content:'';display:inline-block;width:.75em;height:.75em;margin-right:.4em;background:var(--muted);clip-path:polygon(0 19%,100% 19%,50% 81%);transition:transform .15s}
 .folded .tname button::before{transform:rotate(-90deg)}
@@ -323,17 +347,21 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .weeks .is-sel:not(.is-now){outline:1.5px solid var(--accent);color:var(--accent);font-weight:700}
 /* Månader och veckor ligger kvar under sidhuvudet när sidan skrollas. Huvudet och raderna
    rullar i sidled var för sig, eftersom en gemensam rullyta hindrar sticky, och hålls ihop i home(). */
-.cal-head{position:sticky;top:60px;z-index:3;background:var(--bg)}
+.cal-head{position:sticky;top:60px;z-index:4;background:var(--bg)}
 @media(max-width:1074.98px){
  .cal-head,.cal-body{overflow-x:auto}
  .cal-head{scrollbar-width:none}
  .cal-head::-webkit-scrollbar{display:none}
  .tname,.weeks span{position:sticky;left:0;z-index:1;background:var(--bg)}
+ /* Terminsnamnet ligger över veckoraden, så att fokusringen inte täcks av den tomma rutan under. */
+ .tname{z-index:2}
+ /* Den klistrade knappen ligger annars kant i kant med rullytan, som klipper fokusringen. Utfyllnaden ger ringen plats, och den negativa marginalen håller namnet på samma ställe. */
+ .months .tname{margin-left:-4px;padding-left:4px}
 }
 .lane{position:relative;row-gap:4px;padding:10px 0}
 .lbl,.lane .sel{grid-row:1/-1}
 .lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em}
-.lbl{position:sticky;left:0;z-index:2;background:var(--bg);display:flex;flex-direction:column;justify-content:center;grid-column:1;padding-left:10px;border-left:3px solid var(--c);line-height:1.3}
+.lbl{position:sticky;left:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;justify-content:center;grid-column:1;padding-left:10px;border-left:3px solid var(--c);line-height:1.3}
 .lbl small{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12px}
 .lbl:hover{text-decoration:underline}
 .sel,.lov{z-index:0;border-radius:5px;margin:0 2px}
@@ -344,6 +372,10 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar{gap:6px;padding:0 10px;border-radius:7px;font-size:13px}
 .bar b{font-weight:800;flex:none}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
+/* En smal stapel har inte ens plats för en ellips efter numret. Då döljs namnet i stället för att visa en avklippt bokstav,
+   men bara visuellt, så att länkens namn för skärmläsare fortfarande innehåller momentets namn. */
+.bar{container-type:inline-size}
+@container (width<44px){.bar span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 /* Passerade moment tonas ned med yta, kant och grå text, inte med opacity, eftersom stapeln fortfarande är en länk och texten ska behålla kontrasten 4,5:1. */
 .bar.past:not(:hover,:focus-visible,.open){background:color-mix(in srgb,var(--c) 6%,var(--bg));box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
@@ -351,7 +383,8 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
 .cont-r{border-top-right-radius:0;border-bottom-right-radius:0;-webkit-mask:linear-gradient(90deg,#000 85%,#0004)}
-.ev{gap:5px;font-size:11.5px;color:var(--muted)}
+/* Dagens linje ligger över momentstaplarna men under texten till prov och redovisningar. Etiketten och huvudet ligger över båda. */
+.ev{z-index:2;gap:5px;font-size:11.5px;color:var(--muted)}
 .ev i{flex:none}
 .ev span{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
 .ev::after{content:"";position:absolute;left:0;bottom:0;width:var(--len);border-bottom:2px dashed var(--c)}
@@ -372,6 +405,7 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .week-h h2{margin:0 6px;font-size:24px}
 .week-h small{font-size:15px;font-weight:500;color:var(--muted);margin-left:6px}
 .btn{padding:5px 12px;font-weight:600;font-size:14px}
+.btn[aria-disabled]{opacity:.4;pointer-events:none}
 .week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin-top:16px}
 .wk{border-top:3px solid var(--c);padding:12px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg) 55%)}
 .it{display:block;padding-top:6px;font-size:15px}
@@ -386,11 +420,11 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .wk .sub a{color:var(--fg);font-weight:600}
 .wk .sub a:hover{color:var(--accent);text-decoration:underline}
 /* Mätaren har en del per vecka i momentet. Lovveckor räfflas i momentets färg, som i kalendern. */
-.seg{display:flex;gap:3px;margin:10px 0 4px}
-.seg i{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,var(--line))}
-.seg .done{background:var(--c)}
-.seg .at{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--c)}
-.seg .off{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 5px)}
+.wk-seg{display:flex;gap:3px;margin:10px 0 4px}
+.wk-seg i{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,var(--line))}
+.wk-seg .done{background:var(--c)}
+.wk-seg .at{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--c)}
+.wk-seg .off{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 5px)}
 .wk-m+.wk-m{margin-top:8px}
 .due{display:flex;gap:7px;align-items:baseline;margin-top:12px;padding:6px 10px;border-radius:8px;font-size:13px;line-height:1.4;border:var(--edge)}
 .due i{flex:none;font-style:normal;font-size:10px;color:var(--c)}
@@ -428,19 +462,34 @@ a.due:hover span{text-decoration:underline}
  .stuck{right:calc(var(--gut) + var(--sb,0px))}
 }
 /* Tätare sidhuvud så att kurserna, temaväljaren och sökrutan får plats. */
-@media(max-width:1120px){
+@media(max-width:1180px){
  header{gap:12px}
  .tabs a{padding:7px 6px;letter-spacing:.04em}
  .search input{width:155px}
+}
+/* Pekskärmar i datorlayouten, till exempel surfplattor, får tryckytor på 44 px som i mobilläget. Temaknapparna behåller sin bredd så att kurserna får plats i sidhuvudet. På telefoner gäller mobilblocket nedan där reglerna krockar. */
+@media(pointer:coarse){
+ .chk{width:44px;height:44px}
+ .theme button{height:44px}
+ .side summary{min-height:44px}
+ article pre{padding-top:58px}
+ .copy{min-height:44px}
+}
+/* Närmast ovanför mobilläget visas bara märket. Länkens namn finns kvar för skärmläsare. */
+@media(860px<width<=960px) and (height>500px){
+ .brand{font-size:0}
+ .brand svg{margin-right:0}
 }
 /* Mobil. Det andra villkoret gäller telefoner i liggande läge. */
 @media(max-width:860px),(max-width:1024px) and (max-height:500px){
  .shell,.menu,.home .side{display:block}
  body:not(.home) main{height:auto;overflow:visible}
- .stuck{left:0;right:0}
+ .stuck{left:0;right:0;padding-inline:16px}
+ .stuck .up{width:44px;height:44px}
  .side{position:fixed;left:0;z-index:15;width:min(320px,88vw);height:calc(100dvh - 60px);padding:14px 12px 40px;background:var(--bg);overscroll-behavior:contain;visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s;box-shadow:0 0 40px #0004}
  .nav{overflow:hidden}
- .nav .side{visibility:visible;transform:none}
+ /* Menyn blir synlig direkt när den öppnas, så att fokus kan flyttas in i den. Den förblir synlig medan den glider ut. */
+ .nav .side{visibility:visible;transform:none;transition:transform .2s}
  /* Rubrikraden döljs medan menyn är öppen, eftersom sidhuvudet ligger över menyn och raden annars täcker menyns överkant. */
  .nav header .stuck{opacity:0;visibility:hidden}
  .nav::after{content:"";position:fixed;inset:60px 0 0;z-index:14;background:#0006}
@@ -451,12 +500,14 @@ a.due:hover span{text-decoration:underline}
  .reading input{height:44px;margin-bottom:8px}
  .reading-reset{min-height:44px}
  .side .theme{display:flex;margin-bottom:14px}
- .side>.course{margin-inline:-12px;padding-inline:20px}
+ /* Rubriken stannar i menyns överkant, ovanför utfyllnaden, så att inga rader syns ovanför den. */
+ .side>.course{top:-14px;margin-inline:-12px;padding-inline:20px}
  .side .theme button{flex:1;height:44px}
  .menu{width:44px;height:44px;padding:0;flex:none}
  .search{flex:1;min-width:0}
- .search input{width:100%;height:44px;font-size:16px}
- .search::before{top:8px}
+ .search input{width:100%;height:44px;font-size:16px;padding-left:28px}
+ .search input:placeholder-shown{padding-right:4px}
+ .search::before{top:8px;left:10px}
  #hits{position:fixed;left:12px;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px)}
  #hits .tip{display:none}
  header{gap:10px;padding:0 12px}
@@ -473,6 +524,7 @@ a.due:hover span{text-decoration:underline}
  .kids{margin-left:8px;padding-left:4px}
  .side .chk{width:44px;height:44px}
 
+ /* Upprepas här så att telefoner får 46 px även när en regel före mobilblocket ändrar utfyllnaden. */
  article pre{padding-top:46px}
  .copy{min-height:32px;padding:3px 12px;opacity:1}
  /* Marginalen är för smal för knappen, så rubriken flyttas in och knappen står i det utrymmet. */
@@ -486,7 +538,7 @@ a.due:hover span{text-decoration:underline}
 
  .cal{--pl:0px;--pr:8px;--lw:92px}
  .mcard>a{min-height:44px;align-items:center}
- .months .tname{padding-left:10px;font-size:12px;line-height:1.3}
+ .months .tname{margin-left:0;padding-left:10px;font-size:12px;line-height:1.3}
  .tname button{white-space:normal}
  .weeks a{line-height:40px}
  .btn{min-height:44px;display:inline-flex;align-items:center}
@@ -498,13 +550,15 @@ a.due:hover span{text-decoration:underline}
  .cont,.resume{max-width:none}
  .recent :is(a,.forget){min-height:40px;padding-inline:12px}
 }
+/* På smala skärmar ryms bara några bokstäver av författarna och licensen i rubrikraden. De står ändå under dokumentets rubrik. */
+@media(max-width:480px){.stuck>span:not(.badge){display:none}}
 </style>
 <style>/*TYPSNITT*/</style>
 <style>/*HLJSCSS*/
 .hljs{background:transparent!important;padding:0!important}</style>
 <body>
 <header><button class="menu" aria-label="Navigering" aria-expanded="false" aria-controls="side">☰</button><a class="brand" href="#"><svg viewBox="0 -45.5 454 454" aria-hidden="true">/*MARKE*/</svg>Info<span>media</span></a><nav class="tabs" aria-label="Kurser"></nav><div class="theme" role="group" aria-label="Tema"></div><div class="reading-set"><button type="button" class="aa" aria-label="Läsinställningar" title="Läsinställningar" aria-expanded="false" aria-controls="lasning">Aa</button><div class="reading" id="lasning" role="group" aria-label="Läsinställningar" hidden></div></div><div class="search"><input id="q" type="search" placeholder="Sök i materialet" aria-label="Sök i materialet" autocomplete="off"><kbd>/</kbd><div id="hits"><div id="hit-list"></div><div class="keys"><span class="tip"><kbd>↑</kbd> <kbd>↓</kbd> välj</span><span class="tip"><kbd>Enter</kbd> öppna</span><span class="tip"><kbd>Esc</kbd> stäng</span><span id="hit-count" role="status"></span></div></div></div><div class="stuck" hidden><div class="progress" aria-hidden="true"></div></div></header>
-<div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
+<div class="shell"><nav class="side" id="side" aria-label="Kurser och innehåll"></nav><main id="app" tabindex="-1"></main><aside class="toc" aria-label="På den här sidan"></aside></div>
 <div class="toast" role="status"></div>
 <script>/*MERMAID*/</script>
 <script>/*HLJS*/</script>
@@ -553,6 +607,17 @@ function changed(sha){
  const info=`<dl><dt>Författare</dt><dd>${esc(c.author)}</dd><dt>Titel</dt><dd>${c.title}</dd>${c.body?`<dt>Beskrivning</dt><dd class="commit-body">${c.body}</dd>`:''}<dt>Commit-id</dt><dd><code>${esc(sha)}</code></dd></dl>`
  return `<div class="changed"><a rel="noopener" target="_blank" href="https://github.com/melintobias/ronnegymnasiet-infomedia/commit/${esc(sha)}" aria-label="Senast ändrad: ${esc(date)}" aria-describedby="commit-info"><time datetime="${esc(c.date)}">${esc(date)}</time></a><div class="commit-info" id="commit-info" role="tooltip">${info}</div></div>`
 }
+// Esc stänger commitkortet och lämnar fokus på datumet. Kortet visas igen när musen eller fokus kommer tillbaka.
+document.addEventListener('keydown',e=>{
+ const box=e.key==='Escape'&&$('.changed:is(:hover,:focus-within):not(.shut)',app)
+ if(!box) return
+ box.classList.add('shut')
+ if(box.contains(document.activeElement)) $('a',box).focus()
+})
+for(const type of ['mouseover','focusin']) app.addEventListener(type,e=>{
+ const box=e.target.closest('.changed')
+ if(box&&!box.contains(e.relatedTarget)) box.classList.remove('shut')
+})
 // Originalförfattarna står först utan roll. Övriga får rollen inom parentes.
 function people(list=[]){
  const original=x=>x.roll==='original'
@@ -594,7 +659,8 @@ function sidebar(p){
  let marks=0
  function entry(path,title){
   if(D[path]) order.push(path)
-  return link(D[path]?path:'',title,path===p?'on':'')
+  const on=path===p
+  return link(D[path]?path:'',title,on?'on':'',on?' aria-current="page"':'')
  }
  function item(path){
   if(!folder(path)){
@@ -751,9 +817,9 @@ function updateReading(){
  header.style.setProperty('--sb',app.offsetWidth-app.clientWidth+'px')
  const max=scrollMax(), p=max>0?Math.min(1,scrolled()/max):1
  progress.style.transform=`scaleX(${max>0?p:0})`
- // Aktuellt avsnitt är den sista rubriken ovanför rubrikraden. Längst ned gäller den sista.
+ // Aktuellt avsnitt är den sista rubriken ovanför rubrikraden. Hoppmål hamnar på delar av en pixel under gränsen, så den har en pixels marginal. Längst ned gäller den sista.
  let cur=0
- heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=120) cur=i})
+ heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<121) cur=i})
  if(p>=1) cur=heads.length-1
  const links=all('.track a',toc), mark=$('.mark',toc), on=links[cur]
  for(const a of links){
@@ -1116,7 +1182,7 @@ function home(p){
    const done=study.filter(i=>i<sel).length, total=study.length
    const segs=each(span,i=>`<i class="${off(i)?'off':i<=sel?'done':''}${i===sel?' at':''}"></i>`)
    const status=lov?`${esc(lov.name)} · ${done} av ${total} veckor avklarade`:`Vecka ${done+1} av ${total} i momentet`
-   return `<div class="wk-m">${link(m.dest,`<small>Moment ${m.num}</small>${esc(m.name)}`,'it k-moment')}<div class="seg" aria-hidden="true">${segs}</div><div class="sub">${status}</div></div>`
+   return `<div class="wk-m">${link(m.dest,`<small>Moment ${m.num}</small>${esc(m.name)}`,'it k-moment')}<div class="wk-seg" aria-hidden="true">${segs}</div><div class="sub">${status}</div></div>`
   })
   if(!body){
    const next=of('moment').filter(x=>x.a>sel).sort((x,y)=>x.a-y.a)[0]
@@ -1134,7 +1200,11 @@ function home(p){
   return `<div class="wk" style="${color}"><div class="wk-h">${link(path,label+(track?' · '+track:''))}</div>${body}</div>`
  })
  const dayName=n=>date(sel,n).getDate()+' '+month(sel,n)
- const arrow=(step,text,label)=>link('vecka/'+(weeks[sel+step]||weeks[sel]),text,'btn',` aria-label="${label} vecka"`)
+ // Vid läsårets första och sista vecka saknas en granne. Pilen blir då text som inte går att fokusera.
+ const arrow=(step,text,label)=>{
+  const to=weeks[sel+step]
+  return link(to&&'vecka/'+to,text,'btn',` aria-label="${label} vecka"`+(to?'':' role="link" aria-disabled="true"'))
+ }
  app.innerHTML=`<div class="hero"><h1 tabindex="-1">Läsårets moment</h1><p>Alla kursers moment i samma kalender. Klicka på ett moment för att öppna det, eller på en vecka för att se vad som gäller då.</p>${resumeCard()}</div>
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
@@ -1211,9 +1281,10 @@ function placeCard(){
  card.style.left=Math.min(Math.max(r.left,12),innerWidth-w-12)+'px'
  card.style.top=(r.bottom+8+h<=innerHeight?r.bottom+8:Math.max(68,r.top-8-h))+'px'
 }
-// Fokus kan rulla sidan fram till momentet. Då följer kortet med i stället för att döljas.
+// Fokus från tangentbordet kan rulla sidan fram till momentet. Då följer kortet med i stället för att döljas.
+// Ett tryck flyttar också fokus, men när pekskärmen rullas döljs kortet.
 function onScroll(){
- if(cardFor&&cardFor===document.activeElement) placeCard()
+ if(cardFor&&cardFor===document.activeElement&&pointer!=='touch') placeCard()
  else hideCard()
 }
 const barOf=e=>e.target.closest?.('.bar[data-m]')
@@ -1245,7 +1316,11 @@ function setNav(open){
  menu.setAttribute('aria-expanded',open)
 }
 const navOpen=()=>document.body.classList.contains('nav')
-menu.onclick=()=>setNav(!navOpen())
+// Menyn ligger efter sidhuvudet. Öppnas den med tangentbordet flyttas fokus in i den, annars stänger nästa Tab den.
+menu.onclick=e=>{
+ setNav(!navOpen())
+ if(navOpen()&&!e.detail) $('a[href],button,input,summary',side)?.focus()
+}
 for(const type of ['click','focusin']) document.addEventListener(type,e=>{
  if(navOpen()&&!menu.contains(e.target)&&(!side.contains(e.target)||(type==='click'&&e.target.closest('a')))) setNav(false)
 })
@@ -1255,10 +1330,17 @@ document.addEventListener('keydown',e=>{
 
 let current=''
 function markCourse(p){
- for(const a of all('.tabs a,.courses a')) a.classList.toggle('on',a.dataset.c===course(p)&&!!D[p])
+ for(const a of all('.tabs a,.courses a')){
+  const on=a.dataset.c===course(p)&&!!D[p]
+  a.classList.toggle('on',on)
+  // Fliken är själva sidan bara på kursöversikten. På kursens övriga dokument markerar den kursen.
+  on?a.setAttribute('aria-current',p===a.dataset.c+'/README.md'?'page':'true'):a.removeAttribute('aria-current')
+ }
 }
+// En felaktigt kodad sökväg eller rubrik behandlas som en okänd: sökvägen leder till startsidan och rubriken till dokumentets början.
+const decode=(f,s)=>{try{return f(s)}catch{return ''}}
 function render(){
- const [raw,h='']=location.hash.slice(1).split('|'), p=decodeURI(raw), anchor=decodeURIComponent(h)
+ const [raw,h='']=location.hash.slice(1).split('|'), p=decode(decodeURI,raw), anchor=decode(decodeURIComponent,h)
  setNav(false)
  // Kortet döljs när sidan byts, även när ett andra tryck på momentet öppnar det.
  hideCard()
@@ -1279,7 +1361,9 @@ function render(){
  let drawn
  if(p!==current){
   current=p
-  document.title=D[p].title+' · '+names[course(p)]
+  // Kursöversikten heter som kursen, så kursnamnet upprepas inte.
+  const title=D[p].title, name=names[course(p)]
+  document.title=title===name?title:title+' · '+name
   drawn=renderDoc(p)
   markCourse(p)
  }
@@ -1291,13 +1375,25 @@ function render(){
   restore()
   drawn?.then(restore)
  }else target?target.scrollIntoView():scrollToY(0)
+ // Fokus flyttas till hoppmålet eller till dokumentet, även när samma dokument visas igen utan hoppmål, så att
+ // tangentbordet fortsätter därifrån och PageDown rullar artikeln. Fokus behålls bara när användaren står kvar i sökfältet.
+ const at=document.activeElement
+ if(target&&at!==q){
+  if(target.tabIndex<0) target.tabIndex=-1
+  target.focus({preventScroll:true})
+ }else if(at!==q) app.focus({preventScroll:true})
  updateReading()
 }
 
 const q=$('#q'), hits=$('#hits'), hitList=$('#hit-list'), hitCount=$('#hit-count'), closeHits=()=>hits.classList.remove('open')
+// Sökfältet i mobilläget rymmer inte hela platshållaren.
+const placeholder=()=>q.placeholder=mobile()?'Sök':'Sök i materialet'
+addEventListener('resize',placeholder)
+placeholder()
 const lower=s=>s.toLocaleLowerCase('sv')
 // Brödtexten tolkas som HTML, så att teckenentiteterna blir tecken och sökningen och utdragen ser samma text.
-// Rubriken står redan i träffen och tas bort ur utdraget. Indexet byggs vid första sökningen.
+// Rubriken står redan i träffen och tas bort ur utdraget. Diagrammens källkod är ingen brödtext och indexeras inte.
+// Indexet byggs vid första sökningen.
 // Avsnitten börjar vid rubrikerna h2–h4. Ett avsnitt söks tillsammans med rubrikerna över det, så att
 // en träff på ”medelvärde exempel” hittar exemplet under rubriken Medelvärde.
 const plain={}, parts={}
@@ -1306,6 +1402,7 @@ function plainText(p){
  if(p in plain) return plain[p]
  const body=new DOMParser().parseFromString(D[p].html,'text/html').body
  body.querySelector('h1')?.remove()
+ for(const pre of body.querySelectorAll('pre.mermaid')) pre.remove()
  const list=parts[p]=[], path=[]
  let cur={id:'',head:'',heads:'',text:''}
  list.push(cur)
@@ -1361,9 +1458,14 @@ q.oninput=()=>{
   for(const m of s.matchAll(re)){out+=esc(s.slice(i,m.index))+'<mark>'+esc(m[0])+'</mark>';i=m.index+m[0].length}
   return out+esc(s.slice(i))
  }
- const shown=found.slice(0,40), groups=new Map()
- for(const x of shown) groups.set(course(x.p),[...groups.get(course(x.p))||[],x])
- hitList.innerHTML=each([...groups],([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p,part})=>
+ // Träffarna grupperas per kurs i den ordning de visas. En kurs får en ny rubrik om den återkommer längre ned,
+ // så att grupperingen aldrig flyttar en brödtextträff före en titelträff.
+ const shown=found.slice(0,40), groups=[]
+ for(const x of shown){
+  if(groups.at(-1)?.[0]!==course(x.p)) groups.push([course(x.p),[]])
+  groups.at(-1)[1].push(x)
+ }
+ hitList.innerHTML=each(groups,([c,list])=>`<div class="grp">${names[c]}</div>`+each(list,({p,part})=>
   `<a href="${href(p,part?.id)}" style="${hitColor(p)}"><i></i><small>${esc(dirTitle(dir(p)))}</small><span class="hit-title">${hl(D[p].title)}${badge(D[p].tag)}${part?`<span class="hit-part">› ${hl(part.head)}</span>`:''}</span><span class="snip">${hl(excerpt(part?part.text||part.head:plainText(p),words))}</span></a>`))||'<p>Inga träffar. Prova ett kortare ord.</p>'
  hitCount.textContent=!found.length?'':shown.length<found.length?`Visar ${shown.length} av ${found.length} träffar`:found.length===1?'1 träff':found.length+' träffar'
  hitList.scrollTop=0
@@ -1383,6 +1485,9 @@ q.onkeydown=e=>{
  }
 }
 hits.onclick=closeHits
+// Listan stängs när fokus flyttas till något utanför sökningen. Esc från en träff stänger listan och återför fokus till fältet.
+$('.search').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget)) closeHits()})
+hits.onkeydown=e=>{if(e.key==='Escape'){q.focus();closeHits()}}
 document.addEventListener('click',e=>{if(!e.target.closest('.search')) closeHits()})
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})
 window.onhashchange=render
