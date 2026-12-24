@@ -310,7 +310,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .mark-done[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 
 /* Kalender */
-:root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f}
+:root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f;--k-text:55%}
+:root.dark{--k-text:65%}
 .home .shell{display:block;max-width:1600px}
 .home .toc,.home .side{display:none}
 .home main{padding-right:clamp(18px,3vw,40px)}
@@ -364,7 +365,7 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 }
 .lane{position:relative;row-gap:4px;padding:10px 0}
 .lbl,.lane .sel{grid-row:1/-1}
-.lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c)}
+.lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em}
 .lbl{position:sticky;left:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;justify-content:center;grid-column:1;padding-left:10px;border-left:3px solid var(--c);line-height:1.3}
 .lbl small{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12px}
 .lbl:hover{text-decoration:underline}
@@ -374,15 +375,19 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar,.ev{position:relative;z-index:1;min-width:0;margin:0 2px;white-space:nowrap;overflow:hidden}
 .bar,.lg-m{background:color-mix(in srgb,var(--c) 16%,var(--bg));box-shadow:inset 3px 0 0 var(--c)}
 .bar{gap:6px;padding:0 10px;border-radius:7px;font-size:13px}
-.bar b{color:var(--c);font-weight:800;flex:none}
+/* M-numret har stapelns bakgrund, så att lovränderna inte går in under det när ett moment börjar under ett lov. */
+.bar b{font-weight:800;flex:none;background:inherit}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
 /* En smal stapel har inte ens plats för en ellips efter numret. Då döljs namnet i stället för att visa en avklippt bokstav,
    men bara visuellt, så att länkens namn för skärmläsare fortfarande innehåller momentets namn. */
 .bar{container-type:inline-size}
 @container (width<44px){.bar span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
-.bar.past:not(:hover,:focus-visible,.open){opacity:.6}
-.bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
+/* Passerade moment tonas ned med yta, kant, lovränder och grå text, inte med opacity, eftersom stapeln fortfarande är en länk och texten ska behålla kontrasten 4,5:1, även över ränderna. */
+.bar.past:not(:hover,:focus-visible,.open){--lov:15%;background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open,.cont-l){box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open) :is(b,span){color:var(--muted)}
+.bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) var(--lov,40%),transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
 .cont-r{border-top-right-radius:0;border-bottom-right-radius:0;-webkit-mask:linear-gradient(90deg,#000 85%,#0004)}
 /* Dagens linje ligger över momentstaplarna men under texten till prov och redovisningar. Etiketten och huvudet ligger över båda. */
@@ -393,7 +398,7 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 /* Informationskortet ligger utanför kalendern, som klipper sitt innehåll, och placeras i showCard(). */
 .mcard{position:fixed;z-index:12;width:min(290px,calc(100vw - 24px));padding:12px 14px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 14px 40px -10px #0006;font-size:13px;line-height:1.45}
 .mcard[hidden]{display:none}
-.mcard-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--c)}
+.mcard-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em}
 .mcard-h i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .mcard strong{display:block;font-size:14px;margin-top:2px}
 .mcard p{margin:2px 0 0;color:var(--muted);font-size:12px}
@@ -412,7 +417,9 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .wk{border-top:3px solid var(--c);padding:12px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg) 55%)}
 .it{display:block;padding-top:6px;font-size:15px}
 .k-moment{font-weight:700;line-height:1.3}
-.k-moment small{display:block;font-size:12px;font-weight:600;color:var(--c)}
+.k-moment small{display:block;font-size:12px;font-weight:600}
+/* Text i kursfärg blandas med förgrundsfärgen, så att den når kontrasten 4,5:1 i båda temana även på stapelns tonade bakgrund. Ytor och kanter behåller kursfärgen. */
+.lbl,.wk-h a,.bar b,.mcard-h,.k-moment small{color:color-mix(in srgb,var(--c) var(--k-text),var(--fg))}
 .k-lov,.it.none,.wk .sub{color:var(--muted)}
 .k-lov{font-style:italic}
 .it.none{font-size:14px}
