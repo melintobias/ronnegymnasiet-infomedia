@@ -1358,10 +1358,10 @@ let current='', settle=null, drawing=0
 // Börjar läsaren själv rulla, eller trycker på sidan, till exempel på rullningslisten, behålls läsarens position, och sidan rullar inte
 // när diagrammen är klara. En länk som trycks på sätter sedan ett nytt mål. På datorn rullar artikeln för sig, så där räknas bara
 // händelser i artikeln. Sidomenyn och innehållsförteckningen rullar separat, och ett tryck i sidhuvudet rullar inte artikeln.
-// Rullningstangenter räknas bara när de kan rulla artikeln: inte i fält och inte mellanslag på en knapp eller länk.
+// Rullningstangenter räknas bara när de kan rulla artikeln: inte i fält och inte mellanslag på en knapp, som trycker på knappen.
 const scrollKeys=['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' ']
-const inArticle=e=>e.target===document.body||app.contains(e.target)||!inColumn()
-const scrollKey=e=>scrollKeys.includes(e.key)&&!e.target.closest?.('input,textarea,select,[contenteditable]')&&!(e.key===' '&&e.target.closest?.('button,a,summary'))
+const inArticle=e=>app.contains(e.target)||!inColumn()
+const scrollKey=e=>scrollKeys.includes(e.key)&&!e.target.closest?.('input,textarea,select,[contenteditable]')&&!(e.key===' '&&e.target.closest?.('button,summary'))
 for(const type of ['wheel','touchmove','pointerdown','keydown']) addEventListener(type,e=>{
  if((type!=='keydown'||scrollKey(e))&&inArticle(e)) settle=null
 },{passive:true})
