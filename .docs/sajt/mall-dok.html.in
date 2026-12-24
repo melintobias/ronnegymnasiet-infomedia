@@ -1469,9 +1469,12 @@ q.oninput=()=>{
  hitList.scrollTop=0
  hits.classList.add('open')
 }
+// Pilarna och Enter styr bara en öppen lista. Ett fält med text visar listan igen när det får fokus.
+q.onfocus=()=>q.value.trim()&&q.oninput()
 q.onkeydown=e=>{
- const links=all('a',hits)
+ const links=hits.classList.contains('open')?all('a',hits):[]
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  if(!links.length) return
   e.preventDefault()
   sel=Math.max(0,Math.min(links.length-1,sel+(e.key==='ArrowDown'?1:-1)))
   links.forEach((a,i)=>a.classList.toggle('sel',i===sel))
