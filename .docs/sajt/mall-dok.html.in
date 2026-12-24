@@ -34,6 +34,7 @@ function applyText(){
  // em räknas om till pixlar, så att sidbläddringen under artikeln får samma bredd som artikeln och inte räknar em från sin egen textstorlek.
  // Bred blir 100 % i stället för none, eftersom rubrikraden räknar med bredden.
  style.setProperty('--read-width',textPrefs.width.endsWith('em')?parseFloat(textPrefs.width)*textPrefs.size*16/100+'px':'100%')
+ pageRoot.classList.toggle('wide',textPrefs.width==='none')
  pageRoot.classList.toggle('dyslexia',textPrefs.font==='dyslexia')
 }
 applyText()
@@ -41,7 +42,7 @@ applyText()
 <style>
 :root{
  --bg:#fff;--fg:#1f2328;--muted:#59636e;--line:#d8dee4;--soft:#f6f8fa;--accent:#0b6e4f;--tint:#e6f4ee;--code:#f3f4f6;
- --edge:1px solid var(--line);--side:280px;color-scheme:light
+ --edge:1px solid var(--line);--side:280px;--pad:clamp(18px,4vw,56px);color-scheme:light
 }
 :root.dark{--bg:#0f1419;--fg:#e6e9ec;--muted:#9aa5b1;--line:#2b333b;--soft:#161c22;--accent:#4cc79a;--tint:#13302a;--code:#1b2229;color-scheme:dark}
 *{box-sizing:border-box}
@@ -135,7 +136,7 @@ header{--gut:max(0px,(100% - 1480px) / 2);position:sticky;top:0;z-index:20;heigh
 .progress{position:absolute;left:0;bottom:-1px;width:0;height:3px;background:var(--accent);border-radius:0 3px 3px 0;pointer-events:none}
 .home .stuck{display:none}
 /* När dokumentets rubrik har lämnat vyn visas den i en kompakt rad under sidhuvudet, och läsframsteget flyttar till radens nederkant. Raden täcker bara innehållskolumnen, så att sidomenyn och innehållsförteckningen behåller sina egna rubriker. Den täcker sidhuvudets kantlinje med en egen, så att ingen glipa mellan dem släpper igenom text vid avrundning, och slutar vid artikelkolumnens rullningslist, vars bredd --sb anger. Höjden räknas från sidhuvudets överkant, så att nederkanten hamnar 104 px ned, precis som sidokolumnernas rubriker (60 + 44 px), även när skalningen ger kantlinjen en annan bredd än 1 px. Marginalerna i sidled följer den centrerade artikeln, så att radens innehåll står i linje med den. */
-.stuck{--l:calc(var(--gut) + var(--side));--r:calc(var(--gut) + 230px + var(--sb,0px));--pad:clamp(18px,4vw,56px);position:absolute;left:var(--l);right:var(--r);top:100%;display:flex;align-items:center;gap:12px;height:calc(104px - 100%);padding:0 max(var(--pad),(100% - var(--l) - var(--r) - var(--read-width,780px)) / 2);background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.stuck{--l:calc(var(--gut) + var(--side));--r:calc(var(--gut) + 230px + var(--sb,0px));position:absolute;left:var(--l);right:var(--r);top:100%;display:flex;align-items:center;gap:12px;height:calc(104px - 100%);padding:0 max(var(--pad),(100% - var(--l) - var(--r) - var(--read-width,780px)) / 2);background:var(--bg);border-block:var(--edge);font-size:13px;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .stuck b{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:15px;color:var(--fg)}
 .stuck .badge{flex:none;margin:0;color:var(--accent);background:var(--tint);border-color:transparent}
@@ -203,7 +204,9 @@ header.show-stuck .stuck{opacity:1;transform:none;visibility:visible}
 .toc a:hover:not(.on),a.ev:hover{color:var(--fg)}
 
 /* Dokument */
-main{min-width:0;overflow-wrap:anywhere;padding:28px clamp(18px,4vw,56px) 80px}
+main{min-width:0;overflow-wrap:anywhere;padding:28px var(--pad) 80px}
+/* Bred radbredd tar även en del av sidmarginalerna, utan att sidokolumnerna flyttas. 34 px lämnar plats åt rubrikernas länkikon, som sticker ut 30 px till vänster om artikeln, och dess fokusram på 4 px. */
+.wide body:not(.home){--pad:34px}
 /* På dokumentsidor rullar artikelkolumnen för sig med en egen rullningslist, medan sidhuvudet och sidokolumnerna står still. Hoppmål hamnar nedanför rubrikraden. Startsidan och mobilläget rullar hela fönstret. */
 body:not(.home) main{height:calc(100vh - 60px);overflow-y:auto;scroll-padding-top:60px}
 main:focus{outline:none}
