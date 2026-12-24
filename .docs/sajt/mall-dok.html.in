@@ -828,9 +828,9 @@ function updateReading(){
  if(on&&mark){
   mark.style.transform=`translateY(${on.offsetTop}px)`
   mark.style.height=on.offsetHeight+'px'
-  // Långa innehållsförteckningar rullar så att det aktuella avsnittet syns.
-  const r=on.getBoundingClientRect(), box=toc.getBoundingClientRect()
-  if(r.top<box.top||r.bottom>box.bottom) toc.scrollTop+=r.top-box.top-box.height/3
+  // Långa innehållsförteckningar rullar så att det aktuella avsnittet syns nedanför den fasta rubriken, helst en tredjedel ned men aldrig så att länken klipps.
+  const r=on.getBoundingClientRect(), box=toc.getBoundingClientRect(), head=$('h4',toc).getBoundingClientRect(), room=box.bottom-head.bottom
+  if(r.top<head.bottom||r.bottom>box.bottom) toc.scrollTop+=r.top-head.bottom-Math.max(0,Math.min(room/3,room-r.height))
  }
 }
 let readingFrame=0
