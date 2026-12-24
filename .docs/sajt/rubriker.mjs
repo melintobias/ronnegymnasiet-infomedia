@@ -1,6 +1,7 @@
 // Rubrikerna får samma id som på GitHub, så att länkarna i dokumenten når sina rubriker på båda ställena.
 // Pandocs gfm_auto_identifiers ersätter emoji med deras namn, till exempel hammer_and_wrench, vilket GitHub inte gör.
-// Bygget stänger därför av det, och rubriker med ett uttryckligt id i HTML behåller sitt id, som på GitHub.
+// Bygget stänger därför av det, och rubriker med ett uttryckligt id i HTML behåller sitt id, som på GitHub. De id:na
+// reserveras före de övriga, så att ingen annan rubrik får samma id, oavsett ordning.
 // Texten blir id som i rubrikankare i .verktyg/gemensamt.py: gemener, bara bokstäver, tecken som kombineras, siffror,
 // understreck, bindestreck och mellanslag, där mellanslag blir bindestreck. Dubbletter får -1, -2 och så vidare, och
 // ett id som redan finns får nästa nummer, så att Del, Del och Del-1 blir del, del-1 och del-1-1.
@@ -14,7 +15,7 @@ const text=html=>html.replace(/<[^>]*>/g,'').replace(/&(?:#x([\da-f]+)|#(\d+)|(\
 const slug=s=>s.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- ]/gu,'').replaceAll(' ','-')
 
 export function rubrikId(html){
-  const count=new Map()
+  const count=new Map(Array.from(html.matchAll(/<h[1-6][^>]*?\sid="([^"]*)"/g),m=>[m[1],0]))
   return html.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g,(_,level,inner)=>{
     const base=slug(text(inner))
     let id=base
