@@ -1383,14 +1383,16 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search')) closeHits
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})
 window.onhashchange=render
 // En länk till adressen som redan visas ger ingen hashchange. Sidan ritas då om direkt, så att länken ändå leder till sitt mål.
-// Startsidan byggs om, så fokus flyttas till motsvarande länk, till exempel veckopilen vid läsårets första vecka.
+// Startsidan byggs om, så fokus flyttas till motsvarande länk med samma adress, till exempel veckopilen vid läsårets första vecka.
+// Har sidan rullat så att länken inte längre syns nedanför sidhuvudet, som när mobilläget rullar fram veckan, flyttas inte fokus dit.
 document.addEventListener('click',e=>{
  const a=!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.target.closest('a[href^="#"]')
  if(!a||a.hash!==location.hash) return
  e.preventDefault()
- const i=document.activeElement===a&&all('a').indexOf(a)
+ const same=()=>all('a').filter(x=>x.getAttribute('href')===a.getAttribute('href')), i=document.activeElement===a&&same().indexOf(a)
  render()
- if(i!==false&&!a.isConnected) all('a')[i]?.focus({preventScroll:true})
+ const b=i!==false&&!a.isConnected&&same()[i], r=b&&b.getBoundingClientRect()
+ if(b&&r.top>=header.getBoundingClientRect().bottom&&r.bottom<=innerHeight) b.focus({preventScroll:true})
 })
 render()
 </script></body></html>
