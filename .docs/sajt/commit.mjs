@@ -20,11 +20,12 @@ export function references(html){
   }).join('')
 }
 
-// Rå HTML blir text i text-html.lua. Kryssrutor går inte att ändra. Bilder ersätts med sin alternativtext.
+// Rå HTML blir text i text-html.lua. Kryssrutor går inte att ändra, och uppgiftslistor utan punkter får role="list". Bilder ersätts med sin alternativtext.
 // Osäkra länkar tas bort, liksom ankarlänkar som annars skulle tolkas som sidans egna adresser.
 export function clean(html){
   return html
     .replace(/<input type="checkbox"/g,'<input type="checkbox" disabled=""')
+    .replace(/<ul class="task-list">/g,'<ul class="task-list" role="list">')
     .replace(/<img [^>]*?alt="([^"]*)"[^>]*>/g,'$1').replace(/<img [^>]*>/g,'')
     .replace(/<a href="([^"]*)"/g,(_,href)=>/^(?:https?:|mailto:)/i.test(href)?`<a href="${href}"`:'<a')
     .replace(/<a href="(https?:[^"]*)"/gi,'<a rel="noopener" target="_blank" href="$1"')
