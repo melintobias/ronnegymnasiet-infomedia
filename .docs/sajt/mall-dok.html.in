@@ -1326,6 +1326,11 @@ document.addEventListener('keydown',e=>{
 // Diagrammen ritas efter en stund och ändrar höjden. När de är klara rullar sidan igen till det senaste målet: läspositionen eller rubriken.
 // Bara den senaste renderingen rullar, så att en tidigare visning av samma dokument inte rullar innan diagrammen i den synliga är ritade.
 let current='', settle=null, drawing=0
+// Börjar läsaren själv rulla behålls läsarens position, och sidan rullar inte när diagrammen är klara.
+const scrollKeys=['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' ']
+for(const type of ['wheel','touchmove','keydown']) addEventListener(type,e=>{
+ if(type!=='keydown'||scrollKeys.includes(e.key)&&!e.target.closest?.('input,textarea,select,[contenteditable]')) settle=null
+},{passive:true})
 function markCourse(p){
  for(const a of all('.tabs a,.courses a')){
   const on=a.dataset.c===course(p)&&!!D[p]
