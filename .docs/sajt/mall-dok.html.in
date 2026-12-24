@@ -1324,7 +1324,8 @@ document.addEventListener('keydown',e=>{
 })
 
 // Diagrammen ritas efter en stund och ändrar höjden. När de är klara rullar sidan igen till det senaste målet: läspositionen eller rubriken.
-let current='', settle=null
+// Bara den senaste renderingen rullar, så att en tidigare visning av samma dokument inte rullar innan diagrammen i den synliga är ritade.
+let current='', settle=null, drawing=0
 function markCourse(p){
  for(const a of all('.tabs a,.courses a')){
   const on=a.dataset.c===course(p)&&!!D[p]
@@ -1360,7 +1361,8 @@ function render(){
   // Kursöversikten heter som kursen, så kursnamnet upprepas inte.
   const title=D[p].title, name=names[course(p)]
   document.title=title===name?title:title+' · '+name
-  renderDoc(p).then(()=>current===p&&settle?.())
+  const n=++drawing
+  renderDoc(p).then(()=>n===drawing&&settle?.())
   markCourse(p)
  }
  const target=anchor&&document.getElementById(anchor), back=resume===p&&!target&&recent().find(x=>x.p===p)
