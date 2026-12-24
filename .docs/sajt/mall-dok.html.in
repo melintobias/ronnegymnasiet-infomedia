@@ -370,7 +370,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar,.ev{position:relative;z-index:1;min-width:0;margin:0 2px;white-space:nowrap;overflow:hidden}
 .bar,.lg-m{background:color-mix(in srgb,var(--c) 16%,var(--bg));box-shadow:inset 3px 0 0 var(--c)}
 .bar{gap:6px;padding:0 10px;border-radius:7px;font-size:13px}
-.bar b{font-weight:800;flex:none}
+/* M-numret har stapelns bakgrund, så att lovränderna inte går in under det när ett moment börjar under ett lov. */
+.bar b{font-weight:800;flex:none;background:inherit}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
 /* En smal stapel har inte ens plats för en ellips efter numret. Då döljs namnet i stället för att visa en avklippt bokstav,
    men bara visuellt, så att länkens namn för skärmläsare fortfarande innehåller momentets namn. */
@@ -378,7 +379,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 @container (width<44px){.bar span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 /* Passerade moment tonas ned med yta, kant, lovränder och grå text, inte med opacity, eftersom stapeln fortfarande är en länk och texten ska behålla kontrasten 4,5:1, även över ränderna. */
-.bar.past:not(:hover,:focus-visible,.open){--lov:15%;background:color-mix(in srgb,var(--c) 6%,var(--bg));box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open){--lov:15%;background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open,.cont-l){box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
 .bar.past:not(:hover,:focus-visible,.open) :is(b,span){color:var(--muted)}
 .bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) var(--lov,40%),transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
