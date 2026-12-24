@@ -809,7 +809,7 @@ function stuckBar(h1,p){
  if(!h1) return
  stuck.innerHTML=`<b>${esc(h1.textContent)}</b>${badge(D[p].tag)}<span>${[people(D[p].personer),license(D[p].licens)].filter(Boolean).join(' · ')}</span><button type="button" class="up" aria-label="Till början av sidan" title="Till början av sidan">↑</button>`
  stuck.append(progress)
- $('.up',stuck).onclick=()=>scrollToY(0,matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')
+ $('.up',stuck).onclick=()=>{settle=null;scrollToY(0,matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')}
  // Raden visas när rubriken har passerat sidhuvudets nederkant.
  stuckWatch=new IntersectionObserver(([e])=>header.classList.toggle('show-stuck',!e.isIntersecting&&e.boundingClientRect.top<60),{rootMargin:'-60px 0px 0px 0px'})
  stuckWatch.observe(h1)
@@ -1398,7 +1398,19 @@ addEventListener('scroll',savePlace,{passive:true})
 // Ett klick direkt efter rullningen hinner före fördröjningen, så läget sparas innan sidan byts.
 document.addEventListener('click',keepPlace,true)
 
-let current=''
+// Diagrammen ritas efter en stund och ändrar höjden. När de är klara rullar sidan igen till det senaste målet: läspositionen eller rubriken.
+// Bara den senaste renderingen rullar, så att en tidigare visning av samma dokument inte rullar innan diagrammen i den synliga är ritade.
+let current='', settle=null, drawing=0
+// Börjar läsaren själv rulla, eller trycker på sidan, till exempel på rullningslisten, behålls läsarens position, och sidan rullar inte
+// när diagrammen är klara. En länk som trycks på sätter sedan ett nytt mål. På datorn rullar artikeln för sig, så där räknas bara
+// händelser i artikeln. Sidomenyn och innehållsförteckningen rullar separat, och ett tryck i sidhuvudet rullar inte artikeln.
+// Rullningstangenter räknas bara när de kan rulla artikeln: inte i fält och inte mellanslag på en knapp, som trycker på knappen.
+const scrollKeys=['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' ']
+const inArticle=e=>app.contains(e.target)||!inColumn()
+const scrollKey=e=>scrollKeys.includes(e.key)&&!e.target.closest?.('input,textarea,select,[contenteditable]')&&!(e.key===' '&&e.target.closest?.('button,summary'))
+for(const type of ['wheel','touchmove','pointerdown','keydown']) addEventListener(type,e=>{
+ if((type!=='keydown'||scrollKey(e))&&inArticle(e)) settle=null
+},{passive:true})
 function markCourse(p){
  for(const a of all('.tabs a,.courses a')){
   const on=a.dataset.c===course(p)&&!!D[p]
@@ -1418,6 +1430,7 @@ function render(){
  const start=!docs.includes(p)
  document.body.classList.toggle('home',start)
  if(start){
+  settle=null
   const keep=!current&&p.startsWith('vecka/')?scrollY:0, place=history.state
   current=''
   document.title='Läsårets moment · Infomedia'
@@ -1434,23 +1447,19 @@ function render(){
   markCourse(p)
   return
  }
- let drawn
  if(p!==current){
   current=p
   // Kursöversikten heter som kursen, så kursnamnet upprepas inte.
   const title=D[p].title, name=names[course(p)]
   document.title=title===name?title:title+' · '+name
-  drawn=renderDoc(p)
+  const n=++drawing
+  renderDoc(p).then(()=>n===drawing&&settle?.())
   markCourse(p)
  }
  const target=anchor&&document.getElementById(anchor), back=resume===p&&!target&&recent().find(x=>x.p===p)
  resume=''
- if(back){
-  // Diagrammen ritas efter en stund och ändrar höjden, så positionen sätts igen när de är klara.
-  const restore=()=>scrollToY(back.y*scrollMax())
-  restore()
-  drawn?.then(restore)
- }else target?target.scrollIntoView():scrollToY(0)
+ settle=back?()=>scrollToY(back.y*scrollMax()):target?()=>target.scrollIntoView():null
+ settle?settle():scrollToY(0)
  // Fokus flyttas till hoppmålet eller till dokumentet, även när samma dokument visas igen utan hoppmål, så att
  // tangentbordet fortsätter därifrån och PageDown rullar artikeln. Fokus behålls bara när användaren står kvar i sökfältet.
  const at=document.activeElement
