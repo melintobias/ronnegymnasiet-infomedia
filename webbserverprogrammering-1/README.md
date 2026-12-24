@@ -14,7 +14,7 @@ licens: CC-BY-NC-SA-4.0
 
 # Webbserverprogrammering 1
 
-Kursen motsvarar Webbserverprogrammering nivå 1 (WEBS1000X) i Gy25. Du bygger dynamiska webbplatser med MariaDB och antingen [PHP](php/README.md) i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
+Webbserverprogrammering nivå 1 (WEBS1000X). Du bygger dynamiska webbplatser med MariaDB och antingen [PHP](php/README.md) i webbservermiljön docker-lemp-v-2.x eller [Node.js med Express och EJS](nodejs/README.md).
 
 ## Moment
 
