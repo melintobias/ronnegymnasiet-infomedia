@@ -1244,6 +1244,7 @@ function home(p){
   }
   showSelected()
   body.addEventListener('scroll',onScroll,{passive:true})
+  body.addEventListener('scroll',savePlace,{passive:true})
  }
 }
 
@@ -1335,6 +1336,22 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&navOpen()){setNav(false);menu.focus()}
 })
 
+// Startsidans rullningsläge sparas i historikposten, så att Tillbaka från ett moment återställer det.
+// Läget sparas relativt den första kalendern, eftersom blocket med läshistorik ovanför kan ha tillkommit
+// eller ändrat höjd när man kommer tillbaka.
+let placeTimer=0
+function keepPlace(){
+ clearTimeout(placeTimer)
+ if(document.body.classList.contains('home')) history.replaceState({y:scrollY,top:$('.cal-wrap',app).getBoundingClientRect().top,x:all('.cal-body',app).map(b=>b.scrollLeft)},'')
+}
+function savePlace(){
+ clearTimeout(placeTimer)
+ placeTimer=setTimeout(keepPlace,100)
+}
+addEventListener('scroll',savePlace,{passive:true})
+// Ett klick direkt efter rullningen hinner före fördröjningen, så läget sparas innan sidan byts.
+document.addEventListener('click',keepPlace,true)
+
 let current=''
 function markCourse(p){
  for(const a of all('.tabs a,.courses a')){
@@ -1348,20 +1365,26 @@ function markCourse(p){
 const decode=(f,s)=>{try{return f(s)}catch{return ''}}
 function render(){
  const [raw,h='']=location.hash.slice(1).split('|'), p=decode(decodeURI,raw), anchor=decode(decodeURIComponent,h)
+ clearTimeout(placeTimer)
  setNav(false)
  // Kortet döljs när sidan byts, även när ett andra tryck på momentet öppnar det.
  hideCard()
  const start=!docs.includes(p)
  document.body.classList.toggle('home',start)
  if(start){
-  const keep=!current&&p.startsWith('vecka/')?scrollY:0
+  const keep=!current&&p.startsWith('vecka/')?scrollY:0, place=history.state
   current=''
   document.title='Läsårets moment · Infomedia'
   setTextPanel(false)
   home(p)
-  scrollTo(0,keep)
-  // På mobilen ligger veckans innehåll långt under kalendern.
-  if(p.startsWith('vecka/')&&mobile()) $('.week').scrollIntoView()
+  if(place){
+   all('.cal-body',app).forEach((b,i)=>{b.scrollLeft=place.x[i]??b.scrollLeft})
+   scrollTo(0,place.y>0?$('.cal-wrap',app).getBoundingClientRect().top+scrollY-place.top:0)
+  }else{
+   scrollTo(0,keep)
+   // På mobilen ligger veckans innehåll långt under kalendern.
+   if(p.startsWith('vecka/')&&mobile()) $('.week').scrollIntoView()
+  }
   markCourse(p)
   return
  }
@@ -1489,7 +1512,8 @@ q.onkeydown=e=>{
   links.forEach((a,i)=>a.classList.toggle('sel',i===sel))
   links[sel]?.scrollIntoView({block:'nearest'})
  }else if(e.key==='Escape'||(e.key==='Enter'&&links.length)){
-  if(e.key==='Enter') location.hash=(links[sel]||links[0]).getAttribute('href')
+  // Enter byter sida utan klick, så startsidans läge sparas först.
+  if(e.key==='Enter'){keepPlace();location.hash=(links[sel]||links[0]).getAttribute('href')}
   closeHits()
   q.blur()
  }
