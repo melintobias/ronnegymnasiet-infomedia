@@ -310,7 +310,8 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .mark-done[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 
 /* Kalender */
-:root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f}
+:root{--k1:#2f6fdb;--k2:#7a52d9;--k3:#d9822b;--k4:#c94680;--k5:#0b8a6a;--k6:#4a9a2f;--k-text:55%}
+:root.dark{--k-text:65%}
 .home .shell{display:block;max-width:1600px}
 .home .toc,.home .side{display:none}
 .home main{padding-right:clamp(18px,3vw,40px)}
@@ -364,7 +365,7 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 }
 .lane{position:relative;row-gap:4px;padding:10px 0}
 .lbl,.lane .sel{grid-row:1/-1}
-.lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c)}
+.lbl,.wk-h a{font-size:12px;font-weight:700;letter-spacing:.08em}
 .lbl{position:sticky;left:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;justify-content:center;grid-column:1;padding-left:10px;border-left:3px solid var(--c);line-height:1.3}
 .lbl small{font-weight:500;letter-spacing:0;color:var(--muted);font-size:12px}
 .lbl:hover{text-decoration:underline}
@@ -374,15 +375,19 @@ article .flash{background:color-mix(in srgb,#f5c400 22%,transparent);transition:
 .bar,.ev{position:relative;z-index:1;min-width:0;margin:0 2px;white-space:nowrap;overflow:hidden}
 .bar,.lg-m{background:color-mix(in srgb,var(--c) 16%,var(--bg));box-shadow:inset 3px 0 0 var(--c)}
 .bar{gap:6px;padding:0 10px;border-radius:7px;font-size:13px}
-.bar b{color:var(--c);font-weight:800;flex:none}
+/* M-numret har stapelns bakgrund, så att lovränderna inte går in under det när ett moment börjar under ett lov. */
+.bar b{font-weight:800;flex:none;background:inherit}
 .bar span,.ev span{overflow:hidden;text-overflow:ellipsis}
 /* En smal stapel har inte ens plats för en ellips efter numret. Då döljs namnet i stället för att visa en avklippt bokstav,
    men bara visuellt, så att länkens namn för skärmläsare fortfarande innehåller momentets namn. */
 .bar{container-type:inline-size}
 @container (width<44px){.bar span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
 a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
-.bar.past:not(:hover,:focus-visible,.open){opacity:.6}
-.bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent) 0 2px,transparent 2px 7px)}
+/* Passerade moment tonas ned med yta, kant, lovränder och grå text, inte med opacity, eftersom stapeln fortfarande är en länk och texten ska behålla kontrasten 4,5:1, även över ränderna. */
+.bar.past:not(:hover,:focus-visible,.open){--lov:15%;background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open,.cont-l){box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 40%,var(--bg))}
+.bar.past:not(:hover,:focus-visible,.open) :is(b,span){color:var(--muted)}
+.bar-lov{position:absolute;inset-block:0;border-radius:5px 5px 0 0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) var(--lov,40%),transparent) 0 2px,transparent 2px 7px)}
 .cont-l{border-top-left-radius:0;border-bottom-left-radius:0;box-shadow:none}
 .cont-r{border-top-right-radius:0;border-bottom-right-radius:0;-webkit-mask:linear-gradient(90deg,#000 85%,#0004)}
 /* Dagens linje ligger över momentstaplarna men under texten till prov och redovisningar. Etiketten och huvudet ligger över båda. */
@@ -393,7 +398,7 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 /* Informationskortet ligger utanför kalendern, som klipper sitt innehåll, och placeras i showCard(). */
 .mcard{position:fixed;z-index:12;width:min(290px,calc(100vw - 24px));padding:12px 14px;border:var(--edge);border-radius:12px;background:var(--bg);box-shadow:0 14px 40px -10px #0006;font-size:13px;line-height:1.45}
 .mcard[hidden]{display:none}
-.mcard-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--c)}
+.mcard-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em}
 .mcard-h i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .mcard strong{display:block;font-size:14px;margin-top:2px}
 .mcard p{margin:2px 0 0;color:var(--muted);font-size:12px}
@@ -412,7 +417,9 @@ a.bar:hover,.bar.open{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 .wk{border-top:3px solid var(--c);padding:12px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg) 55%)}
 .it{display:block;padding-top:6px;font-size:15px}
 .k-moment{font-weight:700;line-height:1.3}
-.k-moment small{display:block;font-size:12px;font-weight:600;color:var(--c)}
+.k-moment small{display:block;font-size:12px;font-weight:600}
+/* Text i kursfärg blandas med förgrundsfärgen, så att den når kontrasten 4,5:1 i båda temana även på stapelns tonade bakgrund. Ytor och kanter behåller kursfärgen. */
+.lbl,.wk-h a,.bar b,.mcard-h,.k-moment small{color:color-mix(in srgb,var(--c) var(--k-text),var(--fg))}
 .k-lov,.it.none,.wk .sub{color:var(--muted)}
 .k-lov{font-style:italic}
 .it.none{font-size:14px}
@@ -907,6 +914,28 @@ reader.onclick=e=>{
 for(const type of ['click','focusin']) document.addEventListener(type,e=>{
  if(!reader.hidden&&!e.target.closest('.reading-set')) setTextPanel(false)
 })
+// I mobilläget täcker panelen sidan. Ett tryck nedanför sidhuvudet stänger då bara panelen, som menyns överlägg, utan att öppna det som ligger under.
+// Trycket avgörs vid pointerdown, eftersom fokusbytet före klicket redan har stängt panelen. Sidhuvudet fungerar som vanligt.
+// Bara primärknappen räknas, eftersom höger- och mittenklick inte ger något click som nollställer flaggan. Klick från tangentbordet eller skript (detail 0) går alltid fram och rör inte flaggan, eftersom ett tryck kan pågå samtidigt.
+// Varje pekare har en egen flagga, så att ett samtidigt tryck med en annan pekare inte ändrar den. Klicket hör till pekaren som senast släpptes.
+// Flaggan sparas bara för tryck som stänger panelen. Följs ett släppt tryck inte av något klick tas flaggan bort när nästa pekare släpps.
+const closeTaps=new Set
+let lastUp
+document.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&e.button===0&&!reader.hidden&&mobile()&&!header.contains(e.target)) closeTaps.add(e.pointerId)
+ else closeTaps.delete(e.pointerId)
+},true)
+document.addEventListener('pointerup',e=>{
+ if(lastUp!==e.pointerId) closeTaps.delete(lastUp)
+ lastUp=e.pointerId
+},true)
+document.addEventListener('pointercancel',e=>{closeTaps.delete(e.pointerId)},true)
+document.addEventListener('click',e=>{
+ if(!e.detail||!closeTaps.delete(lastUp)) return
+ e.preventDefault()
+ e.stopPropagation()
+ setTextPanel(false)
+},true)
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!reader.hidden){setTextPanel(false);aa.focus()}
 })
@@ -1136,6 +1165,15 @@ function resumeCard(){
  const shortcuts=each(rest.slice(0,3),x=>link(x.p,`<i></i>${esc(D[x.p].title)}`,'',` style="${color(x.p)}" data-resume="${esc(x.p)}" title="${esc(where(x.p))}"`))
  return `<div class="resume">${card}<nav class="recent" aria-label="Senast besökta dokument">${shortcuts?'Senast:'+shortcuts:''}<button type="button" class="forget">Rensa läshistorik</button></nav></div>`
 }
+// Veckans innehåll ligger under kalendern. På mobilen rullas det alltid fram,
+// på datorn bara när veckans rubrik inte syns, så att pilarna i rubriken inte flyttar sidan.
+// När veckan väljs med tangentbordet flyttas fokus till veckans rubrik, så att Tab fortsätter därifrån.
+let weekKey=false
+function showWeek(focus){
+ const r=$('.week-h').getBoundingClientRect()
+ if(mobile()||r.top<$('header').offsetHeight||r.bottom>innerHeight) $('.week').scrollIntoView()
+ if(focus) $('.week-h h2',app).focus({preventScroll:true})
+}
 function home(p){
  hideCard()
  side.innerHTML=courseMenu()
@@ -1216,7 +1254,7 @@ function home(p){
  <div class="legend"><span><i class="lg-m"></i>Moment</span><span><i class="lg-e">◆</i>Prov och redovisning</span><span><i class="lg-l"></i>Lov</span><span><i class="lg-n"></i>I dag (v. ${week})</span></div>
  ${term('Hösttermin 2026',0,col(53))}${term('Vårtermin 2027',col(1),weeks.length-1)}
  <section class="week"><div class="week-h">
- ${arrow(-1,'←','Föregående')}<h2>Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
+ ${arrow(-1,'←','Föregående')}<h2 tabindex="-1">Vecka ${weeks[sel]} <small>${dayName(0)} – ${dayName(4)}</small></h2>${arrow(1,'→','Nästa')}
  ${sel!==now&&now>=0?link('vecka/'+week,'Denna vecka','btn ghost'):''}</div>
  <div class="week-grid">${cards}</div></section>`
  // Visa den valda veckan i den termin som ryms på skärmen.
@@ -1233,6 +1271,14 @@ function home(p){
   function sync(from,to){
    if(Math.abs(from.scrollLeft-x)<1) return
    to.scrollLeft=x=from.scrollLeft
+  }
+  // Ett nytt klick på den valda veckan ändrar inte adressen, så veckan rullas fram här. Ett klick som öppnar
+  // en ny flik rullar inte. En annan vecka rullas fram i render(), som också flyttar fokus vid tangentbordsval.
+  $('.weeks',wrap).onclick=e=>{
+   const a=e.target.closest('a')
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!a) return
+   if(a.hash===location.hash) showWeek(!e.detail)
+   else weekKey=!e.detail
   }
   head.onscroll=()=>sync(head,body)
   body.onscroll=()=>sync(body,head)
@@ -1382,9 +1428,9 @@ function render(){
    scrollTo(0,place.y>0?$('.cal-wrap',app).getBoundingClientRect().top+scrollY-place.top:0)
   }else{
    scrollTo(0,keep)
-   // På mobilen ligger veckans innehåll långt under kalendern.
-   if(p.startsWith('vecka/')&&mobile()) $('.week').scrollIntoView()
+   if(p.startsWith('vecka/')) showWeek(weekKey)
   }
+  weekKey=false
   markCourse(p)
   return
  }
