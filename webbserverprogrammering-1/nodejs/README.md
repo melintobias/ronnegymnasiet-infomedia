@@ -17,7 +17,7 @@ Kursen kan läsas med Node.js, Express och EJS i stället för PHP.
 
 ## Moment
 
-Planeringen gäller TE3INF läsåret 2026–2027. Planeringen med PHP finns i [kursens README](../README.md).
+Planeringen gäller läsåret 2026–2027. Planeringen med PHP finns i [kursens README](../README.md).
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

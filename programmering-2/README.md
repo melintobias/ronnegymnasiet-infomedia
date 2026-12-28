@@ -20,7 +20,7 @@ Du arbetar med databaser även i Webbutveckling 2. Se [egna API:er i moment 5](.
 
 ## Moment
 
-Planeringen gäller 2026–2027.
+Planeringen gäller läsåret 2026–2027.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
