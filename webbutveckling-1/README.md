@@ -18,7 +18,7 @@ Webbutveckling nivå 1 (WEBB1000X). Du bygger webbplatser med HTML, CSS och Java
 
 ## Moment
 
-Planeringen gäller från höstterminen 2026 till vårterminen 2027.
+Planeringen gäller läsåret 2026–2027.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

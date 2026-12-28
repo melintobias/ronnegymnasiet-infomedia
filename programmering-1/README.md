@@ -18,7 +18,7 @@ Programmering nivå 1 (PROG1000X). Du skriver program i Java och arbetar med bla
 
 ## Moment
 
-Planeringen gäller 2026–2027. Filmernas nummer följer kursens tidigare indelning, där Introduktion till Java var ett eget moment 2. Från och med [Selektioner och felhantering](02-selektioner-och-felhantering/README.md) är filmens nummer därför ett högre än momentets.
+Planeringen gäller läsåret 2026–2027. Filmernas nummer följer kursens tidigare indelning, där Introduktion till Java var ett eget moment 2. Från och med [Selektioner och felhantering](02-selektioner-och-felhantering/README.md) är filmens nummer därför ett högre än momentets.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |

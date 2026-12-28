@@ -18,7 +18,7 @@ Webbserverprogrammering nivå 1 (WEBS1000X). Du bygger dynamiska webbplatser med
 
 ## Moment
 
-Planeringen gäller TE3INF läsåret 2026–2027. Följ kolumnen för ditt spår. Filmerna är gemensamma och visar exempel i PHP.
+Planeringen gäller läsåret 2026–2027. Följ kolumnen för ditt spår. Filmerna är gemensamma och visar exempel i PHP.
 
 | Vecka | PHP | Node.js | Filmer och länkar |
 | --- | --- | --- | --- |

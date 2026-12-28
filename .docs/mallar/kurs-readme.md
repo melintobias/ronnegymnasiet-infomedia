@@ -18,7 +18,7 @@ licens: CC-BY-NC-SA-4.0
 
 ## Moment
 
-Planeringen gäller {{period}}.
+Planeringen gäller läsåret {{läsår}}.
 
 | Vecka | Moment | Filmer och länkar |
 | --- | --- | --- |
