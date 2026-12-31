@@ -19,7 +19,7 @@ Följ [CONTRIBUTING.md](CONTRIBUTING.md). Bearbeta uppladdade dokument ett i tag
 - Varje kurs har en egen tråd, worktree och gren med kursens slug.
 - Föreslå en förkortning för varje nytt moment och vänta på användarens godkännande innan första commit. För in den i CONTRIBUTING.md.
 - Föreslå nya värden för `typ` på samma sätt.
-- Efter varje dokument: rebasa grenen på `origin/main`, kör kontrollerna, pusha grenen från dess worktree (`git push --force-with-lease origin HEAD`) och öppna en pull request mot `main`, eller uppdatera den som redan är öppen.
+- Efter varje dokument: kör `git fetch --prune origin`, rebasa grenen på `origin/main`, kör kontrollerna, pusha grenen från dess worktree (`git push --force-with-lease origin HEAD`) och öppna en pull request mot `main`, eller uppdatera den som redan är öppen.
 
 ## Push och pull requests
 - Alla ändringar når `main` via en gren och en [pull request](CONTRIBUTING.md#pull-requests). Pusha aldrig direkt till `main`.
