@@ -10,7 +10,7 @@ Granskar färdigbearbetat material mot projektets regler och samlar ändringarna
 
 ## Steg
 
-1. **Förutsättningar.** Kör `git fetch origin`. Lokala `main` ska vara lika med `origin/main`. Är den före: fråga användaren om push innan du fortsätter. Klart när `main` och `origin/main` pekar på samma commit.
+1. **Förutsättningar.** Kör `git fetch origin`. Alla ändringar på lokala `main` ska finnas på `origin/main`. Saknas några: fråga användaren om de ska in via en pull request innan du fortsätter. Klart när inga ändringar saknas.
 2. **Omfång.** Lista kurser (argumenten, annars alla kursmappar) och deras moment på `origin/main`. Hoppa över dokument utan YAML-frontmatter; de är under bearbetning i en kurstråd.
 3. **Subagenter.** Starta en subagent per kurs, parallellt, med `isolation: "worktree"`. Ge varje subagent kursens slug, scope och avsnittet [Subagent](#subagent) nedan. Klart när varje subagent har rapporterat.
 4. **Rapport.** Länka alla skapade eller uppdaterade PR:er och ge användaren en lista: moment, PR-länk, antal ändrade dokument, punkter som kräver användarens bedömning.
