@@ -372,7 +372,7 @@ Använd `extra,<grupp>` som scope för dokument under `extra/`. Hämta gruppens 
 
 ## Kontroller före push
 
-Kör varje kontroll i listan lokalt före varje push, även direkt till `main`. Pusha inte när någon av dem misslyckas. Lägg till nya kontroller i listan.
+Kör varje kontroll i listan lokalt före varje push. Pusha inte när någon av dem misslyckas. Lägg till nya kontroller i listan.
 
 Kör `uvx prek@0.6.0 install --hook-command "uvx prek@0.6.0"` en gång per klon. Kommandot registrerar git-krokar som kör CSpell vid varje commit och samtliga kontroller vid varje push, även i worktrees. En push stoppas när en kontroll misslyckas.
 
@@ -394,7 +394,11 @@ Versionen av prek är densamma lokalt och i CI. Ändra den samtidigt i det här 
 
 Skriptens tester ligger i `.verktyg/tests/` och körs med `pytest` när något i `.verktyg/` ändras. Ändras en regel i det här dokumentet ska motsvarande skript och test ändras i samma commit.
 
-GitHub Actions kör samma kontroller för varje push och pull request.
+GitHub Actions kör samma kontroller för varje pull request och för varje push till `main`.
+
+## Pull requests
+
+Grenen `main` är skyddad, även för administratörer, och tar inte emot direkta pushar. Pusha ändringen till en egen gren och öppna en pull request mot `main`. Den kan mergas först när CI-kontrollen `checks` är grön och grenen är uppdaterad mot `main`.
 
 ## Modernisering
 

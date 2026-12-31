@@ -193,6 +193,8 @@ mappnamn
 Marcotte
 mbstring
 mediafiler
+mergad
+mergas
 mergesort
 Mergesorts
 Mindstorms
